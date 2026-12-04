@@ -39,7 +39,8 @@
         "https://hatopedia.com/"
       ],
       "verification": "Confirmed by 2 independent current sources",
-      "note": "Automatically published after the code quality gate passed."
+      "note": "Automatically published after the code quality gate passed.",
+      "needsCheck": false
     },
     {
       "code": "k9n3m5q1a7r4",
@@ -54,22 +55,8 @@
         "https://www.heartodex.com/en/codes/"
       ],
       "verification": "Confirmed by 2 independent current sources",
-      "note": "Automatically published after the code quality gate passed."
-    },
-    {
-      "code": "r2q7a4m9k3n6",
-      "reward": "Free rewards",
-      "expires": "No posted expiry",
-      "status": "new",
-      "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-04",
-      "sourceCount": 2,
-      "sources": [
-        "https://heartopia-life.me/wiki/codes",
-        "https://www.heartodex.com/en/codes/"
-      ],
-      "verification": "Confirmed by 2 independent current sources",
-      "note": "Automatically published after the code quality gate passed."
+      "note": "Automatically published after the code quality gate passed.",
+      "needsCheck": false
     }
   ],
   "expired": [
@@ -1454,6 +1441,20 @@
         "https://heartopia-life.me/wiki/codes"
       ],
       "note": "Listed as expired by two independent current sources."
+    },
+    {
+      "code": "r2q7a4m9k3n6",
+      "reward": "Free rewards",
+      "expires": "2026-12-03 10:59 (UTC-5)",
+      "firstSeen": "2026-12-04",
+      "lastSeen": "2026-12-04",
+      "sourceCount": 2,
+      "sources": [
+        "https://heartopia-life.me/wiki/codes",
+        "https://www.heartodex.com/en/codes/"
+      ],
+      "note": "Expired at the published deadline.",
+      "expiresAt": "2026-12-03T15:59:00Z"
     }
   ],
   "pending": [
@@ -1642,7 +1643,7 @@
     }
   ],
   "automation": {
-    "lastRun": "2026-12-04T23:22:31.358Z",
+    "lastRun": "2026-12-04T23:30:00.401Z",
     "successfulIndependentSources": 5,
     "policy": "Official announcement, or two independent current-source confirmations; conflicting candidates are withheld."
   }

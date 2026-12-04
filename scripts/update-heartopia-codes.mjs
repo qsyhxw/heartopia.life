@@ -144,14 +144,15 @@ function mergeFindings(data, findings, nowDate = new Date()) {
     if (expiredByKey.has(key)) {
       const item = expiredByKey.get(key);
       item.sources = uniq([...(item.sources || []), ...expiredUrls]);
-      if (decision.publish) {
+      // 已有明确截止日期且已过期的码不得因为旧的追踪站仍列出而复活。
+      if (decision.publish && !isPastExpiry(item, nowDate)) {
         expiredByKey.delete(key);
         activeByKey.set(key, {
           ...item,
           status: 'new',
           firstSeen: item.firstSeen || now,
           lastSeen: now,
-          expires: 'No posted expiry',
+          expires: item.expiresAt ? item.expires : 'No posted expiry',
           sourceCount: hit.activeSources.size,
           sources: activeUrls,
           verification: decision.reason === 'official_announcement' ? 'Official announcement' : 'Confirmed by 2 independent current sources',
