@@ -69,6 +69,43 @@ function signalFromContext(line, section, role) {
   return 'ambiguous';
 }
 
+const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+const EXPIRY_WORDS = /expir|deadline|until|valid|\bends?\b|end date|through/i;
+
+// 解析一行里「截止日期」类的日期（需要附近有 expires / deadline / until 等关键词）。
+// 无时区按 UTC；只有日期时取当天 23:59 UTC（不提前归档）。返回 ISO 字符串。
+export function extractExpiryHints(line) {
+  const hints = [];
+  const iso = /\b(20\d{2})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/g;
+  const named = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d{2})(?:,?\s+(?:at\s+)?(\d{1,2}):(\d{2})\s*(am|pm)?)?/gi;
+  const found = [];
+  for (const m of line.matchAll(iso)) found.push({ index: m.index, end: m.index + m[0].length, y: +m[1], mo: +m[2], d: +m[3], h: m[4], mi: m[5] });
+  for (const m of line.matchAll(named)) {
+    let h = m[4] ? +m[4] : null;
+    if (h !== null && m[6]) h = (h % 12) + (/pm/i.test(m[6]) ? 12 : 0);
+    found.push({ index: m.index, end: m.index + m[0].length, y: +m[3], mo: MONTHS[m[1].slice(0, 3).toLowerCase()], d: +m[2], h, mi: m[5] });
+  }
+  for (const f of found) {
+    if (!f.mo || f.mo > 12 || f.d < 1 || f.d > 31) continue;
+    const before = line.slice(Math.max(0, f.index - 60), f.index);
+    const after = line.slice(f.end, f.end + 25);
+    if (!EXPIRY_WORDS.test(before) && !/deadline|expir|until|\bends?\b/i.test(after)) continue;
+    const tz = line.slice(f.end, f.end + 30).match(/UTC\s*([+-])\s*(\d{1,2})(?::?(\d{2}))?/i);
+    const offset = tz ? (tz[1] === '-' ? -1 : 1) * ((+tz[2]) * 60 + (+(tz[3] || 0))) : 0;
+    const hour = f.h ?? 23;
+    const minute = f.mi ? +f.mi : 59;
+    const ms = Date.UTC(f.y, f.mo - 1, f.d, hour, minute) - offset * 60000;
+    if (Number.isNaN(ms)) continue;
+    hints.push({ index: f.index, iso: new Date(ms).toISOString() });
+  }
+  return hints;
+}
+
+export function earliestExpiry(hit) {
+  const values = [...(hit?.expiryHints || [])].filter(Boolean).sort();
+  return values[0] || null;
+}
+
 export function extractCandidateSignals(html, url, knownCodes, stopwords) {
   const role = sourceRole(url);
   const source = sourceIdentity(url);
@@ -78,13 +115,29 @@ export function extractCandidateSignals(html, url, knownCodes, stopwords) {
 
   for (const line of htmlToLines(html)) {
     section = sectionFromLine(line) || section;
+    // 把每个日期分配给同一行里最近的「含字母和数字」的 token（即码候选），避免一行多码时串号。
+    const spots = [...line.matchAll(/\b[A-Za-z0-9][A-Za-z0-9_-]{5,31}\b/g)]
+      .filter((m) => /[a-z]/i.test(m[0]) && /\d/.test(m[0]))
+      .map((m) => ({ index: m.index, key: normalizeCode(m[0]) }));
+    const hintsByKey = new Map();
+    for (const date of extractExpiryHints(line)) {
+      if (!spots.length) break;
+      const nearest = spots.reduce((best, spot) => (
+        Math.abs(spot.index - date.index) < Math.abs(best.index - date.index) ? spot : best
+      ));
+      if (!hintsByKey.has(nearest.key)) hintsByKey.set(nearest.key, new Set());
+      hintsByKey.get(nearest.key).add(date.iso);
+    }
     let match;
+    tokenRe.lastIndex = 0;
     while ((match = tokenRe.exec(line))) {
       const code = match[0];
       const key = normalizeCode(code);
       if (code.length < 6 || code.length > 32) continue;
       if (stopwords.has(key) || /^\d+$/.test(code) || /^20\d{2}$/.test(code)) continue;
       if (/^\d+-[a-z]+$/i.test(code) || /^[a-z]{3,}x\d{1,3}$/i.test(code)) continue;
+      // 过滤 CSS 类名（如 text-neutral-700、bg-neutral-100、border-0），它们常出现在攻略页的内联样式里。
+      if (/^(text|bg|border|font|ring|shadow|flex|grid|gap|space|rounded|leading|tracking|min|max|inset|object|overflow|z|opacity|items|justify)-/i.test(code)) continue;
       if (!knownCodes.has(key)) {
         if (!/^[a-z0-9_-]+$/i.test(code) || !/\d/.test(code) || !/[a-z]/i.test(code)) continue;
         if (!section && !/\b(codes?|redeem|gift|rewards?|active|expired|working|claim)\b|ギフトコード|선물 코드|兌換碼|禮包碼/i.test(line)) continue;
@@ -98,11 +151,13 @@ export function extractCandidateSignals(html, url, knownCodes, stopwords) {
         ambiguousSources: new Set(),
         officialSources: new Set(),
         mirrorSources: new Set(),
+        expiryHints: new Set(),
         contexts: []
       };
       item[`${signal}Sources`].add(source);
       if (role === 'official') item.officialSources.add(source);
       if (role === 'official-mirror') item.mirrorSources.add(source);
+      for (const iso of hintsByKey.get(key) || []) item.expiryHints.add(iso);
       item.contexts.push(line.slice(0, 300));
       candidates.set(key, item);
     }
@@ -114,10 +169,10 @@ export function mergeSignal(target, incoming) {
   const output = target || {
     code: incoming.code,
     activeSources: new Set(), expiredSources: new Set(), ambiguousSources: new Set(),
-    officialSources: new Set(), mirrorSources: new Set(), contexts: []
+    officialSources: new Set(), mirrorSources: new Set(), expiryHints: new Set(), contexts: []
   };
-  for (const field of ['activeSources', 'expiredSources', 'ambiguousSources', 'officialSources', 'mirrorSources']) {
-    for (const value of incoming[field]) output[field].add(value);
+  for (const field of ['activeSources', 'expiredSources', 'ambiguousSources', 'officialSources', 'mirrorSources', 'expiryHints']) {
+    for (const value of incoming[field] || []) output[field].add(value);
   }
   output.contexts = [...new Set([...output.contexts, ...incoming.contexts])].slice(0, 6);
   return output;

@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {
+  earliestExpiry,
   extractCandidateSignals,
   isPastExpiry,
   mergeSignal,
@@ -122,9 +123,23 @@ function mergeFindings(data, findings, nowDate = new Date()) {
     const activeUrls = evidenceUrls(data, hit.activeSources);
     const expiredUrls = evidenceUrls(data, hit.expiredSources);
     const decision = promotionDecision(hit);
+    // 来源给出的截止时间（多个来源取最早的，偏保守）。已过截止的码不发布。
+    const deadline = earliestExpiry(hit);
+    const pastDeadline = Boolean(deadline) && new Date(deadline) <= nowDate;
+    const deadlineFields = deadline
+      ? { expiresAt: deadline, expires: `${deadline.slice(0, 16).replace('T', ' ')} UTC` }
+      : {};
+
+    if (activeByKey.has(key) && pastDeadline) {
+      const item = activeByKey.get(key);
+      activeByKey.delete(key);
+      expiredByKey.set(key, archiveItem(item, now, 'Past the published deadline.'));
+      continue;
+    }
 
     if (activeByKey.has(key)) {
       const item = activeByKey.get(key);
+      if (deadline && !item.expiresAt) Object.assign(item, deadlineFields);
       if (hit.activeSources.size > 0) {
         item.lastSeen = now;
         item.sourceCount = hit.activeSources.size;
@@ -145,7 +160,7 @@ function mergeFindings(data, findings, nowDate = new Date()) {
       const item = expiredByKey.get(key);
       item.sources = uniq([...(item.sources || []), ...expiredUrls]);
       // 已有明确截止日期且已过期的码不得因为旧的追踪站仍列出而复活。
-      if (decision.publish && !isPastExpiry(item, nowDate)) {
+      if (decision.publish && !pastDeadline && !isPastExpiry(item, nowDate)) {
         expiredByKey.delete(key);
         activeByKey.set(key, {
           ...item,
@@ -153,6 +168,7 @@ function mergeFindings(data, findings, nowDate = new Date()) {
           firstSeen: item.firstSeen || now,
           lastSeen: now,
           expires: item.expiresAt ? item.expires : 'No posted expiry',
+          ...(deadline ? deadlineFields : {}),
           sourceCount: hit.activeSources.size,
           sources: activeUrls,
           verification: decision.reason === 'official_announcement' ? 'Official announcement' : 'Confirmed by 2 independent current sources',
@@ -162,11 +178,12 @@ function mergeFindings(data, findings, nowDate = new Date()) {
       continue;
     }
 
-    if (decision.publish) {
+    if (decision.publish && !pastDeadline) {
       activeByKey.set(key, {
         code: hit.code,
         reward: 'Free rewards',
         expires: 'No posted expiry',
+        ...deadlineFields,
         status: 'new',
         firstSeen: now,
         lastSeen: now,

@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  earliestExpiry,
   extractCandidateSignals,
+  extractExpiryHints,
   mergeSignal,
   promotionDecision,
   shouldRetire,
@@ -69,4 +71,29 @@ test('a section heading alone cannot veto a code that another source lists as ac
   const wiki = extractCandidateSignals('<h2>Current codes</h2><p>fresh222 - claim rewards</p>', 'https://wiki.example/codes', known, stopwords);
   const hit = mergeSignal(mergeSignal(mergeSignal(null, page.get('fresh222')), life.get('fresh222')), wiki.get('fresh222'));
   assert.equal(promotionDecision(hit).publish, true);
+});
+
+test('parses a stated deadline with a UTC offset into UTC', () => {
+  const hints = extractExpiryHints('<tr><td>r2q7a4m9k3n6</td><td>Expires: 2026-12-03 10:59 (UTC-5)</td></tr>'.replace(/<[^>]+>/g, ' '));
+  assert.deepEqual(hints.map((h) => h.iso), ['2026-12-03T15:59:00.000Z']);
+});
+
+test('parses a named-month deadline written after the code', () => {
+  const hints = extractExpiryHints('Use the list below; r2q7a4m9k3n6 has a published December 3, 2026 deadline.');
+  assert.deepEqual(hints.map((h) => h.iso), ['2026-12-03T23:59:00.000Z']);
+});
+
+test('ignores publish dates that have no deadline keyword', () => {
+  assert.deepEqual(extractExpiryHints('Updated 2026-12-03 by the editors'), []);
+});
+
+test('assigns each date to the nearest code in a multi-code line', () => {
+  const html = '<p>The Mid-Autumn code moonlike2609 expired on October 7, 2026 at 10:59 AM (UTC-5). r2q7a4m9k3n6 has a published December 3, 2026 deadline.</p>';
+  const hits = extractCandidateSignals(html, 'https://plus.example/codes', new Set(), stopwords);
+  assert.deepEqual([...hits.get('r2q7a4m9k3n6').expiryHints], ['2026-12-03T23:59:00.000Z']);
+  assert.equal(hits.get('moonlike2609').expiryHints.size, 1);
+});
+
+test('earliest stated deadline wins across sources', () => {
+  assert.equal(earliestExpiry({ expiryHints: new Set(['2026-12-31T23:59:00.000Z', '2026-12-03T15:59:00.000Z']) }), '2026-12-03T15:59:00.000Z');
 });
