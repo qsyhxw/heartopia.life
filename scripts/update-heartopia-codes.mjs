@@ -95,6 +95,22 @@ function mergeFindings(data, findings, nowDate = new Date()) {
   const expiredByKey = new Map(data.expired.map((item) => [normalizeCode(item.code), item]));
   const pendingByKey = new Map((data.pending || []).map((item) => [normalizeCode(item.code), item]));
   const now = data.lastChecked;
+  // 公开码必须每轮都有本轮的证据（官方公告或两个独立来源）；不满足就撤回到 pending，不再公开。
+  const withdraw = (key, item, reason) => {
+    activeByKey.delete(key);
+    pendingByKey.set(key, {
+      code: item.code,
+      reward: 'Unknown',
+      firstSeen: item.firstSeen || now,
+      lastSeen: now,
+      status: 'awaiting_cross_check',
+      sourceCount: 0,
+      sources: item.sources || [],
+      contexts: [],
+      reason,
+      note: 'Withdrawn from the public list: current evidence no longer meets the two-source gate.'
+    });
+  };
 
   for (const [key, item] of activeByKey) {
     if (!isPastExpiry(item, nowDate)) continue;
@@ -117,8 +133,10 @@ function mergeFindings(data, findings, nowDate = new Date()) {
       if (shouldRetire(hit)) {
         activeByKey.delete(key);
         expiredByKey.set(key, archiveItem(item, now, 'Listed as expired by two independent current sources.'));
+      } else if (!decision.publish) {
+        withdraw(key, item, decision.reason);
       } else {
-        item.needsCheck = hit.expiredSources.size > 0;
+        item.needsCheck = false;
       }
       continue;
     }
@@ -174,6 +192,12 @@ function mergeFindings(data, findings, nowDate = new Date()) {
     pending.contexts = uniq([...(pending.contexts || []), ...hit.contexts]).slice(0, 5);
     pending.reason = decision.reason;
     pendingByKey.set(key, pending);
+  }
+
+  // 本轮完全没有被任何来源看到的公开码，视为未复核，同样撤回。
+  for (const [key, item] of [...activeByKey]) {
+    if (findings.has(key) || item.verification === 'Official announcement') continue;
+    withdraw(key, item, 'not_seen_in_current_sources');
   }
 
   data.pending = [...pendingByKey.values()].sort((a, b) => String(b.lastSeen || '').localeCompare(String(a.lastSeen || '')));

@@ -33,8 +33,8 @@ test('does not publish single-source or active/expired conflicts', () => {
 });
 
 test('retires only on two-source expired consensus with no active signal', () => {
-  const one = extractCandidateSignals('<h2>Expired codes</h2><p>oldcode123 - reward</p>', 'https://one.example/codes', known, stopwords);
-  const two = extractCandidateSignals('<h2>Expired codes</h2><p>oldcode123 - reward</p>', 'https://two.example/codes', known, stopwords);
+  const one = extractCandidateSignals('<h2>Expired codes</h2><p>oldcode123 - expired reward</p>', 'https://one.example/codes', known, stopwords);
+  const two = extractCandidateSignals('<h2>Expired codes</h2><p>oldcode123 - expired reward</p>', 'https://two.example/codes', known, stopwords);
   const hit = mergeSignal(mergeSignal(null, one.get('oldcode123')), two.get('oldcode123'));
   assert.equal(shouldRetire(hit), true);
 });
@@ -48,9 +48,11 @@ test('understands Japanese and Korean active/history sections', () => {
   const japanese = extractCandidateSignals('<h2>配布中のギフトコード</h2><p>fresh789</p><h2>過去のギフトコード</h2><p>oldcode789</p>', 'https://jp.example/codes', known, stopwords);
   const korean = extractCandidateSignals('<h3>사용 가능 (Active)</h3><p>fresh789</p><h3>만료된 코드 (Expired)</h3><p>oldcode789 Expired</p>', 'https://kr.example/codes', known, stopwords);
   assert.equal(japanese.get('fresh789').activeSources.size, 1);
-  assert.equal(japanese.get('oldcode789').expiredSources.size, 1);
   assert.equal(korean.get('fresh789').activeSources.size, 1);
   assert.equal(korean.get('oldcode789').expiredSources.size, 1);
+  // 段落标题推断出的过期只是未定证据，不能单独否决；行内写明的过期才算数。
+  assert.equal(japanese.get('oldcode789').expiredSources.size, 0);
+  assert.equal(japanese.get('oldcode789').ambiguousSources.size, 1);
 });
 
 test('rejects reward fragments that resemble codes', () => {
@@ -58,4 +60,13 @@ test('rejects reward fragments that resemble codes', () => {
   assert.equal(hits.has('eggsx10'), false);
   assert.equal(hits.has('2-star'), false);
   assert.equal(hits.has('valid123'), true);
+});
+
+test('a section heading alone cannot veto a code that another source lists as active', () => {
+  const known = new Set(['fresh222']);
+  const page = extractCandidateSignals('<h2>過去のギフトコード</h2><table><tr><td>fresh222</td></tr></table>', 'https://plus.example/codes', known, stopwords);
+  const life = extractCandidateSignals('<h2>Active codes</h2><p>fresh222 - rewards</p>', 'https://life.example/codes', known, stopwords);
+  const wiki = extractCandidateSignals('<h2>Current codes</h2><p>fresh222 - claim rewards</p>', 'https://wiki.example/codes', known, stopwords);
+  const hit = mergeSignal(mergeSignal(mergeSignal(null, page.get('fresh222')), life.get('fresh222')), wiki.get('fresh222'));
+  assert.equal(promotionDecision(hit).publish, true);
 });

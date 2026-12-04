@@ -61,6 +61,9 @@ function signalFromContext(line, section, role) {
   const active = /\b(active|working|current|new|latest|redeem|claim)\b|使用可(?:能)?|사용 가능|可使用|配布中/i.test(line);
   if (expired && !active) return 'expired';
   if (active && !expired) return 'active';
+  // 段落标题推断出的「过期」只作为未定证据：有些页面把当前码放在「过去」标题之后，
+  // 不能单凭段落否决已有两个独立活动来源的码。过期需要行内明确写出。
+  if (section === 'expired') return 'ambiguous';
   if (section) return section;
   if (role === 'official' && /\b(code|redeem|gift|reward)\b/i.test(line)) return 'active';
   return 'ambiguous';
