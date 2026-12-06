@@ -23,9 +23,10 @@ const eventImageManifest = fs.existsSync(eventImageManifestFile)
 const base = 'https://www.heartodex.com';
 const aliases = {'call-of-whales':'call-of-whales','my-little-pony':'my-little-pony-collaboration','winter-frost-season':'winter-2026','sanrio-characters':'sanrio-characters-collaboration'};
 const manual = [
+  {slug:'whimsy-business-wave',name:'Whimsy Business Wave',status:'upcoming',startDate:'December 12, 2026',endDate:'January 30, 2027',date:'Prep: Dec 12–19 · Start: Dec 19, 2026 – Jan 30, 2027 (Server Time)',type:'Fashionwave',officialUrl:'https://store.steampowered.com/news/app/4025700/view/667257940512604217',officialImageUrl:'https://clan.fastly.steamstatic.com/images/45812445/a958ec3bd90e42b7f58e635ce26b8ee671c05860.jpg',officialVerified:true},
   {slug:'party-festival-september-2026',name:'Party Festival',status:'active',startDate:'September 19, 2026',endDate:'October 9, 2026',date:'September 19, 6:00 AM - October 9, 5:59 AM (Server Time)',type:'Limited festival',officialUrl:'https://store.steampowered.com/news/app/4025700/view/706656188498968594'},
   {slug:'burger-bliss',name:'Burger Bliss',status:'active',startDate:'September 19, 2026',endDate:'October 12, 2026',date:'September 19, 6:00 AM - October 12, 5:59 AM (Server Time)',type:'Limited event',officialUrl:'https://x.com/MyHeartopia/status/2098698174743605572'},
-  {slug:'september-23-update-preview',name:'September 23 Update Preview',status:'upcoming',startDate:'September 23, 2026',date:'September 23, 2026',type:'Official update preview'},
+  {slug:'september-23-update-preview',name:'September 23 Update Preview',status:'archive',startDate:'September 23, 2026',endDate:'September 23, 2026',date:'September 23, 2026',type:'Official update preview'},
   {slug:'sanrio-characters-collaboration',name:'Heartopia x SANRIO CHARACTERS',status:'upcoming',date:'July 17, 2026',type:'Collaboration',local:'sanrio-characters-collaboration'},
   {slug:'frostspore-butterflies',name:'Frostspore Butterflies',status:'archive',date:'January 24 - March 14, 2026',type:'Winter Frost Season insects',local:'frostspore-butterflies'}
 ];

@@ -1,8 +1,21 @@
 {
   "schemaVersion": 1,
   "generatedAt": "2026-12-06",
-  "count": 18,
+  "count": 19,
   "events": [
+    {
+      "slug": "whimsy-business-wave",
+      "localSlug": "whimsy-business-wave",
+      "name": "Whimsy Business Wave",
+      "status": "upcoming",
+      "type": "Fashionwave",
+      "startDate": "December 12, 2026",
+      "endDate": "January 30, 2027",
+      "dateLabel": "Prep: Dec 12–19 · Start: Dec 19, 2026 – Jan 30, 2027 (Server Time)",
+      "officialUrl": "https://store.steampowered.com/news/app/4025700/view/667257940512604217",
+      "officialImageUrl": "https://clan.fastly.steamstatic.com/images/45812445/a958ec3bd90e42b7f58e635ce26b8ee671c05860.jpg",
+      "officialVerified": true
+    },
     {
       "slug": "autumn-moon-treasury",
       "localSlug": "autumn-moon-treasury",

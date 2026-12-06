@@ -24,7 +24,9 @@ const profiles = {
     "period": "December 3, 7:00 AM – January 14, 2027, 5:59 AM (Server Time)",
     "summary": "Use Exhibition Passes to draw the Winter Picking (Bell Bearer) and Winter Picking (Bell Guardian) outfit sets in 3 color variations each. No duplicates; all items in a single exhibition are guaranteed within 10 draws.",
     "internalHref": "/events/whimsy-business-wave/#banners",
-    "officialUrl": "https://store.steampowered.com/news/app/4025700/view/667257940512604217"
+    "officialUrl": "https://store.steampowered.com/news/app/4025700/view/667257940512604217",
+    "artwork": "winter-2026",
+    "imageAlt": "Heartopia winter exhibition artwork for Winter Picking"
   },
   "lost-city": {
     "hubOnly": true,
@@ -32,7 +34,8 @@ const profiles = {
     "period": "December 3, 7:00 AM – January 14, 2027, 5:59 AM (Server Time)",
     "summary": "Spend Moonlight Crystals to draw the Lost City (Off-Road) and Lost City (Trek) outfit sets in 3 color variations each. No duplicates per box; all items are guaranteed within 12 draws.",
     "internalHref": "/events/whimsy-business-wave/#banners",
-    "officialUrl": "https://store.steampowered.com/news/app/4025700/view/667257940512604217"
+    "officialUrl": "https://store.steampowered.com/news/app/4025700/view/667257940512604217",
+    "imageAlt": "Official Heartopia event banner artwork for Moonlight Treasure Box: Lost City"
   },
   "heartfelt-reunion": {
     "hubOnly": true,
@@ -40,21 +43,24 @@ const profiles = {
     "period": "14-day return event (Added December 2, 2026)",
     "summary": "For D.G. Members Lv.7+ who completed 'The Answer Lies Within' and have been away for 42+ consecutive days. Includes 5-day login rewards (Moonlight Crystals, Wishing Stars) and Back to Routine daily quests for Gold, Order Tickets, and Vibrant Bouquet.",
     "internalHref": "/events/whimsy-business-wave/#return-event",
-    "officialUrl": "https://store.steampowered.com/news/app/4025700/view/667257940512604217"
+    "officialUrl": "https://store.steampowered.com/news/app/4025700/view/667257940512604217",
+    "imageAlt": "Official Heartopia town artwork for Heartfelt Reunion return event"
   },
   "my-little-pony-phase-2": {
     "hubOnly": true,
     "type": "Collaboration",
     "period": "November 21 – December 28, 5:59 AM (Exchange until Jan 4, 2027)",
     "summary": "The second My Little Pony collaboration is live with returning and phase-2 themed content. Confirm exact reward availability and exchange deadlines in the live event panel.",
-    "officialUrl": "https://steamcommunity.com/app/4025700/allnews/"
+    "officialUrl": "https://steamcommunity.com/app/4025700/allnews/",
+    "imageAlt": "Official Heartopia x My Little Pony Phase 2 collaboration artwork"
   },
   "cream-waltz": {
     "hubOnly": true,
     "type": "Gilded Acorn Exhibition",
     "period": "October 31, 7:00 AM – January 2, 2027, 5:59 AM (Server Time)",
     "summary": "Use Exhibition Passes for draws. Check the exhibition collection and souvenir exchange before choosing a reward.",
-    "officialUrl": "https://steamcommunity.com/app/4025700/allnews/"
+    "officialUrl": "https://steamcommunity.com/app/4025700/allnews/",
+    "imageAlt": "Official Gilded Acorn Exhibition Cream Waltz artwork"
   },
 
   'party-festival-september-2026': {
@@ -285,7 +291,7 @@ function card(event, compact = false) {
   const media = image
     ? `<div class="aspect-[16/9] overflow-hidden bg-[#edf4f4]"><img src="${image}" alt="${esc(profile.imageAlt || `${event.name} event artwork`)}" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.025]" style="object-position:${esc(profile.imagePosition || 'center')}" loading="lazy"></div>`
     : `<div class="flex aspect-[16/9] items-end bg-[#edf4f4] p-5"><span class="text-xs font-black uppercase text-[#735f4d]">Artwork not available</span></div>`;
-  const leadingMedia = profile.hubOnly ? '' : media;
+  const leadingMedia = profile.hubOnly && !image ? '' : media;
   const content = `${leadingMedia}<div class="flex flex-1 flex-col ${compact ? 'p-4' : 'p-5'}"><div class="flex flex-wrap items-center gap-2"><span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${classes(event.status)}">${label(event.status)}</span><span class="text-xs font-bold uppercase text-[#8b7355]">${esc(type)}</span></div><h3 class="mt-3 ${compact ? 'text-lg' : 'text-xl'} font-bold leading-snug">${esc(event.name)}</h3><p class="mt-2 text-sm font-semibold text-[#735f4d]">${esc(period(event))}</p><p class="mt-3 flex-1 text-sm leading-6 text-[#735f4d]">${esc(summary)}</p>`;
   if (profile.hubOnly) {
     if (profile.internalHref) {
