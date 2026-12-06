@@ -97,21 +97,6 @@
       "verification": "Confirmed by 2 independent current sources",
       "note": "Submitted via promo stream report and confirmed across 3 independent sources.",
       "needsCheck": false
-    },
-    {
-      "code": "k9n3m5q1a7r4",
-      "reward": "Free rewards",
-      "expires": "No posted expiry",
-      "status": "new",
-      "firstSeen": "2026-12-06",
-      "lastSeen": "2026-12-06",
-      "sourceCount": 2,
-      "sources": [
-        "https://www.heartodex.com/en/codes/",
-        "https://heartopiaguide.com/codes/"
-      ],
-      "verification": "Confirmed by 2 independent current sources",
-      "note": "Automatically published after the code quality gate passed."
     }
   ],
   "expired": [
@@ -1668,6 +1653,21 @@
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
     },
     {
+      "code": "k9n3m5q1a7r4",
+      "reward": "Unknown",
+      "firstSeen": "2026-12-06",
+      "lastSeen": "2026-12-06",
+      "status": "awaiting_cross_check",
+      "sourceCount": 0,
+      "sources": [
+        "https://www.heartodex.com/en/codes/",
+        "https://heartopiaguide.com/codes/"
+      ],
+      "contexts": [],
+      "reason": "insufficient_independent_evidence",
+      "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
+    },
+    {
       "code": "VIP111",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
@@ -1786,7 +1786,7 @@
     }
   ],
   "automation": {
-    "lastRun": "2026-12-06T09:15:53.681Z",
+    "lastRun": "2026-12-06T16:23:29.851Z",
     "successfulIndependentSources": 6,
     "policy": "Official announcement, or two independent current-source confirmations; conflicting candidates are withheld."
   }
