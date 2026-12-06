@@ -118,7 +118,8 @@ for (const [key, locale] of Object.entries(locales)) {
   write(`${key}/events/index.html`, eventIndex(locale));
   for (const event of current) {
     const route = event.localSlug || event.slug;
-    if (!(['ja', 'zh-tw'].includes(key) && route === 'call-of-whales')) write(`${key}/events/${route}/index.html`, eventDetail(locale, event));
+    const isCustomLocalized = (['ja', 'zh-tw'].includes(key) && route === 'call-of-whales') || route === 'whimsy-business-wave';
+    if (!isCustomLocalized) write(`${key}/events/${route}/index.html`, eventDetail(locale, event));
   }
 }
 for (const key of ['id', 'pt-br']) {

@@ -11,18 +11,42 @@ const aliases = {
 };
 
 const profiles = {
+  "whimsy-business-wave": {
+    "type": "Fashionwave",
+    "period": "Prep: Dec 12, 6:00 AM – Dec 19, 5:59 AM · Start: Dec 19, 6:00 AM – Jan 30, 2027, 5:59 AM (Server Time)",
+    "summary": "A new Fashionwave season featuring Whimsy Resort, created by the Gilded Acorn Merchant Guild and School of Psionic Tech. Includes the Dec 12–19 Prep Phase, Dec 19–Jan 30 Start Phase, and the December 2 update highlights (Winter Picking, Lost City, Heartfelt Reunion, and Accordion).",
+    "officialUrl": "https://store.steampowered.com/news/app/4025700/view/667257940512604217",
+    "imageAlt": "Official Heartopia December 2 Maintenance and Whimsy Business Wave announcement artwork"
+  },
+  "winter-picking": {
+    "hubOnly": true,
+    "type": "Gilded Acorn Exhibition",
+    "period": "December 3, 7:00 AM – January 14, 2027, 5:59 AM (Server Time)",
+    "summary": "Use Exhibition Passes to draw the Winter Picking (Bell Bearer) and Winter Picking (Bell Guardian) outfit sets in 3 color variations each. No duplicates; all items in a single exhibition are guaranteed within 10 draws.",
+    "internalHref": "/events/whimsy-business-wave/#banners",
+    "officialUrl": "https://store.steampowered.com/news/app/4025700/view/667257940512604217"
+  },
+  "lost-city": {
+    "hubOnly": true,
+    "type": "Moonlight Treasure Box",
+    "period": "December 3, 7:00 AM – January 14, 2027, 5:59 AM (Server Time)",
+    "summary": "Spend Moonlight Crystals to draw the Lost City (Off-Road) and Lost City (Trek) outfit sets in 3 color variations each. No duplicates per box; all items are guaranteed within 12 draws.",
+    "internalHref": "/events/whimsy-business-wave/#banners",
+    "officialUrl": "https://store.steampowered.com/news/app/4025700/view/667257940512604217"
+  },
+  "heartfelt-reunion": {
+    "hubOnly": true,
+    "type": "Return event",
+    "period": "14-day return event (Added December 2, 2026)",
+    "summary": "For D.G. Members Lv.7+ who completed 'The Answer Lies Within' and have been away for 42+ consecutive days. Includes 5-day login rewards (Moonlight Crystals, Wishing Stars) and Back to Routine daily quests for Gold, Order Tickets, and Vibrant Bouquet.",
+    "internalHref": "/events/whimsy-business-wave/#return-event",
+    "officialUrl": "https://store.steampowered.com/news/app/4025700/view/667257940512604217"
+  },
   "my-little-pony-phase-2": {
     "hubOnly": true,
-    "type": "Collaboration preview",
-    "period": "Starts November 21, 2026",
-    "summary": "The second My Little Pony collaboration is announced. Confirm opening time and reward availability in the live event panel.",
-    "officialUrl": "https://steamcommunity.com/app/4025700/allnews/"
-  },
-  "halloween-2026": {
-    "hubOnly": true,
-    "type": "Limited events",
-    "period": "October 30, 6:00 AM – November 16, 5:59 AM (Server Time)",
-    "summary": "Claim the free Grimkin Pumpkin Candy Jar in the Event Store and place it to trade candy. Earn candy through event quests and listed activities, then exchange it for rewards. The Exchange Store stays open until November 23, 5:59 AM server time.",
+    "type": "Collaboration",
+    "period": "November 21 – December 28, 5:59 AM (Exchange until Jan 4, 2027)",
+    "summary": "The second My Little Pony collaboration is live with returning and phase-2 themed content. Confirm exact reward availability and exchange deadlines in the live event panel.",
     "officialUrl": "https://steamcommunity.com/app/4025700/allnews/"
   },
   "cream-waltz": {
@@ -264,6 +288,9 @@ function card(event, compact = false) {
   const leadingMedia = profile.hubOnly ? '' : media;
   const content = `${leadingMedia}<div class="flex flex-1 flex-col ${compact ? 'p-4' : 'p-5'}"><div class="flex flex-wrap items-center gap-2"><span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${classes(event.status)}">${label(event.status)}</span><span class="text-xs font-bold uppercase text-[#8b7355]">${esc(type)}</span></div><h3 class="mt-3 ${compact ? 'text-lg' : 'text-xl'} font-bold leading-snug">${esc(event.name)}</h3><p class="mt-2 text-sm font-semibold text-[#735f4d]">${esc(period(event))}</p><p class="mt-3 flex-1 text-sm leading-6 text-[#735f4d]">${esc(summary)}</p>`;
   if (profile.hubOnly) {
+    if (profile.internalHref) {
+      return `<article class="card flex h-full flex-col overflow-hidden">${content}<a class="mt-5 inline-flex w-fit items-center gap-2 rounded-lg bg-cozy-bark px-3.5 py-2 text-sm font-bold text-white transition-colors hover:bg-cozy-coral" href="${esc(profile.internalHref)}">Read guide <span aria-hidden="true">&rarr;</span></a></div></article>`;
+    }
     const source = profile.officialUrl ? `<a class="mt-5 inline-flex w-fit items-center gap-1 font-bold text-cozy-bark underline hover:text-cozy-coral" href="${esc(profile.officialUrl)}" target="_blank" rel="noopener noreferrer nofollow">Official announcement <span aria-hidden="true">↗</span><span class="sr-only"> (external link)</span></a>` : '';
     return `<article class="card flex h-full flex-col overflow-hidden">${content}${source}</div></article>`;
   }
