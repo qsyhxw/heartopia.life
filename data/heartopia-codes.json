@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-05",
+  "lastChecked": "2026-12-06",
   "sources": [
     "https://tryhardguides.com/heartopia-codes/",
     "https://heartopia-plus.com/giftcode/",
@@ -19,7 +19,7 @@
       "expires": "No posted expiry",
       "status": "new",
       "firstSeen": "2026-11-19",
-      "lastSeen": "2026-12-05",
+      "lastSeen": "2026-12-06",
       "sourceCount": 2,
       "sources": [
         "https://heartopia-plus.com/giftcode/",
@@ -36,7 +36,7 @@
       "expires": "No posted expiry",
       "status": "new",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-05",
+      "lastSeen": "2026-12-06",
       "sourceCount": 2,
       "sources": [
         "https://heartopia-plus.com/giftcode/",
@@ -52,7 +52,7 @@
       "expires": "No posted expiry",
       "status": "new",
       "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
+      "lastSeen": "2026-12-06",
       "sourceCount": 3,
       "sources": [
         "https://heartopia-plus.com/giftcode/",
@@ -60,7 +60,8 @@
         "https://hatopedia.com/"
       ],
       "verification": "Confirmed by 2 independent current sources",
-      "note": "Automatically published after the code quality gate passed."
+      "note": "Automatically published after the code quality gate passed.",
+      "needsCheck": false
     },
     {
       "code": "MANAGE1205",
@@ -68,12 +69,46 @@
       "expires": "No posted expiry",
       "status": "new",
       "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
+      "lastSeen": "2026-12-06",
       "sourceCount": 3,
       "sources": [
         "https://heartopia-plus.com/giftcode/",
         "https://heartopia-life.me/wiki/codes",
         "https://hatopedia.com/"
+      ],
+      "verification": "Confirmed by 2 independent current sources",
+      "note": "Automatically published after the code quality gate passed.",
+      "needsCheck": false
+    },
+    {
+      "code": "HATOWINTER",
+      "reward": "100 Moonlight Crystals",
+      "expires": "2027-01-03 21:59 UTC",
+      "expiresAt": "2027-01-03T21:59:00.000Z",
+      "status": "new",
+      "firstSeen": "2026-12-06",
+      "lastSeen": "2026-12-06",
+      "sourceCount": 3,
+      "sources": [
+        "https://heartopia-plus.com/giftcode/",
+        "https://heartopia-life.me/wiki/codes",
+        "https://hatopedia.com/"
+      ],
+      "verification": "Confirmed by 2 independent current sources",
+      "note": "Submitted via promo stream report and confirmed across 3 independent sources.",
+      "needsCheck": false
+    },
+    {
+      "code": "k9n3m5q1a7r4",
+      "reward": "Free rewards",
+      "expires": "No posted expiry",
+      "status": "new",
+      "firstSeen": "2026-12-06",
+      "lastSeen": "2026-12-06",
+      "sourceCount": 2,
+      "sources": [
+        "https://www.heartodex.com/en/codes/",
+        "https://heartopiaguide.com/codes/"
       ],
       "verification": "Confirmed by 2 independent current sources",
       "note": "Automatically published after the code quality gate passed."
@@ -1496,7 +1531,7 @@
       "contexts": [
         "a5n7k2q8r4m1"
       ],
-      "lastSeen": "2026-12-05",
+      "lastSeen": "2026-12-06",
       "sourceCount": 1,
       "reason": "insufficient_independent_evidence"
     },
@@ -1511,7 +1546,7 @@
       "contexts": [
         "GRATEFUL11"
       ],
-      "lastSeen": "2026-12-05",
+      "lastSeen": "2026-12-06",
       "sourceCount": 1,
       "reason": "insufficient_independent_evidence"
     },
@@ -1526,7 +1561,7 @@
       "contexts": [
         "Copyright © 2026 網雲科技(統一編號 82351448)|宜蘭縣冬山鄉柯林村境安一路156巷7號四樓|官方 LINE @stone1126"
       ],
-      "lastSeen": "2026-12-05",
+      "lastSeen": "2026-12-06",
       "sourceCount": 0,
       "reason": "insufficient_independent_evidence"
     },
@@ -1534,14 +1569,16 @@
       "code": "r6q1m9a3n7k5",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-05",
+      "lastSeen": "2026-12-06",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
         "https://heartopia-life.me/wiki/codes",
         "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
       ],
-      "contexts": [],
+      "contexts": [
+        "r6q1m9a3n7k5"
+      ],
       "reason": "insufficient_independent_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
     },
@@ -1549,14 +1586,16 @@
       "code": "m3r9k6a4q2n7",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-05",
+      "lastSeen": "2026-12-06",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
         "https://heartopia-life.me/wiki/codes",
         "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
       ],
-      "contexts": [],
+      "contexts": [
+        "m3r9k6a4q2n7"
+      ],
       "reason": "insufficient_independent_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
     },
@@ -1564,14 +1603,16 @@
       "code": "q8a2n7m5r3k9",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-05",
+      "lastSeen": "2026-12-06",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
         "https://heartopia-life.me/wiki/codes",
         "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
       ],
-      "contexts": [],
+      "contexts": [
+        "q8a2n7m5r3k9"
+      ],
       "reason": "insufficient_independent_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
     },
@@ -1579,14 +1620,16 @@
       "code": "n1q6m4r9k8a2",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-05",
+      "lastSeen": "2026-12-06",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
         "https://heartopia-life.me/wiki/codes",
         "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
       ],
-      "contexts": [],
+      "contexts": [
+        "n1q6m4r9k8a2"
+      ],
       "reason": "insufficient_independent_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
     },
@@ -1594,14 +1637,16 @@
       "code": "p7k5a3n9r2m8",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-05",
+      "lastSeen": "2026-12-06",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
         "https://heartopia-life.me/wiki/codes",
         "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
       ],
-      "contexts": [],
+      "contexts": [
+        "p7k5a3n9r2m8"
+      ],
       "reason": "insufficient_independent_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
     },
@@ -1609,32 +1654,16 @@
       "code": "a4m8r2k7n6q5",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-05",
+      "lastSeen": "2026-12-06",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
         "https://heartopia-life.me/wiki/codes",
         "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
       ],
-      "contexts": [],
-      "reason": "insufficient_independent_evidence",
-      "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
-    },
-    {
-      "code": "k9n3m5q1a7r4",
-      "reward": "Unknown",
-      "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-05",
-      "status": "awaiting_cross_check",
-      "sourceCount": 0,
-      "sources": [
-        "https://heartopia-life.me/wiki/codes",
-        "https://www.heartodex.com/en/codes/",
-        "https://heartopiaguide.com/codes/",
-        "https://myheartopiaguide.com/codes/",
-        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
+      "contexts": [
+        "a4m8r2k7n6q5"
       ],
-      "contexts": [],
       "reason": "insufficient_independent_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
     },
@@ -1757,7 +1786,7 @@
     }
   ],
   "automation": {
-    "lastRun": "2026-12-05T16:23:18.232Z",
+    "lastRun": "2026-12-06T09:15:53.681Z",
     "successfulIndependentSources": 6,
     "policy": "Official announcement, or two independent current-source confirmations; conflicting candidates are withheld."
   }
