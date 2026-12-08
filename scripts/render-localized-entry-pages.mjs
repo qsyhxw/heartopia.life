@@ -115,16 +115,13 @@ function injectAlternates(relative, route, localeKeys = Object.keys(locales)) {
 }
 
 for (const [key, locale] of Object.entries(locales)) {
-  write(`${key}/events/index.html`, eventIndex(locale));
+  // Full localized events hubs (/{locale}/events/index.html) and id/pt-br download/safety pages
+  // are owned by scripts/render-localized-content-pages.mjs to avoid overwriting them with thin shells.
   for (const event of current) {
     const route = event.localSlug || event.slug;
     const isCustomLocalized = (['ja', 'zh-tw'].includes(key) && route === 'call-of-whales') || route === 'whimsy-business-wave';
     if (!isCustomLocalized) write(`${key}/events/${route}/index.html`, eventDetail(locale, event));
   }
-}
-for (const key of ['id', 'pt-br']) {
-  write(`${key}/download/index.html`, downloadPage(locales[key]));
-  write(`${key}/faq/safety/index.html`, safetyPage(locales[key]));
 }
 
 injectAlternates('events/index.html', 'events/');

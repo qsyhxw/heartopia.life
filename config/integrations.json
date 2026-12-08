@@ -205,7 +205,7 @@
         },
         {
           "attributes": "",
-          "sha256": "5203ebedbfd3f03874619188c1d09ad90117ff2ed5125ddb34f1b2072781165b"
+          "sha256": "97d037d0eda549b0b40aca499916c3ba18a2fde7e1da8e35ac3218bb0e19a3db"
         }
       ],
       "containers": []
@@ -11757,7 +11757,7 @@
         },
         {
           "attributes": "",
-          "sha256": "8b9039c393d1723052859ba9a62f10c78a534cca25cb6a3f832073f6cdd7f61b"
+          "sha256": "1502d87cf17ec47a33da82ee7266721d93035869231d0f1fa97188f5735d00e7"
         },
         {
           "attributes": "src=\"/assets/js/fish-tracker.js?v=9ff9bb6f94b2\"",
@@ -11891,7 +11891,7 @@
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "attributes": "src=\"/assets/js/progress-catalog.js?v=c9a0ab584ec2\"",
+          "attributes": "src=\"/assets/js/progress-catalog.js?v=d37d66c3b05d\"",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -13862,6 +13862,146 @@
         "heartopia_in_content",
         "heartopia_in_content_2"
       ]
+    },
+    "events/whimsy-business-wave/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "fec07f9c76fe6f078928cf5bdf6fe65a2962c56775520da8f1ffaf337d0679cf"
+        },
+        {
+          "attributes": "",
+          "sha256": "431c71220d8d7c9687cff02fdfdffc4a1a3e70c7be6c51f209403dcd08953451"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "id/events/whimsy-business-wave/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "8da00368cc5a770ecf75bbbdae90271b23d3ec50b17a0aee50c3ba659a66a051"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        }
+      ],
+      "containers": []
+    },
+    "ja/events/whimsy-business-wave/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "8da00368cc5a770ecf75bbbdae90271b23d3ec50b17a0aee50c3ba659a66a051"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        }
+      ],
+      "containers": []
+    },
+    "pt-br/events/whimsy-business-wave/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "8da00368cc5a770ecf75bbbdae90271b23d3ec50b17a0aee50c3ba659a66a051"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        }
+      ],
+      "containers": []
+    },
+    "zh-tw/events/whimsy-business-wave/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "8da00368cc5a770ecf75bbbdae90271b23d3ec50b17a0aee50c3ba659a66a051"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        }
+      ],
+      "containers": []
     }
   }
 }

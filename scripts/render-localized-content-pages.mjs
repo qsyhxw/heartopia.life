@@ -218,7 +218,9 @@ function eventIndex(l) {
   const activeCards = current.map((event) => {
     const eventSummary = route(event) === 'sanrio-characters-collaboration'
       ? (l.sanrio?.intro || sanrioRegional[l.lang === 'ja' ? 'ja' : 'zh-tw'].intro)
-      : (l.whale?.intro || l.currentIntro);
+      : route(event) === 'call-of-whales'
+        ? (l.whale?.intro || l.currentIntro)
+        : (event.summary || l.currentIntro);
     return `<a class="surface event-card group flex h-full flex-col overflow-hidden" href="${l.prefix}/events/${route(event)}/"><div class="aspect-[16/9] overflow-hidden bg-slate-100"><img src="${imageFor(event)}" alt="${esc(event.name)}" class="h-full w-full object-cover transition group-hover:scale-[1.025]" loading="lazy"></div><div class="flex flex-1 flex-col p-5"><div class="flex flex-wrap items-center gap-2"><span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">${l.active}</span><span class="text-xs font-bold uppercase text-cozy-wood">${esc(event.type || 'Event')}</span></div><h3 class="mt-3 text-xl font-bold">${esc(event.name)}</h3><p class="mt-2 text-sm font-semibold text-cozy-wood">${esc(period(event))}</p><p class="mt-3 flex-1 text-sm leading-6 text-cozy-wood">${esc(eventSummary)}</p><span class="mt-5 w-fit rounded bg-cozy-bark px-4 py-2 text-sm font-bold text-white">${l.view} →</span></div></a>`;
   }).join('');
   const archives = archived.map((event) => `<a class="surface event-card overflow-hidden" href="/events/${route(event)}/"><img src="${imageFor(event)}" alt="${esc(event.name)}" class="aspect-[16/9] w-full object-cover" loading="lazy"><div class="p-4"><span class="text-xs font-bold uppercase text-stone-600">${l.past}</span><h3 class="mt-2 text-lg font-bold">${esc(event.name)}</h3><p class="mt-2 text-sm text-cozy-wood">${esc(period(event))}</p></div></a>`).join('');

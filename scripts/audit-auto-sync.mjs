@@ -188,7 +188,7 @@ for (const step of [
   'Sync Crop details and planning pages',
   'Sync Achievement details and progress'
 ]) {
-  const guardedStep = new RegExp(`- name: ${step}\\n\\s+if: env\\.HEARTODEX_DIRECT_BLOCKED != '1'`);
+  const guardedStep = new RegExp(`- name: ${step}\\r?\\n\\s+if: env\\.HEARTODEX_DIRECT_BLOCKED != '1'`);
   check(guardedStep.test(collectionWorkflow), `Collection workflow: ${step} is not guarded by the direct-source circuit breaker`);
 }
 for (const file of ['.github/workflows/sync-heartopia-fish-pages.yml', '.github/workflows/sync-heartopia-insects.yml']) {
