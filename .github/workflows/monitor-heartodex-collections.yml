@@ -135,6 +135,7 @@ jobs:
             exit 0
           fi
           git commit -m "chore: auto-sync Heartopia reference data"
+          git checkout -- .
           git pull --rebase origin main
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
