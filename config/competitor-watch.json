@@ -1,0 +1,23 @@
+{
+  "site": "heartopia.life",
+  "label": "competitor-watch",
+  "own_sitemap": "https://heartopia.life/sitemap.xml",
+  "max_urls_per_site": 4000,
+  "competitors": [
+    {
+      "name": "hatopedia.com",
+      "sitemap": "https://hatopedia.com/sitemap.xml",
+      "include": "^https?://(www\\.)?hatopedia\\.com/.+"
+    },
+    {
+      "name": "heartopia-plus.com",
+      "sitemap": "https://heartopia-plus.com/sitemap.xml",
+      "include": "^https?://(www\\.)?heartopia-plus\\.com/.+"
+    },
+    {
+      "name": "heartopiaguide.com",
+      "sitemap": "https://heartopiaguide.com/sitemap.xml",
+      "include": "^https?://(www\\.)?heartopiaguide\\.com/.+"
+    }
+  ]
+}

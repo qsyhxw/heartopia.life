@@ -1,0 +1,32 @@
+{
+  "site": "heartopia.life",
+  "label": "auto-sentinel",
+  "sources": [
+    {
+      "id": "loftia-steam-news",
+      "name": "Loftia Steam 官方公告 (AppID 2320980)",
+      "type": "steam_news",
+      "appid": 2320980,
+      "count": 10,
+      "affected": [
+        "/loftia/ (Loftia 专区首页)",
+        "/loftia/fishing/ (钓鱼点位与鱼类)",
+        "/loftia/materials/ (材料获取)",
+        "/loftia/ (其余 7 篇攻略页，按公告内容复核)"
+      ]
+    },
+    {
+      "id": "dreadmoor-steam-news",
+      "name": "DREADMOOR Steam 官方公告 (AppID 3629430)",
+      "type": "steam_news",
+      "appid": 3629430,
+      "count": 10,
+      "affected": [
+        "/dreadmoor/ (DREADMOOR 专区首页)",
+        "/dreadmoor/bloodgill/ (Bloodgill 钓法与任务)",
+        "/dreadmoor/map/ (地图与航行)",
+        "/dreadmoor/platforms/ (平台与配置)"
+      ]
+    }
+  ]
+}
