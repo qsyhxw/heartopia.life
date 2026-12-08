@@ -1,14 +1,14 @@
 [
   {
     "file": "guides/index.html",
-    "html": "<section class=\"max-w-6xl mx-auto px-4 py-6\"><h2 class=\"text-2xl font-bold\">Recent task guides</h2><p class=\"my-4\"><a class=\"underline\" href=\"/guides/updates/\">November update preparation</a> · <a class=\"underline\" href=\"/guides/trekking-pole/\">Trekking Pole gossip</a> · <a class=\"underline\" href=\"/guides/shops/\">Find a shop</a> · <a class=\"underline\" href=\"/faq/player-count/\">Player count and its scope</a></p></section><section class=\"max-w-6xl mx-auto px-4 py-5\"><h2 class=\"text-xl font-bold\">Language guides</h2><p><a href=\"/ja/\">日本語</a> · <a href=\"/zh-tw/\">繁體中文</a> · <a href=\"/ko/\">한국어</a></p></section>"
+    "html": "<section class=\"max-w-6xl mx-auto px-4 py-6\"><h2 class=\"text-2xl font-bold\">Recent task guides</h2><p class=\"my-4\"><a class=\"underline\" href=\"/guides/rainbow-weather/\">Rainbow weather exclusive fish, insects &amp; birds</a> · <a class=\"underline\" href=\"/guides/updates/\">November update preparation</a> · <a class=\"underline\" href=\"/guides/trekking-pole/\">Trekking Pole gossip</a> · <a class=\"underline\" href=\"/guides/shops/\">Find a shop</a> · <a class=\"underline\" href=\"/faq/player-count/\">Player count and its scope</a></p></section><section class=\"max-w-6xl mx-auto px-4 py-5\"><h2 class=\"text-xl font-bold\">Language guides</h2><p><a href=\"/ja/\">日本語</a> · <a href=\"/zh-tw/\">繁體中文</a> · <a href=\"/ko/\">한국어</a></p></section>"
   },
   {
     "file": "ja/codes/index.html",
-    "html": "<aside class=\"max-w-6xl mx-auto px-4 py-5\"><p><a class=\"underline\" href=\"/ja/\">ハートピアの始め方と攻略入口</a> · <a class=\"underline\" href=\"/ja/faq/safety/\">アカウント・課金の安全確認</a></p></aside>"
+    "html": "<aside class=\"max-w-6xl mx-auto px-4 py-5\"><p><a class=\"underline\" href=\"/ja/\">ハートピアの始め方と攻略入口</a> · <a class=\"underline\" href=\"/ja/guides/rainbow-weather/\">虹の日攻略</a> · <a class=\"underline\" href=\"/ja/guides/snow-weather/\">雪の日攻略</a> · <a class=\"underline\" href=\"/ja/guides/building/\">建築ガイド</a> · <a class=\"underline\" href=\"/ja/faq/safety/\">アカウント・課金の安全確認</a></p></aside>"
   },
   {
     "file": "zh-tw/codes/index.html",
-    "html": "<aside class=\"max-w-6xl mx-auto px-4 py-5\"><p><a class=\"underline\" href=\"/zh-tw/\">繁中入門與攻略入口</a> · <a class=\"underline\" href=\"/zh-tw/events/my-little-pony-collaboration/\">彩虹小馬第二期聯動</a></p></aside>"
+    "html": "<aside class=\"max-w-6xl mx-auto px-4 py-5\"><p><a class=\"underline\" href=\"/zh-tw/\">繁中入門與攻略入口</a> · <a class=\"underline\" href=\"/zh-tw/guides/rainbow-weather/\">彩虹天攻略</a> · <a class=\"underline\" href=\"/zh-tw/guides/insects/\">繁中昆蟲圖鑑</a> · <a class=\"underline\" href=\"/zh-tw/events/my-little-pony-collaboration/\">彩虹小馬第二期聯動</a></p></aside>"
   }
 ]

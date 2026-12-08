@@ -790,7 +790,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/guides/meteor-shower/</loc>
-        <lastmod>2026-11-25</lastmod>
+        <lastmod>2026-12-08</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1456,7 +1456,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/ko/</loc>
-        <lastmod>2026-11-25</lastmod>
+        <lastmod>2026-12-08</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -1588,13 +1588,13 @@
     </url>
     <url>
         <loc>https://heartopia.life/id/codes/</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://heartopia.life/pt-br/codes/</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1982,17 +1982,17 @@
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
-<url><loc>https://heartopia.life/database/recipes/chocolate-sauce/</loc><lastmod>2026-11-25</lastmod></url>
-<url><loc>https://heartopia.life/guides/spider-lily/</loc><lastmod>2026-11-25</lastmod></url>
-<url><loc>https://heartopia.life/guides/games-like-heartopia/</loc><lastmod>2026-11-25</lastmod></url>
-<url><loc>https://heartopia.life/th/guides/house-ideas/</loc><lastmod>2026-11-25</lastmod></url>
-<url><loc>https://heartopia.life/guides/trekking-pole/</loc><lastmod>2026-11-25</lastmod></url>
-<url><loc>https://heartopia.life/guides/shops/</loc><lastmod>2026-11-25</lastmod></url>
-<url><loc>https://heartopia.life/faq/player-count/</loc><lastmod>2026-11-25</lastmod></url>
-<url><loc>https://heartopia.life/guides/updates/</loc><lastmod>2026-11-25</lastmod></url>
-<url><loc>https://heartopia.life/ja/</loc><lastmod>2026-11-25</lastmod></url>
-<url><loc>https://heartopia.life/zh-tw/</loc><lastmod>2026-11-25</lastmod></url>
-<url><loc>https://heartopia.life/zh-tw/events/my-little-pony-collaboration/</loc><lastmod>2026-11-25</lastmod></url>
+<url><loc>https://heartopia.life/database/recipes/chocolate-sauce/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://heartopia.life/guides/spider-lily/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://heartopia.life/guides/games-like-heartopia/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://heartopia.life/th/guides/house-ideas/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://heartopia.life/guides/trekking-pole/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://heartopia.life/guides/shops/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://heartopia.life/faq/player-count/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://heartopia.life/guides/updates/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://heartopia.life/ja/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://heartopia.life/zh-tw/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://heartopia.life/zh-tw/events/my-little-pony-collaboration/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://heartopia.life/dreadmoor/bloodgill/</loc><lastmod>2026-11-25</lastmod></url><url><loc>https://heartopia.life/dreadmoor/map/</loc><lastmod>2026-11-25</lastmod></url><url><loc>https://heartopia.life/dreadmoor/platforms/</loc><lastmod>2026-11-25</lastmod></url><url><loc>https://heartopia.life/dreadmoor/</loc><lastmod>2026-11-25</lastmod></url>
     <url>
         <loc>https://heartopia.life/events/whimsy-business-wave/</loc>
@@ -2021,6 +2021,72 @@
     <url>
         <loc>https://heartopia.life/zh-tw/events/whimsy-business-wave/</loc>
         <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/guides/rainbow-weather/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/ja/guides/birds/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/ja/guides/building/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/ja/guides/fishing/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/ja/guides/insects/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/ja/guides/pets/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/ja/guides/rainbow-weather/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/ja/guides/snow-weather/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/ko/database/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/zh-tw/guides/insects/</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/zh-tw/guides/rainbow-weather/</loc>
+        <lastmod>2026-12-08</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>

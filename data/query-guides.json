@@ -280,38 +280,62 @@
       [
         "start",
         "最初に進めること",
-        "<ol><li>ログイン方法と選んだ地域を控える。</li><li>案内クエストを進め、道具・バッグ・マップを開いてみる。</li><li>釣り、料理、園芸などから一つ選び、必要な素材を確認する。</li><li>素材が足りない場合は場所、時間、天気、趣味レベルを順に確認する。</li><li>家を大きく作り直す前に、今ある素材と設計を見直す。</li></ol><p>序盤の進行は新生活の案内を軸に整理しています。<a href=\"https://gamerch.com/heartopia/955579\">Gamerchの序盤ガイド ↗</a> · <a href=\"https://hatopedia.com/ja/guides/beginner/\">HatoPedia初心者ガイド ↗</a></p>"
+        "<ol><li>ログイン方法と選んだ地域を控える。</li><li>案内クエストを進め、道具・バッグ・マップを開いてみる。</li><li>釣り、料理、園芸、建築などから一つ選び、必要な素材を確認する。</li><li>素材や生き物が見つからない場合は場所、時間、天気、趣味レベルを順に確認する。</li><li>家を大きく作り直す前に、レベル8で解放される設計図（Blueprint）で保存しておく。</li></ol>"
       ],
       [
         "choose",
-        "困っていることから選ぶ",
-        "<ul><li>報酬を受け取りたい → <a href=\"/ja/codes/\">交換コードと入力方法</a></li><li>料理の材料を調べたい → <a href=\"/ja/database/recipes/\">日本語レシピ検索</a></li><li>課金前に必要量を知りたい → <a href=\"/ja/guides/gacha/\">ガチャの費用計算</a></li><li>支払い先を確認したい → <a href=\"/ja/guides/top-up/\">課金ルート</a></li><li>ダウンロードやアカウントが不安 → <a href=\"/ja/faq/safety/\">安全確認</a></li></ul><p>詳細な生物データは<a href=\"/database/\">英語の図鑑</a>、位置は<a href=\"/guides/map/\">英語の地図</a>で確認できます。英語の名前をゲーム内の対象と照合してから移動してください。</p>"
+        "目的別の日本語攻略ガイド",
+        "<ul><li>虹の日・限定生き物 → <a href=\"/ja/guides/rainbow-weather/\">虹の日（虹天気）攻略</a></li><li>雪の日・ドリス・冬季限定 → <a href=\"/ja/guides/snow-weather/\">雪の日攻略</a></li><li>家づくり・レイアウト・設計図 → <a href=\"/ja/guides/building/\">建築ガイド</a></li><li>魚・釣りスポット → <a href=\"/ja/guides/fishing/\">魚・釣りガイド（全124種）</a></li><li>虫・捕虫条件 → <a href=\"/ja/guides/insects/\">虫・捕虫ガイド（全106種）</a></li><li>鳥・バードウォッチング → <a href=\"/ja/guides/birds/\">鳥・観鳥ガイド（全115種）</a></li><li>猫・犬のお迎えと好物 → <a href=\"/ja/guides/pets/\">ペットガイド</a></li><li>交換コード・ギフトコード → <a href=\"/ja/codes/\">交換コード一覧と入力方法</a></li><li>料理レシピ検索 → <a href=\"/ja/database/recipes/\">日本語レシピ検索</a></li><li>ガチャ・課金・安全確認 → <a href=\"/ja/guides/gacha/\">ガチャ計算</a> · <a href=\"/ja/guides/top-up/\">課金ルート</a> · <a href=\"/ja/faq/safety/\">安全確認</a></li></ul><p>全件フィルター検索は<a href=\"/database/\">英語の統合図鑑</a>、NPCや資源の位置は<a href=\"/guides/map/\">英語のマップ</a>も併用できます。</p>"
       ],
       [
         "official",
-        "公式のゲーム名と入手先",
-        "<p>日本語のSteamでは「ハートピアスローライフ」、英語ではHeartopiaと表示されます。開発元と販売元のXD、ストア内のゲームページを照合して入手先を確認してください。<a href=\"https://store.steampowered.com/app/4025700/Heartopia/?l=japanese\">日本語Steamページ ↗</a></p><p>このページは序盤の手順と目的別の案内です。個別クエストや全アイテムの攻略は、それぞれのページで条件を確認してください。</p>"
+        "公式サイト・公式チャンネルの確認先",
+        "<p>日本語の公式表記は<strong>「ハートピアスローライフ」</strong>（英語名：Heartopia）、開発・販売元は <strong>XD</strong> です。ダウンロードや公式発表を確認する際は、以下の正規ルートを照合してください。</p><ul><li><a href=\"https://heartopia.xd.com/jp/\" target=\"_blank\" rel=\"noopener noreferrer\">ハートピアスローライフ公式サイト（XD） ↗</a></li><li><a href=\"https://store.steampowered.com/app/4025700/Heartopia/?l=japanese\" target=\"_blank\" rel=\"noopener noreferrer\">公式 Steam ストアページ（日本語） ↗</a></li></ul><p>iOS / Android 版をインストールする際も、開発元が XD Entertainment であることと公式サイト経由のリンクを確認してください。本サイト（Heartopia.Life）は非公式のファン攻略サイトです。</p>"
       ]
     ],
-    "related": "<a href=\"/ja/codes/\">コード</a> · <a href=\"/ja/faq/safety/\">安全確認</a> · <a href=\"/ko/\">한국어</a> · <a href=\"/zh-tw/\">繁體中文</a>",
+    "related": "<a href=\"/ja/codes/\">交換コード</a> · <a href=\"/ja/guides/rainbow-weather/\">虹の日</a> · <a href=\"/ja/guides/snow-weather/\">雪の日</a> · <a href=\"/ja/guides/building/\">建築</a> · <a href=\"/ko/\">한국어</a> · <a href=\"/zh-tw/\">繁體中文</a>",
     "image": "/assets/images/query-guides/heartopia-home.jpg",
     "width": 1920,
     "height": 1080,
     "alt": "Heartopiaの家と庭",
     "caption": "XDのSteam掲載ゲーム画像。",
-    "dateLabel": "2026年11月12日確認",
+    "dateLabel": "2026年12月8日確認",
     "localNav": [
       [
-        "コード",
+        "ホーム",
+        "/ja/"
+      ],
+      [
+        "交換コード",
         "/ja/codes/"
       ],
       [
-        "安全確認",
-        "/ja/faq/safety/"
+        "虹の日",
+        "/ja/guides/rainbow-weather/"
       ],
       [
-        "レシピ",
-        "/ja/database/recipes/"
+        "雪の日",
+        "/ja/guides/snow-weather/"
+      ],
+      [
+        "建築",
+        "/ja/guides/building/"
+      ],
+      [
+        "魚",
+        "/ja/guides/fishing/"
+      ],
+      [
+        "虫",
+        "/ja/guides/insects/"
+      ],
+      [
+        "鳥",
+        "/ja/guides/birds/"
+      ],
+      [
+        "ペット",
+        "/ja/guides/pets/"
       ]
     ],
     "home": "/ja/",
@@ -328,38 +352,50 @@
       [
         "start",
         "開始遊玩前先確認",
-        "<ol><li>從所在地區的官方網站或商店確認下載入口。</li><li>記下登入方式與伺服器，方便找回原有角色。</li><li>完成遊戲教學，再選一項喜歡的生活嗜好。</li><li>遇到收集需求時，同時查地點、天氣、時段與嗜好等級。</li></ol><p>繁中官方網站提供遊戲與下載資訊。<a href=\"https://town.starforce.tw/\">心動小鎮繁中官網 ↗</a></p>"
+        "<ol><li>從所在地區的官方網站或商店確認下載入口。</li><li>記下登入方式與伺服器，方便找回原有角色。</li><li>完成遊戲教學，再選一項喜歡的生活嗜好。</li><li>遇到收集需求時，同時查地點、天氣、時段與嗜好等級。</li></ol><p>繁中官方網站提供遊戲與下載資訊。<a href=\"https://town.starforce.tw/\" target=\"_blank\" rel=\"noopener noreferrer\">心動小鎮繁中官網 ↗</a></p>"
       ],
       [
         "tasks",
         "按目標找資料",
-        "<ul><li>領獎勵 → <a href=\"/zh-tw/codes/\">禮包碼與兌換方法</a></li><li>準備料理 → <a href=\"/zh-tw/database/recipes/\">繁中食譜</a></li><li>聯動活動 → <a href=\"/zh-tw/events/my-little-pony-collaboration/\">彩虹小馬第二期時間與準備</a></li><li>購買付費商品 → <a href=\"/zh-tw/guides/top-up/\">儲值管道核對</a></li></ul><p><a href=\"/guides/map/\">地圖</a>與<a href=\"/database/\">完整圖鑑</a>目前以英文為主，請先對照遊戲內名稱與條件。</p>"
+        "<ul><li>領獎勵 → <a href=\"/zh-tw/codes/\">禮包碼與兌換方法</a></li><li>彩虹天氣限定收集 → <a href=\"/zh-tw/guides/rainbow-weather/\">彩虹天攻略（限定魚／蟲／鳥／朵莉絲）</a></li><li>查昆蟲地點與天氣 → <a href=\"/zh-tw/guides/insects/\">繁中昆蟲圖鑑（全106種）</a></li><li>準備料理 → <a href=\"/zh-tw/database/recipes/\">繁中食譜</a></li><li>聯動活動 → <a href=\"/zh-tw/events/my-little-pony-collaboration/\">彩虹小馬第二期時間與準備</a></li><li>購買付費商品 → <a href=\"/zh-tw/guides/top-up/\">儲值管道核對</a></li></ul><p><a href=\"/guides/map/\">地圖</a>與<a href=\"/database/\">完整圖鑑</a>提供全量篩選功能，查詢時可搭配本區繁中對照表核對名稱與條件。</p>"
       ],
       [
         "region",
-        "簡繁名稱與地區入口",
-        "<p>「心动小镇」與「心動小鎮」是玩家查找這款遊戲時常用的名稱。中國大陸官網與繁中地區入口分別提供當地資訊。帳號、活動時區與禮包碼資格請以所玩版本為準。</p><p><a href=\"https://town.xd.cn/\">心动小镇中國大陸官網 ↗</a> · <a href=\"https://www.taptap.cn/app/45213\">TapTap中國大陸遊戲頁 ↗</a></p><p>查找官方入口時，先選遊玩地區，再檢查開發商與下載平台。這能減少把其他地區公告套用到自己帳號的情況。</p>"
+        "簡繁名稱、地區入口與玩家社群",
+        "<p>「心动小镇」與「心動小鎮」是玩家查找這款遊戲時常用的名稱。帳號、活動時區與禮包碼資格請以所玩版本為準。台灣與香港玩家常在巴哈姆特哈啦板或官方社群交流心得；查圖鑑與固定資料時可直接由本頁上方入口查詢，最新公告與活動時間仍以遊戲內與繁中官網為準。</p><p><a href=\"https://town.xd.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">心动小镇中國大陸官網 ↗</a></p>"
       ]
     ],
-    "related": "<a href=\"/zh-tw/codes/\">禮包碼</a> · <a href=\"/ja/\">日本語</a> · <a href=\"/ko/\">한국어</a>",
+    "related": "<a href=\"/zh-tw/codes/\">禮包碼</a> · <a href=\"/zh-tw/guides/rainbow-weather/\">彩虹天</a> · <a href=\"/zh-tw/guides/insects/\">蟲圖鑑</a> · <a href=\"/ja/\">日本語</a> · <a href=\"/ko/\">한국어</a>",
     "image": "/assets/images/query-guides/heartopia-home.jpg",
     "width": 1920,
     "height": 1080,
     "alt": "心動小鎮中的住宅、花園與泳池",
     "caption": "XD於Steam刊登的遊戲宣傳畫面。",
-    "dateLabel": "2026年11月12日確認",
+    "dateLabel": "2026年12月8日確認",
     "localNav": [
       [
-        "禮包碼",
+        "首頁",
+        "/zh-tw/"
+      ],
+      [
+        "兌換碼",
         "/zh-tw/codes/"
+      ],
+      [
+        "彩虹天",
+        "/zh-tw/guides/rainbow-weather/"
+      ],
+      [
+        "昆蟲圖鑑",
+        "/zh-tw/guides/insects/"
       ],
       [
         "食譜",
         "/zh-tw/database/recipes/"
       ],
       [
-        "彩虹小馬",
-        "/zh-tw/events/my-little-pony-collaboration/"
+        "儲值",
+        "/zh-tw/guides/top-up/"
       ]
     ],
     "home": "/zh-tw/",
@@ -413,5 +449,726 @@
     "home": "/zh-tw/",
     "brand": "心動小鎮玩家指南",
     "menu": "選單"
+  },
+  {
+    "route": "/guides/rainbow-weather/",
+    "lang": "en",
+    "title": "Heartopia Rainbow Weather Guide: Exclusive Fish, Insects, Birds & Doris",
+    "description": "Complete Heartopia rainbow weather checklist: 16 rainbow-only fish, 11 rainbow-only insects, 7 rainbow-only birds, and where to find Doris.",
+    "answer": "When Rainbow weather appears in Heartopia, prioritize <strong>Doris</strong> along the visible rainbow arc first, then clear the <strong>16 rainbow-exclusive fish</strong>, <strong>11 rainbow-exclusive insects</strong>, and <strong>7 rainbow-exclusive birds</strong> listed below before the weather window ends.",
+    "image": "/img/screenshot_03.jpg",
+    "width": 1920,
+    "height": 1080,
+    "alt": "Heartopia lakeside village and pier under clear skies",
+    "caption": "Heartopia waterfront and town area used for fishing, birdwatching, and weather-event routes.",
+    "dateLabel": "Updated December 8, 2026",
+    "sections": [
+      [
+        "priority",
+        "What to do first during Rainbow weather",
+        "<ol><li><strong>Check the in-game weather forecast</strong> via your watch/HUD before burning stamina so you know how long the rainbow window lasts.</li><li><strong>Visit Doris first:</strong> follow the visible rainbow in the Suburbs/world to locate Doris and check her weather-event stock (recipes, ingredients, emotes). Exact spawn spots vary by session, so open the in-game map to confirm her icon.</li><li><strong>Target Rainbow-only species before Rainy/Rainbow species:</strong> Rainy+Rainbow spawns can wait for normal rain, whereas pure Rainbow spawns only appear during this window.</li><li><strong>Match time-of-day windows:</strong> several high-level fish and insects only spawn at Dawn, Day, Dusk, or Night even during a rainbow.</li></ol>"
+      ],
+      [
+        "fish",
+        "All 16 Rainbow-only fish",
+        "<p>Data: Heartopia.Life fish database (124 total fish, updated 2026-12-06). Focus on Whale Sea, Old Sea, and Zephyr Sea if your Fishing level is 8+.</p><div class=\"table-wrap\"><table><thead><tr><th>Fish</th><th>Location</th><th>Hobby Lv</th><th>Time Window</th><th>Max Value (Gold)</th></tr></thead><tbody><tr><td>Chum Salmon</td><td>Tranquil River</td><td>Lv.6</td><td>Day, Dawn, Dusk, Night</td><td>1200</td></tr><tr><td>Huchen</td><td>Giantwood River</td><td>Lv.9</td><td>Day, Dusk, Night</td><td>3040</td></tr><tr><td>Large Pearl Mussel</td><td>Forest Lake</td><td>Lv.6</td><td>Day, Dawn, Dusk, Night</td><td>3040</td></tr><tr><td>Asian Arowana</td><td>Meadow Lake</td><td>Lv.11</td><td>Dawn, Dusk, Night</td><td>Check in game</td></tr><tr><td>Lionhead</td><td>Onsen Mountain Lake</td><td>Lv.11</td><td>Day, Dawn, Dusk, Night</td><td>Check in game</td></tr><tr><td>Angelfish</td><td>Suburban Lake</td><td>Lv.12</td><td>Dusk, Night</td><td>Check in game</td></tr><tr><td>Tub Gurnard</td><td>East Sea</td><td>Lv.6</td><td>Day, Dawn, Dusk, Night</td><td>3040</td></tr><tr><td>European Eel</td><td>Old Sea</td><td>Lv.7</td><td>Day, Dawn, Dusk</td><td>3040</td></tr><tr><td>King Crab</td><td>Whale Sea</td><td>Lv.8</td><td>Day, Dawn, Dusk</td><td>4280</td></tr><tr><td>Bluefin Tuna</td><td>Zephyr Sea</td><td>Lv.9</td><td>Day, Dawn</td><td>6800</td></tr><tr><td>Smooth Hammerhead</td><td>Old Sea</td><td>Lv.10</td><td>Dusk, Night</td><td>6800</td></tr><tr><td>Swordfish</td><td>Whale Sea</td><td>Lv.10</td><td>Day, Dawn</td><td>6800</td></tr><tr><td>Green Sea Turtle</td><td>Whale Sea</td><td>Lv.12</td><td>Day, Dusk</td><td>Check in game</td></tr><tr><td>Mahi-Mahi</td><td>Old Sea</td><td>Lv.12</td><td>Day, Dawn</td><td>Check in game</td></tr><tr><td>Golden King Crab</td><td>[EVENT] Sea Fishing</td><td>Lv.8</td><td>Day, Dawn, Dusk, Night</td><td>6800</td></tr><tr><td>Shortfin Mako Shark</td><td>[EVENT] Sea Fishing</td><td>Lv.10</td><td>Day, Dawn</td><td>6800</td></tr></tbody></table></div><p>Need rain-or-rainbow fish too? There are 13 additional species in the <a href=\"/database/fish/\">full fish database</a> and <a href=\"/guides/fishing-locations/\">fishing locations search</a>.</p>"
+      ],
+      [
+        "insects",
+        "All 11 Rainbow-only insects",
+        "<p>Data: Heartopia.Life insect database (106 total insects). Forest Island, Deer Tower, and Spirit-Oak Pine Forest hold the highest concentration of rainbow-only bugs.</p><div class=\"table-wrap\"><table><thead><tr><th>Insect</th><th>Location</th><th>Hobby Lv</th><th>Weather</th><th>Time Window</th></tr></thead><tbody><tr><td>Alpine Longhorn Beetle</td><td>Forest Island</td><td>Lv.5</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Crimson Marsh Glider</td><td>Onsen Mountain Lake</td><td>Lv.7</td><td>Rainbow</td><td>Day, Dusk, Night</td></tr><tr><td>Cerulean Carpenter</td><td>Fishing Village Square</td><td>Lv.9</td><td>Rainbow</td><td>Dusk, Night</td></tr><tr><td>Sunset Morpho</td><td>Deer Tower</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn</td></tr><tr><td>Morpho Helena</td><td>Amethyst Beach</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn</td></tr><tr><td>Atlas Beetle</td><td>Spirit-Oak Pine Forest</td><td>Lv.11</td><td>Rainbow</td><td>Day, Dusk, Night</td></tr><tr><td>Greater Asian Lady Beetle</td><td>Whale Mountain</td><td>Lv.11</td><td>Rainbow</td><td>Day, Dusk</td></tr><tr><td>Goliath Beetle</td><td>Deer Tower</td><td>Lv.12</td><td>Rainbow</td><td>Dusk, Night</td></tr><tr><td>Flamer Skimmer</td><td>Meadow Lake</td><td>Lv.12</td><td>Rainbow</td><td>Day, Dawn</td></tr><tr><td>Scarce Morpho</td><td>Crater Lake</td><td>Lv.13</td><td>Rainbow</td><td>Day, Dusk</td></tr><tr><td>Glasswing Butterfly</td><td>Whale Mountain</td><td>Lv.14</td><td>Rainbow</td><td>Day, Dusk</td></tr></tbody></table></div><p>Browse all spawns and filter by area in the <a href=\"/database/insects/\">insect database</a>.</p>"
+      ],
+      [
+        "birds",
+        "All 7 Rainbow-only birds",
+        "<p>Data: Heartopia.Life bird database (115 total birds). All 7 rainbow-only birds spawn across all times of day while Rainbow weather is active.</p><div class=\"table-wrap\"><table><thead><tr><th>Bird</th><th>Location</th><th>Hobby Lv</th><th>Weather</th><th>Time Window</th></tr></thead><tbody><tr><td>Tern</td><td>East Sea, Seaside</td><td>Lv.7</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>American Flamingo</td><td>Amethyst Beach</td><td>Lv.9</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Paradise Tanager</td><td>Suburbs</td><td>Lv.9</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Azores Bullfinch</td><td>Lighthouse</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Verditer Flycatcher</td><td>Forest Jump Puzzle</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Baikal Teal</td><td>Onsen Mountain Lake</td><td>Lv.11</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Red-Browed Finch</td><td>Crater Lake</td><td>Lv.12</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr></tbody></table></div><p>Check photography tips and full area routes in the <a href=\"/database/birds/\">bird database</a> and <a href=\"/guides/bird-locations/\">bird locations guide</a>.</p>"
+      ],
+      [
+        "doris",
+        "Doris rainbow shop and route tips",
+        "<p>Doris appears during special weather conditions including rain, snow, rainbow, and meteor showers. During a rainbow, follow the arc toward the suburbs and check the map icon to avoid searching blind. If you are looking for past Rainbow-themed seasonal archives, see <a href=\"/events/rainbow-verse/\">Rainbow Verse</a>; for Doris's full weather spawn breakdown, check the <a href=\"/npcs/doris/\">Doris NPC guide</a>.</p>"
+      ]
+    ],
+    "related": "<a href=\"/npcs/doris/\">Doris weather locations</a> · <a href=\"/database/fish/\">Fish database</a> · <a href=\"/database/insects/\">Insect database</a> · <a href=\"/database/birds/\">Bird database</a> · <a href=\"/ja/guides/rainbow-weather/\">日本語版</a> · <a href=\"/zh-tw/guides/rainbow-weather/\">繁體中文版</a>"
+  },
+  {
+    "route": "/ja/guides/rainbow-weather/",
+    "lang": "ja",
+    "title": "ハートピア 虹の日（虹天気）攻略：限定魚・虫・鳥とドリスの場所",
+    "description": "ハートピアスローライフの虹の日（虹天気）にやるべきことを一覧化。虹限定の魚16種・虫11種・鳥7種の出現場所と時間帯、ドリスの探し方をまとめました。",
+    "answer": "虹の日（虹天気）が発生したら、まず<strong>虹のふもと付近でドリス</strong>を探して限定アイテムを確認し、その後で<strong>虹限定の魚16種・虫11種・鳥7種</strong>を優先して回収しましょう。",
+    "image": "/img/screenshot_03.jpg",
+    "width": 1920,
+    "height": 1080,
+    "alt": "ハートピアの海辺の村と桟橋の風景",
+    "caption": "釣り・バードウォッチング・天候イベントの巡回拠点となる海辺エリア。",
+    "dateLabel": "2026年12月8日更新",
+    "home": "/ja/",
+    "brand": "ハートピア攻略ガイド",
+    "menu": "メニュー",
+    "localNav": [
+      [
+        "ホーム",
+        "/ja/"
+      ],
+      [
+        "交換コード",
+        "/ja/codes/"
+      ],
+      [
+        "虹の日",
+        "/ja/guides/rainbow-weather/"
+      ],
+      [
+        "雪の日",
+        "/ja/guides/snow-weather/"
+      ],
+      [
+        "建築",
+        "/ja/guides/building/"
+      ],
+      [
+        "魚",
+        "/ja/guides/fishing/"
+      ],
+      [
+        "虫",
+        "/ja/guides/insects/"
+      ],
+      [
+        "鳥",
+        "/ja/guides/birds/"
+      ],
+      [
+        "ペット",
+        "/ja/guides/pets/"
+      ]
+    ],
+    "sections": [
+      [
+        "priority",
+        "虹の日に優先してやること",
+        "<ol><li><strong>ゲーム内の天気予報を確認する：</strong>腕時計メニューや画面の天候表示で虹の残り時間を把握してから移動します。</li><li><strong>先にドリス（Doris）を訪問する：</strong>虹が見える方向へ向かい、マップ上のNPCアイコンで現在位置を確認します。限定レシピやエモートなどの品揃えは天候・イベントにより変わります。</li><li><strong>「虹のみ」出現する生き物を最優先にする：</strong>雨でも出る種は後回しにし、下の表にある虹限定の魚・虫・鳥から埋めると効率的です。</li><li><strong>時間帯（朝・昼・夕・夜）を合わせる：</strong>同じ虹の日でも時間帯限定の高レベル種が多いため、表のTime列を確認してください。</li></ol>"
+      ],
+      [
+        "fish",
+        "虹限定の魚一覧（全16種）",
+        "<p>データ元：Heartopia.Life 魚データベース（全124種、2026年12月6日時点）。英語名は図鑑検索時の照合に使えます。</p><div class=\"table-wrap\"><table><thead><tr><th>魚名（英語表記）</th><th>場所</th><th>必要Lv</th><th>時間帯</th><th>最高価格</th></tr></thead><tbody><tr><td>Chum Salmon</td><td>Tranquil River</td><td>Lv.6</td><td>Day, Dawn, Dusk, Night</td><td>1200</td></tr><tr><td>Huchen</td><td>Giantwood River</td><td>Lv.9</td><td>Day, Dusk, Night</td><td>3040</td></tr><tr><td>Large Pearl Mussel</td><td>Forest Lake</td><td>Lv.6</td><td>Day, Dawn, Dusk, Night</td><td>3040</td></tr><tr><td>Asian Arowana</td><td>Meadow Lake</td><td>Lv.11</td><td>Dawn, Dusk, Night</td><td>Check in game</td></tr><tr><td>Lionhead</td><td>Onsen Mountain Lake</td><td>Lv.11</td><td>Day, Dawn, Dusk, Night</td><td>Check in game</td></tr><tr><td>Angelfish</td><td>Suburban Lake</td><td>Lv.12</td><td>Dusk, Night</td><td>Check in game</td></tr><tr><td>Tub Gurnard</td><td>East Sea</td><td>Lv.6</td><td>Day, Dawn, Dusk, Night</td><td>3040</td></tr><tr><td>European Eel</td><td>Old Sea</td><td>Lv.7</td><td>Day, Dawn, Dusk</td><td>3040</td></tr><tr><td>King Crab</td><td>Whale Sea</td><td>Lv.8</td><td>Day, Dawn, Dusk</td><td>4280</td></tr><tr><td>Bluefin Tuna</td><td>Zephyr Sea</td><td>Lv.9</td><td>Day, Dawn</td><td>6800</td></tr><tr><td>Smooth Hammerhead</td><td>Old Sea</td><td>Lv.10</td><td>Dusk, Night</td><td>6800</td></tr><tr><td>Swordfish</td><td>Whale Sea</td><td>Lv.10</td><td>Day, Dawn</td><td>6800</td></tr><tr><td>Green Sea Turtle</td><td>Whale Sea</td><td>Lv.12</td><td>Day, Dusk</td><td>Check in game</td></tr><tr><td>Mahi-Mahi</td><td>Old Sea</td><td>Lv.12</td><td>Day, Dawn</td><td>Check in game</td></tr><tr><td>Golden King Crab</td><td>[EVENT] Sea Fishing</td><td>Lv.8</td><td>Day, Dawn, Dusk, Night</td><td>6800</td></tr><tr><td>Shortfin Mako Shark</td><td>[EVENT] Sea Fishing</td><td>Lv.10</td><td>Day, Dawn</td><td>6800</td></tr></tbody></table></div><p>雨または虹で釣れる魚も含めた全件検索は<a href=\"/ja/guides/fishing/\">日本語 魚ガイド</a>および<a href=\"/database/fish/\">英語 魚図鑑</a>を利用してください。</p>"
+      ],
+      [
+        "insects",
+        "虹限定の虫一覧（全11種）",
+        "<p>データ元：Heartopia.Life 虫データベース（全106種）。森の島・鹿の塔・精霊樫の松林エリアに高レベル種が集中しています。</p><div class=\"table-wrap\"><table><thead><tr><th>虫名（英語表記）</th><th>場所</th><th>必要Lv</th><th>天候</th><th>時間帯</th></tr></thead><tbody><tr><td>Alpine Longhorn Beetle</td><td>Forest Island</td><td>Lv.5</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Crimson Marsh Glider</td><td>Onsen Mountain Lake</td><td>Lv.7</td><td>Rainbow</td><td>Day, Dusk, Night</td></tr><tr><td>Cerulean Carpenter</td><td>Fishing Village Square</td><td>Lv.9</td><td>Rainbow</td><td>Dusk, Night</td></tr><tr><td>Sunset Morpho</td><td>Deer Tower</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn</td></tr><tr><td>Morpho Helena</td><td>Amethyst Beach</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn</td></tr><tr><td>Atlas Beetle</td><td>Spirit-Oak Pine Forest</td><td>Lv.11</td><td>Rainbow</td><td>Day, Dusk, Night</td></tr><tr><td>Greater Asian Lady Beetle</td><td>Whale Mountain</td><td>Lv.11</td><td>Rainbow</td><td>Day, Dusk</td></tr><tr><td>Goliath Beetle</td><td>Deer Tower</td><td>Lv.12</td><td>Rainbow</td><td>Dusk, Night</td></tr><tr><td>Flamer Skimmer</td><td>Meadow Lake</td><td>Lv.12</td><td>Rainbow</td><td>Day, Dawn</td></tr><tr><td>Scarce Morpho</td><td>Crater Lake</td><td>Lv.13</td><td>Rainbow</td><td>Day, Dusk</td></tr><tr><td>Glasswing Butterfly</td><td>Whale Mountain</td><td>Lv.14</td><td>Rainbow</td><td>Day, Dusk</td></tr></tbody></table></div><p>捕虫の基本手順と全件リストは<a href=\"/ja/guides/insects/\">日本語 虫ガイド</a>をご覧ください。</p>"
+      ],
+      [
+        "birds",
+        "虹限定の鳥一覧（全7種）",
+        "<p>データ元：Heartopia.Life 鳥データベース（全115種）。虹限定の鳥は虹が出ている間であれば全時間帯で撮影を狙えます。</p><div class=\"table-wrap\"><table><thead><tr><th>鳥名（英語表記）</th><th>場所</th><th>必要Lv</th><th>天候</th><th>時間帯</th></tr></thead><tbody><tr><td>Tern</td><td>East Sea, Seaside</td><td>Lv.7</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>American Flamingo</td><td>Amethyst Beach</td><td>Lv.9</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Paradise Tanager</td><td>Suburbs</td><td>Lv.9</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Azores Bullfinch</td><td>Lighthouse</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Verditer Flycatcher</td><td>Forest Jump Puzzle</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Baikal Teal</td><td>Onsen Mountain Lake</td><td>Lv.11</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Red-Browed Finch</td><td>Crater Lake</td><td>Lv.12</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr></tbody></table></div><p>バードウォッチングのコツは<a href=\"/ja/guides/birds/\">日本語 鳥ガイド</a>で確認できます。</p>"
+      ]
+    ],
+    "related": "<a href=\"/ja/guides/snow-weather/\">雪の日攻略</a> · <a href=\"/ja/guides/fishing/\">魚ガイド</a> · <a href=\"/ja/guides/insects/\">虫ガイド</a> · <a href=\"/ja/guides/birds/\">鳥ガイド</a> · <a href=\"/npcs/doris/\">ドリス詳細（英語）</a>"
+  },
+  {
+    "route": "/zh-tw/guides/rainbow-weather/",
+    "lang": "zh-Hant",
+    "title": "心動小鎮彩虹天攻略：限定魚、昆蟲、鳥類清單與朵莉絲位置",
+    "description": "心動小鎮彩虹天必做清單：整理 16 種純彩虹魚、11 種純彩虹昆蟲、7 種純彩虹鳥類的出現地點、時段與朵莉絲（Doris）尋找路線。",
+    "answer": "遇到心動小鎮彩虹天時，建議先沿著彩虹方向尋找神秘商人<strong>朵莉絲（Doris）</strong>查看限定商品，再優先收集本頁整理的 <strong>16 種純彩虹魚、11 種純彩虹昆蟲與 7 種純彩虹鳥類</strong>。",
+    "image": "/img/screenshot_03.jpg",
+    "width": 1920,
+    "height": 1080,
+    "alt": "心動小鎮海邊漁村與木棧道場景",
+    "caption": "心動小鎮海邊與釣魚區域實機畫面。",
+    "dateLabel": "2026年12月8日更新",
+    "home": "/zh-tw/",
+    "brand": "心動小鎮玩家指南",
+    "menu": "選單",
+    "localNav": [
+      [
+        "首頁",
+        "/zh-tw/"
+      ],
+      [
+        "兌換碼",
+        "/zh-tw/codes/"
+      ],
+      [
+        "彩虹天",
+        "/zh-tw/guides/rainbow-weather/"
+      ],
+      [
+        "昆蟲圖鑑",
+        "/zh-tw/guides/insects/"
+      ],
+      [
+        "食譜",
+        "/zh-tw/database/recipes/"
+      ],
+      [
+        "儲值",
+        "/zh-tw/guides/top-up/"
+      ]
+    ],
+    "sections": [
+      [
+        "priority",
+        "彩虹天收集優先順序",
+        "<ol><li><strong>先看遊戲內天氣預報：</strong>透過手錶介面確認彩虹天剩餘時間，避免體力耗盡。</li><li><strong>優先找朵莉絲（Doris）：</strong>彩虹期間她會出現在彩虹對應區域，位置會依伺服器場次略有變動，建議直接打開地圖確認圖示。</li><li><strong>先抓「僅限彩虹」物種：</strong>雨天與彩虹共用的物種可留待一般雨天，把彩虹時間集中給下表純彩虹限定目標。</li><li><strong>留意黎明／白天／黃昏／夜晚時段：</strong>高階魚類與昆蟲多半同時限制天氣與時段。</li></ol>"
+      ],
+      [
+        "fish",
+        "純彩虹限定魚類（共 16 種）",
+        "<p>資料來源：Heartopia.Life 魚類資料庫（共 124 種）。英文原名方便與完整資料庫交叉查詢。</p><div class=\"table-wrap\"><table><thead><tr><th>魚名（英文對照）</th><th>地點</th><th>愛好等級</th><th>時段</th><th>最高售價</th></tr></thead><tbody><tr><td>Chum Salmon</td><td>Tranquil River</td><td>Lv.6</td><td>Day, Dawn, Dusk, Night</td><td>1200</td></tr><tr><td>Huchen</td><td>Giantwood River</td><td>Lv.9</td><td>Day, Dusk, Night</td><td>3040</td></tr><tr><td>Large Pearl Mussel</td><td>Forest Lake</td><td>Lv.6</td><td>Day, Dawn, Dusk, Night</td><td>3040</td></tr><tr><td>Asian Arowana</td><td>Meadow Lake</td><td>Lv.11</td><td>Dawn, Dusk, Night</td><td>Check in game</td></tr><tr><td>Lionhead</td><td>Onsen Mountain Lake</td><td>Lv.11</td><td>Day, Dawn, Dusk, Night</td><td>Check in game</td></tr><tr><td>Angelfish</td><td>Suburban Lake</td><td>Lv.12</td><td>Dusk, Night</td><td>Check in game</td></tr><tr><td>Tub Gurnard</td><td>East Sea</td><td>Lv.6</td><td>Day, Dawn, Dusk, Night</td><td>3040</td></tr><tr><td>European Eel</td><td>Old Sea</td><td>Lv.7</td><td>Day, Dawn, Dusk</td><td>3040</td></tr><tr><td>King Crab</td><td>Whale Sea</td><td>Lv.8</td><td>Day, Dawn, Dusk</td><td>4280</td></tr><tr><td>Bluefin Tuna</td><td>Zephyr Sea</td><td>Lv.9</td><td>Day, Dawn</td><td>6800</td></tr><tr><td>Smooth Hammerhead</td><td>Old Sea</td><td>Lv.10</td><td>Dusk, Night</td><td>6800</td></tr><tr><td>Swordfish</td><td>Whale Sea</td><td>Lv.10</td><td>Day, Dawn</td><td>6800</td></tr><tr><td>Green Sea Turtle</td><td>Whale Sea</td><td>Lv.12</td><td>Day, Dusk</td><td>Check in game</td></tr><tr><td>Mahi-Mahi</td><td>Old Sea</td><td>Lv.12</td><td>Day, Dawn</td><td>Check in game</td></tr><tr><td>Golden King Crab</td><td>[EVENT] Sea Fishing</td><td>Lv.8</td><td>Day, Dawn, Dusk, Night</td><td>6800</td></tr><tr><td>Shortfin Mako Shark</td><td>[EVENT] Sea Fishing</td><td>Lv.10</td><td>Day, Dawn</td><td>6800</td></tr></tbody></table></div><p>完整 124 種魚類篩選請見<a href=\"/database/fish/\">英文魚類資料庫</a>。</p>"
+      ],
+      [
+        "insects",
+        "純彩虹限定昆蟲（共 11 種）",
+        "<p>資料來源：Heartopia.Life 昆蟲資料庫（共 106 種）。</p><div class=\"table-wrap\"><table><thead><tr><th>昆蟲（英文對照）</th><th>地點</th><th>愛好等級</th><th>天氣</th><th>時段</th></tr></thead><tbody><tr><td>Alpine Longhorn Beetle</td><td>Forest Island</td><td>Lv.5</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Crimson Marsh Glider</td><td>Onsen Mountain Lake</td><td>Lv.7</td><td>Rainbow</td><td>Day, Dusk, Night</td></tr><tr><td>Cerulean Carpenter</td><td>Fishing Village Square</td><td>Lv.9</td><td>Rainbow</td><td>Dusk, Night</td></tr><tr><td>Sunset Morpho</td><td>Deer Tower</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn</td></tr><tr><td>Morpho Helena</td><td>Amethyst Beach</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn</td></tr><tr><td>Atlas Beetle</td><td>Spirit-Oak Pine Forest</td><td>Lv.11</td><td>Rainbow</td><td>Day, Dusk, Night</td></tr><tr><td>Greater Asian Lady Beetle</td><td>Whale Mountain</td><td>Lv.11</td><td>Rainbow</td><td>Day, Dusk</td></tr><tr><td>Goliath Beetle</td><td>Deer Tower</td><td>Lv.12</td><td>Rainbow</td><td>Dusk, Night</td></tr><tr><td>Flamer Skimmer</td><td>Meadow Lake</td><td>Lv.12</td><td>Rainbow</td><td>Day, Dawn</td></tr><tr><td>Scarce Morpho</td><td>Crater Lake</td><td>Lv.13</td><td>Rainbow</td><td>Day, Dusk</td></tr><tr><td>Glasswing Butterfly</td><td>Whale Mountain</td><td>Lv.14</td><td>Rainbow</td><td>Day, Dusk</td></tr></tbody></table></div><p>更多捕蟲條件與清單請見<a href=\"/zh-tw/guides/insects/\">繁中昆蟲圖鑑</a>。</p>"
+      ],
+      [
+        "birds",
+        "純彩虹限定鳥類（共 7 種）",
+        "<p>資料來源：Heartopia.Life 鳥類資料庫（共 115 種）。這 7 種鳥類在彩虹期間全時段皆會出現。</p><div class=\"table-wrap\"><table><thead><tr><th>鳥類（英文對照）</th><th>地點</th><th>愛好等級</th><th>天氣</th><th>時段</th></tr></thead><tbody><tr><td>Tern</td><td>East Sea, Seaside</td><td>Lv.7</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>American Flamingo</td><td>Amethyst Beach</td><td>Lv.9</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Paradise Tanager</td><td>Suburbs</td><td>Lv.9</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Azores Bullfinch</td><td>Lighthouse</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Verditer Flycatcher</td><td>Forest Jump Puzzle</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Baikal Teal</td><td>Onsen Mountain Lake</td><td>Lv.11</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Red-Browed Finch</td><td>Crater Lake</td><td>Lv.12</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr></tbody></table></div>"
+      ]
+    ],
+    "related": "<a href=\"/zh-tw/guides/insects/\">繁中昆蟲圖鑑</a> · <a href=\"/zh-tw/codes/\">兌換碼</a> · <a href=\"/zh-tw/\">繁中首頁</a> · <a href=\"/guides/rainbow-weather/\">English Guide</a>"
+  },
+  {
+    "route": "/ja/guides/snow-weather/",
+    "lang": "ja",
+    "title": "ハートピア 雪の日攻略：ドリスの場所・冬季限定生き物・雪像づくり",
+    "description": "ハートピアスローライフの雪の日（降雪天気）に確認すべきドリス（Art Street付近）の出現場所、冬季・霜胞子（Frostspore）限定の魚・虫・鳥リスト、雪像趣味の進め方を解説。",
+    "answer": "雪の日（降雪天気）になったら、まず<strong>アートストリート（Art Street）の角周辺でドリス（Doris）</strong>を探して限定ショップを確認しましょう。冬季イベント開催中は<strong>Frostspore系の限定魚5種・蝶5種・冬季の鳥5種</strong>および<strong>雪像づくり（Snow Sculpting）</strong>も合わせて進めるのが効率的です。",
+    "image": "/img/screenshot_03.jpg",
+    "width": 1920,
+    "height": 1080,
+    "alt": "ハートピアの町と水辺の風景",
+    "caption": "天候変化に合わせて巡回するハートピアのフィールド画面。",
+    "dateLabel": "2026年12月8日更新",
+    "home": "/ja/",
+    "brand": "ハートピア攻略ガイド",
+    "menu": "メニュー",
+    "localNav": [
+      [
+        "ホーム",
+        "/ja/"
+      ],
+      [
+        "交換コード",
+        "/ja/codes/"
+      ],
+      [
+        "虹の日",
+        "/ja/guides/rainbow-weather/"
+      ],
+      [
+        "雪の日",
+        "/ja/guides/snow-weather/"
+      ],
+      [
+        "建築",
+        "/ja/guides/building/"
+      ],
+      [
+        "魚",
+        "/ja/guides/fishing/"
+      ],
+      [
+        "虫",
+        "/ja/guides/insects/"
+      ],
+      [
+        "鳥",
+        "/ja/guides/birds/"
+      ],
+      [
+        "ペット",
+        "/ja/guides/pets/"
+      ]
+    ],
+    "sections": [
+      [
+        "doris",
+        "雪の日のドリス（Doris）の場所と確認事項",
+        "<ul><li><strong>出現エリアの目安：</strong>雨または雪の天候時は、郊外のアートストリート（Art Street）の角付近が出現地点として知られています。</li><li><strong>マップでの最終確認：</strong>進行状況やイベント状態によって位置が変わる場合があるため、雪が降ったらゲーム内マップでドリスのアイコンを確認してから向かってください。</li><li><strong>チェックすべき品揃え：</strong>限定レシピ、料理素材、エモートなどの天候限定アイテムが並びます。通貨残高と在庫を現地で確認してください。</li></ul>"
+      ],
+      [
+        "winter-creatures",
+        "冬季・雪関連の限定生き物一覧",
+        "<p>冬季シーズン（Winter Frost Season）および関連イベントで登場する霜胞子（Frostspore）魚・蝶と冬季の鳥類は以下の通りです。イベント限定種は開催期間中のみ出現します。</p><h3>冬季・Frostspore 魚（5種）</h3><div class=\"table-wrap\"><table><thead><tr><th>魚名（英語表記）</th><th>場所</th><th>必要Lv</th><th>時間帯</th><th>最高価格</th></tr></thead><tbody><tr><td>Frostspore King Crab</td><td>[EVENT] Frostspore Fish, Old Sea</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night</td><td>1720</td></tr><tr><td>Frostspore Ocean Sunfish</td><td>[EVENT] Frostspore Fish, Old Sea</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night</td><td>1720</td></tr><tr><td>Frostspore Puffer Fish</td><td>[EVENT] Frostspore Fish, Old Sea</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night</td><td>1240</td></tr><tr><td>Frostspore Seahorse</td><td>[EVENT] Frostspore Fish, Old Sea</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night</td><td>800</td></tr><tr><td>Frostspore Whale Shark</td><td>[EVENT] Frostspore Fish</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night</td><td>2560</td></tr></tbody></table></div><h3>冬季・Frostspore 蝶（5種）</h3><div class=\"table-wrap\"><table><thead><tr><th>虫名（英語表記）</th><th>場所</th><th>必要Lv</th><th>天候</th><th>時間帯</th></tr></thead><tbody><tr><td>Frostspore Queen Alexandra&#x27;s Birdwing</td><td>[EVENT] Frostspore Butterfly, Deer Tower</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Frostspore Postman Butterfly</td><td>[EVENT] Frostspore Butterfly</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Frostspore Purple Spotted Swallowtail</td><td>Spirit-Oak Pine Forest, [EVENT] Frostspore Butterfly</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Frostspore Mother-of-Pearl</td><td>Spirit-Oak Pine Forest, [EVENT] Frostspore Butterfly, Forest Jump Puzzle</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Frostspore Sulkowsky&#x27;s Morpho</td><td>Spirit-Oak Pine Forest, [EVENT] Frostspore Butterfly, Deer Tower, Forest Lake</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr></tbody></table></div><h3>冬季・雪関連の鳥（6種）</h3><div class=\"table-wrap\"><table><thead><tr><th>鳥名（英語表記）</th><th>場所</th><th>必要Lv</th><th>天候</th><th>時間帯</th></tr></thead><tbody><tr><td>Winter Mallard</td><td>[EVENT] Winter Birdwatching, Suburban Lake</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Winter Greater Flamingo</td><td>[EVENT] Winter Birdwatching, Suburban Lake</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Winter Mandarin Duck</td><td>[EVENT] Winter Birdwatching</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Winter Smew</td><td>[EVENT] Winter Birdwatching, Suburban Lake</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Winter Eurasian Wigeon</td><td>[EVENT] Winter Birdwatching, Suburban Lake</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Snowy Owl</td><td>Spirit-Oak Pine Forest</td><td>Lv.12</td><td>Rainbow, Sunny, Rainy</td><td>Day, Dusk</td></tr></tbody></table></div>"
+      ],
+      [
+        "snow-sculpting",
+        "雪像づくり（Snow Sculpting）と冬季イベント",
+        "<p>冬季シーズン中は雪像づくり（Snow Sculpting）の趣味やコンテスト、温泉卵探し（Onsen Egg Hunt）、スノーコンサートなどの期間限定コンテンツが開催されます。開催日程や参加条件はシーズンごとに異なるため、ゲーム内のイベント画面と<a href=\"/events/winter-2026/\">冬季イベント詳細（英語）</a>・<a href=\"/guides/snow-sculpting/\">雪像ガイド（英語）</a>を合わせて確認してください。</p>"
+      ]
+    ],
+    "related": "<a href=\"/ja/guides/rainbow-weather/\">虹の日攻略</a> · <a href=\"/ja/guides/fishing/\">魚ガイド</a> · <a href=\"/ja/guides/insects/\">虫ガイド</a> · <a href=\"/ja/guides/birds/\">鳥ガイド</a> · <a href=\"/ja/\">日本語ホーム</a>"
+  },
+  {
+    "route": "/ja/guides/building/",
+    "lang": "ja",
+    "title": "ハートピア 建築ガイド：家の建て方・設計図（ブループリント）・区画拡張",
+    "description": "ハートピアスローライフの建築の基本手順、レベル8で解放される設計図アプリ、区画拡張、素材集め、レイアウト設計のコツを日本語で分かりやすく解説。",
+    "answer": "ハートピアの建築は、まず<strong>基本の動線と部屋割り</strong>を決めてから大型家具を配置し、最後に装飾と塗装で仕上げるのが失敗しない手順です。<strong>レベル8で解放される設計図（Blueprint）アプリ</strong>を使うと、レイアウトの保存・再利用や建て直しが格段に楽になります。",
+    "image": "/img/screenshot_05.jpg",
+    "width": 1920,
+    "height": 1080,
+    "alt": "ハートピアの2階建て住宅とプール付きガーデン建築例",
+    "caption": "ハートピアの住宅・庭・プールを組み合わせた建築例。",
+    "dateLabel": "2026年12月8日更新",
+    "home": "/ja/",
+    "brand": "ハートピア攻略ガイド",
+    "menu": "メニュー",
+    "localNav": [
+      [
+        "ホーム",
+        "/ja/"
+      ],
+      [
+        "交換コード",
+        "/ja/codes/"
+      ],
+      [
+        "虹の日",
+        "/ja/guides/rainbow-weather/"
+      ],
+      [
+        "雪の日",
+        "/ja/guides/snow-weather/"
+      ],
+      [
+        "建築",
+        "/ja/guides/building/"
+      ],
+      [
+        "魚",
+        "/ja/guides/fishing/"
+      ],
+      [
+        "虫",
+        "/ja/guides/insects/"
+      ],
+      [
+        "鳥",
+        "/ja/guides/birds/"
+      ],
+      [
+        "ペット",
+        "/ja/guides/pets/"
+      ]
+    ],
+    "sections": [
+      [
+        "basics",
+        "建築を始める前の基本ステップ",
+        "<ol><li><strong>生活動線を先に確保する：</strong>玄関、作業台、キッチン、収納の距離を短くしておくと毎日の日課がスムーズになります。</li><li><strong>区画の広さを把握してから壁を建てる：</strong>最初から大きく作りすぎると素材不足や家具のスカスカ感につながります。最初は1〜2部屋＋庭の小規模レイアウトから始めましょう。</li><li><strong>建築モードのグリッドで通路幅を確認する：</strong>キャラクターが引っかからないよう、主要通路は最低1〜2マス分の余裕を残します。</li></ol>"
+      ],
+      [
+        "blueprint",
+        "設計図（Blueprint）と区画拡張のポイント",
+        "<div class=\"table-wrap\"><table><thead><tr><th>項目</th><th>ポイント</th><th>確認先</th></tr></thead><tbody><tr><td>設計図アプリ（Blueprint）</td><td>レベル8で解放。お気に入りの配置を保存し、大規模な改装前のバックアップにも使えます。</td><td>ゲーム内腕時計アプリ</td></tr><tr><td>区画拡張（Home Plot）</td><td>進行度とゴールドに応じて自宅敷地を拡張可能。拡張前に庭と建物の比率を決めておくと無駄が減ります。</td><td>/guides/building/</td></tr><tr><td>家具とセット効果</td><td>ショップ購入・クラフト・イベント報酬で入手。テーマを揃えると統一感が出ます。</td><td>/guides/house-ideas/</td></tr><tr><td>家のリセット・建て直し</td><td>全面改装したい場合は、先に設計図へ保存してから片付けると復元できます。</td><td>/guides/house-layouts/</td></tr></tbody></table></div>"
+      ],
+      [
+        "layouts",
+        "おすすめの建築スタイルとレイアウト例",
+        "<ul><li><strong>実用的スターターハウス：</strong>1階にキッチン・収納・クラフト設備をまとめ、庭に畑と花壇を隣接させる省移動型。</li><li><strong>庭園・カフェ風レイアウト：</strong>屋外テーブルや噴水、プールを前面に配置し、フレンド招待時の撮影スポットを作る構成。</li><li><strong>和風・中庭スタイル：</strong>囲い壁と植栽で視線を整え、縁側や池を中心に部屋を配置するレイアウト。</li></ul><p>具体的な間取りテンプレートやギャラリーは、<a href=\"/guides/house-layouts/\">間取りテンプレート（英語）</a>や<a href=\"/guides/build-ideas/\">建築アイデア集（英語）</a>も参考にしてください。</p>"
+      ]
+    ],
+    "related": "<a href=\"/guides/building/\">Building Guide（英語）</a> · <a href=\"/guides/house-ideas/\">House Ideas（英語）</a> · <a href=\"/ja/guides/pets/\">ペットガイド</a> · <a href=\"/ja/\">日本語ホーム</a>"
+  },
+  {
+    "route": "/ja/guides/fishing/",
+    "lang": "ja",
+    "title": "ハートピア 魚一覧・釣りガイド：全124種の場所・天候・高値魚",
+    "description": "ハートピアスローライフの魚全124種の釣り方、川・湖・海のエリア分類、虹・雨限定の希少魚リストと図鑑検索リンクをまとめました。",
+    "answer": "ハートピアには全<strong>124種の魚</strong>が登録されています。釣れない魚を探すときは<strong>「水域（川・湖・海）」「釣りレベル」「天候（晴・雨・虹）」「時間帯」</strong>の4条件をすべて満たしているか確認するのが最短ルートです。",
+    "image": "/img/screenshot_03.jpg",
+    "width": 1920,
+    "height": 1080,
+    "alt": "ハートピアの漁村と釣りスポットの海辺",
+    "caption": "川・湖・海のスポットごとに釣れる魚と必要レベルが異なります。",
+    "dateLabel": "2026年12月8日更新",
+    "home": "/ja/",
+    "brand": "ハートピア攻略ガイド",
+    "menu": "メニュー",
+    "localNav": [
+      [
+        "ホーム",
+        "/ja/"
+      ],
+      [
+        "交換コード",
+        "/ja/codes/"
+      ],
+      [
+        "虹の日",
+        "/ja/guides/rainbow-weather/"
+      ],
+      [
+        "雪の日",
+        "/ja/guides/snow-weather/"
+      ],
+      [
+        "建築",
+        "/ja/guides/building/"
+      ],
+      [
+        "魚",
+        "/ja/guides/fishing/"
+      ],
+      [
+        "虫",
+        "/ja/guides/insects/"
+      ],
+      [
+        "鳥",
+        "/ja/guides/birds/"
+      ],
+      [
+        "ペット",
+        "/ja/guides/pets/"
+      ]
+    ],
+    "sections": [
+      [
+        "overview",
+        "釣りの基本と水域の分け方",
+        "<ul><li><strong>川（River）：</strong>浅瀬の川（Shallow River）、静かな川（Tranquil River）、巨木の川（Giantwood River）、バラ色の川（Rosy River）など場所ごとに固有種がいます。</li><li><strong>湖（Lake）：</strong>郊外の湖、森の湖、草原の湖、温泉山の湖で出現種が変わります。</li><li><strong>海（Sea）：</strong>東の海、古い海、クジラの海、そよ風の海では高値・高レベル魚が多く出現します。</li><li><strong>海釣りイベント（Sea Fishing）：</strong>通常エリアでは出ないイベント限定魚（Golden King Crab、Shortfin Mako Shark、Moon Jelly など）が対象です。</li></ul>"
+      ],
+      [
+        "rare-rain",
+        "雨・虹で狙うべき希少魚（雨/虹限定 13種）",
+        "<p>晴天では出現しない雨・虹限定の魚一覧です。純粋な虹限定16種は<a href=\"/ja/guides/rainbow-weather/\">虹の日攻略</a>に全件まとめています。</p><div class=\"table-wrap\"><table><thead><tr><th>魚名（英語表記）</th><th>場所</th><th>必要Lv</th><th>時間帯</th><th>最高価格</th></tr></thead><tbody><tr><td>Three-Spined Stickleback</td><td>Shallow River</td><td>Lv.7</td><td>Day, Dawn, Dusk, Night</td><td>1200</td></tr><tr><td>Butterfly Koi</td><td>Meadow Lake</td><td>Lv.4</td><td>Day, Dawn, Dusk, Night</td><td>2560</td></tr><tr><td>Mussel</td><td>Suburban Lake</td><td>Lv.4</td><td>Day, Dawn, Dusk, Night</td><td>800</td></tr><tr><td>Tadpole</td><td>Onsen Mountain Lake</td><td>Lv.4</td><td>Day, Dawn, Dusk, Night</td><td>800</td></tr><tr><td>Mottled Sculpin</td><td>Onsen Mountain Lake</td><td>Lv.7</td><td>Day, Dawn, Dusk</td><td>1200</td></tr><tr><td>Goldfish</td><td>Meadow Lake</td><td>Lv.8</td><td>Day, Dawn, Dusk</td><td>2000</td></tr><tr><td>Northern Pike</td><td>Suburban Lake</td><td>Lv.9</td><td>Dusk, Night</td><td>4880</td></tr><tr><td>Arctic Char</td><td>Forest Lake</td><td>Lv.10</td><td>Day, Dusk</td><td>4880</td></tr><tr><td>Pink Betta</td><td>Forest Lake</td><td>Lv.12</td><td>Day, Dusk</td><td>Check in game</td></tr><tr><td>Blackspot Seabream</td><td>Zephyr Sea</td><td>Lv.7</td><td>Dusk, Night</td><td>1840</td></tr><tr><td>Lionfish</td><td>Whale Sea</td><td>Lv.13</td><td>Dawn, Night</td><td>Check in game</td></tr><tr><td>White-Faced Surgeonfish</td><td>Old Sea</td><td>Lv.13</td><td>Day, Dusk, Night</td><td>Check in game</td></tr><tr><td>Moon Jelly</td><td>[EVENT] Sea Fishing</td><td>Lv.12</td><td>Day, Dusk, Night</td><td>Check in game</td></tr></tbody></table></div>"
+      ],
+      [
+        "database",
+        "全124種の検索と価格確認",
+        "<p>魚ごとの影サイズ・星別売価・全場所フィルターは英語データベースで即座に検索できます。英語名を照合して目的のスポットへ向かってください。</p><ul><li><a href=\"/database/fish/\">全124種 魚データベース・売価一覧（英語）</a></li><li><a href=\"/guides/fishing-locations/\">場所別 釣りスポット検索（英語）</a></li><li><a href=\"/hobbies/fishing/\">釣り趣味レベル・餌ガイド（英語）</a></li></ul>"
+      ]
+    ],
+    "related": "<a href=\"/ja/guides/rainbow-weather/\">虹の日攻略</a> · <a href=\"/ja/guides/snow-weather/\">雪の日攻略</a> · <a href=\"/ja/guides/insects/\">虫ガイド</a> · <a href=\"/ja/guides/birds/\">鳥ガイド</a>"
+  },
+  {
+    "route": "/ja/guides/insects/",
+    "lang": "ja",
+    "title": "ハートピア 虫一覧・捕虫ガイド：全106種の出現場所・天候・時間帯",
+    "description": "ハートピアスローライフの虫全106種の捕まえ方、虹限定11種・雨/虹限定19種の出現条件とおすすめ採集ルートを日本語でまとめました。",
+    "answer": "ハートピアには全<strong>106種の虫</strong>がいます。捕虫ネット（バブル）で狙う際は、<strong>必要レベル・出現エリア・天候（晴／雨／虹）・時間帯</strong>を先に確認し、逃げやすい高レベル種は距離を保って狙うのが確実です。",
+    "image": "/img/screenshot_01.jpg",
+    "width": 1920,
+    "height": 1080,
+    "alt": "ハートピアの花畑でバブルネットを使って蝶を捕まえる場面",
+    "caption": "花畑や森でバブルを使って虫を捕まえる実機画面。",
+    "dateLabel": "2026年12月8日更新",
+    "home": "/ja/",
+    "brand": "ハートピア攻略ガイド",
+    "menu": "メニュー",
+    "localNav": [
+      [
+        "ホーム",
+        "/ja/"
+      ],
+      [
+        "交換コード",
+        "/ja/codes/"
+      ],
+      [
+        "虹の日",
+        "/ja/guides/rainbow-weather/"
+      ],
+      [
+        "雪の日",
+        "/ja/guides/snow-weather/"
+      ],
+      [
+        "建築",
+        "/ja/guides/building/"
+      ],
+      [
+        "魚",
+        "/ja/guides/fishing/"
+      ],
+      [
+        "虫",
+        "/ja/guides/insects/"
+      ],
+      [
+        "鳥",
+        "/ja/guides/birds/"
+      ],
+      [
+        "ペット",
+        "/ja/guides/pets/"
+      ]
+    ],
+    "sections": [
+      [
+        "tips",
+        "虫が見つからないときのチェックリスト",
+        "<ol><li><strong>捕虫レベルを確認する：</strong>レベル5〜14帯のクワガタ・カブト・モルフォ蝶などは、必要レベル未満だと出現しません。</li><li><strong>天候を合わせる：</strong>全106種のうち、<strong>11種は虹限定</strong>、<strong>18種は雨または虹限定</strong>です。</li><li><strong>時間帯を切り替える：</strong>Dawn（朝）・Day（昼）・Dusk（夕）・Night（夜）の指定がある種は、時間帯を外すと見つかりません。</li></ol>"
+      ],
+      [
+        "rainbow-list",
+        "虹限定の希少虫（全11種）",
+        "<div class=\"table-wrap\"><table><thead><tr><th>虫名（英語表記）</th><th>場所</th><th>必要Lv</th><th>天候</th><th>時間帯</th></tr></thead><tbody><tr><td>Alpine Longhorn Beetle</td><td>Forest Island</td><td>Lv.5</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Crimson Marsh Glider</td><td>Onsen Mountain Lake</td><td>Lv.7</td><td>Rainbow</td><td>Day, Dusk, Night</td></tr><tr><td>Cerulean Carpenter</td><td>Fishing Village Square</td><td>Lv.9</td><td>Rainbow</td><td>Dusk, Night</td></tr><tr><td>Sunset Morpho</td><td>Deer Tower</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn</td></tr><tr><td>Morpho Helena</td><td>Amethyst Beach</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn</td></tr><tr><td>Atlas Beetle</td><td>Spirit-Oak Pine Forest</td><td>Lv.11</td><td>Rainbow</td><td>Day, Dusk, Night</td></tr><tr><td>Greater Asian Lady Beetle</td><td>Whale Mountain</td><td>Lv.11</td><td>Rainbow</td><td>Day, Dusk</td></tr><tr><td>Goliath Beetle</td><td>Deer Tower</td><td>Lv.12</td><td>Rainbow</td><td>Dusk, Night</td></tr><tr><td>Flamer Skimmer</td><td>Meadow Lake</td><td>Lv.12</td><td>Rainbow</td><td>Day, Dawn</td></tr><tr><td>Scarce Morpho</td><td>Crater Lake</td><td>Lv.13</td><td>Rainbow</td><td>Day, Dusk</td></tr><tr><td>Glasswing Butterfly</td><td>Whale Mountain</td><td>Lv.14</td><td>Rainbow</td><td>Day, Dusk</td></tr></tbody></table></div>"
+      ],
+      [
+        "rain-list",
+        "雨・虹限定の虫（全19種）",
+        "<div class=\"table-wrap\"><table><thead><tr><th>虫名（英語表記）</th><th>場所</th><th>必要Lv</th><th>天候</th><th>時間帯</th></tr></thead><tbody><tr><td>Amethyst Flower Beetle</td><td>Residential Area</td><td>Lv.2</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Four-Spotted Skimmer</td><td>Suburban Lake</td><td>Lv.2</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Seven-Spotted Ladybug</td><td>Suburbs</td><td>Lv.2</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Common Whitetail</td><td>River</td><td>Lv.4</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Beautiful Leopard</td><td>Wharf</td><td>Lv.4</td><td>Rainbow, Rainy</td><td>Dawn, Dusk, Night</td></tr><tr><td>Four-Spotted Ladybug</td><td>Crater Lake</td><td>Lv.4</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Asian Lady Beetle</td><td>Deer Tower, Forest Lake</td><td>Lv.5</td><td>Rainbow, Rainy</td><td>Day, Dusk, Night</td></tr><tr><td>Beautiful Demoiselle</td><td>Forest Lake</td><td>Lv.6</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Stag Beetle</td><td>Forest Jump Puzzle</td><td>Lv.6</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk</td></tr><tr><td>Elegant Flower Beetle</td><td>Whale Mountain</td><td>Lv.7</td><td>Rainbow, Rainy</td><td>Day, Dawn</td></tr><tr><td>Chestnut Tiger</td><td>[EVENT] Bait the Insects</td><td>Lv.7</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Golden Stag Beetle</td><td>Spirit-Oak Pine Forest</td><td>Lv.9</td><td>Rainbow, Rainy</td><td>Dusk, Night</td></tr><tr><td>Conehead Mantis</td><td>Ruins</td><td>Lv.9</td><td>Rainbow, Rainy</td><td>Day, Dusk</td></tr><tr><td>Mother-Of-Pearl</td><td>Windmill Flower Field</td><td>Lv.9</td><td>Rainbow, Rainy</td><td>Dawn, Night</td></tr><tr><td>Orchid Mantis</td><td>Ruins</td><td>Lv.11</td><td>Rainbow, Rainy</td><td>Day, Dawn</td></tr><tr><td>Red Milkweed Locust</td><td>Onsen Mountain Lake</td><td>Lv.12</td><td>Rainbow, Rainy</td><td>Day, Dawn</td></tr><tr><td>Purple Spotted Swallowtail</td><td>Windmill Flower Field</td><td>Lv.12</td><td>Rainbow, Rainy</td><td>Dawn, Dusk, Night</td></tr><tr><td>Green Metalwing</td><td>Suburban Lake</td><td>Lv.13</td><td>Rainbow, Rainy</td><td>Day, Dusk</td></tr><tr><td>Green Snail</td><td>Forest Island</td><td>Lv.14</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr></tbody></table></div><p>全106種の検索・チェックリストは<a href=\"/database/insects/\">虫図鑑データベース（英語）</a>および<a href=\"/hobbies/insect-catching/\">捕虫ガイド（英語）</a>で確認できます。</p>"
+      ]
+    ],
+    "related": "<a href=\"/ja/guides/rainbow-weather/\">虹の日攻略</a> · <a href=\"/ja/guides/fishing/\">魚ガイド</a> · <a href=\"/ja/guides/birds/\">鳥ガイド</a> · <a href=\"/ja/\">日本語ホーム</a>"
+  },
+  {
+    "route": "/ja/guides/birds/",
+    "lang": "ja",
+    "title": "ハートピア 鳥一覧・バードウォッチングガイド：全115種の場所と天候",
+    "description": "ハートピアスローライフの鳥全115種の撮影方法、虹限定7種・雨/虹限定10種・冬季鳥類の出現エリアを日本語で整理。",
+    "answer": "ハートピアには全<strong>115種の鳥</strong>が登録されています。バードウォッチングではカメラに鳥の名前が表示されたタイミングで撮影すると情報カードを獲得でき、<strong>虹限定7種</strong>と<strong>雨/虹限定10種</strong>を天候に合わせて巡回すると図鑑が埋まりやすくなります。",
+    "image": "/img/screenshot_03.jpg",
+    "width": 1920,
+    "height": 1080,
+    "alt": "ハートピアの湖と森が広がるバードウォッチングエリア",
+    "caption": "水辺・森林・崖・郊外など生息エリアごとに異なる鳥が出現します。",
+    "dateLabel": "2026年12月8日更新",
+    "home": "/ja/",
+    "brand": "ハートピア攻略ガイド",
+    "menu": "メニュー",
+    "localNav": [
+      [
+        "ホーム",
+        "/ja/"
+      ],
+      [
+        "交換コード",
+        "/ja/codes/"
+      ],
+      [
+        "虹の日",
+        "/ja/guides/rainbow-weather/"
+      ],
+      [
+        "雪の日",
+        "/ja/guides/snow-weather/"
+      ],
+      [
+        "建築",
+        "/ja/guides/building/"
+      ],
+      [
+        "魚",
+        "/ja/guides/fishing/"
+      ],
+      [
+        "虫",
+        "/ja/guides/insects/"
+      ],
+      [
+        "鳥",
+        "/ja/guides/birds/"
+      ],
+      [
+        "ペット",
+        "/ja/guides/pets/"
+      ]
+    ],
+    "sections": [
+      [
+        "basics",
+        "バードウォッチングの撮影ポイント",
+        "<ul><li><strong>対象名が表示されてからシャッターを切る：</strong>距離が遠すぎたり障害物で隠れたりすると図鑑判定にならないことがあります。</li><li><strong>主力エリアを押さえる：</strong>Onsen Mountain Lake（温泉山の湖）、Suburban Lake（郊外の湖）、Spirit-Oak Pine Forest（精霊樫の松林）、Deer Tower（鹿の塔）は出現種が豊富です。</li><li><strong>情報カードのリサイクル：</strong>重複した情報カードは趣味画面で活用・整理できます。</li></ul>"
+      ],
+      [
+        "weather-birds",
+        "天候限定（虹・雨）の鳥一覧（計17種）",
+        "<div class=\"table-wrap\"><table><thead><tr><th>鳥名（英語表記）</th><th>場所</th><th>必要Lv</th><th>天候</th><th>時間帯</th></tr></thead><tbody><tr><td>Tern</td><td>East Sea, Seaside</td><td>Lv.7</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>American Flamingo</td><td>Amethyst Beach</td><td>Lv.9</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Paradise Tanager</td><td>Suburbs</td><td>Lv.9</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Azores Bullfinch</td><td>Lighthouse</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Verditer Flycatcher</td><td>Forest Jump Puzzle</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Baikal Teal</td><td>Onsen Mountain Lake</td><td>Lv.11</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Red-Browed Finch</td><td>Crater Lake</td><td>Lv.12</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>European Bee-Eater</td><td>Onsen Mountain Lake</td><td>Lv.5</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Lesser Flamingo</td><td>Forest Lake</td><td>Lv.5</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Lear&#x27;S Macaw</td><td>[EVENT] Nest of Hundreds </td><td>Lv.7</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Peregrine Falcon</td><td>Stone Cliff, Onsen</td><td>Lv.8</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Eastern Bluebird</td><td>Suburbs</td><td>Lv.8</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>White-Headed Duck</td><td>Onsen Mountain Lake</td><td>Lv.9</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Eagle-Owl</td><td>Deer Tower</td><td>Lv.10</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Inca Tern</td><td>Old Sea</td><td>Lv.11</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk</td></tr><tr><td>Blue-Footed Booby</td><td>Zephyr Sea</td><td>Lv.12</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Black Swan</td><td>Suburban Lake</td><td>Lv.13</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr></tbody></table></div><p>全115種の検索は<a href=\"/database/birds/\">鳥データベース（英語）</a>、エリア別巡回ルートは<a href=\"/guides/bird-locations/\">鳥スポットガイド（英語）</a>を参照してください。</p>"
+      ]
+    ],
+    "related": "<a href=\"/ja/guides/rainbow-weather/\">虹の日攻略</a> · <a href=\"/ja/guides/snow-weather/\">雪の日攻略</a> · <a href=\"/ja/guides/insects/\">虫ガイド</a> · <a href=\"/ja/guides/fishing/\">魚ガイド</a>"
+  },
+  {
+    "route": "/ja/guides/pets/",
+    "lang": "ja",
+    "title": "ハートピア ペットガイド：猫・犬の飼い方、品種、性格と好物の見つけ方",
+    "description": "ハートピアスローライフのペットシステム（猫12種・犬10種）の解放手順、お世話・しつけの日課、性格の違いと好物フードの見つけ方を日本語で解説。",
+    "answer": "ハートピアでは<strong>猫（12品種）</strong>と<strong>犬（10品種）</strong>を家族として迎え、毎日のお世話・トレーニング・好物フードの発見を通して親密度と趣味レベルを上げられます。ペットの好物は個体ごとに異なるため、複数のフードを試して反応を確認するのが基本です。",
+    "image": "/img/screenshot_04.jpg",
+    "width": 1920,
+    "height": 1080,
+    "alt": "ハートピアの庭でプレイヤーたちとくつろぐ猫のペット",
+    "caption": "庭での団らんに寄り添うペットのゲーム内画面。",
+    "dateLabel": "2026年12月8日更新",
+    "home": "/ja/",
+    "brand": "ハートピア攻略ガイド",
+    "menu": "メニュー",
+    "localNav": [
+      [
+        "ホーム",
+        "/ja/"
+      ],
+      [
+        "交換コード",
+        "/ja/codes/"
+      ],
+      [
+        "虹の日",
+        "/ja/guides/rainbow-weather/"
+      ],
+      [
+        "雪の日",
+        "/ja/guides/snow-weather/"
+      ],
+      [
+        "建築",
+        "/ja/guides/building/"
+      ],
+      [
+        "魚",
+        "/ja/guides/fishing/"
+      ],
+      [
+        "虫",
+        "/ja/guides/insects/"
+      ],
+      [
+        "鳥",
+        "/ja/guides/birds/"
+      ],
+      [
+        "ペット",
+        "/ja/guides/pets/"
+      ]
+    ],
+    "sections": [
+      [
+        "overview",
+        "猫・犬ペットの基本比較",
+        "<div class=\"table-wrap\"><table><thead><tr><th>種類</th><th>登録品種数</th><th>主な遊び方</th><th>詳細ガイド（英語）</th></tr></thead><tbody><tr><td>猫（Cat Care）</td><td>12品種</td><td>お迎え、毎日のケア、性格ごとの反応観察、好物フード探し</td><td>/hobbies/cat-care/</td></tr><tr><td>犬（Dog Care）</td><td>10品種</td><td>お迎え、コマンドトレーニング、毎日のケア、散歩・交流</td><td>/hobbies/dog-care/</td></tr><tr><td>ペット共通</td><td>全22品種</td><td>性格特性（Personality）の確認、趣味レベル報酬の回収</td><td>/database/pets/</td></tr></tbody></table></div>"
+      ],
+      [
+        "care",
+        "毎日のお世話と好物フードの見つけ方",
+        "<ol><li><strong>お迎え後に趣味レベルを上げる：</strong>毎日の撫でる・食事・遊びのアクションで親密度とペット趣味経験値が貯まります。</li><li><strong>好物フード（Favorite Food）を順番に試す：</strong>ペットごとに好きな食べ物が設定されているため、反応が良いフードをメモしておくと効率的です。詳細は<a href=\"/guides/pet-favorite-food/\">好物フードガイド（英語）</a>で確認できます。</li><li><strong>性格（Personality）に合わせた接し方：</strong>ペットの性格によって行動やリアクションが変わります。一覧は<a href=\"/guides/pet-personalities/\">ペット性格一覧（英語）</a>を参照してください。</li></ol>"
+      ]
+    ],
+    "related": "<a href=\"/database/pets/\">Pets Database（英語）</a> · <a href=\"/guides/pet-favorite-food/\">好物フード（英語）</a> · <a href=\"/ja/guides/building/\">建築ガイド</a> · <a href=\"/ja/\">日本語ホーム</a>"
+  },
+  {
+    "route": "/zh-tw/guides/insects/",
+    "lang": "zh-Hant",
+    "title": "心動小鎮蟲圖鑑：全 106 種昆蟲地點、天氣、時段與稀有蟲清單",
+    "description": "心動小鎮昆蟲圖鑑速查：收錄全 106 種昆蟲的捕蟲條件、11 種純彩虹昆蟲、19 種雨天／彩虹昆蟲與冬季限定蝴蝶地點。",
+    "answer": "心動小鎮目前共收錄 <strong>106 種昆蟲</strong>。抓不到目標昆蟲時，請依序核對<strong>捕蟲愛好等級、出現地點、天氣（晴／雨／彩虹）與時段（黎明／白天／黃昏／夜晚）</strong>；其中 <strong>11 種僅在彩虹天出現</strong>，<strong>19 種僅在雨天或彩虹天出現</strong>。",
+    "image": "/img/screenshot_01.jpg",
+    "width": 1920,
+    "height": 1080,
+    "alt": "心動小鎮玩家在花田使用泡泡網捕捉蝴蝶",
+    "caption": "在花田與森林使用捕蟲泡泡捕捉蝴蝶的實機畫面。",
+    "dateLabel": "2026年12月8日更新",
+    "home": "/zh-tw/",
+    "brand": "心動小鎮玩家指南",
+    "menu": "選單",
+    "localNav": [
+      [
+        "首頁",
+        "/zh-tw/"
+      ],
+      [
+        "兌換碼",
+        "/zh-tw/codes/"
+      ],
+      [
+        "彩虹天",
+        "/zh-tw/guides/rainbow-weather/"
+      ],
+      [
+        "昆蟲圖鑑",
+        "/zh-tw/guides/insects/"
+      ],
+      [
+        "食譜",
+        "/zh-tw/database/recipes/"
+      ],
+      [
+        "儲值",
+        "/zh-tw/guides/top-up/"
+      ]
+    ],
+    "sections": [
+      [
+        "rainbow",
+        "純彩虹限定昆蟲（共 11 種）",
+        "<p>這批昆蟲只在彩虹天出現，建議搭配<a href=\"/zh-tw/guides/rainbow-weather/\">繁中彩虹天攻略</a>一起跑圖。</p><div class=\"table-wrap\"><table><thead><tr><th>昆蟲（英文對照）</th><th>地點</th><th>愛好等級</th><th>天氣</th><th>時段</th></tr></thead><tbody><tr><td>Alpine Longhorn Beetle</td><td>Forest Island</td><td>Lv.5</td><td>Rainbow</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Crimson Marsh Glider</td><td>Onsen Mountain Lake</td><td>Lv.7</td><td>Rainbow</td><td>Day, Dusk, Night</td></tr><tr><td>Cerulean Carpenter</td><td>Fishing Village Square</td><td>Lv.9</td><td>Rainbow</td><td>Dusk, Night</td></tr><tr><td>Sunset Morpho</td><td>Deer Tower</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn</td></tr><tr><td>Morpho Helena</td><td>Amethyst Beach</td><td>Lv.10</td><td>Rainbow</td><td>Day, Dawn</td></tr><tr><td>Atlas Beetle</td><td>Spirit-Oak Pine Forest</td><td>Lv.11</td><td>Rainbow</td><td>Day, Dusk, Night</td></tr><tr><td>Greater Asian Lady Beetle</td><td>Whale Mountain</td><td>Lv.11</td><td>Rainbow</td><td>Day, Dusk</td></tr><tr><td>Goliath Beetle</td><td>Deer Tower</td><td>Lv.12</td><td>Rainbow</td><td>Dusk, Night</td></tr><tr><td>Flamer Skimmer</td><td>Meadow Lake</td><td>Lv.12</td><td>Rainbow</td><td>Day, Dawn</td></tr><tr><td>Scarce Morpho</td><td>Crater Lake</td><td>Lv.13</td><td>Rainbow</td><td>Day, Dusk</td></tr><tr><td>Glasswing Butterfly</td><td>Whale Mountain</td><td>Lv.14</td><td>Rainbow</td><td>Day, Dusk</td></tr></tbody></table></div>"
+      ],
+      [
+        "rain",
+        "雨天／彩虹限定昆蟲（共 19 種）",
+        "<div class=\"table-wrap\"><table><thead><tr><th>昆蟲（英文對照）</th><th>地點</th><th>愛好等級</th><th>天氣</th><th>時段</th></tr></thead><tbody><tr><td>Amethyst Flower Beetle</td><td>Residential Area</td><td>Lv.2</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Four-Spotted Skimmer</td><td>Suburban Lake</td><td>Lv.2</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Seven-Spotted Ladybug</td><td>Suburbs</td><td>Lv.2</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Common Whitetail</td><td>River</td><td>Lv.4</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Beautiful Leopard</td><td>Wharf</td><td>Lv.4</td><td>Rainbow, Rainy</td><td>Dawn, Dusk, Night</td></tr><tr><td>Four-Spotted Ladybug</td><td>Crater Lake</td><td>Lv.4</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Asian Lady Beetle</td><td>Deer Tower, Forest Lake</td><td>Lv.5</td><td>Rainbow, Rainy</td><td>Day, Dusk, Night</td></tr><tr><td>Beautiful Demoiselle</td><td>Forest Lake</td><td>Lv.6</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Stag Beetle</td><td>Forest Jump Puzzle</td><td>Lv.6</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk</td></tr><tr><td>Elegant Flower Beetle</td><td>Whale Mountain</td><td>Lv.7</td><td>Rainbow, Rainy</td><td>Day, Dawn</td></tr><tr><td>Chestnut Tiger</td><td>[EVENT] Bait the Insects</td><td>Lv.7</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Golden Stag Beetle</td><td>Spirit-Oak Pine Forest</td><td>Lv.9</td><td>Rainbow, Rainy</td><td>Dusk, Night</td></tr><tr><td>Conehead Mantis</td><td>Ruins</td><td>Lv.9</td><td>Rainbow, Rainy</td><td>Day, Dusk</td></tr><tr><td>Mother-Of-Pearl</td><td>Windmill Flower Field</td><td>Lv.9</td><td>Rainbow, Rainy</td><td>Dawn, Night</td></tr><tr><td>Orchid Mantis</td><td>Ruins</td><td>Lv.11</td><td>Rainbow, Rainy</td><td>Day, Dawn</td></tr><tr><td>Red Milkweed Locust</td><td>Onsen Mountain Lake</td><td>Lv.12</td><td>Rainbow, Rainy</td><td>Day, Dawn</td></tr><tr><td>Purple Spotted Swallowtail</td><td>Windmill Flower Field</td><td>Lv.12</td><td>Rainbow, Rainy</td><td>Dawn, Dusk, Night</td></tr><tr><td>Green Metalwing</td><td>Suburban Lake</td><td>Lv.13</td><td>Rainbow, Rainy</td><td>Day, Dusk</td></tr><tr><td>Green Snail</td><td>Forest Island</td><td>Lv.14</td><td>Rainbow, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr></tbody></table></div>"
+      ],
+      [
+        "winter",
+        "冬季／霜胞子限定蝴蝶（共 5 種）",
+        "<div class=\"table-wrap\"><table><thead><tr><th>昆蟲（英文對照）</th><th>地點</th><th>愛好等級</th><th>天氣</th><th>時段</th></tr></thead><tbody><tr><td>Frostspore Queen Alexandra&#x27;s Birdwing</td><td>[EVENT] Frostspore Butterfly, Deer Tower</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Frostspore Postman Butterfly</td><td>[EVENT] Frostspore Butterfly</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Frostspore Purple Spotted Swallowtail</td><td>Spirit-Oak Pine Forest, [EVENT] Frostspore Butterfly</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Frostspore Mother-of-Pearl</td><td>Spirit-Oak Pine Forest, [EVENT] Frostspore Butterfly, Forest Jump Puzzle</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr><tr><td>Frostspore Sulkowsky&#x27;s Morpho</td><td>Spirit-Oak Pine Forest, [EVENT] Frostspore Butterfly, Deer Tower, Forest Lake</td><td>Lv.1</td><td>Rainbow, Sunny, Rainy</td><td>Day, Dawn, Dusk, Night</td></tr></tbody></table></div><p>想用關鍵字即時篩選全部 106 種昆蟲並勾選進度，請前往<a href=\"/database/insects/\">完整昆蟲資料庫（英文）</a>與<a href=\"/hobbies/insect-catching/\">捕蟲愛好攻略（英文）</a>。</p>"
+      ]
+    ],
+    "related": "<a href=\"/zh-tw/guides/rainbow-weather/\">彩虹天攻略</a> · <a href=\"/database/insects/\">完整英文蟲圖鑑</a> · <a href=\"/zh-tw/codes/\">兌換碼</a> · <a href=\"/zh-tw/\">繁中首頁</a>"
+  },
+  {
+    "route": "/ko/database/",
+    "lang": "ko",
+    "title": "두근두근타운 도감 총정리 (두두타 물고기·곤충·새·요리·펫)",
+    "description": "두근두근타운(Heartopia) 통합 도감 안내: 물고기 124종, 곤충 106종, 새 115종, 요리 173종, 펫 22품종 현황과 날씨 한정 핵심 목록.",
+    "answer": "두근두근타운(두두타·Heartopia)의 핵심 도감은 <strong>물고기 124종, 곤충 106종, 새 115종, 요리 173종, 작물 18종, 꽃 10종</strong>으로 구성되어 있습니다. 아래 표에서 항목별 바로가기와 무지개 날씨 한정 희귀 목록을 바로 확인하세요.",
+    "image": "/img/screenshot_04.jpg",
+    "width": 1920,
+    "height": 1080,
+    "alt": "두근두근타운 정원에서 친구들과 요리·펫을 즐기는 게임 화면",
+    "caption": "두근두근타운 생활 콘텐츠와 수집 활동 화면.",
+    "dateLabel": "2026년 12월 8일 업데이트",
+    "home": "/ko/",
+    "brand": "두근두근타운 가이드",
+    "menu": "메뉴",
+    "localNav": [
+      [
+        "홈",
+        "/ko/"
+      ],
+      [
+        "통합 도감",
+        "/ko/database/"
+      ],
+      [
+        "쿠폰 코드",
+        "/codes/"
+      ],
+      [
+        "지도",
+        "/guides/map/"
+      ],
+      [
+        "이벤트",
+        "/events/"
+      ]
+    ],
+    "sections": [
+      [
+        "categories",
+        "도감 항목별 수량과 바로가기",
+        "<div class=\"table-wrap\"><table><thead><tr><th>도감 분류</th><th>등록 수량</th><th>주요 확인 정보</th><th>상세 도감 (영문)</th></tr></thead><tbody><tr><td>물고기 도감 (Fish)</td><td>124종</td><td>강·호수·바다 위치, 취미 레벨, 시간·날씨, 별 등급 판매가</td><td>/database/fish/</td></tr><tr><td>곤충 도감 (Insects)</td><td>106종</td><td>서식 지역, 무지개·비 한정 조건, 시간대, 취미 레벨</td><td>/database/insects/</td></tr><tr><td>새 도감 (Birds)</td><td>115종</td><td>출현 지역, 날씨 조건, 촬영 팁, 겨울 이벤트 종</td><td>/database/birds/</td></tr><tr><td>요리 레시피 (Recipes)</td><td>173종</td><td>재료 조합, 조리 레벨, 수익 계산기 연동</td><td>/database/recipes/</td></tr><tr><td>펫 도감 (Pets)</td><td>고양이 12 + 강아지 10</td><td>품종, 성격 특성, 좋아하는 음식 찾기</td><td>/database/pets/</td></tr><tr><td>작물·꽃·NPC</td><td>작물 18 / 꽃 10 / NPC 19</td><td>재배 조건, 교배, 날씨 상인 도리스(Doris) 위치</td><td>/database/</td></tr></tbody></table></div>"
+      ],
+      [
+        "rainbow-highlights",
+        "놓치기 쉬운 무지개 날씨 한정 핵심 목록",
+        "<p>무지개 날씨(Rainbow)에만 등장하는 희귀 종은 총 <strong>물고기 16종, 곤충 11종, 새 7종</strong>입니다. 무지개가 뜨면 먼저 무지개 방향에서 비밀 상인 도리스(Doris)를 확인한 뒤 아래 대표 목표부터 챙기세요.</p><ul><li><strong>대표 무지개 한정 물고기:</strong> Bluefin Tuna (Zephyr Sea, Lv.9), Swordfish (Whale Sea, Lv.10), Smooth Hammerhead (Old Sea, Lv.10), King Crab (Whale Sea, Lv.8), Huchen (Giantwood River, Lv.9)</li><li><strong>대표 무지개 한정 곤충:</strong> Sunset Morpho (Deer Tower, Lv.10), Morpho Helena (Amethyst Beach, Lv.10), Atlas Beetle (Spirit-Oak Pine Forest, Lv.11), Goliath Beetle (Deer Tower, Lv.12), Glasswing Butterfly (Whale Mountain, Lv.14)</li><li><strong>대표 무지개 한정 새:</strong> Tern (East Sea/Seaside, Lv.7), American Flamingo (Amethyst Beach, Lv.9), Paradise Tanager (Suburbs, Lv.9), Azores Bullfinch (Lighthouse, Lv.10), Baikal Teal (Onsen Mountain Lake, Lv.11)</li></ul><p>전체 무지개 한정 표는 <a href=\"/guides/rainbow-weather/\">Rainbow Weather 전체 가이드</a>에서 확인할 수 있습니다.</p>"
+      ],
+      [
+        "search-tips",
+        "영문 도감과 함께 빠르게 찾는 법",
+        "<ol><li><strong>지역명과 날씨로 먼저 거르기:</strong> 게임 내 한국어 이름과 영문 이름이 다를 때는 지역(Suburban Lake, Deer Tower 등)과 날씨 필터를 먼저 선택하면 바로 찾을 수 있습니다.</li><li><strong>진행도 체크 도구 활용:</strong> <a href=\"/tools/my-progress/\">My Progress</a>에서 수집 완료 항목을 브라우저에 저장할 수 있습니다.</li><li><strong>공식·커뮤니티 정보 구분:</strong> 업데이트 일정과 쿠폰은 <a href=\"/ko/\">두근두근타운 한국어 허브</a>와 <a href=\"/codes/\">쿠폰 코드 페이지</a>를 기준으로 확인하세요.</li></ol>"
+      ]
+    ],
+    "related": "<a href=\"/ko/\">한국어 초보 허브</a> · <a href=\"/database/\">영문 통합 도감</a> · <a href=\"/guides/rainbow-weather/\">무지개 날씨 전체표</a> · <a href=\"/guides/map/\">지도</a>"
   }
 ]
