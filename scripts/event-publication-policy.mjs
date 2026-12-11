@@ -31,3 +31,22 @@ export function selectPublishableEvents(events, previousEvents, hasArtwork) {
   }
   return { published, pending };
 }
+
+export function fallbackEventsFromCatalog(previousEvents, reason = 'remote listing unavailable') {
+  if (!Array.isArray(previousEvents) || previousEvents.length === 0) {
+    throw new Error(`Event listing fetch failed with no local baseline: ${reason}`);
+  }
+  return previousEvents.map((event) => ({
+    slug: event.slug,
+    local: event.localSlug || event.slug,
+    name: event.name,
+    status: event.status,
+    type: event.type || '',
+    startDate: event.startDate || '',
+    endDate: event.endDate || '',
+    date: event.dateLabel || '',
+    officialUrl: event.officialUrl || '',
+    officialImageUrl: event.officialImageUrl || '',
+    officialVerified: Boolean(event.officialVerified),
+  }));
+}

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { statusForDatedEvent } from '../scripts/event-date-status.mjs';
-import { findLocalEventArtwork, selectPublishableEvents } from '../scripts/event-publication-policy.mjs';
+import { fallbackEventsFromCatalog, findLocalEventArtwork, selectPublishableEvents } from '../scripts/event-publication-policy.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const detector = path.join(root, 'scripts', 'detect-heartopia-event-changes.mjs');
@@ -161,4 +161,30 @@ test('event detector alerts only for new active or upcoming events', () => {
   assert.equal(report.changedEvents[0].changes[0].field, 'status');
   assert.equal(report.changedEvents[1].changes[0].field, 'catalog');
   fs.rmSync(temp, { recursive: true, force: true });
+});
+
+test('remote event listing failure falls back to existing catalog baseline', () => {
+  const fallback = fallbackEventsFromCatalog([
+    {
+      slug: 'whimsy-business-wave',
+      localSlug: 'whimsy-business-wave',
+      name: 'Whimsy Business Wave',
+      status: 'upcoming',
+      type: 'Fashionwave',
+      startDate: 'December 12, 2026',
+      endDate: 'January 30, 2027',
+      dateLabel: 'Prep: Dec 12–19 · Start: Dec 19, 2026 – Jan 30, 2027 (Server Time)',
+      officialUrl: 'https://store.steampowered.com/news/app/4025700/view/667257940512604217',
+      officialImageUrl: 'https://clan.fastly.steamstatic.com/images/45812445/a958ec3bd90e42b7f58e635ce26b8ee671c05860.jpg',
+      officialVerified: true,
+    },
+  ], 'Reader fallback 401 Unauthorized');
+  assert.equal(fallback.length, 1);
+  assert.equal(fallback[0].local, 'whimsy-business-wave');
+  assert.equal(fallback[0].date, 'Prep: Dec 12–19 · Start: Dec 19, 2026 – Jan 30, 2027 (Server Time)');
+  assert.equal(fallback[0].officialVerified, true);
+  assert.throws(
+    () => fallbackEventsFromCatalog([], 'Reader fallback 401 Unauthorized'),
+    /no local baseline/,
+  );
 });

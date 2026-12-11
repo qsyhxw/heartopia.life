@@ -3,7 +3,7 @@ import path from 'node:path';
 import { pickRemoteFields } from './sync-field-policy.mjs';
 import { renderHeartopiaEvents } from './render-heartopia-events.mjs';
 import { statusForDatedEvent } from './event-date-status.mjs';
-import { findLocalEventArtwork, selectPublishableEvents } from './event-publication-policy.mjs';
+import { fallbackEventsFromCatalog, findLocalEventArtwork, selectPublishableEvents } from './event-publication-policy.mjs';
 import { syncPath, writeSyncJson } from './sync-runtime.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -52,7 +52,9 @@ async function get(url) {
   if(response&&response.status!==403) throw Error(response.status+' '+response.statusText);
   const pathname=new URL(url).pathname;
   const readerUrl='https://r.jina.ai/http://www.heartodex.com'+pathname;
-  const reader=await fetch(readerUrl,{headers:{...headers,accept:'text/plain'}});
+  const readerHeaders={...headers,accept:'text/plain'};
+  if(process.env.JINA_API_KEY) readerHeaders.authorization='Bearer '+process.env.JINA_API_KEY;
+  const reader=await fetch(readerUrl,{headers:readerHeaders});
   if(!reader.ok) throw Error('Reader fallback '+reader.status+' '+reader.statusText);
   return reader.text();
 }
@@ -193,9 +195,18 @@ if(process.argv[2]==='--parse-fixture') {
   console.log(JSON.stringify(parsed,null,2));
   process.exit(0);
 }
-const remote=parse(await get(base+'/en/events/'));
-if(!remote.length) throw Error('Event parse safety check failed: no event cards found.');
-const details=await Promise.all(remote.map(enrich)), candidates=merge(details);
+let details;
+try {
+  const remoteHtml = await get(base+'/en/events/');
+  const remote = parse(remoteHtml);
+  if(!remote.length) throw Error('Event parse safety check failed: no event cards found.');
+  details = await Promise.all(remote.map(enrich));
+} catch (error) {
+  if (/Event parse safety check failed/.test(error?.message || '')) throw error;
+  console.log(`::warning::Event listing fetch unavailable (${error.message}); continuing with existing event baseline, official signals, and manual entries.`);
+  details = fallbackEventsFromCatalog(currentEventData.events || [], error.message);
+}
+const candidates=merge(details);
 const previousByRoute = new Map((currentEventData.events || []).map(event => [event.localSlug || event.slug, event]));
 for (const event of candidates) {
   const previous = previousByRoute.get(route(event));
