@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-12",
-  "count": 696,
+  "count": 695,
   "typeOrder": [
     "fish",
     "insects",
@@ -3891,21 +3891,6 @@
       "searchText": "brown noddy bird old sea lv 5 common brown noddy rainbow sunny rainy day dawn dusk night"
     },
     {
-      "id": "birds:chestnut-cheeked-starling",
-      "name": "Chestnut-Cheeked Starling",
-      "normalized": "chestnut cheeked starling",
-      "aliases": [
-        "Chestnut-Cheeked Starling"
-      ],
-      "type": "Bird",
-      "typeKey": "birds",
-      "image": "/img/birds/Chestnut-Cheeked-Starling.webp",
-      "href": "/database/birds/?search=Chestnut-Cheeked%20Starling",
-      "listingHref": "/database/birds/?search=Chestnut-Cheeked%20Starling",
-      "meta": "Windmill Flower Field | Lv. 11 | Common",
-      "searchText": "chestnut cheeked starling bird windmill flower field lv 11 common chestnut cheeked starling rainbow sunny rainy day dawn dusk night"
-    },
-    {
       "id": "birds:cinnamon-ground-dove",
       "name": "Cinnamon Ground Dove",
       "normalized": "cinnamon ground dove",
@@ -5052,15 +5037,16 @@
       "name": "Violet-Backed Starling",
       "normalized": "violet backed starling",
       "aliases": [
-        "Violet-Backed Starling"
+        "Violet-Backed Starling",
+        "chestnut-cheeked starling"
       ],
       "type": "Bird",
       "typeKey": "birds",
       "image": "/img/birds/Violet-Backed-Starling.webp",
       "href": "/database/birds/?search=Violet-Backed%20Starling",
       "listingHref": "/database/birds/?search=Violet-Backed%20Starling",
-      "meta": "Check in game | Lv. 11 | Auto-synced (location pending)",
-      "searchText": "violet backed starling bird check in game lv 11 auto synced location pending violet backed starling rainbow sunny rainy check in game"
+      "meta": "Windmill Flower Field | Lv. 11 | Common",
+      "searchText": "violet backed starling bird windmill flower field lv 11 common violet backed starling chestnut cheeked starling rainbow sunny rainy day dawn dusk night"
     },
     {
       "id": "birds:wallace-s-fruit-dove",

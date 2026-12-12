@@ -7,6 +7,8 @@ const match = page.match(/const birdData=(\[[\s\S]*?\])\s*;const birdLinks/);
 if (!match) throw new Error('Could not read birdData from database/birds/index.html');
 
 const entries = JSON.parse(match[1]);
+const synced = page.replace(/\b\d+(?= (?:Heartopia )?[Bb]irds\b|<\/strong> birds shown|<\/p><p class="text-xs text-cozy-wood">Registered birds)/g, String(entries.length));
+if (synced !== page) fs.writeFileSync(path.join(root, 'database/birds/index.html'), synced);
 const target = path.join(root, 'data', 'heartopia-birds.json');
 const prior = fs.existsSync(target) ? JSON.parse(fs.readFileSync(target, 'utf8')) : null;
 const generatedAt = prior && JSON.stringify(prior.birds) === JSON.stringify(entries)

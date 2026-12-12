@@ -2,8 +2,9 @@ import fs from 'node:fs';import path from 'node:path';import {inventory} from '.
 const expected=JSON.parse(fs.readFileSync('config/integrations.json'));const baseline=JSON.parse(fs.readFileSync('config/integrations.baseline.json'));const errors=[];const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.name.startsWith('.')||['_private','outputs','tests'].includes(e.name)?[]:e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name).replaceAll('\\','/')]);let files=walk('.').filter(f=>/\.html?$/i.test(f));if(!expected.reviewed)errors.push('Unreviewed configuration');
 import {createHash} from 'node:crypto';
 
-// Executable tails from the reviewed a04f34f6 pages. Only the leading JSON changes.
+// Reviewed executable tails from a04f34f6 and the December 12 starling alias migration. Only the leading JSON changes.
 const catalogTails = {
+  "database/birds/index.html": "3326cf36cde8f107a0984c6354edb4dc8f7e6d42a8aefee59ef1fb9babe3e8ed",
   "database/recipes/index.html": "d41daa9e5e05d39d5ba21aa4fbe2647832f1b284bd9b4a811f9b4cba393d6f38",
   "guides/achievements/index.html": "7b97b2c9d42fcfbde937306adf04c9f59a172c5d4af92b1f0dd3163541f09f84",
   "tools/crop-planner/index.html": "b68f7477c30dcbad109cb534cd95e3e4bf0648109ba2ee4db5641a64bc0a8d6a",
@@ -12,6 +13,7 @@ const catalogTails = {
 function catalogPrefix(file) {
   const load = key => JSON.parse(fs.readFileSync('data/heartopia-' + key + '.json', 'utf8'))[key];
   const encode = JSON.stringify;
+  if (file === 'database/birds/index.html') return 'const birdData=' + JSON.stringify(load('birds'), null, 2);
   if (file === 'guides/achievements/index.html') return 'const achievements=' + encode(load('achievements'));
   if (file === 'tools/crop-planner/index.html') {
     return 'const crops=' + encode(load('crops').map(x => ({
@@ -36,15 +38,16 @@ function expectedInventory(file, html) {
   if (!page) return;
   if (Object.hasOwn(catalogTails, file)) {
     const scripts = page.scripts.slice();
+    const slot = 7;
     const block = [...html.replaceAll('\r\n', '\n').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
-      .filter(m => !/application\/ld\+json/i.test(m[1]))[7];
+      .filter(m => !/application\/ld\+json/i.test(m[1]))[slot];
     const prefix = catalogPrefix(file);
     if (!block || block[1].trim() || !block[2].startsWith(prefix) || /<\/script/i.test(prefix))
       throw new Error('Catalog mismatch: ' + file);
     const tail = block[2].slice(prefix.length);
     if (createHash('sha256').update(tail).digest('hex') !== catalogTails[file])
       throw new Error('Unreviewed inline code: ' + file);
-    scripts[7] = {...scripts[7], sha256: inventory('<script>' + prefix + tail + '</script>').scripts[0].sha256};
+    scripts[slot] = {...scripts[slot], sha256: inventory('<script>' + prefix + tail + '</script>').scripts[0].sha256};
     return {...page, scripts};
   }
   if (file === 'tools/my-progress/index.html') {

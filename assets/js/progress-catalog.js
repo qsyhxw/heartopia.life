@@ -1908,12 +1908,6 @@ window.heartopiaProgressCatalog = {
         "detail": "Old Sea · Lv. 11 · Rainbow, Rainy"
       },
       {
-        "id": "chestnut-cheeked starling",
-        "name": "Chestnut-Cheeked Starling",
-        "image": "/img/birds/Chestnut-Cheeked-Starling.webp",
-        "detail": "Windmill Flower Field · Lv. 11 · Rainbow, Sunny, Rainy"
-      },
-      {
         "id": "blue-headed quail-dove",
         "name": "Blue-Headed Quail-Dove",
         "image": "/img/birds/Blue-Headed-Quail-Dove.webp",
@@ -2049,7 +2043,7 @@ window.heartopiaProgressCatalog = {
         "id": "violet-backed starling",
         "name": "Violet-Backed Starling",
         "image": "/img/birds/Violet-Backed-Starling.webp",
-        "detail": "Check in game · Lv. 11 · Rainbow, Sunny, Rainy"
+        "detail": "Windmill Flower Field · Lv. 11 · Rainbow, Sunny, Rainy"
       },
       {
         "id": "apple raven",

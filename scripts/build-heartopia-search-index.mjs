@@ -157,6 +157,7 @@ for (const item of birds) {
   addEntry({
     type: 'Bird',
     typeKey: 'birds',
+    aliases: item.name === 'violet-backed starling' ? ['chestnut-cheeked starling'] : [],
     name,
     image: `/img/birds/${item.img}`,
     href: birdLinks[item.name] || findDetailPath('database/birds', { ...item, name }) || listingHref,

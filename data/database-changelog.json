@@ -70,7 +70,7 @@
   ],
   "totals": {
     "fish": 130,
-    "birds": 115,
+    "birds": 114,
     "insects": 106,
     "wildlife": 11,
     "crops": 21,
@@ -84,6 +84,40 @@
     "events": 19
   },
   "entries": [
+    {
+      "id": "2026-12-12-1ab8a52df4fe297a",
+      "timestamp": "2026-12-12T03:06:10.087Z",
+      "date": "2026-12-12",
+      "title": "Database records updated",
+      "summary": "1 Bird updated · 1 Bird removed",
+      "signature": "1ab8a52df4fe297a",
+      "changes": [
+        {
+          "category": "Birds",
+          "singular": "Bird",
+          "categoryId": "birds",
+          "action": "updated",
+          "count": 1,
+          "items": [
+            "violet-backed starling"
+          ],
+          "truncated": false,
+          "url": "/database/birds/"
+        },
+        {
+          "category": "Birds",
+          "singular": "Bird",
+          "categoryId": "birds",
+          "action": "removed",
+          "count": 1,
+          "items": [
+            "chestnut-cheeked starling"
+          ],
+          "truncated": false,
+          "url": "/database/birds/"
+        }
+      ]
+    },
     {
       "id": "2026-12-12-64b977611fdc001c",
       "timestamp": "2026-12-12T00:30:11.811Z",

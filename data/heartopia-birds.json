@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-10-18",
-  "count": 115,
+  "generatedAt": "2026-12-12",
+  "count": 114,
   "birds": [
     {
       "name": "mallard",
@@ -723,15 +723,6 @@
       "img": "Inca-Tern.webp"
     },
     {
-      "name": "chestnut-cheeked starling",
-      "level": 11,
-      "weather": "Rainbow, Sunny, Rainy",
-      "time": "Day, Dawn, Dusk, Night",
-      "location": "Windmill Flower Field",
-      "category": "Common",
-      "img": "Chestnut-Cheeked-Starling.webp"
-    },
-    {
       "name": "blue-headed quail-dove",
       "level": 11,
       "weather": "Rainbow, Sunny",
@@ -933,9 +924,9 @@
       "name": "violet-backed starling",
       "level": 11,
       "weather": "Rainbow, Sunny, Rainy",
-      "time": "Check in game",
-      "location": "Check in game",
-      "category": "Auto-synced (location pending)",
+      "time": "Day, Dawn, Dusk, Night",
+      "location": "Windmill Flower Field",
+      "category": "Common",
       "img": "Violet-Backed-Starling.webp"
     },
     {
