@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08",
-  "count": 125,
+  "generatedAt": "2026-12-12",
+  "count": 130,
   "fish": [
     {
       "name": "Barbel",
@@ -1202,70 +1202,125 @@
       "maxValue": 0
     },
     {
+      "name": "Black Garfish",
+      "location": "Forest Lake",
+      "level": 1,
+      "shadow": "Large",
+      "category": "Echo of Ancients",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "215 / 322 / 430 / 860 / 1,720",
+      "image": "/img/fish/Black-Garfish.webp",
+      "maxValue": 1720
+    },
+    {
+      "name": "Brown Garfish",
+      "location": "Forest Lake",
+      "level": 1,
+      "shadow": "Large",
+      "category": "Echo of Ancients",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "215 / 322 / 430 / 860 / 1,720",
+      "image": "/img/fish/Brown-Garfish.webp",
+      "maxValue": 1720
+    },
+    {
+      "name": "Golden Garfish",
+      "location": "Garfish Event (extra phase)",
+      "level": 1,
+      "shadow": "Large",
+      "category": "Echo of Ancients",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "Unlisted",
+      "image": "/img/fish/Golden-Garfish.webp",
+      "maxValue": 0
+    },
+    {
+      "name": "Pale Gold Garfish",
+      "location": "Forest Lake",
+      "level": 1,
+      "shadow": "Large",
+      "category": "Echo of Ancients",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "215 / 322 / 430 / 860 / 1,720",
+      "image": "/img/fish/Pale-Gold-Garfish.webp",
+      "maxValue": 1720
+    },
+    {
+      "name": "Silver Garfish",
+      "location": "Forest Lake",
+      "level": 1,
+      "shadow": "Large",
+      "category": "Echo of Ancients",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "215 / 322 / 430 / 860 / 1,720",
+      "image": "/img/fish/Silver-Garfish.webp",
+      "maxValue": 1720
+    },
+    {
       "name": "Blue Sea Angel",
-      "location": "Check in game",
+      "location": "Old Sea",
       "level": 1,
-      "shadow": "Check in game",
-      "category": "Auto-synced (location pending)",
-      "schedule": "Rainbow, Sunny, Rainy; Check in game",
-      "value": "Check in game",
+      "shadow": "Small",
+      "category": "Night of Divination",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "100 / 150 / 200 / 400 / 800",
       "image": "/img/fish/Blue-Sea-Angel.webp",
-      "maxValue": 0
-    },
-    {
-      "name": "Golden Cuttlefish",
-      "location": "Check in game",
-      "level": 1,
-      "shadow": "Check in game",
-      "category": "Auto-synced (location pending)",
-      "schedule": "Rainbow, Sunny, Rainy; Check in game",
-      "value": "Check in game",
-      "image": "/img/fish/Golden-Cuttlefish.webp",
-      "maxValue": 0
-    },
-    {
-      "name": "Green Sea Angel",
-      "location": "Check in game",
-      "level": 1,
-      "shadow": "Check in game",
-      "category": "Auto-synced (location pending)",
-      "schedule": "Rainbow, Sunny, Rainy; Check in game",
-      "value": "Check in game",
-      "image": "/img/fish/Green-Sea-Angel.webp",
-      "maxValue": 0
-    },
-    {
-      "name": "Pharaoh Cuttlefish",
-      "location": "Check in game",
-      "level": 1,
-      "shadow": "Check in game",
-      "category": "Auto-synced (location pending)",
-      "schedule": "Rainbow, Sunny, Rainy; Check in game",
-      "value": "Check in game",
-      "image": "/img/fish/Pharaoh-Cuttlefish.webp",
-      "maxValue": 0
+      "maxValue": 800
     },
     {
       "name": "Purple Sea Angel",
-      "location": "Check in game",
+      "location": "Spectral Shoal Event · Old Sea",
       "level": 1,
-      "shadow": "Check in game",
-      "category": "Auto-synced (location pending)",
-      "schedule": "Rainbow, Sunny, Rainy; Check in game",
-      "value": "Check in game",
+      "shadow": "Small",
+      "category": "Night of Divination",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "150 / 225 / 300 / 600 / 1,200",
       "image": "/img/fish/Purple-Sea-Angel.webp",
-      "maxValue": 0
+      "maxValue": 1200
+    },
+    {
+      "name": "Green Sea Angel",
+      "location": "Spectral Shoal Event · Old Sea",
+      "level": 1,
+      "shadow": "Small",
+      "category": "Night of Divination",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "150 / 225 / 300 / 600 / 1,200",
+      "image": "/img/fish/Green-Sea-Angel.webp",
+      "maxValue": 1200
+    },
+    {
+      "name": "Golden Cuttlefish",
+      "location": "Old Sea",
+      "level": 1,
+      "shadow": "Medium",
+      "category": "Night of Divination",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "155 / 232 / 310 / 620 / 1,240",
+      "image": "/img/fish/Golden-Cuttlefish.webp",
+      "maxValue": 1240
     },
     {
       "name": "Spineless Cuttlefish",
-      "location": "Check in game",
+      "location": "Old Sea",
       "level": 1,
-      "shadow": "Check in game",
-      "category": "Auto-synced (location pending)",
-      "schedule": "Rainbow, Sunny, Rainy; Check in game",
-      "value": "Check in game",
+      "shadow": "Medium",
+      "category": "Night of Divination",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "155 / 232 / 310 / 620 / 1,240",
       "image": "/img/fish/Spineless-Cuttlefish.webp",
-      "maxValue": 0
+      "maxValue": 1240
+    },
+    {
+      "name": "Pharaoh Cuttlefish",
+      "location": "Old Sea",
+      "level": 1,
+      "shadow": "Medium",
+      "category": "Night of Divination",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "155 / 232 / 310 / 620 / 1,240",
+      "image": "/img/fish/Pharaoh-Cuttlefish.webp",
+      "maxValue": 1240
     },
     {
       "name": "Blue Brick Clownfish",

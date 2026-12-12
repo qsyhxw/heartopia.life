@@ -233,6 +233,78 @@
       "availability": "Available",
       "recipeCount": 11,
       "sourceSlug": "tea-leaves"
+    },
+    {
+      "name": "Cinnamon Cocoa Powder",
+      "category": "Night of Divination",
+      "image": "/img/ingredients/Cinnamon-Cocoa-Powder.webp",
+      "availability": "Event ended",
+      "sourceSlug": "cinnamon-cocoa-powder",
+      "buyPrice": 50,
+      "recipeCount": 8
+    },
+    {
+      "name": "Tom Yum Paste",
+      "category": "Night of Divination",
+      "image": "/img/ingredients/Tom-Yum-Paste.webp",
+      "availability": "Event ended",
+      "sourceSlug": "tom-yum-paste",
+      "buyPrice": 50,
+      "recipeCount": 4
+    },
+    {
+      "name": "Osmanthus Jam",
+      "category": "Autumn Moon Treasury",
+      "image": "/img/ingredients/Osmanthus-Jam.webp",
+      "availability": "Event ended",
+      "sourceSlug": "osmanthus-jam",
+      "buyPrice": 100,
+      "recipeCount": 2
+    },
+    {
+      "name": "Ace Chicken",
+      "category": "Burger Bliss",
+      "image": "/img/ingredients/Ace-Chicken.webp",
+      "availability": "Event ended",
+      "sourceSlug": "ace-chicken",
+      "buyPrice": 100,
+      "recipeCount": 2
+    },
+    {
+      "name": "Ace Beef",
+      "category": "Burger Bliss",
+      "image": "/img/ingredients/Ace-Beef.webp",
+      "availability": "Event ended",
+      "sourceSlug": "ace-beef",
+      "buyPrice": 200,
+      "recipeCount": 1
+    },
+    {
+      "name": "Spirulina Powder",
+      "category": "Call of Whales",
+      "image": "/img/ingredients/Spirulina-Powder.webp",
+      "availability": "Event ended",
+      "sourceSlug": "spirulina-powder",
+      "buyPrice": 50,
+      "recipeCount": 1
+    },
+    {
+      "name": "Fruitwood Charcoal",
+      "category": "Echo of Ancients",
+      "image": "/img/ingredients/Fruitwood-Charcoal.webp",
+      "availability": "Event ended",
+      "sourceSlug": "fruitwood-charcoal",
+      "buyPrice": 50,
+      "recipeCount": 6
+    },
+    {
+      "name": "Concentrated Date Paste",
+      "category": "Echo of Ancients",
+      "image": "/img/ingredients/Concentrated-Date-Paste.webp",
+      "availability": "Event ended",
+      "sourceSlug": "concentrated-date-paste",
+      "buyPrice": 50,
+      "recipeCount": 6
     }
   ]
 }

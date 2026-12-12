@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-07-28",
-  "count": 173,
+  "generatedAt": "2026-12-12",
+  "count": 227,
   "recipes": [
     {
       "name": "Afternoon Tea",
@@ -120,7 +120,7 @@
       "name": "Apple Pearl Cake",
       "level": 1,
       "category": "Call of Whales",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/apple-pearl-cake.webp",
       "slug": "apple-pearl-cake",
       "ingredients": [
@@ -539,7 +539,7 @@
       "name": "Blueberry Pearl Cake",
       "level": 1,
       "category": "Call of Whales",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/blueberry-pearl-cake.webp",
       "slug": "blueberry-pearl-cake",
       "ingredients": [
@@ -1090,6 +1090,274 @@
       "eventTokens": []
     },
     {
+      "name": "Cape Gooseberry & Apple Hot Cocoa",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/cape-gooseberry-apple-hot-cocoa.webp",
+      "slug": "cape-gooseberry-apple-hot-cocoa",
+      "ingredients": [
+        {
+          "name": "Cape Gooseberry",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Cinnamon Cocoa Powder",
+          "amount": 1
+        },
+        {
+          "name": "Apple",
+          "amount": 1
+        }
+      ],
+      "market": [
+        260,
+        390,
+        520,
+        1040
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Cape Gooseberry & Blueberry Hot Cocoa",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/cape-gooseberry-blueberry-hot-cocoa.webp",
+      "slug": "cape-gooseberry-blueberry-hot-cocoa",
+      "ingredients": [
+        {
+          "name": "Cinnamon Cocoa Powder",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Cape Gooseberry",
+          "amount": 1
+        },
+        {
+          "name": "Blueberry",
+          "amount": 1
+        }
+      ],
+      "market": [
+        240,
+        360,
+        480,
+        960
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Cape Gooseberry & Grape Hot Cocoa",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/cape-gooseberry-grape-hot-cocoa.webp",
+      "slug": "cape-gooseberry-grape-hot-cocoa",
+      "ingredients": [
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Grape",
+          "amount": 1
+        },
+        {
+          "name": "Cape Gooseberry",
+          "amount": 1
+        },
+        {
+          "name": "Cinnamon Cocoa Powder",
+          "amount": 1
+        }
+      ],
+      "market": [
+        690,
+        1035,
+        1380,
+        2760
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Cape Gooseberry & Mandarin Hot Cocoa",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/cape-gooseberry-mandarin-hot-cocoa.webp",
+      "slug": "cape-gooseberry-mandarin-hot-cocoa",
+      "ingredients": [
+        {
+          "name": "Cape Gooseberry",
+          "amount": 1
+        },
+        {
+          "name": "Cinnamon Cocoa Powder",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Mandarin",
+          "amount": 1
+        }
+      ],
+      "market": [
+        260,
+        390,
+        520,
+        1040
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Cape Gooseberry & Pineapple Hot Cocoa",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/cape-gooseberry-pineapple-hot-cocoa.webp",
+      "slug": "cape-gooseberry-pineapple-hot-cocoa",
+      "ingredients": [
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Pineapple",
+          "amount": 1
+        },
+        {
+          "name": "Cape Gooseberry",
+          "amount": 1
+        },
+        {
+          "name": "Cinnamon Cocoa Powder",
+          "amount": 1
+        }
+      ],
+      "market": [
+        260,
+        390,
+        520,
+        1040
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Cape Gooseberry & Raspberry Hot Cocoa",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/cape-gooseberry-raspberry-hot-cocoa.webp",
+      "slug": "cape-gooseberry-raspberry-hot-cocoa",
+      "ingredients": [
+        {
+          "name": "Cape Gooseberry",
+          "amount": 1
+        },
+        {
+          "name": "Cinnamon Cocoa Powder",
+          "amount": 1
+        },
+        {
+          "name": "Raspberry",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        260,
+        390,
+        520,
+        1040
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Cape Gooseberry & Strawberry Hot Cocoa",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/cape-gooseberry-strawberry-hot-cocoa.webp",
+      "slug": "cape-gooseberry-strawberry-hot-cocoa",
+      "ingredients": [
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Cape Gooseberry",
+          "amount": 1
+        },
+        {
+          "name": "Cinnamon Cocoa Powder",
+          "amount": 1
+        },
+        {
+          "name": "Strawberry",
+          "amount": 1
+        }
+      ],
+      "market": [
+        580,
+        870,
+        1160,
+        2320
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Cape Gooseberry Hot Cocoa",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/cape-gooseberry-hot-cocoa.webp",
+      "slug": "cape-gooseberry-hot-cocoa",
+      "ingredients": [
+        {
+          "name": "Cape Gooseberry",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Cinnamon Cocoa Powder",
+          "amount": 1
+        }
+      ],
+      "market": [
+        240,
+        360,
+        480,
+        960
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
       "name": "Caramel Popcorn Bucket",
       "level": 1,
       "category": "Dreamlight Cinematics",
@@ -1214,6 +1482,36 @@
       "eventTokens": []
     },
     {
+      "name": "Chocolate Mooncake",
+      "level": 1,
+      "category": "Autumn Moon Treasury",
+      "availability": "Finished Event",
+      "image": "/img/recipes/chocolate-mooncake.webp",
+      "slug": "chocolate-mooncake",
+      "ingredients": [
+        {
+          "name": "Cacao Bean",
+          "amount": 1
+        },
+        {
+          "name": "Egg",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 2
+        }
+      ],
+      "market": [
+        1050,
+        1575,
+        2100,
+        4200
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
       "name": "Chocolate Sauce",
       "level": 1,
       "category": "Base Game",
@@ -1244,7 +1542,7 @@
       "name": "Cinnamoroll Crepe",
       "level": 1,
       "category": "SANRIO CHARACTERS",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/cinnamoroll-crepe.webp",
       "slug": "cinnamoroll-crepe",
       "ingredients": [
@@ -1523,6 +1821,206 @@
       "eventTokens": []
     },
     {
+      "name": "Creamy Pumpkin Carrot Soup",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/creamy-pumpkin-carrot-soup.webp",
+      "slug": "creamy-pumpkin-carrot-soup",
+      "ingredients": [
+        {
+          "name": "Pumpkin",
+          "amount": 1
+        },
+        {
+          "name": "Carrot",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Honey Mushroom",
+          "amount": 1
+        }
+      ],
+      "market": [
+        370,
+        555,
+        740,
+        1480
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Creamy Pumpkin Corn Soup",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/creamy-pumpkin-corn-soup.webp",
+      "slug": "creamy-pumpkin-corn-soup",
+      "ingredients": [
+        {
+          "name": "Honey Mushroom",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Pumpkin",
+          "amount": 1
+        },
+        {
+          "name": "Corn",
+          "amount": 1
+        }
+      ],
+      "market": [
+        730,
+        1095,
+        1460,
+        2920
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Creamy Pumpkin Eggplant Soup",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/creamy-pumpkin-eggplant-soup.webp",
+      "slug": "creamy-pumpkin-eggplant-soup",
+      "ingredients": [
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Pumpkin",
+          "amount": 1
+        },
+        {
+          "name": "Honey Mushroom",
+          "amount": 1
+        },
+        {
+          "name": "Eggplant",
+          "amount": 1
+        }
+      ],
+      "market": [
+        620,
+        930,
+        1240,
+        2480
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Creamy Pumpkin Mushroom Soup",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/creamy-pumpkin-mushroom-soup.webp",
+      "slug": "creamy-pumpkin-mushroom-soup",
+      "ingredients": [
+        {
+          "name": "Pumpkin",
+          "amount": 1
+        },
+        {
+          "name": "Honey Mushroom",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        240,
+        360,
+        480,
+        960
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Creamy Pumpkin Potato Soup",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/creamy-pumpkin-potato-soup.webp",
+      "slug": "creamy-pumpkin-potato-soup",
+      "ingredients": [
+        {
+          "name": "Potatoes",
+          "amount": 1
+        },
+        {
+          "name": "Pumpkin",
+          "amount": 1
+        },
+        {
+          "name": "Honey Mushroom",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        300,
+        450,
+        600,
+        1200
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Creamy Pumpkin Tomato Soup",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/creamy-pumpkin-tomato-soup.webp",
+      "slug": "creamy-pumpkin-tomato-soup",
+      "ingredients": [
+        {
+          "name": "Pumpkin",
+          "amount": 1
+        },
+        {
+          "name": "Tomato",
+          "amount": 1
+        },
+        {
+          "name": "Honey Mushroom",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        240,
+        360,
+        480,
+        960
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
       "name": "Creamy White Radish Soup",
       "level": 1,
       "category": "Winter Frost Season",
@@ -1611,6 +2109,41 @@
       "eventTokens": []
     },
     {
+      "name": "Double Chicken Burger",
+      "level": 1,
+      "category": "Burger Bliss",
+      "availability": "Finished Event",
+      "image": "/img/recipes/double-chicken-burger.webp",
+      "slug": "double-chicken-burger",
+      "ingredients": [
+        {
+          "name": "Lettuce",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 2
+        },
+        {
+          "name": "Ace Chicken",
+          "amount": 1
+        }
+      ],
+      "market": [
+        1210,
+        1815,
+        2420,
+        4840
+      ],
+      "energy": [
+        50,
+        60,
+        70,
+        80
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Egg",
       "level": 1,
       "category": "Base Game",
@@ -1638,6 +2171,41 @@
         24,
         28,
         32
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Egg Rice Bowl (Bancho's Pick)",
+      "level": 1,
+      "category": "Dave the Diver",
+      "availability": "Finished Event",
+      "image": "/img/recipes/egg-rice-bowl-banchos-pick.webp",
+      "slug": "egg-rice-bowl-banchos-pick",
+      "ingredients": [
+        {
+          "name": "Sea Grape",
+          "amount": 1
+        },
+        {
+          "name": "Paddy",
+          "amount": 2
+        },
+        {
+          "name": "Egg",
+          "amount": 1
+        }
+      ],
+      "market": [
+        310,
+        465,
+        620,
+        1240
+      ],
+      "energy": [
+        40,
+        48,
+        56,
+        64
       ],
       "eventTokens": []
     },
@@ -1682,6 +2250,42 @@
         48,
         56,
         64
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Fried Shrimp Sushi (Bancho's Pick)",
+      "level": 1,
+      "category": "Dave the Diver",
+      "availability": "Finished Event",
+      "image": "/img/recipes/fried-shrimp-sushi-banchos-pick.webp",
+      "slug": "fried-shrimp-sushi-banchos-pick",
+      "ingredients": [
+        {
+          "name": "Paddy",
+          "amount": 1
+        },
+        {
+          "name": "Cooking Oil",
+          "amount": 1
+        },
+        {
+          "name": "Oriental Shrimp",
+          "amount": 1
+        },
+        {
+          "name": "Common Prawn",
+          "amount": 1
+        }
+      ],
+      "market": [
+        430,
+        645,
+        860,
+        1720
+      ],
+      "energy": [
+        45
       ],
       "eventTokens": []
     },
@@ -1741,6 +2345,23 @@
         240,
         320,
         640
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Gloomwood Meal",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/gloomwood-meal.webp",
+      "slug": "gloomwood-meal",
+      "ingredients": [],
+      "market": [
+        1060,
+        1590,
+        2120,
+        4240
       ],
       "energy": [],
       "eventTokens": []
@@ -2013,6 +2634,212 @@
       "eventTokens": []
     },
     {
+      "name": "Grilled Meat & Carrots",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/grilled-meat-carrots.webp",
+      "slug": "grilled-meat-carrots",
+      "ingredients": [
+        {
+          "name": "Fruitwood Charcoal",
+          "amount": 1
+        },
+        {
+          "name": "Carrot",
+          "amount": 1
+        },
+        {
+          "name": "Meat",
+          "amount": 2
+        }
+      ],
+      "market": [
+        710,
+        1065,
+        1420,
+        2840
+      ],
+      "energy": [
+        70,
+        84,
+        98,
+        112
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Grilled Meat & Corn",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/grilled-meat-corn.webp",
+      "slug": "grilled-meat-corn",
+      "ingredients": [
+        {
+          "name": "Corn",
+          "amount": 1
+        },
+        {
+          "name": "Fruitwood Charcoal",
+          "amount": 1
+        },
+        {
+          "name": "Meat",
+          "amount": 2
+        }
+      ],
+      "market": [
+        1070,
+        1605,
+        2140,
+        4280
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Grilled Meat & Eggplants",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/grilled-meat-eggplants.webp",
+      "slug": "grilled-meat-eggplants",
+      "ingredients": [
+        {
+          "name": "Eggplant",
+          "amount": 1
+        },
+        {
+          "name": "Meat",
+          "amount": 2
+        },
+        {
+          "name": "Fruitwood Charcoal",
+          "amount": 1
+        }
+      ],
+      "market": [
+        960,
+        1440,
+        1920,
+        3840
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Grilled Meat & Potatoes",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/grilled-meat-potatoes.webp",
+      "slug": "grilled-meat-potatoes",
+      "ingredients": [
+        {
+          "name": "Meat",
+          "amount": 2
+        },
+        {
+          "name": "Potatoes",
+          "amount": 1
+        },
+        {
+          "name": "Fruitwood Charcoal",
+          "amount": 1
+        }
+      ],
+      "market": [
+        630,
+        945,
+        1260,
+        2520
+      ],
+      "energy": [
+        60,
+        72,
+        84,
+        96
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Grilled Meat & Tomatoes",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/grilled-meat-tomatoes.webp",
+      "slug": "grilled-meat-tomatoes",
+      "ingredients": [
+        {
+          "name": "Tomato",
+          "amount": 1
+        },
+        {
+          "name": "Fruitwood Charcoal",
+          "amount": 1
+        },
+        {
+          "name": "Meat",
+          "amount": 2
+        }
+      ],
+      "market": [
+        580,
+        870,
+        1160,
+        2320
+      ],
+      "energy": [
+        50,
+        60,
+        70,
+        80
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Grilled Meat & Vegetables",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/grilled-meat-vegetables.webp",
+      "slug": "grilled-meat-vegetables",
+      "ingredients": [
+        {
+          "name": "Fruitwood Charcoal",
+          "amount": 1
+        },
+        {
+          "name": "Meat",
+          "amount": 2
+        }
+      ],
+      "market": [
+        580,
+        870,
+        1160,
+        2320
+      ],
+      "energy": [
+        50,
+        60,
+        70,
+        80
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Grilled Mushrooms",
       "level": 1,
       "category": "Base Game",
@@ -2119,7 +2946,7 @@
       "name": "Grilled Squid w/ Apple Jam",
       "level": 1,
       "category": "Call of Whales",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/grilled-squid-w-apple-jam.webp",
       "slug": "grilled-squid-w-apple-jam",
       "ingredients": [
@@ -2149,7 +2976,7 @@
       "name": "Grilled Squid w/ Blueberry Jam",
       "level": 1,
       "category": "Call of Whales",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/grilled-squid-w-blueberry-jam.webp",
       "slug": "grilled-squid-w-blueberry-jam",
       "ingredients": [
@@ -2179,7 +3006,7 @@
       "name": "Grilled Squid w/ Fruit Jam",
       "level": 1,
       "category": "Call of Whales",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/grilled-squid-w-fruit-jam.webp",
       "slug": "grilled-squid-w-fruit-jam",
       "ingredients": [
@@ -2209,7 +3036,7 @@
       "name": "Grilled Squid w/ Pineapple Jam",
       "level": 1,
       "category": "Call of Whales",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/grilled-squid-w-pineapple-jam.webp",
       "slug": "grilled-squid-w-pineapple-jam",
       "ingredients": [
@@ -2239,7 +3066,7 @@
       "name": "Grilled Squid w/ Starfruit Jam",
       "level": 1,
       "category": "Call of Whales",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/grilled-squid-w-starfruit-jam.webp",
       "slug": "grilled-squid-w-starfruit-jam",
       "ingredients": [
@@ -2269,7 +3096,7 @@
       "name": "Grilled Squid w/ Strawberry Jam",
       "level": 1,
       "category": "Call of Whales",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/grilled-squid-w-strawberry-jam.webp",
       "slug": "grilled-squid-w-strawberry-jam",
       "ingredients": [
@@ -2449,7 +3276,7 @@
       "name": "Kuromi Crepe",
       "level": 1,
       "category": "SANRIO CHARACTERS",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/kuromi-crepe.webp",
       "slug": "kuromi-crepe",
       "ingredients": [
@@ -2479,6 +3306,67 @@
       "energy": [
         80
       ],
+      "eventTokens": []
+    },
+    {
+      "name": "Large Chocolate Mooncake",
+      "level": 1,
+      "category": "Autumn Moon Treasury",
+      "availability": "Finished Event",
+      "image": "/img/recipes/large-chocolate-mooncake.webp",
+      "slug": "large-chocolate-mooncake",
+      "ingredients": [
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        3300,
+        4950,
+        6600,
+        13200
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Large Egg Yolk Mooncake",
+      "level": 1,
+      "category": "Autumn Moon Treasury",
+      "availability": "Finished Event",
+      "image": "/img/recipes/large-egg-yolk-mooncake.webp",
+      "slug": "large-egg-yolk-mooncake",
+      "ingredients": [
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        2610,
+        3915,
+        5220,
+        10440
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Large Moon Rabbit Snow Skin Mooncake",
+      "level": 1,
+      "category": "Autumn Moon Treasury",
+      "availability": "Finished Event",
+      "image": "/img/recipes/large-moon-rabbit-snow-skin-mooncake.webp",
+      "slug": "large-moon-rabbit-snow-skin-mooncake",
+      "ingredients": [],
+      "market": [
+        1100,
+        1650,
+        2200,
+        4400
+      ],
+      "energy": [],
       "eventTokens": []
     },
     {
@@ -2643,7 +3531,7 @@
       "name": "Mandarin Pearl Cake",
       "level": 1,
       "category": "Call of Whales",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/mandarin-pearl-cake.webp",
       "slug": "mandarin-pearl-cake",
       "ingredients": [
@@ -2930,6 +3818,92 @@
       "eventTokens": []
     },
     {
+      "name": "Moon Rabbit Lava Mooncake",
+      "level": 1,
+      "category": "Autumn Moon Treasury",
+      "availability": "Finished Event",
+      "image": "/img/recipes/moon-rabbit-lava-mooncake.webp",
+      "slug": "moon-rabbit-lava-mooncake",
+      "ingredients": [
+        {
+          "name": "Rice Flour",
+          "amount": 2
+        },
+        {
+          "name": "Pasteurized Egg",
+          "amount": 1
+        },
+        {
+          "name": "Osmanthus Jam",
+          "amount": 1
+        }
+      ],
+      "market": [
+        350,
+        525,
+        700,
+        1400
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Moon Rabbit Snow Skin Mooncake",
+      "level": 1,
+      "category": "Autumn Moon Treasury",
+      "availability": "Finished Event",
+      "image": "/img/recipes/moon-rabbit-snow-skin-mooncake.webp",
+      "slug": "moon-rabbit-snow-skin-mooncake",
+      "ingredients": [
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Red Bean",
+          "amount": 1
+        },
+        {
+          "name": "Rice Flour",
+          "amount": 2
+        }
+      ],
+      "market": [
+        250,
+        375,
+        500,
+        1000
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Mooncake",
+      "level": 1,
+      "category": "Autumn Moon Treasury",
+      "availability": "Finished Event",
+      "image": "/img/recipes/mooncake.webp",
+      "slug": "mooncake",
+      "ingredients": [
+        {
+          "name": "Wheat",
+          "amount": 2
+        },
+        {
+          "name": "Egg",
+          "amount": 2
+        }
+      ],
+      "market": [
+        820,
+        1230,
+        1640,
+        3280
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
       "name": "Mushroom Pie",
       "level": 1,
       "category": "Base Game",
@@ -2964,7 +3938,7 @@
       "name": "My Melody Crepe",
       "level": 1,
       "category": "SANRIO CHARACTERS",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/my-melody-crepe.webp",
       "slug": "my-melody-crepe",
       "ingredients": [
@@ -2998,7 +3972,7 @@
       "name": "Ocean Feast",
       "level": 1,
       "category": "Call of Whales",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/ocean-feast.webp",
       "slug": "ocean-feast",
       "ingredients": [],
@@ -3015,7 +3989,7 @@
       "name": "Ocean Iced Drink",
       "level": 1,
       "category": "Call of Whales",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/ocean-iced-drink.webp",
       "slug": "ocean-iced-drink",
       "ingredients": [
@@ -3194,6 +4168,36 @@
         49,
         56
       ],
+      "eventTokens": []
+    },
+    {
+      "name": "Osmanthus Roasted Milk Tea",
+      "level": 1,
+      "category": "Autumn Moon Treasury",
+      "availability": "Finished Event",
+      "image": "/img/recipes/osmanthus-roasted-milk-tea.webp",
+      "slug": "osmanthus-roasted-milk-tea",
+      "ingredients": [
+        {
+          "name": "Tea Leaves",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 2
+        },
+        {
+          "name": "Osmanthus Jam",
+          "amount": 1
+        }
+      ],
+      "market": [
+        570,
+        855,
+        1140,
+        2280
+      ],
+      "energy": [],
       "eventTokens": []
     },
     {
@@ -3481,6 +4485,484 @@
       "eventTokens": []
     },
     {
+      "name": "Prickly Pear & Apple Juice",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/prickly-pear-apple-juice.webp",
+      "slug": "prickly-pear-apple-juice",
+      "ingredients": [
+        {
+          "name": "Prickly Pear",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Apple",
+          "amount": 2
+        }
+      ],
+      "market": [
+        270,
+        405,
+        540,
+        1080
+      ],
+      "energy": [
+        25,
+        30,
+        35,
+        40
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Prickly Pear & Black Garfish Soup",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/prickly-pear-black-garfish-soup.webp",
+      "slug": "prickly-pear-black-garfish-soup",
+      "ingredients": [
+        {
+          "name": "Concentrated Date Paste",
+          "amount": 2
+        },
+        {
+          "name": "Prickly Pear",
+          "amount": 1
+        }
+      ],
+      "market": [
+        400,
+        600,
+        800,
+        1600
+      ],
+      "energy": [
+        40,
+        48,
+        56,
+        64
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Prickly Pear & Blueberry Juice",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/prickly-pear-blueberry-juice.webp",
+      "slug": "prickly-pear-blueberry-juice",
+      "ingredients": [
+        {
+          "name": "Blueberry",
+          "amount": 2
+        },
+        {
+          "name": "Prickly Pear",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        220,
+        330,
+        440,
+        880
+      ],
+      "energy": [
+        20,
+        24,
+        28,
+        32
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Prickly Pear & Brown Garfish Soup",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/prickly-pear-brown-garfish-soup.webp",
+      "slug": "prickly-pear-brown-garfish-soup",
+      "ingredients": [
+        {
+          "name": "Concentrated Date Paste",
+          "amount": 2
+        },
+        {
+          "name": "Prickly Pear",
+          "amount": 1
+        }
+      ],
+      "market": [
+        400,
+        600,
+        800,
+        1600
+      ],
+      "energy": [
+        40,
+        48,
+        56,
+        64
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Prickly Pear & Golden Garfish Soup",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/prickly-pear-golden-garfish-soup.webp",
+      "slug": "prickly-pear-golden-garfish-soup",
+      "ingredients": [
+        {
+          "name": "Prickly Pear",
+          "amount": 1
+        },
+        {
+          "name": "Concentrated Date Paste",
+          "amount": 2
+        },
+        {
+          "name": "Golden Garfish",
+          "amount": 1
+        }
+      ],
+      "market": [],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Prickly Pear & Grape Juice",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/prickly-pear-grape-juice.webp",
+      "slug": "prickly-pear-grape-juice",
+      "ingredients": [
+        {
+          "name": "Grape",
+          "amount": 2
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Prickly Pear",
+          "amount": 1
+        }
+      ],
+      "market": [
+        1120,
+        1680,
+        2240,
+        4480
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Prickly Pear & Mandarin Juice",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/prickly-pear-mandarin-juice.webp",
+      "slug": "prickly-pear-mandarin-juice",
+      "ingredients": [
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Mandarin",
+          "amount": 2
+        },
+        {
+          "name": "Prickly Pear",
+          "amount": 1
+        }
+      ],
+      "market": [
+        270,
+        405,
+        540,
+        1080
+      ],
+      "energy": [
+        25,
+        30,
+        35,
+        40
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Prickly Pear & Pale Gold Garfish Soup",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/prickly-pear-pale-gold-garfish-soup.webp",
+      "slug": "prickly-pear-pale-gold-garfish-soup",
+      "ingredients": [
+        {
+          "name": "Concentrated Date Paste",
+          "amount": 2
+        },
+        {
+          "name": "Prickly Pear",
+          "amount": 1
+        }
+      ],
+      "market": [
+        400,
+        600,
+        800,
+        1600
+      ],
+      "energy": [
+        40,
+        48,
+        56,
+        64
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Prickly Pear & Pineapple Juice",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/prickly-pear-pineapple-juice.webp",
+      "slug": "prickly-pear-pineapple-juice",
+      "ingredients": [
+        {
+          "name": "Pineapple",
+          "amount": 2
+        },
+        {
+          "name": "Prickly Pear",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        260,
+        390,
+        520,
+        1040
+      ],
+      "energy": [
+        25,
+        30,
+        35,
+        40
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Prickly Pear & Raspberry Juice",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/prickly-pear-raspberry-juice.webp",
+      "slug": "prickly-pear-raspberry-juice",
+      "ingredients": [
+        {
+          "name": "Prickly Pear",
+          "amount": 1
+        },
+        {
+          "name": "Raspberry",
+          "amount": 2
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        260,
+        390,
+        520,
+        1040
+      ],
+      "energy": [
+        25,
+        30,
+        35,
+        40
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Prickly Pear & Silver Garfish Soup",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/prickly-pear-silver-garfish-soup.webp",
+      "slug": "prickly-pear-silver-garfish-soup",
+      "ingredients": [
+        {
+          "name": "Prickly Pear",
+          "amount": 1
+        },
+        {
+          "name": "Concentrated Date Paste",
+          "amount": 2
+        }
+      ],
+      "market": [
+        400,
+        600,
+        800,
+        1600
+      ],
+      "energy": [
+        40,
+        48,
+        56,
+        64
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Prickly Pear & Strawberry Juice",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/prickly-pear-strawberry-juice.webp",
+      "slug": "prickly-pear-strawberry-juice",
+      "ingredients": [
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Strawberry",
+          "amount": 2
+        },
+        {
+          "name": "Prickly Pear",
+          "amount": 1
+        }
+      ],
+      "market": [
+        910,
+        1365,
+        1820,
+        3640
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Prickly Pear Fish Soup",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/prickly-pear-fish-soup.webp",
+      "slug": "prickly-pear-fish-soup",
+      "ingredients": [
+        {
+          "name": "Prickly Pear",
+          "amount": 1
+        },
+        {
+          "name": "Concentrated Date Paste",
+          "amount": 2
+        }
+      ],
+      "market": [
+        239,
+        345,
+        460,
+        920
+      ],
+      "energy": [
+        20,
+        24,
+        28,
+        32
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Prickly Pear Fruit Juice",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/prickly-pear-fruit-juice.webp",
+      "slug": "prickly-pear-fruit-juice",
+      "ingredients": [
+        {
+          "name": "Prickly Pear",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        220,
+        330,
+        440,
+        880
+      ],
+      "energy": [
+        20,
+        24,
+        28,
+        32
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Primitive Feast Combo",
+      "level": 1,
+      "category": "Echo of Ancients",
+      "availability": "Finished Event",
+      "image": "/img/recipes/primitive-feast-combo.webp",
+      "slug": "primitive-feast-combo",
+      "ingredients": [],
+      "market": [
+        1300,
+        1950,
+        2600,
+        5200
+      ],
+      "energy": [
+        35,
+        42,
+        49,
+        56
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Purple Egg",
       "level": 1,
       "category": "Base Game",
@@ -3508,6 +4990,38 @@
         60,
         70,
         80
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Qiaogou",
+      "level": 1,
+      "category": "Qixi Fair",
+      "availability": "Finished Event",
+      "image": "/img/recipes/qiaogou.webp",
+      "slug": "qiaogou",
+      "ingredients": [
+        {
+          "name": "Egg",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 2
+        },
+        {
+          "name": "Cooking Oil",
+          "amount": 1
+        }
+      ],
+      "market": [
+        830,
+        1245,
+        1660,
+        3320
+      ],
+      "energy": [
+        100
       ],
       "eventTokens": []
     },
@@ -3647,7 +5161,7 @@
       "name": "Raspberry Pearl Cake",
       "level": 1,
       "category": "Call of Whales",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/raspberry-pearl-cake.webp",
       "slug": "raspberry-pearl-cake",
       "ingredients": [
@@ -3940,6 +5454,37 @@
       "eventTokens": []
     },
     {
+      "name": "Saucy Crispy Chicken Wings",
+      "level": 1,
+      "category": "Burger Bliss",
+      "availability": "Finished Event",
+      "image": "/img/recipes/saucy-crispy-chicken-wings.webp",
+      "slug": "saucy-crispy-chicken-wings",
+      "ingredients": [
+        {
+          "name": "Cooking Oil",
+          "amount": 1
+        },
+        {
+          "name": "Ace Chicken",
+          "amount": 3
+        }
+      ],
+      "market": [
+        450,
+        675,
+        900,
+        1800
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Savory Double Combo Bucket",
       "level": 1,
       "category": "Dreamlight Cinematics",
@@ -4088,7 +5633,7 @@
       "name": "Seashell Pearl Cake",
       "level": 1,
       "category": "Call of Whales",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/seashell-pearl-cake.webp",
       "slug": "seashell-pearl-cake",
       "ingredients": [
@@ -4112,6 +5657,41 @@
         2280
       ],
       "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Septuple King Burger",
+      "level": 1,
+      "category": "Burger Bliss",
+      "availability": "Finished Event",
+      "image": "/img/recipes/septuple-king-burger.webp",
+      "slug": "septuple-king-burger",
+      "ingredients": [
+        {
+          "name": "Ace Beef",
+          "amount": 2
+        },
+        {
+          "name": "Lettuce",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 1
+        }
+      ],
+      "market": [
+        1210,
+        1815,
+        2420,
+        4840
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
       "eventTokens": []
     },
     {
@@ -4460,7 +6040,7 @@
       "name": "Starfruit Jam",
       "level": 1,
       "category": "Call of Whales",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/starfruit-jam.webp",
       "slug": "starfruit-jam",
       "ingredients": [
@@ -4482,7 +6062,7 @@
       "name": "Starfruit Pearl Cake",
       "level": 1,
       "category": "Call of Whales",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/starfruit-pearl-cake.webp",
       "slug": "starfruit-pearl-cake",
       "ingredients": [
@@ -4780,6 +6360,122 @@
       "eventTokens": []
     },
     {
+      "name": "Tom Yum Cuttlefish Noodles",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/tom-yum-cuttlefish-noodles.webp",
+      "slug": "tom-yum-cuttlefish-noodles",
+      "ingredients": [
+        {
+          "name": "Pumpkin",
+          "amount": 1
+        },
+        {
+          "name": "Tom Yum Paste",
+          "amount": 1
+        }
+      ],
+      "market": [
+        290,
+        435,
+        580,
+        1160
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Tom Yum Golden Cuttlefish Noodles",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/tom-yum-golden-cuttlefish-noodles.webp",
+      "slug": "tom-yum-golden-cuttlefish-noodles",
+      "ingredients": [
+        {
+          "name": "Tom Yum Paste",
+          "amount": 1
+        },
+        {
+          "name": "Golden Cuttlefish",
+          "amount": 1
+        },
+        {
+          "name": "Pumpkin",
+          "amount": 1
+        }
+      ],
+      "market": [
+        290,
+        435,
+        580,
+        1160
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Tom Yum Pharaoh Cuttlefish Noodles",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/tom-yum-pharaoh-cuttlefish-noodles.webp",
+      "slug": "tom-yum-pharaoh-cuttlefish-noodles",
+      "ingredients": [
+        {
+          "name": "Pharaoh Cuttlefish",
+          "amount": 1
+        },
+        {
+          "name": "Pumpkin",
+          "amount": 1
+        },
+        {
+          "name": "Tom Yum Paste",
+          "amount": 1
+        }
+      ],
+      "market": [
+        290,
+        435,
+        580,
+        1160
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Tom Yum Spineless Cuttlefish Noodles",
+      "level": 1,
+      "category": "Night of Divination",
+      "availability": "Finished Event",
+      "image": "/img/recipes/tom-yum-spineless-cuttlefish-noodles.webp",
+      "slug": "tom-yum-spineless-cuttlefish-noodles",
+      "ingredients": [
+        {
+          "name": "Spineless Cuttlefish",
+          "amount": 1
+        },
+        {
+          "name": "Pumpkin",
+          "amount": 1
+        },
+        {
+          "name": "Tom Yum Paste",
+          "amount": 1
+        }
+      ],
+      "market": [
+        290,
+        435,
+        580,
+        1160
+      ],
+      "energy": [],
+      "eventTokens": []
+    },
+    {
       "name": "Tomato Sauce",
       "level": 1,
       "category": "Base Game",
@@ -4810,7 +6506,7 @@
       "name": "Tomato Seafood Soup",
       "level": 1,
       "category": "Call of Whales",
-      "availability": "Active Event",
+      "availability": "Finished Event",
       "image": "/img/recipes/tomato-seafood-soup.webp",
       "slug": "tomato-seafood-soup",
       "ingredients": [

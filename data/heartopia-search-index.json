@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08",
-  "count": 626,
+  "generatedAt": "2026-12-12",
+  "count": 696,
   "typeOrder": [
     "fish",
     "insects",
@@ -165,6 +165,21 @@
       "searchText": "beltfish fish zephyr sea lv 1 common 840 g beltfish rainbow sunny rainy day dawn dusk night large 105 157 210 420 840"
     },
     {
+      "id": "fish:black-garfish",
+      "name": "Black Garfish",
+      "normalized": "black garfish",
+      "aliases": [
+        "Black Garfish"
+      ],
+      "type": "Fish",
+      "typeKey": "fish",
+      "image": "/img/fish/Black-Garfish.webp",
+      "href": "/database/fish/?search=Black%20Garfish",
+      "listingHref": "/database/fish/?search=Black%20Garfish",
+      "meta": "Forest Lake | Lv. 1 | Echo of Ancients | 1,720 G",
+      "searchText": "black garfish fish forest lake lv 1 echo of ancients 1 720 g black garfish rainbow sunny rainy day dawn dusk night large 215 322 430 860 1 720"
+    },
+    {
       "id": "fish:blackspot-seabream",
       "name": "Blackspot Seabream",
       "normalized": "blackspot seabream",
@@ -236,8 +251,8 @@
       "image": "/img/fish/Blue-Sea-Angel.webp",
       "href": "/database/fish/?search=Blue%20Sea%20Angel",
       "listingHref": "/database/fish/?search=Blue%20Sea%20Angel",
-      "meta": "Check in game | Lv. 1 | Auto-synced (location pending)",
-      "searchText": "blue sea angel fish check in game lv 1 auto synced location pending blue sea angel rainbow sunny rainy check in game check in game check in game"
+      "meta": "Old Sea | Lv. 1 | Night of Divination | 800 G",
+      "searchText": "blue sea angel fish old sea lv 1 night of divination 800 g blue sea angel rainbow sunny rainy day dawn dusk night small 100 150 200 400 800"
     },
     {
       "id": "fish:blue-and-yellow-wrasse",
@@ -283,6 +298,21 @@
       "listingHref": "/database/fish/?search=Bluegill",
       "meta": "Onsen Mountain Lake | Lv. 10 | Common | 3,160 G",
       "searchText": "bluegill fish onsen mountain lake lv 10 common 3 160 g bluegill rainbow sunny dusk night small 395 592 790 1 580 3 160"
+    },
+    {
+      "id": "fish:brown-garfish",
+      "name": "Brown Garfish",
+      "normalized": "brown garfish",
+      "aliases": [
+        "Brown Garfish"
+      ],
+      "type": "Fish",
+      "typeKey": "fish",
+      "image": "/img/fish/Brown-Garfish.webp",
+      "href": "/database/fish/?search=Brown%20Garfish",
+      "listingHref": "/database/fish/?search=Brown%20Garfish",
+      "meta": "Forest Lake | Lv. 1 | Echo of Ancients | 1,720 G",
+      "searchText": "brown garfish fish forest lake lv 1 echo of ancients 1 720 g brown garfish rainbow sunny rainy day dawn dusk night large 215 322 430 860 1 720"
     },
     {
       "id": "fish:burbot",
@@ -866,8 +896,23 @@
       "image": "/img/fish/Golden-Cuttlefish.webp",
       "href": "/database/fish/?search=Golden%20Cuttlefish",
       "listingHref": "/database/fish/?search=Golden%20Cuttlefish",
-      "meta": "Check in game | Lv. 1 | Auto-synced (location pending)",
-      "searchText": "golden cuttlefish fish check in game lv 1 auto synced location pending golden cuttlefish rainbow sunny rainy check in game check in game check in game"
+      "meta": "Old Sea | Lv. 1 | Night of Divination | 1,240 G",
+      "searchText": "golden cuttlefish fish old sea lv 1 night of divination 1 240 g golden cuttlefish rainbow sunny rainy day dawn dusk night medium 155 232 310 620 1 240"
+    },
+    {
+      "id": "fish:golden-garfish",
+      "name": "Golden Garfish",
+      "normalized": "golden garfish",
+      "aliases": [
+        "Golden Garfish"
+      ],
+      "type": "Fish",
+      "typeKey": "fish",
+      "image": "/img/fish/Golden-Garfish.webp",
+      "href": "/database/fish/?search=Golden%20Garfish",
+      "listingHref": "/database/fish/?search=Golden%20Garfish",
+      "meta": "Garfish Event (extra phase) | Lv. 1 | Echo of Ancients",
+      "searchText": "golden garfish fish garfish event extra phase lv 1 echo of ancients golden garfish rainbow sunny rainy day dawn dusk night large unlisted"
     },
     {
       "id": "fish:golden-king-crab",
@@ -941,8 +986,8 @@
       "image": "/img/fish/Green-Sea-Angel.webp",
       "href": "/database/fish/?search=Green%20Sea%20Angel",
       "listingHref": "/database/fish/?search=Green%20Sea%20Angel",
-      "meta": "Check in game | Lv. 1 | Auto-synced (location pending)",
-      "searchText": "green sea angel fish check in game lv 1 auto synced location pending green sea angel rainbow sunny rainy check in game check in game check in game"
+      "meta": "Spectral Shoal Event · Old Sea | Lv. 1 | Night of Divination | 1,200 G",
+      "searchText": "green sea angel fish spectral shoal event old sea lv 1 night of divination 1 200 g green sea angel rainbow sunny rainy day dawn dusk night small 150 225 300 600 1 200"
     },
     {
       "id": "fish:green-sea-turtle",
@@ -1310,6 +1355,21 @@
       "searchText": "oriental shrimp fish river lv 1 common 400 g oriental shrimp shrimp heartopia shrimp heartopia shrimp location where to find shrimp in heartopia rainbow sunny rainy day dawn dusk night small 50 75 100 200 400"
     },
     {
+      "id": "fish:pale-gold-garfish",
+      "name": "Pale Gold Garfish",
+      "normalized": "pale gold garfish",
+      "aliases": [
+        "Pale Gold Garfish"
+      ],
+      "type": "Fish",
+      "typeKey": "fish",
+      "image": "/img/fish/Pale-Gold-Garfish.webp",
+      "href": "/database/fish/?search=Pale%20Gold%20Garfish",
+      "listingHref": "/database/fish/?search=Pale%20Gold%20Garfish",
+      "meta": "Forest Lake | Lv. 1 | Echo of Ancients | 1,720 G",
+      "searchText": "pale gold garfish fish forest lake lv 1 echo of ancients 1 720 g pale gold garfish rainbow sunny rainy day dawn dusk night large 215 322 430 860 1 720"
+    },
+    {
       "id": "fish:pharaoh-cuttlefish",
       "name": "Pharaoh Cuttlefish",
       "normalized": "pharaoh cuttlefish",
@@ -1321,8 +1381,8 @@
       "image": "/img/fish/Pharaoh-Cuttlefish.webp",
       "href": "/database/fish/?search=Pharaoh%20Cuttlefish",
       "listingHref": "/database/fish/?search=Pharaoh%20Cuttlefish",
-      "meta": "Check in game | Lv. 1 | Auto-synced (location pending)",
-      "searchText": "pharaoh cuttlefish fish check in game lv 1 auto synced location pending pharaoh cuttlefish rainbow sunny rainy check in game check in game check in game"
+      "meta": "Old Sea | Lv. 1 | Night of Divination | 1,240 G",
+      "searchText": "pharaoh cuttlefish fish old sea lv 1 night of divination 1 240 g pharaoh cuttlefish rainbow sunny rainy day dawn dusk night medium 155 232 310 620 1 240"
     },
     {
       "id": "fish:pink-betta",
@@ -1396,8 +1456,8 @@
       "image": "/img/fish/Purple-Sea-Angel.webp",
       "href": "/database/fish/?search=Purple%20Sea%20Angel",
       "listingHref": "/database/fish/?search=Purple%20Sea%20Angel",
-      "meta": "Check in game | Lv. 1 | Auto-synced (location pending)",
-      "searchText": "purple sea angel fish check in game lv 1 auto synced location pending purple sea angel rainbow sunny rainy check in game check in game check in game"
+      "meta": "Spectral Shoal Event · Old Sea | Lv. 1 | Night of Divination | 1,200 G",
+      "searchText": "purple sea angel fish spectral shoal event old sea lv 1 night of divination 1 200 g purple sea angel rainbow sunny rainy day dawn dusk night small 150 225 300 600 1 200"
     },
     {
       "id": "fish:rabbit-fish",
@@ -1610,6 +1670,21 @@
       "searchText": "shortfin mako shark fish event sea fishing lv 10 sea fishing 6 800 g shortfin mako shark rainbow day dawn golden 850 1 275 1 700 3 400 6 800"
     },
     {
+      "id": "fish:silver-garfish",
+      "name": "Silver Garfish",
+      "normalized": "silver garfish",
+      "aliases": [
+        "Silver Garfish"
+      ],
+      "type": "Fish",
+      "typeKey": "fish",
+      "image": "/img/fish/Silver-Garfish.webp",
+      "href": "/database/fish/?search=Silver%20Garfish",
+      "listingHref": "/database/fish/?search=Silver%20Garfish",
+      "meta": "Forest Lake | Lv. 1 | Echo of Ancients | 1,720 G",
+      "searchText": "silver garfish fish forest lake lv 1 echo of ancients 1 720 g silver garfish rainbow sunny rainy day dawn dusk night large 215 322 430 860 1 720"
+    },
+    {
       "id": "fish:skipjack-tuna",
       "name": "Skipjack Tuna",
       "normalized": "skipjack tuna",
@@ -1666,8 +1741,8 @@
       "image": "/img/fish/Spineless-Cuttlefish.webp",
       "href": "/database/fish/?search=Spineless%20Cuttlefish",
       "listingHref": "/database/fish/?search=Spineless%20Cuttlefish",
-      "meta": "Check in game | Lv. 1 | Auto-synced (location pending)",
-      "searchText": "spineless cuttlefish fish check in game lv 1 auto synced location pending spineless cuttlefish rainbow sunny rainy check in game check in game check in game"
+      "meta": "Old Sea | Lv. 1 | Night of Divination | 1,240 G",
+      "searchText": "spineless cuttlefish fish old sea lv 1 night of divination 1 240 g spineless cuttlefish rainbow sunny rainy day dawn dusk night medium 155 232 310 620 1 240"
     },
     {
       "id": "fish:stone-loach",
@@ -5301,7 +5376,7 @@
       "href": "/database/recipes/?search=Apple%20Pearl%20Cake",
       "listingHref": "/database/recipes/?search=Apple%20Pearl%20Cake",
       "meta": "Call of Whales | Lv. 1 | 2,360 G",
-      "searchText": "apple pearl cake recipe call of whales lv 1 2 360 g apple pearl cake active event object object object object object object object object"
+      "searchText": "apple pearl cake recipe call of whales lv 1 2 360 g apple pearl cake finished event object object object object object object object object"
     },
     {
       "id": "recipes:apple-pie",
@@ -5511,7 +5586,7 @@
       "href": "/database/recipes/?search=Blueberry%20Pearl%20Cake",
       "listingHref": "/database/recipes/?search=Blueberry%20Pearl%20Cake",
       "meta": "Call of Whales | Lv. 1 | 2,280 G",
-      "searchText": "blueberry pearl cake recipe call of whales lv 1 2 280 g blueberry pearl cake active event object object object object object object object object"
+      "searchText": "blueberry pearl cake recipe call of whales lv 1 2 280 g blueberry pearl cake finished event object object object object object object object object"
     },
     {
       "id": "recipes:blueberry-verbena-pie",
@@ -5784,6 +5859,126 @@
       "searchText": "candlelight dinner recipe base game lv 9 7 040 g candlelight dinner permanent"
     },
     {
+      "id": "recipes:cape-gooseberry-and-apple-hot-cocoa",
+      "name": "Cape Gooseberry & Apple Hot Cocoa",
+      "normalized": "cape gooseberry and apple hot cocoa",
+      "aliases": [
+        "Cape Gooseberry & Apple Hot Cocoa"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/cape-gooseberry-apple-hot-cocoa.webp",
+      "href": "/database/recipes/?search=Cape%20Gooseberry%20%26%20Apple%20Hot%20Cocoa",
+      "listingHref": "/database/recipes/?search=Cape%20Gooseberry%20%26%20Apple%20Hot%20Cocoa",
+      "meta": "Night of Divination | Lv. 1 | 1,040 G",
+      "searchText": "cape gooseberry and apple hot cocoa recipe night of divination lv 1 1 040 g cape gooseberry and apple hot cocoa finished event object object object object object object object object"
+    },
+    {
+      "id": "recipes:cape-gooseberry-and-blueberry-hot-cocoa",
+      "name": "Cape Gooseberry & Blueberry Hot Cocoa",
+      "normalized": "cape gooseberry and blueberry hot cocoa",
+      "aliases": [
+        "Cape Gooseberry & Blueberry Hot Cocoa"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/cape-gooseberry-blueberry-hot-cocoa.webp",
+      "href": "/database/recipes/?search=Cape%20Gooseberry%20%26%20Blueberry%20Hot%20Cocoa",
+      "listingHref": "/database/recipes/?search=Cape%20Gooseberry%20%26%20Blueberry%20Hot%20Cocoa",
+      "meta": "Night of Divination | Lv. 1 | 960 G",
+      "searchText": "cape gooseberry and blueberry hot cocoa recipe night of divination lv 1 960 g cape gooseberry and blueberry hot cocoa finished event object object object object object object object object"
+    },
+    {
+      "id": "recipes:cape-gooseberry-and-grape-hot-cocoa",
+      "name": "Cape Gooseberry & Grape Hot Cocoa",
+      "normalized": "cape gooseberry and grape hot cocoa",
+      "aliases": [
+        "Cape Gooseberry & Grape Hot Cocoa"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/cape-gooseberry-grape-hot-cocoa.webp",
+      "href": "/database/recipes/?search=Cape%20Gooseberry%20%26%20Grape%20Hot%20Cocoa",
+      "listingHref": "/database/recipes/?search=Cape%20Gooseberry%20%26%20Grape%20Hot%20Cocoa",
+      "meta": "Night of Divination | Lv. 1 | 2,760 G",
+      "searchText": "cape gooseberry and grape hot cocoa recipe night of divination lv 1 2 760 g cape gooseberry and grape hot cocoa finished event object object object object object object object object"
+    },
+    {
+      "id": "recipes:cape-gooseberry-and-mandarin-hot-cocoa",
+      "name": "Cape Gooseberry & Mandarin Hot Cocoa",
+      "normalized": "cape gooseberry and mandarin hot cocoa",
+      "aliases": [
+        "Cape Gooseberry & Mandarin Hot Cocoa"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/cape-gooseberry-mandarin-hot-cocoa.webp",
+      "href": "/database/recipes/?search=Cape%20Gooseberry%20%26%20Mandarin%20Hot%20Cocoa",
+      "listingHref": "/database/recipes/?search=Cape%20Gooseberry%20%26%20Mandarin%20Hot%20Cocoa",
+      "meta": "Night of Divination | Lv. 1 | 1,040 G",
+      "searchText": "cape gooseberry and mandarin hot cocoa recipe night of divination lv 1 1 040 g cape gooseberry and mandarin hot cocoa finished event object object object object object object object object"
+    },
+    {
+      "id": "recipes:cape-gooseberry-and-pineapple-hot-cocoa",
+      "name": "Cape Gooseberry & Pineapple Hot Cocoa",
+      "normalized": "cape gooseberry and pineapple hot cocoa",
+      "aliases": [
+        "Cape Gooseberry & Pineapple Hot Cocoa"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/cape-gooseberry-pineapple-hot-cocoa.webp",
+      "href": "/database/recipes/?search=Cape%20Gooseberry%20%26%20Pineapple%20Hot%20Cocoa",
+      "listingHref": "/database/recipes/?search=Cape%20Gooseberry%20%26%20Pineapple%20Hot%20Cocoa",
+      "meta": "Night of Divination | Lv. 1 | 1,040 G",
+      "searchText": "cape gooseberry and pineapple hot cocoa recipe night of divination lv 1 1 040 g cape gooseberry and pineapple hot cocoa finished event object object object object object object object object"
+    },
+    {
+      "id": "recipes:cape-gooseberry-and-raspberry-hot-cocoa",
+      "name": "Cape Gooseberry & Raspberry Hot Cocoa",
+      "normalized": "cape gooseberry and raspberry hot cocoa",
+      "aliases": [
+        "Cape Gooseberry & Raspberry Hot Cocoa"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/cape-gooseberry-raspberry-hot-cocoa.webp",
+      "href": "/database/recipes/?search=Cape%20Gooseberry%20%26%20Raspberry%20Hot%20Cocoa",
+      "listingHref": "/database/recipes/?search=Cape%20Gooseberry%20%26%20Raspberry%20Hot%20Cocoa",
+      "meta": "Night of Divination | Lv. 1 | 1,040 G",
+      "searchText": "cape gooseberry and raspberry hot cocoa recipe night of divination lv 1 1 040 g cape gooseberry and raspberry hot cocoa finished event object object object object object object object object"
+    },
+    {
+      "id": "recipes:cape-gooseberry-and-strawberry-hot-cocoa",
+      "name": "Cape Gooseberry & Strawberry Hot Cocoa",
+      "normalized": "cape gooseberry and strawberry hot cocoa",
+      "aliases": [
+        "Cape Gooseberry & Strawberry Hot Cocoa"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/cape-gooseberry-strawberry-hot-cocoa.webp",
+      "href": "/database/recipes/?search=Cape%20Gooseberry%20%26%20Strawberry%20Hot%20Cocoa",
+      "listingHref": "/database/recipes/?search=Cape%20Gooseberry%20%26%20Strawberry%20Hot%20Cocoa",
+      "meta": "Night of Divination | Lv. 1 | 2,320 G",
+      "searchText": "cape gooseberry and strawberry hot cocoa recipe night of divination lv 1 2 320 g cape gooseberry and strawberry hot cocoa finished event object object object object object object object object"
+    },
+    {
+      "id": "recipes:cape-gooseberry-hot-cocoa",
+      "name": "Cape Gooseberry Hot Cocoa",
+      "normalized": "cape gooseberry hot cocoa",
+      "aliases": [
+        "Cape Gooseberry Hot Cocoa"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/cape-gooseberry-hot-cocoa.webp",
+      "href": "/database/recipes/?search=Cape%20Gooseberry%20Hot%20Cocoa",
+      "listingHref": "/database/recipes/?search=Cape%20Gooseberry%20Hot%20Cocoa",
+      "meta": "Night of Divination | Lv. 1 | 960 G",
+      "searchText": "cape gooseberry hot cocoa recipe night of divination lv 1 960 g cape gooseberry hot cocoa finished event object object object object object object"
+    },
+    {
       "id": "recipes:caramel-popcorn-bucket",
       "name": "Caramel Popcorn Bucket",
       "normalized": "caramel popcorn bucket",
@@ -5844,6 +6039,21 @@
       "searchText": "cheese crayfish stuffed crab claws recipe base game lv 13 5 760 g cheese crayfish stuffed crab claws permanent"
     },
     {
+      "id": "recipes:chocolate-mooncake",
+      "name": "Chocolate Mooncake",
+      "normalized": "chocolate mooncake",
+      "aliases": [
+        "Chocolate Mooncake"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/chocolate-mooncake.webp",
+      "href": "/database/recipes/?search=Chocolate%20Mooncake",
+      "listingHref": "/database/recipes/?search=Chocolate%20Mooncake",
+      "meta": "Autumn Moon Treasury | Lv. 1 | 4,200 G",
+      "searchText": "chocolate mooncake recipe autumn moon treasury lv 1 4 200 g chocolate mooncake finished event object object object object object object"
+    },
+    {
       "id": "recipes:chocolate-sauce",
       "name": "Chocolate Sauce",
       "normalized": "chocolate sauce",
@@ -5871,7 +6081,7 @@
       "href": "/database/recipes/?search=Cinnamoroll%20Crepe",
       "listingHref": "/database/recipes/?search=Cinnamoroll%20Crepe",
       "meta": "SANRIO CHARACTERS | Lv. 1 | 2,680 G",
-      "searchText": "cinnamoroll crepe recipe sanrio characters lv 1 2 680 g cinnamoroll crepe active event object object object object object object object object"
+      "searchText": "cinnamoroll crepe recipe sanrio characters lv 1 2 680 g cinnamoroll crepe finished event object object object object object object object object"
     },
     {
       "id": "recipes:cocoa-milk-tea",
@@ -6009,6 +6219,96 @@
       "searchText": "crayfish sashimi recipe base game lv 8 3 400 g crayfish sashimi permanent object object object object"
     },
     {
+      "id": "recipes:creamy-pumpkin-carrot-soup",
+      "name": "Creamy Pumpkin Carrot Soup",
+      "normalized": "creamy pumpkin carrot soup",
+      "aliases": [
+        "Creamy Pumpkin Carrot Soup"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/creamy-pumpkin-carrot-soup.webp",
+      "href": "/database/recipes/?search=Creamy%20Pumpkin%20Carrot%20Soup",
+      "listingHref": "/database/recipes/?search=Creamy%20Pumpkin%20Carrot%20Soup",
+      "meta": "Night of Divination | Lv. 1 | 1,480 G",
+      "searchText": "creamy pumpkin carrot soup recipe night of divination lv 1 1 480 g creamy pumpkin carrot soup finished event object object object object object object object object"
+    },
+    {
+      "id": "recipes:creamy-pumpkin-corn-soup",
+      "name": "Creamy Pumpkin Corn Soup",
+      "normalized": "creamy pumpkin corn soup",
+      "aliases": [
+        "Creamy Pumpkin Corn Soup"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/creamy-pumpkin-corn-soup.webp",
+      "href": "/database/recipes/?search=Creamy%20Pumpkin%20Corn%20Soup",
+      "listingHref": "/database/recipes/?search=Creamy%20Pumpkin%20Corn%20Soup",
+      "meta": "Night of Divination | Lv. 1 | 2,920 G",
+      "searchText": "creamy pumpkin corn soup recipe night of divination lv 1 2 920 g creamy pumpkin corn soup finished event object object object object object object object object"
+    },
+    {
+      "id": "recipes:creamy-pumpkin-eggplant-soup",
+      "name": "Creamy Pumpkin Eggplant Soup",
+      "normalized": "creamy pumpkin eggplant soup",
+      "aliases": [
+        "Creamy Pumpkin Eggplant Soup"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/creamy-pumpkin-eggplant-soup.webp",
+      "href": "/database/recipes/?search=Creamy%20Pumpkin%20Eggplant%20Soup",
+      "listingHref": "/database/recipes/?search=Creamy%20Pumpkin%20Eggplant%20Soup",
+      "meta": "Night of Divination | Lv. 1 | 2,480 G",
+      "searchText": "creamy pumpkin eggplant soup recipe night of divination lv 1 2 480 g creamy pumpkin eggplant soup finished event object object object object object object object object"
+    },
+    {
+      "id": "recipes:creamy-pumpkin-mushroom-soup",
+      "name": "Creamy Pumpkin Mushroom Soup",
+      "normalized": "creamy pumpkin mushroom soup",
+      "aliases": [
+        "Creamy Pumpkin Mushroom Soup"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/creamy-pumpkin-mushroom-soup.webp",
+      "href": "/database/recipes/?search=Creamy%20Pumpkin%20Mushroom%20Soup",
+      "listingHref": "/database/recipes/?search=Creamy%20Pumpkin%20Mushroom%20Soup",
+      "meta": "Night of Divination | Lv. 1 | 960 G",
+      "searchText": "creamy pumpkin mushroom soup recipe night of divination lv 1 960 g creamy pumpkin mushroom soup finished event object object object object object object"
+    },
+    {
+      "id": "recipes:creamy-pumpkin-potato-soup",
+      "name": "Creamy Pumpkin Potato Soup",
+      "normalized": "creamy pumpkin potato soup",
+      "aliases": [
+        "Creamy Pumpkin Potato Soup"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/creamy-pumpkin-potato-soup.webp",
+      "href": "/database/recipes/?search=Creamy%20Pumpkin%20Potato%20Soup",
+      "listingHref": "/database/recipes/?search=Creamy%20Pumpkin%20Potato%20Soup",
+      "meta": "Night of Divination | Lv. 1 | 1,200 G",
+      "searchText": "creamy pumpkin potato soup recipe night of divination lv 1 1 200 g creamy pumpkin potato soup finished event object object object object object object object object"
+    },
+    {
+      "id": "recipes:creamy-pumpkin-tomato-soup",
+      "name": "Creamy Pumpkin Tomato Soup",
+      "normalized": "creamy pumpkin tomato soup",
+      "aliases": [
+        "Creamy Pumpkin Tomato Soup"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/creamy-pumpkin-tomato-soup.webp",
+      "href": "/database/recipes/?search=Creamy%20Pumpkin%20Tomato%20Soup",
+      "listingHref": "/database/recipes/?search=Creamy%20Pumpkin%20Tomato%20Soup",
+      "meta": "Night of Divination | Lv. 1 | 960 G",
+      "searchText": "creamy pumpkin tomato soup recipe night of divination lv 1 960 g creamy pumpkin tomato soup finished event object object object object object object object object"
+    },
+    {
       "id": "recipes:creamy-white-radish-soup",
       "name": "Creamy White Radish Soup",
       "normalized": "creamy white radish soup",
@@ -6054,6 +6354,21 @@
       "searchText": "deluxe seafood platter recipe base game lv 6 1 640 g deluxe seafood platter permanent object object object object"
     },
     {
+      "id": "recipes:double-chicken-burger",
+      "name": "Double Chicken Burger",
+      "normalized": "double chicken burger",
+      "aliases": [
+        "Double Chicken Burger"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/double-chicken-burger.webp",
+      "href": "/database/recipes/?search=Double%20Chicken%20Burger",
+      "listingHref": "/database/recipes/?search=Double%20Chicken%20Burger",
+      "meta": "Burger Bliss | Lv. 1 | 4,840 G",
+      "searchText": "double chicken burger recipe burger bliss lv 1 4 840 g double chicken burger finished event object object object object object object"
+    },
+    {
       "id": "recipes:egg",
       "name": "Egg",
       "normalized": "egg",
@@ -6067,6 +6382,22 @@
       "listingHref": "/database/recipes/?search=Egg",
       "meta": "Base Game | Lv. 1 | 760 G",
       "searchText": "egg recipe base game lv 1 760 g egg permanent object object object object"
+    },
+    {
+      "id": "recipes:egg-rice-bowl-bancho-s-pick",
+      "name": "Egg Rice Bowl (Bancho's Pick)",
+      "normalized": "egg rice bowl bancho s pick",
+      "aliases": [
+        "Egg Rice Bowl (Bancho's Pick)",
+        "Egg Rice Bowl (Banchos Pick)"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/egg-rice-bowl-banchos-pick.webp",
+      "href": "/database/recipes/?search=Egg%20Rice%20Bowl%20(Bancho's%20Pick)",
+      "listingHref": "/database/recipes/?search=Egg%20Rice%20Bowl%20(Bancho's%20Pick)",
+      "meta": "Dave the Diver | Lv. 1 | 1,240 G",
+      "searchText": "egg rice bowl bancho s pick recipe dave the diver lv 1 1 240 g egg rice bowl bancho s pick egg rice bowl banchos pick finished event object object object object object object"
     },
     {
       "id": "recipes:exquisite-afternoon-tea",
@@ -6099,6 +6430,22 @@
       "searchText": "fish and chips recipe base game lv 2 370 g fish and chips permanent object object"
     },
     {
+      "id": "recipes:fried-shrimp-sushi-bancho-s-pick",
+      "name": "Fried Shrimp Sushi (Bancho's Pick)",
+      "normalized": "fried shrimp sushi bancho s pick",
+      "aliases": [
+        "Fried Shrimp Sushi (Bancho's Pick)",
+        "Fried Shrimp Sushi (Banchos Pick)"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/fried-shrimp-sushi-banchos-pick.webp",
+      "href": "/database/recipes/?search=Fried%20Shrimp%20Sushi%20(Bancho's%20Pick)",
+      "listingHref": "/database/recipes/?search=Fried%20Shrimp%20Sushi%20(Bancho's%20Pick)",
+      "meta": "Dave the Diver | Lv. 1 | 1,720 G",
+      "searchText": "fried shrimp sushi bancho s pick recipe dave the diver lv 1 1 720 g fried shrimp sushi bancho s pick fried shrimp sushi banchos pick finished event object object object object object object object object"
+    },
+    {
       "id": "recipes:fruit-verbena-pie",
       "name": "Fruit Verbena Pie",
       "normalized": "fruit verbena pie",
@@ -6127,6 +6474,21 @@
       "listingHref": "/database/recipes/?search=Glasswort%20%26%20Shrimp%20Fried%20Rice",
       "meta": "Base Game | Lv. 1 | 640 G",
       "searchText": "glasswort and shrimp fried rice recipe base game lv 1 640 g glasswort and shrimp fried rice permanent object object object object object object"
+    },
+    {
+      "id": "recipes:gloomwood-meal",
+      "name": "Gloomwood Meal",
+      "normalized": "gloomwood meal",
+      "aliases": [
+        "Gloomwood Meal"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/gloomwood-meal.webp",
+      "href": "/database/recipes/?search=Gloomwood%20Meal",
+      "listingHref": "/database/recipes/?search=Gloomwood%20Meal",
+      "meta": "Night of Divination | Lv. 1 | 4,240 G",
+      "searchText": "gloomwood meal recipe night of divination lv 1 4 240 g gloomwood meal finished event"
     },
     {
       "id": "recipes:grape-jam",
@@ -6264,6 +6626,96 @@
       "searchText": "grilled button mushroom recipe base game lv 1 720 g grilled button mushroom permanent object object"
     },
     {
+      "id": "recipes:grilled-meat-and-carrots",
+      "name": "Grilled Meat & Carrots",
+      "normalized": "grilled meat and carrots",
+      "aliases": [
+        "Grilled Meat & Carrots"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/grilled-meat-carrots.webp",
+      "href": "/database/recipes/?search=Grilled%20Meat%20%26%20Carrots",
+      "listingHref": "/database/recipes/?search=Grilled%20Meat%20%26%20Carrots",
+      "meta": "Echo of Ancients | Lv. 1 | 2,840 G",
+      "searchText": "grilled meat and carrots recipe echo of ancients lv 1 2 840 g grilled meat and carrots finished event object object object object object object"
+    },
+    {
+      "id": "recipes:grilled-meat-and-corn",
+      "name": "Grilled Meat & Corn",
+      "normalized": "grilled meat and corn",
+      "aliases": [
+        "Grilled Meat & Corn"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/grilled-meat-corn.webp",
+      "href": "/database/recipes/?search=Grilled%20Meat%20%26%20Corn",
+      "listingHref": "/database/recipes/?search=Grilled%20Meat%20%26%20Corn",
+      "meta": "Echo of Ancients | Lv. 1 | 4,280 G",
+      "searchText": "grilled meat and corn recipe echo of ancients lv 1 4 280 g grilled meat and corn finished event object object object object object object"
+    },
+    {
+      "id": "recipes:grilled-meat-and-eggplants",
+      "name": "Grilled Meat & Eggplants",
+      "normalized": "grilled meat and eggplants",
+      "aliases": [
+        "Grilled Meat & Eggplants"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/grilled-meat-eggplants.webp",
+      "href": "/database/recipes/?search=Grilled%20Meat%20%26%20Eggplants",
+      "listingHref": "/database/recipes/?search=Grilled%20Meat%20%26%20Eggplants",
+      "meta": "Echo of Ancients | Lv. 1 | 3,840 G",
+      "searchText": "grilled meat and eggplants recipe echo of ancients lv 1 3 840 g grilled meat and eggplants finished event object object object object object object"
+    },
+    {
+      "id": "recipes:grilled-meat-and-potatoes",
+      "name": "Grilled Meat & Potatoes",
+      "normalized": "grilled meat and potatoes",
+      "aliases": [
+        "Grilled Meat & Potatoes"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/grilled-meat-potatoes.webp",
+      "href": "/database/recipes/?search=Grilled%20Meat%20%26%20Potatoes",
+      "listingHref": "/database/recipes/?search=Grilled%20Meat%20%26%20Potatoes",
+      "meta": "Echo of Ancients | Lv. 1 | 2,520 G",
+      "searchText": "grilled meat and potatoes recipe echo of ancients lv 1 2 520 g grilled meat and potatoes finished event object object object object object object"
+    },
+    {
+      "id": "recipes:grilled-meat-and-tomatoes",
+      "name": "Grilled Meat & Tomatoes",
+      "normalized": "grilled meat and tomatoes",
+      "aliases": [
+        "Grilled Meat & Tomatoes"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/grilled-meat-tomatoes.webp",
+      "href": "/database/recipes/?search=Grilled%20Meat%20%26%20Tomatoes",
+      "listingHref": "/database/recipes/?search=Grilled%20Meat%20%26%20Tomatoes",
+      "meta": "Echo of Ancients | Lv. 1 | 2,320 G",
+      "searchText": "grilled meat and tomatoes recipe echo of ancients lv 1 2 320 g grilled meat and tomatoes finished event object object object object object object"
+    },
+    {
+      "id": "recipes:grilled-meat-and-vegetables",
+      "name": "Grilled Meat & Vegetables",
+      "normalized": "grilled meat and vegetables",
+      "aliases": [
+        "Grilled Meat & Vegetables"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/grilled-meat-vegetables.webp",
+      "href": "/database/recipes/?search=Grilled%20Meat%20%26%20Vegetables",
+      "listingHref": "/database/recipes/?search=Grilled%20Meat%20%26%20Vegetables",
+      "meta": "Echo of Ancients | Lv. 1 | 2,320 G",
+      "searchText": "grilled meat and vegetables recipe echo of ancients lv 1 2 320 g grilled meat and vegetables finished event object object object object"
+    },
+    {
       "id": "recipes:grilled-mushrooms",
       "name": "Grilled Mushrooms",
       "normalized": "grilled mushrooms",
@@ -6336,7 +6788,7 @@
       "href": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Apple%20Jam",
       "listingHref": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Apple%20Jam",
       "meta": "Call of Whales | Lv. 1 | 2,200 G",
-      "searchText": "grilled squid w apple jam recipe call of whales lv 1 2 200 g grilled squid w apple jam active event object object object object object object"
+      "searchText": "grilled squid w apple jam recipe call of whales lv 1 2 200 g grilled squid w apple jam finished event object object object object object object"
     },
     {
       "id": "recipes:grilled-squid-w-blueberry-jam",
@@ -6351,7 +6803,7 @@
       "href": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Blueberry%20Jam",
       "listingHref": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Blueberry%20Jam",
       "meta": "Call of Whales | Lv. 1 | 1,800 G",
-      "searchText": "grilled squid w blueberry jam recipe call of whales lv 1 1 800 g grilled squid w blueberry jam active event object object object object object object"
+      "searchText": "grilled squid w blueberry jam recipe call of whales lv 1 1 800 g grilled squid w blueberry jam finished event object object object object object object"
     },
     {
       "id": "recipes:grilled-squid-w-fruit-jam",
@@ -6366,7 +6818,7 @@
       "href": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Fruit%20Jam",
       "listingHref": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Fruit%20Jam",
       "meta": "Call of Whales | Lv. 1 | 1,760 G",
-      "searchText": "grilled squid w fruit jam recipe call of whales lv 1 1 760 g grilled squid w fruit jam active event object object object object object object"
+      "searchText": "grilled squid w fruit jam recipe call of whales lv 1 1 760 g grilled squid w fruit jam finished event object object object object object object"
     },
     {
       "id": "recipes:grilled-squid-w-pineapple-jam",
@@ -6381,7 +6833,7 @@
       "href": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Pineapple%20Jam",
       "listingHref": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Pineapple%20Jam",
       "meta": "Call of Whales | Lv. 1 | 2,240 G",
-      "searchText": "grilled squid w pineapple jam recipe call of whales lv 1 2 240 g grilled squid w pineapple jam active event object object object object object object"
+      "searchText": "grilled squid w pineapple jam recipe call of whales lv 1 2 240 g grilled squid w pineapple jam finished event object object object object object object"
     },
     {
       "id": "recipes:grilled-squid-w-starfruit-jam",
@@ -6396,7 +6848,7 @@
       "href": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Starfruit%20Jam",
       "listingHref": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Starfruit%20Jam",
       "meta": "Call of Whales | Lv. 1 | 1,920 G",
-      "searchText": "grilled squid w starfruit jam recipe call of whales lv 1 1 920 g grilled squid w starfruit jam active event object object object object object object"
+      "searchText": "grilled squid w starfruit jam recipe call of whales lv 1 1 920 g grilled squid w starfruit jam finished event object object object object object object"
     },
     {
       "id": "recipes:grilled-squid-w-strawberry-jam",
@@ -6411,7 +6863,7 @@
       "href": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Strawberry%20Jam",
       "listingHref": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Strawberry%20Jam",
       "meta": "Call of Whales | Lv. 1 | 7,440 G",
-      "searchText": "grilled squid w strawberry jam recipe call of whales lv 1 7 440 g grilled squid w strawberry jam active event object object object object object object"
+      "searchText": "grilled squid w strawberry jam recipe call of whales lv 1 7 440 g grilled squid w strawberry jam finished event object object object object object object"
     },
     {
       "id": "recipes:heart-puppies-con-panna",
@@ -6501,7 +6953,52 @@
       "href": "/database/recipes/?search=Kuromi%20Crepe",
       "listingHref": "/database/recipes/?search=Kuromi%20Crepe",
       "meta": "SANRIO CHARACTERS | Lv. 1 | 2,680 G",
-      "searchText": "kuromi crepe recipe sanrio characters lv 1 2 680 g kuromi crepe active event object object object object object object object object"
+      "searchText": "kuromi crepe recipe sanrio characters lv 1 2 680 g kuromi crepe finished event object object object object object object object object"
+    },
+    {
+      "id": "recipes:large-chocolate-mooncake",
+      "name": "Large Chocolate Mooncake",
+      "normalized": "large chocolate mooncake",
+      "aliases": [
+        "Large Chocolate Mooncake"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/large-chocolate-mooncake.webp",
+      "href": "/database/recipes/?search=Large%20Chocolate%20Mooncake",
+      "listingHref": "/database/recipes/?search=Large%20Chocolate%20Mooncake",
+      "meta": "Autumn Moon Treasury | Lv. 1 | 13,200 G",
+      "searchText": "large chocolate mooncake recipe autumn moon treasury lv 1 13 200 g large chocolate mooncake finished event object object"
+    },
+    {
+      "id": "recipes:large-egg-yolk-mooncake",
+      "name": "Large Egg Yolk Mooncake",
+      "normalized": "large egg yolk mooncake",
+      "aliases": [
+        "Large Egg Yolk Mooncake"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/large-egg-yolk-mooncake.webp",
+      "href": "/database/recipes/?search=Large%20Egg%20Yolk%20Mooncake",
+      "listingHref": "/database/recipes/?search=Large%20Egg%20Yolk%20Mooncake",
+      "meta": "Autumn Moon Treasury | Lv. 1 | 10,440 G",
+      "searchText": "large egg yolk mooncake recipe autumn moon treasury lv 1 10 440 g large egg yolk mooncake finished event object object"
+    },
+    {
+      "id": "recipes:large-moon-rabbit-snow-skin-mooncake",
+      "name": "Large Moon Rabbit Snow Skin Mooncake",
+      "normalized": "large moon rabbit snow skin mooncake",
+      "aliases": [
+        "Large Moon Rabbit Snow Skin Mooncake"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/large-moon-rabbit-snow-skin-mooncake.webp",
+      "href": "/database/recipes/?search=Large%20Moon%20Rabbit%20Snow%20Skin%20Mooncake",
+      "listingHref": "/database/recipes/?search=Large%20Moon%20Rabbit%20Snow%20Skin%20Mooncake",
+      "meta": "Autumn Moon Treasury | Lv. 1 | 4,400 G",
+      "searchText": "large moon rabbit snow skin mooncake recipe autumn moon treasury lv 1 4 400 g large moon rabbit snow skin mooncake finished event"
     },
     {
       "id": "recipes:maltese-canele",
@@ -6591,7 +7088,7 @@
       "href": "/database/recipes/?search=Mandarin%20Pearl%20Cake",
       "listingHref": "/database/recipes/?search=Mandarin%20Pearl%20Cake",
       "meta": "Call of Whales | Lv. 1 | 2,360 G",
-      "searchText": "mandarin pearl cake recipe call of whales lv 1 2 360 g mandarin pearl cake active event object object object object object object object object"
+      "searchText": "mandarin pearl cake recipe call of whales lv 1 2 360 g mandarin pearl cake finished event object object object object object object object object"
     },
     {
       "id": "recipes:mandarin-verbena-pie",
@@ -6729,6 +7226,51 @@
       "searchText": "mixed jam recipe base game lv 1 640 g mixed jam permanent"
     },
     {
+      "id": "recipes:moon-rabbit-lava-mooncake",
+      "name": "Moon Rabbit Lava Mooncake",
+      "normalized": "moon rabbit lava mooncake",
+      "aliases": [
+        "Moon Rabbit Lava Mooncake"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/moon-rabbit-lava-mooncake.webp",
+      "href": "/database/recipes/?search=Moon%20Rabbit%20Lava%20Mooncake",
+      "listingHref": "/database/recipes/?search=Moon%20Rabbit%20Lava%20Mooncake",
+      "meta": "Autumn Moon Treasury | Lv. 1 | 1,400 G",
+      "searchText": "moon rabbit lava mooncake recipe autumn moon treasury lv 1 1 400 g moon rabbit lava mooncake finished event object object object object object object"
+    },
+    {
+      "id": "recipes:moon-rabbit-snow-skin-mooncake",
+      "name": "Moon Rabbit Snow Skin Mooncake",
+      "normalized": "moon rabbit snow skin mooncake",
+      "aliases": [
+        "Moon Rabbit Snow Skin Mooncake"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/moon-rabbit-snow-skin-mooncake.webp",
+      "href": "/database/recipes/?search=Moon%20Rabbit%20Snow%20Skin%20Mooncake",
+      "listingHref": "/database/recipes/?search=Moon%20Rabbit%20Snow%20Skin%20Mooncake",
+      "meta": "Autumn Moon Treasury | Lv. 1 | 1,000 G",
+      "searchText": "moon rabbit snow skin mooncake recipe autumn moon treasury lv 1 1 000 g moon rabbit snow skin mooncake finished event object object object object object object"
+    },
+    {
+      "id": "recipes:mooncake",
+      "name": "Mooncake",
+      "normalized": "mooncake",
+      "aliases": [
+        "Mooncake"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/mooncake.webp",
+      "href": "/database/recipes/?search=Mooncake",
+      "listingHref": "/database/recipes/?search=Mooncake",
+      "meta": "Autumn Moon Treasury | Lv. 1 | 3,280 G",
+      "searchText": "mooncake recipe autumn moon treasury lv 1 3 280 g mooncake finished event object object object object"
+    },
+    {
       "id": "recipes:mushroom-pie",
       "name": "Mushroom Pie",
       "normalized": "mushroom pie",
@@ -6756,7 +7298,7 @@
       "href": "/database/recipes/?search=My%20Melody%20Crepe",
       "listingHref": "/database/recipes/?search=My%20Melody%20Crepe",
       "meta": "SANRIO CHARACTERS | Lv. 1 | 2,680 G",
-      "searchText": "my melody crepe recipe sanrio characters lv 1 2 680 g my melody crepe active event object object object object object object object object"
+      "searchText": "my melody crepe recipe sanrio characters lv 1 2 680 g my melody crepe finished event object object object object object object object object"
     },
     {
       "id": "recipes:ocean-feast",
@@ -6771,7 +7313,7 @@
       "href": "/database/recipes/?search=Ocean%20Feast",
       "listingHref": "/database/recipes/?search=Ocean%20Feast",
       "meta": "Call of Whales | Lv. 1 | 6,800 G",
-      "searchText": "ocean feast recipe call of whales lv 1 6 800 g ocean feast active event"
+      "searchText": "ocean feast recipe call of whales lv 1 6 800 g ocean feast finished event"
     },
     {
       "id": "recipes:ocean-iced-drink",
@@ -6786,7 +7328,7 @@
       "href": "/database/recipes/?search=Ocean%20Iced%20Drink",
       "listingHref": "/database/recipes/?search=Ocean%20Iced%20Drink",
       "meta": "Call of Whales | Lv. 1 | 760 G",
-      "searchText": "ocean iced drink recipe call of whales lv 1 760 g ocean iced drink active event object object object object"
+      "searchText": "ocean iced drink recipe call of whales lv 1 760 g ocean iced drink finished event object object object object"
     },
     {
       "id": "recipes:onsen-egg",
@@ -6864,6 +7406,21 @@
       "listingHref": "/database/recipes/?search=Original%20Roll%20Cake",
       "meta": "Base Game | Lv. 1 | 2,200 G",
       "searchText": "original roll cake recipe base game lv 1 2 200 g original roll cake permanent object object object object"
+    },
+    {
+      "id": "recipes:osmanthus-roasted-milk-tea",
+      "name": "Osmanthus Roasted Milk Tea",
+      "normalized": "osmanthus roasted milk tea",
+      "aliases": [
+        "Osmanthus Roasted Milk Tea"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/osmanthus-roasted-milk-tea.webp",
+      "href": "/database/recipes/?search=Osmanthus%20Roasted%20Milk%20Tea",
+      "listingHref": "/database/recipes/?search=Osmanthus%20Roasted%20Milk%20Tea",
+      "meta": "Autumn Moon Treasury | Lv. 1 | 2,280 G",
+      "searchText": "osmanthus roasted milk tea recipe autumn moon treasury lv 1 2 280 g osmanthus roasted milk tea finished event object object object object object object"
     },
     {
       "id": "recipes:oyster-mushroom-pie",
@@ -7001,6 +7558,231 @@
       "searchText": "pineapple verbena pie recipe modular streets lv 1 1 520 g pineapple verbena pie finished event object object object object object object object object"
     },
     {
+      "id": "recipes:prickly-pear-and-apple-juice",
+      "name": "Prickly Pear & Apple Juice",
+      "normalized": "prickly pear and apple juice",
+      "aliases": [
+        "Prickly Pear & Apple Juice"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/prickly-pear-apple-juice.webp",
+      "href": "/database/recipes/?search=Prickly%20Pear%20%26%20Apple%20Juice",
+      "listingHref": "/database/recipes/?search=Prickly%20Pear%20%26%20Apple%20Juice",
+      "meta": "Echo of Ancients | Lv. 1 | 1,080 G",
+      "searchText": "prickly pear and apple juice recipe echo of ancients lv 1 1 080 g prickly pear and apple juice finished event object object object object object object"
+    },
+    {
+      "id": "recipes:prickly-pear-and-black-garfish-soup",
+      "name": "Prickly Pear & Black Garfish Soup",
+      "normalized": "prickly pear and black garfish soup",
+      "aliases": [
+        "Prickly Pear & Black Garfish Soup"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/prickly-pear-black-garfish-soup.webp",
+      "href": "/database/recipes/?search=Prickly%20Pear%20%26%20Black%20Garfish%20Soup",
+      "listingHref": "/database/recipes/?search=Prickly%20Pear%20%26%20Black%20Garfish%20Soup",
+      "meta": "Echo of Ancients | Lv. 1 | 1,600 G",
+      "searchText": "prickly pear and black garfish soup recipe echo of ancients lv 1 1 600 g prickly pear and black garfish soup finished event object object object object"
+    },
+    {
+      "id": "recipes:prickly-pear-and-blueberry-juice",
+      "name": "Prickly Pear & Blueberry Juice",
+      "normalized": "prickly pear and blueberry juice",
+      "aliases": [
+        "Prickly Pear & Blueberry Juice"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/prickly-pear-blueberry-juice.webp",
+      "href": "/database/recipes/?search=Prickly%20Pear%20%26%20Blueberry%20Juice",
+      "listingHref": "/database/recipes/?search=Prickly%20Pear%20%26%20Blueberry%20Juice",
+      "meta": "Echo of Ancients | Lv. 1 | 880 G",
+      "searchText": "prickly pear and blueberry juice recipe echo of ancients lv 1 880 g prickly pear and blueberry juice finished event object object object object object object"
+    },
+    {
+      "id": "recipes:prickly-pear-and-brown-garfish-soup",
+      "name": "Prickly Pear & Brown Garfish Soup",
+      "normalized": "prickly pear and brown garfish soup",
+      "aliases": [
+        "Prickly Pear & Brown Garfish Soup"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/prickly-pear-brown-garfish-soup.webp",
+      "href": "/database/recipes/?search=Prickly%20Pear%20%26%20Brown%20Garfish%20Soup",
+      "listingHref": "/database/recipes/?search=Prickly%20Pear%20%26%20Brown%20Garfish%20Soup",
+      "meta": "Echo of Ancients | Lv. 1 | 1,600 G",
+      "searchText": "prickly pear and brown garfish soup recipe echo of ancients lv 1 1 600 g prickly pear and brown garfish soup finished event object object object object"
+    },
+    {
+      "id": "recipes:prickly-pear-and-golden-garfish-soup",
+      "name": "Prickly Pear & Golden Garfish Soup",
+      "normalized": "prickly pear and golden garfish soup",
+      "aliases": [
+        "Prickly Pear & Golden Garfish Soup"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/prickly-pear-golden-garfish-soup.webp",
+      "href": "/database/recipes/?search=Prickly%20Pear%20%26%20Golden%20Garfish%20Soup",
+      "listingHref": "/database/recipes/?search=Prickly%20Pear%20%26%20Golden%20Garfish%20Soup",
+      "meta": "Echo of Ancients | Lv. 1",
+      "searchText": "prickly pear and golden garfish soup recipe echo of ancients lv 1 prickly pear and golden garfish soup finished event object object object object object object"
+    },
+    {
+      "id": "recipes:prickly-pear-and-grape-juice",
+      "name": "Prickly Pear & Grape Juice",
+      "normalized": "prickly pear and grape juice",
+      "aliases": [
+        "Prickly Pear & Grape Juice"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/prickly-pear-grape-juice.webp",
+      "href": "/database/recipes/?search=Prickly%20Pear%20%26%20Grape%20Juice",
+      "listingHref": "/database/recipes/?search=Prickly%20Pear%20%26%20Grape%20Juice",
+      "meta": "Echo of Ancients | Lv. 1 | 4,480 G",
+      "searchText": "prickly pear and grape juice recipe echo of ancients lv 1 4 480 g prickly pear and grape juice finished event object object object object object object"
+    },
+    {
+      "id": "recipes:prickly-pear-and-mandarin-juice",
+      "name": "Prickly Pear & Mandarin Juice",
+      "normalized": "prickly pear and mandarin juice",
+      "aliases": [
+        "Prickly Pear & Mandarin Juice"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/prickly-pear-mandarin-juice.webp",
+      "href": "/database/recipes/?search=Prickly%20Pear%20%26%20Mandarin%20Juice",
+      "listingHref": "/database/recipes/?search=Prickly%20Pear%20%26%20Mandarin%20Juice",
+      "meta": "Echo of Ancients | Lv. 1 | 1,080 G",
+      "searchText": "prickly pear and mandarin juice recipe echo of ancients lv 1 1 080 g prickly pear and mandarin juice finished event object object object object object object"
+    },
+    {
+      "id": "recipes:prickly-pear-and-pale-gold-garfish-soup",
+      "name": "Prickly Pear & Pale Gold Garfish Soup",
+      "normalized": "prickly pear and pale gold garfish soup",
+      "aliases": [
+        "Prickly Pear & Pale Gold Garfish Soup"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/prickly-pear-pale-gold-garfish-soup.webp",
+      "href": "/database/recipes/?search=Prickly%20Pear%20%26%20Pale%20Gold%20Garfish%20Soup",
+      "listingHref": "/database/recipes/?search=Prickly%20Pear%20%26%20Pale%20Gold%20Garfish%20Soup",
+      "meta": "Echo of Ancients | Lv. 1 | 1,600 G",
+      "searchText": "prickly pear and pale gold garfish soup recipe echo of ancients lv 1 1 600 g prickly pear and pale gold garfish soup finished event object object object object"
+    },
+    {
+      "id": "recipes:prickly-pear-and-pineapple-juice",
+      "name": "Prickly Pear & Pineapple Juice",
+      "normalized": "prickly pear and pineapple juice",
+      "aliases": [
+        "Prickly Pear & Pineapple Juice"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/prickly-pear-pineapple-juice.webp",
+      "href": "/database/recipes/?search=Prickly%20Pear%20%26%20Pineapple%20Juice",
+      "listingHref": "/database/recipes/?search=Prickly%20Pear%20%26%20Pineapple%20Juice",
+      "meta": "Echo of Ancients | Lv. 1 | 1,040 G",
+      "searchText": "prickly pear and pineapple juice recipe echo of ancients lv 1 1 040 g prickly pear and pineapple juice finished event object object object object object object"
+    },
+    {
+      "id": "recipes:prickly-pear-and-raspberry-juice",
+      "name": "Prickly Pear & Raspberry Juice",
+      "normalized": "prickly pear and raspberry juice",
+      "aliases": [
+        "Prickly Pear & Raspberry Juice"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/prickly-pear-raspberry-juice.webp",
+      "href": "/database/recipes/?search=Prickly%20Pear%20%26%20Raspberry%20Juice",
+      "listingHref": "/database/recipes/?search=Prickly%20Pear%20%26%20Raspberry%20Juice",
+      "meta": "Echo of Ancients | Lv. 1 | 1,040 G",
+      "searchText": "prickly pear and raspberry juice recipe echo of ancients lv 1 1 040 g prickly pear and raspberry juice finished event object object object object object object"
+    },
+    {
+      "id": "recipes:prickly-pear-and-silver-garfish-soup",
+      "name": "Prickly Pear & Silver Garfish Soup",
+      "normalized": "prickly pear and silver garfish soup",
+      "aliases": [
+        "Prickly Pear & Silver Garfish Soup"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/prickly-pear-silver-garfish-soup.webp",
+      "href": "/database/recipes/?search=Prickly%20Pear%20%26%20Silver%20Garfish%20Soup",
+      "listingHref": "/database/recipes/?search=Prickly%20Pear%20%26%20Silver%20Garfish%20Soup",
+      "meta": "Echo of Ancients | Lv. 1 | 1,600 G",
+      "searchText": "prickly pear and silver garfish soup recipe echo of ancients lv 1 1 600 g prickly pear and silver garfish soup finished event object object object object"
+    },
+    {
+      "id": "recipes:prickly-pear-and-strawberry-juice",
+      "name": "Prickly Pear & Strawberry Juice",
+      "normalized": "prickly pear and strawberry juice",
+      "aliases": [
+        "Prickly Pear & Strawberry Juice"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/prickly-pear-strawberry-juice.webp",
+      "href": "/database/recipes/?search=Prickly%20Pear%20%26%20Strawberry%20Juice",
+      "listingHref": "/database/recipes/?search=Prickly%20Pear%20%26%20Strawberry%20Juice",
+      "meta": "Echo of Ancients | Lv. 1 | 3,640 G",
+      "searchText": "prickly pear and strawberry juice recipe echo of ancients lv 1 3 640 g prickly pear and strawberry juice finished event object object object object object object"
+    },
+    {
+      "id": "recipes:prickly-pear-fish-soup",
+      "name": "Prickly Pear Fish Soup",
+      "normalized": "prickly pear fish soup",
+      "aliases": [
+        "Prickly Pear Fish Soup"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/prickly-pear-fish-soup.webp",
+      "href": "/database/recipes/?search=Prickly%20Pear%20Fish%20Soup",
+      "listingHref": "/database/recipes/?search=Prickly%20Pear%20Fish%20Soup",
+      "meta": "Echo of Ancients | Lv. 1 | 920 G",
+      "searchText": "prickly pear fish soup recipe echo of ancients lv 1 920 g prickly pear fish soup finished event object object object object"
+    },
+    {
+      "id": "recipes:prickly-pear-fruit-juice",
+      "name": "Prickly Pear Fruit Juice",
+      "normalized": "prickly pear fruit juice",
+      "aliases": [
+        "Prickly Pear Fruit Juice"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/prickly-pear-fruit-juice.webp",
+      "href": "/database/recipes/?search=Prickly%20Pear%20Fruit%20Juice",
+      "listingHref": "/database/recipes/?search=Prickly%20Pear%20Fruit%20Juice",
+      "meta": "Echo of Ancients | Lv. 1 | 880 G",
+      "searchText": "prickly pear fruit juice recipe echo of ancients lv 1 880 g prickly pear fruit juice finished event object object object object"
+    },
+    {
+      "id": "recipes:primitive-feast-combo",
+      "name": "Primitive Feast Combo",
+      "normalized": "primitive feast combo",
+      "aliases": [
+        "Primitive Feast Combo"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/primitive-feast-combo.webp",
+      "href": "/database/recipes/?search=Primitive%20Feast%20Combo",
+      "listingHref": "/database/recipes/?search=Primitive%20Feast%20Combo",
+      "meta": "Echo of Ancients | Lv. 1 | 5,200 G",
+      "searchText": "primitive feast combo recipe echo of ancients lv 1 5 200 g primitive feast combo finished event"
+    },
+    {
       "id": "recipes:purple-egg",
       "name": "Purple Egg",
       "normalized": "purple egg",
@@ -7014,6 +7796,21 @@
       "listingHref": "/database/recipes/?search=Purple%20Egg",
       "meta": "Base Game | Lv. 1 | 2,480 G",
       "searchText": "purple egg recipe base game lv 1 2 480 g purple egg permanent object object object object"
+    },
+    {
+      "id": "recipes:qiaogou",
+      "name": "Qiaogou",
+      "normalized": "qiaogou",
+      "aliases": [
+        "Qiaogou"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/qiaogou.webp",
+      "href": "/database/recipes/?search=Qiaogou",
+      "listingHref": "/database/recipes/?search=Qiaogou",
+      "meta": "Qixi Fair | Lv. 1 | 3,320 G",
+      "searchText": "qiaogou recipe qixi fair lv 1 3 320 g qiaogou finished event object object object object object object"
     },
     {
       "id": "recipes:rainbow-heart",
@@ -7103,7 +7900,7 @@
       "href": "/database/recipes/?search=Raspberry%20Pearl%20Cake",
       "listingHref": "/database/recipes/?search=Raspberry%20Pearl%20Cake",
       "meta": "Call of Whales | Lv. 1 | 2,360 G",
-      "searchText": "raspberry pearl cake recipe call of whales lv 1 2 360 g raspberry pearl cake active event object object object object object object object object"
+      "searchText": "raspberry pearl cake recipe call of whales lv 1 2 360 g raspberry pearl cake finished event object object object object object object object object"
     },
     {
       "id": "recipes:raspberry-verbena-pie",
@@ -7226,6 +8023,21 @@
       "searchText": "salsa wavy potato chips recipe dreamlight cinematics lv 1 1 120 g salsa wavy potato chips finished event object object object object"
     },
     {
+      "id": "recipes:saucy-crispy-chicken-wings",
+      "name": "Saucy Crispy Chicken Wings",
+      "normalized": "saucy crispy chicken wings",
+      "aliases": [
+        "Saucy Crispy Chicken Wings"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/saucy-crispy-chicken-wings.webp",
+      "href": "/database/recipes/?search=Saucy%20Crispy%20Chicken%20Wings",
+      "listingHref": "/database/recipes/?search=Saucy%20Crispy%20Chicken%20Wings",
+      "meta": "Burger Bliss | Lv. 1 | 1,800 G",
+      "searchText": "saucy crispy chicken wings recipe burger bliss lv 1 1 800 g saucy crispy chicken wings finished event object object object object"
+    },
+    {
       "id": "recipes:savory-double-combo-bucket",
       "name": "Savory Double Combo Bucket",
       "normalized": "savory double combo bucket",
@@ -7313,7 +8125,22 @@
       "href": "/database/recipes/?search=Seashell%20Pearl%20Cake",
       "listingHref": "/database/recipes/?search=Seashell%20Pearl%20Cake",
       "meta": "Call of Whales | Lv. 1 | 2,280 G",
-      "searchText": "seashell pearl cake recipe call of whales lv 1 2 280 g seashell pearl cake active event object object object object object object"
+      "searchText": "seashell pearl cake recipe call of whales lv 1 2 280 g seashell pearl cake finished event object object object object object object"
+    },
+    {
+      "id": "recipes:septuple-king-burger",
+      "name": "Septuple King Burger",
+      "normalized": "septuple king burger",
+      "aliases": [
+        "Septuple King Burger"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/septuple-king-burger.webp",
+      "href": "/database/recipes/?search=Septuple%20King%20Burger",
+      "listingHref": "/database/recipes/?search=Septuple%20King%20Burger",
+      "meta": "Burger Bliss | Lv. 1 | 4,840 G",
+      "searchText": "septuple king burger recipe burger bliss lv 1 4 840 g septuple king burger finished event object object object object object object"
     },
     {
       "id": "recipes:shiitake-pie",
@@ -7478,7 +8305,7 @@
       "href": "/database/recipes/?search=Starfruit%20Jam",
       "listingHref": "/database/recipes/?search=Starfruit%20Jam",
       "meta": "Call of Whales | Lv. 1 | 800 G",
-      "searchText": "starfruit jam recipe call of whales lv 1 800 g starfruit jam active event object object"
+      "searchText": "starfruit jam recipe call of whales lv 1 800 g starfruit jam finished event object object"
     },
     {
       "id": "recipes:starfruit-pearl-cake",
@@ -7493,7 +8320,7 @@
       "href": "/database/recipes/?search=Starfruit%20Pearl%20Cake",
       "listingHref": "/database/recipes/?search=Starfruit%20Pearl%20Cake",
       "meta": "Call of Whales | Lv. 1 | 2,280 G",
-      "searchText": "starfruit pearl cake recipe call of whales lv 1 2 280 g starfruit pearl cake active event object object object object object object object object"
+      "searchText": "starfruit pearl cake recipe call of whales lv 1 2 280 g starfruit pearl cake finished event object object object object object object object object"
     },
     {
       "id": "recipes:steak-w-mashed-white-radish",
@@ -7631,6 +8458,66 @@
       "searchText": "tiramisu recipe base game lv 6 2 120 g tiramisu permanent object object object object object object object object"
     },
     {
+      "id": "recipes:tom-yum-cuttlefish-noodles",
+      "name": "Tom Yum Cuttlefish Noodles",
+      "normalized": "tom yum cuttlefish noodles",
+      "aliases": [
+        "Tom Yum Cuttlefish Noodles"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/tom-yum-cuttlefish-noodles.webp",
+      "href": "/database/recipes/?search=Tom%20Yum%20Cuttlefish%20Noodles",
+      "listingHref": "/database/recipes/?search=Tom%20Yum%20Cuttlefish%20Noodles",
+      "meta": "Night of Divination | Lv. 1 | 1,160 G",
+      "searchText": "tom yum cuttlefish noodles recipe night of divination lv 1 1 160 g tom yum cuttlefish noodles finished event object object object object"
+    },
+    {
+      "id": "recipes:tom-yum-golden-cuttlefish-noodles",
+      "name": "Tom Yum Golden Cuttlefish Noodles",
+      "normalized": "tom yum golden cuttlefish noodles",
+      "aliases": [
+        "Tom Yum Golden Cuttlefish Noodles"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/tom-yum-golden-cuttlefish-noodles.webp",
+      "href": "/database/recipes/?search=Tom%20Yum%20Golden%20Cuttlefish%20Noodles",
+      "listingHref": "/database/recipes/?search=Tom%20Yum%20Golden%20Cuttlefish%20Noodles",
+      "meta": "Night of Divination | Lv. 1 | 1,160 G",
+      "searchText": "tom yum golden cuttlefish noodles recipe night of divination lv 1 1 160 g tom yum golden cuttlefish noodles finished event object object object object object object"
+    },
+    {
+      "id": "recipes:tom-yum-pharaoh-cuttlefish-noodles",
+      "name": "Tom Yum Pharaoh Cuttlefish Noodles",
+      "normalized": "tom yum pharaoh cuttlefish noodles",
+      "aliases": [
+        "Tom Yum Pharaoh Cuttlefish Noodles"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/tom-yum-pharaoh-cuttlefish-noodles.webp",
+      "href": "/database/recipes/?search=Tom%20Yum%20Pharaoh%20Cuttlefish%20Noodles",
+      "listingHref": "/database/recipes/?search=Tom%20Yum%20Pharaoh%20Cuttlefish%20Noodles",
+      "meta": "Night of Divination | Lv. 1 | 1,160 G",
+      "searchText": "tom yum pharaoh cuttlefish noodles recipe night of divination lv 1 1 160 g tom yum pharaoh cuttlefish noodles finished event object object object object object object"
+    },
+    {
+      "id": "recipes:tom-yum-spineless-cuttlefish-noodles",
+      "name": "Tom Yum Spineless Cuttlefish Noodles",
+      "normalized": "tom yum spineless cuttlefish noodles",
+      "aliases": [
+        "Tom Yum Spineless Cuttlefish Noodles"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/tom-yum-spineless-cuttlefish-noodles.webp",
+      "href": "/database/recipes/?search=Tom%20Yum%20Spineless%20Cuttlefish%20Noodles",
+      "listingHref": "/database/recipes/?search=Tom%20Yum%20Spineless%20Cuttlefish%20Noodles",
+      "meta": "Night of Divination | Lv. 1 | 1,160 G",
+      "searchText": "tom yum spineless cuttlefish noodles recipe night of divination lv 1 1 160 g tom yum spineless cuttlefish noodles finished event object object object object object object"
+    },
+    {
       "id": "recipes:tomato-sauce",
       "name": "Tomato Sauce",
       "normalized": "tomato sauce",
@@ -7658,7 +8545,7 @@
       "href": "/database/recipes/?search=Tomato%20Seafood%20Soup",
       "listingHref": "/database/recipes/?search=Tomato%20Seafood%20Soup",
       "meta": "Call of Whales | Lv. 1 | 1,800 G",
-      "searchText": "tomato seafood soup recipe call of whales lv 1 1 800 g tomato seafood soup active event object object object object object object object object"
+      "searchText": "tomato seafood soup recipe call of whales lv 1 1 800 g tomato seafood soup finished event object object object object object object object object"
     },
     {
       "id": "recipes:triangle-egg-yolk-and-pork-zongzi",
@@ -7826,6 +8713,36 @@
       "searchText": "yellow roll cake recipe base game lv 1 2 680 g yellow roll cake permanent object object object object object object"
     },
     {
+      "id": "ingredients:ace-beef",
+      "name": "Ace Beef",
+      "normalized": "ace beef",
+      "aliases": [
+        "Ace Beef"
+      ],
+      "type": "Ingredient",
+      "typeKey": "ingredients",
+      "image": "/img/ingredients/Ace-Beef.webp",
+      "href": "/database/ingredients/?search=Ace%20Beef",
+      "listingHref": "/database/ingredients/?search=Ace%20Beef",
+      "meta": "Burger Bliss | 200 G | 1 recipe",
+      "searchText": "ace beef ingredient burger bliss 200 g 1 recipe ace beef event ended"
+    },
+    {
+      "id": "ingredients:ace-chicken",
+      "name": "Ace Chicken",
+      "normalized": "ace chicken",
+      "aliases": [
+        "Ace Chicken"
+      ],
+      "type": "Ingredient",
+      "typeKey": "ingredients",
+      "image": "/img/ingredients/Ace-Chicken.webp",
+      "href": "/database/ingredients/?search=Ace%20Chicken",
+      "listingHref": "/database/ingredients/?search=Ace%20Chicken",
+      "meta": "Burger Bliss | 100 G | 2 recipes",
+      "searchText": "ace chicken ingredient burger bliss 100 g 2 recipes ace chicken event ended"
+    },
+    {
       "id": "ingredients:bamboo-leaf",
       "name": "Bamboo Leaf",
       "normalized": "bamboo leaf",
@@ -7916,6 +8833,21 @@
       "searchText": "cheese ingredient common 100 g 5 recipes cheese available"
     },
     {
+      "id": "ingredients:cinnamon-cocoa-powder",
+      "name": "Cinnamon Cocoa Powder",
+      "normalized": "cinnamon cocoa powder",
+      "aliases": [
+        "Cinnamon Cocoa Powder"
+      ],
+      "type": "Ingredient",
+      "typeKey": "ingredients",
+      "image": "/img/ingredients/Cinnamon-Cocoa-Powder.webp",
+      "href": "/database/ingredients/?search=Cinnamon%20Cocoa%20Powder",
+      "listingHref": "/database/ingredients/?search=Cinnamon%20Cocoa%20Powder",
+      "meta": "Night of Divination | 50 G | 8 recipes",
+      "searchText": "cinnamon cocoa powder ingredient night of divination 50 g 8 recipes cinnamon cocoa powder event ended"
+    },
+    {
       "id": "ingredients:coffee-beans",
       "name": "Coffee Beans",
       "normalized": "coffee beans",
@@ -7929,6 +8861,21 @@
       "listingHref": "/database/ingredients/?search=Coffee%20Beans",
       "meta": "Common | 50 G | 7 recipes",
       "searchText": "coffee beans ingredient common 50 g 7 recipes coffee beans available"
+    },
+    {
+      "id": "ingredients:concentrated-date-paste",
+      "name": "Concentrated Date Paste",
+      "normalized": "concentrated date paste",
+      "aliases": [
+        "Concentrated Date Paste"
+      ],
+      "type": "Ingredient",
+      "typeKey": "ingredients",
+      "image": "/img/ingredients/Concentrated-Date-Paste.webp",
+      "href": "/database/ingredients/?search=Concentrated%20Date%20Paste",
+      "listingHref": "/database/ingredients/?search=Concentrated%20Date%20Paste",
+      "meta": "Echo of Ancients | 50 G | 6 recipes",
+      "searchText": "concentrated date paste ingredient echo of ancients 50 g 6 recipes concentrated date paste event ended"
     },
     {
       "id": "ingredients:condensed-milk",
@@ -7989,6 +8936,21 @@
       "listingHref": "/database/ingredients/?search=Frosted",
       "meta": "Winter Frost Season | 50 G | 7 recipes",
       "searchText": "frosted ingredient winter frost season 50 g 7 recipes frosted event ended"
+    },
+    {
+      "id": "ingredients:fruitwood-charcoal",
+      "name": "Fruitwood Charcoal",
+      "normalized": "fruitwood charcoal",
+      "aliases": [
+        "Fruitwood Charcoal"
+      ],
+      "type": "Ingredient",
+      "typeKey": "ingredients",
+      "image": "/img/ingredients/Fruitwood-Charcoal.webp",
+      "href": "/database/ingredients/?search=Fruitwood%20Charcoal",
+      "listingHref": "/database/ingredients/?search=Fruitwood%20Charcoal",
+      "meta": "Echo of Ancients | 50 G | 6 recipes",
+      "searchText": "fruitwood charcoal ingredient echo of ancients 50 g 6 recipes fruitwood charcoal event ended"
     },
     {
       "id": "ingredients:green-sugar",
@@ -8081,6 +9043,21 @@
       "searchText": "orange sugar ingredient common 200 g 2 recipes orange sugar available"
     },
     {
+      "id": "ingredients:osmanthus-jam",
+      "name": "Osmanthus Jam",
+      "normalized": "osmanthus jam",
+      "aliases": [
+        "Osmanthus Jam"
+      ],
+      "type": "Ingredient",
+      "typeKey": "ingredients",
+      "image": "/img/ingredients/Osmanthus-Jam.webp",
+      "href": "/database/ingredients/?search=Osmanthus%20Jam",
+      "listingHref": "/database/ingredients/?search=Osmanthus%20Jam",
+      "meta": "Autumn Moon Treasury | 100 G | 2 recipes",
+      "searchText": "osmanthus jam ingredient autumn moon treasury 100 g 2 recipes osmanthus jam event ended"
+    },
+    {
       "id": "ingredients:pasteurized-egg",
       "name": "Pasteurized Egg",
       "normalized": "pasteurized egg",
@@ -8156,6 +9133,21 @@
       "searchText": "salsa sauce ingredient dreamlight cinematics 50 g 2 recipes salsa sauce event ended"
     },
     {
+      "id": "ingredients:spirulina-powder",
+      "name": "Spirulina Powder",
+      "normalized": "spirulina powder",
+      "aliases": [
+        "Spirulina Powder"
+      ],
+      "type": "Ingredient",
+      "typeKey": "ingredients",
+      "image": "/img/ingredients/Spirulina-Powder.webp",
+      "href": "/database/ingredients/?search=Spirulina%20Powder",
+      "listingHref": "/database/ingredients/?search=Spirulina%20Powder",
+      "meta": "Call of Whales | 50 G | 1 recipe",
+      "searchText": "spirulina powder ingredient call of whales 50 g 1 recipe spirulina powder event ended"
+    },
+    {
       "id": "ingredients:springday-brown-sugar",
       "name": "Springday Brown Sugar",
       "normalized": "springday brown sugar",
@@ -8184,6 +9176,21 @@
       "listingHref": "/database/ingredients/?search=Tea%20Leaves",
       "meta": "Common | 250 G | 11 recipes",
       "searchText": "tea leaves ingredient common 250 g 11 recipes tea leaves available"
+    },
+    {
+      "id": "ingredients:tom-yum-paste",
+      "name": "Tom Yum Paste",
+      "normalized": "tom yum paste",
+      "aliases": [
+        "Tom Yum Paste"
+      ],
+      "type": "Ingredient",
+      "typeKey": "ingredients",
+      "image": "/img/ingredients/Tom-Yum-Paste.webp",
+      "href": "/database/ingredients/?search=Tom%20Yum%20Paste",
+      "listingHref": "/database/ingredients/?search=Tom%20Yum%20Paste",
+      "meta": "Night of Divination | 50 G | 4 recipes",
+      "searchText": "tom yum paste ingredient night of divination 50 g 4 recipes tom yum paste event ended"
     },
     {
       "id": "ingredients:violet-sugar",
@@ -9042,7 +10049,22 @@
       "href": "/database/crops/?search=Cacao%20Bean",
       "listingHref": "/database/crops/?search=Cacao%20Bean",
       "meta": "Specialty | 110 G | 5h",
-      "searchText": "cacao bean crop specialty 110 g 5h cacao bean medium 2 to 6 hours chocolate sauce cocoa milk tea cocoa milkshake mellow black tea milkshake"
+      "searchText": "cacao bean crop specialty 110 g 5h cacao bean medium 2 to 6 hours chocolate mooncake chocolate sauce cocoa milk tea cocoa milkshake mellow black tea milkshake"
+    },
+    {
+      "id": "crops:cape-gooseberry",
+      "name": "Cape Gooseberry",
+      "normalized": "cape gooseberry",
+      "aliases": [
+        "Cape Gooseberry"
+      ],
+      "type": "Crop",
+      "typeKey": "crops",
+      "image": "/img/crops/Cape-Gooseberry.webp",
+      "href": "/database/crops/?search=Cape%20Gooseberry",
+      "listingHref": "/database/crops/?search=Cape%20Gooseberry",
+      "meta": "Night of Divination | 10 G | 15m",
+      "searchText": "cape gooseberry crop night of divination 10 g 15m cape gooseberry quick up to 1 hour cape gooseberry and apple hot cocoa cape gooseberry and blueberry hot cocoa cape gooseberry and grape hot cocoa cape gooseberry and mandarin hot cocoa cape gooseberry and pineapple hot cocoa cape gooseberry and raspberry hot cocoa cape gooseberry and strawberry hot cocoa cape gooseberry hot cocoa"
     },
     {
       "id": "crops:carrot",
@@ -9057,7 +10079,7 @@
       "href": "/database/crops/?search=Carrot",
       "listingHref": "/database/crops/?search=Carrot",
       "meta": "Vegetable | 50 G | 2h",
-      "searchText": "carrot crop vegetable 50 g 2h carrot medium 2 to 6 hours carrot cake house salad smoked fish bagel"
+      "searchText": "carrot crop vegetable 50 g 2h carrot medium 2 to 6 hours carrot cake creamy pumpkin carrot soup grilled meat and carrots house salad smoked fish bagel"
     },
     {
       "id": "crops:corn",
@@ -9072,7 +10094,7 @@
       "href": "/database/crops/corn/",
       "listingHref": "/database/crops/?search=Corn",
       "meta": "Grain | 170 G | 12h",
-      "searchText": "corn crop grain 170 g 12h corn long 8 hours or more caramel popcorn bucket corn soup house salad savory popcorn bucket"
+      "searchText": "corn crop grain 170 g 12h corn long 8 hours or more caramel popcorn bucket corn soup creamy pumpkin corn soup grilled meat and corn house salad savory popcorn bucket"
     },
     {
       "id": "crops:eggplant",
@@ -9087,7 +10109,7 @@
       "href": "/database/crops/?search=Eggplant",
       "listingHref": "/database/crops/?search=Eggplant",
       "meta": "Vegetable | 135 G | 5h",
-      "searchText": "eggplant crop vegetable 135 g 5h eggplant medium 2 to 6 hours baked eggplant w meat house salad smoked fish bagel"
+      "searchText": "eggplant crop vegetable 135 g 5h eggplant medium 2 to 6 hours baked eggplant w meat creamy pumpkin eggplant soup grilled meat and eggplants house salad smoked fish bagel"
     },
     {
       "id": "crops:grape",
@@ -9102,7 +10124,7 @@
       "href": "/database/crops/grape/",
       "listingHref": "/database/crops/?search=Grape",
       "meta": "Fruit | 160 G | 10h",
-      "searchText": "grape crop fruit 160 g 10h grape long 8 hours or more afternoon tea brick bowl fruit shaved ice brick bowl grape shaved ice fruit verbena pie grape jam grape milkshake grape verbena pie milkshake mixed jam original frosted pancake purple egg rainbow heart rainbow spark springday fruit black tea springday grape black tea"
+      "searchText": "grape crop fruit 160 g 10h grape long 8 hours or more afternoon tea brick bowl fruit shaved ice brick bowl grape shaved ice cape gooseberry and grape hot cocoa fruit verbena pie grape jam grape milkshake grape verbena pie milkshake mixed jam original frosted pancake prickly pear and grape juice purple egg rainbow heart rainbow spark springday fruit black tea springday grape black tea"
     },
     {
       "id": "crops:lemon-verbena",
@@ -9132,7 +10154,7 @@
       "href": "/database/crops/?search=Lettuce",
       "listingHref": "/database/crops/?search=Lettuce",
       "meta": "Vegetable | 145 G | 8h",
-      "searchText": "lettuce crop vegetable 145 g 8h lettuce long 8 hours or more blue european crayfish sashimi crayfish sashimi green egg house salad meat burger rustic ratatouille smoked fish bagel"
+      "searchText": "lettuce crop vegetable 145 g 8h lettuce long 8 hours or more blue european crayfish sashimi crayfish sashimi double chicken burger green egg house salad meat burger rustic ratatouille septuple king burger smoked fish bagel"
     },
     {
       "id": "crops:paddy",
@@ -9147,7 +10169,7 @@
       "href": "/database/crops/?search=Paddy",
       "listingHref": "/database/crops/?search=Paddy",
       "meta": "Grain | 12 G | 20m",
-      "searchText": "paddy crop grain 12 g 20m paddy quick up to 1 hour glasswort and shrimp fried rice pillow shaped egg yolk and pork zongzi pillow shaped plain rice zongzi pillow shaped red bean zongzi triangle egg yolk and pork zongzi triangle plain rice zongzi triangle red bean zongzi"
+      "searchText": "paddy crop grain 12 g 20m paddy quick up to 1 hour egg rice bowl bancho s pick fried shrimp sushi bancho s pick glasswort and shrimp fried rice pillow shaped egg yolk and pork zongzi pillow shaped plain rice zongzi pillow shaped red bean zongzi triangle egg yolk and pork zongzi triangle plain rice zongzi triangle red bean zongzi"
     },
     {
       "id": "crops:pineapple",
@@ -9162,7 +10184,7 @@
       "href": "/database/crops/?search=Pineapple",
       "listingHref": "/database/crops/?search=Pineapple",
       "meta": "Fruit | 15 G | 30m",
-      "searchText": "pineapple crop fruit 15 g 30m pineapple quick up to 1 hour afternoon tea brick bowl fruit shaved ice brick bowl pineapple shaved ice fruit verbena pie milkshake mixed jam original frosted pancake pineapple jam pineapple milkshake pineapple verbena pie rainbow heart rainbow spark springday fruit black tea springday pineapple black tea"
+      "searchText": "pineapple crop fruit 15 g 30m pineapple quick up to 1 hour afternoon tea brick bowl fruit shaved ice brick bowl pineapple shaved ice cape gooseberry and pineapple hot cocoa fruit verbena pie milkshake mixed jam original frosted pancake pineapple jam pineapple milkshake pineapple verbena pie prickly pear and pineapple juice rainbow heart rainbow spark springday fruit black tea springday pineapple black tea"
     },
     {
       "id": "crops:potatoes",
@@ -9177,7 +10199,37 @@
       "href": "/database/crops/?search=Potatoes",
       "listingHref": "/database/crops/?search=Potatoes",
       "meta": "Vegetable | 30 G | 1h",
-      "searchText": "potatoes crop vegetable 30 g 1h potatoes quick up to 1 hour fish and chips house salad rustic ratatouille salsa wavy potato chips smoked fish bagel"
+      "searchText": "potatoes crop vegetable 30 g 1h potatoes quick up to 1 hour creamy pumpkin potato soup fish and chips grilled meat and potatoes house salad rustic ratatouille salsa wavy potato chips smoked fish bagel"
+    },
+    {
+      "id": "crops:prickly-pear",
+      "name": "Prickly Pear",
+      "normalized": "prickly pear",
+      "aliases": [
+        "Prickly Pear"
+      ],
+      "type": "Crop",
+      "typeKey": "crops",
+      "image": "/img/crops/Prickly-Pear.webp",
+      "href": "/database/crops/?search=Prickly%20Pear",
+      "listingHref": "/database/crops/?search=Prickly%20Pear",
+      "meta": "Echo of Ancients | 10 G | 15m",
+      "searchText": "prickly pear crop echo of ancients 10 g 15m prickly pear quick up to 1 hour prickly pear and apple juice prickly pear and black garfish soup prickly pear and blueberry juice prickly pear and brown garfish soup prickly pear and golden garfish soup prickly pear and grape juice prickly pear and mandarin juice prickly pear and pale gold garfish soup prickly pear and pineapple juice prickly pear and raspberry juice prickly pear and silver garfish soup prickly pear and strawberry juice prickly pear fish soup prickly pear fruit juice"
+    },
+    {
+      "id": "crops:pumpkin",
+      "name": "Pumpkin",
+      "normalized": "pumpkin",
+      "aliases": [
+        "Pumpkin"
+      ],
+      "type": "Crop",
+      "typeKey": "crops",
+      "image": "/img/crops/Pumpkin.webp",
+      "href": "/database/crops/?search=Pumpkin",
+      "listingHref": "/database/crops/?search=Pumpkin",
+      "meta": "Common | 10 G | 15m",
+      "searchText": "pumpkin crop common 10 g 15m pumpkin quick up to 1 hour creamy pumpkin carrot soup creamy pumpkin corn soup creamy pumpkin eggplant soup creamy pumpkin mushroom soup creamy pumpkin potato soup creamy pumpkin tomato soup tom yum cuttlefish noodles tom yum golden cuttlefish noodles tom yum pharaoh cuttlefish noodles tom yum spineless cuttlefish noodles"
     },
     {
       "id": "crops:romaine-lettuce",
@@ -9222,7 +10274,7 @@
       "href": "/database/crops/?search=Strawberry",
       "listingHref": "/database/crops/?search=Strawberry",
       "meta": "Fruit | 125 G | 6h",
-      "searchText": "strawberry crop fruit 125 g 6h strawberry medium 2 to 6 hours afternoon tea brick bowl fruit shaved ice brick bowl strawberry shaved ice fruit verbena pie maltese canele milkshake mixed jam original frosted pancake rainbow heart rainbow spark springday fruit black tea springday strawberry black tea strawberry jam strawberry milkshake strawberry verbena pie"
+      "searchText": "strawberry crop fruit 125 g 6h strawberry medium 2 to 6 hours afternoon tea brick bowl fruit shaved ice brick bowl strawberry shaved ice cape gooseberry and strawberry hot cocoa fruit verbena pie maltese canele milkshake mixed jam original frosted pancake prickly pear and strawberry juice rainbow heart rainbow spark springday fruit black tea springday strawberry black tea strawberry jam strawberry milkshake strawberry verbena pie"
     },
     {
       "id": "crops:tea-leaf",
@@ -9252,7 +10304,7 @@
       "href": "/database/crops/?search=Tomato",
       "listingHref": "/database/crops/?search=Tomato",
       "meta": "Vegetable | 10 G | 15m",
-      "searchText": "tomato crop vegetable 10 g 15m tomato quick up to 1 hour afternoon tea house salad meat sauce pasta mixed jam rustic ratatouille seafood risotto smoked fish bagel tomato sauce tomato seafood soup"
+      "searchText": "tomato crop vegetable 10 g 15m tomato quick up to 1 hour afternoon tea creamy pumpkin tomato soup grilled meat and tomatoes house salad meat sauce pasta mixed jam rustic ratatouille seafood risotto smoked fish bagel tomato sauce tomato seafood soup"
     },
     {
       "id": "crops:wheat",
@@ -9267,7 +10319,7 @@
       "href": "/database/crops/wheat/",
       "listingHref": "/database/crops/?search=Wheat",
       "meta": "Grain | 95 G | 4h",
-      "searchText": "wheat crop grain 95 g 4h wheat medium 2 to 6 hours apple pearl cake apple pie black truffle cream pasta black truffle pie blueberry pearl cake brick black truffle patty burger brick button mushroom patty burger brick mushroom patty burger brick oyster mushroom patty burger brick penny bun patty burger brick shiitake patty burger button mushroom pie carrot cake cheese cake cinnamoroll crepe grass cake house salad kuromi crepe maltese canele mandarin pearl cake meat burger meat sauce pasta mushroom pie my melody crepe oyster mushroom pie penny bun pie raspberry pearl cake retriever canele seafood pizza seafood risotto seashell pearl cake shiitake pie smoked fish bagel starfruit pearl cake tomato seafood soup"
+      "searchText": "wheat crop grain 95 g 4h wheat medium 2 to 6 hours apple pearl cake apple pie black truffle cream pasta black truffle pie blueberry pearl cake brick black truffle patty burger brick button mushroom patty burger brick mushroom patty burger brick oyster mushroom patty burger brick penny bun patty burger brick shiitake patty burger button mushroom pie carrot cake cheese cake chocolate mooncake cinnamoroll crepe double chicken burger grass cake house salad kuromi crepe maltese canele mandarin pearl cake meat burger meat sauce pasta mooncake mushroom pie my melody crepe oyster mushroom pie penny bun pie qiaogou raspberry pearl cake retriever canele seafood pizza seafood risotto seashell pearl cake septuple king burger shiitake pie smoked fish bagel starfruit pearl cake tomato seafood soup"
     },
     {
       "id": "crops:white-radish",

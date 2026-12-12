@@ -29,7 +29,7 @@ async function detail(item, known) {
   const remoteFacts = pickRemoteFields('achievements', { name, group: item.group, slug: item.slug, image, imageUrl, status: 'Current listing' });
   const objective = structureAchievementObjective(remoteObjective(html), item.slug);
   if (!objective) throw new Error(`Failed to build structured condition for ${item.slug}`);
-  const reward = known?.reward || '';
+  const reward = known?.reward || ({ 'cleanup-master': 'Ocean Purifier', 'beyond-the-clouds': 'Hot Air Balloon', 'wind-chaser': 'Easter Egg' })[item.slug] || '';
   const status = known?.status || (activityPattern.test(objective) ? 'Activity-dependent' : remoteFacts.status);
   return {
     name: remoteFacts.name,

@@ -69,21 +69,223 @@
     }
   ],
   "totals": {
-    "fish": 125,
+    "fish": 130,
     "birds": 115,
     "insects": 106,
     "wildlife": 11,
-    "crops": 18,
+    "crops": 21,
     "flowers": 10,
-    "recipes": 173,
-    "achievements": 67,
+    "recipes": 227,
+    "achievements": 70,
     "items": 23,
-    "ingredients": 26,
-    "collectibles": 37,
+    "ingredients": 34,
+    "collectibles": 41,
     "npcs": 19,
     "events": 19
   },
   "entries": [
+    {
+      "id": "2026-12-12-64b977611fdc001c",
+      "timestamp": "2026-12-12T00:30:11.811Z",
+      "date": "2026-12-12",
+      "title": "New Fish added",
+      "summary": "+5 Fish · 6 Fish updated · +3 Crops · +7 more",
+      "signature": "64b977611fdc001c",
+      "changes": [
+        {
+          "category": "Fish",
+          "singular": "Fish",
+          "categoryId": "fish",
+          "action": "added",
+          "count": 5,
+          "items": [
+            "Black Garfish",
+            "Brown Garfish",
+            "Golden Garfish",
+            "Pale Gold Garfish",
+            "Silver Garfish"
+          ],
+          "truncated": false,
+          "url": "/database/fish/"
+        },
+        {
+          "category": "Fish",
+          "singular": "Fish",
+          "categoryId": "fish",
+          "action": "updated",
+          "count": 6,
+          "items": [
+            "Blue Sea Angel",
+            "Purple Sea Angel",
+            "Green Sea Angel",
+            "Golden Cuttlefish",
+            "Spineless Cuttlefish",
+            "Pharaoh Cuttlefish"
+          ],
+          "truncated": false,
+          "url": "/database/fish/"
+        },
+        {
+          "category": "Crops",
+          "singular": "Crop",
+          "categoryId": "crops",
+          "action": "added",
+          "count": 3,
+          "items": [
+            "Cape Gooseberry",
+            "Prickly Pear",
+            "Pumpkin"
+          ],
+          "truncated": false,
+          "url": "/database/crops/"
+        },
+        {
+          "category": "Crops",
+          "singular": "Crop",
+          "categoryId": "crops",
+          "action": "updated",
+          "count": 12,
+          "items": [
+            "Cacao Bean",
+            "Carrot",
+            "Corn",
+            "Eggplant",
+            "Grape",
+            "Lettuce",
+            "Paddy",
+            "Pineapple",
+            "Potatoes",
+            "Strawberry",
+            "Tomato",
+            "Wheat"
+          ],
+          "truncated": false,
+          "url": "/database/crops/"
+        },
+        {
+          "category": "Recipes",
+          "singular": "Recipe",
+          "categoryId": "recipes",
+          "action": "added",
+          "count": 54,
+          "items": [
+            "Cape Gooseberry & Apple Hot Cocoa",
+            "Cape Gooseberry & Blueberry Hot Cocoa",
+            "Cape Gooseberry & Grape Hot Cocoa",
+            "Cape Gooseberry & Mandarin Hot Cocoa",
+            "Cape Gooseberry & Pineapple Hot Cocoa",
+            "Cape Gooseberry & Raspberry Hot Cocoa",
+            "Cape Gooseberry & Strawberry Hot Cocoa",
+            "Cape Gooseberry Hot Cocoa",
+            "Chocolate Mooncake",
+            "Creamy Pumpkin Carrot Soup",
+            "Creamy Pumpkin Corn Soup",
+            "Creamy Pumpkin Eggplant Soup",
+            "Creamy Pumpkin Mushroom Soup",
+            "Creamy Pumpkin Potato Soup",
+            "Creamy Pumpkin Tomato Soup",
+            "Double Chicken Burger",
+            "Egg Rice Bowl (Bancho's Pick)",
+            "Fried Shrimp Sushi (Bancho's Pick)",
+            "Gloomwood Meal",
+            "Grilled Meat & Carrots"
+          ],
+          "truncated": true,
+          "url": "/database/recipes/"
+        },
+        {
+          "category": "Recipes",
+          "singular": "Recipe",
+          "categoryId": "recipes",
+          "action": "updated",
+          "count": 19,
+          "items": [
+            "Apple Pearl Cake",
+            "Blueberry Pearl Cake",
+            "Cinnamoroll Crepe",
+            "Grilled Squid w/ Apple Jam",
+            "Grilled Squid w/ Blueberry Jam",
+            "Grilled Squid w/ Fruit Jam",
+            "Grilled Squid w/ Pineapple Jam",
+            "Grilled Squid w/ Starfruit Jam",
+            "Grilled Squid w/ Strawberry Jam",
+            "Kuromi Crepe",
+            "Mandarin Pearl Cake",
+            "My Melody Crepe",
+            "Ocean Feast",
+            "Ocean Iced Drink",
+            "Raspberry Pearl Cake",
+            "Seashell Pearl Cake",
+            "Starfruit Jam",
+            "Starfruit Pearl Cake",
+            "Tomato Seafood Soup"
+          ],
+          "truncated": false,
+          "url": "/database/recipes/"
+        },
+        {
+          "category": "Achievements",
+          "singular": "Achievement",
+          "categoryId": "achievements",
+          "action": "added",
+          "count": 4,
+          "items": [
+            "Exploration",
+            "Beyond The Clouds",
+            "Wind Chaser",
+            "Cleanup Master"
+          ],
+          "truncated": false,
+          "url": "/guides/achievements/"
+        },
+        {
+          "category": "Achievements",
+          "singular": "Achievement",
+          "categoryId": "achievements",
+          "action": "removed",
+          "count": 1,
+          "items": [
+            "Mystic Tracker"
+          ],
+          "truncated": false,
+          "url": "/guides/achievements/"
+        },
+        {
+          "category": "Ingredients",
+          "singular": "Ingredient",
+          "categoryId": "ingredients",
+          "action": "added",
+          "count": 8,
+          "items": [
+            "Cinnamon Cocoa Powder",
+            "Tom Yum Paste",
+            "Osmanthus Jam",
+            "Ace Chicken",
+            "Ace Beef",
+            "Spirulina Powder",
+            "Fruitwood Charcoal",
+            "Concentrated Date Paste"
+          ],
+          "truncated": false,
+          "url": "/database/ingredients/"
+        },
+        {
+          "category": "Collectibles",
+          "singular": "Collectible",
+          "categoryId": "collectibles",
+          "action": "added",
+          "count": 4,
+          "items": [
+            "Honey Mushroom",
+            "Glasswort",
+            "Sea Grape",
+            "Wakame"
+          ],
+          "truncated": false,
+          "url": "/database/collectibles/"
+        }
+      ]
+    },
     {
       "id": "2026-12-12-5335c5ccd966b264",
       "timestamp": "2026-12-12T00:13:41.979Z",

@@ -369,6 +369,46 @@
       "energy": 25,
       "availability": "Available",
       "sourceSlug": "black-truffle"
+    },
+    {
+      "name": "Honey Mushroom",
+      "category": "Night of Divination",
+      "image": "/img/collectibles/Honey-Mushroom.webp",
+      "availability": "Event ended",
+      "sourceSlug": "honey-mushroom",
+      "location": "Fishing Village Square",
+      "sellValue": 16,
+      "energy": 5
+    },
+    {
+      "name": "Glasswort",
+      "category": "Call of Whales",
+      "image": "/img/collectibles/Glasswort.webp",
+      "availability": "Event ended",
+      "sourceSlug": "glasswort",
+      "location": "Glasswort Whalefall Canyon",
+      "sellValue": 10,
+      "energy": 6
+    },
+    {
+      "name": "Sea Grape",
+      "category": "Call of Whales",
+      "image": "/img/collectibles/Sea-Grape.webp",
+      "availability": "Event ended",
+      "sourceSlug": "sea-grape",
+      "location": "Sea Grape Whalefall Canyon",
+      "sellValue": 10,
+      "energy": 6
+    },
+    {
+      "name": "Wakame",
+      "category": "Call of Whales",
+      "image": "/img/collectibles/Wakame.webp",
+      "availability": "Event ended",
+      "sourceSlug": "wakame",
+      "location": "Wakame Whalefall Canyon",
+      "sellValue": 10,
+      "energy": 6
     }
   ]
 }

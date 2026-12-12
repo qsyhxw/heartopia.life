@@ -132,7 +132,7 @@ function rawAssetFallback(kind, imageUrl) {
 }
 
 async function downloadImage(kind, item) {
-  const candidates = [...new Set([item.imageUrl, rawAssetFallback(kind, item.imageUrl)].filter(Boolean))];
+  const candidates = [...new Set([item.listingImage, item.imageUrl, rawAssetFallback(kind, item.imageUrl)].filter(Boolean))];
   let lastError;
   for (const url of candidates) {
     for (let attempt = 1; attempt <= 2; attempt += 1) {
@@ -165,7 +165,9 @@ for (const kind of ['fish', 'birds', 'insects']) {
   for (const item of snapshot.collections[kind].pendingReview.remoteAdded) {
     try {
       const parsed = await detail(kind, item);
-      parsed.image = await downloadImage(kind, parsed);
+      const listing = item.imageUrl && new URL(item.imageUrl, source);
+      const listingImage = listing?.origin === new URL(source).origin && listing.pathname.startsWith('/_astro/') ? listing.href : null;
+      parsed.image = await downloadImage(kind, { ...parsed, listingImage });
       output.ready[kind].push(parsed);
     } catch (error) {
       const message = safeError(error);

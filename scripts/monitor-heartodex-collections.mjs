@@ -181,6 +181,11 @@ function localBirds() {
 function comparison(remote, local) {
   const remoteSlugs = new Set(remote.entries.map((entry) => entry.slug));
   const localSlugs = new Set(local.map((entry) => entry.slug));
+  // The remote slug omits the non-breaking hyphen in Long‑Toothed Fruit Bat.
+  if (localSlugs.has('long-toothed-fruit-bat') && remoteSlugs.has('longtoothed-fruit-bat')) {
+    localSlugs.add('longtoothed-fruit-bat');
+    remoteSlugs.add('long-toothed-fruit-bat');
+  }
   return {
     remoteAdded: remote.entries.filter((entry) => !localSlugs.has(entry.slug)),
     localOnly: local.filter((entry) => !remoteSlugs.has(entry.slug))

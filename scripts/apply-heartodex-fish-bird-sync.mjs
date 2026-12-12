@@ -19,11 +19,25 @@ if (readiness.ready.fish.length) {
   // a newly discovered fish cannot fail the whole sync on a formatting change.
   const marker = /<!--\s*(?:={3,}\s*)?SPECIAL COLLABORATION FISH(?:\s*={3,})?\s*-->/i;
   if (!marker.test(html)) throw new Error('Fish insertion marker not found');
-  html = html.includes('AUTO-SYNC:UNVERIFIED:FISH:START')
-    ? html.replace(/<!-- AUTO-SYNC:UNVERIFIED:FISH:START -->[\s\S]*?<!-- AUTO-SYNC:UNVERIFIED:FISH:END -->/, block)
-    : html.replace(marker, (match) => `${block}\n${match}`);
-  write(file, html);
-  changes += readiness.ready.fish.length;
+  const pending = /<!-- AUTO-SYNC:UNVERIFIED:FISH:START -->[\s\S]*?<!-- AUTO-SYNC:UNVERIFIED:FISH:END -->/;
+  if (pending.test(html)) {
+    html = html.replace(pending, existing => {
+      if (!existing.includes('</tbody>')) throw new Error('Fish table body missing');
+      const names = new Set([...existing.matchAll(/<tr>\s*<td[^>]*>([^<]+)<\/td>/g)].map(match => match[1]));
+      const additions = (rows.match(/<tr>[\s\S]*?<\/tr>/g) || []).filter(row => {
+        const name = row.match(/<td[^>]*>([^<]+)<\/td>/)?.[1];
+        if (!name || names.has(name)) return false;
+        names.add(name);
+        return true;
+      });
+      changes += additions.length;
+      return existing.replace('</tbody>', () => additions.join('') + '</tbody>');
+    });
+  } else {
+    changes += readiness.ready.fish.length;
+    html = html.replace(marker, (match) => block + '\n' + match);
+  }
+  if (changes) write(file, html);
 }
 
 if (readiness.ready.birds.length) {

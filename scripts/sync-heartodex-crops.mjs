@@ -65,7 +65,10 @@ async function detail(crop) {
   const recipes = [...recipeBlock.matchAll(/href="\/en\/recipes\/[^"]+"[\s\S]{0,1000}?alt="([^"]+)"/gi)].map((match) => clean(match[1]));
   const parsedRecipes = [...new Set(recipes)].filter(Boolean);
   const priorRecipes = priorCropsById.get(crop.id)?.recipes || [];
-  const uniqueRecipes = parsedRecipes.length ? parsedRecipes : priorRecipes;
+  const linked = JSON.parse(read('data/heartopia-recipes.json')).recipes
+    .filter(recipe => recipe.ingredients.some(item => item.name === crop.name))
+    .map(recipe => recipe.name);
+  const uniqueRecipes = [...new Set([...(parsedRecipes.length ? parsedRecipes : priorRecipes), ...linked])];
   const growth = hoursLabel(time);
   const file = `img/crops/${imageFile(crop.name)}`;
   const local = path.join(root, file);

@@ -50,6 +50,8 @@ async function detail(recipe) {
 }
 
 function replaceData(html, list, details, count, date) {
+  html = html.replace(/Heartopia Recipes List: \d+ Cooking Recipes/g, `Heartopia Recipes List: ${count} Cooking Recipes`)
+    .replace(/A searchable collection of \d+ Heartopia recipes/g, `A searchable collection of ${count} Heartopia recipes`);
   html = html.replace(/const recipes=\[.*?\];const detailMap=/s, `const recipes=${JSON.stringify(list)};const detailMap=`);
   html = html.replace(/const detailMap=\{.*?\};const order=/s, `const detailMap=${JSON.stringify(details)};const order=`);
   html = html.replace(/All \d+ Cooking Recipes/g, `All ${count} Cooking Recipes`).replace(/Browse all \d+ Heartopia cooking recipes/g, `Browse all ${count} Heartopia cooking recipes`).replace(/\b\d+ Recipe entries/g, `${count} Recipe entries`).replace(/id="visible-count">\d+/g, `id="visible-count">${count}`).replace(/There are \d+ entries/g, `There are ${count} entries`).replace(/lists \d+ recipes/g, `lists ${count} recipes`).replace(/Updated July \d+, \d{4}/g, `Updated ${new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))}`).replace(/dateModified":"\d{4}-\d{2}-\d{2}/g, `dateModified":"${date}`);
@@ -105,7 +107,9 @@ const detailMap = Object.fromEntries(entries.map(({ name, slug, ingredients, mar
 const prior = fs.existsSync(path.join(root, 'data/heartopia-recipes.json')) ? JSON.parse(read('data/heartopia-recipes.json')) : null;
 const generatedAt = prior && equal(prior.recipes, entries) ? prior.generatedAt : today();
 write('data/heartopia-recipes.json', JSON.stringify({ generatedAt, count: entries.length, recipes: entries }, null, 2) + '\n');
-write('database/recipes/index.html', replaceData(existingHtml, list, detailMap, entries.length, generatedAt));
+const recipePage = replaceData(existingHtml, list, detailMap, entries.length, generatedAt);
+for (const graph of recipePage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(graph[1]);
+write('database/recipes/index.html', recipePage);
 write('database/recipe-prices/index.html', pricePage(entries, generatedAt));
 write('guides/best-food-to-sell/index.html', bestPage(entries, generatedAt));
 write('tools/recipe-calculator/index.html', calculatorPage(entries, generatedAt));

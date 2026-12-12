@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-07-16",
-  "count": 67,
+  "generatedAt": "2026-12-12",
+  "count": 70,
   "achievements": [
     {
       "name": "Bird Whisperer",
@@ -353,6 +353,16 @@
       "version": "Locally structured condition"
     },
     {
+      "name": "Exploration",
+      "group": "Insect Catching Hobby",
+      "slug": "exploration",
+      "objective": "Hidden-phase target: 10 activations; Event: Insect Catching",
+      "reward": "Exploration",
+      "image": "/img/achievements/mystic-tracker.webp",
+      "status": "Activity-dependent",
+      "version": "Locally structured condition"
+    },
+    {
       "name": "Five Insects Blessing",
       "group": "Insect Catching Hobby",
       "slug": "five-insects-blessing",
@@ -400,16 +410,6 @@
       "reward": "Triple Catch",
       "image": "/img/achievements/insect-harvester.webp",
       "status": "Current listing",
-      "version": "Locally structured condition"
-    },
-    {
-      "name": "Mystic Tracker",
-      "group": "Insect Catching Hobby",
-      "slug": "mystic-tracker",
-      "objective": "Hidden-phase target: 10 activations; Event: Insect Catching",
-      "reward": "Exploration",
-      "image": "/img/achievements/mystic-tracker.webp",
-      "status": "Activity-dependent",
       "version": "Locally structured condition"
     },
     {
@@ -481,6 +481,16 @@
       "image": "/img/achievements/beneath-the-meteor-shower.webp",
       "status": "Current listing",
       "version": "Locally structured condition"
+    },
+    {
+      "name": "Beyond The Clouds",
+      "group": "Social",
+      "slug": "beyond-the-clouds",
+      "objective": "Collect every Hot Air Balloon event title.",
+      "reward": "Hot Air Balloon",
+      "image": "/img/achievements/beyond-the-clouds.webp",
+      "status": "Activity-dependent",
+      "version": "Pending in-game verification"
     },
     {
       "name": "Bold Grimkin",
@@ -581,6 +591,26 @@
       "image": "/img/achievements/sharpshooter-basics.webp",
       "status": "Activity-dependent",
       "version": "Locally structured condition"
+    },
+    {
+      "name": "Wind Chaser",
+      "group": "Social",
+      "slug": "wind-chaser",
+      "objective": "Find every Easter egg during the Hot Air Balloon event.",
+      "reward": "Easter Egg",
+      "image": "/img/achievements/wind-chaser.webp",
+      "status": "Activity-dependent",
+      "version": "Pending in-game verification"
+    },
+    {
+      "name": "Cleanup Master",
+      "group": "Special Hobbies",
+      "slug": "cleanup-master",
+      "objective": "Collect every Ocean Cleanup event title.",
+      "reward": "Ocean Purifier",
+      "image": "/img/achievements/cleanup-master.webp",
+      "status": "Activity-dependent",
+      "version": "Pending in-game verification"
     },
     {
       "name": "Idea Hamster",
