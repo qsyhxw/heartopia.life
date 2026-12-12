@@ -1,3 +1,4 @@
+import { decemberMailbox } from '../scripts/render-heartopia-events.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -187,4 +188,12 @@ test('remote event listing failure falls back to existing catalog baseline', () 
     () => fallbackEventsFromCatalog([], 'Reader fallback 401 Unauthorized'),
     /no local baseline/,
   );
+});
+
+test('December compensation messages expire independently at 17:00 UTC-5', () => {
+  assert.match(decemberMailbox(Date.parse('2026-12-12T21:59:59Z')), /Camouflage Bushes/);
+  const remaining = decemberMailbox(Date.parse('2026-12-12T22:00:00Z'));
+  assert.doesNotMatch(remaining, /Camouflage Bushes/);
+  assert.match(remaining, /10 Wishing Stars/);
+  assert.equal(decemberMailbox(Date.parse('2026-12-13T22:00:00Z')), '');
 });
