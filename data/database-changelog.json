@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-12",
   "trackedCategories": [
     {
       "id": "fish",
@@ -84,6 +84,28 @@
     "events": 19
   },
   "entries": [
+    {
+      "id": "2026-12-12-5335c5ccd966b264",
+      "timestamp": "2026-12-12T00:13:41.979Z",
+      "date": "2026-12-12",
+      "title": "Event availability changed",
+      "summary": "1 Event status changed",
+      "signature": "5335c5ccd966b264",
+      "changes": [
+        {
+          "category": "Events",
+          "singular": "Event",
+          "categoryId": "events",
+          "action": "status",
+          "count": 1,
+          "items": [
+            "Whimsy Business Wave: upcoming to active"
+          ],
+          "truncated": false,
+          "url": "/events/"
+        }
+      ]
+    },
     {
       "id": "2026-12-06-a9ef4a1a779f8e1c",
       "timestamp": "2026-12-06T11:30:40.492Z",
