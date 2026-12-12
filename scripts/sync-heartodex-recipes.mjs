@@ -52,6 +52,8 @@ async function detail(recipe) {
 function replaceData(html, list, details, count, date) {
   html = html.replace(/Heartopia Recipes List: \d+ Cooking Recipes/g, `Heartopia Recipes List: ${count} Cooking Recipes`)
     .replace(/A searchable collection of \d+ Heartopia recipes/g, `A searchable collection of ${count} Heartopia recipes`);
+  const groups = [...new Set(list.map(item => item.category))].sort();
+  html = html.replace(/const order=\[.*?\];const links=/s, () => 'const order=' + JSON.stringify(groups) + ';const links=');
   html = html.replace(/const recipes=\[.*?\];const detailMap=/s, `const recipes=${JSON.stringify(list)};const detailMap=`);
   html = html.replace(/const detailMap=\{.*?\};const order=/s, `const detailMap=${JSON.stringify(details)};const order=`);
   html = html.replace(/All \d+ Cooking Recipes/g, `All ${count} Cooking Recipes`).replace(/Browse all \d+ Heartopia cooking recipes/g, `Browse all ${count} Heartopia cooking recipes`).replace(/\b\d+ Recipe entries/g, `${count} Recipe entries`).replace(/id="visible-count">\d+/g, `id="visible-count">${count}`).replace(/There are \d+ entries/g, `There are ${count} entries`).replace(/lists \d+ recipes/g, `lists ${count} recipes`).replace(/Updated July \d+, \d{4}/g, `Updated ${new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))}`).replace(/dateModified":"\d{4}-\d{2}-\d{2}/g, `dateModified":"${date}`);

@@ -2,10 +2,51 @@ import fs from 'node:fs';import path from 'node:path';import {inventory} from '.
 const expected=JSON.parse(fs.readFileSync('config/integrations.json'));const baseline=JSON.parse(fs.readFileSync('config/integrations.baseline.json'));const errors=[];const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.name.startsWith('.')||['_private','outputs','tests'].includes(e.name)?[]:e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name).replaceAll('\\','/')]);let files=walk('.').filter(f=>/\.html?$/i.test(f));if(!expected.reviewed)errors.push('Unreviewed configuration');
 import {createHash} from 'node:crypto';
 
+// Executable tails from the reviewed a04f34f6 pages. Only the leading JSON changes.
+const catalogTails = {
+  "database/recipes/index.html": "d41daa9e5e05d39d5ba21aa4fbe2647832f1b284bd9b4a811f9b4cba393d6f38",
+  "guides/achievements/index.html": "7b97b2c9d42fcfbde937306adf04c9f59a172c5d4af92b1f0dd3163541f09f84",
+  "tools/crop-planner/index.html": "b68f7477c30dcbad109cb534cd95e3e4bf0648109ba2ee4db5641a64bc0a8d6a",
+  "tools/recipe-calculator/index.html": "c6621a6e60eba148023f3d731c08734dac1f0327ec32a9a0f94c2b0269d9ea3a"
+};
+function catalogPrefix(file) {
+  const load = key => JSON.parse(fs.readFileSync('data/heartopia-' + key + '.json', 'utf8'))[key];
+  const encode = JSON.stringify;
+  if (file === 'guides/achievements/index.html') return 'const achievements=' + encode(load('achievements'));
+  if (file === 'tools/crop-planner/index.html') {
+    return 'const crops=' + encode(load('crops').map(x => ({
+      id:x.id, name:x.name, price:x.seedPrice, time:x.growthTime, minutes:x.growthMinutes, uses:x.recipeCount
+    })));
+  }
+  const recipes = load('recipes');
+  if (file === 'tools/recipe-calculator/index.html') {
+    return 'const recipes=' + encode(recipes.filter(r => r.market.length === 4 && r.ingredients.length)
+      .map(({name, ingredients, market}) => ({name, ingredients, market})));
+  }
+  const list = recipes.map(({ingredients, market, energy, eventTokens, slug, ...item}) => item);
+  const details = Object.fromEntries(recipes.map(({name, slug, ingredients, market, energy, eventTokens}) =>
+    [name, {name, slug, ingredients, market, energy, eventTokens}]));
+  const groups = [...new Set(list.map(item => item.category))].sort();
+  return 'const recipes=' + encode(list) + ';const detailMap=' + encode(details) + ';const order=' + encode(groups);
+}
+
 // Keep the reviewed manifest immutable. Only resolve data that scheduled syncs regenerate.
 function expectedInventory(file, html) {
   const page = expected.pages[file];
   if (!page) return;
+  if (Object.hasOwn(catalogTails, file)) {
+    const scripts = page.scripts.slice();
+    const block = [...html.replaceAll('\r\n', '\n').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+      .filter(m => !/application\/ld\+json/i.test(m[1]))[7];
+    const prefix = catalogPrefix(file);
+    if (!block || block[1].trim() || !block[2].startsWith(prefix) || /<\/script/i.test(prefix))
+      throw new Error('Catalog mismatch: ' + file);
+    const tail = block[2].slice(prefix.length);
+    if (createHash('sha256').update(tail).digest('hex') !== catalogTails[file])
+      throw new Error('Unreviewed inline code: ' + file);
+    scripts[7] = {...scripts[7], sha256: inventory('<script>' + prefix + tail + '</script>').scripts[0].sha256};
+    return {...page, scripts};
+  }
   if (file === 'tools/my-progress/index.html') {
     const scripts = page.scripts.map(script => {
       const match = /^src="\/assets\/js\/(progress-catalog|my-progress-assistant)\.js\?v=[a-f0-9]{12}"$/.exec(script.attributes);
