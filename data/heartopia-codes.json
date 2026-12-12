@@ -54,11 +54,12 @@
       "status": "new",
       "firstSeen": "2026-12-05",
       "lastSeen": "2026-12-12",
-      "sourceCount": 3,
+      "sourceCount": 4,
       "sources": [
         "https://heartopia-plus.com/giftcode/",
         "https://heartopia-life.me/wiki/codes",
-        "https://hatopedia.com/"
+        "https://hatopedia.com/",
+        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
       ],
       "verification": "Confirmed by 2 independent current sources",
       "note": "Automatically published after the code quality gate passed.",
@@ -72,11 +73,12 @@
       "status": "new",
       "firstSeen": "2026-12-06",
       "lastSeen": "2026-12-12",
-      "sourceCount": 3,
+      "sourceCount": 4,
       "sources": [
         "https://heartopia-plus.com/giftcode/",
         "https://heartopia-life.me/wiki/codes",
-        "https://hatopedia.com/"
+        "https://hatopedia.com/",
+        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
       ],
       "verification": "Confirmed by 2 independent current sources",
       "note": "Submitted via promo stream report and confirmed across 3 independent sources.",
@@ -89,14 +91,30 @@
       "status": "new",
       "firstSeen": "2026-12-07",
       "lastSeen": "2026-12-12",
-      "sourceCount": 2,
+      "sourceCount": 3,
       "sources": [
         "https://heartopia-plus.com/giftcode/",
-        "https://hatopedia.com/"
+        "https://hatopedia.com/",
+        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
       ],
       "verification": "Confirmed by 2 independent current sources",
       "note": "Automatically published after the code quality gate passed.",
       "needsCheck": false
+    },
+    {
+      "code": "BESTWISH26",
+      "reward": "Free rewards",
+      "expires": "No posted expiry",
+      "status": "new",
+      "firstSeen": "2026-12-12",
+      "lastSeen": "2026-12-12",
+      "sourceCount": 2,
+      "sources": [
+        "https://heartopia-plus.com/giftcode/",
+        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
+      ],
+      "verification": "Confirmed by 2 independent current sources",
+      "note": "Automatically published after the code quality gate passed."
     }
   ],
   "expired": [
@@ -1670,23 +1688,6 @@
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
     },
     {
-      "code": "BESTWISH26",
-      "reward": "Unknown",
-      "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-12",
-      "status": "awaiting_cross_check",
-      "sourceCount": 1,
-      "sources": [
-        "https://heartopia-plus.com/giftcode/",
-        "https://hatopedia.com/"
-      ],
-      "contexts": [
-        "BESTWISH26"
-      ],
-      "reason": "insufficient_independent_evidence",
-      "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
-    },
-    {
       "code": "PD200W",
       "reward": "Unknown",
       "firstSeen": "2026-12-11",
@@ -1820,8 +1821,8 @@
     }
   ],
   "automation": {
-    "lastRun": "2026-12-12T03:03:25.227Z",
-    "successfulIndependentSources": 6,
+    "lastRun": "2026-12-12T23:07:17.353Z",
+    "successfulIndependentSources": 7,
     "policy": "Official announcement, or two independent current-source confirmations; conflicting candidates are withheld."
   }
 }
