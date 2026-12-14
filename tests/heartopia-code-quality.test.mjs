@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  checkPublication,
   earliestExpiry,
   extractCandidateSignals,
   extractExpiryHints,
@@ -96,4 +97,36 @@ test('assigns each date to the nearest code in a multi-code line', () => {
 
 test('earliest stated deadline wins across sources', () => {
   assert.equal(earliestExpiry({ expiryHints: new Set(['2026-12-31T23:59:00.000Z', '2026-12-03T15:59:00.000Z']) }), '2026-12-03T15:59:00.000Z');
+});
+
+const six = ['BESTWISH26', 'HATOWINTER', 'MANAGE1205', 'WHIMSY12', 'k4m7a2r9q6n3', 'letsgoall100'].map(code => ({ code }));
+
+test('December incident: four of ten sources and all six codes withdrawn', () => {
+  assert.throws(() => checkPublication(six, [], 4, 10, 7), /source coverage.*zero active codes.*bulk removal/);
+});
+
+test('source health uses both configured and last successful coverage', () => {
+  assert.throws(() => checkPublication(six, six, 4, 10, 4), /source coverage/);
+  assert.throws(() => checkPublication(six, six, 5, 10, 9), /source coverage/);
+  checkPublication(six, six.slice(1), 6, 12, 9);
+});
+
+test('zero and bulk removals fail even when sources are healthy or new codes hide losses', () => {
+  assert.throws(() => checkPublication(six.slice(0, 1), [], 10, 10, 10), /zero active/);
+  assert.throws(() => checkPublication(six, [...six.slice(3), {code: 'new123'}], 10, 10, 10), /bulk removal/);
+  assert.throws(() => checkPublication(six.slice(0, 4), six.slice(2), 10, 10, 10), /bulk removal/);
+  checkPublication(six, six.map(x => ({code:x.code.toLowerCase()})), 10, 10, 10);
+});
+
+test('history dialog cannot confirm old codes as working', () => {
+  const url = 'https://genzgamecode.com/games/heartopia/';
+  const html = '<h2 id="all-codes-title">Working codes</h2><p>nova123</p><h2 id="redeem-title">Redeem</h2><p>old1234 Working</p>';
+  assert.deepEqual([...extractCandidateSignals(html, url, known, stopwords).keys()], ['nova123']);
+  assert.equal(extractCandidateSignals(html.replace('redeem-title', 'changed'), url, known, stopwords).size, 0);
+});
+
+test('partial outage blocks even one unsupported withdrawal but permits confirmed expiry', () => {
+  const pending = [{ ...six[0], reason: 'insufficient_independent_evidence' }];
+  assert.throws(() => checkPublication(six, six.slice(1), 9, 12, 9, pending), /partial outage/);
+  checkPublication(six, six.slice(1), 9, 12, 9, []);
 });

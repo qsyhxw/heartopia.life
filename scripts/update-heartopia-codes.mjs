@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {
+  checkPublication,
   earliestExpiry,
   extractCandidateSignals,
   isPastExpiry,
@@ -224,6 +225,7 @@ function mergeFindings(data, findings, nowDate = new Date()) {
 }
 
 function validatePublicList(data, nowDate = new Date()) {
+  if (!data.active.length) throw new Error('Publication blocked: zero active codes');
   const active = new Set();
   const expired = new Set(data.expired.map((item) => normalizeCode(item.code)));
   for (const item of data.active) {
@@ -362,9 +364,12 @@ async function main() {
     if (successfulSources.size < 2) {
       throw new Error(`Quality gate stopped publication: only ${successfulSources.size} independent source(s) were reachable.`);
     }
+    const before = data.active.slice();
     const nowDate = new Date();
     data.lastChecked = nowDate.toISOString().slice(0, 10);
     mergeFindings(data, mergedFindings, nowDate);
+    checkPublication(before, data.active, successfulSources.size,
+      new Set(data.sources.map(sourceIdentity)).size, data.automation?.successfulIndependentSources ?? 0, data.pending);
     validatePublicList(data, nowDate);
     data.automation = {
       lastRun: nowDate.toISOString(),

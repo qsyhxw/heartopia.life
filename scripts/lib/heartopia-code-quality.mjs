@@ -109,6 +109,10 @@ export function earliestExpiry(hit) {
 export function extractCandidateSignals(html, url, knownCodes, stopwords) {
   const role = sourceRole(url);
   const source = sourceIdentity(url);
+  // This tracker repeats expired codes in a history dialog below the working list.
+  if (source === 'genzgamecode.com') {
+    html = html.match(/<h2 id="all-codes-title">[\s\S]*?(?=<h2 id="redeem-title">)/i)?.[0] || '';
+  }
   const candidates = new Map();
   let section = null;
   const tokenRe = /\b[A-Za-z0-9][A-Za-z0-9_-]{5,31}\b/g;
@@ -201,4 +205,24 @@ export function isPastExpiry(item, now = new Date()) {
   if (!item.expiresAt) return false;
   const expiry = new Date(item.expiresAt);
   return !Number.isNaN(expiry.valueOf()) && expiry <= now;
+}
+
+// Compare identities, not net counts. New arrivals must not mask a mass removal.
+export function checkPublication(before, after, successful, configured, previous, pending = []) {
+  const current = new Set(after.map(item => normalizeCode(item.code)));
+  const removed = before.filter(item => !current.has(normalizeCode(item.code)));
+  const minimum = Math.max(2, Math.ceil(configured / 2), Math.ceil(previous * 2 / 3));
+  const reasons = [];
+  if (successful < minimum) reasons.push('source coverage ' + successful + '/' + configured + ', minimum ' + minimum);
+  if (successful < configured) {
+    const uncertain = new Set(pending.filter(item => ['not_seen_in_current_sources', 'insufficient_independent_evidence'].includes(item.reason))
+      .map(item => normalizeCode(item.code)));
+    const lost = removed.filter(item => uncertain.has(normalizeCode(item.code)));
+    if (lost.length) reasons.push('missing evidence during partial outage: ' + lost.map(item => item.code).join(', '));
+  }
+  if (!current.size) reasons.push('zero active codes');
+  if (removed.length >= 3 || (removed.length >= 2 && removed.length * 2 >= before.length)) {
+    reasons.push('bulk removal: ' + removed.map(item => item.code).join(', '));
+  }
+  if (reasons.length) throw new Error('Publication blocked before writing files: ' + reasons.join(' | '));
 }

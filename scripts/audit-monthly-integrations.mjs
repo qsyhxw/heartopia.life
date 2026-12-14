@@ -36,6 +36,16 @@ function catalogPrefix(file) {
 function expectedInventory(file, html) {
   const page = expected.pages[file];
   if (!page) return;
+  if (file === 'codes/expired/index.html') {
+    // The reviewed archive script had 88 entries. Only its generated count may vary.
+    const {expired} = JSON.parse(fs.readFileSync('data/heartopia-codes.json', 'utf8'));
+    if (!Array.isArray(expired)) throw new Error('Missing expired code list');
+    const label = " : 'Showing all " + expired.length + " expired codes.';";
+    if (!html.includes(label)) throw new Error('Archive count differs from code data');
+    const reviewed = html.replace(label, " : 'Showing all 88 expired codes.';");
+    if (!eq(inventory(reviewed), page)) throw new Error('Unreviewed archive integration');
+    return inventory(html);
+  }
   if (Object.hasOwn(catalogTails, file)) {
     const scripts = page.scripts.slice();
     const slot = 7;
