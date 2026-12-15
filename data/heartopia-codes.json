@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-14",
+  "lastChecked": "2026-12-15",
   "sources": [
     "https://heartopia-plus.com/giftcode/",
     "https://heartopia-life.me/wiki/codes",
@@ -19,11 +19,13 @@
       "expires": "2026-12-24 / 2026-12-31 (?)",
       "status": "active",
       "firstSeen": "2026-11-19",
-      "lastSeen": "2026-12-14",
-      "sourceCount": 2,
+      "lastSeen": "2026-12-15",
+      "sourceCount": 3,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
-        "https://www.heartopialog.com/p/redeem-codes.html"
+        "https://www.heartopialog.com/p/redeem-codes.html",
+        "https://heartopia-life.me/wiki/codes",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
       ],
       "verification": "Confirmed by independent current lists",
       "note": "Reports disagree on the deadline. Recheck before December 24.",
@@ -35,11 +37,14 @@
       "expires": "2027-01-03",
       "status": "active",
       "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-14",
-      "sourceCount": 2,
+      "lastSeen": "2026-12-15",
+      "sourceCount": 4,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
-        "https://www.heartopialog.com/p/redeem-codes.html"
+        "https://www.heartopialog.com/p/redeem-codes.html",
+        "https://heartopia-life.me/wiki/codes",
+        "https://hatopedia.com/",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
       ],
       "verification": "Confirmed by independent current lists",
       "note": "Only the expiry date is corroborated. Reward amounts differ across lists.",
@@ -52,12 +57,14 @@
       "expires": "2027-01-03 21:59 UTC",
       "status": "active",
       "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-14",
+      "lastSeen": "2026-12-15",
       "sourceCount": 3,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
         "https://www.mrguider.org/codes/heartopia-codes/",
-        "https://www.heartopialog.com/p/redeem-codes.html"
+        "https://www.heartopialog.com/p/redeem-codes.html",
+        "https://heartopia-life.me/wiki/codes",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
       ],
       "verification": "Confirmed by independent current lists",
       "note": "Manually cross-checked on 2026-12-14. No in-game redemption test.",
@@ -71,12 +78,15 @@
       "expiresAt": "2027-01-03T21:59:00.000Z",
       "status": "active",
       "firstSeen": "2026-12-06",
-      "lastSeen": "2026-12-14",
-      "sourceCount": 3,
+      "lastSeen": "2026-12-15",
+      "sourceCount": 4,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
         "https://www.mrguider.org/codes/heartopia-codes/",
-        "https://www.heartopialog.com/p/redeem-codes.html"
+        "https://www.heartopialog.com/p/redeem-codes.html",
+        "https://heartopia-life.me/wiki/codes",
+        "https://hatopedia.com/",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
       ],
       "verification": "Confirmed by independent current lists",
       "note": "Manually cross-checked on 2026-12-14. No in-game redemption test.",
@@ -88,11 +98,13 @@
       "expires": "2027-02-05 15:59 UTC",
       "status": "active",
       "firstSeen": "2026-12-07",
-      "lastSeen": "2026-12-14",
-      "sourceCount": 2,
+      "lastSeen": "2026-12-15",
+      "sourceCount": 3,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
-        "https://www.mrguider.org/codes/heartopia-codes/"
+        "https://www.mrguider.org/codes/heartopia-codes/",
+        "https://hatopedia.com/",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
       ],
       "verification": "Confirmed by independent current lists",
       "note": "Manually cross-checked on 2026-12-14. No in-game redemption test.",
@@ -105,16 +117,18 @@
       "expires": "2027-01-03 21:59 UTC",
       "status": "active",
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-14",
-      "sourceCount": 3,
+      "lastSeen": "2026-12-15",
+      "sourceCount": 2,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
         "https://www.mrguider.org/codes/heartopia-codes/",
-        "https://www.heartopialog.com/p/redeem-codes.html"
+        "https://www.heartopialog.com/p/redeem-codes.html",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
       ],
       "verification": "Confirmed by independent current lists",
       "note": "Manually cross-checked on 2026-12-14. No in-game redemption test.",
-      "expiresAt": "2027-01-03T21:59:00.000Z"
+      "expiresAt": "2027-01-03T21:59:00.000Z",
+      "needsCheck": false
     },
     {
       "code": "GRATEFUL11",
@@ -122,7 +136,8 @@
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
         "https://build-heartopia.com/news/november-2026-codes-and-community",
-        "https://www.heartopialog.com/p/redeem-codes.html"
+        "https://www.heartopialog.com/p/redeem-codes.html",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
       ],
       "status": "active",
       "sourceCount": 3,
@@ -130,8 +145,25 @@
       "reward": "10 Moonlight Crystals",
       "expiresAt": "2026-12-24T03:00:00.000Z",
       "expires": "2026-12-24 03:00 UTC",
-      "lastSeen": "2026-12-14",
+      "lastSeen": "2026-12-15",
       "needsCheck": false
+    },
+    {
+      "code": "n8a5q3m1r7k2",
+      "reward": "Free rewards",
+      "expires": "2027-02-05 23:59 UTC",
+      "expiresAt": "2027-02-05T23:59:00.000Z",
+      "status": "new",
+      "firstSeen": "2026-12-15",
+      "lastSeen": "2026-12-15",
+      "sourceCount": 3,
+      "sources": [
+        "https://hatopedia.com/",
+        "https://genzgamecode.com/games/heartopia/",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
+      ],
+      "verification": "Confirmed by 2 independent current sources",
+      "note": "Automatically published after the code quality gate passed."
     }
   ],
   "expired": [
@@ -1532,7 +1564,8 @@
       "sourceCount": 2,
       "sources": [
         "https://heartopia-life.me/wiki/codes",
-        "https://www.heartodex.com/en/codes/"
+        "https://www.heartodex.com/en/codes/",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
       ],
       "note": "Expired at the published deadline.",
       "expiresAt": "2026-12-03T15:59:00Z"
@@ -1542,7 +1575,8 @@
       "firstSeen": "2026-12-06",
       "sources": [
         "https://www.heartodex.com/en/codes/",
-        "https://heartopiaguide.com/codes/"
+        "https://heartopiaguide.com/codes/",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
       ],
       "expiresAt": "2026-12-03T15:59:00Z",
       "expires": "2026-12-03 15:59 UTC",
@@ -1558,14 +1592,16 @@
       "status": "awaiting_cross_check",
       "sources": [
         "https://heartopia-plus.com/giftcode/",
-        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
+        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
       ],
       "contexts": [
-        "a5n7k2q8r4m1"
+        "a5n7k2q8r4m1",
+        "These codes have expired and can no longer be redeemed for rewards. r6q1m9a3n7k5 a5n7k2q8r4m1 m3r9k6a4q2n7 q8a2n7m5r3k9 n1q6m4r9k8a2 p7k5a3n9r2m8 a4m8r2k7n6q5 k9n3m5q1a7r4 r2q7a4m9k3n6"
       ],
-      "lastSeen": "2026-12-13",
+      "lastSeen": "2026-12-15",
       "sourceCount": 1,
-      "reason": "insufficient_independent_evidence"
+      "reason": "conflicting_or_expired_evidence"
     },
     {
       "code": "stone1126",
@@ -1578,7 +1614,7 @@
       "contexts": [
         "Copyright © 2026 網雲科技(統一編號 82351448)|宜蘭縣冬山鄉柯林村境安一路156巷7號四樓|官方 LINE @stone1126"
       ],
-      "lastSeen": "2026-12-13",
+      "lastSeen": "2026-12-15",
       "sourceCount": 0,
       "reason": "insufficient_independent_evidence"
     },
@@ -1586,102 +1622,117 @@
       "code": "r6q1m9a3n7k5",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-13",
+      "lastSeen": "2026-12-15",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
         "https://heartopia-life.me/wiki/codes",
-        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
+        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
       ],
       "contexts": [
-        "r6q1m9a3n7k5"
+        "r6q1m9a3n7k5",
+        "These codes have expired and can no longer be redeemed for rewards. r6q1m9a3n7k5 a5n7k2q8r4m1 m3r9k6a4q2n7 q8a2n7m5r3k9 n1q6m4r9k8a2 p7k5a3n9r2m8 a4m8r2k7n6q5 k9n3m5q1a7r4 r2q7a4m9k3n6"
       ],
-      "reason": "insufficient_independent_evidence",
+      "reason": "conflicting_or_expired_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
     },
     {
       "code": "m3r9k6a4q2n7",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-13",
+      "lastSeen": "2026-12-15",
       "status": "awaiting_cross_check",
-      "sourceCount": 0,
+      "sourceCount": 1,
       "sources": [
         "https://heartopia-life.me/wiki/codes",
-        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
+        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/",
+        "https://build-heartopia.com/news/november-2026-codes-and-community",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
       ],
       "contexts": [
-        "m3r9k6a4q2n7"
+        "m3r9k6a4q2n7",
+        "[[HEADING]] November 15 code: m3r9k6a4q2n7",
+        "The code m3r9k6a4q2n7 awards 3 Wishing Stars, 3 Mermaid Fish Attractors and 10 Fertilizer and expires December 3 at 10:59 UTC-5. A code may fail if you already used it or do not meet its requirements.",
+        "These codes have expired and can no longer be redeemed for rewards. r6q1m9a3n7k5 a5n7k2q8r4m1 m3r9k6a4q2n7 q8a2n7m5r3k9 n1q6m4r9k8a2 p7k5a3n9r2m8 a4m8r2k7n6q5 k9n3m5q1a7r4 r2q7a4m9k3n6"
       ],
-      "reason": "insufficient_independent_evidence",
+      "reason": "conflicting_or_expired_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
     },
     {
       "code": "q8a2n7m5r3k9",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-13",
+      "lastSeen": "2026-12-15",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
         "https://heartopia-life.me/wiki/codes",
-        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
+        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
       ],
       "contexts": [
-        "q8a2n7m5r3k9"
+        "q8a2n7m5r3k9",
+        "These codes have expired and can no longer be redeemed for rewards. r6q1m9a3n7k5 a5n7k2q8r4m1 m3r9k6a4q2n7 q8a2n7m5r3k9 n1q6m4r9k8a2 p7k5a3n9r2m8 a4m8r2k7n6q5 k9n3m5q1a7r4 r2q7a4m9k3n6"
       ],
-      "reason": "insufficient_independent_evidence",
+      "reason": "conflicting_or_expired_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
     },
     {
       "code": "n1q6m4r9k8a2",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-13",
+      "lastSeen": "2026-12-15",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
         "https://heartopia-life.me/wiki/codes",
-        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
+        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
       ],
       "contexts": [
-        "n1q6m4r9k8a2"
+        "n1q6m4r9k8a2",
+        "These codes have expired and can no longer be redeemed for rewards. r6q1m9a3n7k5 a5n7k2q8r4m1 m3r9k6a4q2n7 q8a2n7m5r3k9 n1q6m4r9k8a2 p7k5a3n9r2m8 a4m8r2k7n6q5 k9n3m5q1a7r4 r2q7a4m9k3n6"
       ],
-      "reason": "insufficient_independent_evidence",
+      "reason": "conflicting_or_expired_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
     },
     {
       "code": "p7k5a3n9r2m8",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-13",
+      "lastSeen": "2026-12-15",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
         "https://heartopia-life.me/wiki/codes",
-        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
+        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
       ],
       "contexts": [
-        "p7k5a3n9r2m8"
+        "p7k5a3n9r2m8",
+        "These codes have expired and can no longer be redeemed for rewards. r6q1m9a3n7k5 a5n7k2q8r4m1 m3r9k6a4q2n7 q8a2n7m5r3k9 n1q6m4r9k8a2 p7k5a3n9r2m8 a4m8r2k7n6q5 k9n3m5q1a7r4 r2q7a4m9k3n6"
       ],
-      "reason": "insufficient_independent_evidence",
+      "reason": "conflicting_or_expired_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
     },
     {
       "code": "a4m8r2k7n6q5",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-13",
+      "lastSeen": "2026-12-15",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
         "https://heartopia-life.me/wiki/codes",
-        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/"
+        "https://gamingonphone.com/guides/heartopia-redeem-codes-and-how-to-use-them/",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
       ],
       "contexts": [
-        "a4m8r2k7n6q5"
+        "a4m8r2k7n6q5",
+        "These codes have expired and can no longer be redeemed for rewards. r6q1m9a3n7k5 a5n7k2q8r4m1 m3r9k6a4q2n7 q8a2n7m5r3k9 n1q6m4r9k8a2 p7k5a3n9r2m8 a4m8r2k7n6q5 k9n3m5q1a7r4 r2q7a4m9k3n6"
       ],
-      "reason": "insufficient_independent_evidence",
+      "reason": "conflicting_or_expired_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
     },
     {
@@ -1695,7 +1746,7 @@
       "contexts": [
         "Maono PD200W review"
       ],
-      "lastSeen": "2026-12-13",
+      "lastSeen": "2026-12-15",
       "sourceCount": 1,
       "reason": "insufficient_independent_evidence"
     },
@@ -1818,8 +1869,8 @@
     }
   ],
   "automation": {
-    "lastRun": "2026-12-13T22:52:26.031Z",
-    "successfulIndependentSources": 4,
+    "lastRun": "2026-12-15T04:27:44.829Z",
+    "successfulIndependentSources": 8,
     "policy": "Official announcement, or two independent current-source confirmations; conflicting candidates are withheld."
   }
 }
