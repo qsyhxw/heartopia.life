@@ -75,9 +75,12 @@ def build():
     card = '<!-- DREADMOOR CARD --><a href="/dreadmoor/" class="flex items-center gap-4 rounded-xl bg-white p-4 mt-4" style="max-width:560px"><img src="/assets/dreadmoor/fishing.webp" alt="DREADMOOR first-person fishing" width="120" height="68" loading="lazy" style="width:120px;height:68px;object-fit:cover;border-radius:8px"><span><strong>DREADMOOR</strong><br>Bloodgill fishing, map help and PC controller choices</span></a><!-- END DREADMOOR CARD -->'
     path = ROOT / 'index.html'
     home = path.read_text(encoding='utf-8')
-    home = re.sub(r'<!-- DREADMOOR CARD -->.*?<!-- END DREADMOOR CARD -->', '', home, flags=re.S)
     assert 'id="more-games"' in home
-    home = re.sub(r'(<section id="more-games"[\s\S]*?)(</section>)', lambda m: m[1] + card + m[2], home, count=1)
+    card_re = re.compile(r'<!-- DREADMOOR CARD -->.*?<!-- END DREADMOOR CARD -->', flags=re.S)
+    if card_re.search(home):
+        home = card_re.sub(lambda _: card, home, count=1)
+    else:
+        home = re.sub(r'(<section id="more-games"[\s\S]*?)(</section>)', lambda m: m[1] + card + m[2], home, count=1)
     path.write_text(home, encoding='utf-8', newline='\n')
     path = ROOT / 'sitemap.xml'
     sitemap = path.read_text(encoding='utf-8')

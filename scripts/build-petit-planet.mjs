@@ -35,8 +35,9 @@ for (const page of pages) {
 }
 let home = fs.readFileSync('index.html','utf8');
 const card = '<!-- PETIT PLANET CARD --><a href="/petit-planet/" class="flex items-center gap-4 rounded-xl bg-white p-4 mt-4" style="max-width:560px"><img src="/assets/petit-planet/planet.webp" width="120" height="68" alt="Petit Planet garden and bridge" style="width:120px;height:68px;object-fit:cover;border-radius:8px" loading="lazy"><span><strong>Petit Planet</strong><br>Launch preparation, platforms and cosmetic purchases</span></a><!-- END PETIT PLANET CARD -->';
-home = home.replace(/<!-- PETIT PLANET CARD -->[\s\S]*?<!-- END PETIT PLANET CARD -->/g, '');
 if (!home.includes('id="more-games"')) throw new Error('Missing existing More games section');
-home = home.replace(/(<section id="more-games"[\s\S]*?)(<\/section>)/, `$1${card}$2`);
+const cardRe = /<!-- PETIT PLANET CARD -->[\s\S]*?<!-- END PETIT PLANET CARD -->/;
+if (cardRe.test(home)) home = home.replace(cardRe, () => card);
+else home = home.replace(/(<section id="more-games"[\s\S]*?)(<\/section>)/, `$1${card}$2`);
 fs.writeFileSync('index.html',home);
 console.log('Built Petit Planet hub and monetization guide');

@@ -924,12 +924,15 @@ def update_root_more_games() -> None:
     raw = path.read_text(encoding="utf-8")
     nl = "\r\n" if "\r\n" in raw else "\n"
     text = raw.replace("\r\n", "\n")
-    text = re.sub(r"<!-- WITCHBROOK CARD -->.*?<!-- END WITCHBROOK CARD -->", "", text, flags=re.S)
-    marker = "<!-- END LOFTIA RECOMMENDATION -->"
-    if marker in text:
-        new_text, count = re.subn(r"(</section>)(<!-- END LOFTIA RECOMMENDATION -->)", card + r"\1\2", text, count=1)
+    card_re = re.compile(r"<!-- WITCHBROOK CARD -->.*?<!-- END WITCHBROOK CARD -->", flags=re.S)
+    if card_re.search(text):
+        new_text, count = card_re.subn(lambda _: card, text, count=1)
     else:
-        new_text, count = re.subn(r'(<section id="more-games"[\s\S]*?)(</section>)', lambda m: m.group(1) + card + m.group(2), text, count=1)
+        marker = "<!-- END LOFTIA RECOMMENDATION -->"
+        if marker in text:
+            new_text, count = re.subn(r"(</section>)(<!-- END LOFTIA RECOMMENDATION -->)", lambda m: card + m.group(1) + m.group(2), text, count=1)
+        else:
+            new_text, count = re.subn(r'(<section id="more-games"[\s\S]*?)(</section>)', lambda m: m.group(1) + card + m.group(2), text, count=1)
     if count != 1:
         raise RuntimeError(f"Expected 1 More games injection on root index.html, got {count}")
     path.write_text(new_text.replace("\n", nl), encoding="utf-8", newline="")
