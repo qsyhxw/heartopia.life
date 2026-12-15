@@ -3,6 +3,9 @@
   "label": "competitor-watch",
   "own_sitemap": "https://heartopia.life/sitemap.xml",
   "max_urls_per_site": 4000,
+  "bulk_lastmod_ratio": 0.25,
+  "bulk_lastmod_min_count": 50,
+  "allow_partial_failure": true,
   "competitors": [
     {
       "name": "hatopedia.com",

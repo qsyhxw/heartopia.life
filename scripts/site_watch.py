@@ -23,23 +23,24 @@ class WatchError(Exception):
     pass
 
 
-def http_get(url, headers=None, tries=3):
+def http_get(url, headers=None, tries=3, timeout=40):
     last = None
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 data = r.read()
             if data[:2] == b"\x1f\x8b":
                 data = gzip.decompress(data)
             if not data.strip():
                 raise WatchError("empty response " + url)
             return data
-        except (urllib.error.URLError, TimeoutError, WatchError) as e:
+        except (urllib.error.URLError, TimeoutError, OSError, WatchError) as e:
             last = e
             if isinstance(e, urllib.error.HTTPError) and e.code in (401, 403, 404):
                 break
-            time.sleep(5 * (i + 1))
+            if i + 1 < tries:
+                time.sleep(5 * (i + 1))
     raise WatchError(f"fetch failed {url}: {last}")
 
 
@@ -112,10 +113,10 @@ def note(title, url, lines):
     NOTICES.append((title, url, lines if isinstance(lines, str) else "\n".join(lines)))
 
 
-def send_digest(cfg, mode, failures, dry):
+def send_digest(cfg, mode, failures, dry, notify_failures=True):
     """Email one digest per run (SOP 05 §2.9.1: notify by Issue + email). Uses the Gmail secrets
     GMAIL_USERNAME / GMAIL_APP_PASSWORD / PATCH_ALERT_EMAIL; without them it only prints a warning."""
-    if not NOTICES and not failures:
+    if not NOTICES and (not failures or not notify_failures):
         return
     site = cfg.get("site", os.environ.get("GITHUB_REPOSITORY", "site"))
     kind = "版本哨兵" if mode == "sentinel" else "同行监控"
@@ -291,7 +292,7 @@ def allowed(url):
     p = urllib.parse.urlsplit(url)
     rp = urllib.robotparser.RobotFileParser()
     try:
-        rp.parse(http_get(f"{p.scheme}://{p.netloc}/robots.txt", tries=1).decode("utf-8", "replace").splitlines())
+        rp.parse(http_get(f"{p.scheme}://{p.netloc}/robots.txt", tries=1, timeout=15).decode("utf-8", "replace").splitlines())
     except WatchError:
         return True  # no robots.txt
     return rp.can_fetch(UA, url) and rp.can_fetch("*", url)
@@ -315,15 +316,27 @@ def slug_tokens(url):
     return {t for t in re.split(r"[-_/.]+", path[-1] if path else "") if len(t) > 2}
 
 
+def is_bulk_lastmod_refresh(added_count, updated_count, total_count, ratio=0.25, min_count=50):
+    """Treat large zero-addition lastmod waves (e.g. full-site rebuilds) as noise."""
+    if added_count > 0 or updated_count <= 0 or total_count <= 0:
+        return False
+    return updated_count >= int(min_count) and (updated_count / total_count) >= float(ratio)
+
+
 def run_competitors(cfg, issues):
     label = cfg.get("label", "competitor-watch")
     issues.ensure_label(label, "5319e7")
     limit = int(cfg.get("max_urls_per_site", 4000))
+    default_bulk_ratio = float(cfg.get("bulk_lastmod_ratio", 0.25))
+    default_bulk_min = int(cfg.get("bulk_lastmod_min_count", 50))
     own = {}
     if cfg.get("own_sitemap"):
         own = sitemap_urls(cfg["own_sitemap"], 20000)
     failures = []
     for comp in cfg["competitors"]:
+        if comp.get("enabled", True) is False:
+            print(f"{comp['name']}: skipped (disabled)")
+            continue
         key = f"competitor:{comp['name']}"
         try:
             if not allowed(comp["sitemap"]):
@@ -347,6 +360,18 @@ def run_competitors(cfg, issues):
             updated = [u for u in urls if h4(u) in old and old[h4(u)] != h4(u + "|" + urls[u])]
             if not added and not updated:
                 print(f"{comp['name']}: unchanged")
+                continue
+            bulk_ratio = float(comp.get("bulk_lastmod_ratio", default_bulk_ratio))
+            bulk_min = int(comp.get("bulk_lastmod_min_count", default_bulk_min))
+            if is_bulk_lastmod_refresh(len(added), len(updated), len(urls), bulk_ratio, bulk_min):
+                pct = len(updated) * 100.0 / len(urls)
+                quiet_body = (f"检测到批量 lastmod 刷新（新增 0，lastmod 变动 {len(updated)}/{len(urls)}，"
+                              f"约 {pct:.1f}%），判定为全站/模板重构建噪音，已静默刷新基线且不发送告警。"
+                              f"\n\n上次记录：{prev.get('at')}（{prev_url or ''}）")
+                url = issues.create(
+                    f"[同行基线刷新] {comp['name']}：批量 lastmod 变动 {len(updated)}/{len(urls)}（新增 0，已忽略）",
+                    quiet_body, label, key, state, close=True)
+                print(f"{comp['name']}: bulk lastmod refresh ({len(updated)}/{len(urls)}), baseline updated quietly -> {url}")
                 continue
             own_tok = [(u, slug_tokens(u)) for u in own]
 
@@ -373,6 +398,15 @@ def run_competitors(cfg, issues):
     return failures
 
 
+def should_fail_run(cfg, mode, failures):
+    if not failures:
+        return False
+    if mode == "competitors" and cfg.get("allow_partial_failure"):
+        enabled = [c for c in cfg.get("competitors", []) if c.get("enabled", True) is not False]
+        return len(failures) >= max(1, len(enabled))
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["sentinel", "competitors"])
@@ -383,15 +417,16 @@ def main():
         cfg = json.load(f)
     issues = Issues(a.dry_run)
     failures = (run_sentinel if a.mode == "sentinel" else run_competitors)(cfg, issues)
+    fail_run = should_fail_run(cfg, a.mode, failures)
     try:
-        send_digest(cfg, a.mode, failures, a.dry_run)
+        send_digest(cfg, a.mode, failures, a.dry_run, notify_failures=fail_run)
     except Exception as e:  # email trouble must not hide the Issues already opened
         print(f"::warning::digest email failed: {e}", file=sys.stderr)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
             f.write(("Failures:\n- " + "\n- ".join(failures)) if failures else "All sources checked.\n")
-    sys.exit(1 if failures else 0)
+    sys.exit(1 if fail_run else 0)
 
 
 if __name__ == "__main__":
