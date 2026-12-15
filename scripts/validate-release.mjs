@@ -6,4 +6,6 @@ for(const file of ['scripts/build-recipes-page.mjs','scripts/build-loftia.mjs','
 
 execFileSync('python',['scripts/build_dreadmoor.py'],{stdio:'inherit'});
 execFileSync('python',['scripts/check_dreadmoor.py'],{stdio:'inherit'});
+execFileSync('python',['scripts/build_witchbrook.py'],{stdio:'inherit'});
+execFileSync('python',['scripts/check_witchbrook.py'],{stdio:'inherit'});
 execFileSync('python',['scripts/check_guide_layout.py'],{stdio:'inherit'});
