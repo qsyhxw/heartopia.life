@@ -4,8 +4,12 @@
   "subtitle": "MAGIC COLLEGE & MOSSPORT GUIDES",
   "hub_url": "/witchbrook/",
   "updated": "2026-12-15",
-  "status_label": "Pre-Launch · Launches Jan 28, 2027",
+  "data_version": "Official witchbrook.com & Steam AppID 1846700 snapshot (2026-12-15)",
+  "release_date": "January 28, 2027",
+  "release_short": "Jan 28, 2027",
+  "price_usd": "$24.99 USD",
   "contact_email": "contact@heartopia.life",
+  "official_map_markers_count": 15,
   "official_links": [
     { "label": "Official Witchbrook Site", "url": "https://www.witchbrook.com/" },
     { "label": "Steam Store Page", "url": "https://store.steampowered.com/app/1846700/Witchbrook/" },
@@ -20,9 +24,9 @@
   "pages": [
     {
       "slug": "",
-      "title": "Witchbrook Guide & Wiki: Release Date, Platforms & Co-Op",
+      "title": "Witchbrook Guide & Wiki — Release, Romance & Co-Op",
       "h1": "Witchbrook Guide & Wiki",
-      "description": "Witchbrook launches Jan 28, 2027 at $24.99 and Game Pass Day One. Explore 11 romance options, 4-player online co-op rules, classes, and the Mossport map.",
+      "description": "Witchbrook launches Jan 28, 2027 at $24.99 and Game Pass Day One. Browse 10 revealed romanceable covenmates, online co-op rules, and the Mossport map.",
       "section": "Hub",
       "format": "hub",
       "nav": true,
@@ -33,9 +37,9 @@
     },
     {
       "slug": "characters-romance",
-      "title": "Witchbrook Characters & Romance Guide (All 11 Covenmates)",
+      "title": "Witchbrook Romance Guide — 10 Revealed Covenmates",
       "h1": "Witchbrook Characters & Romance Guide",
-      "description": "Searchable roster of all 11 Witchbrook romanceable covenmates (9 revealed names and roles) plus Post Office date cards, confessions, and co-op dating rules.",
+      "description": "Searchable roster of Witchbrook's 11 romanceable covenmate slots (10 revealed with birthdays, homes, and portraits) plus card-based dating and co-op rules.",
       "section": "Characters",
       "format": "database",
       "nav": true,
@@ -47,9 +51,9 @@
     },
     {
       "slug": "co-op-multiplayer",
-      "title": "Witchbrook Co-Op, Couch Co-Op & Switch 2 Crossplay Guide",
+      "title": "Witchbrook Co-Op, Couch Co-Op & Crossplay Guide",
       "h1": "Witchbrook Multiplayer, Couch Co-Op & Crossplay",
-      "description": "Witchbrook offers 1-4 player online co-op and Switch 1/2 crossplay, with no local couch split-screen. See platform matrix, Game Pass, and Yew Lane rules.",
+      "description": "Witchbrook supports 1-4 player online co-op with no local split-screen and Switch 1/Switch 2 crossplay. Check platform status, Game Pass, and PC specs.",
       "section": "Platforms",
       "format": "platform",
       "nav": true,
@@ -61,21 +65,21 @@
     },
     {
       "slug": "mossport-map",
-      "title": "Witchbrook Map of Mossport: Districts & Travel Guide",
+      "title": "Witchbrook Map of Mossport — Areas & Travel Guide",
       "h1": "Witchbrook Map of Mossport & Travel Guide",
-      "description": "Directory of all 9 confirmed Mossport districts from Witchbrook College to Harbour, plus broomstick, moped, and bus travel and official map link.",
+      "description": "Browse 9 grouped areas covering all 15 official Map of Mossport markers from Witchbrook College to Parasol Sands, plus confirmed travel modes and map link.",
       "section": "World",
       "format": "location",
       "nav": true,
       "footer": true,
       "plain": false,
       "updated": "2026-12-15",
-      "og_image": "/assets/witchbrook/shadhollow-trails.webp",
+      "og_image": "/assets/witchbrook/mossport-map-overview.webp",
       "related": ["characters-romance", "co-op-multiplayer", ""]
     },
     {
       "slug": "about",
-      "title": "About the Witchbrook Guide Section on Heartopia.Life",
+      "title": "About the Witchbrook Section on Heartopia.Life",
       "h1": "About This Witchbrook Guide Section",
       "description": "Editorial scope, official pre-launch verification standards, and update schedule for the unofficial Witchbrook guide section hosted on Heartopia.Life.",
       "section": "Info",
@@ -88,9 +92,9 @@
     },
     {
       "slug": "contact",
-      "title": "Contact the Witchbrook Guide Editors on Heartopia.Life",
+      "title": "Contact Witchbrook Guide Editors on Heartopia.Life",
       "h1": "Contact Witchbrook Guide Editors",
-      "description": "Send corrections, launch-day tips, or website bug reports for the Witchbrook section on Heartopia.Life. For game or store support, contact Chucklefish directly.",
+      "description": "Send corrections, character updates, or website bug reports for the Witchbrook section on Heartopia.Life. For game support, contact Chucklefish directly.",
       "section": "Info",
       "format": "other",
       "nav": false,
@@ -103,42 +107,42 @@
   "hub_cards": [
     {
       "title": "Characters & Romance Roster",
-      "summary": "All 11 romanceable covenmate slots (9 named), date card rules, and co-op dating.",
+      "summary": "{revealed} of {total} covenmates revealed with birthdays, addresses, portraits, and date card rules.",
       "href": "/witchbrook/characters-romance/",
       "thumb": "/assets/witchbrook/thumb-characters.webp",
-      "alt": "Witchbrook apartment above Calico showing a heart icon above a pink-haired classmate"
+      "alt": "Apartment above Calico in Mossport showing a heart icon above a pink-haired classmate"
     },
     {
       "title": "Co-Op, Couch Co-Op & Crossplay",
-      "summary": "1-4 player online co-op, no local split-screen, and Switch 1/Switch 2 crossplay rules.",
+      "summary": "1–4 player online co-op, no local split-screen, Switch 1/2 crossplay, and Steam specs.",
       "href": "/witchbrook/co-op-multiplayer/",
       "thumb": "/assets/witchbrook/thumb-coop.webp",
-      "alt": "Four online players with nameplates visiting stalls and the Dough Bros truck at a Mossport market"
+      "alt": "Online co-op players with visible nameplates visiting stalls and the Dough Bros truck at a Mossport market"
     },
     {
-      "title": "Mossport World Map & Districts",
-      "summary": "All 11 confirmed town and college areas plus broomstick, moped, and bus travel.",
+      "title": "Mossport Map & 9 Area Groups",
+      "summary": "{areas} grouped areas covering all {markers} official Map of Mossport markers and travel modes.",
       "href": "/witchbrook/mossport-map/",
       "thumb": "/assets/witchbrook/thumb-map.webp",
-      "alt": "Autumn wooden bridge over a stream and trail map sign in Shadhollow Forest"
+      "alt": "Illustrated Map of Mossport overview from Witchbrook College in the north to the southern coast"
     },
     {
       "title": "Release Date, Price & Platforms",
-      "summary": "Jan 28, 2027 digital launch at $24.99, Day One Xbox Game Pass, and PC minimum specs.",
+      "summary": "Jan 28, 2027 digital launch at $24.99, Day One Xbox Game Pass, and Steam PC specs.",
       "href": "/witchbrook/#release-platforms",
       "thumb": "/assets/witchbrook/thumb-platforms.webp",
-      "alt": "Customizable interior rooms of Shadbrook Cottage in Witchbrook"
+      "alt": "Mossport downtown street showing a local town bus, moped rider, and outdoor cafe seating"
     },
     {
       "title": "Magic Classes & Progression",
-      "summary": "Alchemy, Astrology, Tarot, and Rituals exams plus earning college merits.",
+      "summary": "Alchemy, Astrology, Tarot, and Rituals exams plus earning College Merits.",
       "href": "/witchbrook/#magic-classes",
       "thumb": "/assets/witchbrook/thumb-classes.webp",
       "alt": "Professor Wixx leading a practical alchemy demonstration inside a Witchbrook classroom"
     },
     {
       "title": "Witchbrook vs Stardew Valley",
-      "summary": "How Witchbrook swaps heavy farm management for college classes, witch business, and broom flight.",
+      "summary": "How Witchbrook shifts focus from large-scale farming to magic college, witch errands, and broom flight.",
       "href": "/witchbrook/#stardew-comparison",
       "thumb": "/assets/witchbrook/thumb-stardew.webp",
       "alt": "A witch summoning a rain cloud to water garden beds outside a glass greenhouse"
@@ -146,163 +150,170 @@
   ],
   "covenmates": [
     {
+      "slug": "hana",
       "name": "Hana Satō",
       "status": "revealed",
-      "role": "Upbeat covenmate & Calico part-timer",
-      "location": "Calico / Mossport High Street",
-      "details": "Energetic fellow witch student balancing college studies with part-time shifts at Calico."
+      "birthday": "Autumn 2",
+      "season_order": 302,
+      "home": "1 Pepper Street",
+      "portrait": "/assets/witchbrook/portraits/hana.webp",
+      "details": "High-spirited fashion lover and fellow student witch with a flair for bright style; works part-time at Calico."
     },
     {
+      "slug": "eli",
       "name": "Eli Ivers",
       "status": "revealed",
-      "role": "Witchbrook Oracle editor & campus guide",
-      "location": "Witchbrook College",
-      "details": "Supportive classmate who edits the college newspaper and helps new students learn campus life."
+      "birthday": "Winter 4",
+      "season_order": 404,
+      "home": "2 Adelard Cross",
+      "portrait": "/assets/witchbrook/portraits/eli.webp",
+      "details": "Supportive classmate and campus news guide who keeps up with school secrets, rumours, and the Witchbrook Oracle."
     },
     {
+      "slug": "cormac",
       "name": "Cormac Fitzroy",
       "status": "revealed",
-      "role": "Artist linked to The Briny Brush",
-      "location": "The Briny Brush / Mossport",
-      "details": "Talented painter and self-described black sheep of his family with ties to the local art shop."
+      "birthday": "Summer 7",
+      "season_order": 207,
+      "home": "1 Whitecap Esplanade",
+      "portrait": "/assets/witchbrook/portraits/cormac.webp",
+      "details": "Gifted artist and family black sheep who spends more time at the easel and sketchbook than in lecture seats."
     },
     {
+      "slug": "pip",
       "name": "Pip Marin",
       "status": "revealed",
-      "role": "Witch-mechanic",
-      "location": "Harbour Workshop",
-      "details": "Hands-on covenmate who blends mechanical know-how with practical magic down at the harbour."
+      "birthday": "Summer 12",
+      "season_order": 212,
+      "home": "2 Fresnel Road",
+      "portrait": "/assets/witchbrook/portraits/pip.webp",
+      "details": "Inventive, energetic witch-mechanic who meshes practical magic with mechanical engineering projects."
     },
     {
+      "slug": "evadne",
       "name": "Evadne Gladwin",
       "status": "revealed",
-      "role": "Potion experimenter & daydreamer",
-      "location": "Witchbrook College / Alchemy Lab",
-      "details": "Whimsical student who loves testing unusual brews and creative potion mixtures."
+      "birthday": "Autumn 23",
+      "season_order": 323,
+      "home": "1 Coracle Road",
+      "portrait": "/assets/witchbrook/portraits/evadne.webp",
+      "details": "Head-in-the-clouds daydreamer known for creative potion mishaps and unexpected alchemical experiments."
     },
     {
+      "slug": "leif",
       "name": "Leif Blomgren",
       "status": "revealed",
-      "role": "Green-thumbed optimist",
-      "location": "Gardens & Farmlands",
-      "details": "Warm, plant-loving student known for gardening skill and bringing bright energy to the coven."
+      "birthday": "Spring 18",
+      "season_order": 118,
+      "home": "3 Marble Road",
+      "portrait": "/assets/witchbrook/portraits/leif.webp",
+      "details": "Warm, green-thumbed herbalist who believes almost any problem yields to the right herb and a pinch of magic."
     },
     {
+      "slug": "kiara",
       "name": "Kiara Chandra",
       "status": "revealed",
-      "role": "Arcane postgraduate student",
-      "location": "Witchbrook College",
-      "details": "Sharp, sardonic postgraduate with high arcane aptitude and a pragmatic view of magic."
+      "birthday": "Autumn 15",
+      "season_order": 315,
+      "home": "2 Casterwick Avenue",
+      "portrait": "/assets/witchbrook/portraits/kiara.webp",
+      "details": "Sharp, formidable witch with a piercing stare and pragmatic command of arcane and demonic matters."
     },
     {
+      "slug": "vivi",
       "name": "Vivi Barcenas",
       "status": "revealed",
-      "role": "Woodland explorer",
-      "location": "Shadhollow Forest",
-      "details": "Curious adventurer whose home sits right inside Shadhollow Forest, always investigating hidden paths."
+      "birthday": "Summer 25",
+      "season_order": 225,
+      "home": "1 Shadhollow Forest",
+      "portrait": "/assets/witchbrook/portraits/vivi.webp",
+      "details": "Determined, curious woodland explorer living inside Shadhollow Forest who investigates every natural marvel."
     },
     {
+      "slug": "klaus",
       "name": "Klaus Landry",
       "status": "revealed",
-      "role": "Bookish dreamer with a bold streak",
-      "location": "4 Adelard Cross / Library",
-      "details": "Quiet, studious classmate living at 4 Adelard Cross who hides an adventurous side beneath his calm exterior."
+      "birthday": "Winter 13",
+      "season_order": 413,
+      "home": "4 Adelard Cross",
+      "portrait": "/assets/witchbrook/portraits/klaus.webp",
+      "details": "Bookish, quiet student with a vivid imagination and an adventurous streak beneath his reserved exterior."
     },
     {
-      "name": "Unrevealed Covenmate #10",
-      "status": "unrevealed",
-      "role": "Held back for launch reveal",
-      "location": "To be confirmed Jan 28, 2027",
-      "details": "Chucklefish confirmed 11 romanceable covenmates in total; this slot will be updated on launch day."
+      "slug": "ann",
+      "name": "Ann Cotton",
+      "status": "revealed",
+      "birthday": "Winter 21",
+      "season_order": 421,
+      "home": "6 Ori Lane",
+      "portrait": "/assets/witchbrook/portraits/ann.webp",
+      "details": "Shy, soft-spoken covenmate living at 6 Ori Lane who gives the sense she is quietly hiding more than just her thoughts."
     },
     {
-      "name": "Unrevealed Covenmate #11",
+      "slug": "coming-soon-11",
+      "name": "Coming Soon (#11)",
       "status": "unrevealed",
-      "role": "Held back for launch reveal",
-      "location": "To be confirmed Jan 28, 2027",
-      "details": "Final romanceable student slot scheduled for full profile, gift table, and routine update at launch."
+      "birthday": "TBD",
+      "season_order": 999,
+      "home": "Not yet introduced",
+      "portrait": "/assets/witchbrook/portraits/hidden.webp",
+      "details": "Final covenmate slot marked Coming soon on witchbrook.com, slated for introduction via the official Witchbrook Oracle newsletter."
     }
   ],
   "mossport_areas": [
     {
-      "area": "Witchbrook College",
-      "zone": "North (Campus)",
-      "key_spots": "Lecture Theatre, Arcane Arts Classroom, Alchemy Laboratory, Astronomy Tower / Observatory, North Hallway",
-      "activities": "Attend daytime and night classes, earn College Merits, sit semester exams, study with friends for spirit bonuses."
+      "area": "Witchbrook College Campus",
+      "zone": "North",
+      "official_markers": "Witchbrook College, Lecture Theatre, Arcane Arts Classroom, Alchemy Laboratory, North Hallway",
+      "activities": "Attend classes, earn College Merits, sit semester exams, and study in the library lounge."
     },
     {
-      "area": "Student Village",
+      "area": "Student Village & Campus Approaches",
       "zone": "North-Central",
-      "key_spots": "Student lodgings and campus paths",
-      "activities": "Meet fellow covenmates along daily routines and connect campus to downtown Mossport."
+      "official_markers": "Campus bridge, student paths & nearby residential lanes (Adelard Cross)",
+      "activities": "Meet classmates during daily commutes between Witchbrook College and central Mossport."
     },
     {
       "area": "Shadbrook Cottage & Yew Lane",
       "zone": "West / Residential",
-      "key_spots": "Two-story customizable cottage, greenhouse garden, nearby fishing water, co-op neighbour plots",
-      "activities": "Decorate interiors, grow herbs and flowers, fish, and host up to three online co-op cottages along Yew Lane."
+      "official_markers": "Shadbrook Cottage",
+      "activities": "Decorate your two-story cottage, tend the greenhouse garden, fish nearby waters, and host co-op neighbour cottages along Yew Lane."
     },
     {
-      "area": "Mossport High Street",
+      "area": "Market Row & High Street",
       "zone": "Central Town",
-      "key_spots": "Calico, local boutiques, cafés, seasonal market stalls",
-      "activities": "Shop for wardrobe and home goods, accept witch business errands, and join town festivals."
+      "official_markers": "Market Row, Hana's Apartment (above Calico)",
+      "activities": "Browse town boutiques and cafés, run witch business deliveries, and attend seasonal markets."
     },
     {
-      "area": "Elwood Square",
+      "area": "Central Town Square & Streets",
       "zone": "Central Town",
-      "key_spots": "Town square plaza, notice boards, transit links",
-      "activities": "Social hub for town events, bus routes, and meeting residents across weather shifts."
+      "official_markers": "Elwood Square, town transit stops",
+      "activities": "Catch local buses, check town gatherings, and meet residents across changing weather."
     },
     {
       "area": "Shadhollow Forest & Mossport Trails",
       "zone": "Woodland Edge",
-      "key_spots": "Vivi Barcenas's woodland home, trail bridges, waterfalls, hidden paths",
-      "activities": "Forage local flora for Alchemy, explore secret routes, and unlock deeper woodland paths as rank rises."
+      "official_markers": "Shadhollow Forest, Mossport Trails",
+      "activities": "Visit Vivi Barcenas's woodland home (1 Shadhollow Forest), forage local flora, and follow scenic trails."
     },
     {
       "area": "Meadowlark Farm & Chester Farm Pond",
       "zone": "Rural Outskirts",
-      "key_spots": "Farmland fields, winding river, secluded pond",
-      "activities": "Gather countryside ingredients and spend quiet hours fishing away from town crowds."
+      "official_markers": "Meadowlark Farm, Chester Farm Pond",
+      "activities": "Explore countryside farmland paths and spend quiet hours fishing at Chester Farm Pond."
     },
     {
       "area": "Parasol Sands & Whitecap Esplanade",
       "zone": "South Coast",
-      "key_spots": "Golden beaches, coastal promenade, tidal coves",
-      "activities": "Stroll seafront paths, plan beach dates, and explore coastal coves."
+      "official_markers": "Parasol Sands, Whitecap Esplanade",
+      "activities": "Walk the seafront promenade, visit Cormac's coastal area (1 Whitecap Esplanade), and enjoy beach dates."
     },
     {
-      "area": "Mossport Harbour",
-      "zone": "Far South",
-      "key_spots": "Docks, Pip Marin's harbour workshop",
-      "activities": "Southernmost district of the illustrated map; visit Pip's workshop and seaside landmarks."
-    }
-  ],
-  "hub_faqs": [
-    {
-      "q": "When is the Witchbrook release date?",
-      "a": "Chucklefish and Robotality announced that Witchbrook launches digitally on January 28, 2027 across PC, Nintendo Switch, Nintendo Switch 2, PlayStation 5, Xbox One, and Xbox Series X|S. Physical Standard and Collector's editions follow after the digital release."
-    },
-    {
-      "q": "How much does Witchbrook cost and is it on Xbox Game Pass?",
-      "a": "Witchbrook is priced at $24.99 USD digitally on all platforms and launches Day One on Xbox Game Pass for PC and Xbox consoles."
-    },
-    {
-      "q": "Does Witchbrook have local couch co-op or split-screen?",
-      "a": "No. Witchbrook supports 1-4 player online co-op only and does not include local same-screen couch co-op. Every co-op player needs their own device and copy of the game."
-    },
-    {
-      "q": "Is there a Witchbrook demo on Steam right now?",
-      "a": "No public playable demo is listed on Steam (AppID 1846700) as of December 15, 2026. All information in this section reflects official pre-launch details."
-    },
-    {
-      "q": "How many romanceable characters are in Witchbrook?",
-      "a": "Witchbrook features 11 romanceable student covenmates with no gender restrictions, and romance is completely optional. Nine names have been revealed ahead of launch: Hana Satō, Eli Ivers, Cormac Fitzroy, Pip Marin, Evadne Gladwin, Leif Blomgren, Kiara Chandra, Vivi Barcenas, and Klaus Landry."
-    },
-    {
-      "q": "Will Witchbrook run on Mac, Linux, or Steam Deck?",
-      "a": "Native Mac and Linux builds are not planned, and Steam lists Windows 10+ (64-bit), 8 GB RAM, and a 4 GB VRAM DX11 GPU as minimum PC specs. The developers noted the game runs well via Proton on Steam Deck, with formal Valve verification status pending near launch."
+      "area": "Corallina Bay & Mossport Harbour",
+      "zone": "Far South Coast",
+      "official_markers": "Corallina Bay, southern harbour & docks",
+      "activities": "Explore the southernmost coastal docks, seaside coves, and harbour workshops."
     }
   ]
 }

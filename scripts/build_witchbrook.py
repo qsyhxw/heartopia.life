@@ -12,30 +12,38 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://heartopia.life"
 DATA = json.loads((ROOT / "data/witchbrook-pages.json").read_text(encoding="utf-8"))
 
-# Inherit exact analytics & NitroPay blocks from the reviewed regular guide reference.
+# Explicit allowlist extraction from reviewed regular reference (A04: avoid blind exclusion).
 REF_HTML = (ROOT / "loftia/fishing/index.html").read_text(encoding="utf-8")
 REF_SCRIPTS = re.findall(r"<script\b[^>]*>[\s\S]*?</script>", REF_HTML, re.I)
 
-UMAMI_GA_SCRIPTS = "\n".join(
-    block
-    for block in REF_SCRIPTS
-    if "application/ld+json" not in block
-    and "nitroAds" not in block
-    and "nitropay.com" not in block
-)
-REGULAR_HEAD_SCRIPTS = "\n".join(
-    block
-    for block in REF_SCRIPTS
-    if "application/ld+json" not in block
-    and "createAd('heartopia_anchor'" not in block
-)
-AD_UNITS = next(
-    block for block in REF_SCRIPTS if "createAd('heartopia_anchor'" in block
-)
 
-assert "ads-2368.js" in REGULAR_HEAD_SCRIPTS, "Missing NitroPay loader"
-assert "G-FRJ91G3VRR" in UMAMI_GA_SCRIPTS, "Missing GA4 script"
-assert "stats.megabonk.org" in UMAMI_GA_SCRIPTS, "Missing Umami script"
+def pick_one(predicate, label: str) -> str:
+    hits = [b for b in REF_SCRIPTS if predicate(b)]
+    if len(hits) != 1:
+        raise RuntimeError(f"Expected exactly 1 {label} script in reference, got {len(hits)}")
+    return hits[0]
+
+
+UMAMI_SCRIPT = pick_one(lambda b: 'data-website-id="c26db431-b7f2-41af-8453-25f9017d12ff"' in b, "Umami")
+GA_LOADER = pick_one(lambda b: "googletagmanager.com/gtag/js?id=G-FRJ91G3VRR" in b, "GA4 loader")
+GA_CONFIG = pick_one(lambda b: "gtag('config', 'G-FRJ91G3VRR')" in b, "GA4 config")
+NITRO_QUEUE = pick_one(lambda b: "window.nitroAds=window.nitroAds||" in b, "NitroPay queue")
+NITRO_LOADER = pick_one(lambda b: "s.nitropay.com/ads-2368.js" in b, "NitroPay loader")
+AD_UNITS = pick_one(lambda b: "createAd('heartopia_anchor'" in b, "NitroPay createAd units")
+
+UMAMI_GA_SCRIPTS = "\n".join([UMAMI_SCRIPT, GA_LOADER, GA_CONFIG])
+REGULAR_HEAD_SCRIPTS = "\n".join([UMAMI_SCRIPT, GA_LOADER, GA_CONFIG, NITRO_QUEUE, NITRO_LOADER])
+
+# Dynamic counts derived from single source of truth (A02).
+COVENMATES = DATA["covenmates"]
+TOTAL_COVENMATES = len(COVENMATES)
+REVEALED_COVENMATES = [c for c in COVENMATES if c["status"] == "revealed"]
+UNREVEALED_COVENMATES = [c for c in COVENMATES if c["status"] != "revealed"]
+REVEALED_COUNT = len(REVEALED_COVENMATES)
+UNREVEALED_COUNT = len(UNREVEALED_COVENMATES)
+AREA_GROUPS = DATA["mossport_areas"]
+AREA_COUNT = len(AREA_GROUPS)
+MAP_MARKERS_COUNT = int(DATA["official_map_markers_count"])
 
 
 def esc(value: str) -> str:
@@ -60,6 +68,16 @@ def route_for(slug: str) -> str:
     return f"/witchbrook/{slug}/" if slug else "/witchbrook/"
 
 
+def fmt_text(template: str) -> str:
+    return template.format(
+        total=TOTAL_COVENMATES,
+        revealed=REVEALED_COUNT,
+        unrevealed=UNREVEALED_COUNT,
+        areas=AREA_COUNT,
+        markers=MAP_MARKERS_COUNT,
+    )
+
+
 def render_nav(current_slug: str) -> str:
     links = []
     for item in DATA["nav"]:
@@ -75,11 +93,10 @@ def render_footer() -> str:
         for p in DATA["pages"]
         if p.get("footer")
     )
-    anchor_links = (
-        '<li><a href="/witchbrook/#release-platforms">Release Date &amp; Platforms</a></li>'
-        '<li><a href="/witchbrook/#magic-classes">Magic Classes &amp; Exams</a></li>'
-        '<li><a href="/witchbrook/#stardew-comparison">Witchbrook vs Stardew Valley</a></li>'
-        '<li><a href="/witchbrook/#faq">Pre-Launch FAQ</a></li>'
+    recent_pages = [p for p in DATA["pages"] if p.get("footer") and p["slug"]][:3]
+    recent_links = "".join(
+        f'<li><a href="{route_for(p["slug"])}">{esc(p["h1"])}</a> <small>({esc(p["updated"])})</small></li>'
+        for p in recent_pages
     )
     official_links = "".join(
         f'<li><a href="{esc(o["url"])}" rel="noopener noreferrer" target="_blank">{esc(o["label"])}</a></li>'
@@ -91,15 +108,15 @@ def render_footer() -> str:
         '<div class="wb-footer-grid">'
         '<div class="wb-footer-brand">'
         "<strong>Witchbrook Guides</strong>"
-        "<p>Pre-launch coverage of Witchbrook College, Mossport districts, covenmate romance mechanics, and online co-op rules.</p>"
+        f"<p>Pre-launch coverage of Witchbrook College, {AREA_COUNT} grouped Mossport areas ({MAP_MARKERS_COUNT} official map markers), {REVEALED_COUNT} revealed covenmates, and online co-op rules.</p>"
         "<p>Unofficial fan section published by Heartopia.Life. Not affiliated with Chucklefish or Robotality.</p>"
         "</div>"
         f'<div class="wb-footer-col"><h3>Core Guides</h3><ul>{guide_links}</ul></div>'
-        f'<div class="wb-footer-col"><h3>Quick Topics</h3><ul>{anchor_links}</ul></div>'
+        f'<div class="wb-footer-col"><h3>Recently Updated</h3><ul>{recent_links}</ul></div>'
         f'<div class="wb-footer-col"><h3>Official Resources</h3><ul>{official_links}</ul></div>'
         "</div>"
         '<div class="wb-footer-bottom">'
-        f"<span>Section updated {esc(updated)} · Pre-launch build (Launches Jan 28, 2027)</span>"
+        f"<span>Section updated {esc(updated)} · Pre-launch ({esc(DATA['release_short'])})</span>"
         '<nav class="wb-footer-info" aria-label="Witchbrook section information">'
         '<a href="/witchbrook/about/">About</a>'
         '<a href="/witchbrook/contact/">Contact</a>'
@@ -131,9 +148,14 @@ def render_related(slugs: list[str]) -> str:
     )
 
 
+def strip_tags(raw_html: str) -> str:
+    text = re.sub(r"<[^>]+>", "", raw_html)
+    return html_lib.unescape(re.sub(r"\s+", " ", text)).strip()
+
+
 def render_faq_block(faqs: list[dict[str, str]], heading: str = "Frequently Asked Questions") -> str:
     items = "".join(
-        f"<details><summary>{esc(item['q'])}</summary><p>{esc(item['a'])}</p></details>"
+        f"<details><summary>{esc(item['q'])}</summary><p>{item['a_html']}</p></details>"
         for item in faqs
     )
     return f'<section id="faq" class="wb-faq"><h2>{esc(heading)}</h2>{items}</section>'
@@ -150,7 +172,7 @@ def faq_schema(url: str, faqs: list[dict[str, str]]) -> dict:
             {
                 "@type": "Question",
                 "name": item["q"],
-                "acceptedAnswer": {"@type": "Answer", "text": item["a"]},
+                "acceptedAnswer": {"@type": "Answer", "text": strip_tags(item["a_html"])},
             }
             for item in faqs
         ],
@@ -257,19 +279,52 @@ def render_shell(
     )
 
 
+def hub_faqs() -> list[dict[str, str]]:
+    names = ", ".join(c["name"] for c in REVEALED_COVENMATES)
+    return [
+        {
+            "q": "When is the Witchbrook release date?",
+            "a_html": f"Chucklefish and Robotality announced a digital launch on <strong>{esc(DATA['release_date'])}</strong> across PC (Steam), Nintendo Switch, Nintendo Switch 2, PlayStation 5, Xbox One, and Xbox Series X|S, with physical Standard and Collector's editions planned after digital release.",
+        },
+        {
+            "q": "How much does Witchbrook cost and is it on Xbox Game Pass?",
+            "a_html": f"Digital launch pricing is <strong>{esc(DATA['price_usd'])}</strong> across all platforms, and the game launches Day One on Xbox Game Pass for PC and Xbox consoles. See the <a href=\"/witchbrook/co-op-multiplayer/\">platforms and co-op matrix</a> for subscription details.",
+        },
+        {
+            "q": "Does Witchbrook have local couch co-op or split-screen?",
+            "a_html": 'No. Witchbrook supports 1–4 player online co-op only and does not include local same-screen split-screen. Read the <a href="/witchbrook/co-op-multiplayer/">Witchbrook Co-Op &amp; Crossplay Guide</a> for Switch 1/Switch 2 rules and requirements.',
+        },
+        {
+            "q": "Is there a Witchbrook demo on Steam right now?",
+            "a_html": "No public playable demo is listed on Steam (AppID 1846700) as of December 15, 2026. All pages in this section track official pre-launch information.",
+        },
+        {
+            "q": "How many romanceable characters are in Witchbrook?",
+            "a_html": f'Witchbrook lists {TOTAL_COVENMATES} romanceable covenmate slots with no gender restrictions, and romance is optional. {REVEALED_COUNT} characters are introduced so far ({esc(names)}), with {UNREVEALED_COUNT} slot still marked Coming soon. Browse birthdays, homes, and portraits in the <a href="/witchbrook/characters-romance/">Characters &amp; Romance Guide</a>.',
+        },
+        {
+            "q": "Will Witchbrook run on Mac, Linux, or Steam Deck?",
+            "a_html": 'Native Mac and Linux builds are not planned; Steam lists Windows 10+ (64-bit), a quad-core CPU, 8 GB RAM, and a 4 GB VRAM DX11 GPU as minimum specs. The developers stated the game runs well through Proton on Steam Deck, while formal Valve Steam Deck verification status remains pending. See <a href="/witchbrook/co-op-multiplayer/#pc-specs">PC &amp; Steam Deck specs</a>.',
+        },
+    ]
+
+
 def build_hub(page: dict) -> str:
     cards_html = "".join(
         f'<a class="wb-task-card" href="{esc(c["href"])}">'
         f'<img src="{esc(c["thumb"])}" width="480" height="270" alt="{esc(c["alt"])}" loading="eager">'
-        f'<div class="wb-task-card-body"><strong>{esc(c["title"])}</strong><span>{esc(c["summary"])}</span></div>'
+        f'<div class="wb-task-card-body"><strong>{esc(c["title"])}</strong><span>{esc(fmt_text(c["summary"]))}</span></div>'
         "</a>"
         for c in DATA["hub_cards"]
     )
     roster_pills = "".join(
-        f'<div class="wb-roster-pill"><strong>{esc(c["name"])}</strong><small>{esc(c["location"])}</small></div>'
-        for c in DATA["covenmates"]
-        if c["status"] == "revealed"
+        f'<div class="wb-roster-pill">'
+        f'<img src="{esc(c["portrait"])}" width="32" height="32" alt="{esc(c["name"])} official character portrait" loading="lazy">'
+        f'<span><strong>{esc(c["name"])}</strong><small>{esc(c["birthday"])}</small></span>'
+        "</div>"
+        for c in REVEALED_COVENMATES
     )
+    faqs = hub_faqs()
     main_html = f"""
 <section class="wb-hero" aria-label="Witchbrook launch overview">
   <div class="wb-hero-copy">
@@ -278,17 +333,17 @@ def build_hub(page: dict) -> str:
       <span>Heartopia.Life · Updated {esc(DATA['updated'])} · Info subject to launch build</span>
     </p>
     <h1>{esc(page['h1'])}</h1>
-    <p class="wb-hero-lead">Witchbrook is Chucklefish and Robotality's seaside magic-school life-sim RPG set in Mossport. It has not released yet: digital launch is set for <strong>January 28, 2027</strong> at <strong>$24.99 USD</strong>, with Day One Xbox Game Pass and 1–4 player online co-op.</p>
+    <p class="wb-hero-lead">Witchbrook is Chucklefish and Robotality's seaside magic-school life-sim RPG set in Mossport. It has not released yet: digital launch is set for <strong>{esc(DATA['release_date'])}</strong> at <strong>{esc(DATA['price_usd'])}</strong>, with Day One Xbox Game Pass and 1–4 player online co-op.</p>
     <table class="wb-glance-table" aria-label="Witchbrook launch snapshot">
       <tbody>
-        <tr><th>Release</th><td>Jan 28, 2027 (No Steam Demo)</td></tr>
-        <tr><th>Price</th><td>$24.99 · Xbox Game Pass Day One</td></tr>
-        <tr><th>Platforms</th><td>PC, Switch, Switch 2, PS5, Xbox</td></tr>
+        <tr><th>Release</th><td>{esc(DATA['release_short'])} (No Steam Demo)</td></tr>
+        <tr><th>Price</th><td>{esc(DATA['price_usd'])} · Xbox Game Pass Day One</td></tr>
+        <tr><th>Platforms</th><td>PC (Steam), Switch, Switch 2, PS5, Xbox</td></tr>
         <tr><th>Co-Op</th><td>1–4 Online · No Couch Split-Screen</td></tr>
       </tbody>
     </table>
     <div class="wb-hero-actions">
-      <a class="wb-btn" href="/witchbrook/characters-romance/">All 11 Romance Options</a>
+      <a class="wb-btn" href="/witchbrook/characters-romance/">{REVEALED_COUNT} Revealed Covenmates</a>
       <a class="wb-btn wb-btn-secondary" href="/witchbrook/co-op-multiplayer/">Co-Op &amp; Switch 2 Rules</a>
     </div>
   </div>
@@ -306,36 +361,36 @@ def build_hub(page: dict) -> str:
 
 <section class="wb-preview-band" aria-labelledby="roster-preview-heading">
   <div class="wb-preview-header">
-    <h2 id="roster-preview-heading">9 of 11 Romanceable Covenmates Revealed</h2>
+    <h2 id="roster-preview-heading">{REVEALED_COUNT} of {TOTAL_COVENMATES} Romanceable Covenmates Revealed</h2>
     <a href="/witchbrook/characters-romance/">Open searchable character database &rarr;</a>
   </div>
-  <p>Romance is optional and unrestricted by gender. Two final student slots remain under wraps until launch day.</p>
+  <p>Romance is optional and unrestricted by gender. {REVEALED_COUNT} covenmates have official profiles, birthdays, and addresses; {UNREVEALED_COUNT} final slot is still marked Coming soon on witchbrook.com.</p>
   <div class="wb-roster-pills">{roster_pills}</div>
 </section>
 
 <section id="latest-updates">
   <h2>Latest Pre-Launch Updates</h2>
   <ul class="wb-updates-list">
-    <li><span class="wb-update-date">2026-12-15</span><span>Launched the <a href="/witchbrook/characters-romance/">Characters &amp; Romance Database</a> covering all 9 revealed covenmates, Post Office date cards, and co-op romance rules.</span></li>
-    <li><span class="wb-update-date">2026-12-15</span><span>Published the <a href="/witchbrook/co-op-multiplayer/">Co-Op &amp; Crossplay Matrix</a> confirming 1–4 player online multiplayer, Switch 1/Switch 2 crossplay, and no local split-screen.</span></li>
-    <li><span class="wb-update-date">2026-12-15</span><span>Added the <a href="/witchbrook/mossport-map/">Mossport Map &amp; Travel Guide</a> detailing all 9 confirmed town and college districts from Witchbrook College to Harbour.</span></li>
+    <li><span class="wb-update-date">2026-12-15</span><span>Updated the <a href="/witchbrook/characters-romance/">Characters &amp; Romance Database</a> with all {REVEALED_COUNT} officially revealed covenmates (including Ann Cotton), birthdays, home addresses, and official portraits.</span></li>
+    <li><span class="wb-update-date">2026-12-15</span><span>Published the <a href="/witchbrook/co-op-multiplayer/">Co-Op &amp; Crossplay Guide</a> separating confirmed Switch 1/Switch 2 crossplay from unconfirmed cross-vendor pairings, plus Steam store multiplayer and PC spec verification.</span></li>
+    <li><span class="wb-update-date">2026-12-15</span><span>Added the <a href="/witchbrook/mossport-map/">Mossport Map &amp; Travel Guide</a> featuring the official illustrated Mossport map overview and {AREA_COUNT} grouped areas covering all {MAP_MARKERS_COUNT} official map markers.</span></li>
   </ul>
 </section>
 
 <section id="release-platforms">
   <h2>Release Date, Price &amp; Platform Summary</h2>
-  <p>Chucklefish revealed the <strong>January 28, 2027</strong> digital release date alongside pricing and Day One subscription access. Physical Standard and Collector's editions will arrive after the digital launch. Check the official <a href="https://store.steampowered.com/app/1846700/Witchbrook/" rel="noopener noreferrer" target="_blank">Witchbrook Steam Store page</a> to wishlist or track pre-load notices.</p>
+  <p>Chucklefish confirmed the <strong>{esc(DATA['release_date'])}</strong> digital release date alongside {esc(DATA['price_usd'])} pricing and Day One Xbox Game Pass availability. Physical Standard and Collector's editions follow post-launch. Visit the <a href="https://store.steampowered.com/app/1846700/Witchbrook/" rel="noopener noreferrer" target="_blank">Witchbrook Steam Store page</a> to wishlist or track pre-load updates.</p>
   <div class="wb-table-wrap">
     <table>
       <thead>
-        <tr><th>Detail</th><th>Confirmed Status</th><th>Notes for Launch</th></tr>
+        <tr><th>Detail</th><th>Confirmed Status</th><th>Notes</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Release Date</strong></td><td>January 28, 2027</td><td>Simultaneous digital launch across PC and consoles.</td></tr>
-        <tr><td><strong>Digital Price</strong></td><td>$24.99 USD</td><td>Standard and Collector's physical editions follow post-launch.</td></tr>
-        <tr><td><strong>Platforms</strong></td><td>PC (Steam), Switch, Switch 2, PS5, Xbox One, Xbox Series X|S</td><td>Day One on Xbox Game Pass (PC &amp; Xbox consoles).</td></tr>
-        <tr><td><strong>Multiplayer</strong></td><td>1–4 Player Online Co-Op</td><td>No local couch split-screen; Switch 1/Switch 2 crossplay confirmed. <a href="/witchbrook/co-op-multiplayer/">Full rules</a>.</td></tr>
-        <tr><td><strong>PC Minimum Specs</strong></td><td>Windows 10+ 64-bit, Quad-core CPU, 8 GB RAM, DX11 GPU (4 GB VRAM), 2 GB storage</td><td>No native Mac/Linux builds planned; runs via Proton on Steam Deck.</td></tr>
+        <tr><td><strong>Release Date</strong></td><td>{esc(DATA['release_date'])}</td><td>Simultaneous digital launch across PC and consoles.</td></tr>
+        <tr><td><strong>Digital Price</strong></td><td>{esc(DATA['price_usd'])}</td><td>Physical Standard and Collector's editions follow post-launch.</td></tr>
+        <tr><td><strong>Platforms</strong></td><td>PC (Steam), Switch, Switch 2, PS5, Xbox One, Xbox Series X|S</td><td>Day One on Xbox Game Pass for PC and Xbox consoles.</td></tr>
+        <tr><td><strong>Multiplayer</strong></td><td>1–4 Player Online Co-Op</td><td>No local split-screen; Switch 1/2 crossplay confirmed, full cross-vendor matrix pending. <a href="/witchbrook/co-op-multiplayer/">Full breakdown</a>.</td></tr>
+        <tr><td><strong>PC Minimum Specs</strong></td><td>Windows 10+ 64-bit, Quad-core CPU, 8 GB RAM, DX11 GPU (4 GB VRAM), 2 GB storage</td><td>No native Mac/Linux builds planned; developers report good Proton performance on Steam Deck (Valve badge pending).</td></tr>
       </tbody>
     </table>
   </div>
@@ -345,29 +400,25 @@ def build_hub(page: dict) -> str:
 
 <section id="magic-classes">
   <h2>Magic Classes, Merits &amp; Daily Loop</h2>
-  <p>Your daily schedule in Mossport balances college lessons, practical assignments, personal cottage upkeep, and running a witch delivery business. Attending classes earns <strong>College Merits</strong> used to sit semester exams, unlock new spells, and advance from Apprentice toward Journeyman rank—opening deeper areas such as woodland trails.</p>
-  <figure class="wb-figure">
-    <img src="/assets/witchbrook/alchemy-class.webp" width="1280" height="720" alt="Professor Wixx instructing students inside the Witchbrook College Alchemy Laboratory" loading="lazy">
-    <figcaption>Alchemy Laboratory practical session at Witchbrook College (official Steam preview).</figcaption>
-  </figure>
+  <p>Daily life in Mossport balances Witchbrook College lessons, practical assignments, cottage upkeep, and running a witch delivery business. Attending classes earns <strong>College Merits</strong> used to sit semester exams, unlock spells, and advance academic rank from Apprentice toward Journeyman.</p>
   <div class="wb-card-grid">
-    <div class="wb-card"><h3>Alchemy</h3><p>Forage local Mossport flora and fauna to brew herbal teas, topical salves, and advanced potions.</p></div>
-    <div class="wb-card"><h3>Astrology</h3><p>Nighttime classes in the Observatory featuring constellation tracking and mana-based telescope exercises.</p></div>
-    <div class="wb-card"><h3>Tarot &amp; Divination</h3><p>Daytime Observatory lessons teaching tarot readings to advise townsfolk on love, travel, and finance.</p></div>
+    <div class="wb-card"><h3>Alchemy</h3><p>Forage Mossport flora and fauna to brew herbal teas, topical salves, and advanced potions.</p></div>
+    <div class="wb-card"><h3>Astrology</h3><p>Nighttime Observatory sessions centered on constellation tracking and mana-based telescope exercises.</p></div>
+    <div class="wb-card"><h3>Tarot &amp; Divination</h3><p>Daytime Observatory classes teaching tarot readings to advise townsfolk on love, travel, and finance.</p></div>
     <div class="wb-card"><h3>Rituals &amp; Arcane Arts</h3><p>Higher-tier studies covering ritual circles and demons, unlocked after passing Semester 1 and 2 exams.</p></div>
   </div>
 </section>
 
 <section id="stardew-comparison">
   <h2>Witchbrook vs Stardew Valley: Key Differences</h2>
-  <p>Although Chucklefish originally published Stardew Valley, Witchbrook is developed in-house with Robotality around magic college academics rather than industrial crop farming.</p>
+  <p>Although Chucklefish originally published Stardew Valley, Witchbrook is developed in-house with Robotality around magic college academics and town life rather than industrial crop farming.</p>
   <div class="wb-table-wrap">
     <table>
       <thead>
         <tr><th>Feature</th><th>Witchbrook</th><th>Stardew Valley</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Core Fantasy</strong></td><td>Seaside magic college &amp; city slice-of-life in Mossport</td><td>Rural farming, livestock &amp; homesteading in Pelican Town</td></tr>
+        <tr><td><strong>Core Fantasy</strong></td><td>Seaside magic college &amp; town slice-of-life in Mossport</td><td>Rural farming, livestock &amp; homesteading in Pelican Town</td></tr>
         <tr><td><strong>Progression Loop</strong></td><td>Classes, College Merits, semester exams, witch errands</td><td>High-volume agriculture, artisan processing, mine combat</td></tr>
         <tr><td><strong>Home Base</strong></td><td>Shadbrook Cottage &amp; customizable greenhouse garden</td><td>Large multi-acre farm plot with barns and sheds</td></tr>
         <tr><td><strong>Travel</strong></td><td>Foot, town bus, moped, and licensed broomstick flight</td><td>Foot, horse, minecarts, warp totems, and boat</td></tr>
@@ -379,18 +430,18 @@ def build_hub(page: dict) -> str:
 </section>
 
 <section id="launch-plan">
-  <h2>What This Section Adds on Launch Day</h2>
-  <p>Once Witchbrook goes live on January 28, 2027, this hub will expand immediately with the final 2 covenmate profiles, complete gift preference tables, semester exam walkthroughs, broomstick license unlock steps, and live town shop hours—plus direct updates from the <a href="https://www.witchbrook.com/" rel="noopener noreferrer" target="_blank">official Witchbrook site</a>.</p>
+  <h2>Planned Post-Launch Updates</h2>
+  <p>After Witchbrook releases on {esc(DATA['release_date'])}, planned updates for this section cover the 11th covenmate profile once introduced, verified gift preference tables, semester exam walkthroughs, broomstick license unlock steps, and live town shop hours.</p>
 </section>
 
-{render_faq_block(DATA['hub_faqs'], 'Witchbrook Pre-Launch FAQ')}
+{render_faq_block(faqs, 'Witchbrook Pre-Launch FAQ')}
 
 <div id="heartopia_in_content_3" class="heartopia-ad-slot"></div>
 """
     return render_shell(
         page,
         main_html,
-        schemas=[faq_schema(SITE + route_for(""), DATA["hub_faqs"])],
+        schemas=[faq_schema(SITE + route_for(""), faqs)],
         extra_css=[HUB_CSS],
         include_ads=True,
     )
@@ -398,34 +449,36 @@ def build_hub(page: dict) -> str:
 
 def build_characters(page: dict) -> str:
     rows = []
-    for c in DATA["covenmates"]:
+    for idx, c in enumerate(COVENMATES):
         tag = (
             '<span class="wb-tag wb-tag-yes">Revealed</span>'
             if c["status"] == "revealed"
-            else '<span class="wb-tag wb-tag-tbd">Launch Reveal</span>'
+            else '<span class="wb-tag wb-tag-tbd">Coming Soon</span>'
         )
-        search_blob = f"{c['name']} {c['role']} {c['location']} {c['details']}".lower()
+        search_blob = f"{c['name']} {c['birthday']} {c['home']} {c['details']}".lower()
         rows.append(
-            f'<tr data-status="{esc(c["status"])}" data-search="{esc(search_blob)}">'
-            f"<td><strong>{esc(c['name'])}</strong></td>"
+            f'<tr data-order="{idx}" data-name="{esc(c["name"])}" data-season="{c["season_order"]}" data-status="{esc(c["status"])}" data-search="{esc(search_blob)}">'
+            f'<td><div class="wb-char-cell">'
+            f'<img class="wb-char-avatar" src="{esc(c["portrait"])}" width="48" height="48" alt="{esc(c["name"])} official character portrait" loading="lazy">'
+            f'<strong>{esc(c["name"])}</strong></div></td>'
             f"<td>{tag}</td>"
-            f"<td>{esc(c['role'])}</td>"
-            f"<td>{esc(c['location'])}</td>"
+            f"<td>{esc(c['birthday'])}</td>"
+            f"<td>{esc(c['home'])}</td>"
             f"<td>{esc(c['details'])}</td>"
             "</tr>"
         )
     faqs = [
         {
             "q": "How many romanceable characters are in Witchbrook?",
-            "a": "Chucklefish confirmed 11 romanceable student covenmates in total. Nine have been named ahead of launch, and the final two remain unrevealed until January 28, 2027.",
+            "a_html": f"Chucklefish lists {TOTAL_COVENMATES} romanceable covenmate slots on witchbrook.com. {REVEALED_COUNT} are officially introduced with portraits, birthdays, and addresses, while {UNREVEALED_COUNT} slot remains marked Coming soon.",
         },
         {
             "q": "Are romance options gender-locked in Witchbrook?",
-            "a": "No. You can pursue any of the 11 covenmates regardless of gender, or stay purely platonic friends without locking yourself out of main story progression.",
+            "a_html": "No. You can date any of the 11 covenmates regardless of gender, or stay platonic friends without blocking main story progression.",
         },
         {
             "q": "Can two co-op players date the same character?",
-            "a": "Yes. Official multiplayer previews confirm that friends in the same online co-op world can pursue covenmates independently, including competing for the same romance candidate.",
+            "a_html": 'Yes. Official multiplayer previews confirm that online co-op friends track relationships independently and can even pursue the same covenmate in a shared session. See the <a href="/witchbrook/co-op-multiplayer/">Co-Op &amp; Crossplay Guide</a>.',
         },
     ]
     main_html = f"""
@@ -435,35 +488,49 @@ def build_characters(page: dict) -> str:
 </nav>
 <p class="wb-meta-line">
   <span class="wb-pill">Pre-Launch Info</span>
-  <span>Heartopia.Life · Updated {esc(DATA['updated'])} · Subject to Jan 28, 2027 launch build</span>
+  <span>Heartopia.Life · Updated {esc(DATA['updated'])} · Data: {esc(DATA['data_version'])}</span>
 </p>
 <h1>{esc(page['h1'])}</h1>
 <div class="wb-answer-box">
-  <p><strong>Witchbrook has 11 romanceable covenmates</strong>—all fellow students at Witchbrook College—and <strong>9 have been officially named</strong>: Hana Satō, Eli Ivers, Cormac Fitzroy, Pip Marin, Evadne Gladwin, Leif Blomgren, Kiara Chandra, Vivi Barcenas, and Klaus Landry. Romance is completely optional and has no gender restrictions.</p>
-  <p>Exact gift favorite lists, heart thresholds, and hourly NPC schedules will be filled in immediately after the January 28, 2027 launch.</p>
+  <p><strong>Witchbrook has {TOTAL_COVENMATES} romanceable covenmate slots</strong>, and <strong>{REVEALED_COUNT} have been officially introduced</strong>: Hana Satō, Eli Ivers, Cormac Fitzroy, Pip Marin, Evadne Gladwin, Leif Blomgren, Kiara Chandra, Vivi Barcenas, Klaus Landry, and <strong>Ann Cotton</strong>. One final covenmate slot is still marked Coming soon. Romance is optional and unrestricted by gender.</p>
+  <p>Exact gift preference tables, heart thresholds, and hourly schedules are planned for post-launch updates once verified in the live {esc(DATA['release_short'])} build.</p>
 </div>
 
-<div class="wb-filter-bar filter-bar" role="region" aria-label="Filter Witchbrook romanceable characters">
+<div class="wb-filter-bar filter-bar" role="region" aria-label="Filter and sort Witchbrook romanceable characters">
   <div class="wb-filter-field">
-    <label for="wb-char-search">Search name, role, or Mossport location</label>
-    <input id="wb-char-search" type="search" placeholder="e.g. Hana, Calico, Forest, Harbour...">
+    <label for="wb-char-search">Search name, birthday, or address</label>
+    <input id="wb-char-search" type="search" placeholder="e.g. Sato, Ann Cotton, Winter, Adelard...">
   </div>
   <div class="wb-filter-field">
     <label for="wb-char-status">Reveal status</label>
     <select id="wb-char-status">
-      <option value="all">All 11 covenmate slots</option>
-      <option value="revealed">Revealed (9)</option>
-      <option value="unrevealed">Unrevealed until launch (2)</option>
+      <option value="all">All {TOTAL_COVENMATES} covenmate slots</option>
+      <option value="revealed">Revealed ({REVEALED_COUNT})</option>
+      <option value="unrevealed">Coming soon ({UNREVEALED_COUNT})</option>
+    </select>
+  </div>
+  <div class="wb-filter-field">
+    <label for="wb-char-sort">Sort order</label>
+    <select id="wb-char-sort">
+      <option value="default">Official roster order</option>
+      <option value="name-asc">Name (A–Z)</option>
+      <option value="birthday-asc">Birthday (Spring → Winter)</option>
+      <option value="status">Reveal status</option>
     </select>
   </div>
   <button id="wb-char-reset" type="button" class="wb-filter-reset">Clear filter</button>
 </div>
-<p id="wb-char-count" class="wb-filter-status">Showing 11 of 11 romanceable covenmate slots.</p>
+<p id="wb-char-count" class="wb-filter-status" role="status" aria-live="polite">Showing {TOTAL_COVENMATES} of {TOTAL_COVENMATES} romanceable covenmate slots.</p>
+<div id="wb-char-empty" class="wb-empty-state" hidden>
+  <span>No covenmates match your current search or filter.</span>
+  <button id="wb-char-empty-reset" type="button" class="wb-filter-reset">Show all {TOTAL_COVENMATES}</button>
+</div>
 
+<p class="wb-scroll-hint">Swipe table horizontally to view birthdays, home addresses, and profiles.</p>
 <div class="wb-table-wrap">
   <table>
     <thead>
-      <tr><th>Covenmate</th><th>Status</th><th>Role / Archetype</th><th>Known Hangout</th><th>Pre-Launch Profile</th></tr>
+      <tr><th>Covenmate</th><th>Status</th><th>Birthday</th><th>Home Address</th><th>Official Profile</th></tr>
     </thead>
     <tbody id="wb-char-tbody">{"".join(rows)}</tbody>
   </table>
@@ -477,33 +544,33 @@ def build_characters(page: dict) -> str:
 </nav>
 
 <figure class="wb-figure">
-  <img src="/assets/witchbrook/calico-romance.webp" width="1280" height="720" alt="Interior apartment above the Calico shop in Mossport with a heart reaction icon above a pink-haired covenmate" loading="eager">
-  <figcaption>Heart reaction during a private visit above Calico in Mossport (official Steam preview).</figcaption>
+  <img src="/assets/witchbrook/calico-romance.webp" width="1280" height="720" alt="Interior apartment above Calico in Mossport showing a heart reaction icon above a pink-haired classmate" loading="eager">
+  <figcaption>Heart reaction during a visit to Hana's apartment above Calico in Mossport.</figcaption>
 </figure>
 
 <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
 
 <section id="romance-mechanics">
   <h2>How Dating and Friendship Work in Mossport</h2>
-  <p>Every covenmate and townsfolk NPC follows an independent real-time routine that shifts with the time of day, weather, and season. Rather than standing in one fixed tile all week, students attend lectures, work part-time shifts, and wander around <a href="/witchbrook/mossport-map/">Mossport's districts</a>.</p>
+  <p>Every covenmate and resident follows a real-time routine that shifts with time of day, weather, and season across <a href="/witchbrook/mossport-map/">Mossport</a>.</p>
   <ul>
-    <li><strong>Track classmates on your map:</strong> In-game map markers (including character icons) help locate specific covenmates while they move through daily routines.</li>
-    <li><strong>No forced romance:</strong> Keeping relationships platonic unlocks full friendships without cutting off college graduation or core story events.</li>
-    <li><strong>Individual pacing:</strong> Each covenmate opens up along their own character storyline, progressing into deeper hangouts and sleepovers as trust grows.</li>
+    <li><strong>Track classmates on your map:</strong> In-game map icons help locate covenmates as they move between classes, shifts, and home addresses.</li>
+    <li><strong>No forced romance:</strong> Staying platonic unlocks full friendships without gating college graduation or core story events.</li>
+    <li><strong>Personal storylines:</strong> Each covenmate progresses on their own timeline into hangouts, sleepovers, and character-specific arcs.</li>
   </ul>
   <figure class="wb-figure">
     <img src="/assets/witchbrook/college-hallway.webp" width="1280" height="720" alt="Witchbrook College North Hallway with stained-glass windows and students chatting on benches" loading="lazy">
-    <figcaption>Daily student mingling along the stained-glass hallway inside Witchbrook College.</figcaption>
+    <figcaption>Students mingling along the stained-glass North Hallway inside Witchbrook College.</figcaption>
   </figure>
 </section>
 
 <section id="date-cards">
   <h2>Post Office Cards, Planning Dates &amp; Going Steady</h2>
-  <p>Witchbrook replaces generic bouquet gifting with a dedicated <strong>stationery card system</strong> detailed in Chucklefish's developer blogs on the <a href="https://www.witchbrook.com/" rel="noopener noreferrer" target="_blank">official Witchbrook website</a>:</p>
+  <p>Witchbrook uses a dedicated <strong>stationery card system</strong> to manage relationship milestones:</p>
   <ol>
-    <li><strong>Send cards for milestones:</strong> Use specialized cards to invite classmates out, confess romantic feelings, confirm "going steady" status, or end a relationship cleanly if you change direction.</li>
-    <li><strong>Customize your dates:</strong> Pick where to meet around Mossport—from seaside strolls at Parasol Sands to cozy town cafés—leading to tailored date outcomes that can go smoothly or turn delightfully awkward.</li>
-    <li><strong>Combine gifts with shared time:</strong> Daily conversation, thoughtful gifts, and attending events together build bond progress alongside formal date cards.</li>
+    <li><strong>Send cards for milestones:</strong> Send specialized cards to invite classmates on dates, confess romantic feelings, confirm "going steady" status, or break up cleanly if you change direction.</li>
+    <li><strong>Customize your dates:</strong> Pick venues around Mossport—from seaside strolls to cozy cafés—producing tailored date outcomes that can go smoothly or turn awkward.</li>
+    <li><strong>Combine gifts with shared time:</strong> Daily conversation, gifts, and seasonal events raise bond progress alongside formal date cards.</li>
   </ol>
 </section>
 
@@ -511,7 +578,7 @@ def build_characters(page: dict) -> str:
 
 <section id="coop-dating">
   <h2>Romance in 4-Player Online Co-Op</h2>
-  <p>If you enroll alongside friends in <a href="/witchbrook/co-op-multiplayer/">Witchbrook online co-op</a>, relationship tracking remains personal rather than locked to the host. Every player can court covenmates independently, and friends can even chase the same romance candidate for lighthearted rivalry while sharing Mossport.</p>
+  <p>In <a href="/witchbrook/co-op-multiplayer/">Witchbrook online co-op</a>, relationship progression stays personal rather than locked to the session host. Friends can court separate covenmates or pursue the same romance option inside a shared Mossport world.</p>
 </section>
 
 {render_faq_block(faqs, 'Characters & Romance FAQ')}
@@ -532,15 +599,15 @@ def build_coop(page: dict) -> str:
     faqs = [
         {
             "q": "Does Witchbrook have local couch co-op or split-screen on Switch or PC?",
-            "a": "No. Witchbrook does not support local split-screen or same-console couch co-op on any platform. Multiplayer is online-only for 1 to 4 players.",
+            "a_html": "No. Witchbrook supports 1–4 player online co-op only and does not include local same-screen split-screen or couch co-op on any platform.",
         },
         {
             "q": "Can Nintendo Switch 1 and Nintendo Switch 2 players play Witchbrook together?",
-            "a": "Yes. Chucklefish confirmed crossplay between Nintendo Switch and Nintendo Switch 2 from launch day, provided each player owns a copy and holds an active Nintendo Switch Online membership.",
+            "a_html": "Yes. Developer updates confirmed Day One crossplay between Nintendo Switch and Nintendo Switch 2, with each player needing their own console, game copy, and Nintendo Switch Online subscription.",
         },
         {
-            "q": "Do co-op friends share a single house in Witchbrook?",
-            "a": "No. Going online expands the land around Shadbrook Cottage along Yew Lane so each joining friend gets their own cozy cottage and garden to decorate.",
+            "q": "Is full crossplay between PC, PS5, Xbox, and Switch confirmed?",
+            "a_html": "Switch 1 to Switch 2 Day One crossplay is explicitly confirmed, while exact cross-vendor pairing rules (such as Steam with PS5 or Switch) have not yet been published in a full official crossplay FAQ. Avoid buying mismatched platforms solely for cross-vendor co-op until Chucklefish publishes the complete launch matrix.",
         },
     ]
     main_html = f"""
@@ -554,52 +621,57 @@ def build_coop(page: dict) -> str:
 </p>
 <h1>{esc(page['h1'])}</h1>
 <div class="wb-answer-box">
-  <p><strong>Yes, Witchbrook has 1–4 player online co-op from Day One—but NO local couch co-op or split-screen.</strong> Every friend playing together needs their own system and copy of the game. Crossplay is confirmed, including seamless Day One crossplay between Nintendo Switch and Nintendo Switch 2.</p>
+  <p><strong>Witchbrook supports 1–4 player online co-op on every launch platform, with NO local couch co-op or split-screen.</strong> Day One crossplay between <strong>Nintendo Switch and Nintendo Switch 2</strong> is confirmed, while full cross-vendor crossplay pairings (PC/PS5/Xbox/Switch) have not yet been itemized in an official launch FAQ.</p>
 </div>
 
+<p class="wb-scroll-hint">Swipe table horizontally to check subscription and crossplay status per platform.</p>
 <div class="wb-table-wrap">
   <table>
     <thead>
-      <tr><th>Platform</th><th>Launch Date</th><th>Price / Access</th><th>Online Co-Op</th><th>Couch Split-Screen</th><th>Crossplay</th></tr>
+      <tr><th>Platform</th><th>Price / Access</th><th>Online Co-Op &amp; Subscription</th><th>Couch Split-Screen</th><th>Crossplay Status</th></tr>
     </thead>
     <tbody>
-      <tr><td><strong>PC (Steam)</strong></td><td>Jan 28, 2027</td><td>$24.99</td><td><span class="wb-tag wb-tag-yes">1–4 Players</span></td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-yes">Supported</span></td></tr>
-      <tr><td><strong>Nintendo Switch 2</strong></td><td>Jan 28, 2027</td><td>$24.99</td><td><span class="wb-tag wb-tag-yes">1–4 Players (NSO)</span></td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-yes">Switch 1 &amp; Crossplay</span></td></tr>
-      <tr><td><strong>Nintendo Switch</strong></td><td>Jan 28, 2027</td><td>$24.99</td><td><span class="wb-tag wb-tag-yes">1–4 Players (NSO)</span></td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-yes">Switch 2 &amp; Crossplay</span></td></tr>
-      <tr><td><strong>Xbox Series X|S &amp; One</strong></td><td>Jan 28, 2027</td><td>$24.99 · Game Pass Day One</td><td><span class="wb-tag wb-tag-yes">1–4 Players</span></td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-yes">Supported</span></td></tr>
-      <tr><td><strong>PlayStation 5</strong></td><td>Jan 28, 2027</td><td>$24.99</td><td><span class="wb-tag wb-tag-yes">1–4 Players (PS Plus)</span></td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-yes">Supported</span></td></tr>
+      <tr><td><strong>PC (Steam)</strong></td><td>{esc(DATA['price_usd'])} (separate from PC Game Pass)</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · No extra sub</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-tbd">Cross-vendor matrix TBD</span></td></tr>
+      <tr><td><strong>PC (Xbox Game Pass)</strong></td><td>Day One on PC Game Pass / Ultimate</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · Game Pass active</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-tbd">Xbox ecosystem / cross-vendor TBD</span></td></tr>
+      <tr><td><strong>Nintendo Switch 2</strong></td><td>{esc(DATA['price_usd'])}</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · Requires NSO</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-yes">Switch 1 Confirmed (Day 1)</span></td></tr>
+      <tr><td><strong>Nintendo Switch</strong></td><td>{esc(DATA['price_usd'])}</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · Requires NSO</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-yes">Switch 2 Confirmed (Day 1)</span></td></tr>
+      <tr><td><strong>Xbox Series X|S &amp; One</strong></td><td>{esc(DATA['price_usd'])} · Day One Game Pass</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · Requires Xbox Game Pass Core/Standard/Ultimate</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-tbd">Cross-vendor matrix TBD</span></td></tr>
+      <tr><td><strong>PlayStation 5</strong></td><td>{esc(DATA['price_usd'])}</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · Requires PS Plus</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-tbd">Cross-vendor matrix TBD</span></td></tr>
     </tbody>
   </table>
 </div>
 
 <nav class="toc" aria-label="On this page">
-  <a href="#couch-coop">Couch Co-Op Verdict</a>
+  <a href="#couch-coop">Couch Co-Op &amp; Store Features</a>
   <a href="#switch-crossplay">Switch 1 &amp; Switch 2 Setup</a>
-  <a href="#yew-lane">What Is Shared vs Individual</a>
+  <a href="#yew-lane">Shared vs Individual Rules</a>
   <a href="#pc-specs">PC &amp; Steam Deck Specs</a>
   <a href="#faq">FAQ</a>
 </nav>
 
-<figure class="wb-figure">
-  <img src="/assets/witchbrook/coop-festival.webp" width="1280" height="720" alt="Online co-op players named Josh, Millie, and Ethan gathering at a Mossport market with stalls and the Dough Bros truck" loading="eager">
-  <figcaption>Online co-op players with visible nameplates exploring a seasonal Mossport market together.</figcaption>
+<figure class="wb-figure wb-figure-compact">
+  <img src="/assets/witchbrook/steam-coop-features.webp" width="396" height="263" alt="Official Witchbrook Steam store feature list showing Single-player, Online Co-op, Steam Cloud, Family Sharing, and Full Controller Support for Xbox and PlayStation controllers" loading="eager">
+  <figcaption>Official Steam store capability panel confirming Online Co-op and full Xbox/PlayStation controller support, with no Local Co-op or Split-Screen tag.</figcaption>
 </figure>
 
 <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
 
 <section id="couch-coop">
-  <h2>Why There Is No Local Couch Co-Op</h2>
-  <p>Witchbrook is built around an open, living coastal town where up to four players roam separate districts of <a href="/witchbrook/mossport-map/">Mossport</a> simultaneously—attending different classes, decorating their own cottages, or visiting NPCs on independent schedules. Because of that structure, same-screen split-screen and single-device couch co-op are not supported.</p>
-  <p>If two people want to play together in the same living room, plan for <strong>two consoles or PCs and two copies of Witchbrook</strong> (or use Xbox Game Pass on PC/Xbox to lower household entry cost).</p>
+  <h2>Local Couch Co-Op Verdict</h2>
+  <p>Witchbrook does not include same-screen split-screen or single-device local co-op on PC, Switch, Switch 2, PS5, or Xbox. Two people playing together in the same room need <strong>two separate devices and two copies of the game</strong> (or Game Pass access on supported PC/Xbox hardware) connected online.</p>
+  <figure class="wb-figure">
+    <img src="/assets/witchbrook/coop-festival.webp" width="1280" height="720" alt="Online co-op players including Josh, Millie, and Ethan gathering at a Mossport market with stalls and the Dough Bros truck" loading="lazy">
+    <figcaption>Online co-op players with visible nameplates exploring a seasonal Mossport market together.</figcaption>
+  </figure>
 </section>
 
 <section id="switch-crossplay">
-  <h2>Nintendo Switch &amp; Switch 2 Co-Op Requirements</h2>
-  <p>If one player upgrades to Nintendo Switch 2 while a friend stays on the original Nintendo Switch, both can still join the same Mossport session on January 28, 2027. Prepare three items before launch:</p>
+  <h2>Nintendo Switch &amp; Switch 2 Co-Op Checklist</h2>
+  <p>Nintendo Switch and Nintendo Switch 2 players can join the same online Mossport session from Day One. Exact invite menus are not yet shown pre-launch, but the required hardware and subscriptions are clear:</p>
   <ol>
     <li><strong>Separate consoles:</strong> Two Switch 1 units, two Switch 2 units, or one of each.</li>
-    <li><strong>Individual game copies:</strong> Each console needs its own digital ($24.99) or post-launch physical copy.</li>
-    <li><strong>Nintendo Switch Online:</strong> Active NSO subscriptions are required for online sessions on Nintendo hardware.</li>
+    <li><strong>Individual game copies:</strong> Each console requires its own {esc(DATA['price_usd'])} digital copy (or post-launch physical copy).</li>
+    <li><strong>Nintendo Switch Online:</strong> Active NSO memberships are required for online co-op on Nintendo hardware.</li>
   </ol>
 </section>
 
@@ -607,34 +679,34 @@ def build_coop(page: dict) -> str:
 
 <section id="yew-lane">
   <h2>What Co-Op Players Share vs Keep Separate</h2>
-  <p>Joining a friend's world transforms the neighborhood around <strong>Shadbrook Cottage along Yew Lane</strong>, opening extra cottages and gardens so every player has personal space while collaborating across campus.</p>
+  <p>Going online expands the neighborhood around <strong>Shadbrook Cottage along Yew Lane</strong> so visiting friends receive their own cottages and gardens while sharing Mossport.</p>
   <div class="wb-table-wrap">
     <table>
       <thead>
-        <tr><th>System</th><th>Shared or Individual?</th><th>How It Works in Co-Op</th></tr>
+        <tr><th>System</th><th>Shared or Individual?</th><th>Confirmed Pre-Launch Behavior</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Town &amp; Events</strong></td><td>Shared</td><td>Explore Mossport, attend seasonal festivals, and race brooms through parks together.</td></tr>
-        <tr><td><strong>Housing (Yew Lane)</strong></td><td>Individual cottages in a shared lane</td><td>The land along Yew Lane expands to give each visiting witch their own customizable cottage and garden.</td></tr>
-        <tr><td><strong>Witch Business</strong></td><td>Shared collaboration</td><td>Team up on magical deliveries and errands to grow your business together.</td></tr>
-        <tr><td><strong>Classes &amp; Study Bonuses</strong></td><td>Individual progress, co-op bonus</td><td>Sit together in lectures and study with friends to trigger the co-op study bonus shown in the Study Session notebook.</td></tr>
-        <tr><td><strong>Romance &amp; Covenmates</strong></td><td>Individual (can overlap)</td><td>Friends can pursue separate <a href="/witchbrook/characters-romance/">covenmates</a> or playfully compete for the same romance option.</td></tr>
+        <tr><td><strong>Town &amp; Events</strong></td><td>Shared</td><td>Explore <a href="/witchbrook/mossport-map/">Mossport</a>, attend seasonal festivals, and race brooms together.</td></tr>
+        <tr><td><strong>Housing (Yew Lane)</strong></td><td>Individual cottages in a shared lane</td><td>Land along Yew Lane expands to provide extra customizable cottages and gardens for co-op companions.</td></tr>
+        <tr><td><strong>Witch Business</strong></td><td>Shared collaboration</td><td>Team up on magical deliveries and errands together.</td></tr>
+        <tr><td><strong>Classes &amp; Study Bonuses</strong></td><td>Individual progress + co-op bonus</td><td>Attend classes together and trigger the "Study with a friend" bonus shown in the Study Session notebook.</td></tr>
+        <tr><td><strong>Romance &amp; Covenmates</strong></td><td>Individual (can overlap)</td><td>Friends can pursue separate <a href="/witchbrook/characters-romance/">covenmates</a> or pursue the same romance option independently.</td></tr>
       </tbody>
     </table>
   </div>
   <figure class="wb-figure">
-    <img src="/assets/witchbrook/lecture-hall-coop.webp" width="1280" height="720" alt="Online players Jess, Milo, and Nora seated together inside the Witchbrook College lecture theatre" loading="lazy">
-    <figcaption>Multiple co-op students attending a lecture together inside Witchbrook College.</figcaption>
-  </figure>
-  <figure class="wb-figure">
     <img src="/assets/witchbrook/study-session-ui.webp" width="1280" height="720" alt="Witchbrook Study Session UI showing New Knowledge, Merits Earned, and the Study with a friend bonus slot" loading="lazy">
-    <figcaption>The in-game Study Session notebook highlights a dedicated bonus for studying with a friend.</figcaption>
+    <figcaption>In-game Study Session notebook displaying the dedicated bonus slot for studying with a friend.</figcaption>
   </figure>
 </section>
 
 <section id="pc-specs">
-  <h2>PC Requirements &amp; Steam Deck Notes</h2>
-  <p>According to the <a href="https://store.steampowered.com/app/1846700/Witchbrook/" rel="noopener noreferrer" target="_blank">official Steam store page</a>, Witchbrook requires <strong>Windows 10+ (64-bit)</strong>, a quad-core CPU, <strong>8 GB RAM</strong>, a DirectX 11 GPU with at least <strong>4 GB VRAM</strong>, and <strong>2 GB free storage</strong>. Native Mac and Linux ports are not planned, though the developers note the game runs well through Proton on Steam Deck.</p>
+  <h2>PC Requirements &amp; Steam Deck Status</h2>
+  <p>On the <a href="https://store.steampowered.com/app/1846700/Witchbrook/" rel="noopener noreferrer" target="_blank">official Steam store page</a>, Witchbrook lists <strong>Windows 10+ (64-bit)</strong>, a quad-core CPU, <strong>8 GB RAM</strong>, a DirectX 11 GPU with at least <strong>4 GB VRAM</strong>, and <strong>2 GB available storage</strong> as minimum requirements. Native Mac and Linux builds are not planned; the developers stated the game runs well through Proton on Steam Deck, though official Valve Steam Deck Verification status is still pending.</p>
+  <figure class="wb-figure wb-figure-compact">
+    <img src="/assets/witchbrook/steam-pc-specs.webp" width="780" height="191" alt="Official Witchbrook Steam system requirements panel listing Windows 10 64-bit, Quad-core CPU, 8 GB RAM, 4 GB VRAM DX11 GPU, and 2 GB storage" loading="lazy">
+    <figcaption>Steam store PC system requirements panel for Witchbrook (AppID 1846700).</figcaption>
+  </figure>
 </section>
 
 {render_faq_block(faqs, 'Co-Op & Crossplay FAQ')}
@@ -655,23 +727,23 @@ def build_map(page: dict) -> str:
         "<tr>"
         f"<td><strong>{esc(a['area'])}</strong></td>"
         f"<td>{esc(a['zone'])}</td>"
-        f"<td>{esc(a['key_spots'])}</td>"
+        f"<td>{esc(a['official_markers'])}</td>"
         f"<td>{esc(a['activities'])}</td>"
         "</tr>"
-        for a in DATA["mossport_areas"]
+        for a in AREA_GROUPS
     )
     faqs = [
         {
-            "q": "Where can I view the official Witchbrook interactive map?",
-            "a": "Chucklefish hosts an illustrated clickable preview of Mossport at witchbrook.com/map-of-mossport/, showing playable areas from Witchbrook College in the north down to Mossport Harbour in the south.",
+            "q": "Where can I open the official interactive Map of Mossport?",
+            "a_html": 'Chucklefish hosts the official clickable preview at <a href="https://www.witchbrook.com/map-of-mossport/" rel="noopener noreferrer" target="_blank">witchbrook.com/map-of-mossport/</a>, featuring 15 interactive place markers from Witchbrook College in the north down to Corallina Bay and the southern coast.',
         },
         {
             "q": "Are all illustrated areas on the Map of Mossport playable?",
-            "a": "Yes. Chucklefish confirmed that all colored illustrated districts on the official Mossport map are playable locations, though certain outer areas unlock as your academic rank rises.",
+            "a_html": "Yes. The official Map of Mossport page states that every colored illustrated area on the map is playable, while deeper woodland areas open as your academic rank increases.",
         },
         {
-            "q": "How do you fast-travel or move across Mossport?",
-            "a": "You can explore on foot, ride the local town bus network, zip through streets on a moped, and fly on a broomstick once you earn your broom license.",
+            "q": "What travel methods are confirmed for getting around Mossport?",
+            "a_html": "Official previews confirm four ways to traverse Mossport: walking on foot, riding the local town bus, driving a moped, and flying a broomstick after earning a broom license.",
         },
     ]
     main_html = f"""
@@ -681,39 +753,40 @@ def build_map(page: dict) -> str:
 </nav>
 <p class="wb-meta-line">
   <span class="wb-pill">Pre-Launch Info</span>
-  <span>Heartopia.Life · Updated {esc(DATA['updated'])} · Subject to Jan 28, 2027 launch build</span>
+  <span>Heartopia.Life · Updated {esc(DATA['updated'])} · {AREA_COUNT} grouped areas / {MAP_MARKERS_COUNT} official markers</span>
 </p>
 <h1>{esc(page['h1'])}</h1>
 <div class="wb-answer-box">
-  <p><strong>Mossport runs north to south from Witchbrook College to the Harbour</strong>, and every colored district on the <a href="https://www.witchbrook.com/map-of-mossport/" rel="noopener noreferrer" target="_blank">Official Map of Mossport</a> is playable.</p>
+  <p><strong>Every colored area on the <a href="https://www.witchbrook.com/map-of-mossport/" rel="noopener noreferrer" target="_blank">Official Map of Mossport</a> is playable</strong>, spanning north to south from Witchbrook College to the southern beaches and harbour.</p>
 </div>
 
 <figure class="wb-figure">
-  <img src="/assets/witchbrook/shadhollow-trails.webp" width="1280" height="720" alt="Wooden bridge over a stream with autumn foliage, waterfall, and a Mossport trail map sign in Shadhollow Forest" loading="eager">
-  <figcaption>Shadhollow Forest bridge and roadside Mossport trail map board (official Steam preview).</figcaption>
+  <img src="/assets/witchbrook/mossport-map-overview.webp" width="1200" height="864" alt="Official illustrated Map of Mossport showing Witchbrook College and lakes at top, green Shadhollow woodland to the west, central town streets, and Parasol Sands beach and docks at the south" loading="eager">
+  <figcaption>Official illustrated Map of Mossport overview (witchbrook.com): Witchbrook College sits in the north, Shadhollow Forest and farm plots lie west, downtown streets run through the center, and Parasol Sands and the docks line the south coast.</figcaption>
 </figure>
 
 <nav class="toc" aria-label="On this page">
-  <a href="#districts">All Confirmed Districts</a>
-  <a href="#college-rooms">Witchbrook College Rooms</a>
-  <a href="#travel-modes">Broomstick, Moped &amp; Bus Travel</a>
+  <a href="#districts">{AREA_COUNT} Area Groups</a>
+  <a href="#college-rooms">College Rooms</a>
+  <a href="#travel-modes">Travel Modes</a>
   <a href="#faq">FAQ</a>
 </nav>
 
 <section id="districts">
-  <h2>Mossport Districts: North to South Directory</h2>
-  <p>Mossport blends a lively coastal town with forested outskirts and seaside beaches. While exact shop opening hours and collectible coordinates arrive at launch, all nine major regions below are confirmed across the official map and developer updates.</p>
+  <h2>Mossport Map Directory ({AREA_COUNT} Grouped Areas &amp; {MAP_MARKERS_COUNT} Official Markers)</h2>
+  <p>Chucklefish does not split Mossport into rigid numbered administrative districts; instead, the official interactive map highlights <strong>{MAP_MARKERS_COUNT} named places</strong>. For quick pre-launch reference, the table below organizes all {MAP_MARKERS_COUNT} official markers and nearby landmarks into <strong>{AREA_COUNT} north-to-south area groups</strong>.</p>
+  <p class="wb-scroll-hint">Swipe table horizontally to read official map markers and activities.</p>
   <div class="wb-table-wrap">
     <table>
       <thead>
-        <tr><th>District</th><th>Map Zone</th><th>Confirmed Landmarks</th><th>Key Activities</th></tr>
+        <tr><th>Area Group</th><th>Map Orientation</th><th>Official Markers &amp; Landmarks</th><th>Confirmed Activities</th></tr>
       </thead>
       <tbody>{area_rows}</tbody>
     </table>
   </div>
   <figure class="wb-figure">
-    <img src="/assets/witchbrook/coastal-cove.webp" width="1280" height="720" alt="A witch casting magic along a spiral sandy coastal cove surrounded by rocky cliffs near Parasol Sands" loading="lazy">
-    <figcaption>Exploring a tidal cove along Mossport's southern coastline.</figcaption>
+    <img src="/assets/witchbrook/parasol-sands-beach.webp" width="1280" height="720" alt="A wooden painter's deck with easels and deck chairs overlooking the golden beach at Parasol Sands in southern Mossport" loading="lazy">
+    <figcaption>The painter's deck overlooking the beach at Parasol Sands along Mossport's south coast (official witchbrook.com preview).</figcaption>
   </figure>
 </section>
 
@@ -721,37 +794,37 @@ def build_map(page: dict) -> str:
 
 <section id="college-rooms">
   <h2>Inside Witchbrook College Campus</h2>
-  <p>Sitting at the northern crest of Mossport, <strong>Witchbrook College</strong> houses both day and night courses plus campus hangouts for <a href="/witchbrook/characters-romance/">covenmates</a>:</p>
+  <p>Positioned at the northern crest of the map, <strong>Witchbrook College</strong> contains five official campus locations and serves as a daily gathering spot for <a href="/witchbrook/characters-romance/">covenmates</a>:</p>
   <ul>
-    <li><strong>Lecture Theatre:</strong> Main tiered hall where solo and <a href="/witchbrook/co-op-multiplayer/">co-op</a> students attend core college lessons.</li>
-    <li><strong>Alchemy Laboratory:</strong> Practical workstations for teas, salves, and potion demonstrations.</li>
-    <li><strong>Astronomy Tower / Observatory:</strong> Hosts daytime Tarot &amp; Divination classes and nighttime Astrology star reading.</li>
-    <li><strong>Arcane Arts Classroom &amp; Ritual Space:</strong> Advanced magic and ritual studies unlocked after Semester 1 and 2 exams.</li>
-    <li><strong>North Hallway &amp; Study Lounge:</strong> Stained-glass corridors and cozy library seating where studying consumes less spirit.</li>
+    <li><strong>Lecture Theatre:</strong> Main tiered hall where solo and <a href="/witchbrook/co-op-multiplayer/">co-op</a> students attend core college classes.</li>
+    <li><strong>Alchemy Laboratory:</strong> Practical workstations for brewing teas, salves, and potions.</li>
+    <li><strong>Astronomy Tower / Observatory:</strong> Hosts daytime Tarot &amp; Divination lessons and nighttime Astrology star reading.</li>
+    <li><strong>Arcane Arts Classroom:</strong> Advanced ritual and arcane magic studies unlocked after passing Semester 1 and 2 exams.</li>
+    <li><strong>North Hallway &amp; Study Lounge:</strong> Stained-glass corridors and library seating where studying consumes less spirit.</li>
   </ul>
 </section>
 
 <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
 
 <section id="travel-modes">
-  <h2>Getting Around Mossport: Travel Methods</h2>
-  <p>Because Mossport spans campus hills, downtown streets, forests, and beaches, unlocking faster transit cuts commute time between classes and errands.</p>
+  <h2>Confirmed Mossport Travel Methods</h2>
+  <p>Official trailers and developer blogs confirm four ways to move between campus, downtown shops, forests, and beaches. Exact unlock timings for the bus and moped have not yet been detailed pre-launch.</p>
   <div class="wb-table-wrap">
     <table>
       <thead>
-        <tr><th>Travel Mode</th><th>Availability</th><th>Best Use</th></tr>
+        <tr><th>Travel Mode</th><th>Confirmed Requirement</th><th>Role Around Mossport</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>On Foot</strong></td><td>Day 1</td><td>Indoor campus navigation, foraging Shadhollow Forest paths, and window-shopping on High Street.</td></tr>
-        <tr><td><strong>Town Bus</strong></td><td>Early game</td><td>Direct loops linking main town stops without draining personal resources.</td></tr>
-        <tr><td><strong>Moped</strong></td><td>Early to mid game</td><td>Fast street travel for witch business deliveries across Mossport roads.</td></tr>
-        <tr><td><strong>Broomstick</strong></td><td>Requires broom license</td><td>High-speed flight across town and friendly broom races in online co-op.</td></tr>
+        <tr><td><strong>On Foot</strong></td><td>Default movement</td><td>Campus interiors, foraging woodland paths, and browsing Market Row shops.</td></tr>
+        <tr><td><strong>Town Bus</strong></td><td>Local Mossport transit</td><td>Public bus routes running along central town streets.</td></tr>
+        <tr><td><strong>Moped</strong></td><td>Confirmed road vehicle</td><td>Fast street travel for witch business errands across paved roads.</td></tr>
+        <tr><td><strong>Broomstick</strong></td><td>Requires broom license</td><td>High-speed flight across Mossport and broom races in online co-op.</td></tr>
       </tbody>
     </table>
   </div>
   <figure class="wb-figure">
-    <img src="/assets/witchbrook/college-bridge.webp" width="1280" height="720" alt="Witch riding a broomstick across the arched stone bridge leading to Witchbrook College gates" loading="lazy">
-    <figcaption>Broomstick flight across the Witchbrook College entrance bridge once your license is earned.</figcaption>
+    <img src="/assets/witchbrook/mossport-street-transit.webp" width="1280" height="720" alt="Busy Mossport town street showing a local bus, a student riding a moped, pedestrians, and cafe tables" loading="lazy">
+    <figcaption>Local Mossport bus and moped rider on a central town street (official witchbrook.com preview).</figcaption>
   </figure>
 </section>
 
@@ -769,14 +842,11 @@ def build_map(page: dict) -> str:
 
 
 def build_about(page: dict) -> str:
+    # 02 §5.1: plain trust pages omit breadcrumbs / related blocks and never load ads.
     main_html = f"""
-<nav class="wb-breadcrumb" aria-label="Breadcrumb">
-  <a href="/witchbrook/">Witchbrook</a><span class="sep">&rsaquo;</span>
-  <span>About</span>
-</nav>
 <p class="wb-meta-line">
   <span class="wb-pill wb-pill-emerald">Unofficial Fan Section</span>
-  <span>Heartopia.Life · Updated {esc(DATA['updated'])}</span>
+  <span>Heartopia.Life · Updated {esc(DATA['updated'])} · <a href="/witchbrook/">Back to Witchbrook Hub</a></span>
 </p>
 <h1>{esc(page['h1'])}</h1>
 <div class="wb-answer-box">
@@ -784,16 +854,16 @@ def build_about(page: dict) -> str:
 </div>
 <section>
   <h2>Editorial Scope and Verification</h2>
-  <p>Before Witchbrook releases on January 28, 2027, every fact published in this section—release dates, platform availability, pricing, PC minimum specifications, revealed covenmate profiles, Mossport districts, and online co-op rules—comes directly from official Chucklefish announcements, developer blogs, the Steam store listing (AppID 1846700), and verified multi-source previews.</p>
-  <p>We separate confirmed pre-launch facts from post-launch details. Gift tables, heart thresholds, exact shop schedules, and semester exam solutions will only be published after the live launch build is verified.</p>
+  <p>Ahead of Witchbrook's {esc(DATA['release_date'])} release, facts in this section—release dates, platforms, pricing, Steam minimum specs, the {REVEALED_COUNT} officially revealed covenmates, the {MAP_MARKERS_COUNT} official Map of Mossport markers, and online co-op rules—come from official Chucklefish announcements, witchbrook.com, Steam (AppID 1846700), and verified multi-source reports.</p>
+  <p>We keep confirmed pre-launch facts separate from unverified post-launch details. Gift tables, heart thresholds, live shop schedules, and exam solutions will only be published after verification in the live release build.</p>
 </section>
 <section>
   <h2>Current Coverage</h2>
   <ul>
     <li><a href="/witchbrook/">Witchbrook Guide &amp; Wiki Hub</a> — launch schedule, pricing, classes, and Stardew Valley comparison.</li>
-    <li><a href="/witchbrook/characters-romance/">Characters &amp; Romance Database</a> — searchable roster of all 11 covenmate slots and card-based dating rules.</li>
-    <li><a href="/witchbrook/co-op-multiplayer/">Co-Op &amp; Crossplay Guide</a> — 1–4 player online co-op, no local split-screen confirmation, and Switch 1/Switch 2 crossplay.</li>
-    <li><a href="/witchbrook/mossport-map/">Mossport Map &amp; Travel Guide</a> — north-to-south district breakdown and travel unlocks.</li>
+    <li><a href="/witchbrook/characters-romance/">Characters &amp; Romance Database</a> — searchable roster of {TOTAL_COVENMATES} covenmate slots ({REVEALED_COUNT} revealed) with portraits, birthdays, and addresses.</li>
+    <li><a href="/witchbrook/co-op-multiplayer/">Co-Op &amp; Crossplay Guide</a> — 1–4 player online co-op, no local split-screen confirmation, Switch 1/2 crossplay, and Steam specs.</li>
+    <li><a href="/witchbrook/mossport-map/">Mossport Map &amp; Travel Guide</a> — illustrated official map overview, {AREA_COUNT} grouped areas, and confirmed travel modes.</li>
   </ul>
 </section>
 <section>
@@ -804,7 +874,7 @@ def build_about(page: dict) -> str:
     return render_shell(
         page,
         main_html,
-        schemas=[breadcrumb_schema(page)],
+        schemas=[],
         include_ads=False,
     )
 
@@ -812,24 +882,20 @@ def build_about(page: dict) -> str:
 def build_contact(page: dict) -> str:
     email = DATA["contact_email"]
     main_html = f"""
-<nav class="wb-breadcrumb" aria-label="Breadcrumb">
-  <a href="/witchbrook/">Witchbrook</a><span class="sep">&rsaquo;</span>
-  <span>Contact</span>
-</nav>
 <p class="wb-meta-line">
   <span class="wb-pill wb-pill-emerald">Editorial Contact</span>
-  <span>Heartopia.Life · Updated {esc(DATA['updated'])}</span>
+  <span>Heartopia.Life · Updated {esc(DATA['updated'])} · <a href="/witchbrook/">Back to Witchbrook Hub</a></span>
 </p>
 <h1>{esc(page['h1'])}</h1>
 <div class="wb-answer-box">
-  <p>Email <a href="mailto:{esc(email)}"><strong>{esc(email)}</strong></a> for Witchbrook guide corrections, newly revealed covenmate details, broken links, or layout issues on Heartopia.Life.</p>
+  <p>Email <a href="mailto:{esc(email)}"><strong>{esc(email)}</strong></a> for Witchbrook guide corrections, newly introduced covenmate details, broken links, or layout issues on Heartopia.Life.</p>
 </div>
 <section>
   <h2>What You Can Report</h2>
   <ul>
-    <li><strong>Factual updates:</strong> Release-date changes, new regional pricing, Steam Deck verification updates, or newly announced covenmates.</li>
-    <li><strong>Post-launch guide requests:</strong> Specific quests, exam puzzles, gift preferences, or co-op bugs you want documented after January 28, 2027.</li>
-    <li><strong>Website bugs:</strong> Broken tables, mobile display problems, or search filter issues anywhere under <code>/witchbrook/</code>.</li>
+    <li><strong>Factual updates:</strong> Release-date changes, the 11th covenmate reveal, confirmed cross-vendor crossplay details, or Steam Deck verification updates.</li>
+    <li><strong>Post-launch guide requests:</strong> Specific quests, exam puzzles, gift preferences, or co-op bugs to cover after {esc(DATA['release_date'])}.</li>
+    <li><strong>Website bugs:</strong> Broken tables, mobile display problems, or search/sort filter issues anywhere under <code>/witchbrook/</code>.</li>
   </ul>
 </section>
 <section>
@@ -840,7 +906,7 @@ def build_contact(page: dict) -> str:
     return render_shell(
         page,
         main_html,
-        schemas=[breadcrumb_schema(page)],
+        schemas=[],
         include_ads=False,
     )
 
@@ -850,7 +916,7 @@ def update_root_more_games() -> None:
         '<!-- WITCHBROOK CARD -->'
         '<a href="/witchbrook/" class="flex items-center gap-4 rounded-xl bg-white p-4 mt-4" style="max-width:560px">'
         '<img src="/assets/witchbrook/thumb-characters.webp" alt="Witchbrook apartment above Calico in Mossport" width="120" height="68" loading="lazy" style="width:120px;height:68px;object-fit:cover;border-radius:8px">'
-        '<span><strong>Witchbrook</strong><br>Jan 28, 2027 launch, 11 romance options, online co-op &amp; Mossport map</span>'
+        f'<span><strong>Witchbrook</strong><br>{esc(DATA["release_short"])} launch, {REVEALED_COUNT} revealed romance options, online co-op &amp; Mossport map</span>'
         '</a>'
         '<!-- END WITCHBROOK CARD -->'
     )
@@ -859,14 +925,14 @@ def update_root_more_games() -> None:
     nl = "\r\n" if "\r\n" in raw else "\n"
     text = raw.replace("\r\n", "\n")
     text = re.sub(r"<!-- WITCHBROOK CARD -->.*?<!-- END WITCHBROOK CARD -->", "", text, flags=re.S)
-    assert 'id="more-games"' in text, "Missing #more-games section on root index.html"
-    text = re.sub(
-        r'(<section id="more-games"[\s\S]*?)(</section>)',
-        lambda m: m.group(1) + card + m.group(2),
-        text,
-        count=1,
-    )
-    path.write_text(text.replace("\n", nl), encoding="utf-8", newline="")
+    marker = "<!-- END LOFTIA RECOMMENDATION -->"
+    if marker in text:
+        new_text, count = re.subn(r"(</section>)(<!-- END LOFTIA RECOMMENDATION -->)", card + r"\1\2", text, count=1)
+    else:
+        new_text, count = re.subn(r'(<section id="more-games"[\s\S]*?)(</section>)', lambda m: m.group(1) + card + m.group(2), text, count=1)
+    if count != 1:
+        raise RuntimeError(f"Expected 1 More games injection on root index.html, got {count}")
+    path.write_text(new_text.replace("\n", nl), encoding="utf-8", newline="")
 
 
 def update_sitemap() -> None:
@@ -876,16 +942,19 @@ def update_sitemap() -> None:
     text = raw.replace("\r\n", "\n")
     for p in DATA["pages"]:
         url = SITE + route_for(p["slug"])
-        if f"<loc>{url}</loc>" not in text:
-            priority = "0.8" if p["slug"] == "" else ("0.5" if p.get("plain") else "0.7")
-            entry = (
-                "    <url>\n"
-                f"        <loc>{url}</loc>\n"
-                f"        <lastmod>{p['updated']}</lastmod>\n"
-                "        <changefreq>weekly</changefreq>\n"
-                f"        <priority>{priority}</priority>\n"
-                "    </url>\n"
-            )
+        priority = "0.8" if p["slug"] == "" else ("0.5" if p.get("plain") else "0.7")
+        entry = (
+            "    <url>\n"
+            f"        <loc>{url}</loc>\n"
+            f"        <lastmod>{p['updated']}</lastmod>\n"
+            "        <changefreq>weekly</changefreq>\n"
+            f"        <priority>{priority}</priority>\n"
+            "    </url>\n"
+        )
+        block_re = re.compile(rf"[ \t]*<url>\s*<loc>{re.escape(url)}</loc>[\s\S]*?</url>\s*", re.M)
+        if block_re.search(text):
+            text = block_re.sub(entry, text, count=1)
+        else:
             text = text.replace("</urlset>", entry + "</urlset>")
     ET.fromstring(text)
     path.write_text(text.replace("\n", nl), encoding="utf-8", newline="")
@@ -908,7 +977,11 @@ def main() -> None:
         target.write_text(out_html, encoding="utf-8", newline="\n")
     update_root_more_games()
     update_sitemap()
-    print(f"Built {len(DATA['pages'])} Witchbrook pages and updated More games + sitemap.")
+    print(
+        f"Built {len(DATA['pages'])} Witchbrook pages "
+        f"({REVEALED_COUNT}/{TOTAL_COVENMATES} covenmates, {AREA_COUNT} area groups/{MAP_MARKERS_COUNT} markers) "
+        "and synced More games + sitemap."
+    )
 
 
 if __name__ == "__main__":

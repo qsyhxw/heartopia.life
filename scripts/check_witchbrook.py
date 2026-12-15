@@ -1,4 +1,4 @@
-"""Validate the Witchbrook section structure, links, theme isolation, and ad boundaries."""
+"""Strict validator for Witchbrook section facts, formats, media, schemas, navigation, and ad boundaries."""
 from __future__ import annotations
 
 import json
@@ -12,88 +12,155 @@ DATA = json.loads((ROOT / "data/witchbrook-pages.json").read_text(encoding="utf-
 SITE = "https://heartopia.life"
 
 
+def fail(msg: str) -> None:
+    raise RuntimeError(f"Witchbrook check FAILED: {msg}")
+
+
+def require(cond: bool, msg: str) -> None:
+    if not cond:
+        fail(msg)
+
+
 def main() -> None:
-    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-    ET.fromstring(sitemap)
+    sitemap_raw = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    sm_root = ET.fromstring(sitemap_raw)
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    sm_entries: dict[str, list[str]] = {}
+    for url_el in sm_root.findall("s:url", ns):
+        loc = (url_el.findtext("s:loc", "", ns) or "").strip()
+        lastmod = (url_el.findtext("s:lastmod", "", ns) or "").strip()
+        sm_entries.setdefault(loc, []).append(lastmod)
+
+    covenmates = DATA["covenmates"]
+    revealed_count = sum(1 for c in covenmates if c["status"] == "revealed")
+    area_count = len(DATA["mossport_areas"])
 
     for page in DATA["pages"]:
         slug = page["slug"]
         rel = f"witchbrook/{slug}/index.html" if slug else "witchbrook/index.html"
         file_path = ROOT / rel
-        assert file_path.exists(), f"Missing {rel}"
+        require(file_path.exists(), f"Missing {rel}")
         raw = file_path.read_text(encoding="utf-8")
         soup = BeautifulSoup(raw, "html.parser")
 
-        # Brand return & no host domain in header subtitle
+        # 1. Brand return & no host domain in header
         brand = soup.select_one("header a.wb-brand")
-        assert brand and brand.get("href") == "/witchbrook/", f"{rel}: header brand must point to /witchbrook/"
-        assert "heartopia" not in brand.get_text(" ", strip=True).lower(), f"{rel}: host domain in header brand"
+        require(bool(brand and brand.get("href") == "/witchbrook/"), f"{rel}: header brand must point to /witchbrook/")
+        require("heartopia" not in brand.get_text(" ", strip=True).lower(), f"{rel}: host domain in header brand")
 
-        # Theme isolation: must load /assets/witchbrook/theme.css and no other game's CSS
+        # 2. Theme isolation
         css_hrefs = [link.get("href", "").split("?")[0] for link in soup.select('link[rel="stylesheet"]')]
-        assert "/assets/witchbrook/theme.css" in css_hrefs, f"{rel}: missing Witchbrook theme.css"
+        require("/assets/witchbrook/theme.css" in css_hrefs, f"{rel}: missing Witchbrook theme.css")
         for href in css_hrefs:
             if href.startswith("/assets/"):
                 parts = href.split("/")
                 if len(parts) >= 4 and parts[2] not in ("witchbrook", "css", "js"):
-                    raise AssertionError(f"{rel}: foreign game CSS {href}")
+                    fail(f"{rel}: foreign game CSS {href}")
 
-        # Canonical & H1
+        # 3. Canonical, H1, sitemap uniqueness & lastmod sync
         route = f"/witchbrook/{slug}/" if slug else "/witchbrook/"
+        full_url = SITE + route
         canonical = soup.select_one('link[rel="canonical"]')
-        assert canonical and canonical.get("href") == SITE + route, f"{rel}: bad canonical"
-        assert f"<loc>{SITE + route}</loc>" in sitemap, f"{rel}: missing in sitemap.xml"
+        require(bool(canonical and canonical.get("href") == full_url), f"{rel}: bad canonical")
+        require(full_url in sm_entries and len(sm_entries[full_url]) == 1, f"{rel}: sitemap must contain {full_url} exactly once")
+        require(sm_entries[full_url][0] == page["updated"], f"{rel}: sitemap lastmod {sm_entries[full_url][0]} != {page['updated']}")
         h1s = soup.select("h1")
-        assert len(h1s) == 1 and "witchbrook" in h1s[0].get_text().lower(), f"{rel}: bad H1"
+        require(len(h1s) == 1 and "witchbrook" in h1s[0].get_text().lower(), f"{rel}: bad H1")
 
-        # Trust pages must have ZERO Nitro ads; regular pages must inherit Nitro + 3 containers
+        # 4. Exact script allowlist & ad boundaries
+        exec_scripts = [
+            s for s in soup.select("script")
+            if (s.get("type") or "").lower() != "application/ld+json"
+        ]
         if page.get("plain"):
-            assert "ads-2368.js" not in raw and "createAd(" not in raw, f"{rel}: trust page must not load ads"
-            assert "heartopia_in_content" not in raw, f"{rel}: trust page must not have ad slots"
+            require("ads-2368.js" not in raw and "createAd(" not in raw, f"{rel}: trust page must not load ads")
+            require("heartopia_in_content" not in raw, f"{rel}: trust page must not have ad slots")
+            require(len(exec_scripts) == 3, f"{rel}: trust page must have exactly 3 analytics scripts, got {len(exec_scripts)}")
+            require(soup.select_one(".wb-breadcrumb") is None, f"{rel}: plain trust page must not render breadcrumbs")
         else:
-            assert "ads-2368.js" in raw and "createAd('heartopia_anchor'" in raw, f"{rel}: missing NitroPay integration"
+            require("ads-2368.js" in raw and "createAd('heartopia_anchor'" in raw, f"{rel}: missing NitroPay integration")
+            require(len(re.findall(r"window\['nitroAds'\]\.createAd\(", raw)) == 6, f"{rel}: expected 6 createAd calls")
             for slot in ("heartopia_in_content", "heartopia_in_content_2", "heartopia_in_content_3"):
-                assert f'id="{slot}"' in raw, f"{rel}: missing ad slot {slot}"
-            assert soup.select_one("body[data-format]"), f"{rel}: missing data-format"
+                require(f'id="{slot}"' in raw, f"{rel}: missing ad slot {slot}")
+            require(bool(soup.select_one("body[data-format]")), f"{rel}: missing data-format")
 
-        # JSON-LD validity & FAQ parity
-        faq_nodes = soup.select("#faq details summary")
+        # 5. JSON-LD FAQ parity (question + answer text + order) & BreadcrumbList check
+        faq_details = soup.select("#faq details")
         ld_scripts = [json.loads(s.string) for s in soup.select('script[type="application/ld+json"]') if s.string]
         faq_schemas = [s for s in ld_scripts if s.get("@type") == "FAQPage"]
-        if faq_nodes:
-            assert len(faq_schemas) == 1, f"{rel}: visible FAQ missing FAQPage schema"
-            schema_qs = [q["name"] for q in faq_schemas[0]["mainEntity"]]
-            visible_qs = [n.get_text(" ", strip=True) for n in faq_nodes]
-            assert schema_qs == visible_qs, f"{rel}: FAQ schema mismatch with visible questions"
+        if faq_details:
+            require(len(faq_schemas) == 1, f"{rel}: visible FAQ missing FAQPage schema")
+            s_pairs = [(q["name"], q["acceptedAnswer"]["text"]) for q in faq_schemas[0]["mainEntity"]]
+            v_pairs = [
+                (
+                    d.select_one("summary").get_text("", strip=True),
+                    re.sub(r"\s+", " ", d.select_one("p").get_text("", strip=False)).strip(),
+                )
+                for d in faq_details
+            ]
+            require(s_pairs == v_pairs, f"{rel}: FAQ schema Q/A mismatch with visible DOM")
 
-        # Footer privacy anchor & More games link
+        bc_schemas = [s for s in ld_scripts if s.get("@type") == "BreadcrumbList"]
+        if slug and not page.get("plain"):
+            require(len(bc_schemas) == 1 and bool(soup.select_one(".wb-breadcrumb")), f"{rel}: inner guide missing BreadcrumbList")
+            items = bc_schemas[0]["itemListElement"]
+            require(items[0]["item"] == f"{SITE}/witchbrook/" and items[-1]["item"] == full_url, f"{rel}: bad BreadcrumbList URLs")
+
+        # 6. Footer & privacy anchor
         footer = soup.select_one("footer.site-footer")
-        assert footer, f"{rel}: missing site-footer"
+        require(bool(footer), f"{rel}: missing site-footer")
         f_hrefs = [a.get("href") for a in footer.select("a")]
-        assert "/witchbrook/about/" in f_hrefs, f"{rel}: footer missing /witchbrook/about/"
-        assert "/witchbrook/contact/" in f_hrefs, f"{rel}: footer missing /witchbrook/contact/"
-        assert "/privacy/#witchbrook" in f_hrefs, f"{rel}: footer missing /privacy/#witchbrook"
-        assert "/#more-games" in f_hrefs, f"{rel}: footer missing /#more-games"
+        for req_href in ("/witchbrook/about/", "/witchbrook/contact/", "/privacy/#witchbrook", "/#more-games"):
+            require(req_href in f_hrefs, f"{rel}: footer missing {req_href}")
 
-        # Images exist locally
+        # 7. Images exist locally, non-empty unique descriptive alts
+        alts = []
         for img in soup.select("main img"):
             src = img.get("src", "")
-            assert src.startswith("/assets/witchbrook/"), f"{rel}: unexpected img src {src}"
-            assert (ROOT / src.lstrip("/")).exists(), f"{rel}: missing image file {src}"
-            assert img.get("alt") is not None and img.get("width") and img.get("height"), f"{rel}: img missing alt/width/height"
+            require(src.startswith("/assets/witchbrook/"), f"{rel}: unexpected img src {src}")
+            require((ROOT / src.lstrip("/")).exists(), f"{rel}: missing image file {src}")
+            alt = (img.get("alt") or "").strip()
+            require(bool(alt) and bool(img.get("width")) and bool(img.get("height")), f"{rel}: img missing alt/width/height")
+            alts.append(alt.lower())
+        require(len(alts) == len(set(alts)), f"{rel}: duplicate alt text detected")
 
-    # Root More games card check
+        # 8. Page-specific fact & format assertions (B01-B06)
+        if slug == "characters-romance":
+            rows = soup.select("#wb-char-tbody tr")
+            require(len(rows) == len(covenmates), f"{rel}: table rows {len(rows)} != {len(covenmates)}")
+            avatars = soup.select("#wb-char-tbody img.wb-char-avatar")
+            require(len(avatars) == len(covenmates), f"{rel}: every covenmate row must have a portrait icon")
+            require("Ann Cotton" in raw, f"{rel}: missing 10th revealed covenmate Ann Cotton")
+            require(f"Revealed ({revealed_count})" in raw, f"{rel}: filter revealed count mismatch")
+        elif slug == "co-op-multiplayer":
+            require("/assets/witchbrook/steam-coop-features.webp" in raw, f"{rel}: missing F7 Steam store feature screenshot")
+            require("/assets/witchbrook/steam-pc-specs.webp" in raw, f"{rel}: missing F7 Steam PC specs screenshot")
+            require("Switch 1 Confirmed (Day 1)" in raw and "Cross-vendor matrix TBD" in raw, f"{rel}: crossplay matrix must distinguish confirmed vs TBD")
+        elif slug == "mossport-map":
+            require("/assets/witchbrook/mossport-map-overview.webp" in raw, f"{rel}: missing official Mossport map image")
+            rows = soup.select("#districts tbody tr")
+            require(len(rows) == area_count, f"{rel}: district rows {len(rows)} != {area_count}")
+            require("all 11 confirmed" not in raw.lower() and "all 9 confirmed districts" not in raw.lower(), f"{rel}: ambiguous district count wording")
+        elif slug == "":
+            require("all 11 confirmed" not in raw.lower(), f"{rel}: hub still contains conflicting 11-area claim")
+            require(f"{revealed_count} of {len(covenmates)}" in raw, f"{rel}: hub revealed count mismatch")
+
+    # 9. Root More games card (entire card internal only)
     root_home = BeautifulSoup((ROOT / "index.html").read_text(encoding="utf-8"), "html.parser")
     more = root_home.select_one("#more-games")
-    assert more, "Root index.html missing #more-games"
+    require(bool(more), "Root index.html missing #more-games")
     wb_cards = [a for a in more.select("a") if a.get("href") == "/witchbrook/"]
-    assert len(wb_cards) == 1, "Root #more-games must have exactly one /witchbrook/ card"
+    require(len(wb_cards) == 1, "Root #more-games must have exactly one /witchbrook/ card")
+    require(not wb_cards[0].get("target"), "Root #more-games card must not open in new tab")
 
-    # Privacy section anchor check
+    # 10. Privacy section anchor
     privacy_html = (ROOT / "privacy/index.html").read_text(encoding="utf-8")
-    assert 'id="witchbrook"' in privacy_html, "privacy/index.html missing id=\"witchbrook\" section"
+    require('id="witchbrook"' in privacy_html, 'privacy/index.html missing id="witchbrook" section')
 
-    print(f"PASS Witchbrook section ({len(DATA['pages'])} pages, theme isolation, ads, FAQ, More games, privacy anchor)")
+    print(
+        f"PASS Witchbrook strict check ({len(DATA['pages'])} pages, {revealed_count}/{len(covenmates)} covenmates + portraits, "
+        f"{area_count} area groups, F7 store screenshots, FAQ Q/A parity, ad & script allowlist)"
+    )
 
 
 if __name__ == "__main__":
