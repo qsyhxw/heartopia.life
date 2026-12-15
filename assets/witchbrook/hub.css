@@ -1,0 +1,194 @@
+/* Witchbrook hub homepage layout (F9 pre-launch) */
+.wb-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 8px 24px rgba(31, 66, 61, 0.08);
+  margin-bottom: 22px;
+}
+.wb-hero-copy h1 { margin-bottom: 10px; }
+.wb-hero-lead {
+  font-size: 16.5px;
+  color: var(--muted);
+  margin: 0 0 14px;
+  line-height: 1.55;
+}
+.wb-glance-table {
+  width: 100%;
+  min-width: 0 !important;
+  border-collapse: collapse;
+  margin: 12px 0 14px;
+  font-size: 14px !important;
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.wb-glance-table th,
+.wb-glance-table td {
+  padding: 6px 10px !important;
+  border-bottom: 1px solid #e2d5be !important;
+  text-align: left;
+}
+.wb-glance-table th {
+  width: 92px;
+  color: var(--emerald);
+  font-weight: 700;
+  background: #ebe0ca;
+}
+.wb-glance-table tr:last-child th,
+.wb-glance-table tr:last-child td { border-bottom: 0 !important; }
+.wb-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.wb-hero-media {
+  margin: 0;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--emerald-dark);
+}
+.wb-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(56vh, 380px);
+  object-fit: cover;
+}
+
+/* Task cards grid (6 entries above/near first fold) */
+.wb-section-kicker {
+  margin: 0 0 12px !important;
+  border: 0 !important;
+  padding: 0 !important;
+  font-size: 20px !important;
+}
+.wb-task-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 26px;
+}
+.wb-task-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.wb-task-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--indigo);
+  box-shadow: 0 6px 18px rgba(31, 66, 61, 0.1);
+}
+.wb-task-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+.wb-task-card-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wb-task-card strong {
+  color: var(--emerald);
+  font-size: 16px;
+  line-height: 1.3;
+}
+.wb-task-card span {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+/* Data preview band */
+.wb-preview-band {
+  background: linear-gradient(180deg, #f5ecdc 0%, #faf4e8 100%);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin: 22px 0;
+}
+.wb-preview-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.wb-preview-header h2 {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  font-size: 22px;
+}
+.wb-roster-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.wb-roster-pill {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 14px;
+}
+.wb-roster-pill strong { color: var(--emerald); }
+.wb-roster-pill small { color: var(--muted); margin-left: 4px; }
+
+.wb-updates-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
+}
+.wb-updates-list li {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: baseline;
+}
+.wb-update-date {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gold);
+  min-width: 88px;
+}
+
+@media (max-width: 900px) {
+  .wb-hero { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
+  .wb-task-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .wb-hero { padding: 14px; }
+  .wb-hero-media img { max-height: 220px; }
+  .wb-task-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .wb-task-card-body { padding: 9px 10px 11px; }
+  .wb-task-card strong { font-size: 14.5px; }
+  .wb-task-card span { font-size: 12.5px; }
+}
