@@ -4,6 +4,13 @@ import {inventory} from './integration-signature.mjs';
 const data = JSON.parse(fs.readFileSync('data/petit-planet-pages.json', 'utf8'));
 const regularRef = inventory(fs.readFileSync('witchbrook/co-op-multiplayer/index.html', 'utf8'));
 const plainRef = inventory(fs.readFileSync('witchbrook/about/index.html', 'utf8'));
+if (!fs.existsSync('assets/fonts/mplus-rounded-800-latin.woff2') || !fs.existsSync('assets/fonts/MPlusRounded-OFL.txt')) {
+  throw new Error('Missing hosted OFL display font or license under assets/fonts/');
+}
+const themeCssText = fs.readFileSync('assets/petit-planet/theme.css', 'utf8');
+if (!themeCssText.includes('/assets/fonts/mplus-rounded-800-latin.woff2')) {
+  throw new Error('theme.css missing hosted @font-face declaration');
+}
 
 for (const page of data.pages) {
   const route = page.slug ? `/petit-planet/${page.slug}/` : '/petit-planet/';
@@ -22,7 +29,14 @@ for (const page of data.pages) {
 
   // Theme consistency check
   if (!html.includes('/assets/petit-planet/theme.css')) throw new Error(`Missing theme.css: ${file}`);
+  if (!html.includes('petit-planet-theme')) throw new Error(`Missing petit-planet-theme body class: ${file}`);
+  if (/\/assets\/petit-planet\/(home|style)\.css/.test(html)) throw new Error(`Legacy Petit Planet CSS leaked into ${file}`);
   if (/\/assets\/(loftia|dreadmoor|witchbrook)\//.test(html)) throw new Error(`Foreign game CSS/asset leaked into ${file}`);
+  if (/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(html)) throw new Error(`Disallowed emoji/symbol icon found in ${file}`);
+  if (page.slug === '') {
+    if (!html.includes('hub-live-preview')) throw new Error('Hub missing first-screen live data preview');
+    if ((html.match(/class="task-card"/g) || []).length < 6) throw new Error('Hub missing >=6 task cards');
+  }
 
   // Integration check: plain trust pages must have zero Nitro ads; regular pages match regularRef (plus optional reviewed local script)
   const inv = inventory(html);

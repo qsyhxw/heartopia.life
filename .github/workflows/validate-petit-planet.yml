@@ -7,6 +7,7 @@ on:
     paths:
       - 'petit-planet/**'
       - 'assets/petit-planet/**'
+      - 'assets/fonts/**'
       - 'data/petit-planet-pages.json'
       - 'scripts/build_petit_planet.py'
       - 'scripts/build-petit-planet.mjs'
@@ -24,6 +25,7 @@ on:
     paths:
       - 'petit-planet/**'
       - 'assets/petit-planet/**'
+      - 'assets/fonts/**'
       - 'data/petit-planet-pages.json'
       - 'scripts/build_petit_planet.py'
       - 'scripts/build-petit-planet.mjs'

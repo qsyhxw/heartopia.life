@@ -1,120 +1,182 @@
-/* Petit Planet Hub Homepage layout (08 F9) - extends theme.css */
-body.petit-home main {
+/* Petit Planet F9 Hub Homepage Styles (loaded only on /petit-planet/)
+ * First-screen goal: expose status + H1 + real live data preview + top task cards
+ * above the desktop 1440x900 fold, and cleanly within two screens on mobile 390.
+ */
+body.petit-planet-hub main {
   max-width: 1180px;
-  padding-top: 24px;
+  padding-top: 20px;
 }
 
-/* First viewport: Identity + Status + Actions + Key Art */
+/* Compact Cosmic Hero Band: Left Identity & CTAs | Right Art + Live Data Preview */
 .hub-hero {
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: 30px;
-  align-items: center;
-  padding: 10px 0 22px;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 22px;
+  align-items: stretch;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #ffffff 0%, #f4f9fd 60%, #fdf8e7 100%);
+  border: 1px solid var(--pp-sky-line);
+  border-radius: 20px;
+  box-shadow: 0 6px 22px rgba(20, 33, 77, 0.06);
+  margin-bottom: 20px;
 }
-.hub-eyebrow {
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #7c5c20;
-  margin: 0 0 10px;
+.hub-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-.hub-hero h1 {
-  font-size: clamp(34px, 4.4vw, 52px);
-  margin: 0 0 12px;
-}
-.hub-status-row {
+.hub-status-line {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 10px;
-  margin: 0 0 14px;
-}
-.hub-pill {
-  display: inline-block;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 0 10px;
   font-size: 12.5px;
   font-weight: 700;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: #ece9db;
-  color: #25395e;
-  border: 1px solid #d9d5c5;
+  color: #465772;
 }
-.hub-pill.live {
-  background: #e3f0e5;
-  color: #1f5c31;
-  border-color: #c2dec7;
+.hub-live-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--pp-leaf-pale);
+  border: 1px solid #b5ddc9;
+  color: #165e41;
+  font-size: 12px;
+  font-weight: 800;
+}
+.hub-unofficial-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--pp-gold-pale);
+  border: 1px solid #ead193;
+  color: #7c4f0a;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.hub-hero h1 {
+  font-size: clamp(30px, 3.6vw, 44px);
+  margin: 0 0 10px;
+  line-height: 1.08;
 }
 .hub-intro {
-  font-size: 16.5px;
-  color: #3a475d;
+  font-size: 15.5px;
+  line-height: 1.56;
+  color: #3d362c;
+  margin: 0 0 16px;
   max-width: 52ch;
-  margin: 0 0 18px;
 }
 .hub-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
+  gap: 10px;
 }
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 10px 20px;
-  border-radius: 999px;
-  background: #293d69;
-  color: #fff;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 14.5px;
+
+/* Right Column: Live Hero Visual + First-Screen Data Preview Card */
+.hub-spotlight {
+  display: flex;
+  flex-direction: column;
+  background: var(--pp-surface);
+  border: 1px solid var(--pp-sky-line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(20, 33, 77, 0.06);
 }
-.btn-primary:hover { background: #1d2d52; color: #fff; }
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: #fffdf7;
-  color: #293d69;
-  border: 1px solid #c9c4b2;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 14.5px;
-}
-.btn-secondary:hover { background: #f2efe2; color: #22355c; }
 .hub-art {
   margin: 0;
-  background: #fff;
-  padding: 10px;
-  border-radius: 16px;
-  border: 1px solid #e1ddd0;
-  box-shadow: 0 8px 24px rgba(35, 51, 78, 0.08);
+  background: #14214d;
+  line-height: 0;
 }
 .hub-art img {
   width: 100%;
   height: auto;
-  max-height: 360px;
+  aspect-ratio: 16 / 9;
+  max-height: 176px;
   object-fit: cover;
-  border-radius: 10px;
   border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.hub-live-preview {
+  padding: 12px 15px 13px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  background: #fcfdff;
+  border-top: 1px solid #dce8f2;
+}
+.hub-preview-col-label {
+  display: block;
+  font: 800 11px/1.2 var(--pp-font-body);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--pp-sky);
+  margin-bottom: 6px;
+}
+.hub-mini-codes {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.hub-mini-code-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.hub-mini-code-row:hover .code-pill { border-color: var(--pp-sky); }
+.hub-mini-code-row .code-pill {
+  font-size: 12px;
+  padding: 2px 7px;
+}
+.hub-mini-avatars {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.hub-mini-avatar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 3px;
+  border-radius: 999px;
+  background: var(--pp-gold-pale);
+  border: 1px solid #ebd49a;
+  text-decoration: none;
+  color: var(--pp-navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+.hub-mini-avatar-link:hover { border-color: var(--pp-gold); }
+.hub-mini-avatar-link img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
 
-/* 8 Task Entry Cards (F9) */
+/* Task Cards Grid (First-screen visible on desktop 1440x900) */
 .hub-section {
-  padding: 26px 0 12px;
+  padding: 8px 0 12px;
 }
 .hub-section-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: 6px 16px;
+  margin-bottom: 12px;
 }
-.hub-section-head h2 { margin: 0; }
-.hub-section-head p { margin: 0; color: #5b6472; font-size: 14.5px; }
+.hub-section-head h2 { margin: 0; font-size: clamp(21px, 2.3vw, 26px); }
+.hub-section-head p { margin: 0; color: var(--muted); font-size: 14px; }
 
 .task-cards {
   display: grid;
@@ -125,70 +187,73 @@ body.petit-home main {
   display: flex;
   flex-direction: column;
   text-decoration: none;
-  background: #fffdf7;
-  border: 1px solid #dfdacc;
-  border-radius: 14px;
+  background: var(--pp-surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
   overflow: hidden;
-  color: #22355c;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  color: var(--pp-navy);
+  box-shadow: 0 2px 10px rgba(20, 33, 77, 0.04);
+  transition: border-color 0.15s ease, transform 0.14s ease, box-shadow 0.14s ease;
 }
 .task-card:hover {
-  border-color: #9e6718;
+  border-color: var(--pp-sky);
   transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(20, 33, 77, 0.09);
 }
 .task-card-thumb {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  max-height: 158px;
+  max-height: 148px;
   object-fit: cover;
   display: block;
-  border-bottom: 1px solid #e7e3d6;
-  background: #1d293e;
+  border-bottom: 1px solid #ece7d9;
+  background: #17233f;
 }
 .task-card-body {
-  padding: 14px 15px 16px;
+  padding: 12px 14px 14px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 .task-card-kicker {
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 10.5px;
+  font-weight: 800;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: #8f5c11;
-  margin-bottom: 5px;
+  color: var(--pp-sky);
+  margin-bottom: 4px;
 }
 .task-card h3 {
-  margin: 0 0 6px;
-  font-size: 16.5px;
-  line-height: 1.28;
-  color: #22355c;
+  margin: 0 0 5px;
+  font-size: 16px;
+  line-height: 1.26;
+  color: var(--pp-navy);
 }
 .task-card p {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.48;
-  color: #555f70;
+  font-size: 13px;
+  line-height: 1.46;
+  color: var(--muted);
 }
 
-/* Live Data Preview Block (Codes + Season of Snowfall) */
+/* Full Data Preview Band (Codes + Season of Snowfall) */
 .preview-band {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 20px;
-  margin: 26px 0 12px;
+  gap: 18px;
+  margin: 22px 0 12px;
 }
 .preview-panel {
-  background: #fffdf7;
-  border: 1px solid #dfdacc;
-  border-radius: 16px;
+  background: var(--pp-surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
   padding: 20px 22px;
+  box-shadow: 0 2px 10px rgba(20, 33, 77, 0.04);
 }
 .preview-panel.accent {
-  background: #eef2e7;
-  border-color: #cfd8c2;
+  background: var(--pp-sky-pale);
+  border-color: var(--pp-sky-line);
 }
 .preview-panel h2 {
   margin: 0 0 8px;
@@ -205,30 +270,32 @@ body.petit-home main {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 9px 0;
-  border-bottom: 1px solid #e7e4d9;
+  padding: 8px 0;
+  border-bottom: 1px solid #ece7d9;
   font-size: 14px;
 }
 .preview-codes li:last-child { border-bottom: 0; }
+
 .neighbor-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 9px;
   margin: 14px 0 16px;
 }
 .neighbor-mini {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #fffdf8;
-  border: 1px solid #d5dccc;
+  background: var(--pp-surface);
+  border: 1px solid var(--pp-sky-line);
   border-radius: 999px;
   padding: 4px 12px 4px 4px;
   text-decoration: none;
-  color: #22355c;
+  color: var(--pp-navy);
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 700;
 }
+.neighbor-mini:hover { border-color: var(--pp-sky); }
 .neighbor-mini img {
   width: 34px;
   height: 34px;
@@ -242,83 +309,75 @@ body.petit-home main {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 .dir-card {
-  background: #fffdf7;
-  border: 1px solid #dfdacc;
-  border-radius: 14px;
+  background: var(--pp-surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
   padding: 18px 20px;
 }
-.dir-card h3 { margin: 0 0 8px; font-size: 18px; }
-.dir-card p { font-size: 14px; color: #5b6472; margin-bottom: 12px; }
+.dir-card h3 { margin: 0 0 6px; font-size: 17.5px; }
+.dir-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 10px; }
 .dir-card ul { list-style: none; padding: 0; margin: 0; }
-.dir-card li { padding: 6px 0; border-top: 1px solid #ece9dd; font-size: 14.5px; }
+.dir-card li { padding: 6px 0; border-top: 1px solid #eee9dc; font-size: 14px; }
 .dir-card li:first-child { border-top: 0; }
 
-/* Updates + Beta Note */
+/* Updates list */
 .updates-list {
   list-style: none;
   padding: 0;
-  margin: 12px 0 0;
+  margin: 10px 0 0;
 }
 .updates-list li {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 14px;
+  gap: 6px 14px;
   padding: 10px 0;
-  border-bottom: 1px solid #e3dfd2;
+  border-bottom: 1px solid var(--line);
   font-size: 14.5px;
 }
 .updates-date {
-  font-weight: 700;
-  color: #7c5c20;
+  font-weight: 800;
+  color: var(--pp-gold);
   min-width: 96px;
 }
 
-@media (max-width: 1020px) {
+@media (max-width: 1040px) {
+  .hub-hero { grid-template-columns: 1fr; padding: 18px; }
   .task-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .preview-band, .dir-grid { grid-template-columns: 1fr; }
 }
-.hub-quick-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-.hub-quick-strip a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: #fffdf7;
-  border: 1px solid #d5d0be;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  color: #25395e;
-}
-.hub-quick-strip a:hover { border-color: #9e6718; background: #f3efe1; }
-@media (max-width: 760px) {
-  body.petit-home main { padding-top: 12px; }
-  .hub-hero { grid-template-columns: 1fr; gap: 10px; padding: 0 0 6px; }
-  .hub-eyebrow { margin-bottom: 6px; font-size: 10.5px; }
-  .hub-hero h1 { font-size: 28px; margin-bottom: 6px; }
-  .hub-status-row { gap: 6px; margin-bottom: 8px; }
-  .hub-pill { font-size: 11.5px; padding: 3px 9px; }
-  .hub-intro { font-size: 13.5px; line-height: 1.48; margin-bottom: 10px; }
-  .hub-actions { gap: 8px; }
-  .btn-primary, .btn-secondary { min-height: 40px; padding: 8px 14px; font-size: 13px; }
-  .hub-quick-strip { gap: 6px; margin-top: 8px; }
-  .hub-quick-strip a { min-height: 32px; padding: 4px 10px; font-size: 12px; }
-  .hub-art { padding: 4px; }
-  .hub-art img { max-height: 135px; }
-  .hub-section { padding: 10px 0 8px; }
-  .hub-section-head { margin-bottom: 10px; }
+
+@media (max-width: 600px) {
+  body.petit-planet-hub main { padding-top: 10px; }
+  .hub-hero {
+    padding: 12px;
+    gap: 10px;
+    border-radius: 16px;
+    margin-bottom: 10px;
+  }
+  .hub-status-line { font-size: 11px; gap: 4px 6px; margin-bottom: 6px; }
+  .hub-hero h1 { font-size: 25px; margin-bottom: 5px; }
+  .hub-intro { font-size: 13px; line-height: 1.44; margin-bottom: 9px; }
+  .hub-actions { gap: 7px; }
+  .btn-primary, .btn-secondary {
+    min-height: 38px;
+    padding: 7px 13px;
+    font-size: 12.5px;
+  }
+  .hub-art img { max-height: 124px; }
+  .hub-live-preview {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 9px 11px;
+  }
+  .hub-section { padding: 4px 0 10px; }
+  .hub-section-head { margin-bottom: 8px; }
   .task-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .task-card-thumb { max-height: 104px; }
-  .task-card-body { padding: 10px 11px 12px; }
-  .task-card h3 { font-size: 14.5px; }
-  .task-card p { font-size: 12.5px; }
+  .task-card-thumb { max-height: 98px; }
+  .task-card-body { padding: 9px 10px 11px; }
+  .task-card h3 { font-size: 14px; }
+  .task-card p { font-size: 12px; line-height: 1.4; }
+  .preview-panel { padding: 16px; }
 }

@@ -102,11 +102,19 @@ def render_nav(current_slug: str) -> str:
 def render_header(current_slug: str) -> str:
     nav = render_nav(current_slug)
     cur_brand = ' aria-current="page"' if current_slug == "" else ""
+    planet_svg = (
+        '<svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">'
+        '<circle cx="16" cy="16" r="8.5" fill="#f6cf54"/>'
+        '<ellipse cx="16" cy="16.5" rx="13.5" ry="4.4" transform="rotate(-20 16 16.5)" stroke="#7dd3fc" stroke-width="2.2"/>'
+        '<circle cx="13.2" cy="13.5" r="2" fill="#fff7d6"/>'
+        '<circle cx="24.5" cy="8" r="1.4" fill="#fef08a"/>'
+        '</svg>'
+    )
     return (
         '<header class="pp-header">'
         '<div class="pp-header-inner">'
         f'<a class="brand" href="/petit-planet/"{cur_brand}>'
-        '<span class="planet-mark" aria-hidden="true">✦</span>'
+        f'<span class="planet-mark" aria-hidden="true">{planet_svg}</span>'
         f'<span>Petit Planet<small>{esc(DATA["subtitle"])}</small></span>'
         "</a>"
         f'<nav class="pp-nav" aria-label="Petit Planet">{nav}</nav>'
@@ -268,35 +276,50 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
     ]
     faq_html, _ = render_faq(faqs, f"{SITE}/petit-planet/")
 
+    hero_codes = "".join(
+        f'<a class="hub-mini-code-row" href="/petit-planet/codes/">'
+        f'<span class="code-pill">{esc(c["code"])}</span>'
+        f'<span>{esc(c["reward"])}</span></a>'
+        for c in CODES[:2]
+    )
+    hero_seasonal = "".join(
+        f'<a class="hub-mini-avatar-link" href="/petit-planet/neighbors/">'
+        f'<img src="{esc(n["avatar"])}" width="24" height="24" alt="{esc(n["name"])}">'
+        f'<span>{esc(n["name"])}</span></a>'
+        for n in SEASONAL_NEIGHBORS
+    )
+
     main_html = f"""
     <section class="hub-hero">
-      <div>
-        <p class="hub-eyebrow">Heartopia.Life · Updated {esc(DATA['updated'])} · Version 1.0</p>
+      <div class="hub-hero-copy">
+        <p class="hub-status-line">
+          <span class="hub-live-badge">Live Now · Dec 4, 2026</span>
+          <span>Free-to-Play · PC / iOS / Android · Switch 2 (2027) · Updated {esc(DATA['updated'])}</span>
+          <span class="hub-unofficial-tag">Unofficial</span>
+        </p>
         <h1>Petit Planet Guide &amp; Wiki</h1>
-        <div class="hub-status-row">
-          <span class="hub-pill live">Live Now · Launched Dec 4, 2026</span>
-          <span class="hub-pill">Free-to-Play</span>
-          <span class="hub-pill">PC · iOS · Android</span>
-          <span class="hub-pill">Switch 2 in 2027</span>
-        </div>
-        <p class="hub-intro">Actionable Version 1.0 guides for HoYoverse's cosmic life simulator: copy all {CODES_COUNT} active codes, look up every Neighbor's loved gifts, check official Starsea Call rates, and plan your planet layout.</p>
+        <p class="hub-intro">Actionable Version 1.0 guides for HoYoverse's cosmic life sim: copy all {CODES_COUNT} active codes, search all {NEIGHBORS_COUNT} Neighbors and loved gifts, check official Starsea Call rates, and plan your planet.</p>
         <div class="hub-actions">
           <a class="btn-primary" href="/petit-planet/codes/">Copy {CODES_COUNT} Active Codes →</a>
           <a class="btn-secondary" href="/petit-planet/neighbors/">All {NEIGHBORS_COUNT} Neighbors</a>
-          <a class="btn-secondary" href="/petit-planet/monetization/">Gacha &amp; Costs</a>
-        </div>
-        <div class="hub-quick-strip" aria-label="Quick guide shortcuts">
-          <a href="/petit-planet/hexia-vs-taffeh/">Hexia vs Taffeh</a>
-          <a href="/petit-planet/beginner-guide/">Beginner &amp; Reset</a>
-          <a href="/petit-planet/dough-farming/">Dough Farming</a>
-          <a href="/petit-planet/multiplayer/">Multiplayer</a>
-          <a href="/petit-planet/platforms/">Specs &amp; Switch 2</a>
-          <a href="/petit-planet/flower-breeding/">Flower Breeding</a>
+          <a class="btn-secondary" href="/petit-planet/monetization/">Gacha Rates</a>
         </div>
       </div>
-      <figure class="hub-art">
-        <img src="/assets/petit-planet/planet.webp" width="{w_hero}" height="{h_hero}" alt="Petit Planet player crossing a wooden garden bridge beside a home and flowering trees" fetchpriority="high">
-      </figure>
+      <div class="hub-spotlight">
+        <figure class="hub-art">
+          <img src="/assets/petit-planet/planet.webp" width="{w_hero}" height="{h_hero}" alt="Petit Planet player crossing a wooden garden bridge beside a home and flowering trees" fetchpriority="high">
+        </figure>
+        <div class="hub-live-preview" aria-label="Live Version 1.0 data preview">
+          <div>
+            <span class="hub-preview-col-label">Top Active Codes ({CODES_COUNT} Live)</span>
+            <div class="hub-mini-codes">{hero_codes}</div>
+          </div>
+          <div>
+            <span class="hub-preview-col-label">Season of Snowfall (Until Feb 22)</span>
+            <div class="hub-mini-avatars">{hero_seasonal}</div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="hub-section">
@@ -1242,7 +1265,7 @@ def render_page(page: dict) -> str:
     for js_path in extra_js:
         tail_scripts += f'\n<script defer src="{js_path}"></script>'
 
-    body_cls = ' class="petit-home"' if is_hub else ""
+    body_cls = ' class="petit-planet-theme petit-planet-hub"' if is_hub else ' class="petit-planet-theme petit-planet-guide"'
     header_html = render_header(slug)
     footer_html = render_footer()
 
