@@ -64,8 +64,9 @@
       "name": "Petit Planet 官方公告/活动/概率 (HoYoverse CMS chan 1280)",
       "type": "hoyoverse_cms",
       "url": "https://sg-public-api-static.hoyoverse.com/content_v2_user/app/907f8382b1f64f32/getContentList?iChanId=1280&iPage=1&iPageSize=20&sLangKey=en-us",
+      "max_pages": 3,
       "url_template": "https://planet.hoyoverse.com/en-us/home?detail={id}",
-      "note": "官方公告频道，含版本更新、Season 活动、Travel Pass、Starsea Call 概率与补偿兑换码线索。",
+      "note": "官方公告频道（最多翻 3 页覆盖全部归档），含版本更新、Season 活动、Travel Pass、Starsea Call 概率、已发公告修订与补偿兑换码线索。",
       "affected": [
         "/petit-planet/ (Petit Planet 专区首页)",
         "/petit-planet/monetization/ (Starsea Call 概率与 Travel Pass)",
@@ -79,6 +80,7 @@
       "name": "Petit Planet 官方预告片/视频 (HoYoverse CMS chan 1279)",
       "type": "hoyoverse_cms",
       "url": "https://sg-public-api-static.hoyoverse.com/content_v2_user/app/907f8382b1f64f32/getContentList?iChanId=1279&iPage=1&iPageSize=15&sLangKey=en-us",
+      "max_pages": 2,
       "url_template": "https://planet.hoyoverse.com/en-us/home?detail={id}",
       "note": "官方宣传与版本预告片频道，常首发新赛季、新角色或新平台定档画面。",
       "affected": [
@@ -89,12 +91,12 @@
     },
     {
       "id": "petit-planet-official-neighbors",
-      "name": "Petit Planet 官网可入住邻居名录 (m20260717_en.json)",
+      "name": "Petit Planet 官网可入住邻居名录/头衔/头像 (m20260717_en.json)",
       "type": "json_keys",
       "url": "https://fastcdn.hoyoverse.com/mi18n/hyg_global/m20260717hy2gujnke8/m20260717hy2gujnke8-en-us.json",
-      "key_regex": "^c-name-\\d+$",
-      "min_items": 8,
-      "note": "官网当前列出 10 位可入住邻居（c-name-1..10）；有新增或改名时需同步更新邻居数据库与头像素材。",
+      "key_regex": "^c-(name|type|avatar)-\\d+$",
+      "min_items": 24,
+      "note": "监控官网 10 位可入住邻居的名称、头衔与头像 URL（共 30 项，低于 24 项视为上游异常拒绝覆盖基线）。",
       "affected": [
         "/petit-planet/neighbors/ (10 位邻居检索表与礼物解锁)",
         "/petit-planet/ (专区首页邻居预览与动态总数)"

@@ -155,7 +155,7 @@ class SiteWatchTests(unittest.TestCase):
 
         self.assertEqual(rows1[0]["id"], "168315")
         self.assertEqual(rows1[0]["url"], "https://planet.hoyoverse.com/en-us/home?detail=168315")
-        self.assertEqual(fp1, "168315:168315")
+        self.assertEqual(len(fp1), 16)
 
         # Unchanged run must produce zero issues and zero notices
         prev_state = {"fp": fp1, "summary": summary1, "at": "2026-12-16T08:00Z"}
@@ -166,6 +166,26 @@ class SiteWatchTests(unittest.TestCase):
         self.assertEqual(failures_same, [])
         self.assertEqual(issues_same.created, [])
         self.assertEqual(site_watch.NOTICES, [])
+
+        # Editing an existing announcement's content must also trigger change detection
+        edited_payload = {
+            "retcode": 0,
+            "data": {
+                "list": [
+                    {"iInfoId": 165795, "sTitle": "Starsea Call Probability Details", "dtStartTime": "2026-12-04 09:00:00", "sContent": "Updated end date to Feb 24"},
+                    {"iInfoId": 168315, "sTitle": "Fan Creations Guide v1.0", "dtStartTime": "2026-12-11 18:00:00"},
+                    {"iInfoId": 168255, "sTitle": "Season of Snowfall Travel Pass", "dtStartTime": "2026-12-10 10:30:00"},
+                ]
+            },
+        }
+        issues_edited = FakeIssues({"sentinel:petit-planet-cms-news": (prev_state, "https://example.invalid/issues/10")})
+        with mock.patch.object(site_watch, "http_get", return_value=json.dumps(edited_payload).encode("utf-8")):
+            failures_edited = site_watch.run_sentinel(cfg, issues_edited)
+        self.assertEqual(failures_edited, [])
+        self.assertEqual(len(issues_edited.created), 1)
+        self.assertIn("[内容修订]", issues_edited.created[0]["body"])
+        self.assertIn("165795", issues_edited.created[0]["body"])
+        site_watch.NOTICES.clear()
 
         # New announcement arrives below pinned index 0 -> must still trigger change Issue + notice
         updated_payload = {
@@ -188,6 +208,33 @@ class SiteWatchTests(unittest.TestCase):
         self.assertIn("https://planet.hoyoverse.com/en-us/home?detail=169001", issues_new.created[0]["body"])
         self.assertEqual(len(site_watch.NOTICES), 1)
 
+    def test_hoyoverse_cms_pagination_merges_multiple_pages(self):
+        src = {
+            "id": "petit-planet-cms-news",
+            "type": "hoyoverse_cms",
+            "url": "https://example.invalid/cms?iChanId=1280&iPage=1&iPageSize=2",
+            "max_pages": 3,
+            "url_template": "https://planet.hoyoverse.com/en-us/home?detail={id}",
+        }
+        pages = {
+            "iPage=1": {"retcode": 0, "data": {"iTotal": 3, "list": [
+                {"iInfoId": 100, "sTitle": "Post A", "dtStartTime": "2026-12-01 09:00:00"},
+                {"iInfoId": 101, "sTitle": "Post B", "dtStartTime": "2026-12-02 09:00:00"},
+            ]}},
+            "iPage=2": {"retcode": 0, "data": {"iTotal": 3, "list": [
+                {"iInfoId": 102, "sTitle": "Post C", "dtStartTime": "2026-12-03 09:00:00"},
+            ]}},
+        }
+        def fake_get(url):
+            for k, v in pages.items():
+                if k in url:
+                    return json.dumps(v).encode("utf-8")
+            raise AssertionError("Unexpected page URL: " + url)
+        with mock.patch.object(site_watch, "http_get", side_effect=fake_get):
+            _, summary, rows = site_watch.snapshot(src)
+        self.assertEqual([r["id"] for r in rows], ["102", "101", "100"])
+        self.assertEqual(len(summary["ids"]), 3)
+
     def test_hoyoverse_cms_rejects_bad_or_empty_payload(self):
         src = {"id": "pp-cms", "type": "hoyoverse_cms", "url": "https://example.invalid/cms"}
         for bad in (
@@ -205,21 +252,24 @@ class SiteWatchTests(unittest.TestCase):
             "name": "Petit Planet Neighbors",
             "type": "json_keys",
             "url": "https://example.invalid/m20260717.json",
-            "key_regex": r"^c-name-\d+$",
-            "min_items": 8,
+            "key_regex": r"^c-(name|type|avatar)-\d+$",
+            "min_items": 24,
             "affected": ["/petit-planet/neighbors/"],
         }
-        base_doc = {f"c-name-{i}": f"Neighbor{i}" for i in range(1, 11)}
+        base_doc = {}
+        for i in range(1, 11):
+            base_doc[f"c-name-{i}"] = f"Neighbor{i}"
+            base_doc[f"c-type-{i}"] = f"Role{i}"
+            base_doc[f"c-avatar-{i}"] = f"https://example.invalid/a{i}.png"
         base_doc["unrelated"] = "ignored"
         with mock.patch.object(site_watch, "http_get", return_value=json.dumps(base_doc).encode("utf-8")):
             fp1, summary1, rows1 = site_watch.snapshot(src)
         self.assertEqual(rows1, [])
-        self.assertEqual(len(summary1["values"]), 10)
-        self.assertEqual(list(summary1["values"].keys())[0], "c-name-1")
-        self.assertEqual(list(summary1["values"].keys())[-1], "c-name-10")
+        self.assertEqual(len(summary1["values"]), 30)
 
-        # Adding neighbor 11 and removing neighbor 10 -> diff reports both
+        # Updating a role + adding neighbor 11 + removing neighbor 10 name -> diff reports all
         next_doc = dict(base_doc)
+        next_doc["c-type-1"] = "Master Cultivator"
         del next_doc["c-name-10"]
         next_doc["c-name-11"] = "Starlight"
         prev_state = {"fp": fp1, "summary": summary1, "at": "2026-12-16T08:00Z"}
@@ -229,6 +279,7 @@ class SiteWatchTests(unittest.TestCase):
             failures = site_watch.run_sentinel(cfg, issues)
         self.assertEqual(failures, [])
         self.assertEqual(len(issues.created), 1)
+        self.assertIn("`c-type-1`: `Role1` → `Master Cultivator`", issues.created[0]["body"])
         self.assertIn("`c-name-11`: `None` → `Starlight`", issues.created[0]["body"])
         self.assertIn("`c-name-10`: `Neighbor10` → `(removed)`", issues.created[0]["body"])
         self.assertEqual(len(site_watch.NOTICES), 1)

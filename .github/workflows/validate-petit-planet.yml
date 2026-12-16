@@ -18,6 +18,11 @@ on:
       - 'scripts/audit-monthly-integrations.mjs'
       - 'scripts/integration-signature.mjs'
       - 'config/integrations*.json'
+      - 'index.html'
+      - 'privacy/index.html'
+      - 'sitemap.xml'
+      - 'witchbrook/co-op-multiplayer/index.html'
+      - 'witchbrook/about/index.html'
       - '.github/workflows/validate-petit-planet.yml'
   pull_request:
     branches:
@@ -36,6 +41,11 @@ on:
       - 'scripts/audit-monthly-integrations.mjs'
       - 'scripts/integration-signature.mjs'
       - 'config/integrations*.json'
+      - 'index.html'
+      - 'privacy/index.html'
+      - 'sitemap.xml'
+      - 'witchbrook/co-op-multiplayer/index.html'
+      - 'witchbrook/about/index.html'
       - '.github/workflows/validate-petit-planet.yml'
   workflow_dispatch:
 

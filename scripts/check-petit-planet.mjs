@@ -53,15 +53,27 @@ for (const page of data.pages) {
     }
   }
 
-  // Verify FAQPage schema parity if present
+  // Metadata length guards (04 advisory prevention: Title <= 60, Description <= 155)
+  const decodeHtml = s => s.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#x27;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>');
+  const titleText = decodeHtml(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '');
+  const descText = decodeHtml(html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || '');
+  if (!titleText || titleText.length > 60) throw new Error(`Title length out of bounds (${titleText.length} > 60) in ${file}: ${titleText}`);
+  if (!descText || descText.length > 155) throw new Error(`Description length out of bounds (${descText.length} > 155) in ${file}: ${descText}`);
+
+  // Verify FAQPage schema parity against visible HTML only (strip <script> blocks so JSON-LD cannot match itself)
+  const visibleHtml = decodeHtml(html.replace(/<script\b[\s\S]*?<\/script>/gi, ''));
   const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   for (const [, raw] of ldMatches) {
     const parsed = JSON.parse(raw);
     if (parsed['@type'] === 'FAQPage') {
       if (!parsed.mainEntity || !parsed.mainEntity.length) throw new Error(`Empty FAQPage schema: ${file}`);
       for (const item of parsed.mainEntity) {
-        if (!html.includes(item.name.replaceAll('&', '&amp;')) && !html.includes(item.name)) {
+        if (!visibleHtml.includes(item.name)) {
           throw new Error(`FAQ question missing in visible HTML (${file}): ${item.name}`);
+        }
+        const ans = item.acceptedAnswer?.text || '';
+        if (!ans || !visibleHtml.includes(ans)) {
+          throw new Error(`FAQ answer missing in visible HTML (${file}): ${item.name}`);
         }
       }
     }
@@ -105,7 +117,20 @@ for (const page of data.pages) {
 
 const home = fs.readFileSync('index.html', 'utf8');
 const card = home.match(/<!-- PETIT PLANET CARD -->([\s\S]*?)<!-- END PETIT PLANET CARD -->/)?.[1];
-if (!card || [...card.matchAll(/href="([^"]+)"/g)].some(([, href]) => href !== '/petit-planet/')) {
-  throw new Error('Root More games Petit Planet card missing or wrong target');
+const cardLinks = card ? [...card.matchAll(/href="([^"]+)"/g)] : [];
+if (!card || cardLinks.length < 1 || cardLinks.some(([, href]) => href !== '/petit-planet/')) {
+  throw new Error('Root More games Petit Planet card missing, empty, or wrong target');
 }
-console.log(`Petit Planet check PASS (${data.pages.length} pages + root card verified).`);
+
+// Verify sitemap.xml contains exact unique set of all Petit Planet section URLs
+const sitemapXml = fs.readFileSync('sitemap.xml', 'utf8');
+const sitemapLocs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+const ppSitemapLocs = sitemapLocs.filter(u => u.startsWith('https://heartopia.life/petit-planet/'));
+const expectedLocs = data.pages.map(p => `https://heartopia.life${p.slug ? `/petit-planet/${p.slug}/` : '/petit-planet/'}`);
+if (ppSitemapLocs.length !== expectedLocs.length || new Set(ppSitemapLocs).size !== expectedLocs.length) {
+  throw new Error(`Sitemap Petit Planet URL count mismatch: got ${ppSitemapLocs.length}, expected ${expectedLocs.length}`);
+}
+for (const u of expectedLocs) {
+  if (!ppSitemapLocs.includes(u)) throw new Error(`Missing Petit Planet URL in sitemap.xml: ${u}`);
+}
+console.log(`Petit Planet check PASS (${data.pages.length} pages + root card + sitemap verified).`);

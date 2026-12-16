@@ -9,6 +9,12 @@
   "release_short": "Dec 4, 2026",
   "season_window": "December 11, 2026 – February 22, 2027 (UTC+8)",
   "contact_email": "contact@heartopia.life",
+  "servers": [
+    { "name": "America", "timezone": "UTC-5", "reset": "06:00 AM EST / 03:00 AM PST", "note": "Independent save data; no server transfers." },
+    { "name": "Europe", "timezone": "UTC+1", "reset": "06:00 AM CET / 05:00 AM GMT (UK)", "note": "Independent save data; no server transfers." },
+    { "name": "Asia", "timezone": "UTC+8", "reset": "06:00 AM UTC+8", "note": "Separate from TW,HK,MO despite sharing UTC+8 reset." },
+    { "name": "TW,HK,MO", "timezone": "UTC+8", "reset": "06:00 AM UTC+8", "note": "Separate from Asia despite sharing UTC+8 reset." }
+  ],
   "official_links": [
     {
       "label": "Official Petit Planet Website",
@@ -56,7 +62,7 @@
       "footer": true,
       "plain": false,
       "updated": "2026-12-16",
-      "og_image": "/assets/petit-planet/frames/codes-redeem.webp",
+      "og_image": "/assets/petit-planet/store-ui/redeem-portal.webp",
       "related": ["monetization", "beginner-guide", "neighbors", "dough-farming", ""]
     },
     {
@@ -77,14 +83,14 @@
       "slug": "monetization",
       "title": "Is Petit Planet a Gacha Game? Free Neighbors & Costs",
       "h1": "Is Petit Planet a Gacha Game?",
-      "description": "Petit Planet uses cosmetic-only Starsea Call gacha while all {neighbors_count} Neighbors stay free. Check official 1.0 rates, 10-pull pity, and Travel Pass USD prices.",
+      "description": "Petit Planet uses cosmetic-only Starsea Call gacha while all {neighbors_count} Neighbors stay free. Check official 1.0 rates, 10-pull pity, and Travel Pass rules.",
       "section": "Systems",
       "format": "other",
       "nav": true,
       "footer": true,
       "plain": false,
       "updated": "2026-12-16",
-      "og_image": "/assets/petit-planet/frames/monetization-call.webp",
+      "og_image": "/assets/petit-planet/store-ui/starsea-dreamseeker-banner.webp",
       "related": ["codes", "neighbors", "vs-heartopia", "platforms", ""]
     },
     {
@@ -98,7 +104,7 @@
       "footer": true,
       "plain": false,
       "updated": "2026-12-16",
-      "og_image": "/assets/petit-planet/frames/hexia-taffeh.webp",
+      "og_image": "/assets/petit-planet/frames/hexia-biome.webp",
       "related": ["beginner-guide", "neighbors", "flower-breeding", "codes", ""]
     },
     {
@@ -147,21 +153,21 @@
       "slug": "platforms",
       "title": "Petit Planet Platforms, Specs, File Size & Switch 2",
       "h1": "Petit Planet Platforms, PC Specs & File Size",
-      "description": "Check Petit Planet platforms (PC, iOS, Android, Switch 2 in 2027), 18 GB PC specs, Switch 1/PS5 status, Steam Deck Proton setup, controller, and autosave.",
+      "description": "Check Petit Planet platforms (PC, iOS, Android, Switch 2 in 2027), 18 GB PC specs, Switch 1/PS5 status, launch controller status, and cloud autosave.",
       "section": "Systems",
       "format": "platform",
       "nav": false,
       "footer": true,
       "plain": false,
       "updated": "2026-12-16",
-      "og_image": "/assets/petit-planet/frames/platforms-gameplay.webp",
+      "og_image": "/assets/petit-planet/store-ui/official-device-specs.webp",
       "related": ["multiplayer", "beginner-guide", "monetization", "vs-heartopia", ""]
     },
     {
       "slug": "flower-breeding",
       "title": "Petit Planet Flower Breeding Guide — Rare Hybrid Combos",
       "h1": "Petit Planet Flower Breeding & Hybrid Guide",
-      "description": "Breed rare Violet, Black Velvet, Starlace, and Frostwhite hybrids in Petit Planet using paired layouts, daily watering boosts, and reversion-safe harvesting.",
+      "description": "Breed rare Violet, Black Velvet, Starlace, and Frostwhite hybrids in Petit Planet using paired layouts, daily watering, and reversion-safe picking.",
       "section": "Progression",
       "format": "location",
       "nav": false,
@@ -175,14 +181,14 @@
       "slug": "vs-heartopia",
       "title": "Petit Planet vs Heartopia — Differences & Which to Play",
       "h1": "Petit Planet vs Heartopia: Full Comparison",
-      "description": "Compare Petit Planet and Heartopia across platforms, world structure, terraforming vs house building, multiplayer, and cosmetic gacha to pick your cozy sim.",
+      "description": "Compare Petit Planet and Heartopia across platforms, world structure, terraforming vs house building, multiplayer, and cosmetic gacha systems.",
       "section": "Compare",
       "format": "other",
       "nav": false,
       "footer": true,
       "plain": false,
       "updated": "2026-12-16",
-      "og_image": "/assets/petit-planet/frames/platforms-gameplay.webp",
+      "og_image": "/assets/petit-planet/frames/beginner-planetmaker.webp",
       "related": ["monetization", "platforms", "multiplayer", "beginner-guide", ""]
     },
     {
@@ -213,22 +219,22 @@
     }
   ],
   "codes": [
-    { "code": "PTPL1204", "reward": "10× Curio Sea Whistle", "added": "2026-12-04", "expiry": "Jan 3, 2027", "note": "Pre-Launch Special Program" },
-    { "code": "PTPLCOZYGIFT", "reward": "5× Curio Sea Whistle", "added": "2026-12-11", "expiry": "TBA", "note": "Launch bonus gift" },
-    { "code": "EB6BZW2FK4YV", "reward": "1× Sea Whistle, 60× Lucasprouts", "added": "2026-12-04", "expiry": "Feb 24, 2027", "note": "Global launch code" },
-    { "code": "PTPL1204COZY", "reward": "60× Lucasprouts", "added": "2026-12-04", "expiry": "TBA", "note": "Launch promotion" },
-    { "code": "PTPL1204LIFE3", "reward": "3× Quartz", "added": "2026-12-04", "expiry": "TBA", "note": "Partnered creator code" },
-    { "code": "PTPL1204CHIITAN", "reward": "100× Dough, 2× Quartz", "added": "2026-12-04", "expiry": "TBA", "note": "Collaboration drop" },
-    { "code": "CUPTPL1204", "reward": "100× Dough, 10× Stone, 1× Quartz", "added": "2026-12-04", "expiry": "Feb 24, 2027", "note": "Launch countdown reward" },
-    { "code": "PTPL1204GA", "reward": "100× Dough, 10× Broken Wood, 8× Stone", "added": "2026-12-04", "expiry": "TBA", "note": "Launch resource pack" },
-    { "code": "PTPL1204LIFESIM", "reward": "100× Dough, 10× Broken Wood, 8× Stone", "added": "2026-12-04", "expiry": "TBA", "note": "Launch resource pack" },
-    { "code": "PTPL1204SMURFS", "reward": "100× Dough, 10× Flamewood", "added": "2026-12-04", "expiry": "TBA", "note": "Collaboration drop" },
-    { "code": "PTPL1204WINX", "reward": "100× Dough, 10× Raw Timber", "added": "2026-12-04", "expiry": "TBA", "note": "Collaboration drop" },
-    { "code": "PTPL1204LOOPY", "reward": "100× Dough, 2× Iron Ore", "added": "2026-12-04", "expiry": "TBA", "note": "Collaboration drop" },
-    { "code": "PTPL1204PLANET", "reward": "100× Dough, 10× Broken Seashell", "added": "2026-12-04", "expiry": "TBA", "note": "Launch resource pack" },
-    { "code": "PTPL1204MIRALA", "reward": "100× Dough, 10× Broken Wood", "added": "2026-12-04", "expiry": "TBA", "note": "Creator code" },
-    { "code": "PTPL1204MUFFIN", "reward": "100× Dough, 10× Broken Wood", "added": "2026-12-04", "expiry": "TBA", "note": "Creator code" },
-    { "code": "8BPTGJZNWM8Z", "reward": "50× Dough", "added": "2026-12-10", "expiry": "Dec 17, 2026", "note": "Short-window promo (redeem first)" }
+    { "code": "PTPL1204", "reward": "10× Curio Sea Whistle", "added": "2026-12-04", "expiry": "Jan 3, 2027 (UTC+8)", "expires_iso": "2027-01-03", "status": "active", "note": "Pre-Launch Special Program" },
+    { "code": "PTPLCOZYGIFT", "reward": "5× Curio Sea Whistle", "added": "2026-12-11", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Launch bonus gift" },
+    { "code": "EB6BZW2FK4YV", "reward": "1× Sea Whistle, 60× Lucasprouts", "added": "2026-12-04", "expiry": "Feb 24, 2027 (UTC+8)", "expires_iso": "2027-02-24", "status": "active", "note": "Global launch code" },
+    { "code": "PTPL1204COZY", "reward": "60× Lucasprouts", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Launch promotion" },
+    { "code": "PTPL1204LIFE3", "reward": "3× Quartz", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Partnered creator code" },
+    { "code": "PTPL1204CHIITAN", "reward": "100× Dough, 2× Quartz", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Collaboration drop" },
+    { "code": "CUPTPL1204", "reward": "100× Dough, 10× Stone, 1× Quartz", "added": "2026-12-04", "expiry": "Feb 24, 2027 (UTC+8)", "expires_iso": "2027-02-24", "status": "active", "note": "Launch countdown reward" },
+    { "code": "PTPL1204GA", "reward": "100× Dough, 10× Broken Wood, 8× Stone", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Launch resource pack" },
+    { "code": "PTPL1204LIFESIM", "reward": "100× Dough, 10× Broken Wood, 8× Stone", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Launch resource pack" },
+    { "code": "PTPL1204SMURFS", "reward": "100× Dough, 10× Flamewood", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Collaboration drop" },
+    { "code": "PTPL1204WINX", "reward": "100× Dough, 10× Raw Timber", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Collaboration drop" },
+    { "code": "PTPL1204LOOPY", "reward": "100× Dough, 2× Iron Ore", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Collaboration drop" },
+    { "code": "PTPL1204PLANET", "reward": "100× Dough, 10× Broken Seashell", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Launch resource pack" },
+    { "code": "PTPL1204MIRALA", "reward": "100× Dough, 10× Broken Wood", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Creator code" },
+    { "code": "PTPL1204MUFFIN", "reward": "100× Dough, 10× Broken Wood", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Creator code" },
+    { "code": "8BPTGJZNWM8Z", "reward": "50× Dough", "added": "2026-12-10", "expiry": "Dec 17, 2026 (UTC+8)", "expires_iso": "2026-12-17", "status": "active", "note": "Short-window promo (redeem first)" }
   ],
   "neighbors": [
     {
@@ -375,8 +381,8 @@
       "title": "Active Codes ({codes_count})",
       "summary": "Copy working Curio Sea Whistle, Lucasprout, Quartz, and Dough codes plus web redeem link.",
       "href": "/petit-planet/codes/",
-      "thumb": "/assets/petit-planet/frames/codes-redeem.webp",
-      "alt": "Petit Planet in-game phone settings screen showing the Redemption Code entry window"
+      "thumb": "/assets/petit-planet/store-ui/redeem-portal.webp",
+      "alt": "Official Petit Planet web code redemption portal showing Server, Character Name, and Redemption Code inputs"
     },
     {
       "kicker": "Database",
@@ -384,31 +390,31 @@
       "summary": "Searchable roster with official portraits, loved gifts, Bond rules, and seasonal deadlines.",
       "href": "/petit-planet/neighbors/",
       "thumb": "/assets/petit-planet/frames/neighbors-voyage.webp",
-      "alt": "Petit Planet Starsea Voyage Neighbor encounter and bond interaction screen"
+      "alt": "Petit Planet player harvesting crops beside starter Neighbor Yunguo"
     },
     {
       "kicker": "Gacha & Economy",
       "title": "Gacha Rates & Travel Pass",
-      "summary": "Official 1.0 Starsea Call odds, 10-pull pity, Curio Cloth carryover, and USD pass prices.",
+      "summary": "Official 1.0 Starsea Call odds across all 4 banners, 10-pull pity, and Travel Pass rules.",
       "href": "/petit-planet/monetization/",
-      "thumb": "/assets/petit-planet/frames/monetization-call.webp",
-      "alt": "Petit Planet Starsea Call cosmetic banner and currency overview screen"
+      "thumb": "/assets/petit-planet/store-ui/starsea-dreamseeker-banner.webp",
+      "alt": "Official Galactic Dreamseeker and Astral Dreamseeker Limited-Time Starsea Call outfit banner"
     },
     {
       "kicker": "First Choice",
       "title": "Hexia vs Taffeh",
       "summary": "Compare grass palette, fruit trees, native flowers, outfits, and Isaki vs Msafiri.",
       "href": "/petit-planet/hexia-vs-taffeh/",
-      "thumb": "/assets/petit-planet/frames/hexia-taffeh.webp",
-      "alt": "Petit Planet starter galaxy selection comparing Hexia and Taffeh environments"
+      "thumb": "/assets/petit-planet/frames/hexia-biome.webp",
+      "alt": "Lush green grass and trees on a Petit Planet island environment"
     },
     {
       "kicker": "Progression",
       "title": "Beginner & Daily Reset",
-      "summary": "First 30-minute checklist, 06:00 server reset table, Planet Maker App, and donations.",
+      "summary": "First 30-minute checklist, 4-server 06:00 reset table, Planet Maker App, and donations.",
       "href": "/petit-planet/beginner-guide/",
       "thumb": "/assets/petit-planet/frames/beginner-planetmaker.webp",
-      "alt": "Petit Planet outdoor terraforming and Planet Maker editing view"
+      "alt": "Petit Planet outdoor furniture placement and decor preview interface"
     },
     {
       "kicker": "Economy",
@@ -416,23 +422,23 @@
       "summary": "Rank StarDash deliveries, Glenn's Goods daily furniture Hot Picks, and top-profit dishes.",
       "href": "/petit-planet/dough-farming/",
       "thumb": "/assets/petit-planet/frames/dough-stardash.webp",
-      "alt": "Petit Planet Dough earning screen showing StarDash orders and Glenn's Goods"
+      "alt": "Petit Planet kitchen cooking screen showing ingredient list and dish preparation"
     },
     {
       "kicker": "Co-Op",
       "title": "Multiplayer & Galactic Bazaar",
-      "summary": "Add friends via YooHoo UID, share offline Star Codes, and set Eco Vitality permissions.",
+      "summary": "Add friends via YooHoo UID, share offline Star Codes, and review 4-server lock rules.",
       "href": "/petit-planet/multiplayer/",
       "thumb": "/assets/petit-planet/frames/multiplayer-friends.webp",
-      "alt": "Petit Planet YooHoo friend menu and planet visiting interface"
+      "alt": "Petit Planet multiplayer photo and postcard sharing screen with players together"
     },
     {
       "kicker": "Devices",
       "title": "Platforms, Specs & Switch 2",
-      "summary": "18 GB PC specs, mobile storage, Switch 1/PS5 status, Steam Deck Proton, and autosave.",
+      "summary": "Official PC/iOS/Android specs, 18 GB SSD guide, Switch 2 (2027), and launch controller status.",
       "href": "/petit-planet/platforms/",
-      "thumb": "/assets/petit-planet/frames/platforms-gameplay.webp",
-      "alt": "Petit Planet Version 1.0 PC gameplay view showing planet exploration HUD"
+      "thumb": "/assets/petit-planet/store-ui/official-device-specs.webp",
+      "alt": "Official Petit Planet Recommended and Minimum Devices specs chart for PC, iOS, and Android"
     }
   ]
 }

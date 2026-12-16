@@ -203,27 +203,51 @@ def snapshot(src):
             raise WatchError(f"json field empty: {vals}")
         return json.dumps(vals, sort_keys=True), {"values": vals}, []
     if t == "hoyoverse_cms":
-        payload = json.loads(http_get(src["url"]))
-        if not isinstance(payload, dict) or payload.get("retcode") != 0:
-            raise WatchError(f"hoyoverse_cms unexpected retcode: {payload.get('retcode') if isinstance(payload, dict) else type(payload).__name__}")
-        items = (payload.get("data") or {}).get("list")
-        if not isinstance(items, list) or not items:
-            raise WatchError("hoyoverse_cms returned no items")
+        max_pages = max(1, int(src.get("max_pages", 1)))
+        base_url = src["url"]
+        items_by_id = {}
+        for page_num in range(1, max_pages + 1):
+            if page_num == 1:
+                page_url = base_url
+            elif re.search(r"([?&])iPage=\d+", base_url):
+                page_url = re.sub(r"([?&])iPage=\d+", rf"\g<1>iPage={page_num}", base_url, count=1)
+            else:
+                sep = "&" if "?" in base_url else "?"
+                page_url = f"{base_url}{sep}iPage={page_num}"
+            payload = json.loads(http_get(page_url))
+            if not isinstance(payload, dict) or payload.get("retcode") != 0:
+                raise WatchError(f"hoyoverse_cms unexpected retcode: {payload.get('retcode') if isinstance(payload, dict) else type(payload).__name__}")
+            page_items = (payload.get("data") or {}).get("list")
+            if page_num == 1 and (not isinstance(page_items, list) or not page_items):
+                raise WatchError("hoyoverse_cms returned no items")
+            if not isinstance(page_items, list) or not page_items:
+                break
+            added_this_page = 0
+            for it in page_items:
+                if not isinstance(it, dict):
+                    continue
+                iid = str(it.get("iInfoId") or "").strip()
+                if iid and iid not in items_by_id:
+                    items_by_id[iid] = it
+                    added_this_page += 1
+            total = (payload.get("data") or {}).get("iTotal")
+            if added_this_page == 0 or (isinstance(total, int) and len(items_by_id) >= total):
+                break
         url_tpl = src.get("url_template", "")
         rows = []
-        for it in items:
-            if not isinstance(it, dict):
-                continue
-            iid = str(it.get("iInfoId") or "").strip()
+        for iid, it in items_by_id.items():
             title = str(it.get("sTitle") or "").strip()
             start = str(it.get("dtStartTime") or "").strip()
+            content = str(it.get("sContent") or "")
             if not iid or not title:
                 continue
+            sig = hashlib.sha1(f"{title}|{start}|{content}".encode("utf-8")).hexdigest()[:8]
             rows.append({
                 "id": iid,
                 "title": title,
                 "url": url_tpl.format(id=iid) if url_tpl else "",
                 "date": start[:10],
+                "sig": sig,
                 "_sort_time": start,
                 "_sort_id": int(iid) if iid.isdigit() else 0,
             })
@@ -232,11 +256,13 @@ def snapshot(src):
         # Sort by publish time desc, then numeric id desc so pinned items cannot mask newer posts.
         rows.sort(key=lambda r: (r["_sort_time"], r["_sort_id"]), reverse=True)
         clean_rows = [{k: v for k, v in r.items() if not k.startswith("_")} for r in rows]
-        fp_head, summary, kept = keep_matching(src, clean_rows)
+        _, summary, kept = keep_matching(src, clean_rows)
         if not kept:
-            return fp_head, summary, kept
-        max_id = max(kept, key=lambda r: int(r["id"]) if r["id"].isdigit() else 0)["id"]
-        return f"{fp_head}:{max_id}", summary, kept
+            return "(none)", summary, kept
+        sigs = {r["id"]: r["sig"] for r in kept}
+        summary["sigs"] = sigs
+        fp_src = json.dumps(sigs, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        return hashlib.sha256(fp_src).hexdigest()[:16], summary, kept
     if t == "json_keys":
         data = json.loads(http_get(src["url"]))
         if not isinstance(data, dict):
@@ -320,16 +346,23 @@ def run_sentinel(cfg, issues):
             if rows:
                 old_ids = set(prev.get("summary", {}).get("ids", []))
                 old_revs = prev.get("summary", {}).get("revs", {})
+                old_sigs = prev.get("summary", {}).get("sigs", {})
                 new_rows = [r for r in rows if r["id"] not in old_ids]
                 rev_rows = [
                     r for r in rows[: int(src.get("rev_window", 5))]
                     if r["id"] in old_revs and r.get("rev") and old_revs[r["id"]] != r.get("rev")
                 ]
+                edited_rows = [
+                    r for r in rows
+                    if r["id"] in old_ids and old_sigs and r.get("sig") and old_sigs.get(r["id"]) != r.get("sig")
+                ]
                 if new_rows:
                     body += [f"- [新增] {r.get('date', '')} [{r['title']}]({r['url']})" for r in new_rows]
                 if rev_rows:
                     body += [f"- [修订] {r.get('date', '')} [{r['title']}]({r['url']})（标题/时间/正文有变化）" for r in rev_rows]
-                if not new_rows and not rev_rows:
+                if edited_rows:
+                    body += [f"- [内容修订] {r.get('date', '')} [{r['title']}]({r['url']})" for r in edited_rows]
+                if not new_rows and not rev_rows and not edited_rows:
                     body += [f"- {r.get('date', '')} [{r['title']}]({r['url']})" for r in rows[:1]]
             elif "values" in summary:
                 ov = prev.get("summary", {}).get("values", {})

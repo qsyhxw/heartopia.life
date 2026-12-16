@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://heartopia.life"
 DATA = json.loads((ROOT / "data/petit-planet-pages.json").read_text(encoding="utf-8"))
 
-# Explicit allowlist extraction from reviewed regular reference (00 §0.2 rule 7).
-REF_HTML = (ROOT / "loftia/fishing/index.html").read_text(encoding="utf-8")
+# Explicit allowlist extraction from reviewed regular reference (00 §0.2 rule 7, unified with check-petit-planet.mjs).
+REF_HTML = (ROOT / "witchbrook/co-op-multiplayer/index.html").read_text(encoding="utf-8")
 REF_SCRIPTS = re.findall(r"<script\b[^>]*>[\s\S]*?</script>", REF_HTML, re.I)
 
 
@@ -35,9 +35,16 @@ AD_UNITS = pick_one(lambda b: "createAd('heartopia_anchor'" in b, "NitroPay crea
 UMAMI_GA_SCRIPTS = "\n".join([UMAMI_SCRIPT, GA_LOADER, GA_CONFIG])
 REGULAR_HEAD_SCRIPTS = "\n".join([UMAMI_SCRIPT, GA_LOADER, GA_CONFIG, NITRO_QUEUE, NITRO_LOADER])
 
-# Dynamic counts from single source of truth (00 §0.2 rule 5).
-CODES = DATA["codes"]
+# Dynamic counts from single source of truth (00 §0.2 rule 5; filter active non-expired codes).
+ALL_CODES = DATA["codes"]
+CODES = [
+    c for c in ALL_CODES
+    if c.get("status", "active") == "active"
+    and (not c.get("expires_iso") or c["expires_iso"] >= DATA["updated"])
+]
 CODES_COUNT = len(CODES)
+SERVERS = DATA["servers"]
+SERVER_NAMES_TEXT = ", ".join(s["name"] for s in SERVERS)
 NEIGHBORS = DATA["neighbors"]
 NEIGHBORS_COUNT = len(NEIGHBORS)
 SEASONAL_NEIGHBORS = [n for n in NEIGHBORS if n["group"] == "seasonal"]
@@ -268,9 +275,9 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
         ("Is Petit Planet out now?", "Yes. Petit Planet launched globally on December 4, 2026 for Windows PC (HoYoPlay, Epic Games Store, and Google Play Games PC), iOS, and Android. Nintendo Switch 2 is planned for 2027."),
         ("Is Petit Planet free to play or a gacha game?", "Petit Planet is free to play with a cosmetic-only gacha system called Starsea Call for outfits and furniture. All 10 movable Neighbors and their stories are free to unlock through gameplay."),
         ("How big is the Petit Planet download on PC and mobile?", "PC requires about 18 GB of free storage (SSD recommended). Mobile installs require roughly 10 GB on iOS and 12 GB on Android."),
-        ("Is Petit Planet on Nintendo Switch 1, PS5, or Steam Deck?", "Nintendo Switch 1, PS5, and Xbox have no announced versions. Nintendo Switch 2 is scheduled for 2027. Steam Deck is not natively on Steam, but players run the Windows installer through Steam as a non-Steam game with Proton."),
+        ("Is Petit Planet on Nintendo Switch 1, PS5, or Steam Deck?", "Nintendo Switch 1, PS5, and Xbox have no announced versions. Nintendo Switch 2 is scheduled for 2027. Steam Deck has no native Steam or Linux build and Version 1.0 has no native controller support; community players use unofficial Proton setups with keyboard/mouse mapping."),
         ("Does Petit Planet have offline mode or autosave?", "Petit Planet requires an active internet connection and uses server-side cloud autosave tied to your HoYoverse account. There is no offline single-player mode."),
-        ("What time is the Petit Planet daily reset?", "Daily reset occurs at 06:00 server time: 6:00 AM EST / 3:00 AM PST on America (UTC-5), 6:00 AM CET on Europe (UTC+1), and 6:00 AM UTC+8 on Asia and TW/HK/MO servers."),
+        ("What time is the Petit Planet daily reset?", "Daily reset occurs at 06:00 server time across all four independent servers: 6:00 AM EST / 3:00 AM PST on America (UTC-5), 6:00 AM CET on Europe (UTC+1), and 6:00 AM UTC+8 on Asia and TW,HK,MO (which remain separate servers with no transfers)."),
         ("How many Neighbors can live on your planet?", "Version 1.0 features 10 movable Neighbors (7 permanent and 3 Season of Snowfall limited) plus 5 stationary coordinators. You expand planet housing slots by upgrading the Luca Arbor at Lv. 17, Lv. 24, and Lv. 28."),
         ("Did Final Beta progress carry over to launch?", "No. Final Beta closed on October 19, 2026 as a data-wipe test. Only players who completed the pre-closure feedback survey could retain Nalo's memories; decorated planets and inventories did not transfer."),
     ]
@@ -451,26 +458,26 @@ def build_codes() -> tuple[str, list[tuple[str, str]], list[str]]:
         <li>Select <strong>Redeem</strong> next to Redemption Code, paste a code from the table above, and confirm.</li>
         <li>Open your <strong>PuffPost Box</strong> mail to claim your whistles, Lucasprouts, Quartz, and Dough.</li>
       </ol>
-      {fig('/assets/petit-planet/frames/codes-redeem.webp', 'Petit Planet Phone settings menu highlighting the Account tab and Redemption Code option', 'In-game code redemption path inside Phone → Settings → Account.')}
+      {fig('/assets/petit-planet/store-ui/redeem-portal.webp', 'Official Petit Planet web code redemption portal with Server, Character Name, Redemption Code, and Confirm Redemption fields', 'Official web portal at planet.hoyoverse.com/redeem: select your exact server, wait for your character name to load, and paste a code.', eager=True)}
 
       <h3>Method 2: Official Redemption Website</h3>
       <ol class="quick-steps">
         <li>Open the <a href="https://planet.hoyoverse.com/redeem" rel="noopener noreferrer" target="_blank">official Petit Planet code redemption website</a>.</li>
-        <li>Sign in with your HoYoverse Account and pick your exact regional server and character name.</li>
+        <li>Sign in with your HoYoverse Account and pick your exact regional server ({esc(SERVER_NAMES_TEXT)}) and character name.</li>
         <li>Paste a code, click <strong>Confirm Redemption</strong>, and collect the reward from PuffPost Box in-game.</li>
       </ol>
-      {fig('/assets/petit-planet/frames/codes-mail.webp', 'Petit Planet gameplay scene after claiming launch rewards and currencies', 'Use free Curio Sea Whistles on Starsea Call banners after unlocking the Miracle Parade Station memo.')}
+      {fig('/assets/petit-planet/store-ui/seven-cups-whistles.webp', 'Official Seven Cups of Tea Beneath the Boughs check-in notice showing 10 free Curio Sea Whistles', 'Alongside launch codes, the official Seven Cups of Tea 7-day check-in event grants 10 additional free Curio Sea Whistles.')}
     </section>
 
     <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
 
     <section id="expired">
       <h2>Expired Codes &amp; Upcoming Deadlines</h2>
-      <p class="pp-prose">Because Petit Planet launched on December 4, 2026, all major Version 1.0 promotional codes remain live as of {esc(DATA['updated'])}. Watch these three confirmed expiration dates:</p>
+      <p class="pp-prose">All {CODES_COUNT} listed Version 1.0 promotional codes remain active as of {esc(DATA['updated'])} (status verified from launch drops and tracker listings; redeem in-game to confirm regional eligibility). Watch these four tracked expiration windows (UTC+8):</p>
       <ul>
-        <li><strong>8BPTGJZNWM8Z</strong> (50 Dough) — expires December 17, 2026.</li>
-        <li><strong>PTPL1204</strong> (10 Curio Sea Whistles) — expires January 3, 2027.</li>
-        <li><strong>CUPTPL1204</strong> &amp; <strong>EB6BZW2FK4YV</strong> — expire February 24, 2027.</li>
+        <li><strong>8BPTGJZNWM8Z</strong> (50 Dough) — scheduled to expire December 17, 2026 (23:59 UTC+8).</li>
+        <li><strong>PTPL1204</strong> (10 Curio Sea Whistles) — scheduled to expire January 3, 2027 (10:00 UTC+8).</li>
+        <li><strong>CUPTPL1204</strong> &amp; <strong>EB6BZW2FK4YV</strong> — scheduled to expire February 24, 2027 (23:59 UTC+8).</li>
       </ul>
     </section>
 
@@ -563,8 +570,8 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
         <strong>Season of Snowfall deadline (Official Notice):</strong> Heyu, Medowlyn, and Rebella require two Starsea encounters and <strong>Bond Lv. 2 or higher before February 22, 2027 (05:59:59 UTC+8)</strong>. After the seasonal planet drifts away, they cannot be invited to move in.
       </div>
       <div class="media-grid">
-        {fig('/assets/petit-planet/frames/neighbors-voyage.webp', 'Petit Planet Starsea Voyage screen showing Neighbor exploration on an outer islet', 'Explore Starsea islets twice to unlock Neighbor invite progress.')}
-        {fig('/assets/petit-planet/frames/neighbors-gift.webp', 'Petit Planet Neighbor friendship and gifting menu showing preference tags', 'Use Expand Preference List in the gift UI to match loved items.')}
+        {fig('/assets/petit-planet/frames/neighbors-voyage.webp', 'Petit Planet gameplay scene showing the player harvesting crops next to starter Neighbor Yunguo', 'Starter Neighbor Yunguo joins automatically during the opening story and helps around your planet.')}
+        {fig('/assets/petit-planet/frames/neighbors-gift.webp', 'Petit Planet gameplay scene showing close-up daily interaction with Neighbor Yunguo', 'Chat and gift daily to raise Bond Level; check Expand Preference List in-game before gifting.')}
       </div>
     </section>
 
@@ -572,7 +579,8 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="limits">
       <h2>Planet Slot Limits &amp; Luca Arbor Upgrades</h2>
-      <p class="pp-prose">You cannot invite every Neighbor on day one. Housing capacity scales with your <strong>Luca Arbor</strong> level, with major +1 slot milestones unlocking at <strong>Arbor Lv. 17, Lv. 24, and Lv. 28</strong>. Because settled Neighbors currently <strong>cannot move out or be evicted</strong>, keep slots open for limited seasonal residents before inviting lower-priority permanent characters. Note that choosing <a href="/petit-planet/hexia-vs-taffeh/">Hexia vs Taffeh</a> decides whether Isaki or Msafiri joins second, while the other moves to the Starsea pool.</p>
+      <p class="pp-prose">You cannot invite every Neighbor on day one. Housing capacity scales with your <strong>Luca Arbor</strong> level, with major +1 slot milestones reported at <strong>Arbor Lv. 17, Lv. 24, and Lv. 28</strong>. Because settled Neighbors currently <strong>cannot move out or be evicted</strong>, keep slots open for limited seasonal residents before inviting lower-priority permanent characters. Upgrading your Luca Arbor up to Lv. 30 also unlocks 10 free Sea Whistles through the official Planet Growth Rewards event. Note that choosing <a href="/petit-planet/hexia-vs-taffeh/">Hexia vs Taffeh</a> decides whether Isaki or Msafiri joins second, while the other moves to the Starsea pool.</p>
+      {fig('/assets/petit-planet/store-ui/luca-arbor-growth.webp', 'Official Planet Growth Rewards event graphic highlighting Luca Arbor upgrade rewards of 10 Sea Whistles', 'Upgrading the Luca Arbor expands planet progression and grants 10 free Sea Whistles by Lv. 30.')}
     </section>
 
     <section id="staff">
@@ -597,19 +605,19 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
 def build_monetization() -> tuple[str, list[tuple[str, str]], list[str]]:
     toc = render_toc([
         ("starsea-call", "Starsea Call Odds & Pity"),
-        ("currencies", "Currencies & Travel Pass Prices"),
+        ("currencies", "Passes, Prices & Safety Rules"),
         ("hair-dye", "Hair Dye Odds"),
         ("p2w", "Pay-to-Win Verdict"),
     ])
     faqs = [
         ("Will I need to pay to get Neighbors in Petit Planet?", "No. All 10 movable Neighbors—including the three Season of Snowfall seasonal Neighbors—and their stories are free to unlock through Starsea Voyages and Bond progression."),
         ("When does gacha (Starsea Call) unlock in Petit Planet?", "The Starsea Call app unlocks on your in-game phone immediately after completing the Miracle Parade Station main story memo."),
-        ("Does Curio Cloth or Yarn expire when a banner ends?", "No. Official Starsea Call probability notices confirm that both Curio Cloth (New Curios duplicate currency) and Yarn (Seasonal Picks exchange currency) do not expire and carry forward into future seasons."),
-        ("How much does the Petit Planet Travel Pass cost?", "Standard Travel Pass is $9.99 USD (680 Starberries), Duo Travel Pass is $15.99 USD (1,080 Starberries, includes 1 giftable pass), and Wonder Duo Travel Pass is $25.99 USD (1,680 Starberries). The 30-day Planet Nurturing Pass is $2.99 USD."),
+        ("Do Curio Cloth, Curio Blocks, Yarn, or Blocks expire when a banner ends?", "No. Official Version 1.0 Starsea Call notices confirm that Curio Cloth (outfit New Curios), Curio Blocks (furniture New Curios), Yarn (outfit Seasonal Picks), and Blocks (furniture Seasonal Picks) all carry forward into future seasons without expiring."),
+        ("How do Season of Snowfall Travel Pass tiers and pricing work?", "Season of Snowfall offers Travel Pass and Wonder Travel Pass, each in Solo and Duo versions (purchase deadline Feb 22, 2027 at 02:59:59 UTC+8). Official notices do not list fixed fiat prices across all regions—check your in-game Curio Emporium for local currency pricing."),
     ]
     body = f"""
     <div class="answer-box">
-      <strong>Yes, Petit Planet has cosmetic gacha</strong> via <strong>Starsea Call</strong> (unlocked after the <em>Miracle Parade Station</em> story memo), plus seasonal Travel Passes and a $2.99 monthly pass. However, <strong>all {NEIGHBORS_COUNT} Neighbors, stories, terraforming, and core life-sim progression are free</strong>—spending buys outfits, furniture sets, and rare hair dyes, not gameplay power.
+      <strong>Yes, Petit Planet has cosmetic gacha</strong> via <strong>Starsea Call</strong> (unlocked after the <em>Miracle Parade Station</em> story memo), plus seasonal Travel Passes and the 30-day Planet Nurturing Pass. However, <strong>all {NEIGHBORS_COUNT} Neighbors, stories, terraforming, and core life-sim progression are free</strong>—spending buys outfits, furniture sets, and rare hair dyes, not gameplay power.
     </div>
 
     {toc}
@@ -617,58 +625,78 @@ def build_monetization() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="starsea-call">
       <h2>Starsea Call Banners, Rates &amp; Pity (Official Version 1.0 Rules)</h2>
-      {fig('/assets/petit-planet/frames/monetization-call.webp', 'Petit Planet Starsea Call night tent and glowing prize wheel scene', 'Starsea Call splits into New Curios direct-drop banners and Seasonal Picks material banners.', eager=True)}
-      <p class="pp-prose">Launch banners run across two distinct systems with separate pull tickets (Whistles). Both pity exchange currencies carry over permanently between seasons.</p>
+      <div class="media-grid">
+        {fig('/assets/petit-planet/store-ui/starsea-dreamseeker-banner.webp', 'Official Galactic Dreamseeker and Astral Dreamseeker Limited-Time Starsea Call outfit banner', 'New Curios outfit banners run through Jan 13, 2027 (05:59:59 server time) using Curio Sea Whistles.', eager=True)}
+        {fig('/assets/petit-planet/store-ui/starsea-floradise-banner.webp', 'Official Floradise Limited-Time Starsea Call themed furniture set banner', 'Floradise is a separate furniture New Curios banner running through Feb 24, 2027 (05:29:59 UTC+8) with Curio Blocks.')}
+      </div>
+      <p class="pp-prose">Launch Starsea Call splits into <strong>four distinct banner groups</strong> across outfits and furniture, each with its own deadline, guarantee, and duplicate/production exchange currency. Community store checks report <strong>1 Curio Sea Whistle = 80 Lucasprouts</strong> for New Curios banners and <strong>1 regular Sea Whistle = 60 Lucasprouts</strong> for Seasonal Picks. All four exchange currencies carry over permanently between seasons.</p>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Banner Type</th><th>Launch Banners</th><th>Pull Cost</th><th>Official Odds &amp; 10-Pull Guarantee</th><th>Carryover &amp; Official Cost Range</th></tr>
+            <tr><th>Banner Group</th><th>Launch Banners &amp; Official End Time</th><th>Ticket / Pull Cost</th><th>Official Odds &amp; 10-Pull Guarantee</th><th>Exchange Currency &amp; Carryover</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>New Curios</strong><br>(Direct Drop)</td>
-              <td>Galactic Dreamseeker, Astral Dreamseeker, Floradise (Dec 4 – Jan 13, 2027 UTC+8)</td>
-              <td>80 Lucasprouts or Curio Sea Whistle</td>
-              <td>Outfit set base <strong>7.00%</strong> (13.5654% incl. guarantee); <strong>1 set piece guaranteed every 10 calls</strong>. Specific Miracle piece base 0.0350% (0.4070% incl. guarantee).</td>
-              <td>Duplicates convert to 1–20 <strong>Curio Cloth</strong> (never expires) to redeem any unowned piece. Official disclosed single Miracle item range: <strong>$1.16 – $224.40 USD</strong>.</td>
+              <td><strong>New Curios — Outfits</strong><br>(Direct Drop)</td>
+              <td><strong>Galactic Dreamseeker</strong> &amp; <strong>Astral Dreamseeker</strong><br>Ends Jan 13, 2027 (05:59:59 Server Time)</td>
+              <td>1 Curio Sea Whistle<br>(80 Lucasprouts / pull)</td>
+              <td>Outfit set base <strong>7.0000%</strong> (<strong>13.5654%</strong> incl. guarantee); <strong>at least 1 set piece every 10 calls</strong>. Specific Miracle base 0.0350% (0.4070% overall).</td>
+              <td>Duplicates convert to <strong>Curio Cloth</strong> (never expires, carries to next New Curios). Official disclosed single Miracle outfit item range: <strong>$1.16 – $224.40 USD</strong>.</td>
             </tr>
             <tr>
-              <td><strong>Seasonal Picks</strong><br>(Material Exchange)</td>
-              <td>Cloud Waltz, Sprouting Star, Unfallen Rain (Dec 4 – Jan 5, 2027 UTC+8)</td>
-              <td>60 Lucasprouts or regular Sea Whistle</td>
-              <td><strong>Yarn ×100:</strong> 2.00% base (1.8664% overall); <strong>Yarn ×20–24:</strong> 8.00% base (14.1440% overall), guaranteed at least once per 10 calls; <strong>Yarn ×5–8:</strong> 90.00%.</td>
-              <td>Trade Yarn/Blocks directly for your chosen outfit or furniture pieces. <strong>Yarn never expires</strong> and works in future Seasonal Picks.</td>
+              <td><strong>New Curios — Furniture</strong><br>(Direct Drop)</td>
+              <td><strong>Floradise</strong> themed furniture set<br>Ends <strong>Feb 24, 2027 (05:29:59 UTC+8)</strong></td>
+              <td>1 Curio Sea Whistle<br>(80 Lucasprouts / pull)</td>
+              <td>Guaranteed at least <strong>1 seasonal Miracle- or Stellar-quality furniture item within every 10 calls</strong>.</td>
+              <td>Duplicate unlocked furniture converts to <strong>Curio Blocks</strong> (never expires; re-redeeming unlocked pieces costs far fewer Curio Blocks). Shares 50%/30%-off Whistle Bundle limits with Dreamseeker.</td>
+            </tr>
+            <tr>
+              <td><strong>Seasonal Picks — Outfits</strong><br>(Production Exchange)</td>
+              <td><strong>Cloud Waltz</strong> &amp; <strong>Unfallen Rain</strong><br>Ends Jan 5, 2027 (05:59:59 Server Time)</td>
+              <td>1 regular Sea Whistle<br>(60 Lucasprouts / pull)</td>
+              <td>Produces <strong>Yarn</strong>: ×100 at 2.00% base (1.8664% overall); ×20–24 at 8.00% base (14.1440% overall), guaranteed within <strong>10 productions</strong>; ×5–8 at 90.00%.</td>
+              <td>Redeem chosen seasonal outfits directly with <strong>Yarn</strong>. <strong>Yarn never expires</strong> and carries into future Seasonal Picks.</td>
+            </tr>
+            <tr>
+              <td><strong>Seasonal Picks — Furniture</strong><br>(Production Exchange)</td>
+              <td><strong>Sprouting Star</strong> themed furniture<br>Ends Jan 5, 2027 (05:59:59 Server Time)</td>
+              <td>1 regular Sea Whistle<br>(60 Lucasprouts / pull)</td>
+              <td>Produces <strong>Blocks</strong>: guaranteed <strong>20–24 Blocks within at most 10 productions</strong>.</td>
+              <td>Redeem chosen seasonal furniture directly with <strong>Blocks</strong>. <strong>Blocks never expire</strong> and carry into future Seasonal Picks.</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="pp-prose">Claim all 15 free Curio Sea Whistles and 120+ Lucasprouts before pulling by visiting our <a href="/petit-planet/codes/">Petit Planet active codes list</a>.</p>
+      <p class="pp-prose">Before spending, claim free pulls from our <a href="/petit-planet/codes/">Petit Planet active codes list</a> (15 Curio Sea Whistles + 120 Lucasprouts), plus official launch events: <strong>Seven Cups of Tea Beneath the Boughs</strong> (7-day check-in for 10 Curio Sea Whistles) and <strong>Planet Growth Rewards</strong> (10 regular Sea Whistles by Luca Arbor Lv. 30).</p>
     </section>
 
     <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
 
     <section id="currencies">
-      <h2>Currencies, Travel Pass &amp; USD Pricing</h2>
-      <p class="pp-prose">Season of Snowfall Travel Pass purchasing runs from <strong>December 11, 2026 to February 22, 2027 (02:59:59 UTC+8)</strong> after completing the <em>First Starsea Voyage</em> quest. Duo passes include one extra companion pass to gift a friend (unclaimed gifts auto-return after 24 hours; ungifted passes convert to 400 or 700 Starberries when the season ends).</p>
+      <h2>Passes, Currencies &amp; Official Purchase Rules</h2>
+      <p class="pp-prose">Season of Snowfall Travel Pass purchasing runs from <strong>December 11, 2026 (06:00 UTC+8) to February 22, 2027 (02:59:59 UTC+8)</strong> after completing <em>First Starsea Voyage</em>, while pass benefits stay active until <strong>05:59:59 UTC+8</strong> on February 22. Official announcements list in-game benefits and conversion rules without fixed regional fiat tables—always confirm local currency totals in the Curio Emporium before buying.</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Item / Pass</th><th>Price (USD / Starberries)</th><th>What You Get</th></tr></thead>
+          <thead><tr><th>Item / Pass</th><th>Official / Reference Price</th><th>Confirmed Version 1.0 Benefits &amp; Rules</th></tr></thead>
           <tbody>
-            <tr><td><strong>Planet Nurturing Pass</strong></td><td>$2.99 USD (30 days)</td><td>Upfront Starberries plus daily Lucasprouts stipend for 30 days—highest value per dollar.</td></tr>
-            <tr><td><strong>Standard Travel Pass</strong></td><td>$9.99 USD / 680 Starberries</td><td>Premium Season of Snowfall Neighbor Keepsake track + 1 extra Snowspring Archiboo daily.</td></tr>
-            <tr><td><strong>Duo Travel Pass</strong></td><td>$15.99 USD / 1,080 Starberries</td><td>Two Standard Travel Passes (yours + 1 giftable companion pass, ~$7.99 each).</td></tr>
-            <tr><td><strong>Wonder Travel Pass</strong></td><td>~$17.99 USD tier (upgradeable)</td><td>All Standard benefits + 300 Lucasprouts, 30 Snowspring Archiboos, and "Merry Idler" title.</td></tr>
-            <tr><td><strong>Wonder Duo Travel Pass</strong></td><td>$25.99 USD / 1,680 Starberries</td><td>Two Wonder Travel Passes (yours + 1 giftable Wonder companion pass).</td></tr>
+            <tr><td><strong>Planet Nurturing Pass</strong></td><td>Community-reported US store: $2.99 (30 days)</td><td>Official notice (167613): grants <strong>180 Starberries</strong> upfront + <strong>40 Lucasprouts/day</strong> (1,200 over 30 days). Stackable up to 179 days; missed daily claims store for up to 3 days while active.</td></tr>
+            <tr><td><strong>Travel Pass (Solo)</strong></td><td>Community-reported US store: $9.99 / 680 Starberries</td><td>Unlocks the Season of Snowfall Neighbor Keepsake track + 1 extra Snowspring Archiboo daily. Upgradeable to Wonder Travel Pass during the purchase window.</td></tr>
+            <tr><td><strong>Travel Pass (Duo)</strong></td><td>Community-reported US store: $15.99 / 1,080 Starberries</td><td>Includes 1 Solo Travel Pass + 1 giftable Companion Pass. Unclaimed gifts return after 24 hours; ungifted passes auto-convert to <strong>400 Starberries</strong> via PuffPost at season end.</td></tr>
+            <tr><td><strong>Wonder Travel Pass (Solo)</strong></td><td>Check in-game store (varies by region)</td><td>All Travel Pass benefits plus <strong>300 Lucasprouts</strong>, <strong>30 Snowspring Archiboos</strong>, and the <em>"Merry Idler"</em> title immediately.</td></tr>
+            <tr><td><strong>Wonder Travel Pass (Duo)</strong></td><td>Community-reported US store: $25.99 / 1,680 Starberries</td><td>Includes 1 Wonder Travel Pass + 1 giftable Wonder Companion Pass. Ungifted Wonder Companion Passes auto-convert to <strong>700 Starberries</strong> via PuffPost when the season ends.</td></tr>
             <tr><td><strong>Dough &amp; Quartz</strong></td><td>Earned in-game (Free)</td><td>Dough buys shops, seeds, and upgrades (<a href="/petit-planet/dough-farming/">farming guide</a>); Quartz supports crafting and styling.</td></tr>
           </tbody>
         </table>
       </div>
-      {fig('/assets/petit-planet/frames/monetization-pass.webp', 'Petit Planet currency and Season of Snowfall Travel Pass menu preview', 'Check official Travel Pass deadlines before buying—unredeemed Keepsakes expire when the seasonal planet drifts away.')}
+      <div class="callout warn">
+        <strong>Official Companion Pass Safety Warning (HoYoverse Notice 168255 &amp; 167485):</strong> Do not buy or split Duo Companion Passes with strangers or through third-party sellers. HoYoverse explicitly warns that if a sender requests a refund on a gifted Companion Pass, the system may revoke the pass and deduct the equivalent value in Lucasprouts—potentially leaving your account with a negative Lucasprout balance and restricting features until restored to 0 or above.
+      </div>
+      {fig('/assets/petit-planet/store-ui/travel-pass-snowfall.webp', 'Official Season of Snowfall Travel Pass announcement banner featuring seasonal Neighbors Rebella, Medowlyn, and Heyu', 'Season of Snowfall Travel Pass purchase closes Feb 22, 2027 at 02:59:59 UTC+8; unredeemed Keepsakes expire when the seasonal planet drifts away.')}
     </section>
 
     <section id="hair-dye">
       <h2>Hair Dyeing Odds &amp; Free Spellbubble Route</h2>
-      <p class="pp-prose">Base hair colors use flowers while highlights use <strong>Spellbubbles</strong>, each rolling an equal <strong>16.6667%</strong> across color families (duplicates convert into Musing or Whisper Tags to pick any color directly). Spellbubble dyes also roll a bonus <strong>Resplendent Chroma Bubble</strong> at 0.01% base rate (1.348% overall, guaranteed within 102 draws; official disclosed cost range $2.595 – $304.98 USD). Free-to-play players can trade Gold Stellar flowers from <a href="/petit-planet/flower-breeding/">flower crossbreeding</a> to <strong>Nimue at the Galactic Bazaar</strong> for periodic Spellbubbles.</p>
+      <p class="pp-prose">Base hair colors use flowers while highlights use <strong>Spellbubbles</strong>, each rolling an equal <strong>16.6667%</strong> across color families (duplicates convert into Spellbound Musing Tags or Spellbound Whisper Tags to redeem any color directly). Spellbubble dyes also roll a bonus <strong>Resplendent Chroma Bubble</strong> at 0.01% base rate (1.348% overall, guaranteed within 102 draws; official disclosed cost range $2.595 – $304.98 USD). Free-to-play players can trade Gold Stellar flowers from <a href="/petit-planet/flower-breeding/">flower crossbreeding</a> to <strong>Nimue at the Galactic Bazaar</strong> for periodic Spellbubbles.</p>
     </section>
 
     <section id="p2w">
@@ -677,9 +705,9 @@ def build_monetization() -> tuple[str, list[tuple[str, str]], list[str]]:
         <table>
           <thead><tr><th>Your Playstyle</th><th>Best Approach in Version 1.0</th></tr></thead>
           <tbody>
-            <tr><td><strong>Strict Free-to-Play</strong></td><td>Zero gameplay wall. Unlock all {NEIGHBORS_COUNT} Neighbors free, earn Lucasprouts via memos/events, and redeem <a href="/petit-planet/codes/">launch codes</a>.</td></tr>
-            <tr><td><strong>Low Spender ($3–$10/mo)</strong></td><td>Buy the $2.99 Planet Nurturing Pass first, or split a $15.99 Duo Travel Pass with a friend on the same server.</td></tr>
-            <tr><td><strong>Specific Miracle Outfit Collector</strong></td><td>Budget around Curio Cloth redemption rather than raw 0.035% single-pull odds; never pull without checking the official banner end date on <a href="https://planet.hoyoverse.com/en-us/home" rel="noopener noreferrer" target="_blank">planet.hoyoverse.com</a>.</td></tr>
+            <tr><td><strong>Strict Free-to-Play</strong></td><td>Zero gameplay wall. Unlock all {NEIGHBORS_COUNT} Neighbors free, earn event whistles (7-day check-in + Luca Arbor Lv. 30), and redeem <a href="/petit-planet/codes/">launch codes</a>.</td></tr>
+            <tr><td><strong>Low Spender</strong></td><td>Evaluate the permanent 30-day Planet Nurturing Pass (180 Starberries + 1,200 Lucasprouts) first. Only gift Duo Companion Passes to trusted friends—never via third-party cash splits.</td></tr>
+            <tr><td><strong>Specific Miracle Outfit / Furniture Collector</strong></td><td>Check whether your target uses Curio Cloth (outfits) or Curio Blocks (Floradise furniture), and verify exact banner cutoff dates on <a href="https://planet.hoyoverse.com/en-us/home" rel="noopener noreferrer" target="_blank">planet.hoyoverse.com</a> before pulling.</td></tr>
             <tr><td><strong>Comparing Cozy Sims</strong></td><td>See how Petit Planet's cosmetic gacha stacks up in <a href="/petit-planet/vs-heartopia/">Petit Planet vs Heartopia</a>.</td></tr>
           </tbody>
         </table>
@@ -720,8 +748,8 @@ def build_hexia_taffeh() -> tuple[str, list[tuple[str, str]], list[str]]:
     </div>
 
     <div class="media-grid">
-      {fig('/assets/petit-planet/frames/hexia-taffeh.webp', 'Petit Planet starter galaxy choice showing Hexia and Taffeh visual themes', 'Hexia favors fresh spring green while Taffeh opens with warm savanna tones.', eager=True)}
-      {fig('/assets/petit-planet/frames/hexia-biome.webp', 'Petit Planet planet biome terrain showing starting flora and layout details', 'Your starter choice sets early flowers, fruit trees, and your second Neighbor.')}
+      {fig('/assets/petit-planet/frames/hexia-biome.webp', 'Lush green plains and leafy trees on a Petit Planet island environment', 'Hexia opens with bright verdant plains, plum trees, and Isaki as your second Neighbor.', eager=True)}
+      {fig('/assets/petit-planet/frames/flower-layout.webp', 'Petit Planet garden terrain with blooming red and orange flowers along a path', 'Your starter galaxy determines early native flowers and crops; opposite-galaxy plants unlock later via voyages.')}
     </div>
 
     <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
@@ -769,55 +797,56 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
         ("What time does Petit Planet reset every day?", "Daily reset happens at 06:00 server time: 6:00 AM EST (America), 6:00 AM CET (Europe), and 6:00 AM UTC+8 (Asia / TW, HK, MO)."),
         ("Should I sell or donate my first fish and bugs?", "Always donate your first catch of every fish, insect, and marine creature to Mors at the Omnigallery / Eco Centre before cooking or selling duplicates for Dough."),
     ]
+    server_rows = "".join(
+        f'<tr><td><strong>{esc(s["name"])}</strong></td><td>{esc(s["timezone"])}</td><td>{esc(s["reset"])}</td><td>{esc(s["note"])}</td></tr>'
+        for s in SERVERS
+    )
     body = f"""
     <div class="answer-box">
-      Start Petit Planet 1.0 right in 30 minutes: match your friends' regional server, redeem all {CODES_COUNT} codes, unlock <strong>Planet Maker</strong> via Mobai, and donate first catches before selling.
+      Start Petit Planet 1.0 in 30 minutes: pick the same server as your friends ({esc(SERVER_NAMES_TEXT)}), redeem {CODES_COUNT} codes, unlock <strong>Planet Maker</strong>, and donate first catches.
     </div>
 
     <ol class="quick-steps">
-      <li><strong>Match regional servers</strong> (America / Europe / Asia cannot cross-play).</li>
-      <li><strong>Pick starter galaxy:</strong> <a href="/petit-planet/hexia-vs-taffeh/">Hexia (Isaki) or Taffeh (Msafiri)</a>.</li>
-      <li><strong>Redeem {CODES_COUNT} codes:</strong> <a href="/petit-planet/codes/">grab 15 free Curio Sea Whistles &amp; Dough</a>.</li>
+      <li><strong>Match servers</strong> ({esc(SERVER_NAMES_TEXT)} — 4 separate servers, no transfers).</li>
+      <li><strong>Pick galaxy:</strong> <a href="/petit-planet/hexia-vs-taffeh/">Hexia (Isaki) or Taffeh (Msafiri)</a>.</li>
+      <li><strong>Redeem {CODES_COUNT} codes:</strong> <a href="/petit-planet/codes/">15 Curio Sea Whistles &amp; Dough</a>.</li>
       <li><strong>Push Mobai memos:</strong> unlock <em>First Starsea Voyage</em> &amp; <strong>Planet Maker</strong>.</li>
-      <li><strong>Donate first catches</strong> to Mors at Omnigallery; gift Neighbors before 06:00.</li>
+      <li><strong>Donate first catches</strong> to Mors; gift Neighbors before 06:00.</li>
     </ol>
 
     <section id="daily-reset">
-      <h2>Daily Reset Time Across All Servers</h2>
+      <h2>Daily Reset Time Across All 4 Official Servers</h2>
       {toc}
       <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
-      <p class="pp-prose">Shops (Glenn's Goods Hot Picks, Greenmarket prices), Neighbor daily gift limits, StarDash refreshes, flower crossbreeding rolls, and Season of Snowfall Daily Footprints reset every day at <strong>06:00 server time</strong>:</p>
+      <p class="pp-prose">Shops (Glenn's Goods Hot Picks, Greenmarket prices), Neighbor daily gift limits, StarDash refreshes, flower crossbreeding rolls, and 7-day check-ins reset every day at <strong>06:00 server time</strong>. Note that <strong>Asia</strong> and <strong>TW,HK,MO</strong> share the UTC+8 reset clock but remain two separate servers whose data cannot be transferred:</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Regional Server</th><th>Server Timezone</th><th>Daily Reset Time</th></tr></thead>
-          <tbody>
-            <tr><td><strong>America</strong></td><td>UTC-5</td><td>06:00 AM EST / 03:00 AM PST</td></tr>
-            <tr><td><strong>Europe</strong></td><td>UTC+1</td><td>06:00 AM CET / 05:00 AM GMT (UK)</td></tr>
-            <tr><td><strong>Asia &amp; TW / HK / MO</strong></td><td>UTC+8</td><td>06:00 AM UTC+8</td></tr>
-          </tbody>
+          <thead><tr><th>Official Server</th><th>Timezone</th><th>Daily Reset Time</th><th>Transfer / Separation Rule</th></tr></thead>
+          <tbody>{server_rows}</tbody>
         </table>
       </div>
-      {fig('/assets/petit-planet/frames/beginner-daily.webp', 'Petit Planet daily tasks and routine menu showing active goals', 'Finish StarDash orders, Neighbor chats, and flower watering before the 06:00 server reset.')}
+      {fig('/assets/petit-planet/store-ui/seven-cups-whistles.webp', 'Official Seven Cups of Tea Beneath the Boughs check-in event granting 10 Curio Sea Whistles across 7 daily logins', 'Daily check-in rewards (including Seven Cups of Tea for 10 Curio Sea Whistles) reset at 06:00 server time.')}
     </section>
 
     <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
 
     <section id="planet-maker">
       <h2>Unlock &amp; Master the Planet Maker App</h2>
-      <p class="pp-prose">Speak with <strong>Mobai</strong> and follow the outdoor building quests to unlock the <strong>Planet Maker</strong> app on your in-game phone. Beyond terraforming hills and paths, it saves hours of daily cleanup:</p>
+      <p class="pp-prose">Speak with <strong>Mobai</strong> and follow the outdoor building quests to unlock the <strong>Planet Maker</strong> app on your in-game phone. Beyond reshaping paths and yards, it speeds up daily cleanup:</p>
       <ul>
-        <li><strong>Bulk resource gathering:</strong> Enter Planet Maker's bird's-eye view, box-select scattered fruit, wood, or flowers, and move them into a single pile for instant pickup.</li>
+        <li><strong>Bulk resource gathering:</strong> Enter Planet Maker's overhead view, box-select scattered fruit, wood, or flowers, and move them into a single pile for faster pickup.</li>
         <li><strong>Multi-select layouts:</strong> Tap the <strong>three-dot menu</strong> in the upper-right corner of Planet Maker to enable multi-select, letting you shift whole crop grids or <a href="/petit-planet/flower-breeding/">flower breeding beds</a> intact.</li>
       </ul>
       <div class="media-grid">
-        {fig('/assets/petit-planet/frames/beginner-planetmaker.webp', 'Petit Planet Planet Maker overhead building interface for moving items and plots', 'Planet Maker overhead mode lets you batch-move crops, decor, and terrain.')}
-        {fig('/assets/petit-planet/frames/beginner-terraform.webp', 'Petit Planet terraforming tools reshaping paths and farm areas', 'Reshape land and water early so your farm and Neighbor homes stay organized.')}
+        {fig('/assets/petit-planet/frames/beginner-planetmaker.webp', 'Petit Planet outdoor furniture placement and decor preview interface', 'Use the outdoor layout and placement interface to organize tables, yards, and crop beds cleanly.')}
+        {fig('/assets/petit-planet/store-ui/luca-arbor-growth.webp', 'Official Planet Growth Rewards event graphic showing 10 Sea Whistles from Luca Arbor upgrades', 'Leveling your Luca Arbor unlocks planet milestones and 10 free Sea Whistles by Lv. 30.')}
       </div>
     </section>
 
     <section id="starsea-donate">
       <h2>Starsea Voyages, Omnigallery Donations &amp; Autosave</h2>
       <p class="pp-prose">Buy <strong>Star Anchors</strong> from Loomix Mart and depart from Elsasani Pier to visit outer islets for opposite-galaxy materials and new Neighbors (meet any Neighbor twice to invite them—see our <a href="/petit-planet/neighbors/">full Neighbors roster</a>). Always donate first-time catches to Mors at the Omnigallery. Your progress autosaves continuously to HoYoverse's cloud servers, so there is no manual save button to worry about.</p>
+      {fig('/assets/petit-planet/frames/beginner-terraform.webp', 'Petit Planet gameplay scene showing the player fishing in a pond with a bobber and fish', 'Donate your first catch of every fish and creature to Mors at the Omnigallery before cooking or selling duplicates.')}
     </section>
 
     <section id="mistakes">
@@ -827,7 +856,7 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
         <li><strong>Selling raw fish or bugs before donating:</strong> Always log first discoveries at the Omnigallery, then cook duplicates for higher Dough payouts.</li>
         <li><strong>Selling core upgrade materials to Glenn:</strong> Keep timber, stone, and ore buffers for house and Luca Arbor upgrades (Lv. 17/24/28 unlock Neighbor slots).</li>
         <li><strong>Ignoring Glenn's daily Hot Pick:</strong> Crafting one featured furniture piece often beats selling raw wood and stone by a wide margin.</li>
-        <li><strong>Picking a different server from your friends:</strong> Cross-play works across PC, iOS, and Android, but only within the same regional server (<a href="/petit-planet/multiplayer/">multiplayer rules</a>).</li>
+        <li><strong>Picking a different server from your friends:</strong> Official launch offers four separate servers ({esc(SERVER_NAMES_TEXT)}) with no transfers (<a href="/petit-planet/multiplayer/">multiplayer rules</a>).</li>
       </ol>
     </section>
     """
@@ -869,8 +898,8 @@ def build_dough() -> tuple[str, list[tuple[str, str]], list[str]]:
         </table>
       </div>
       <div class="media-grid">
-        {fig('/assets/petit-planet/frames/dough-stardash.webp', 'Petit Planet Dough farming screen highlighting StarDash orders and payout loop', 'StarDash deliveries scale as your Delivery Skill increases.')}
-        {fig('/assets/petit-planet/frames/dough-glenn.webp', 'Petit Planet Glenn shop interface for selling surplus items and daily furniture Hot Picks', "Check Glenn's Goods each morning for today's boosted furniture Hot Pick.")}
+        {fig('/assets/petit-planet/frames/dough-stardash.webp', 'Petit Planet kitchen cooking interface showing ingredient slots and meal preparation', 'Process raw fish and harvested crops into cooked dishes in your kitchen before selling or delivering via StarDash.')}
+        {fig('/assets/petit-planet/frames/dough-glenn.webp', 'Petit Planet indoor kitchen stove cooking a dish in a pot', 'Mastered cooked recipes pay more Dough than selling raw ingredients directly.')}
       </div>
     </section>
 
@@ -879,7 +908,7 @@ def build_dough() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section id="glenn-hot-pick">
       <h2>How to Sell Furniture at Top Price to Glenn</h2>
       <p class="pp-prose">Glenn rotates his featured furniture request every day at <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server time</a>. Check the Hot Pick before dumping spare timber, stone, or fibers straight into the shop. Crafting the requested piece multiplies your Dough return per raw resource without costing Lucasprouts or stamina potions. Also claim all <a href="/petit-planet/codes/">active Petit Planet codes</a> for an instant 1,000+ bonus Dough boost early on.</p>
-      {fig('/assets/petit-planet/frames/beginner-daily.webp', 'Petit Planet daily checklist overview used to track profitable daily routines', 'Pair Glenn Hot Picks with daily StarDash runs for steady house-upgrade funding.')}
+      {fig('/assets/petit-planet/frames/neighbors-voyage.webp', 'Petit Planet farm plot harvest scene with crops and Neighbor Yunguo', 'Harvest crops daily and pair cooked meals with StarDash orders and Glenn Hot Picks.')}
     </section>
 
     <section id="do-not-sell">
@@ -903,12 +932,12 @@ def build_multiplayer() -> tuple[str, list[tuple[str, str]], list[str]]:
     ])
     faqs = [
         ("Does Petit Planet have shared-world co-op where two players build one planet?", "No. Each player owns and builds their own personal planet. Friends visit your planet (up to 7 visitors at once) to explore, water crops, trade, and socialize, or meet at the Galactic Bazaar."),
-        ("Can PC, iOS, and Android players play together?", "Yes. Cross-play and cross-save work seamlessly across Windows PC, iOS, and Android—provided you and your friends select the exact same regional server (America, Europe, or Asia)."),
+        ("Can PC, iOS, and Android players play together?", "Yes, within the same regional server. HoYoverse accounts carry progress across Windows PC, iOS, and Android, and players on the same official server (America, Europe, Asia, or TW,HK,MO) can visit each other; cross-server play and server transfers are not supported."),
         ("Why can't my friend harvest items or use tools on my planet?", "Visiting tools and harvesting are controlled by the host's Visitor Management settings and multiplayer Eco Vitality limits. Update Visitor Management if you want friends to gather resources."),
     ]
     body = f"""
     <div class="answer-box">
-      Petit Planet supports <strong>PC, iOS, and Android cross-play</strong> with up to <strong>7 visitors plus the host</strong> on a planet, a 75-friend YooHoo roster, offline visits via <strong>Star Codes</strong>, and the <strong>Galactic Bazaar</strong> social hub—as long as everyone plays on the <strong>same regional server</strong>.
+      Petit Planet supports <strong>same-server PC, iOS, and Android multiplayer</strong> with up to <strong>7 visitors plus the host</strong> on a planet, a 75-friend YooHoo roster, offline planet tours via <strong>Star Codes</strong>, and the <strong>Galactic Bazaar</strong> social hub—as long as everyone plays on the exact same official server (<strong>{esc(SERVER_NAMES_TEXT)}</strong>).
     </div>
 
     <div class="table-wrap">
@@ -916,12 +945,12 @@ def build_multiplayer() -> tuple[str, list[tuple[str, str]], list[str]]:
         <thead><tr><th>Multiplayer Feature</th><th>Version 1.0 Rule</th></tr></thead>
         <tbody>
           <tr><td><strong>Unlock Requirement</strong></td><td>Progress early story memos (<em>Another Mysterious Visitor</em>) and build the new pier.</td></tr>
-          <tr><td><strong>Visitors per Planet</strong></td><td>Up to <strong>7 guests + 1 host</strong> simultaneously.</td></tr>
-          <tr><td><strong>Friend List Cap</strong></td><td>Up to <strong>75 friends</strong> in the YooHoo phone app.</td></tr>
-          <tr><td><strong>Cross-Play &amp; Cross-Save</strong></td><td><span class="tag yes">Confirmed</span> Windows PC, iOS, and Android share play and HoYoverse account progress.</td></tr>
-          <tr><td><strong>Cross-Server Play</strong></td><td><span class="tag no">Unsupported</span> Must choose the same regional server (America / Europe / Asia); no server transfers.</td></tr>
+          <tr><td><strong>Visitors per Planet</strong></td><td>Up to <strong>7 guests + 1 host</strong> simultaneously (developer-reported &amp; community-verified).</td></tr>
+          <tr><td><strong>Friend List Cap</strong></td><td>Up to <strong>75 friends</strong> in the YooHoo phone app (plus up to 5 Best Friends and 60 Acquaintances; community-reported).</td></tr>
+          <tr><td><strong>Cross-Play &amp; Cross-Save</strong></td><td><span class="tag yes">Same-Server</span> Shared HoYoverse Account across Windows PC, iOS, and Android; PC/mobile same-server play is community-verified.</td></tr>
+          <tr><td><strong>Cross-Server Play</strong></td><td><span class="tag no">Unsupported</span> Official FAQ (167464): four separate servers (<strong>{esc(SERVER_NAMES_TEXT)}</strong>); Asia and TW,HK,MO are separate, and server transfers are not supported.</td></tr>
           <tr><td><strong>Shared Permanent World</strong></td><td><span class="tag no">No</span> Every player manages an individual planet; co-op centers on visits, trading, and events.</td></tr>
-          <tr><td><strong>Offline Visiting</strong></td><td><span class="tag yes">Supported</span> Share a <strong>Star Code</strong> from your Planet Owner Panel so friends can tour even when you are offline.</td></tr>
+          <tr><td><strong>Offline Planet Tours</strong></td><td><span class="tag yes">Supported</span> Share a <strong>Star Code</strong> from your Planet Owner Panel so online friends can tour your planet while you are offline.</td></tr>
         </tbody>
       </table>
     </div>
@@ -934,18 +963,18 @@ def build_multiplayer() -> tuple[str, list[tuple[str, str]], list[str]]:
       <ol class="quick-steps">
         <li>Follow the opening story until you finish <em>Another Mysterious Visitor</em> and construct the new pier, unlocking the <strong>YooHoo</strong> app on your phone.</li>
         <li>Open <strong>YooHoo</strong> → <strong>Friend Requests</strong>.</li>
-        <li>Enter your friend's unique <strong>UID</strong> and send the request (confirm both accounts are on the same regional server).</li>
+        <li>Enter your friend's unique <strong>UID</strong> and send the request (confirm both accounts are on the exact same server: {esc(SERVER_NAMES_TEXT)}).</li>
         <li>Once accepted, select their profile in YooHoo to visit their planet, chat, or send gifts.</li>
       </ol>
-      {fig('/assets/petit-planet/frames/multiplayer-friends.webp', 'Petit Planet YooHoo friend list and UID invitation menu', 'Add up to 75 friends in YooHoo using their HoYoverse UID.')}
+      {fig('/assets/petit-planet/frames/multiplayer-friends.webp', 'Petit Planet in-game multiplayer photo and postcard sharing screen with players posing together', 'Take group photos and share postcards with friends after visiting each other on the same server.')}
     </section>
 
     <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
 
     <section id="star-codes">
       <h2>Visit Planets With Star Codes &amp; the Galactic Bazaar</h2>
-      <p class="pp-prose">Generate a <strong>Star Code</strong> from your Planet Owner Panel to share your planet layout publicly or with friends—Star Codes allow tours even when the owner is offline. For live matchmaking, head to <strong>Elsasani Pier</strong> to visit the <strong>Galactic Bazaar</strong>, where you can chat with Planet Tenders across your server, hang out in cafes, trade Gold Stellar flowers with Nimue for Spellbubbles, and host <strong>Best Friend ceremonies</strong>.</p>
-      {fig('/assets/petit-planet/frames/multiplayer-visit.webp', 'Petit Planet multiplayer planet visit and social gathering interface', 'Visit friends to water hybrid flower beds, compare Greenmarket prices, and trade via trading racks.')}
+      <p class="pp-prose">Generate a <strong>Star Code</strong> from your Planet Owner Panel to share your planet layout publicly or with friends—Star Codes allow online players on your server to tour even while you are offline. For live matchmaking, head to <strong>Elsasani Pier</strong> to visit the <strong>Galactic Bazaar</strong>, where you can chat with Planet Tenders across your server, hang out in cafes, trade Gold Stellar flowers with Nimue for Spellbubbles, and host <strong>Best Friend ceremonies</strong>.</p>
+      {fig('/assets/petit-planet/frames/multiplayer-visit.webp', 'Petit Planet social album and postcard preview interface featuring players hanging out', 'Social albums and Star Codes let friends browse setups, water hybrid flowers, and check Greenmarket prices.')}
     </section>
 
     <section id="eco-vitality">
@@ -973,26 +1002,26 @@ def build_platforms() -> tuple[str, list[tuple[str, str]], list[str]]:
     ])
     faqs = [
         ("Is Petit Planet coming to Nintendo Switch 1 or PS5?", "No. Nintendo Switch 1, PS5, and Xbox have no announced versions. Only Nintendo Switch 2 is officially scheduled for 2027."),
-        ("How many GB is Petit Planet on PC, iOS, and Android?", "Plan for about 18 GB of free SSD space on Windows PC, ~10 GB on iOS, and ~12 GB on Android."),
-        ("Can you play Petit Planet on Steam Deck?", "Petit Planet is not listed on Steam, but Steam Deck owners play it by installing the Windows PC launcher in Desktop Mode and running it via Steam as a non-Steam game with Proton."),
-        ("Does Petit Planet work offline or have manual saves?", "No. Petit Planet requires an active internet connection and automatically saves progress to your HoYoverse cloud account."),
+        ("How many GB is Petit Planet on PC, iOS, and Android?", "Official Recommended Devices notices list 18 GB of free storage on PC (SSD recommended), 10 GB on iOS, and 12 GB on Android."),
+        ("Does Petit Planet support controllers or Steam Deck at launch?", "No native controller support is available in the Version 1.0 launch build (official FAQ 167464 recommends keyboard and mouse on PC, with controller support planned for future updates). Petit Planet is not natively on Steam; Steam Deck users rely on unofficial Desktop Mode Proton setups with keyboard/mouse input mapping."),
+        ("Does Petit Planet work offline or have manual saves?", "No. Petit Planet requires an active internet connection and automatically saves progress to your HoYoverse cloud account, locked to your chosen server (America, Europe, Asia, or TW,HK,MO)."),
     ]
     body = f"""
     <div class="answer-box">
-      Petit Planet is live now on <strong>Windows PC</strong> (HoYoPlay, Epic Games Store, and Google Play Games PC), <strong>iOS</strong>, and <strong>Android</strong>, with <strong>Nintendo Switch 2 planned for 2027</strong>. It is not available on Switch 1, PS5, Xbox, or native Steam.
+      Petit Planet is live now on <strong>Windows PC</strong> (HoYoPlay, Epic Games Store, and Google Play Games PC), <strong>iOS</strong>, and <strong>Android</strong> (compatible with HarmonyOS; emulators not supported), with <strong>Nintendo Switch 2 planned for 2027</strong>. Native <strong>controller support is not available in Version 1.0</strong> (keyboard and mouse recommended on PC; controller support planned later).
     </div>
 
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Platform</th><th>Status</th><th>Price</th><th>Online Sub</th><th>Crossplay / Cross-Save</th></tr></thead>
+        <thead><tr><th>Platform</th><th>Status</th><th>Price</th><th>Online Sub</th><th>Crossplay / Account Sync</th></tr></thead>
         <tbody>
-          <tr><td><strong>Windows PC</strong> (HoYoPlay / Epic / Google Play Games)</td><td><span class="tag yes">Live (Dec 4, 2026)</span></td><td>Free-to-Play</td><td>None</td><td><span class="tag yes">Confirmed</span> with iOS &amp; Android (same server)</td></tr>
-          <tr><td><strong>iOS / iPadOS</strong> (App Store)</td><td><span class="tag yes">Live (Dec 4, 2026)</span></td><td>Free-to-Play</td><td>None</td><td><span class="tag yes">Confirmed</span> with PC &amp; Android (same server)</td></tr>
-          <tr><td><strong>Android</strong> (Google Play)</td><td><span class="tag yes">Live (Dec 4, 2026)</span></td><td>Free-to-Play</td><td>None</td><td><span class="tag yes">Confirmed</span> with PC &amp; iOS (same server)</td></tr>
-          <tr><td><strong>Nintendo Switch 2</strong></td><td><span class="tag tbd">Planned 2027</span></td><td>TBA (F2P expected)</td><td>TBA</td><td><span class="tag tbd">TBD</span> (console date &amp; transfer rules pending)</td></tr>
+          <tr><td><strong>Windows PC</strong> (HoYoPlay / Epic / Google Play Games)</td><td><span class="tag yes">Live (Dec 4, 2026)</span></td><td>Free-to-Play</td><td>None</td><td><span class="tag yes">Same-Server Sync</span> Shared HoYoverse Account; PC/mobile same-server play community-verified</td></tr>
+          <tr><td><strong>iOS / iPadOS</strong> (App Store)</td><td><span class="tag yes">Live (Dec 4, 2026)</span></td><td>Free-to-Play</td><td>None</td><td><span class="tag yes">Same-Server Sync</span> Shared HoYoverse Account; PC/mobile same-server play community-verified</td></tr>
+          <tr><td><strong>Android</strong> (Google Play; HarmonyOS compatible)</td><td><span class="tag yes">Live (Dec 4, 2026)</span></td><td>Free-to-Play</td><td>None</td><td><span class="tag yes">Same-Server Sync</span> Shared HoYoverse Account; official notice states emulators are not currently supported</td></tr>
+          <tr><td><strong>Nintendo Switch 2</strong></td><td><span class="tag tbd">Planned 2027</span></td><td>TBA (F2P expected)</td><td>TBA</td><td><span class="tag tbd">TBD</span> (console launch window &amp; crossplay/transfer rules pending)</td></tr>
           <tr><td><strong>Nintendo Switch 1</strong></td><td><span class="tag no">Not Available</span></td><td>—</td><td>—</td><td>No release plan announced</td></tr>
           <tr><td><strong>PS5 &amp; Xbox Series X|S</strong></td><td><span class="tag no">Not Available</span></td><td>—</td><td>—</td><td>No PlayStation or Xbox version announced</td></tr>
-          <tr><td><strong>Steam Deck</strong></td><td><span class="tag tbd">Unofficial (Proton)</span></td><td>Free-to-Play</td><td>None</td><td>Uses your Windows PC HoYoverse account via non-Steam install</td></tr>
+          <tr><td><strong>Steam Deck</strong></td><td><span class="tag tbd">Unofficial (Proton)</span></td><td>Free-to-Play</td><td>None</td><td>No native Steam build or native gamepad support; requires unofficial Proton + keyboard/mouse mapping</td></tr>
         </tbody>
       </table>
     </div>
@@ -1001,33 +1030,38 @@ def build_platforms() -> tuple[str, list[tuple[str, str]], list[str]]:
     <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
 
     <section id="specs">
-      <h2>Download Size &amp; PC System Requirements</h2>
-      <p class="pp-prose">Download the PC client directly via the <a href="https://planet.hoyoverse.com/en-us/home" rel="noopener noreferrer" target="_blank">official Petit Planet site (HoYoPlay)</a> or the <a href="https://store.epicgames.com/p/petit-planet-5f821d" rel="noopener noreferrer" target="_blank">Epic Games Store</a>. Reserve at least <strong>18 GB on PC (SSD recommended)</strong>, <strong>~10 GB on iOS</strong>, or <strong>~12 GB on Android</strong> to leave room for seasonal patches.</p>
+      <h2>Official Download Size &amp; Device System Requirements</h2>
+      <p class="pp-prose">Download the PC client directly via the <a href="https://planet.hoyoverse.com/en-us/home" rel="noopener noreferrer" target="_blank">official Petit Planet site (HoYoPlay)</a> or the <a href="https://store.epicgames.com/p/petit-planet-5f821d" rel="noopener noreferrer" target="_blank">Epic Games Store</a>. Official Recommended Devices notices (167463 / 167465) specify <strong>18 GB free on PC (SSD recommended)</strong>, <strong>10 GB on iOS</strong>, and <strong>12 GB on Android</strong>:</p>
+      {fig('/assets/petit-planet/store-ui/official-device-specs.webp', 'Official Petit Planet Recommended and Minimum Devices specification chart covering PC, iOS, and Android', 'Official HoYoverse launch device chart: 18 GB PC (SSD recommended), 10 GB iOS, and 12 GB Android.', eager=True)}
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Spec</th><th>Minimum (PC)</th><th>Recommended (PC)</th></tr></thead>
+          <thead><tr><th>Platform &amp; Spec</th><th>Minimum (Official)</th><th>Recommended (Official)</th></tr></thead>
           <tbody>
-            <tr><td><strong>OS</strong></td><td>Windows 10 / 11 (64-bit)</td><td>Windows 10 / 11 (64-bit)</td></tr>
-            <tr><td><strong>CPU</strong></td><td>Intel Core i7-7700 / AMD Ryzen 5 3600</td><td>Intel Core i5 (12th Gen) / AMD Ryzen 5 5600 Series</td></tr>
-            <tr><td><strong>RAM</strong></td><td>8 GB</td><td>16 GB</td></tr>
-            <tr><td><strong>GPU</strong></td><td>NVIDIA GeForce GTX 1060 / AMD Radeon RX 590</td><td>NVIDIA GeForce RTX 2060 / AMD Radeon RX 5600 XT</td></tr>
-            <tr><td><strong>DirectX &amp; Storage</strong></td><td>DirectX 11.1 · ~18 GB free</td><td>DirectX 11.1 · ~18 GB SSD</td></tr>
+            <tr><td><strong>PC OS</strong></td><td>Windows 8</td><td>Windows 10 (64-bit) or later</td></tr>
+            <tr><td><strong>PC CPU</strong></td><td>Intel Core i7-7700 / AMD Ryzen 5 3600 Series</td><td>Intel Core i5 (12th Gen) / AMD Ryzen 5 5600 Series or better</td></tr>
+            <tr><td><strong>PC GPU</strong></td><td>NVIDIA GeForce GTX 1060 / AMD Radeon RX 590</td><td>NVIDIA GeForce RTX 2060 / AMD Radeon RX 5600 XT or better</td></tr>
+            <tr><td><strong>PC RAM &amp; Storage</strong></td><td>8 GB RAM · DirectX 11.1 · 18 GB free</td><td>16 GB+ RAM · DirectX 11.1+ · 18 GB SSD</td></tr>
+            <tr><td><strong>iOS / iPadOS</strong></td><td>iOS 15 · iPhone XS / iPad Air (2019) · 4 GB RAM · 10 GB</td><td>iOS 26+ · iPhone 12 Pro+ / iPad Air (2020)+ · 6 GB+ RAM · 10 GB</td></tr>
+            <tr><td><strong>Android</strong></td><td>Android 9 · Snapdragon 855 / Dimensity 1000 / Kirin 990 · 6 GB RAM · 12 GB</td><td>Android 16+ · Snapdragon 8 Gen 1 / Dimensity 9000 / Kirin 9010+ · 8 GB+ RAM · 12 GB</td></tr>
           </tbody>
         </table>
       </div>
-      {fig('/assets/petit-planet/frames/platforms-gameplay.webp', 'Petit Planet PC Version 1.0 exploration view showing crisp 3D planet graphics and HUD', 'PC builds run cleanly on mid-range GPUs; install on an SSD for faster Starsea Voyage loading.')}
+      {fig('/assets/petit-planet/store-ui/hoyoplay-library.webp', 'Official HoYoPlay PC launcher screenshot showing the bottom-left game library button and Petit Planet card', 'Install Petit Planet on Windows PC through HoYoPlay: open the bottom-left library icon and select Petit Planet (uninstall any older test client first).')}
     </section>
 
     <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
 
     <section id="steam-deck">
-      <h2>Steam Deck &amp; Controller Support</h2>
-      <p class="pp-prose"><strong>Controller support:</strong> Petit Planet supports gamepads on PC and handheld setups, though button prompts and launcher pass-through can differ between HoYoPlay and Epic Games Store. <strong>Steam Deck workaround:</strong> Switch to Desktop Mode, download the official HoYoPlay Windows installer, add the installer/launcher to Steam as a non-Steam game, enable Proton compatibility, and sign in with your HoYoverse account.</p>
+      <h2>Controller Support &amp; Unofficial Steam Deck Notes</h2>
+      <div class="callout warn">
+        <strong>Official Launch FAQ (167464):</strong> Native controller support is <strong>not available</strong> in the current Version 1.0 build. HoYoverse recommends using a keyboard and mouse on PC and states that controller support is planned for future versions.
+      </div>
+      <p class="pp-prose"><strong>Third-party remapping vs native support:</strong> Mapping keyboard/mouse inputs to a gamepad via Steam Input or third-party tools is not native controller support, and on-screen prompts remain keyboard/mouse. <strong>Unofficial Steam Deck workaround:</strong> Because Petit Planet is not natively listed on Steam and does not officially support Linux/Proton, handheld testing is community-driven—players install the HoYoPlay Windows launcher in Desktop Mode as a non-Steam game under Proton with a keyboard/mouse control layout, and compatibility can break after launcher updates.</p>
     </section>
 
     <section id="offline-save">
-      <h2>Offline Mode, Autosave &amp; Server Lock</h2>
-      <p class="pp-prose">Petit Planet is an always-online live-service life simulator with <strong>automatic cloud saving</strong> linked to your HoYoverse account. There is no offline single-player mode. Your progress syncs automatically between PC and mobile, but stays locked to the regional server (America, Europe, or Asia) you select when creating your character—check our <a href="/petit-planet/multiplayer/">multiplayer guide</a> before picking a region.</p>
+      <h2>Offline Mode, Autosave &amp; 4-Server Lock</h2>
+      <p class="pp-prose">Petit Planet is an always-online live-service life simulator with <strong>automatic cloud saving</strong> linked to your HoYoverse account. There is no offline single-player mode. Official Launch FAQ (167464) confirms four separate servers—<strong>{esc(SERVER_NAMES_TEXT)}</strong>—where data is completely independent and <strong>server transfers are not supported</strong> (Asia and TW,HK,MO are separate servers even though both reset at UTC+8). Check our <a href="/petit-planet/multiplayer/">multiplayer guide</a> before creating your character.</p>
     </section>
     """
     return body, faqs, []
@@ -1073,7 +1107,7 @@ def build_flower_breeding() -> tuple[str, list[tuple[str, str]], list[str]]:
       <pre class="layout-diagram">[Flower A] [Flower A] [ Empty  ]
 [ Empty  ] [Flower B] [Flower B]
 --- 2-tile path gap between species ---</pre>
-      {fig('/assets/petit-planet/frames/flower-hybrids.webp', 'Petit Planet rare hybrid flower colors growing in an organized multi-bed garden', 'Isolate Tier 2 and Tier 3 parent pairs in dedicated beds so you know exact parent lineage.')}
+      {fig('/assets/petit-planet/frames/flower-hybrids.webp', 'Petit Planet garden scene with blooming orange and red flower clusters beside a grassy path', 'Keep dedicated parent flower pairs in isolated beds so stray blooms do not mix your target color lineage.')}
     </section>
 
     <section id="recipes">
@@ -1123,14 +1157,17 @@ def build_vs_heartopia() -> tuple[str, list[tuple[str, str]], list[str]]:
           <tr><td><strong>NPCs &amp; Companions</strong></td><td>{NEIGHBORS_COUNT} free animal-like Neighbors moving onto your planet + {STAFF_COUNT} coordinators</td><td>Town NPCs (Doris, hobby mentors) + adoptable cats &amp; pets</td></tr>
           <tr><td><strong>Multiplayer Style</strong></td><td>Visit friends' planets (up to 7 guests, offline Star Codes) + Galactic Bazaar</td><td>Shared open town neighborhoods, watering groups, and town events</td></tr>
           <tr><td><strong>Core Hobbies</strong></td><td>Farming, flower crossbreeding, fishing, bugs, cooking, StarDash deliveries</td><td>Fishing, cooking, gardening, birdwatching, insect catching, music</td></tr>
-          <tr><td><strong>Monetization</strong></td><td>Cosmetic Starsea Call gacha (10-pull pity, non-expiring Curio Cloth/Yarn), $2.99 monthly pass, Solo/Duo Travel Passes</td><td>Free-to-play with cosmetic fashion/housing gacha, passes, and daily progression cadence</td></tr>
-          <tr><td><strong>Daily Reset</strong></td><td>06:00 server time (America/Europe/Asia)</td><td>Daily server schedule + rotating weather events (Rainbow/Snow)</td></tr>
+          <tr><td><strong>Monetization</strong></td><td>Cosmetic Starsea Call gacha (4 banner groups, 10-pull pity, non-expiring Curio Cloth/Blocks/Yarn/Blocks), 30-day Planet Nurturing Pass, Solo/Duo Travel Passes</td><td>Free-to-play with cosmetic fashion/housing gacha, passes, and daily progression cadence</td></tr>
+          <tr><td><strong>Daily Reset</strong></td><td>06:00 server time ({esc(SERVER_NAMES_TEXT)} — 4 independent servers)</td><td>Daily server schedule + rotating weather events (Rainbow/Snow)</td></tr>
           <tr><td><strong>Account Link</strong></td><td>HoYoverse Account (separate from Heartopia)</td><td>XD / Steam Account (separate from Petit Planet)</td></tr>
         </tbody>
       </table>
     </div>
 
-    {fig('/assets/petit-planet/frames/vsh-comparison.webp', 'Petit Planet cosmic planet view illustrating full-island terraforming and cozy life-sim presentation', 'Petit Planet emphasizes planet-wide sculpting and Starsea island hopping over shared town plots.', eager=True)}
+    <div class="media-grid">
+      {fig('/assets/petit-planet/frames/beginner-planetmaker.webp', 'Petit Planet outdoor furniture layout and decor placement interface', 'Petit Planet centers on decorating and sculpting your own private floating planet.', eager=True)}
+      {fig('/assets/petit-planet/frames/neighbors-voyage.webp', 'Petit Planet farm harvest scene alongside animal Neighbor Yunguo', 'Move in up to 10 free Version 1.0 animal Neighbors who live and help around your planet.')}
+    </div>
 
     <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
 
@@ -1174,7 +1211,7 @@ def build_about() -> tuple[str, list[tuple[str, str]], list[str]]:
       <h2>What This Section Covers</h2>
       <ul>
         <li><strong>Live Rewards &amp; Events:</strong> Active redemption codes ({CODES_COUNT} verified for Version 1.0) and Season of Snowfall deadlines.</li>
-        <li><strong>Verified Rosters &amp; Economy:</strong> All {NEIGHBORS_COUNT} official movable Neighbors with portraits and loved gifts, official Starsea Call probability disclosures, and Travel Pass USD tiers.</li>
+        <li><strong>Verified Rosters &amp; Economy:</strong> All {NEIGHBORS_COUNT} official movable Neighbors with portraits and loved gifts, official Starsea Call probability disclosures across all four banner groups, and Travel Pass rules.</li>
         <li><strong>Practical Gameplay Loops:</strong> Hexia vs Taffeh starter guidance, 06:00 server daily reset tables, Planet Maker App tips, Dough farming, flower crossbreeding, and multiplayer setup.</li>
       </ul>
       <h2>Editorial Verification Standards</h2>
