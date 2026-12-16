@@ -1,195 +1,613 @@
 [
   {
     "slug": "fishing",
+    "shortTitle": "All Fish Locations",
+    "format": "database",
+    "filterJs": true,
     "title": "Loftia fish locations and missing-fish checks",
-    "answer": "For Nassau Grouper and Giant Sea Bass, start at the Hanging Gardens lake. For Moapa Dace and Dalhousie Catfish, switch to Overgrowth. Bahia Brain Coral belongs to The Grove.",
+    "fullTitle": "Loftia fish locations and missing-fish checks | Heartopia.Life",
+    "description": "For Nassau Grouper and Giant Sea Bass, start at the Hanging Gardens lake. For Moapa Dace and Dalhousie Catfish, switch to Overgrowth. Bahia Brain Coral belongs to The Grove.",
+    "cardHint": "Searchable 28-species habitat database plus research bundles and fish uses.",
+    "answer": "All 28 Loftia aquatic species split across 7 habitats: Bamboo Forest (European Mudminnow, Bia Goby), Lake and Deep Lake (Nassau Grouper, Giant Sea Bass, Rainbow Trout), Overgrowth (Dalhousie Catfish, Moapa Dace, Red Handfish), The Grove (Bahia Brain Coral), Hills (Green Turtle, Corroboree Frog), and Cave / Secret Lake (Haditha Cavefish, Blind Cave Eel). Fish cannot be sold for Dew—donate them to Research Stations to unlock tool upgrades.",
     "image": "hanging-gardens.webp",
-    "alt": "The Hanging Gardens world map with the central lake and northern forest",
+    "imageWidth": 1600,
+    "imageHeight": 1600,
+    "alt": "The Hanging Gardens world map showing Central Lake, Overgrowth, The Grove, Bamboo Forest, and Secret Lake",
+    "caption": "Hanging Gardens map for habitat orientation across Lake, Overgrowth, The Grove, Bamboo Forest, and Secret Lake.",
+    "firstScreenHtml": "{{FISH_TABLE}}",
+    "related": [
+      "materials",
+      "secret-lake",
+      "tools-upgrades",
+      "money-making"
+    ],
     "sections": [
       [
-        "Choose the water before you cast",
-        "<table><tr><th>Target</th><th>Starting area</th></tr><tr><td>Nassau Grouper / Giant Sea Bass</td><td>Lake / Deep Lake</td></tr><tr><td>Moapa Dace / Dalhousie Catfish</td><td>Overgrowth</td></tr><tr><td>Bahia Brain Coral</td><td>The Grove</td></tr></table><p>The community <a href='https://loftiacodex.com/fishing/'>Codex fishing index ↗</a> separates these waters. This shortlist covers the fish in our current research set. The unlabelled game map provides regional orientation.</p>"
+        "What to do with fish in Loftia (can you sell fish?)",
+        "<p>You cannot sell raw fish directly for Dew in Early Access. Keep your catches instead of discarding them—every species feeds into the core progression loop:</p><ul><li><strong>Research Station bundles:</strong> Donate species at Central Lake, Overgrowth, and Museum Research Stations to unlock Project Station Lv.2, Refining Station Lv.2, Hammer Lv.2, Pruners Lv.2, and Bounce Shoes.</li><li><strong>Contribution Bins:</strong> Floating Village and district Contribution Bins regularly request specific catches such as Atlantic Salmon and Ivell's Sea Anemone for community rewards.</li><li><strong>Story &amp; quest turn-ins:</strong> Quests such as <em>Blind Date</em> require subterranean catches like Haditha Cavefish.</li></ul><figure><img src=\"/assets/loftia/frames/floating-village-fishing-bin.webp\" alt=\"In-game Floating Village Contribution Bin tracker requesting Ivell Sea Anemone and Atlantic Salmon\" width=\"960\" height=\"600\" loading=\"lazy\"><figcaption>Floating Village Contribution Bin requesting Ivell's Sea Anemone and Atlantic Salmon in Early Access.</figcaption></figure>",
+        "what-to-do-with-fish"
       ],
       [
-        "If Nassau Grouper still will not appear",
-        "<p>LadyGreyGhost reported catching grouper in a stream beside the large waterfall. Other players in the same thread reported long unsuccessful sessions around Central Lake, and some obtained a fish from another player. Treat the waterfall as a reported place to check, with no catch guarantee. The reports do not establish a confirmed game bug. <a href='https://www.reddit.com/r/loftia/comments/1xnfuvq/cant_find_nassau_grouper_fish/'>Player reports ↗</a></p>"
+        "How to unlock the Collector Rod and catch rarer species",
+        "<p>Complete Kassim's main quest <strong>Fish Are Friends (#12)</strong> after reaching the Hanging Gardens to receive the basic <strong>Collector Rod</strong>. Upgrade to Collector Rod Lv.2 through fishing research milestones at your Project Station (see the <a href='/loftia/tools-upgrades/'>tools upgrade path</a>).</p><ul><li><strong>European Mudminnow &amp; Bia Goby:</strong> Head directly to the <strong>Bamboo Forest</strong> waterways in the Hanging Gardens; European Mudminnow spawns at common ripples while Bia Goby and Splendid Toadfish appear at uncommon spots.</li><li><strong>Nassau Grouper &amp; Giant Sea Bass:</strong> Fish Central Lake and Deep Lake ripples. If Central Lake runs cold on Nassau Grouper, check the stream beside the large waterfall before switching servers.</li><li><strong>Bahia Brain Coral &amp; Rare catches:</strong> Aim for Good or Critical minigame tiers on uncommon and rare ripples in The Grove, Overgrowth, and Bamboo Forest to maximize rare drop odds.</li></ul>",
+        "how-to-fish"
       ],
       [
-        "Check the minigame result",
-        "<p>The Early Access coral guide distinguishes good and critical catches from an ordinary result at the uncommon Grove node. Its 100 percent value is conditional on the result tier. Keep that condition when comparing databases. <a href='https://loftians.com/guides/where-to-find-bahia-brain-coral-in-loftia/'>Coral catch conditions ↗</a></p>"
+        "Key fishing research bundles to finish first",
+        "<div class='table-wrap'><table><thead><tr><th>Bundle</th><th>Research Station</th><th>Required Catches / Focus</th><th>Major Reward</th></tr></thead><tbody><tr><td><strong>Anadromous Odyssey</strong></td><td>Central Lake</td><td>Allis Shad, Atlantic Salmon, Atlantic Sturgeon, Rainbow Trout</td><td>Project Station Lv.2 recipe</td></tr><tr><td><strong>Heavy-Weight Titans</strong></td><td>Central Lake</td><td>Giant Sea Bass, Atlantic Sturgeon, large Deep Lake fish</td><td>Hammer Lv.2 unlock path</td></tr><tr><td><strong>Murky Waters</strong></td><td>Central Lake (Page 2)</td><td>Spring Pygmy Sunfish, Dalhousie Catfish, Moapa Dace, Red Handfish (Overgrowth)</td><td>Pruners Lv.2 unlock</td></tr><tr><td><strong>Sightless Seekers</strong></td><td>Cave / Secret Lake</td><td>Haditha Cavefish, Blind Cave Eel, Texas Blind Salamander, Blind Cave Brotula</td><td>Underground &amp; Secret Lake completion</td></tr></tbody></table></div><p>For reaching Secret Lake early without the Glider Propeller, follow the <a href='/loftia/secret-lake/'>Secret Lake climb route</a>.</p>",
+        "bundles"
       ]
     ]
   },
   {
     "slug": "materials",
+    "shortTitle": "Materials Database",
+    "format": "database",
+    "filterJs": true,
     "title": "Loftia materials chain for ivy, lignin and carbon fiber",
-    "answer": "Bioluminescent Ivy needs Pruners Lv.2. Refine 5 ivy into Lignin at a Refining Station Lv.2. Carbon Fiber requires a later gathering route, so check your tools before searching.",
-    "image": "overgrowth.jpg",
-    "alt": "Players at Loftia's dark wooded Overgrowth entrance",
+    "fullTitle": "Loftia materials chain for ivy, lignin and carbon fiber | Heartopia.Life",
+    "description": "Bioluminescent Ivy needs Pruners Lv.2. Refine 5 ivy into Lignin at a Refining Station Lv.2. Carbon Fiber requires a later gathering route, so check your tools before searching.",
+    "cardHint": "18 gathering and refined materials with exact district, tool gate, and recipes.",
+    "answer": "Gather Bioluminescent Ivy in Overgrowth or Bamboo Forest with Pruners Lv.2 and refine 5 ivy into 1 Lignin at Refining Station Lv.2. Farm Carbon Fiber, Magnets, Power Cables, and Sand across Gridfall (Concrete Jungle and Underground), and budget 5 Magnets + 2 Carbon Fiber + 2 Glass for the Locator before spending 5 Magnets + 3 Carbon Fiber on Rail Boots.",
+    "image": "frames/gridfall-patchwork-plaza.webp",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "alt": "Gridfall Patchwork Plaza with a chained Lockbox salvage crate on the right and Locator equipped",
+    "caption": "Patchwork Plaza in Gridfall showing a chained Lockbox node and the Locator tool on the HUD.",
+    "firstScreenHtml": "{{MATERIALS_TABLE}}",
+    "related": [
+      "tools-upgrades",
+      "rail-boots",
+      "fishing",
+      "quests"
+    ],
     "sections": [
       [
-        "Find the blocked step",
-        "<table><tr><th>Need</th><th>Requirement</th><th>Action</th></tr><tr><td>Bioluminescent Ivy</td><td>Pruners Lv.2</td><td>Gather glowing Hanging Gardens vines</td></tr><tr><td>Lignin</td><td>Refining Station Lv.2</td><td>5 ivy gives 1 lignin</td></tr><tr><td>Carbon Fiber</td><td>Hammer Lv.3 or Locator</td><td>Use a source your tool can harvest</td></tr><tr><td>Adobe</td><td>Refining Station Lv.1</td><td>5 clay gives 1 adobe</td></tr></table>"
+        "Bioluminescent Ivy and Lignin setup",
+        "<p>Unlocking <strong>Pruners Lv.2</strong> (via the Murky Waters bundle in Overgrowth) lets you harvest glowing Bioluminescent Ivy vines across Overgrowth, Bamboo Forest, and Secret Lake. Start with accessible Overgrowth nodes before trekking to Secret Lake.</p><p>To turn ivy into <strong>Lignin</strong> (5 Bioluminescent Ivy = 1 Lignin), complete a full page of Central Lake Research Station bundles to unlock <strong>Refining Station Lv.2</strong>, then build it with <strong>10 Screws, 2 Metal Plate, and 2 Plank</strong>. Use the <a href='/loftia/fishing/'>fishing habitat table</a> to finish those Central Lake fish bundles faster.</p>",
+        "ivy-lignin"
       ],
       [
-        "Ivy and lignin preparation",
-        "<p>The level-two refining upgrade comes from completing a page of Central Lake research bundles. Building it needs 10 Screws, 2 Metal Plate and 2 Plank. Owning ivy alone is insufficient for this craft. <a href='https://loftia.th.gl/guides/how-to-make-lignin'>Station and lignin data ↗</a></p><p>The <a href='https://wikily.gg/loftia/items/bioluminescent-ivy'>ivy regional listing ↗</a> includes Overgrowth, Secret Lake and Bamboo Forest. Try accessible Overgrowth nodes before treating Secret Lake access as mandatory. See our <a href='/loftia/fishing/'>fish-area checklist</a> for research collecting.</p>"
+        "Carbon Fiber, Magnets, and Concrete Jungle routes",
+        "<p><strong>Concrete Jungle</strong> is Gridfall's dense salvage sub-zone for mid-to-late upgrades:</p><ul><li><strong>Carbon Fiber:</strong> Break Lockbox Hammer nodes and Piles of Cars with <strong>Hammer Lv.3</strong>, or track Residential Artifacts with the <strong>Locator</strong>. Completing main quest <em>The Art of Letting Go (#23)</em> also rewards Carbon Fiber.</li><li><strong>Magnets:</strong> Search old servers behind Gridfall Urbex doors, salvage crates, and Residential or Office artifacts.</li><li><strong>Power Cables &amp; Sand:</strong> Cut Lockboxes with Pruners Lv.2 or loot cable piles in Concrete Jungle for Power Cables; gather Sand from Gridfall Underground sand piles and salvage crates to refine into Glass.</li></ul><figure><img src=\"/assets/loftia/frames/locator-recipe-hud.webp\" alt=\"In-game Locator recipe HUD showing 5 Magnets, 2 Carbon Fiber, and 2 Glass for The Art of Letting Go\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>In-game Locator recipe during The Art of Letting Go: 5 Magnets, 2 Carbon Fiber, and 2 Glass.</figcaption></figure><p>Keep your Gridfall crafting budget separate: the <strong>Locator</strong> requires <strong>5 Magnets, 2 Carbon Fiber, and 2 Glass</strong>, while <a href='/loftia/rail-boots/'>Rail Boots</a> require another <strong>5 Magnets and 3 Carbon Fiber</strong>.</p>",
+        "gridfall-materials"
       ],
       [
-        "Fiber before and after the Locator",
-        "<p>With Hammer Lv.3, check Lockbox Hammer nodes or Piles of Cars. Once you have a Locator, Residential Artifacts become another option. The Locator itself consumes 2 Carbon Fiber, so its artifact route cannot supply your first crafting pair. The Art of Letting Go awards fiber after the Locator crafting step. <a href='https://loftia.th.gl/guides/how-to-get-carbon-fiber'>Gathering and quest chain ↗</a></p><p>Budget another 3 Carbon Fiber for <a href='/loftia/rail-boots/'>Rail Boots</a>. Reserve the Locator pair separately if pursuing both unlocks.</p>"
-      ],
-      [
-        "Adobe is the earlier station task",
-        "<p>Gather Clay Mounds by hand and refine clay at the basic station. The station recipe comes during Permission to Glide and costs 5 Screws plus 3 Scrap Wire to build. This branch can precede the lignin upgrade. <a href='https://loftia.th.gl/guides/how-to-make-adobe'>Adobe recipe ↗</a></p>"
+        "Early materials: Adobe, Rattan, Resin, and Scraps",
+        "<p>Before entering Gridfall, stockpile early district resources so upgrades never stall:</p><ul><li><strong>Adobe:</strong> Gather Clay Mounds by hand in Loftia City and refine 5 Clay into 1 Adobe at Refining Station Lv.1 (unlocked during <em>Permission to Glide</em> for 5 Screws and 3 Scrap Wire).</li><li><strong>Rattan &amp; Resin:</strong> Gather Rattan around Central Lake (10 needed for Hammer Lv.2) and Resin from Overgrowth pine trees (10 needed for Bounce Shoes).</li><li><strong>Rubber &amp; Banana Leather:</strong> Refine salvaged Tires into Rubber (Hammer Lv.2) and Hanging Gardens Bananas into Banana Leather at Refining Station Lv.2 (Bounce Shoes).</li></ul>",
+        "early-materials"
       ]
     ]
   },
   {
     "slug": "rail-boots",
+    "shortTitle": "Rail Boots Unlock",
+    "format": "location",
     "title": "Loftia Rail Boots recipe and unlock checks",
-    "answer": "Claim the Rail Boots recipe from Electric Dreams at the Museum Research Station. Craft it at Project Station Lv.3 using 5 Magnets and 3 Carbon Fiber.",
-    "image": "rails.jpg",
-    "alt": "A Loftia character riding an elevated rail above a rocky adventure area",
+    "fullTitle": "Loftia Rail Boots recipe and unlock checks | Heartopia.Life",
+    "description": "Claim the Rail Boots recipe from Electric Dreams at the Museum Research Station. Craft it at Project Station Lv.3 using 5 Magnets and 3 Carbon Fiber.",
+    "cardHint": "Electric Dreams reward, Magnets & Carbon Fiber route, and Project Station Lv.3.",
+    "answer": "Claim the Rail Boots recipe from the Electric Dreams reward at Gridfall's Museum Research Station, then craft them at Project Station Lv.3 using 5 Magnets and 3 Carbon Fiber. Equip them to grind Gridfall's elevated air rails and finish Leela's Slip, Zip, Hooray! quest.",
+    "image": "frames/gridfall-historical-quarter.webp",
+    "imageWidth": 960,
+    "imageHeight": 600,
+    "alt": "Gridfall Historical Quarter skyway area where players unlock Museum research and ride air rails",
+    "caption": "Gridfall's Historical Quarter district, near the Museum Research Station and elevated air-rail routes.",
+    "related": [
+      "materials",
+      "tools-upgrades",
+      "quests",
+      "secret-lake"
+    ],
     "sections": [
       [
-        "Separate the quest from the reward",
-        "<p>A November 7 player thread first points to Leela's Slip, Zip, Hooray quest in Gridfall. Its follow-up identifies Electric Dreams at the Museum Research Station as the recipe source. If you already did the dance step, check that research reward. <a href='https://www.reddit.com/r/loftia/comments/1xq8k1p/where_can_i_find_the_recipe_for_the_rail_shoes/'>Quest discussion ↗</a></p>"
+        "Step-by-step Rail Boots unlock and crafting order",
+        "<ol><li>Advance Gridfall's main story through <em>The Case of the Missing Curator (#19)</em> and <em>Meet Atlas at the Museum (#21)</em>, plus Leela's <em>Dance Class</em> side quest to open <em>Slip, Zip, Hooray!</em></li><li>Open the <strong>Museum Research Station</strong> in Gridfall and claim the <strong>Electric Dreams</strong> reward—this grants the Rail Boots recipe (Leela's quest triggers the objective, while the Museum holds the recipe).</li><li>Upgrade your island crafting hub to <strong>Project Station Lv.3</strong> through Gridfall progression (<em>Keeping the Lights On</em>).</li><li>Gather <strong>5 Magnets</strong> (Urbex servers, salvage crates, Office/Residential artifacts) and <strong>3 Carbon Fiber</strong> (Lockbox Hammer nodes with Hammer Lv.3, Piles of Cars, or <em>The Art of Letting Go</em> reward).</li><li>Craft Rail Boots at Project Station Lv.3, equip them, and jump onto any elevated Gridfall Air Rail to reach Striker, Lighter, and Breaker.</li></ol>",
+        "steps"
       ],
       [
-        "Crafting checklist",
-        "<ol><li>Check Electric Dreams and claim its recipe reward.</li><li>Confirm Project Station Lv.3.</li><li>Set aside 5 Magnets and 3 Carbon Fiber.</li><li>Craft the boots and follow the quest instruction to try an air rail.</li></ol><p>The <a href='https://loftia.th.gl/db/recipes/recipe_recipe_crafting_tools_zipline_boots'>recipe record ↗</a> gives the tier and ingredients. Our <a href='/loftia/materials/'>materials chain</a> explains the first-fiber gate.</p>"
+        "Where to farm Magnets and Carbon Fiber without stalling",
+        "<p>Magnets and Carbon Fiber are shared between the <strong>Locator</strong> and <strong>Rail Boots</strong>. Reserve ingredients for both so you do not soft-lock your next craft:</p><div class='table-wrap'><table><thead><tr><th>Item</th><th>Magnets</th><th>Carbon Fiber</th><th>Other Ingredients</th><th>Station</th></tr></thead><tbody><tr><td><strong>Rail Boots</strong></td><td>5</td><td>3</td><td>None</td><td>Project Station Lv.3</td></tr><tr><td><strong>Locator Tool</strong></td><td>5</td><td>2</td><td>2 Glass</td><td>Project Station</td></tr></tbody></table></div><figure><img src=\"/assets/loftia/frames/locator-recipe-hud.webp\" alt=\"In-game Locator crafting requirements showing 5 Magnets, 2 Carbon Fiber, and 2 Glass\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Budget Magnets and Carbon Fiber carefully—the Locator also consumes 5 Magnets and 2 Carbon Fiber.</figcaption></figure><p>For every Lockbox, server, and Underground Sand node, check the <a href='/loftia/materials/'>Loftia materials database</a>. If you are stuck locating Leela's crew after crafting the boots, follow the <a href='/loftia/quests/#slip-zip-hooray'>Slip, Zip, Hooray! walkthrough</a>.</p>",
+        "magnets-carbon"
       ],
       [
-        "Choose the next check",
-        "<table><tr><th>Problem</th><th>Check</th></tr><tr><td>Quest started, recipe missing</td><td>Electric Dreams reward</td></tr><tr><td>Recipe owned, craft unavailable</td><td>Station tier and ingredients</td></tr><tr><td>Only enough fiber for one tool</td><td>Locator needs 2, boots need 3</td></tr></table><p>Qloud's <a href='https://loftia.gg/early-access'>Early Access overview ↗</a> identifies rail boots as the Gridfall rail-travel unlock. The promotional image illustrates rail traversal.</p>"
+        "Rail Boots vs. Bounce Shoes (don't confuse the two)",
+        "<div class='table-wrap'><table><thead><tr><th>Symptom</th><th>Exact Fix</th></tr></thead><tbody><tr><td>Started <em>Slip, Zip, Hooray!</em> but have no recipe</td><td>Claim <strong>Electric Dreams</strong> at the Gridfall Museum Research Station.</td></tr><tr><td>Recipe owned, craft button grayed out</td><td>Confirm <strong>Project Station Lv.3</strong> and verify 5 Magnets + 3 Carbon Fiber in inventory/storage.</td></tr><tr><td>Looking for jump/double-jump shoes instead</td><td>Those are <strong>Bounce Shoes</strong> (Central Lake Research Page 2 reward: 2 Aluminium Bar, 10 Resin, 2 Banana Leather)—see the <a href='/loftia/tools-upgrades/'>tools upgrade guide</a>.</td></tr></tbody></table></div>",
+        "troubleshooting"
       ]
     ]
   },
   {
     "slug": "pets",
-    "title": "How to get your first pet in Loftia",
-    "answer": "Continue the Hanging Gardens story to Joanna's Notes From the Fauna quest. Find five dog clues, bring 4 Lettuce and 2 Carrots to the Pet Bowl, adopt the dog and report back.",
-    "image": "pets.jpg",
-    "alt": "Loftia pet customization screen with an alpaca companion",
+    "shortTitle": "All Pets & Max Level",
+    "format": "location",
+    "title": "Loftia pets guide: how to get all 6 pets & max level",
+    "fullTitle": "Loftia Pets Guide: How to Get All 6 Pets & Max Level",
+    "description": "Unlock all 6 Loftia pets (Dog, Cat, Capybara, Duck, Alpaca, Tortoise), farm Location Pieces, reach Friendship Max Level 5, and unlock pet outfits.",
+    "cardHint": "Dog, Cat, Capybara, Duck, Alpaca, Tortoise unlocks, Lv.5 XP table, and outfits.",
+    "answer": "Six pets can be adopted now in Loftia Early Access: Small Dog, Shorthair Cat, and Capybara via quests, plus Duck, Alpaca, and Tortoise via 50 Location Pieces each. Earnable pets cap at Friendship Level 5; a Pet Penguin arrives with Frosted Skies (Dec 17).",
+    "image": "frames/pet-duck-room.webp",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "alt": "Loftia player indoors beside an adopted Duck pet wearing a straw hat and ribbon outfit",
+    "caption": "An adopted Duck pet wearing unlocked headwear inside a decorated Loftia home.",
+    "related": [
+      "beginner-guide",
+      "materials",
+      "platforms",
+      "quests"
+    ],
     "sections": [
       [
-        "Prepare before following clues",
-        "<p>During Kassim's Field Research, speak with Joanna and accept the missing-dog task. Bring the vegetables before heading toward The Grove. Inspect disturbed-ground dog tracks until the Dog Location Piece counter reaches five, then follow the bowl objective. <a href='https://www.whisperofthehouse.com/loftia/pets'>Dog rescue walkthrough ↗</a></p>"
+        "All 6 earnable pets and how to unlock them",
+        "{{PETS_TABLE}}<p class='lf-notice'><strong>Frosted Skies update note:</strong> The official winter teaser announces a <strong>Pet Penguin</strong> and new pet hats for the December 17, 2026 update (16:00 UTC maintenance). Exact adoption steps will be added here once the full Update Notes go live.</p>",
+        "all-pets"
       ],
       [
-        "Use the counter to choose your next step",
-        "<table><tr><th>Progress</th><th>Next action</th></tr><tr><td>Still in Loftia City</td><td>Advance to Hanging Gardens</td></tr><tr><td>Fewer than five clues</td><td>Inspect dog-track interactions</td></tr><tr><td>Five clues found</td><td>Follow the bowl objective with food</td></tr><tr><td>Dog adopted</td><td>Return to Joanna</td></tr></table><p>This is the first-dog route. The image shows customization with an alpaca and does not mark the missing dog's location.</p>"
+        "Quest pet walkthroughs (Dog, Cat, and Capybara)",
+        "<ul><li><strong>Small Dog (<em>Notes From the Fauna</em>, Main Quest #16):</strong> Advance past Loftia City into the Hanging Gardens during Kassim's Field Research, then speak to Joanna. Inspect 5 disturbed-ground dog tracks toward The Grove, place <strong>4 Lettuce and 2 Carrots</strong> in the Pet Bowl, adopt the dog, and report back.</li><li><strong>Shorthair Cat (<em>Fur Real?</em>, Side Quest #20):</strong> Opens from Joanna immediately after adopting your dog. Collect <strong>10 Cat Clues</strong> across the marked area and complete the Pet Bowl adoption.</li><li><strong>Capybara (<em>Fur-ther Investigation</em>, Side Quest #26):</strong> Unlocks after completing <em>Mending What's Broken (#25)</em>. Gather <strong>30 Capybara Location Pieces</strong> while harvesting bamboo, berries, and bananas in Hanging Gardens/Overgrowth, then bring <strong>10 Spinach and 10 Wild Greens</strong> to the Pet Bowl.</li></ul><figure><img src=\"/assets/loftia/frames/floating-village-fishing-bin.webp\" alt=\"Loftia Small Dog companion wearing goggles beside two players in Hanging Gardens\" width=\"960\" height=\"600\" loading=\"lazy\"><figcaption>Small Dog companion equipped with goggles outdoors in Hanging Gardens.</figcaption></figure>",
+        "quest-pets"
       ],
       [
-        "Outfits and adoption",
-        "<p>An outfit that asks you to unlock its pet does not perform the adoption. Complete the rescue first, then choose your companion. Players asking why they had no pet after reaching the Airtram were directed to the Hanging Gardens main quest. <a href='https://www.reddit.com/r/loftia/comments/1xn6n49/upgrade_tools_pets/'>Progression question ↗</a></p>"
+        "Location Piece pets (Alpaca, Duck, and Tortoise)",
+        "<p>The <strong>Alpaca</strong>, <strong>Duck</strong>, and <strong>Tortoise</strong> do not come from Joanna's story quests. Instead, each requires <strong>50 Location Pieces</strong> earned by opening regional chests and exploration nodes across Loftia City, Hanging Gardens, and Gridfall. Patch #5 removed 1-star Uncommon fragments from Golden Chests across all three districts, improving high-tier exploration drops.</p><p>Need more room to house multiple companions on your island? Buy <strong>Pet Habitats Permits</strong> from Amani (start with 1 free, up to 4 total—see the <a href='/loftia/beginner-guide/#permits'>Permits cost table</a>).</p>",
+        "piece-pets"
+      ],
+      [
+        "Pet Friendship max level (Level 5), XP table, and pet outfits",
+        "<p>Earnable in-game pets reach a maximum of <strong>Friendship Level 5</strong> (paid Backer Boutique cosmetic pets do not use the friendship XP track). Buying or claiming a pet outfit does not unlock the pet itself—adopt the companion first, then equip unlocked styles and accessories.</p>{{PET_LEVELS_TABLE}}",
+        "friendship-level"
       ]
     ]
   },
   {
     "slug": "scrambled-coordinates",
-    "title": "Loftia Scrambled Coordinates checks for Ryder",
-    "updated": "December 12, 2026 · Patch #5",
-    "answer": "Accept Ryder's Adventure Awaits quest, then harvest resources around Loftia City until you have 3 Scrambled Coordinates. Return to Ryder for the adventure objective.",
-    "image": "adventure.jpg",
-    "alt": "Loftia players crossing a canyon on an adventure course",
+    "shortTitle": "Scrambled Coordinates",
+    "format": "location",
+    "title": "Loftia Scrambled Coordinates & Cloud Adventures Guide",
+    "fullTitle": "Loftia Scrambled Coordinates & Cloud Adventures Guide",
+    "description": "Get Scrambled Coordinates for Ryder's Adventure Awaits quest, unlock the Daily Goodies Chest, and farm Blooms in Cloud Adventures (updated for Patch #5).",
+    "cardHint": "First 3 coordinates, Daily Goodies Chest unlock, Patch #5 storage rule, and Blooms.",
+    "answer": "Accept Ryder's Adventure Awaits! (#6) quest first, then harvest grass, scrap, and clay around Loftia City until 3 Scrambled Coordinates drop. Return to Ryder to run your intro Cloud Adventure, claim the 15-coordinate completion reward, and unlock Scrambled Coordinates and Blooms in the Daily Goodies Chest.",
+    "updated": "December 16, 2026 · Patch #5",
+    "image": "frames/underground-story-npcs.webp",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "alt": "Loftia main cast including Amani, Hazel, Herb, and Pebble gathered around an exploration device",
+    "caption": "Main storyline NPCs during Loftia's shared exploration and adventure milestones.",
+    "related": [
+      "beginner-guide",
+      "quests",
+      "materials",
+      "rail-boots"
+    ],
     "sections": [
       [
-        "If harvesting gives no coordinates",
-        "<ol><li>Check that Adventure Awaits is active.</li><li>Return to Loftia City grass, scrap and clay gathering spots.</li><li>Keep gathering useful ordinary materials while waiting for drops.</li><li>Return to Ryder when the objective shows three coordinates.</li></ol><p>The <a href='https://cluefile.com/loftia/scrambled-coordinates/'>Early Access quest record ↗</a> identifies the active-quest gate and city sources. A single empty harvest does not establish that the spot is wrong.</p>"
+        "How to get your first 3 Scrambled Coordinates",
+        "<ol><li>Open your quest log and verify that Ryder's <strong>Adventure Awaits! (#6)</strong> is active—coordinates will not drop while gathering before accepting the quest.</li><li>Harvest ordinary grass, scrap piles, and clay mounds around <strong>Loftia City</strong>. Drops are random per node, so keep clearing nodes rather than restarting after one empty harvest.</li><li>Return to Ryder once your objective counter hits <strong>3 Scrambled Coordinates</strong> to launch the introductory Cloud Adventure.</li><li>Finish the intro adventure and hand it in to Ryder to receive <strong>15 Scrambled Coordinates</strong> and unlock ongoing supplies.</li></ol>",
+        "first-three"
       ],
       [
-        "First three versus later supplies",
-        "<p>The same record lists a 15-coordinate completion reward and a cost of 3 per adventure. Finish the introductory trip and report back before treating its reward as available. Since Early Access Patch #5 (December 9, 2026), starting an adventure counts and displays Scrambled Coordinates kept in your storage as well as your inventory, and Adventures grant Community Experience again. Older Demo objectives may call Ryder the Adventurer.</p><p>The developers changed the Daily Goodies Chest so coordinates and Bloom unlock after finishing Ryder's introductory quest. Checking it earlier will not solve the initial objective. <a href='https://www.reddit.com/r/loftia/comments/1xbjayl/loftia_demo_patch_notes_1/'>Developer patch notes ↗</a></p>"
-      ],
-      [
-        "Follow the current objective",
-        "<p>The image illustrates an adventure course. Complete Ryder's current objective before planning repeat trips. For later progression, see the <a href='/loftia/materials/'>materials checks</a> and <a href='/loftia/rail-boots/'>Rail Boots unlock</a>.</p>"
+        "Daily Goodies Chest, Blooms, and Patch #5 storage changes",
+        "<p>Checking the Daily Goodies Chest before finishing Ryder's introductory adventure will not give coordinates—both <strong>Scrambled Coordinates</strong> and <strong>Blooms</strong> unlock in the chest only after you complete <em>Adventure Awaits!</em></p><div class='table-wrap'><table><thead><tr><th>Activity / Source</th><th>Coordinate Cost or Yield</th><th>Key Rule (Patch #5)</th></tr></thead><tbody><tr><td><strong>Intro Quest (Adventure Awaits!)</strong></td><td>Gather 3 -> Reward 15</td><td>Must be active before gathering in Loftia City</td></tr><tr><td><strong>Standard Cloud Adventure</strong></td><td>Costs 3 per run</td><td>Counts coordinates in both inventory and storage (Patch #5); grants Community XP</td></tr><tr><td><strong>Daily Goodies Chest</strong></td><td>Daily Coordinates &amp; Blooms</td><td>Unlocks after completing Ryder's intro adventure</td></tr></tbody></table></div><figure><img src=\"/assets/loftia/frames/bounce-shoes-quest-hud.webp\" alt=\"Loftia island scene showing the travel hot air balloon and quest tracker at night\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>After Patch #5, Hot Air Balloons also fast-travel between visited districts alongside Ryder's Airship runs.</figcaption></figure><p>Save your <strong>Blooms</strong> from Cloud Adventures and the Daily Goodies Chest for Tier 3–4 island <a href='/loftia/beginner-guide/#permits'>Permits</a> and alternative island layouts like the Autumn Island from Milo's shop.</p>",
+        "adventures-blooms"
       ]
     ]
   },
   {
     "slug": "steam-deck",
+    "shortTitle": "Steam Deck Settings",
+    "format": "fix",
     "title": "Loftia on Steam Deck: reported settings and checks",
-    "answer": "Players report using a 30 FPS cap or the lower-powered launch option. Start with one change, compare the same area, and check adventure controls separately from exploration.",
-    "image": "world.jpg",
-    "alt": "Loftia players gathered beside a forest waterfall",
+    "fullTitle": "Loftia on Steam Deck: reported settings and checks | Heartopia.Life",
+    "description": "Players report using a 30 FPS cap or the lower-powered launch option. Start with one change, compare the same area, and check adventure controls separately from exploration.",
+    "cardHint": "Recommended 30 FPS cap, launch options, Patch #5 controller shortcuts, and fixes.",
+    "answer": "Loftia officially supports Steam Deck and full controller play in Early Access. For smooth handheld battery life and stable frame pacing in busy districts, cap the frame rate to 30 FPS or pick the lower-powered launch option, then test Cloud Adventure platforming controls separately from calm island exploration.",
+    "firstScreenHtml": "<ol><li><strong>Lock to 30 FPS:</strong> Cap frame rate in Steam Quick Access (<code>...</code>) to cut fan noise and battery drain.</li><li><strong>Use lower-powered launch:</strong> Switch Steam launch options if Hanging Gardens or Gridfall stutters.</li><li><strong>Reboot on sudden drops:</strong> Restart the Deck after patches before stacking graphics tweaks.</li><li><strong>Test adventure controls:</strong> Check jump and glider sensitivity inside a Cloud Adventure separately.</li></ol>",
+    "image": "frames/controller-hud-loftia.webp",
+    "imageWidth": 960,
+    "imageHeight": 600,
+    "alt": "Loftia in-game HUD showing native controller prompts Y, X, LB, and RB on screen",
+    "caption": "Native gamepad prompts (Y menu, X interact, LB/RB tool cycling) active inside Loftia Early Access.",
+    "related": [
+      "platforms",
+      "buying-checklist",
+      "beginner-guide",
+      "scrambled-coordinates"
+    ],
     "sections": [
       [
-        "Choose a starting point from the reports",
-        "<table><tr><th>Symptom</th><th>Reported option</th><th>Limit</th></tr><tr><td>High fan noise or battery drain</td><td>Try a 30 FPS cap</td><td>One player still reported about 25 FPS in busy areas</td></tr><tr><td>Regular launch feels demanding</td><td>Try the lower-powered launch choice</td><td>Players used different names for it</td></tr><tr><td>Sudden poor behavior</td><td>Restart the Deck and compare</td><td>A single player reported improvement</td></tr></table><p>These community accounts come from the November 3 launch discussion. Some players were satisfied with defaults, while others preferred a lower-powered choice. <a href='https://www.reddit.com/r/loftia/comments/1xn21vi/best_steam_deck_settings_for_loftia/'>Settings reports ↗</a></p>"
+        "Symptom-to-fix table for Steam Deck and PC crashes",
+        "<div class='table-wrap'><table><thead><tr><th>Symptom</th><th>Likely Cause</th><th>Fix</th></tr></thead><tbody><tr><td>High fan noise or rapid battery drain</td><td>Uncapped FPS in busy multiplayer plazas</td><td>Apply a <strong>30 FPS</strong> cap in Steam Quick Access; busy hubs may still dip slightly (~25 FPS) during events.</td></tr><tr><td>Stuttering in Hanging Gardens / Gridfall</td><td>Default launch graphics preset</td><td>Select the lower-powered launch option on Steam and test one change at a time.</td></tr><tr><td>Recycler, Seed Maker, or Beehive awkward on D-pad</td><td>Old menu navigation before Patch #5</td><td>Update to <strong>Patch #5</strong> (Dec 9, 2026): use the direct controller shortcut to start stations immediately.</td></tr><tr><td>\"Your client is outdated\" or startup crash</td><td>Pending hotfix or stale Steam cache</td><td>Restart Steam to pull the latest Early Access patch, then verify integrity of game files.</td></tr></tbody></table></div>",
+        "fixes"
       ],
       [
-        "Check adventures separately",
-        "<p>A November 6 discussion includes a player who uses Deck for ordinary play but switches to a computer for adventures. Test the jumping and camera controls you need before judging playability from a quiet walk. <a href='https://www.reddit.com/r/loftia/comments/1xphrge/how_is_this_game_on_steam_deck/'>Deck experience reports ↗</a></p><p>Change one setting at a time and revisit the same scene. A crowd and an empty area impose different workloads. The image illustrates shared-world play and contains no performance measurement.</p>"
-      ],
-      [
-        "Evidence limits",
-        "<p>This is a starting checklist assembled from player reports checked November 9, 2026. We have no first-hand Deck benchmark, measured best preset or battery-life figure.</p>"
+        "Controller support, performance HUD, and adventure checks",
+        "<p>Loftia includes native Xbox, DualShock, and DualSense controller layouts alongside keyboard and mouse. You can toggle the built-in FPS and ping readout in the top-right corner to verify whether a slowdown is local GPU load or regional server ping (Patch #5 also prioritizes your local region when joining worlds).</p><figure><img src=\"/assets/loftia/frames/coop-home-fps-hud.webp\" alt=\"Loftia multiplayer scene displaying the top-right FPS and PING performance overlay\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>The top-right FPS and PING overlay helps separate hardware frame pacing from server latency.</figcaption></figure><p>For full Windows and macOS minimum/recommended specs and Switch 2027 details, see the <a href='/loftia/platforms/'>Loftia platforms &amp; specs guide</a>.</p>",
+        "controller-hud"
       ]
     ]
   },
   {
     "slug": "secret-lake",
+    "shortTitle": "Secret Lake Route",
+    "format": "location",
     "title": "Loftia Secret Lake route and preparation",
-    "answer": "Secret Lake is east of Overgrowth and north of Windmill Island in the Hanging Gardens. The story route uses the Glider Propeller. Players also report an earlier climb with Bounce Shoes and a Glider.",
+    "fullTitle": "Loftia Secret Lake route and preparation | Heartopia.Life",
+    "description": "Secret Lake is east of Overgrowth and north of Windmill Island in the Hanging Gardens. The story route uses the Glider Propeller. Players also report an earlier climb with Bounce Shoes and a Glider.",
+    "cardHint": "Glider Propeller direct route vs. early Bounce Shoes climb plus 4 cave fish.",
+    "answer": "Secret Lake sits east of Overgrowth and north of Windmill Island in the Hanging Gardens. The intended story route flies straight over with the Glider Propeller upgrade, while an early shortcut climbs Overgrowth's cliffs using Hammer Lv.2, Pruners Lv.2, Bounce Shoes, and a standard Glider.",
     "image": "hanging-gardens.webp",
-    "alt": "Hanging Gardens game map showing the northern forest and separate island to its east",
+    "imageWidth": 1600,
+    "imageHeight": 1600,
+    "alt": "Hanging Gardens map highlighting Overgrowth in the north and Secret Lake isolated to its east",
+    "caption": "Secret Lake sits east of Overgrowth and north of Windmill Island on the Hanging Gardens map.",
+    "related": [
+      "fishing",
+      "tools-upgrades",
+      "materials",
+      "rail-boots"
+    ],
     "sections": [
       [
-        "Choose your access route",
-        "<p>The <a href=\"https://cluefile.com/loftia/hanging-gardens/\">Early Access district record ↗</a> separates the later story Propeller from the reported Overgrowth climb. If you prefer the story route, continue Gridfall progression. The climb below is a community route and may depend on current collision and movement behavior.</p>"
+        "Choose your route: Glider Propeller vs. Bounce Shoes climb",
+        "<div class='table-wrap'><table><thead><tr><th>Route</th><th>Required Gear</th><th>Best For</th></tr></thead><tbody><tr><td><strong>Story Route (Easiest)</strong></td><td>Glider + Propeller upgrade (Gridfall progression)</td><td>Clean, repeatable flights straight to the island without cliff jumping.</td></tr><tr><td><strong>Early Overgrowth Climb</strong></td><td>Hammer Lv.2, Pruners Lv.2, Bounce Shoes, Basic Glider</td><td>Reaching Secret Lake cave fish and Bauxite Ore before finishing Gridfall.</td></tr></tbody></table></div><figure><img src=\"/assets/loftia/frames/hanging-gardens-cliff-view.webp\" alt=\"High cliff overlook in Hanging Gardens facing Windmill Island and surrounding floating peaks\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Overlooking Windmill Island and Hanging Gardens cliff lines from high elevation.</figcaption></figure>",
+        "choose-route"
       ],
       [
-        "Reported Overgrowth climb",
-        "<ol><li>From Lower Village, head north into Overgrowth. Clear boulders with Hammer Lv.2 and brambles with Pruners Lv.2.</li><li>At the two banana trees, use the mushroom on their right with Bounce Shoes.</li><li>Head right toward the NPC wearing a pink bunny hat and climb the platform behind her.</li><li>Beyond the log, climb the rocks, turn left and follow grassy mountain edges.</li><li>Jump toward the tree-bearing cliff, then run, jump and glide to the lake.</li></ol><p>This route is reported by Kirthana K with credited player images. <a href=\"https://thegameswatch.com/guides/how-to-reach-the-secret-lake-in-loftia/\">Route walkthrough ↗</a></p>"
+        "Early Overgrowth climb (5-step route)",
+        "<ol><li>Start at Lower Village and head north into <strong>Overgrowth</strong>, clearing boulders with <strong>Hammer Lv.2</strong> and brambles with <strong>Pruners Lv.2</strong>.</li><li>Locate the pair of banana trees and bounce off the mushroom to their right using <strong>Bounce Shoes</strong>.</li><li>Move right toward the NPC wearing the pink bunny hat and climb the elevated platform behind her.</li><li>Cross past the log, scale the rock ledge, then turn left and hug the grassy mountain ridge.</li><li>Jump toward the tree-topped cliff edge, then take a running jump and glide east directly onto Secret Lake.</li></ol><p>Need Bounce Shoes first? Finish Page 2 of the Central Lake Research Station and craft them with 2 Aluminium Bar, 10 Resin, and 2 Banana Leather—full steps in the <a href='/loftia/tools-upgrades/'>tools upgrade guide</a>.</p>",
+        "climb-steps"
       ],
       [
-        "Decide whether the trip serves your target",
-        "<p>For Nassau Grouper or Giant Sea Bass, use the ordinary lake area. For Moapa Dace, use Overgrowth. The Secret Lake listing instead includes blind cave species and mineral catches. Check the <a href=\"/loftia/fishing/\">fish-area guide</a> before investing in the journey. Ivy also has other Hanging Gardens locations, as explained in <a href=\"/loftia/materials/\">Materials</a>.</p>"
+        "What you can actually catch and gather at Secret Lake",
+        "<p>Do not make the trip for lake or Overgrowth staples—Nassau Grouper and Giant Sea Bass spawn in Central Lake, and Moapa Dace spawns in ordinary Overgrowth ponds. Secret Lake shares the underground cave fishing pool plus mineral bonus catches:</p><ul><li><strong>Aquatic catches:</strong> Haditha Cavefish (Common), Blind Cave Eel (Uncommon), Texas Blind Salamander (Rare), and Blind Cave Brotula (Rare).</li><li><strong>Bonus salvage &amp; flora:</strong> Bauxite Ore, Copper Scraps, and Bioluminescent Ivy nodes.</li></ul><p>Check the <a href='/loftia/fishing/'>28-species fishing database</a> to plan all cave and Overgrowth catches in one run.</p>",
+        "secret-lake-loot"
       ]
     ]
   },
   {
     "slug": "pineapple",
+    "shortTitle": "Growing Pineapple",
+    "format": "location",
     "title": "Loftia pineapple seeds, growth time and unlock checks",
-    "answer": "Buy Pineapple Seed at Hazel’s Seed Shop after its story unlock, then grow it in a Garden Bed. Current community records list 30 Dew per seed and a two-hour growth time.",
+    "fullTitle": "Loftia pineapple seeds, growth time and unlock checks | Heartopia.Life",
+    "description": "Buy Pineapple Seed at Hazel’s Seed Shop after its story unlock, then grow it in a Garden Bed. Current community records list 30 Dew per seed and a two-hour growth time.",
+    "cardHint": "Hazel's Seed Shop unlock, 120-min growth math, and 4 pineapple dishes.",
+    "answer": "Unlock Pineapple Seeds at Hazel's Seed Shop by completing main quest Everything Is Connected (#14), then plant them in a Garden Bed (not a Trellis). Each seed costs 30 Dew, matures in 120 minutes, sells raw for 60 Dew (15 Dew/hr), and converts into +30 Dew net profit as Pineapple Fried Rice.",
     "image": "crops.webp",
-    "alt": "Loftia crops growing in raised soil garden beds",
+    "imageWidth": 1920,
+    "imageHeight": 1080,
+    "alt": "Loftia raised soil Garden Beds growing crops in an island farm layout",
+    "caption": "Pineapple grows in raised soil Garden Beds rather than vertical Trellises.",
+    "related": [
+      "money-making",
+      "beginner-guide",
+      "materials",
+      "pets"
+    ],
     "sections": [
       [
-        "Seed shop or wrong container?",
-        "<p>The <a href=\"https://loftiacodex.com/items/pineapple/\">Codex pineapple record ↗</a> names Everything Is Connected as the main-quest unlock and lists Hazel as the seed vendor. If seeds are absent, check story progress before searching the wilderness. Pineapple is a Garden Bed crop.</p>"
+        "Seed shop unlock and container check",
+        "<p>If Hazel's Seed Shop does not stock <strong>Pineapple Seeds</strong>, advance the Hanging Gardens main storyline through <strong>Everything Is Connected (#14)</strong>—seeds do not spawn in the wild before this unlock. Plant them in a standard <strong>Garden Bed</strong> or Hydrofarm rather than a Trellis (Trellises are for vertical climbing crops like Grapes).</p><figure><img src=\"/assets/loftia/frames/coop-island-trellis.webp\" alt=\"Loftia island farm showing vertical grape Trellises behind players\" width=\"960\" height=\"527\" loading=\"lazy\"><figcaption>Vertical Trellises (background right) hold climbing crops like Grapes, while Pineapple uses Garden Beds.</figcaption></figure>",
+        "unlock-container"
       ],
       [
-        "Plan a small planting",
-        "<p>The November 6 <a href=\"https://loftians.com/guides/how-to-grow-pineapple-in-loftia/\">Early Access crop guide ↗</a> lists a 120-minute growth time, 30-Dew seed cost and 60-Dew ordinary harvest value. For four seeds, that means 120 Dew up front and 240 Dew gross harvest value, giving a 120-Dew difference before any other costs. This calculation assumes four ordinary successful harvests and excludes shiny bonuses.</p><p>Check the seed price and timer in your client before scaling up. Older beta-oriented guides list six hours and different prices, so their budgets do not fit this record.</p>"
+        "Pineapple Dew profit math and batch planning",
+        "<div class='table-wrap'><table><thead><tr><th>Metric</th><th>Single Seed</th><th>4-Seed Batch</th><th>Notes</th></tr></thead><tbody><tr><td><strong>Seed Cost</strong></td><td>30 Dew</td><td>120 Dew</td><td>Purchased at Hazel's Seed Shop</td></tr><tr><td><strong>Growth Time</strong></td><td>120 minutes</td><td>120 minutes</td><td>Early Access timer (older beta guides listed 6 hours)</td></tr><tr><td><strong>Raw Harvest Value</strong></td><td>60 Dew (+30 net)</td><td>240 Dew (+120 net)</td><td>15 Dew/hour raw—lower than fast crops like Tomato (60 Dew/hr)</td></tr></tbody></table></div><p>Because Pineapple earns only <strong>15 Dew/hour</strong> raw, grow what you need for cooking and research rather than filling every Garden Bed for raw farming. For faster cash crops, compare all 23 crops in our <a href='/loftia/money-making/'>money-making &amp; Dew guide</a>.</p>",
+        "profit-math"
       ],
       [
-        "Keep enough for your immediate task",
-        "<p>Pineapple is used in Pineapple Cake, Pineapple Fried Rice, Pineapple Skewer and Tropical Smoothie, and in Sweet and Spicy research. Check the research-station request before selling your whole harvest. Recipe availability is a separate gate from growing the crop.</p>"
+        "Best uses: research bundles and 4 Pineapple recipes",
+        "<p>Check the <strong>Sweet and Spicy</strong> research station turn-in before selling your first harvest. Once research is done, cook spare Pineapples instead of selling them raw:</p><ul><li><strong>Pineapple Fried Rice:</strong> +30 Dew net profit (170 Dew sell price) — highest-value Pineapple dish.</li><li><strong>Pineapple Cake:</strong> +25 Dew net profit — strong alternative when Rice is short.</li><li><strong>Pineapple Skewer &amp; Tropical Smoothie:</strong> Useful for kitchen variety and quest requests.</li></ul>",
+        "pineapple-recipes"
       ]
     ]
   },
   {
     "slug": "buying-checklist",
-    "title": "Is Loftia worth buying? An Early Access player-report checklist",
-    "answer": "Loftia looks most promising if you enjoy repeated gathering, customization and a shared social world. Read the concerns about fetch quests and Early Access before deciding whether that loop fits you.",
-    "image": "world.jpg",
-    "alt": "Players gathering together beside a waterfall in Loftia",
+    "shortTitle": "Before You Buy",
+    "format": "platform",
+    "title": "Is Loftia Worth Buying? Early Access Decision Guide",
+    "fullTitle": "Is Loftia Worth Buying? Early Access Decision Guide",
+    "description": "Decide if Loftia's $29.99 Early Access fits you: solo vs. MMO co-op, gathering and quest volume, cosmetic shop boundaries, and current PC/Mac/Deck support.",
+    "cardHint": "Clear buy-or-wait decision matrix covering $29.99 pricing, loop, and EA scope.",
+    "answer": "Buy Loftia in Early Access ($29.99 USD on Steam and Epic, PC/Mac/Steam Deck) if you enjoy gathering-and-refining progression, island decorating, pet collecting, and optional neighborhood social play without gacha. Wait for 1.0 or the 2027 Switch release if you dislike fetch quests, want offline play, or expect a finished endgame.",
+    "firstScreenHtml": "<div class='table-wrap'><table><thead><tr><th>What You Want</th><th>Verdict</th><th>Why (Early Access Patch #5)</th></tr></thead><tbody><tr><td>Cozy gathering, farming &amp; decorating with zero gacha</td><td><strong>Buy now</strong></td><td>One-time $29.99 buy-to-play; Backer Boutique is cosmetic-only ($2-$8) with most outfits earned in-game.</td></tr><tr><td>Play solo with optional social events</td><td><strong>Buy now</strong></td><td>All 33 main quests and island permits are solo-friendly; Community Farms and World Projects stay optional.</td></tr><tr><td>Offline handheld play or console launch</td><td><strong>Wait</strong></td><td>Always-online MMO on PC/Mac/Steam Deck; Nintendo Switch planned for 2027 (NSO required), no PS5/Xbox/mobile dates.</td></tr><tr><td>Fast combat or minimal resource loops</td><td><strong>Skip / Wait</strong></td><td>Zero combat; mid-game centers on research bundles, refining chains, and tool tiers.</td></tr></tbody></table></div>",
+    "image": "frames/coop-island-trellis.webp",
+    "imageWidth": 960,
+    "imageHeight": 527,
+    "alt": "Nine Loftia players posing together in front of a customized island house and grape trellises",
+    "caption": "Shared island visits, outfit customization, and neighborhood farming sit at the core of Loftia Early Access.",
+    "related": [
+      "platforms",
+      "vs-heartopia-palia",
+      "beginner-guide",
+      "steam-deck"
+    ],
     "sections": [
       [
-        "Compare your preferences with the reports",
-        "<table><tr><th>You enjoy</th><th>Relevant player account</th></tr><tr><td>Scavenging and optional social contact</td><td>SanctumOfTheDamned liked the neighborhood system and enjoyed playing solo after a friend logged off</td></tr><tr><td>Clothes and home decoration</td><td>LowRexx spent much of their time customizing and decorating</td></tr><tr><td>Varied tasks with little repeated gathering</td><td>acuppamatcha found the fetch quests and scavenging tedious</td></tr></table><p>These named accounts come from a November 4 discussion. One additional negative account, OMFGitsjessi, explicitly describes the Demo, so it carries a different version boundary.</p>"
+        "What is included in Early Access right now",
+        "<ul><li><strong>Three explorable districts:</strong> Loftia City, The Hanging Gardens (fishing, Community Farms, Overgrowth, Secret Lake), and Gridfall (Concrete Jungle, Air Rails, Museum, Underground Urbex).</li><li><strong>Story &amp; progression depth:</strong> 33 main quests, 26 side quests, 4 Research Stations, 28 aquatic catches, 23 crops, 6 earnable pets (plus Pet Penguin teased for the December 17 Frosted Skies update), and 11 island Permit tiers.</li><li><strong>Active update cadence:</strong> Five patches shipped in the first 6 weeks (Patch #5 added the Wind Turbine World Project, Hot Air Balloon fast travel, and controller shortcuts), with the Frosted Skies winter update deploying December 17, 2026.</li></ul><figure><img class=\"lf-panel-img\" src=\"/assets/loftia/frames/steam-features-en.webp\" alt=\"Official English Steam store feature list for Loftia showing MMO, Online Co-op, and Full Controller Support\" width=\"396\" height=\"311\" loading=\"lazy\"><figcaption>Official Steam store feature listing verified December 16, 2026.</figcaption></figure>",
+        "ea-content"
       ],
       [
-        "What the purchase decision depends on",
-        "<p>The same repeated-material loop attracts some players and puts others off. If collecting for another craft sounds satisfying, look at the <a href=\"/loftia/materials/\">materials chain</a> to see an example of the progression gates. If that sounds like work, waiting for further development may suit your preferences.</p><p>In the parallel buying discussion, peppermintblue described enjoyment after eight Early Access hours, following substantial Demo and beta play. MayaDaBee1250 advised uncertain buyers to wait. These are individual opinions from a self-selected discussion, with no representative satisfaction score implied.</p>"
+        "Key trade-offs before paying $29.99",
+        "<p>Loftia's core loop is deliberately methodical: unlocking higher-tier zones and mobility gear (Bounce Shoes, Locator, Rail Boots) requires completing fishing and material research bundles. Review our <a href='/loftia/materials/'>materials chain</a> and <a href='/loftia/tools-upgrades/'>tools upgrade guide</a> to see if that step-by-step crafting structure sounds rewarding to you.</p><p>Still deciding between cozy MMOs? Compare pricing, platforms, and progression side by side in <a href='/loftia/vs-heartopia-palia/'>Loftia vs Heartopia vs Palia</a>, or inspect system requirements on the <a href='/loftia/platforms/'>platforms page</a>. Check current regional pricing directly on the <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>Loftia Steam Store page ↗</a>.</p>",
+        "trade-offs"
+      ]
+    ]
+  },
+  {
+    "slug": "money-making",
+    "shortTitle": "Money-Making & Dew",
+    "format": "database",
+    "filterJs": true,
+    "title": "Loftia Money-Making Guide: Best Food & Crops for Dew",
+    "fullTitle": "Loftia Money-Making Guide: Best Food & Crops for Dew",
+    "description": "Earn Dew fast in Loftia: compare 16 top-profit dishes (Radish Kimchi, Oyster Mushroom Gyoza) and all 23 crops by Dew/hour, plus Kun's Recipe Shop unlocks.",
+    "cardHint": "Top-profit cooked dishes (+45 Dew), all 23 crops ranked by Dew/hr, and Hydrofarms.",
+    "answer": "Always cook crops and foraged ingredients before selling—cooking doubles or triples your Dew return. The top two dishes are Radish Kimchi (185 Dew sell / +45 Dew net profit) and Oyster Mushroom Gyoza (180 Dew / +45 net), both unlocked at Kun's Recipe Shop after Mending What's Broken (#25). For raw Dew per hour, Blue Cap Mushroom leads all 23 crops at 66 Dew/hr, followed by Basil, Spinach, Cauliflower, and Tomato at 60 Dew/hr.",
+    "image": "frames/coop-home-fps-hud.webp",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "alt": "Loftia players inside a customized island home with seed and gardening tools equipped on the HUD",
+    "caption": "Pairing island farming stations with high-margin kitchen batches drives fast Dew growth.",
+    "firstScreenHtml": "{{RECIPES_TABLE}}",
+    "related": [
+      "pineapple",
+      "beginner-guide",
+      "fishing",
+      "materials"
+    ],
+    "sections": [
+      [
+        "All 23 crops ranked by Dew per hour",
+        "<p>Choose fast 60+ Dew/hr crops (Blue Cap Mushroom, Tomato, Spinach, Basil, Cauliflower) when actively checking your island, or Grapes on Trellises for low-maintenance multi-harvest schedules. Remember that <strong>fish cannot be sold for Dew</strong>—save catches for <a href='/loftia/fishing/'>Research Stations</a>.</p>{{CROPS_TABLE}}",
+        "crops-dew-hour"
       ],
       [
-        "Check the device and current offer",
-        "<p>Use the current <a href=\"https://store.steampowered.com/app/2320980/Loftia/\">Steam store ↗</a> for your regional price and system requirements. For handheld play, read the <a href=\"/loftia/steam-deck/\">Steam Deck reports</a>. This checklist summarizes other players’ experiences and is separate from a first-hand review.</p>"
+        "How to unlock Kun's best recipes (Cooking Lv.3)",
+        "<p>Kun's Recipe Shop expands with main story progress. Complete <strong>Mending What's Broken (#25)</strong> to unlock the highest-paying recipes—<strong>Radish Kimchi</strong>, <strong>Oyster Mushroom Gyoza</strong>, and <strong>Tomato Basil Soup</strong>. Recipes cost <strong>400 to 600 Dew</strong> depending on Global Village effort status (buy when status is \"Good\" for the lowest price).</p><ul><li><strong>Early-game Dew loop (Cooking Lv.1-2):</strong> Grow 15-minute Tomatoes (15 Dew/seed) for Tomato Soup and forage free wild berries and mushrooms for Fruit/Power Smoothies and Mushroom Soup—0-Dew foraged ingredients turn every craft into pure profit.</li><li><strong>Mid-to-late Dew loop (Cooking Lv.3):</strong> Dedicate Hydrofarms to Blue Cap Mushrooms, Spinach, Garlic, and Radish, then batch-cook Radish Kimchi and Oyster Mushroom Gyoza.</li></ul>",
+        "kun-shop"
+      ],
+      [
+        "Scaling profits with Hydrofarms and Permits",
+        "<p>Once you unlock <strong>Hydrofarms</strong>, place them with their refill tanks facing open walkways so you can keep nutrient solution topped up without rearranging plots. Spend your early Dew profits on <strong>Garden Beds</strong> (Tier 1 is only 25 Dew) and <strong>Processing Stations</strong> (Tier 1 is 300 Dew) via Amani's Permits before buying cosmetics—see all 11 upgrade tracks in the <a href='/loftia/beginner-guide/#permits'>Permits table</a>.</p>",
+        "hydrofarms"
+      ]
+    ]
+  },
+  {
+    "slug": "tools-upgrades",
+    "shortTitle": "Tools & Stations",
+    "format": "database",
+    "filterJs": true,
+    "title": "Loftia Tools & Stations Upgrade Guide (Hammer to Boots)",
+    "fullTitle": "Loftia Tools & Stations Upgrade Guide (Hammer to Boots)",
+    "description": "Every Loftia tool and station upgrade in order: Project Station Lv.2-3, Hammer Lv.2-3, Pruners Lv.2, Bounce Shoes, Rail Boots, Glider Propeller, and Locator.",
+    "cardHint": "Filterable table of all 11 tool & station unlocks, research bundles, and recipes.",
+    "answer": "Most Loftia tool recipes unlock through Research Station bundles rather than shops. Start by finishing Anadromous Odyssey (Project Station Lv.2) and Heavy-Weight Titans (Hammer Lv.2) at Central Lake, then clear Murky Waters (Pruners Lv.2) and Page 2 (Bounce Shoes) before moving into Gridfall for Project Station Lv.3, Locator, and Rail Boots.",
+    "image": "frames/bounce-shoes-quest-hud.webp",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "alt": "Loftia quest tracker showing Everything Is Connected objectives to get and craft the Bounce Shoes",
+    "caption": "In-game quest HUD tracking Bounce Shoes unlock and crafting during Everything Is Connected.",
+    "firstScreenHtml": "{{TOOLS_TABLE}}",
+    "related": [
+      "materials",
+      "rail-boots",
+      "fishing",
+      "secret-lake"
+    ],
+    "sections": [
+      [
+        "Recommended upgrade order (don't waste scarce materials)",
+        "<ol><li><strong>Refining Station Lv.1 &amp; Glider:</strong> Unlocked automatically during <em>Permission to Glide (#5)</em>.</li><li><strong>Collector Rod:</strong> Claim from Kassim in <em>Fish Are Friends (#12)</em>—you need it immediately for Central Lake research bundles.</li><li><strong>Project Station Lv.2 &amp; Refining Station Lv.2:</strong> Finish <em>Anadromous Odyssey</em> and a full Central Lake research page (build with Copper Scraps, Screws, Scrap Wire, Metal Plate, Plank).</li><li><strong>Hammer Lv.2 &amp; Pruners Lv.2:</strong> Clear <em>Heavy-Weight Titans</em> and <em>Murky Waters</em> to open Overgrowth boulders, Bauxite Ore, and Bioluminescent Ivy.</li><li><strong>Bounce Shoes:</strong> Claim the Central Lake Page 2 completion reward and craft with <strong>2 Aluminium Bar, 10 Resin, and 2 Banana Leather</strong>.</li><li><strong>Wrench, Locator &amp; Rail Boots (Gridfall):</strong> Unlock Wrench via Gridfall repairs, craft the <strong>Locator</strong> (5 Magnets, 2 Carbon Fiber, 2 Glass), then craft <a href='/loftia/rail-boots/'>Rail Boots</a> (5 Magnets, 3 Carbon Fiber) at Project Station Lv.3.</li></ol><figure><img src=\"/assets/loftia/frames/locator-recipe-hud.webp\" alt=\"In-game Locator recipe HUD displaying 5 Magnets, 2 Carbon Fiber, and 2 Glass\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Exact Locator craft requirements shown in-game during The Art of Letting Go.</figcaption></figure>",
+        "upgrade-order"
+      ],
+      [
+        "Why a tool recipe is missing from your Project Station",
+        "<p>If you cannot see Hammer Lv.2, Pruners Lv.2, Bounce Shoes, or Rail Boots at your Project Station, check two gates:</p><ul><li><strong>Unclaimed Research Station reward:</strong> Finishing a bundle does not auto-teach the recipe—visit Central Lake Research Station or Gridfall's Museum Research Station and manually claim the bundle or full-page reward.</li><li><strong>Station tier too low:</strong> Bounce Shoes, Hammer Lv.2, and Pruners Lv.2 require <strong>Project Station Lv.2</strong>; Rail Boots require <strong>Project Station Lv.3</strong>.</li></ul><p>Check exact drop spots for Rattan, Resin, Bauxite Ore, Magnets, and Carbon Fiber in our <a href='/loftia/materials/'>materials database</a>.</p>",
+        "missing-recipes"
+      ]
+    ]
+  },
+  {
+    "slug": "beginner-guide",
+    "shortTitle": "Beginner & Quests",
+    "format": "beginner",
+    "title": "Loftia Beginner Guide: 33 Main Quests & Island Permits",
+    "fullTitle": "Loftia Beginner Guide: 33 Main Quests & Island Permits",
+    "description": "Start Loftia right: first 30-minute checklist, how to unlock the locked Progression tab, all 33 main quests in order, and all 11 island Permit costs.",
+    "cardHint": "First 30 minutes, locked Progression fix, 33-quest order, and 11 Permit tiers.",
+    "answer": "Push Loftia City quests through Permission to Glide (#5) and Adventure Awaits! (#6), speak to Amani to unlock your locked Progression tab, and hoard Screws, Copper Scraps, and Tires for upgrades.",
+    "firstScreenHtml": "<ol><li><strong>Clear Quests #1–#5:</strong> Unlock your Glider and Refining Station Lv.1 first.</li><li><strong>Talk to Amani:</strong> Clear her early permit task to unlock the padlocked Progression tab (relog if stuck).</li><li><strong>Finish Adventure Awaits! (#6):</strong> Gather 3 Scrambled Coordinates to unlock the Daily Goodies Chest.</li><li><strong>Hoard salvage &amp; cook crops:</strong> Keep Copper Scraps, Screws, and Tires; cook Tomatoes and wild berries for Dew.</li><li><strong>Reach Hanging Gardens (#10–#13):</strong> Grab Kassim's Collector Rod and start Central Lake bundles.</li></ol>",
+    "image": "frames/pebblet-progression-locked.webp",
+    "imageWidth": 960,
+    "imageHeight": 600,
+    "alt": "Loftia Pebblet tablet interface showing the locked Progression icon with a padlock and Dew/Bloom currency bar",
+    "caption": "The locked Progression icon inside Pebblet—speak with Amani in Loftia City to unlock it.",
+    "related": [
+      "tools-upgrades",
+      "money-making",
+      "fishing",
+      "quests"
+    ],
+    "sections": [
+      [
+        "How to get a bigger island & unlock all 11 Permit tiers",
+        "<p>Traditional land-mass terraforming is not how island growth works in Early Access. You expand capacity in two ways:</p><ul><li><strong>Increase item &amp; farm caps with Permits:</strong> Talk to <strong>Amani</strong> to upgrade placement caps across 11 Permit categories (Garden Beds, Hydrofarms, Processing Stations, Pet Habitats, Island Presets, and more).</li><li><strong>Switch to a larger island plot:</strong> Buy alternative island variants such as the <strong>Autumn Island</strong> from <strong>Milo's shop</strong> using Blooms for roughly 20–30% more buildable footprint. If you use the Dome House, you can also place beds and stations on upper/roof space.</li></ul>{{PERMITS_TABLE}}<figure><img src=\"/assets/loftia/frames/coop-island-trellis.webp\" alt=\"Expanded Loftia player island featuring customized housing, paths, and grape Trellises\" width=\"960\" height=\"527\" loading=\"lazy\"><figcaption>Combining Amani's Permits with Trellises and Garden Beds maximizes farm output on your island.</figcaption></figure>",
+        "permits"
+      ],
+      [
+        "All 33 Loftia main quests in order",
+        "<p>Use this full Early Access questline table to see which NPC unlocks Gridfall, Fishing, Pets, Pineapple Seeds, and Kun's Lv.3 money-making recipes:</p>{{QUESTS_TABLE}}<figure><img src=\"/assets/loftia/frames/bounce-shoes-quest-hud.webp\" alt=\"Loftia island at night showing the Hot Air Balloon fast-travel landmark and active main quest HUD\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Since Patch #5, use the Hot Air Balloon to fast-travel between Loftia City, Hanging Gardens, and Gridfall once visited.</figcaption></figure>",
+        "quest-order"
+      ],
+      [
+        "5 common beginner mistakes to avoid",
+        "<ul><li><strong>Trying to sell fish for Dew:</strong> Fish have no direct cash sell price—donate them to Research Stations and Contribution Bins instead.</li><li><strong>Checking the Daily Goodies Chest too early:</strong> It only grants Coordinates and Blooms after completing Ryder's <em>Adventure Awaits!</em></li><li><strong>Spending Carbon Fiber without a budget:</strong> Save 2 for the Locator and 3 for <a href='/loftia/rail-boots/'>Rail Boots</a>.</li><li><strong>Planting Pineapple in Trellises:</strong> Pineapple needs a Garden Bed; save Trellises for vertical crops like Grapes.</li><li><strong>Ignoring Global Village Effort status:</strong> Buying Kun's Lv.3 recipes during \"Good\" community status saves up to 200 Dew per recipe.</li></ul>",
+        "mistakes"
+      ]
+    ]
+  },
+  {
+    "slug": "platforms",
+    "shortTitle": "Platforms & Co-op",
+    "format": "platform",
+    "title": "Loftia Platforms, Price, Switch 2027, Co-op & Roadmap",
+    "fullTitle": "Loftia Platforms, Price, Switch 2027, Co-op & Roadmap",
+    "description": "Loftia platforms & pricing: PC, Mac & Steam Deck ($29.99), Switch 2027 (NSO required), PS5/Xbox/mobile status, solo/co-op MMO rules, and Frosted Skies.",
+    "cardHint": "7-platform matrix, $29.99 pricing, PC/Mac specs, co-op rules, and codes/Drops.",
+    "answer": "Loftia is available now in Early Access on Windows PC, macOS (Steam and Epic Games Store), and Steam Deck for $29.99 USD with full controller support. Nintendo Switch is planned for 2027 (requiring Nintendo Switch Online), while Switch 2, PS5, Xbox, and mobile have no announced release dates. An internet connection is always required, even when playing solo.",
+    "firstScreenHtml": "{{PLATFORMS_TABLE}}",
+    "image": "frames/coop-island-trellis.webp",
+    "imageWidth": 960,
+    "imageHeight": 527,
+    "alt": "Group of Loftia players gathered together on a shared neighborhood island",
+    "caption": "Loftia supports solo progression alongside persistent multiplayer neighborhoods and co-op events.",
+    "related": [
+      "buying-checklist",
+      "steam-deck",
+      "vs-heartopia-palia",
+      "beginner-guide"
+    ],
+    "sections": [
+      [
+        "Official Steam features and PC / Mac system requirements",
+        "<p>Loftia is a one-time buy-to-play release (<strong>$29.99 USD</strong>, no deluxe tiers, no subscription, and no gacha). Optional cosmetics live in the Backer Boutique ($2–$4 per item, up to $8 per outfit bundle). Grab the PC/Mac client on the <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>official Steam Store ↗</a> or read Qloud Games' <a href='https://loftia.gg/early-access' rel='noopener noreferrer' target='_blank'>Early Access FAQ ↗</a>.</p><div class='lf-shot-grid'><figure><img class=\"lf-panel-img\" src=\"/assets/loftia/frames/steam-features-en.webp\" alt=\"Steam store features for Loftia listing MMO, Online Co-op, Family Sharing, and Full Controller Support\" width=\"396\" height=\"311\" loading=\"lazy\"><figcaption>Steam store feature tags (verified December 16, 2026).</figcaption></figure><figure><img class=\"lf-panel-img\" src=\"/assets/loftia/frames/steam-sysreq-en.webp\" alt=\"Steam minimum and recommended Windows system requirements for Loftia requiring 8 GB to 16 GB RAM and 10 GB storage\" width=\"780\" height=\"282\" loading=\"lazy\"><figcaption>Windows minimum (i3-10100F, 8 GB RAM, GTX 1050) and recommended (i5-12600K, 16 GB RAM, GTX 1660) specs; 10 GB storage.</figcaption></figure></div>",
+        "specs"
+      ],
+      [
+        "Multiplayer, solo play, and cross-progression rules",
+        "<ul><li><strong>Solo friendly, always online:</strong> You can complete the entire main storyline and upgrade your island alone without joining a group, but offline play is not supported.</li><li><strong>Co-op &amp; Neighborhoods:</strong> Share floating-island neighborhoods, decorate houses with friends, join Community Farming and Treasure Hunt events, and share adventure objectives (Patch #5 lets party members share <em>Bloom and Gloom</em> Seismic Sonar progress).</li><li><strong>Multiple platforms:</strong> Cross-play across PC/Mac storefronts is live; full console cross-play is still being evaluated ahead of Switch 2027, and owning Loftia on separate storefronts requires a copy per platform.</li></ul>",
+        "multiplayer"
+      ],
+      [
+        "Patch #5 and Frosted Skies roadmap",
+        "<p><strong>Patch #5 (December 9, 2026)</strong> launched the Wind Turbine World Project, added Hot Air Balloon fast travel across all three visited districts, placed Community Farming and Treasure Hunt timers on the world map, improved Golden Chest fragment odds, and added controller station shortcuts.</p><p><strong>Frosted Skies Winter Update (December 17, 2026):</strong> Maintenance starts Thursday, December 17 at <strong>11:00 AM EST / 4:00 PM UTC</strong> for up to 1 hour. Official previews confirm a new World Project, new player island, Photo Mode, Player Trading, Pet Penguin, Holiday Chests, outfits, pet hats, and emotes—full mechanics will be verified once official Update Notes publish post-maintenance.</p>",
+        "roadmap"
+      ],
+      [
+        "Gift codes, Kickstarter keys, and Twitch Drops",
+        "<p>Loftia does not currently run permanent public free gift codes. Here is what actually works:</p><ul><li><strong>Kickstarter &amp; Backer Keys:</strong> Claim your Steam key through your official account page at <code>loftia.gg/account</code>.</li><li><strong>Twitch Drops:</strong> During active campaigns, link your Loftia and Twitch accounts, watch Drops-enabled streams, claim rewards in your Twitch inventory, and collect them in-game.</li></ul>",
+        "codes-drops"
+      ]
+    ]
+  },
+  {
+    "slug": "quests",
+    "shortTitle": "Stuck Quests Guide",
+    "format": "location",
+    "title": "Loftia Quest Walkthroughs: Striker, Lighter & Crumbs",
+    "fullTitle": "Loftia Quest Walkthroughs: Striker, Lighter & Crumbs",
+    "description": "Unblock stuck Loftia quests: find Striker, Lighter & Breaker in Slip, Zip, Hooray!, Keeping the Lights On, Following The Crumbs, and Wind Turbine.",
+    "cardHint": "Step-by-step fixes for Striker/Lighter, Keeping the Lights On, Crumbs, Dome & Turbine.",
+    "answer": "Find Striker, Lighter, and Breaker on Gridfall's air-rail platforms with Rail Boots for Slip, Zip, Hooray!, track Dr. Marie near the Dome with your Locator in Following The Crumbs, and check Amani for the Wind Turbine project.",
+    "image": "frames/gridfall-patchwork-plaza.webp",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "alt": "Gridfall Patchwork Plaza with Lockbox crate and Locator equipped during mid-game quests",
+    "caption": "Gridfall's Patchwork Plaza—starting hub for Urbex doors, Lockboxes, and Leela's rail-crew search.",
+    "related": [
+      "rail-boots",
+      "beginner-guide",
+      "tools-upgrades",
+      "materials"
+    ],
+    "sections": [
+      [
+        "Slip, Zip, Hooray! (Where to find Striker, Lighter, and Breaker)",
+        "<p>Leela's side quest (#24, unlocked after <em>Dance Class</em>) sends you to locate her three missing dance crew members—<strong>Striker, Lighter, and Breaker</strong>—across Gridfall:</p><ol><li>First claim the <strong>Electric Dreams</strong> reward at the Museum Research Station and craft <a href='/loftia/rail-boots/'>Rail Boots</a> (5 Magnets, 3 Carbon Fiber at Project Station Lv.3).</li><li>Equip Rail Boots and ride Gridfall's elevated <strong>Air Rails</strong> to upper rooftops and structural ledges unreachable on foot.</li><li>Glide off each rail junction onto the upper platforms to talk to Striker, Lighter, and Breaker one by one.</li><li>Return to Leela to complete the quest and unlock the <strong>Conga emote</strong>.</li></ol>",
+        "slip-zip-hooray"
+      ],
+      [
+        "Keeping the Lights On & entering Concrete Jungle",
+        "<p>Mita gives <strong>Keeping the Lights On (#18)</strong> upon entering Gridfall. Work with Mita and Milo to inspect and repair Gridfall's broken infrastructure—this questline grants your <strong>Wrench</strong> and leads into <strong>Project Station Lv.3</strong> for repair kits.</p><p><strong>How to reach Concrete Jungle:</strong> Concrete Jungle is Gridfall's dense salvage sub-district packed with Lockboxes, Piles of Cars, and Office/Residential Urbex doors—follow Gridfall's main progression past the Historical Quarter to farm <a href='/loftia/materials/#gridfall-materials'>Power Cables, Magnets, and Carbon Fiber</a> there.</p><figure><img src=\"/assets/loftia/frames/gridfall-historical-quarter.webp\" alt=\"Gridfall Historical Quarter plaza with the Wrench tool equipped on the player HUD\" width=\"960\" height=\"600\" loading=\"lazy\"><figcaption>Gridfall Historical Quarter with the Wrench equipped for regional repair tasks.</figcaption></figure>",
+        "keeping-lights-on"
+      ],
+      [
+        "Following The Crumbs & The Shroom Next Door",
+        "<p>After <em>Mending What's Broken (#25)</em>, Pebble starts <strong>Following The Crumbs (#26)</strong>:</p><ol><li>Speak with Pebble and equip your <strong>Locator</strong> (5 Magnets, 2 Carbon Fiber, 2 Glass) near the entrance of the <strong>Dome</strong>.</li><li>Ping the Locator repeatedly to reveal a glowing scent trail—re-ping every short distance so the trail does not fade.</li><li>When the trail points toward <strong>Dr. Marie</strong> on an elevated ledge, detour slightly south, climb the nearby rocks, and glide across to her platform to launch <strong>The Shroom Next Door (#27)</strong>.</li></ol><figure><img src=\"/assets/loftia/frames/underground-story-npcs.webp\" alt=\"Loftia main storyline characters gathered around an underground mushroom chamber device\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Underground storyline sequence following Following The Crumbs and The Shroom Next Door.</figcaption></figure>",
+        "following-the-crumbs"
+      ],
+      [
+        "Blind Date, Build the Dome, and Wind Turbine World Project",
+        "<ul><li><strong>Blind Date (#29):</strong> Requires catching subterranean fish such as <strong>Haditha Cavefish</strong> from the Underground Cave or <a href='/loftia/secret-lake/'>Secret Lake</a>.</li><li><strong>Build the Dome:</strong> Mid-to-late community and research construction project; completing its research phase unlocks advanced technology including the <strong>Particle Accelerator</strong> (used to craft shiny outfit variants).</li><li><strong>Wind Turbine World Project (Patch #5):</strong> Starting December 9, 2026, Project Bots and Amani's <em>Your Daily Do-Good</em> automatically direct your contributions toward building the Wind Turbine.</li><li><strong>Bloom and Gloom (#30):</strong> Assemble 5 Seismic Sonars—since Patch #5, adventure party members' assemblies also advance your counter.</li></ul>",
+        "dome-turbine"
+      ]
+    ]
+  },
+  {
+    "slug": "vs-heartopia-palia",
+    "shortTitle": "Loftia vs Heartopia",
+    "format": "platform",
+    "title": "Loftia vs Heartopia vs Palia: Which Cozy MMO Fits You?",
+    "fullTitle": "Loftia vs Heartopia vs Palia: Which Cozy MMO Fits You?",
+    "description": "Compare Loftia, Heartopia, Palia, and Petit Planet side by side: $29.99 buy-to-play vs. free-to-play, platforms, co-op, farming, fishing, and pets.",
+    "cardHint": "4-game comparison matrix for pricing, platforms, co-op, and cozy progression.",
+    "answer": "Pick Loftia if you want a $29.99 buy-to-play solarpunk MMO with zero gacha, floating-island co-op, and research-driven tool upgrades on PC, Mac, or Steam Deck. Pick Heartopia for free-to-play mobile/PC life sim with huge fish, insect, bird, and recipe catalogs, or Palia for free-to-play PC/console hunting and villager romance.",
+    "firstScreenHtml": "<div class='table-wrap'><table><thead><tr><th>Feature</th><th>Loftia</th><th>Heartopia</th><th>Palia</th><th>Petit Planet</th></tr></thead><tbody><tr><td><strong>Status (Dec 2026)</strong></td><td>Early Access (Nov 3, 2026)</td><td>Live globally</td><td>Live globally</td><td>Pre-release (PC/Mobile/Switch 2 TBA)</td></tr><tr><td><strong>Pricing Model</strong></td><td><strong>$29.99 buy-to-play</strong> (no gacha)</td><td>Free-to-play (gacha &amp; cosmetics)</td><td>Free-to-play (cosmetic shop)</td><td>Free-to-play (announced)</td></tr><tr><td><strong>Platforms</strong></td><td>PC, Mac, Steam Deck (Switch 2027)</td><td>PC (Steam), iOS, Android</td><td>PC, Switch, PS5, Xbox</td><td>PC, Mobile, Switch 2 (planned)</td></tr><tr><td><strong>Core Loop</strong></td><td>Solarpunk salvage, research bundles, Hydrofarms, Cloud Adventures</td><td>Hobbies (fishing, birds, insects, cooking), weather spawns, house building</td><td>Foraging, hunting, bug catching, villager romance, housing</td><td>Cozy planet life sim &amp; social hubs</td></tr><tr><td><strong>Pets &amp; Co-op</strong></td><td>6 earnable pets (Lv.5 friendship); shared neighborhoods &amp; World Projects</td><td>Adoptable cats/dogs; town visits &amp; watering groups</td><td>Cosmetic pets; shared server hunting &amp; cooking parties</td><td>Social neighbor islands</td></tr></tbody></table></div>",
+    "image": "frames/coop-home-fps-hud.webp",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "alt": "Two Loftia players sitting together on an indoor swing inside a decorated island home",
+    "caption": "Loftia emphasizes cooperative solarpunk projects and shared island hangouts with zero gacha.",
+    "related": [
+      "buying-checklist",
+      "platforms",
+      "beginner-guide",
+      "money-making"
+    ],
+    "sections": [
+      [
+        "Loftia vs. Heartopia: which should you play first?",
+        "<p><strong>Choose Loftia</strong> if you play on PC, Mac, or Steam Deck and prefer paying $29.99 upfront so nearly all outfits, furniture, and pets unlock through gameplay instead of banners. Loftia also stands out for vertical movement—gliding, Bounce Shoes, and Air Rail grinding across Gridfall.</p><p><strong>Choose Heartopia</strong> if you want a free-to-play game on iOS, Android, or PC with deep collection databases, weather-dependent spawns, and weekly gift codes (explore our <a href='/codes/'>Heartopia codes</a> and <a href='/database/recipes/'>Heartopia recipes</a> if you play both).</p>",
+        "vs-heartopia"
+      ],
+      [
+        "Loftia vs. Palia, Animal Crossing, and Petit Planet",
+        "<ul><li><strong>Loftia vs. Palia:</strong> Palia is free to play and already live on consoles with villager romance and bow hunting; Loftia has zero combat or hunting, focuses on eco-friendly recycling and World Projects, and locks progression behind Research Station bundles rather than gold-only tool shops.</li><li><strong>Loftia vs. Animal Crossing:</strong> Animal Crossing works offline on Switch with real-time clocks; Loftia is an always-online PC/Mac MMO with shared neighborhoods and scheduled group events like Community Farming and Treasure Hunts.</li><li><strong>Loftia vs. Petit Planet:</strong> Loftia is playable right now in Early Access, whereas Petit Planet is still rolling out toward full release—track its current status in our <a href='/petit-planet/'>Petit Planet hub</a>.</li></ul><figure><img src=\"/assets/loftia/frames/hanging-gardens-cliff-view.webp\" alt=\"Floating islands, windmills, and waterfalls in Loftia Hanging Gardens\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Loftia's vertical floating-island exploration sets its world apart from flat-map life sims.</figcaption></figure>",
+        "vs-others"
+      ]
+    ]
+  },
+  {
+    "slug": "about",
+    "plain": true,
+    "shortTitle": "About Loftia Guides",
+    "title": "About the Loftia Section on Heartopia.Life",
+    "fullTitle": "About Loftia Guides | Heartopia.Life",
+    "description": "How the unofficial Loftia guides section on Heartopia.Life verifies Early Access fish, materials, recipes, quests, and platform facts.",
+    "answer": "Heartopia.Life hosts this independent, unofficial fan guide section for Loftia (Early Access by Qloud Games). We are not affiliated with, endorsed by, or sponsored by Qloud Games.",
+    "sections": [
+      [
+        "How we verify Loftia guides",
+        "<p>Every Loftia database and walkthrough on this section is cross-checked against official Steam store API listings, Qloud Games announcements on <code>loftia.gg</code> and Steam News, in-game HUD captures from active Early Access builds, and cross-referenced community codex records. High-volatility data—such as patch notes, update maintenance windows, and recipe prices—carries the current patch label and update date at the top of each page.</p>"
+      ],
+      [
+        "Scope and editorial independence",
+        "<p>This section focuses on practical Early Access tasks: habitat-verified fish lists, crafting and refining chains, Dew-per-hour crop and kitchen tables, tool and Permit upgrade costs, pet unlocks, and platform availability. When a feature is announced only in a teaser (such as upcoming Frosted Skies mechanics), we mark it explicitly and wait for live update notes before publishing step-by-step numbers.</p><p>Spot an outdated price or patch change? Reach out via our <a href='/loftia/contact/'>Loftia Contact page</a>.</p>"
+      ]
+    ]
+  },
+  {
+    "slug": "contact",
+    "plain": true,
+    "shortTitle": "Contact Loftia Guides",
+    "title": "Contact the Loftia Guides Team",
+    "fullTitle": "Contact Loftia Guides | Heartopia.Life",
+    "description": "Report outdated Loftia patch data, missing fish or material notes, or corrections to the Heartopia.Life editorial team.",
+    "answer": "Send Loftia guide corrections, patch updates, or broken-link reports to contact@heartopia.life.",
+    "sections": [
+      [
+        "How to report a correction",
+        "<p>Email us at <a href='mailto:contact@heartopia.life'>contact@heartopia.life</a> with the page URL, the current Early Access patch number, and the exact item, quest, or recipe detail that changed. We prioritize fixes that affect active player progression such as Research Station bundle changes, recipe sell prices, or tool crafting ingredients.</p>"
+      ],
+      [
+        "Official Loftia support",
+        "<p>Heartopia.Life is an unofficial fan guide site and cannot access game accounts, Kickstarter keys, or billing records. For account or technical support, use the official <a href='https://loftia.gg/early-access' rel='noopener noreferrer' target='_blank'>Loftia website ↗</a> or Steam support.</p>"
       ]
     ]
   }

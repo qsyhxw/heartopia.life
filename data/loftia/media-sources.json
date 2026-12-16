@@ -1,17 +1,24 @@
 {
-  "checked": "2026-11-09",
-  "game": "Loftia",
-  "developer": "Qloud Games",
-  "steamAppId": 2320980,
-  "officialStore": "https://store.steampowered.com/app/2320980/Loftia/",
-  "purpose": "Editorial illustration of game tasks. Promotional images, with no claim of first-hand testing.",
-  "files": {
-    "world.jpg": {"steamScreenshotId": 11},
-    "overgrowth.jpg": {"steamScreenshotId": 18},
-    "rails.jpg": {"steamScreenshotId": 20},
-    "adventure.jpg": {"steamScreenshotId": 3},
-    "pets.jpg": {"steamScreenshotId": 9},
-    "hanging-gardens.webp": {"source": "https://cluefile.com/images/loftia/maps/hanging-gardens.webp", "type": "Unlabelled in-game world map, Qloud Games artwork"},
-    "crops.webp": {"source": "https://loftians.com/media/how-to-plant-seeds-in-loftia/hero-1920.webp", "type": "Game crop illustration"}
-  }
+  "updated": "2026-12-16",
+  "assets": [
+    {"file": "assets/loftia/world.jpg", "role": "Hub hero artwork (F9 only)", "source": "Steam AppID 2320980 official store media (Qloud Games)"},
+    {"file": "assets/loftia/rails.jpg", "role": "Hub explore group banner (F9 only)", "source": "Steam AppID 2320980 official store media (Qloud Games)"},
+    {"file": "assets/loftia/hanging-gardens.webp", "role": "In-game Hanging Gardens world map", "source": "Loftia in-game map asset (retained from 2026-11-09 batch)"},
+    {"file": "assets/loftia/crops.webp", "role": "In-game Garden Bed crop visual", "source": "Loftia crop bed asset (retained from 2026-11-09 batch)"},
+    {"file": "assets/loftia/frames/pebblet-progression-locked.webp", "role": "In-game Pebblet HUD with locked Progression tab", "source": "Steam Community Loftia gameplay screenshot by BohoLibra (appid 2320980, reviewed 2026-12-16)"},
+    {"file": "assets/loftia/frames/bounce-shoes-quest-hud.webp", "role": "In-game Everything Is Connected Bounce Shoes quest HUD", "source": "Steam Community Loftia gameplay screenshot by ChrisNotChrist (appid 2320980, reviewed 2026-12-16)"},
+    {"file": "assets/loftia/frames/locator-recipe-hud.webp", "role": "In-game Locator recipe HUD (5 Magnets, 2 Carbon Fiber, 2 Glass)", "source": "Steam Community Loftia gameplay screenshot by A Contemplative Gentleman (appid 2320980, reviewed 2026-12-16)"},
+    {"file": "assets/loftia/frames/floating-village-fishing-bin.webp", "role": "In-game Floating Village Contribution Bin & dog companion", "source": "Steam Community Loftia gameplay screenshot by NikaKnowsbest (appid 2320980, reviewed 2026-12-16)"},
+    {"file": "assets/loftia/frames/hanging-gardens-cliff-view.webp", "role": "In-game Hanging Gardens high cliff & Windmill Island view", "source": "Steam Community Loftia gameplay screenshot by Kimbee (appid 2320980, reviewed 2026-12-16)"},
+    {"file": "assets/loftia/frames/gridfall-patchwork-plaza.webp", "role": "In-game Gridfall Patchwork Plaza & chained Lockbox", "source": "Steam Community Loftia gameplay screenshot by Rhicycle (appid 2320980, reviewed 2026-12-16)"},
+    {"file": "assets/loftia/frames/gridfall-historical-quarter.webp", "role": "In-game Gridfall Historical Quarter & Wrench HUD", "source": "Steam Community Loftia gameplay screenshot by NikaKnowsbest (appid 2320980, reviewed 2026-12-16)"},
+    {"file": "assets/loftia/frames/pet-duck-room.webp", "role": "In-game adopted Duck pet with headwear indoors", "source": "Steam Community Loftia gameplay screenshot by ルリハ (appid 2320980, reviewed 2026-12-16)"},
+    {"file": "assets/loftia/frames/coop-island-trellis.webp", "role": "In-game multiplayer island group & grape Trellises", "source": "Steam Community Loftia gameplay screenshot by NikaKnowsbest (appid 2320980, reviewed 2026-12-16)"},
+    {"file": "assets/loftia/frames/controller-hud-loftia.webp", "role": "In-game native controller button prompts HUD", "source": "Steam Community Loftia gameplay screenshot by NikaKnowsbest (appid 2320980, reviewed 2026-12-16)"},
+    {"file": "assets/loftia/frames/underground-story-npcs.webp", "role": "In-game underground storyline NPC sequence", "source": "Steam Community Loftia gameplay screenshot by ルリハ (appid 2320980, reviewed 2026-12-16)"},
+    {"file": "assets/loftia/frames/coop-home-fps-hud.webp", "role": "In-game co-op interior with FPS/PING overlay", "source": "Steam Community Loftia gameplay screenshot by Aggie Usagi (appid 2320980, reviewed 2026-12-16)"},
+    {"file": "assets/loftia/frames/steam-features-en.webp", "role": "Official English Steam store features panel", "source": "https://store.steampowered.com/app/2320980/Loftia/?l=english captured 2026-12-16"},
+    {"file": "assets/loftia/frames/steam-sysreq-en.webp", "role": "Official English Steam store Windows/macOS system requirements panel", "source": "https://store.steampowered.com/app/2320980/Loftia/?l=english captured 2026-12-16"},
+    {"file": "assets/loftia/icons/*.webp", "role": "165 in-game Loftia item, fish, crop, dish, and tool icons", "source": "https://images.loftiacodex.com/icons/ (verified 2026-12-16, local copies for F4 database rows)"}
+  ]
 }

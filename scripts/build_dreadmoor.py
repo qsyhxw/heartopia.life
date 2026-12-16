@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'config/dreadmoor-content.json').read_text(encoding='utf-8'))
-reference = (ROOT / 'loftia/fishing/index.html').read_text(encoding='utf-8')
+reference = (ROOT / 'loftia/rail-boots/index.html').read_text(encoding='utf-8')
 blocks = re.findall(r'<script\b[^>]*>[\s\S]*?</script>', reference, re.I)
 HEAD_SCRIPTS = '\n'.join(block for block in blocks if 'application/ld+json' not in block and "createAd('heartopia_anchor'" not in block)
 AD_UNITS = next(block for block in blocks if "createAd('heartopia_anchor'" in block)
