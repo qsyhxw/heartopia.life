@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import {inventory} from './integration-signature.mjs';
 
 const data = JSON.parse(fs.readFileSync('data/petit-planet-pages.json', 'utf8'));
-const regularRef = inventory(fs.readFileSync('loftia/fishing/index.html', 'utf8'));
+const regularRef = inventory(fs.readFileSync('witchbrook/co-op-multiplayer/index.html', 'utf8'));
 const plainRef = inventory(fs.readFileSync('witchbrook/about/index.html', 'utf8'));
 
 for (const page of data.pages) {
