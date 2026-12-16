@@ -219,22 +219,22 @@
     }
   ],
   "codes": [
-    { "code": "PTPL1204", "reward": "10× Curio Sea Whistle", "added": "2026-12-04", "expiry": "Jan 3, 2027 (UTC+8)", "expires_iso": "2027-01-03", "status": "active", "note": "Pre-Launch Special Program" },
-    { "code": "PTPLCOZYGIFT", "reward": "5× Curio Sea Whistle", "added": "2026-12-11", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Launch bonus gift" },
-    { "code": "EB6BZW2FK4YV", "reward": "1× Sea Whistle, 60× Lucasprouts", "added": "2026-12-04", "expiry": "Feb 24, 2027 (UTC+8)", "expires_iso": "2027-02-24", "status": "active", "note": "Global launch code" },
-    { "code": "PTPL1204COZY", "reward": "60× Lucasprouts", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Launch promotion" },
-    { "code": "PTPL1204LIFE3", "reward": "3× Quartz", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Partnered creator code" },
-    { "code": "PTPL1204CHIITAN", "reward": "100× Dough, 2× Quartz", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Collaboration drop" },
-    { "code": "CUPTPL1204", "reward": "100× Dough, 10× Stone, 1× Quartz", "added": "2026-12-04", "expiry": "Feb 24, 2027 (UTC+8)", "expires_iso": "2027-02-24", "status": "active", "note": "Launch countdown reward" },
-    { "code": "PTPL1204GA", "reward": "100× Dough, 10× Broken Wood, 8× Stone", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Launch resource pack" },
-    { "code": "PTPL1204LIFESIM", "reward": "100× Dough, 10× Broken Wood, 8× Stone", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Launch resource pack" },
-    { "code": "PTPL1204SMURFS", "reward": "100× Dough, 10× Flamewood", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Collaboration drop" },
-    { "code": "PTPL1204WINX", "reward": "100× Dough, 10× Raw Timber", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Collaboration drop" },
-    { "code": "PTPL1204LOOPY", "reward": "100× Dough, 2× Iron Ore", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Collaboration drop" },
-    { "code": "PTPL1204PLANET", "reward": "100× Dough, 10× Broken Seashell", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Launch resource pack" },
-    { "code": "PTPL1204MIRALA", "reward": "100× Dough, 10× Broken Wood", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Creator code" },
-    { "code": "PTPL1204MUFFIN", "reward": "100× Dough, 10× Broken Wood", "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "status": "active", "note": "Creator code" },
-    { "code": "8BPTGJZNWM8Z", "reward": "50× Dough", "added": "2026-12-10", "expiry": "Dec 17, 2026 (UTC+8)", "expires_iso": "2026-12-17", "status": "active", "note": "Short-window promo (redeem first)" }
+    { "code": "PTPL1204", "reward": "10× Curio Sea Whistle", "whistles": 10, "lucasprouts": 0, "dough": 0, "added": "2026-12-04", "expiry": "Jan 3, 2027 (10:00 UTC+8)", "expires_iso": "2027-01-03", "expires_at": "2027-01-03T10:00:00+08:00", "status": "active", "note": "Pre-Launch Special Program" },
+    { "code": "PTPLCOZYGIFT", "reward": "5× Curio Sea Whistle", "whistles": 5, "lucasprouts": 0, "dough": 0, "added": "2026-12-11", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Launch bonus gift" },
+    { "code": "EB6BZW2FK4YV", "reward": "1× Sea Whistle, 60× Lucasprouts", "whistles": 0, "lucasprouts": 60, "dough": 0, "added": "2026-12-04", "expiry": "Feb 24, 2027 (23:59 UTC+8)", "expires_iso": "2027-02-24", "expires_at": "2027-02-24T23:59:59+08:00", "status": "active", "note": "Global launch code" },
+    { "code": "PTPL1204COZY", "reward": "60× Lucasprouts", "whistles": 0, "lucasprouts": 60, "dough": 0, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Launch promotion" },
+    { "code": "PTPL1204LIFE3", "reward": "3× Quartz", "whistles": 0, "lucasprouts": 0, "dough": 0, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Partnered creator code" },
+    { "code": "PTPL1204CHIITAN", "reward": "100× Dough, 2× Quartz", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Collaboration drop" },
+    { "code": "CUPTPL1204", "reward": "100× Dough, 10× Stone, 1× Quartz", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "Feb 24, 2027 (23:59 UTC+8)", "expires_iso": "2027-02-24", "expires_at": "2027-02-24T23:59:59+08:00", "status": "active", "note": "Launch countdown reward" },
+    { "code": "PTPL1204GA", "reward": "100× Dough, 10× Broken Wood, 8× Stone", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Launch resource pack" },
+    { "code": "PTPL1204LIFESIM", "reward": "100× Dough, 10× Broken Wood, 8× Stone", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Launch resource pack" },
+    { "code": "PTPL1204SMURFS", "reward": "100× Dough, 10× Flamewood", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Collaboration drop" },
+    { "code": "PTPL1204WINX", "reward": "100× Dough, 10× Raw Timber", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Collaboration drop" },
+    { "code": "PTPL1204LOOPY", "reward": "100× Dough, 2× Iron Ore", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Collaboration drop" },
+    { "code": "PTPL1204PLANET", "reward": "100× Dough, 10× Broken Seashell", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Launch resource pack" },
+    { "code": "PTPL1204MIRALA", "reward": "100× Dough, 10× Broken Wood", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Creator code" },
+    { "code": "PTPL1204MUFFIN", "reward": "100× Dough, 10× Broken Wood", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Creator code" },
+    { "code": "8BPTGJZNWM8Z", "reward": "50× Dough", "whistles": 0, "lucasprouts": 0, "dough": 50, "added": "2026-12-10", "expiry": "Dec 17, 2026 (23:59 UTC+8)", "expires_iso": "2026-12-17", "expires_at": "2026-12-17T23:59:59+08:00", "status": "active", "note": "Short-window promo (redeem first)" }
   ],
   "neighbors": [
     {
@@ -414,7 +414,7 @@
       "summary": "First 30-minute checklist, 4-server 06:00 reset table, Planet Maker App, and donations.",
       "href": "/petit-planet/beginner-guide/",
       "thumb": "/assets/petit-planet/frames/beginner-planetmaker.webp",
-      "alt": "Petit Planet outdoor furniture placement and decor preview interface"
+      "alt": "Petit Planet outdoor table and garden decor preview shown in an illustrated scrapbook layout"
     },
     {
       "kicker": "Economy",

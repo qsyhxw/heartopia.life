@@ -43,35 +43,42 @@
     } catch (e) {}
   }
 
+  function runFallback(btn, code) {
+    const ok = fallbackCopy(code);
+    if (ok) {
+      markResult(btn, "Copied", true);
+    } else {
+      highlightCodeText(btn);
+      markResult(btn, "Copy manually", false);
+    }
+  }
+
   document.addEventListener("click", function (ev) {
     const btn = ev.target.closest("[data-copy-code]");
     if (!btn) return;
     const code = btn.getAttribute("data-copy-code");
     if (!code) return;
 
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).then(
-        function () {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        const res = navigator.clipboard.writeText(code);
+        if (res && typeof res.then === "function") {
+          res.then(
+            function () {
+              markResult(btn, "Copied", true);
+            },
+            function () {
+              runFallback(btn, code);
+            }
+          );
+        } else {
           markResult(btn, "Copied", true);
-        },
-        function () {
-          const ok = fallbackCopy(code);
-          if (ok) {
-            markResult(btn, "Copied", true);
-          } else {
-            highlightCodeText(btn);
-            markResult(btn, "Copy manually", false);
-          }
         }
-      );
-    } else {
-      const ok = fallbackCopy(code);
-      if (ok) {
-        markResult(btn, "Copied", true);
-      } else {
-        highlightCodeText(btn);
-        markResult(btn, "Copy manually", false);
+      } catch (e) {
+        runFallback(btn, code);
       }
+    } else {
+      runFallback(btn, code);
     }
   });
 })();

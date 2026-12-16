@@ -60,23 +60,42 @@ for (const page of data.pages) {
   if (!titleText || titleText.length > 60) throw new Error(`Title length out of bounds (${titleText.length} > 60) in ${file}: ${titleText}`);
   if (!descText || descText.length > 155) throw new Error(`Description length out of bounds (${descText.length} > 155) in ${file}: ${descText}`);
 
-  // Verify FAQPage schema parity against visible HTML only (strip <script> blocks so JSON-LD cannot match itself)
-  const visibleHtml = decodeHtml(html.replace(/<script\b[\s\S]*?<\/script>/gi, ''));
+  // Verify strict 1:1 FAQPage schema parity against visible <section id="faq"> <details><summary>/<p> pairs
+  const visibleHtml = html.replace(/<script\b[\s\S]*?<\/script>/gi, '');
+  const faqSection = visibleHtml.match(/<section id="faq">([\s\S]*?)<\/section>/i)?.[1] || '';
+  const visibleFaqPairs = [...faqSection.matchAll(/<details\b[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/gi)].map(
+    ([, q, a]) => [decodeHtml(q.replace(/<[^>]+>/g, '').trim()), decodeHtml(a.replace(/<[^>]+>/g, '').trim())]
+  );
   const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  const faqSchemas = [];
   for (const [, raw] of ldMatches) {
     const parsed = JSON.parse(raw);
     if (parsed['@type'] === 'FAQPage') {
-      if (!parsed.mainEntity || !parsed.mainEntity.length) throw new Error(`Empty FAQPage schema: ${file}`);
-      for (const item of parsed.mainEntity) {
-        if (!visibleHtml.includes(item.name)) {
-          throw new Error(`FAQ question missing in visible HTML (${file}): ${item.name}`);
-        }
-        const ans = item.acceptedAnswer?.text || '';
-        if (!ans || !visibleHtml.includes(ans)) {
-          throw new Error(`FAQ answer missing in visible HTML (${file}): ${item.name}`);
-        }
+      faqSchemas.push(parsed);
+    }
+  }
+  if (!page.plain) {
+    if (faqSchemas.length !== 1) {
+      throw new Error(`Expected exactly 1 FAQPage schema on content page ${file}, got ${faqSchemas.length}`);
+    }
+    const entities = faqSchemas[0].mainEntity || [];
+    if (!entities.length) throw new Error(`Empty FAQPage schema: ${file}`);
+    if (entities.length !== visibleFaqPairs.length) {
+      throw new Error(`FAQ count mismatch in ${file}: schema=${entities.length} vs visible=${visibleFaqPairs.length}`);
+    }
+    for (let i = 0; i < entities.length; i++) {
+      const schemaQ = (entities[i].name || '').trim();
+      const schemaA = (entities[i].acceptedAnswer?.text || '').trim();
+      const [visQ, visA] = visibleFaqPairs[i];
+      if (!schemaQ || schemaQ !== visQ) {
+        throw new Error(`FAQ question pair mismatch at #${i + 1} in ${file}: schema="${schemaQ}" vs visible="${visQ}"`);
+      }
+      if (!schemaA || schemaA !== visA) {
+        throw new Error(`FAQ answer pair mismatch at #${i + 1} in ${file} (${schemaQ})`);
       }
     }
+  } else if (faqSchemas.length > 0) {
+    throw new Error(`Unexpected FAQPage schema on plain trust page: ${file}`);
   }
 
   // Verify all internal links and images exist

@@ -1,6 +1,8 @@
 """Build the complete Petit Planet Version 1.0 section on Heartopia.Life."""
 from __future__ import annotations
 
+import argparse
+from datetime import datetime, timedelta, timezone
 import hashlib
 import html as html_lib
 import json
@@ -35,22 +37,67 @@ AD_UNITS = pick_one(lambda b: "createAd('heartopia_anchor'" in b, "NitroPay crea
 UMAMI_GA_SCRIPTS = "\n".join([UMAMI_SCRIPT, GA_LOADER, GA_CONFIG])
 REGULAR_HEAD_SCRIPTS = "\n".join([UMAMI_SCRIPT, GA_LOADER, GA_CONFIG, NITRO_QUEUE, NITRO_LOADER])
 
-# Dynamic counts from single source of truth (00 §0.2 rule 5; filter active non-expired codes).
+# Dynamic counts from single source of truth (00 §0.2 rule 5; filter active non-expired codes against real UTC+8 clock or --as-of).
+UTC8 = timezone(timedelta(hours=8))
+
+
+def parse_as_of(raw: str | None) -> datetime:
+    if raw:
+        if "T" in raw:
+            dt = datetime.fromisoformat(raw)
+            return dt.astimezone(UTC8) if dt.tzinfo else dt.replace(tzinfo=UTC8)
+        return datetime.fromisoformat(raw + "T00:00:00+08:00")
+    now_utc8 = datetime.now(UTC8)
+    data_floor = datetime.fromisoformat(DATA["updated"] + "T00:00:00+08:00")
+    return now_utc8 if now_utc8 >= data_floor else data_floor
+
+
+def is_code_active(code_row: dict, as_of: datetime) -> bool:
+    if code_row.get("status", "active") != "active":
+        return False
+    exp = code_row.get("expires_at")
+    if exp:
+        return datetime.fromisoformat(exp) > as_of
+    exp_iso = code_row.get("expires_iso")
+    if exp_iso:
+        return datetime.fromisoformat(exp_iso + "T23:59:59+08:00") > as_of
+    return True
+
+
+AS_OF_UTC8 = parse_as_of(None)
 ALL_CODES = DATA["codes"]
-CODES = [
-    c for c in ALL_CODES
-    if c.get("status", "active") == "active"
-    and (not c.get("expires_iso") or c["expires_iso"] >= DATA["updated"])
-]
-CODES_COUNT = len(CODES)
+CODES: list[dict] = []
+CODES_COUNT = 0
+TOTAL_CURIO_WHISTLES = 0
+TOTAL_LUCASPROUTS = 0
+TOTAL_DOUGH = 0
+SCHEDULED_CODES: list[dict] = []
 SERVERS = DATA["servers"]
 SERVER_NAMES_TEXT = ", ".join(s["name"] for s in SERVERS)
+SERVER_RESET_FAQ_TEXT = "; ".join(f'{s["name"]} ({s["timezone"]}): {s["reset"]}' for s in SERVERS)
 NEIGHBORS = DATA["neighbors"]
 NEIGHBORS_COUNT = len(NEIGHBORS)
 SEASONAL_NEIGHBORS = [n for n in NEIGHBORS if n["group"] == "seasonal"]
 SEASONAL_COUNT = len(SEASONAL_NEIGHBORS)
 STAFF_NPCS = DATA["staff_npcs"]
 STAFF_COUNT = len(STAFF_NPCS)
+
+
+def refresh_code_metrics(as_of: datetime) -> None:
+    global AS_OF_UTC8, CODES, CODES_COUNT, TOTAL_CURIO_WHISTLES, TOTAL_LUCASPROUTS, TOTAL_DOUGH, SCHEDULED_CODES
+    AS_OF_UTC8 = as_of
+    CODES = [c for c in ALL_CODES if is_code_active(c, as_of)]
+    CODES_COUNT = len(CODES)
+    TOTAL_CURIO_WHISTLES = sum(int(c.get("whistles", 0)) for c in CODES)
+    TOTAL_LUCASPROUTS = sum(int(c.get("lucasprouts", 0)) for c in CODES)
+    TOTAL_DOUGH = sum(int(c.get("dough", 0)) for c in CODES)
+    SCHEDULED_CODES = sorted(
+        [c for c in CODES if c.get("expires_at") or c.get("expires_iso")],
+        key=lambda c: c.get("expires_at") or (c["expires_iso"] + "T23:59:59+08:00"),
+    )
+
+
+refresh_code_metrics(AS_OF_UTC8)
 
 
 def esc(value: str) -> str:
@@ -277,7 +324,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
         ("How big is the Petit Planet download on PC and mobile?", "PC requires about 18 GB of free storage (SSD recommended). Mobile installs require roughly 10 GB on iOS and 12 GB on Android."),
         ("Is Petit Planet on Nintendo Switch 1, PS5, or Steam Deck?", "Nintendo Switch 1, PS5, and Xbox have no announced versions. Nintendo Switch 2 is scheduled for 2027. Steam Deck has no native Steam or Linux build and Version 1.0 has no native controller support; community players use unofficial Proton setups with keyboard/mouse mapping."),
         ("Does Petit Planet have offline mode or autosave?", "Petit Planet requires an active internet connection and uses server-side cloud autosave tied to your HoYoverse account. There is no offline single-player mode."),
-        ("What time is the Petit Planet daily reset?", "Daily reset occurs at 06:00 server time across all four independent servers: 6:00 AM EST / 3:00 AM PST on America (UTC-5), 6:00 AM CET on Europe (UTC+1), and 6:00 AM UTC+8 on Asia and TW,HK,MO (which remain separate servers with no transfers)."),
+        ("What time is the Petit Planet daily reset?", f"Daily reset occurs at 06:00 server time across all {len(SERVERS)} independent servers ({SERVER_RESET_FAQ_TEXT}). Asia and TW,HK,MO remain separate servers with no transfers."),
         ("How many Neighbors can live on your planet?", "Version 1.0 features 10 movable Neighbors (7 permanent and 3 Season of Snowfall limited) plus 5 stationary coordinators. You expand planet housing slots by upgrading the Luca Arbor at Lv. 17, Lv. 24, and Lv. 28."),
         ("Did Final Beta progress carry over to launch?", "No. Final Beta closed on October 19, 2026 as a data-wipe test. Only players who completed the pre-closure feedback survey could retain Nalo's memories; decorated planets and inventories did not transfer."),
     ]
@@ -426,14 +473,36 @@ def build_codes() -> tuple[str, list[tuple[str, str]], list[str]]:
         f"</tr>"
         for c in CODES
     )
+    if SCHEDULED_CODES:
+        first_exp = SCHEDULED_CODES[0]
+        next_exp_note = (
+            f' while {SCHEDULED_CODES[1]["code"]} ({SCHEDULED_CODES[1]["reward"]}) is scheduled for {SCHEDULED_CODES[1]["expiry"]}'
+            if len(SCHEDULED_CODES) > 1 else ""
+        )
+        expiry_faq_answer = f'{first_exp["code"]} ({first_exp["reward"]}) is scheduled to expire first on {first_exp["expiry"]}{next_exp_note}.'
+        first_exp_inline = f', and grab <strong>{esc(first_exp["code"])}</strong> before {esc(first_exp["expiry"])}'
+        scheduled_items = "".join(
+            f'<li><strong>{esc(c["code"])}</strong> ({esc(c["reward"])}) — scheduled to expire {esc(c["expiry"])}.</li>'
+            for c in SCHEDULED_CODES
+        )
+    else:
+        expiry_faq_answer = "None of the currently listed active codes have an announced expiration date yet; redeem them in-game promptly."
+        first_exp_inline = ""
+        scheduled_items = "<li>No currently listed active code has an announced expiration timestamp.</li>"
+    whistle_codes = [c["code"] for c in CODES if int(c.get("whistles", 0)) > 0]
+    whistle_lead = " and ".join(f'<strong>{esc(code)}</strong>' for code in whistle_codes)
+    whistle_summary = (
+        f' Redeem {whistle_lead} first for {TOTAL_CURIO_WHISTLES} free Curio Sea Whistles'
+        if whistle_codes else ""
+    )
     faqs = [
         ("Why does the redemption website say no character was found?", "You must launch Petit Planet, select your regional server, and finish creating your character before redeeming codes on the web portal."),
         ("Where do redeemed Petit Planet code rewards appear?", "All redeemed Curio Sea Whistles, Lucasprouts, Quartz, Dough, and materials arrive inside your in-game PuffPost Box mail."),
-        ("Which code expires first?", "8BPTGJZNWM8Z (50 Dough) is scheduled to expire on December 17, 2026, while PTPL1204 (10 Curio Sea Whistles) expires on January 3, 2027."),
+        ("Which code expires first?", expiry_faq_answer),
     ]
     body = f"""
     <div class="answer-box">
-      <strong>{CODES_COUNT} active codes</strong> · updated {esc(DATA['updated'])} for Version 1.0. Redeem <strong>PTPL1204</strong> and <strong>PTPLCOZYGIFT</strong> first for 15 free Curio Sea Whistles, and grab <strong>8BPTGJZNWM8Z</strong> before December 17, 2026.
+      <strong>{CODES_COUNT} active codes</strong> · checked {esc(DATA['updated'])} for Version 1.0 (totaling {TOTAL_CURIO_WHISTLES} Curio Sea Whistles, {TOTAL_LUCASPROUTS} Lucasprouts, and {TOTAL_DOUGH:,} Dough).{whistle_summary}{first_exp_inline}.
     </div>
 
     <div class="table-wrap">
@@ -473,11 +542,9 @@ def build_codes() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="expired">
       <h2>Expired Codes &amp; Upcoming Deadlines</h2>
-      <p class="pp-prose">All {CODES_COUNT} listed Version 1.0 promotional codes remain active as of {esc(DATA['updated'])} (status verified from launch drops and tracker listings; redeem in-game to confirm regional eligibility). Watch these four tracked expiration windows (UTC+8):</p>
+      <p class="pp-prose">All {CODES_COUNT} listed Version 1.0 promotional codes remain active as of {esc(DATA['updated'])} based on launch announcements and tracker listings (redeem in-game to confirm regional eligibility). Watch these {len(SCHEDULED_CODES)} tracked expiration windows (UTC+8):</p>
       <ul>
-        <li><strong>8BPTGJZNWM8Z</strong> (50 Dough) — scheduled to expire December 17, 2026 (23:59 UTC+8).</li>
-        <li><strong>PTPL1204</strong> (10 Curio Sea Whistles) — scheduled to expire January 3, 2027 (10:00 UTC+8).</li>
-        <li><strong>CUPTPL1204</strong> &amp; <strong>EB6BZW2FK4YV</strong> — scheduled to expire February 24, 2027 (23:59 UTC+8).</li>
+        {scheduled_items}
       </ul>
     </section>
 
@@ -523,7 +590,7 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
     ]
     body = f"""
     <div class="answer-box">
-      Petit Planet Version 1.0 has <strong>{NEIGHBORS_COUNT} movable Neighbors</strong> (all free, zero gacha lock): 3 starter-path characters, 4 permanent Starsea Voyage characters, and <strong>{SEASONAL_COUNT} Season of Snowfall limited Neighbors</strong> (Rebella, Medowlyn, Heyu) available until February 22, 2027 (UTC+8).
+      Petit Planet Version 1.0 has <strong>{NEIGHBORS_COUNT} movable Neighbors</strong> (all free, zero gacha lock): 3 starter-path characters, 4 permanent Starsea Voyage characters, and <strong>{SEASONAL_COUNT} Season of Snowfall limited Neighbors</strong> (Rebella, Medowlyn, Heyu) available until February 22, 2027 (UTC+8). Names, roles, and portraits come from official HoYoverse data; gift preference tags below are community-reported—verify in-game via <em>Expand Preference List</em>.
     </div>
 
     <div class="filter-bar" role="region" aria-label="Filter Petit Planet Neighbors">
@@ -549,7 +616,7 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
     <div class="table-wrap" id="roster">
       <table>
         <thead>
-          <tr><th>Neighbor</th><th>Availability</th><th>How to Unlock</th><th>Loved Gifts &amp; Preferences</th></tr>
+          <tr><th>Neighbor</th><th>Availability</th><th>How to Unlock</th><th>Loved Gifts &amp; Preferences (Community-Reported)</th></tr>
         </thead>
         <tbody id="neighbor-tbody">{"".join(rows)}</tbody>
       </table>
@@ -667,7 +734,7 @@ def build_monetization() -> tuple[str, list[tuple[str, str]], list[str]]:
           </tbody>
         </table>
       </div>
-      <p class="pp-prose">Before spending, claim free pulls from our <a href="/petit-planet/codes/">Petit Planet active codes list</a> (15 Curio Sea Whistles + 120 Lucasprouts), plus official launch events: <strong>Seven Cups of Tea Beneath the Boughs</strong> (7-day check-in for 10 Curio Sea Whistles) and <strong>Planet Growth Rewards</strong> (10 regular Sea Whistles by Luca Arbor Lv. 30).</p>
+      <p class="pp-prose">Before spending, claim free pulls from our <a href="/petit-planet/codes/">Petit Planet active codes list</a> ({TOTAL_CURIO_WHISTLES} Curio Sea Whistles + {TOTAL_LUCASPROUTS} Lucasprouts across {CODES_COUNT} active codes), plus official launch events: <strong>Seven Cups of Tea Beneath the Boughs</strong> (7-day check-in for 10 Curio Sea Whistles) and <strong>Planet Growth Rewards</strong> (10 regular Sea Whistles by Luca Arbor Lv. 30).</p>
     </section>
 
     <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
@@ -749,7 +816,7 @@ def build_hexia_taffeh() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <div class="media-grid">
       {fig('/assets/petit-planet/frames/hexia-biome.webp', 'Lush green plains and leafy trees on a Petit Planet island environment', 'Hexia opens with bright verdant plains, plum trees, and Isaki as your second Neighbor.', eager=True)}
-      {fig('/assets/petit-planet/frames/flower-layout.webp', 'Petit Planet garden terrain with blooming red and orange flowers along a path', 'Your starter galaxy determines early native flowers and crops; opposite-galaxy plants unlock later via voyages.')}
+      {fig('/assets/petit-planet/frames/flower-layout.webp', 'Petit Planet central plaza setup featuring tables, balloons, stalls, and the glowing Luca Arbor', 'Customize your central plaza, garden paths, and Luca Arbor area as you unlock furniture and plants from both galaxies.')}
     </div>
 
     <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
@@ -794,7 +861,7 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
     ])
     faqs = [
         ("How do you unlock the Planet Maker App in Petit Planet?", "Progress through Mobai's early outdoor construction memos. Once unlocked on your phone, Planet Maker gives you a bird's-eye view to move crops, resources, and entire farm blocks."),
-        ("What time does Petit Planet reset every day?", "Daily reset happens at 06:00 server time: 6:00 AM EST (America), 6:00 AM CET (Europe), and 6:00 AM UTC+8 (Asia / TW, HK, MO)."),
+        ("What time does Petit Planet reset every day?", f"Daily reset happens at 06:00 server time across all {len(SERVERS)} independent servers ({SERVER_RESET_FAQ_TEXT})."),
         ("Should I sell or donate my first fish and bugs?", "Always donate your first catch of every fish, insect, and marine creature to Mors at the Omnigallery / Eco Centre before cooking or selling duplicates for Dough."),
     ]
     server_rows = "".join(
@@ -809,7 +876,7 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
     <ol class="quick-steps">
       <li><strong>Match servers</strong> ({esc(SERVER_NAMES_TEXT)} — 4 separate servers, no transfers).</li>
       <li><strong>Pick galaxy:</strong> <a href="/petit-planet/hexia-vs-taffeh/">Hexia (Isaki) or Taffeh (Msafiri)</a>.</li>
-      <li><strong>Redeem {CODES_COUNT} codes:</strong> <a href="/petit-planet/codes/">15 Curio Sea Whistles &amp; Dough</a>.</li>
+      <li><strong>Redeem {CODES_COUNT} codes:</strong> <a href="/petit-planet/codes/">{TOTAL_CURIO_WHISTLES} Curio Sea Whistles &amp; {TOTAL_DOUGH:,} Dough</a>.</li>
       <li><strong>Push Mobai memos:</strong> unlock <em>First Starsea Voyage</em> &amp; <strong>Planet Maker</strong>.</li>
       <li><strong>Donate first catches</strong> to Mors; gift Neighbors before 06:00.</li>
     </ol>
@@ -838,7 +905,7 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
         <li><strong>Multi-select layouts:</strong> Tap the <strong>three-dot menu</strong> in the upper-right corner of Planet Maker to enable multi-select, letting you shift whole crop grids or <a href="/petit-planet/flower-breeding/">flower breeding beds</a> intact.</li>
       </ul>
       <div class="media-grid">
-        {fig('/assets/petit-planet/frames/beginner-planetmaker.webp', 'Petit Planet outdoor furniture placement and decor preview interface', 'Use the outdoor layout and placement interface to organize tables, yards, and crop beds cleanly.')}
+        {fig('/assets/petit-planet/frames/beginner-planetmaker.webp', 'Petit Planet outdoor table and garden decor preview shown in an illustrated scrapbook layout', 'Preview of decorated outdoor seating and garden layouts; unlock the Planet Maker App via Mobai to move crops and furniture in bulk.')}
         {fig('/assets/petit-planet/store-ui/luca-arbor-growth.webp', 'Official Planet Growth Rewards event graphic showing 10 Sea Whistles from Luca Arbor upgrades', 'Leveling your Luca Arbor unlocks planet milestones and 10 free Sea Whistles by Lv. 30.')}
       </div>
     </section>
@@ -907,7 +974,7 @@ def build_dough() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="glenn-hot-pick">
       <h2>How to Sell Furniture at Top Price to Glenn</h2>
-      <p class="pp-prose">Glenn rotates his featured furniture request every day at <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server time</a>. Check the Hot Pick before dumping spare timber, stone, or fibers straight into the shop. Crafting the requested piece multiplies your Dough return per raw resource without costing Lucasprouts or stamina potions. Also claim all <a href="/petit-planet/codes/">active Petit Planet codes</a> for an instant 1,000+ bonus Dough boost early on.</p>
+      <p class="pp-prose">Glenn rotates his featured furniture request every day at <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server time</a>. Check the Hot Pick before dumping spare timber, stone, or fibers straight into the shop. Crafting the requested piece multiplies your Dough return per raw resource without costing Lucasprouts or stamina potions. Also claim all <a href="/petit-planet/codes/">active Petit Planet codes</a> for an instant {TOTAL_DOUGH:,} bonus Dough boost early on.</p>
       {fig('/assets/petit-planet/frames/neighbors-voyage.webp', 'Petit Planet farm plot harvest scene with crops and Neighbor Yunguo', 'Harvest crops daily and pair cooked meals with StarDash orders and Glenn Hot Picks.')}
     </section>
 
@@ -932,12 +999,12 @@ def build_multiplayer() -> tuple[str, list[tuple[str, str]], list[str]]:
     ])
     faqs = [
         ("Does Petit Planet have shared-world co-op where two players build one planet?", "No. Each player owns and builds their own personal planet. Friends visit your planet (up to 7 visitors at once) to explore, water crops, trade, and socialize, or meet at the Galactic Bazaar."),
-        ("Can PC, iOS, and Android players play together?", "Yes, within the same regional server. HoYoverse accounts carry progress across Windows PC, iOS, and Android, and players on the same official server (America, Europe, Asia, or TW,HK,MO) can visit each other; cross-server play and server transfers are not supported."),
-        ("Why can't my friend harvest items or use tools on my planet?", "Visiting tools and harvesting are controlled by the host's Visitor Management settings and multiplayer Eco Vitality limits. Update Visitor Management if you want friends to gather resources."),
+        ("Can PC, iOS, and Android players play together?", f"Same-server PC, iOS, and Android co-op is community-reported at launch, while Official Launch FAQ (167464) confirms shared HoYoverse Account cloud sync on the same server and four strictly separate servers ({SERVER_NAMES_TEXT}) with no cross-server play or transfers. Official notices have not published a pairwise platform crossplay matrix."),
+        ("Why can't my friend harvest items or use tools on my planet?", "Community guides report that visiting tools and harvesting are governed by the host's Visitor Management settings and multiplayer Eco Vitality limits. Update Visitor Management if you want friends to gather resources."),
     ]
     body = f"""
     <div class="answer-box">
-      Petit Planet supports <strong>same-server PC, iOS, and Android multiplayer</strong> with up to <strong>7 visitors plus the host</strong> on a planet, a 75-friend YooHoo roster, offline planet tours via <strong>Star Codes</strong>, and the <strong>Galactic Bazaar</strong> social hub—as long as everyone plays on the exact same official server (<strong>{esc(SERVER_NAMES_TEXT)}</strong>).
+      Official Launch FAQ (167464) confirms shared HoYoverse Account sync within each of the <strong>{len(SERVERS)} independent servers ({esc(SERVER_NAMES_TEXT)})</strong> with no cross-server play or transfers. Community launch reports document <strong>same-server PC, iOS, and Android co-op</strong> (up to <strong>7 visitors + host</strong>), a 75-friend YooHoo roster, offline tours via <strong>Star Codes</strong>, and the <strong>Galactic Bazaar</strong> hub.
     </div>
 
     <div class="table-wrap">
@@ -974,12 +1041,12 @@ def build_multiplayer() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section id="star-codes">
       <h2>Visit Planets With Star Codes &amp; the Galactic Bazaar</h2>
       <p class="pp-prose">Generate a <strong>Star Code</strong> from your Planet Owner Panel to share your planet layout publicly or with friends—Star Codes allow online players on your server to tour even while you are offline. For live matchmaking, head to <strong>Elsasani Pier</strong> to visit the <strong>Galactic Bazaar</strong>, where you can chat with Planet Tenders across your server, hang out in cafes, trade Gold Stellar flowers with Nimue for Spellbubbles, and host <strong>Best Friend ceremonies</strong>.</p>
-      {fig('/assets/petit-planet/frames/multiplayer-visit.webp', 'Petit Planet social album and postcard preview interface featuring players hanging out', 'Social albums and Star Codes let friends browse setups, water hybrid flowers, and check Greenmarket prices.')}
+      {fig('/assets/petit-planet/frames/multiplayer-visit.webp', 'Petit Planet multiplayer gathering scene with players seated around an outdoor table with cake and string lights', 'Host friends on your planet for outdoor gatherings, watering hybrid flowers, and checking Greenmarket prices.')}
     </section>
 
     <section id="eco-vitality">
-      <h2>Eco Vitality &amp; Visitor Permissions</h2>
-      <p class="pp-prose">Actions taken on another player's star are governed by multiplayer <strong>Eco Vitality</strong> limits to protect the host's ecosystem from being stripped bare. If a visitor cannot use tools or gather materials on your planet, open your <strong>Visitor Management</strong> settings as host and explicitly toggle harvesting permissions on.</p>
+      <h2>Eco Vitality &amp; Visitor Permissions (Community-Reported)</h2>
+      <p class="pp-prose">Community launch guides report that visitor gathering on another player's star is governed by multiplayer <strong>Eco Vitality</strong> limits to protect the host's ecosystem. If a visitor cannot use tools or gather materials on your planet, check your <strong>Visitor Management</strong> settings in-game as host and explicitly toggle harvesting permissions on.</p>
     </section>
 
     <section id="gifting-coop">
@@ -1004,7 +1071,7 @@ def build_platforms() -> tuple[str, list[tuple[str, str]], list[str]]:
         ("Is Petit Planet coming to Nintendo Switch 1 or PS5?", "No. Nintendo Switch 1, PS5, and Xbox have no announced versions. Only Nintendo Switch 2 is officially scheduled for 2027."),
         ("How many GB is Petit Planet on PC, iOS, and Android?", "Official Recommended Devices notices list 18 GB of free storage on PC (SSD recommended), 10 GB on iOS, and 12 GB on Android."),
         ("Does Petit Planet support controllers or Steam Deck at launch?", "No native controller support is available in the Version 1.0 launch build (official FAQ 167464 recommends keyboard and mouse on PC, with controller support planned for future updates). Petit Planet is not natively on Steam; Steam Deck users rely on unofficial Desktop Mode Proton setups with keyboard/mouse input mapping."),
-        ("Does Petit Planet work offline or have manual saves?", "No. Petit Planet requires an active internet connection and automatically saves progress to your HoYoverse cloud account, locked to your chosen server (America, Europe, Asia, or TW,HK,MO)."),
+        ("Does Petit Planet work offline or have manual saves?", f"No. Petit Planet requires an active internet connection and automatically saves progress to your HoYoverse cloud account, locked to your chosen server ({SERVER_NAMES_TEXT})."),
     ]
     body = f"""
     <div class="answer-box">
@@ -1071,11 +1138,11 @@ def build_flower_breeding() -> tuple[str, list[tuple[str, str]], list[str]]:
     toc = render_toc([
         ("rules", "5 Core Breeding Rules"),
         ("layouts", "Best Garden Layouts"),
-        ("recipes", "Confirmed Rare Hybrid Chains"),
+        ("recipes", "Community-Reported Hybrid Chains"),
         ("families", "14 Flower Families & Hair Dye"),
     ])
     faqs = [
-        ("Why did my rare hybrid flower turn back into a common color?", "Rare hybrid plants revert to a common color after being harvested a set number of times (around 5 harvests for Gold, 6 for Purple, and 7 for Blue). Keep dedicated breeding parent pairs unharvested."),
+        ("Why did my rare hybrid flower turn back into a common color?", "Community breeding reports note that rare hybrid plants revert to a common color after repeated harvests (commonly reported around 5 harvests for Gold, 6 for Purple, and 7 for Blue). Keep dedicated breeding parent pairs unharvested."),
         ("Can two different flower species crossbreed in Petit Planet?", "No. You must plant two mature flowers of the exact same species next to each other with an empty adjacent soil tile."),
         ("How do you increase rare flower mutation chances?", "Water both parent flowers every day before the 06:00 server reset, and have visiting friends, Neighbors, or a Friend Star water the same beds."),
     ]
@@ -1084,7 +1151,7 @@ def build_flower_breeding() -> tuple[str, list[tuple[str, str]], list[str]]:
       Plant two mature flowers of the <strong>same species</strong> beside an empty tile, water daily before 06:00, and leave parent pairs unharvested so rare <strong>Violet, Black Velvet, Starlace, and Frostwhite</strong> hybrids never revert.
     </div>
 
-    <figure class="lead-figure"><img src="/assets/petit-planet/frames/flower-layout.webp" width="960" height="540" alt="Petit Planet flower garden plaza surrounded by colorful flower beds and glowing Luca Arbor" fetchpriority="high"></figure>
+    <figure class="lead-figure"><img src="/assets/petit-planet/frames/flower-layout.webp" width="960" height="540" alt="Petit Planet central plaza with outdoor tables, balloons, market stalls, and the glowing Luca Arbor" fetchpriority="high"></figure>
 
     <section id="rules">
       <h2>Five Core Rules of Flower Crossbreeding</h2>
@@ -1111,11 +1178,11 @@ def build_flower_breeding() -> tuple[str, list[tuple[str, str]], list[str]]:
     </section>
 
     <section id="recipes">
-      <h2>Confirmed Multi-Generation Rare Hybrid Chains</h2>
-      <p class="pp-prose">Top-tier Uncommon, Rare, and Stellar colors typically require a 3-step chain from base store/wild seeds to intermediate shades and final rare pairings:</p>
+      <h2>Community-Reported Multi-Generation Rare Hybrid Chains</h2>
+      <p class="pp-prose">HoYoverse has not published an official flower breeding formula chart; the multi-step chains and harvest reversion thresholds below are compiled from early Version 1.0 community breeding logs and may shift with balance updates:</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Flower Species</th><th>Target Rare Color</th><th>Confirmed Multi-Step Chain</th><th>Highlight Value / Use</th></tr></thead>
+          <thead><tr><th>Flower Species</th><th>Target Rare Color</th><th>Community-Reported Multi-Step Chain</th><th>Highlight Value / Use</th></tr></thead>
           <tbody>
             <tr><td><strong>Daisy</strong></td><td>Violet (Top Rare)</td><td>White × Yellow → Pastel Pink; Teal × Teal → Lime; <strong>Pastel Pink × Lime → Violet</strong></td><td>High-tier decor &amp; dye</td></tr>
             <tr><td><strong>Mooncycle Rose</strong></td><td>Black Velvet</td><td>Breed base shades to Mauve, then <strong>Mauve × Mauve → Black Velvet</strong></td><td>Coveted gothic decor color</td></tr>
@@ -1165,7 +1232,7 @@ def build_vs_heartopia() -> tuple[str, list[tuple[str, str]], list[str]]:
     </div>
 
     <div class="media-grid">
-      {fig('/assets/petit-planet/frames/beginner-planetmaker.webp', 'Petit Planet outdoor furniture layout and decor placement interface', 'Petit Planet centers on decorating and sculpting your own private floating planet.', eager=True)}
+      {fig('/assets/petit-planet/frames/beginner-planetmaker.webp', 'Petit Planet outdoor table and garden decor preview shown in an illustrated scrapbook layout', 'Petit Planet centers on decorating and sculpting your own private floating planet.', eager=True)}
       {fig('/assets/petit-planet/frames/neighbors-voyage.webp', 'Petit Planet farm harvest scene alongside animal Neighbor Yunguo', 'Move in up to 10 free Version 1.0 animal Neighbors who live and help around your planet.')}
     </div>
 
@@ -1381,6 +1448,10 @@ def update_root_card() -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Build Petit Planet pages on Heartopia.Life.")
+    parser.add_argument("--as-of", dest="as_of", default=None, help="Override UTC+8 date/timestamp for deterministic code expiration filtering (e.g. 2026-12-18).")
+    args = parser.parse_args()
+    refresh_code_metrics(parse_as_of(args.as_of))
     for page in DATA["pages"]:
         slug = page["slug"]
         out_dir = ROOT / "petit-planet" / slug if slug else ROOT / "petit-planet"
@@ -1388,7 +1459,7 @@ def main() -> None:
         html = render_page(page)
         (out_dir / "index.html").write_text(html, encoding="utf-8", newline="\n")
     update_root_card()
-    print(f"Built {len(DATA['pages'])} Petit Planet pages ({CODES_COUNT} codes, {NEIGHBORS_COUNT} Neighbors).")
+    print(f"Built {len(DATA['pages'])} Petit Planet pages ({CODES_COUNT} codes, {NEIGHBORS_COUNT} Neighbors, as_of={AS_OF_UTC8.isoformat()}).")
 
 
 if __name__ == "__main__":

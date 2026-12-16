@@ -253,7 +253,10 @@ class SiteWatchTests(unittest.TestCase):
             "type": "json_keys",
             "url": "https://example.invalid/m20260717.json",
             "key_regex": r"^c-(name|type|avatar)-\d+$",
-            "min_items": 24,
+            "group_regex": r"^c-(name|type|avatar)-(\d+)$",
+            "required_group_parts": ["name", "type", "avatar"],
+            "min_groups": 10,
+            "min_items": 30,
             "affected": ["/petit-planet/neighbors/"],
         }
         base_doc = {}
@@ -267,11 +270,12 @@ class SiteWatchTests(unittest.TestCase):
         self.assertEqual(rows1, [])
         self.assertEqual(len(summary1["values"]), 30)
 
-        # Updating a role + adding neighbor 11 + removing neighbor 10 name -> diff reports all
+        # Updating a role + adding complete neighbor 11 -> diff reports all
         next_doc = dict(base_doc)
         next_doc["c-type-1"] = "Master Cultivator"
-        del next_doc["c-name-10"]
         next_doc["c-name-11"] = "Starlight"
+        next_doc["c-type-11"] = "Astronomer"
+        next_doc["c-avatar-11"] = "https://example.invalid/a11.png"
         prev_state = {"fp": fp1, "summary": summary1, "at": "2026-12-16T08:00Z"}
         issues = FakeIssues({"sentinel:petit-planet-official-neighbors": (prev_state, "https://example.invalid/issues/11")})
         cfg = {"site": "heartopia.life", "label": "auto-sentinel", "sources": [src]}
@@ -281,12 +285,19 @@ class SiteWatchTests(unittest.TestCase):
         self.assertEqual(len(issues.created), 1)
         self.assertIn("`c-type-1`: `Role1` → `Master Cultivator`", issues.created[0]["body"])
         self.assertIn("`c-name-11`: `None` → `Starlight`", issues.created[0]["body"])
-        self.assertIn("`c-name-10`: `Neighbor10` → `(removed)`", issues.created[0]["body"])
         self.assertEqual(len(site_watch.NOTICES), 1)
 
-        # Too few items (e.g. broken upstream JSON) -> must raise WatchError and not overwrite baseline
-        broken_doc = {"c-name-1": "Yunguo"}
-        with mock.patch.object(site_watch, "http_get", return_value=json.dumps(broken_doc).encode("utf-8")):
+        # Shrinking roster to 9 neighbors (27 fields) -> must raise WatchError
+        shrunk_doc = {k: v for k, v in base_doc.items() if not k.endswith("-10")}
+        with mock.patch.object(site_watch, "http_get", return_value=json.dumps(shrunk_doc).encode("utf-8")):
+            with self.assertRaises(site_watch.WatchError):
+                site_watch.snapshot(src)
+
+        # Missing one required part (avatar on neighbor 11 while total >= 30) -> must raise WatchError
+        incomplete_doc = dict(base_doc)
+        incomplete_doc["c-name-11"] = "Starlight"
+        incomplete_doc["c-type-11"] = "Astronomer"
+        with mock.patch.object(site_watch, "http_get", return_value=json.dumps(incomplete_doc).encode("utf-8")):
             with self.assertRaises(site_watch.WatchError):
                 site_watch.snapshot(src)
 

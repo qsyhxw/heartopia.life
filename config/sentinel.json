@@ -95,8 +95,11 @@
       "type": "json_keys",
       "url": "https://fastcdn.hoyoverse.com/mi18n/hyg_global/m20260717hy2gujnke8/m20260717hy2gujnke8-en-us.json",
       "key_regex": "^c-(name|type|avatar)-\\d+$",
-      "min_items": 24,
-      "note": "监控官网 10 位可入住邻居的名称、头衔与头像 URL（共 30 项，低于 24 项视为上游异常拒绝覆盖基线）。",
+      "group_regex": "^c-(name|type|avatar)-(\\d+)$",
+      "required_group_parts": ["name", "type", "avatar"],
+      "min_groups": 10,
+      "min_items": 30,
+      "note": "监控官网全部可入住邻居的名称、头衔与头像 URL（按编号强校验三字段完整且不少于 10 人/30 项，防止上游异常缩减或残缺覆盖基线）。",
       "affected": [
         "/petit-planet/neighbors/ (10 位邻居检索表与礼物解锁)",
         "/petit-planet/ (专区首页邻居预览与动态总数)"

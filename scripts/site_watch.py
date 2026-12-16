@@ -276,6 +276,22 @@ def snapshot(src):
         min_items = int(src.get("min_items", 1))
         if len(matched) < min_items:
             raise WatchError(f"json_keys matched too few items ({len(matched)} < {min_items})")
+        if src.get("group_regex"):
+            gpat = re.compile(src["group_regex"])
+            required_parts = set(src.get("required_group_parts") or [])
+            groups = {}
+            for _, k, _ in matched:
+                m = gpat.match(k)
+                if not m or len(m.groups()) < 2:
+                    raise WatchError(f"json_keys key {k!r} did not match group_regex")
+                part, gid = m.group(1), m.group(2)
+                groups.setdefault(gid, set()).add(part)
+            incomplete = {gid: sorted(required_parts - parts) for gid, parts in groups.items() if required_parts - parts}
+            if incomplete:
+                raise WatchError(f"json_keys incomplete grouped entities: {incomplete}")
+            min_groups = int(src.get("min_groups", 1))
+            if len(groups) < min_groups:
+                raise WatchError(f"json_keys matched too few complete groups ({len(groups)} < {min_groups})")
         matched.sort(key=lambda x: (x[0], x[1]))
         vals = {k: v for _, k, v in matched}
         fp = hashlib.sha256(json.dumps(vals, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
