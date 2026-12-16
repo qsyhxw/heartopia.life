@@ -77,16 +77,36 @@ def build_update_email(report: Mapping[str, object], environment: Mapping[str, s
 
 
 def build_failure_email(environment: Mapping[str, str]) -> tuple[str, str]:
+    lines = [
+        "Heartopia 每日数据库轻量监控执行失败。",
+        "",
+        f"Actions 运行：{run_url(environment) or '请前往 GitHub Actions 查看'}",
+        "",
+    ]
+    report_path = environment.get("DATABASE_DISCOVERY_REPORT", "").strip()
+    if report_path:
+        path = Path(report_path)
+        if path.is_file():
+            try:
+                report = json.loads(path.read_text(encoding="utf-8"))
+                warnings = list(report.get("warnings", []))
+                lines.append(
+                    f"本次检查：{report.get('checkedCount', 0)} 个集合成功，{len(warnings)} 条警告。"
+                )
+                for warning in warnings[:5]:
+                    lines.append(f"- {warning.get('label')}: {warning.get('message')}")
+                if len(warnings) > 5:
+                    lines.append(f"- …其余 {len(warnings) - 5} 条请查看运行日志或 Artifact 报告。")
+                lines.append("")
+            except Exception:
+                pass
+    lines.extend([
+        "请检查远程列表结构、网络、Artifact 基线或 Gmail 配置。",
+        "失败不会修改网站页面或公开数据。",
+    ])
     return (
         "[Heartopia] 每日数据库监控运行失败",
-        "\n".join([
-            "Heartopia 每日数据库轻量监控执行失败。",
-            "",
-            f"Actions 运行：{run_url(environment) or '请前往 GitHub Actions 查看'}",
-            "",
-            "请检查远程列表结构、网络、Artifact 基线或 Gmail 配置。",
-            "失败不会修改网站页面或公开数据。",
-        ]),
+        "\n".join(lines),
     )
 
 

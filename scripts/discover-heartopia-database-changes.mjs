@@ -66,25 +66,59 @@ const writeJson = (file, value) => {
   fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
 };
 const sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+const directHeaders = {
+  'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 HeartopiaLifeMonitor/1.2',
+  accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  'accept-language': 'en-US,en;q=0.9',
+  referer: `${sourceBase}/en/`,
+};
+function proxyHeaders() {
+  const headers = {
+    'user-agent': 'HeartopiaLifeDiscoveryMonitor/1.2 (+https://heartopia.life/)',
+    accept: 'text/plain,text/markdown;q=0.9,*/*;q=0.8',
+  };
+  const apiKey = String(process.env.JINA_API_KEY || '').trim();
+  if (apiKey) headers.authorization = `Bearer ${apiKey}`;
+  return headers;
+}
+function retryDelay(response, attempt, baseMs = 1500) {
+  const retryAfter = Number(response?.headers?.get('retry-after'));
+  if (Number.isFinite(retryAfter) && retryAfter > 0) return Math.min(retryAfter * 1000, 30000);
+  return Math.min(baseMs * (2 ** (attempt - 1)), 15000);
+}
 
-async function fetchText(url, { attempts = 1, timeout = 30000 } = {}) {
+function formatError(error) {
+  if (!error) return 'request failed';
+  const base = String(error.message || error);
+  const cause = error.cause?.code || error.cause?.message;
+  return cause && !base.includes(String(cause)) ? `${base} (${cause})` : base;
+}
+
+async function fetchText(url, { attempts = 1, timeout = 30000, headers = directHeaders, retryBaseMs = 1500 } = {}) {
   let lastError;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeout);
     try {
       const response = await fetch(url, {
-        headers: {
-          'user-agent': 'HeartopiaLifeDiscoveryMonitor/1.1 (+https://heartopia.life/)',
-          accept: 'text/html,text/plain,application/xhtml+xml',
-        },
+        headers,
         signal: controller.signal,
       });
-      if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+      if (!response.ok) {
+        const error = new Error(`${response.status} ${response.statusText}`);
+        error.status = response.status;
+        const retryable = [401, 408, 425, 429, 500, 502, 503, 504].includes(response.status);
+        error.nonRetryable = !retryable;
+        lastError = error;
+        if (!retryable || attempt >= attempts) throw error;
+        await sleep(retryDelay(response, attempt, retryBaseMs));
+        continue;
+      }
       return await response.text();
     } catch (error) {
       lastError = error;
-      await sleep(attempt * 900);
+      if (error?.nonRetryable || attempt >= attempts) throw error;
+      await sleep(retryDelay(null, attempt, retryBaseMs));
     } finally {
       clearTimeout(timer);
     }
@@ -98,6 +132,19 @@ const readFallbackFile = (file) => {
   return fs.readFileSync(file, 'utf8');
 };
 
+let directBlocked = false;
+let proxyAuthErrors = 0;
+let lastProxyRequestAt = 0;
+const proxyMinGapMs = Number(process.env.HEARTOPIA_DISCOVERY_PROXY_GAP_MS || (process.env.JINA_API_KEY ? 500 : 1500));
+
+async function waitProxyThrottle() {
+  const elapsed = Date.now() - lastProxyRequestAt;
+  if (lastProxyRequestAt > 0 && elapsed < proxyMinGapMs) {
+    await sleep(proxyMinGapMs - elapsed);
+  }
+  lastProxyRequestAt = Date.now();
+}
+
 async function fetchListing(remotePath) {
   const directUrl = `${sourceBase}/en/${remotePath}/`;
   const fallbackDir = process.env.HEARTOPIA_DISCOVERY_FALLBACK_DIR;
@@ -105,28 +152,43 @@ async function fetchListing(remotePath) {
   // 强制代理仅用于本地调试；工作流默认直连优先（与 monitor-heartodex-collections 一致）。
   if (process.env.HEARTOPIA_DISCOVERY_FORCE_PROXY === '1') {
     const cached = readFallbackFile(fallbackFile);
-    if (cached) return { content: cached, format: 'markdown' };
+    if (cached) return { content: cached, format: 'markdown', transport: 'fallback-file' };
   }
   let directError;
-  if (process.env.HEARTOPIA_DISCOVERY_FORCE_PROXY !== '1') {
+  if (process.env.HEARTOPIA_DISCOVERY_FORCE_PROXY !== '1' && !directBlocked) {
     try {
       const content = await fetchText(directUrl, {
         attempts: process.env.GITHUB_ACTIONS ? 1 : 3,
         timeout: 18000,
+        headers: directHeaders,
       });
-      return { content, format: 'html' };
+      return { content, format: 'html', transport: 'direct' };
     } catch (error) {
       directError = error;
+      if (process.env.GITHUB_ACTIONS && error?.status === 403) {
+        directBlocked = true;
+        console.warn('Direct listing returned 403 from this runner; switching remaining collections to paced fallback.');
+      }
     }
+  } else if (directBlocked) {
+    directError = new Error('direct blocked (403 earlier)');
   }
   try {
     const cached = readFallbackFile(fallbackFile);
-    if (cached) return { content: cached, format: 'markdown' };
+    if (cached) return { content: cached, format: 'markdown', transport: 'fallback-file' };
+    await waitProxyThrottle();
     const proxyUrl = `https://r.jina.ai/http://www.heartodex.com/en/${remotePath}/`;
-    const content = await fetchText(proxyUrl, { attempts: 2, timeout: 45000 });
-    return { content, format: 'markdown' };
+    const content = await fetchText(proxyUrl, {
+      attempts: proxyAuthErrors >= 2 ? 1 : 3,
+      timeout: 45000,
+      headers: proxyHeaders(),
+      retryBaseMs: 2500,
+    });
+    proxyAuthErrors = 0;
+    return { content, format: 'markdown', transport: 'jina-proxy' };
   } catch (proxyError) {
-    const message = `${directError?.message || 'direct request skipped'}; ${proxyError?.message || 'fallback request failed'}`;
+    if (proxyError?.status === 401) proxyAuthErrors += 1;
+    const message = `direct: ${directError ? formatError(directError) : 'skipped'}; fallback: ${formatError(proxyError)}`;
     throw new Error(message.replace(/https?:\/\/\S+/g, '[remote URL]'));
   }
 }
@@ -231,10 +293,15 @@ const report = {
   warnings: [],
 };
 
+const transportCounts = { direct: 0, 'jina-proxy': 0, 'fallback-file': 0 };
+
 for (const config of collections) {
   try {
     const local = localEntries(config);
     const html = await fetchListing(config.remotePath);
+    if (html.transport && Object.hasOwn(transportCounts, html.transport)) {
+      transportCounts[html.transport] += 1;
+    }
     const remote = parseListing(html, config.remotePath);
     const localComparison = compareEntries(local, remote.entries);
     const previous = previousSnapshot?.collections?.[config.key];
@@ -272,10 +339,12 @@ for (const config of collections) {
       });
     }
   } catch (error) {
+    const safeMessage = String(error.message || error).replace(/https?:\/\/\S+/g, '[remote URL]');
+    console.warn(`Warning [${config.key}]: ${safeMessage}`);
     report.warnings.push({
       key: config.key,
       label: config.label,
-      message: String(error.message || error).replace(/https?:\/\/\S+/g, '[remote URL]'),
+      message: safeMessage,
     });
   }
   await sleep(250);
@@ -288,6 +357,7 @@ report.changeCount = report.changes.reduce(
 );
 report.hasChanges = report.changeCount > 0;
 report.hasWarnings = report.warnings.length > 0;
+report.transports = transportCounts;
 writeJson(snapshotFile, snapshot);
 writeJson(reportFile, report);
 
@@ -305,7 +375,8 @@ if (process.env.GITHUB_OUTPUT) {
 }
 
 console.log(
-  `Database discovery checked ${report.checkedCount}/${collections.length} collections: `
+  `Database discovery checked ${report.checkedCount}/${collections.length} collections `
+  + `(direct: ${transportCounts.direct}, proxy: ${transportCounts['jina-proxy']}, cache: ${transportCounts['fallback-file']}): `
   + `${report.changeCount} changes, ${report.warnings.length} warnings.`,
 );
 if (!report.checkedCount) process.exitCode = 1;

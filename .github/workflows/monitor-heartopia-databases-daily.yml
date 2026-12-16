@@ -45,23 +45,6 @@ jobs:
           echo "HEARTOPIA_DISCOVERY_FALLBACK_DIR=$RUNNER_TEMP/heartopia-discovery/listings" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/heartopia-discovery/listings"
 
-      - name: Prepare temporary list-only fallback
-        # 尽力而为：直连失败时才会用到这些文件；单个或全部失败都不应让 job 提前中止。
-        continue-on-error: true
-        shell: bash
-        env:
-          MONITOR_HOST: heartodex.com
-        run: |
-          base="https://r.jina.ai/http://www.${MONITOR_HOST}"
-          for collection in fish birds insects wild-animals crops recipes achievements items ingredients collectibles npcs; do
-            if ! curl --fail --silent --show-error --location --retry 2 --max-time 75 \
-              "${base}/en/${collection}/" \
-              --output "$HEARTOPIA_DISCOVERY_FALLBACK_DIR/${collection}.md"; then
-              echo "::warning::Fallback prefetch failed for ${collection}; discovery will try other sources."
-              rm -f "$HEARTOPIA_DISCOVERY_FALLBACK_DIR/${collection}.md"
-            fi
-          done
-
       - name: Restore latest private discovery baseline
         id: baseline
         continue-on-error: true
@@ -85,6 +68,8 @@ jobs:
 
       - name: Check collection listings
         id: discovery
+        env:
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
         run: node scripts/discover-heartopia-database-changes.mjs
 
       - name: Save private discovery baseline
@@ -97,13 +82,13 @@ jobs:
           if-no-files-found: error
 
       - name: Save private discovery report
-        if: always() && steps.discovery.outcome == 'success'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: heartopia-database-discovery-report-${{ github.run_id }}
           path: ${{ env.HEARTOPIA_SYNC_DIR }}/database-discovery-report.json
           retention-days: 14
-          if-no-files-found: error
+          if-no-files-found: ignore
 
       - name: Send database change Gmail alert
         if: steps.discovery.outputs.has_changes == 'true' || steps.discovery.outputs.has_warnings == 'true'
@@ -148,4 +133,5 @@ jobs:
           DATABASE_ALERT_EMAIL: ${{ secrets.DATABASE_ALERT_EMAIL }}
           EVENT_ALERT_EMAIL: ${{ secrets.EVENT_ALERT_EMAIL }}
           PATCH_ALERT_EMAIL: ${{ secrets.PATCH_ALERT_EMAIL }}
+          DATABASE_DISCOVERY_REPORT: ${{ env.HEARTOPIA_SYNC_DIR }}/database-discovery-report.json
         run: python scripts/send_database_discovery_alert.py failure
