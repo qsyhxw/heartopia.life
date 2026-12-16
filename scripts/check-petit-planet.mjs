@@ -63,9 +63,13 @@ for (const page of data.pages) {
   // Verify strict 1:1 FAQPage schema parity against visible <section id="faq"> <details><summary>/<p> pairs
   const visibleHtml = html.replace(/<script\b[\s\S]*?<\/script>/gi, '');
   const faqSection = visibleHtml.match(/<section id="faq">([\s\S]*?)<\/section>/i)?.[1] || '';
+  const totalFaqDetails = (faqSection.match(/<details\b/gi) || []).length;
   const visibleFaqPairs = [...faqSection.matchAll(/<details\b[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/gi)].map(
     ([, q, a]) => [decodeHtml(q.replace(/<[^>]+>/g, '').trim()), decodeHtml(a.replace(/<[^>]+>/g, '').trim())]
   );
+  if (totalFaqDetails !== visibleFaqPairs.length) {
+    throw new Error(`Non-standard <details> FAQ markup in ${file}: totalDetails=${totalFaqDetails} vs parsedPairs=${visibleFaqPairs.length}`);
+  }
   const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   const faqSchemas = [];
   for (const [, raw] of ldMatches) {

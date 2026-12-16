@@ -75,7 +75,7 @@ jobs:
       - name: Run site_watch unit tests
         run: python -m unittest -v tests/test_site_watch.py
       - name: Rebuild Petit Planet pages deterministically
-        run: node scripts/build-petit-planet.mjs
+        run: node scripts/build-petit-planet.mjs --as-of-updated
       - name: Run Petit Planet structural and integration checks
         run: node scripts/check-petit-planet.mjs
       - name: Audit full-site integration baseline

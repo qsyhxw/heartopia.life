@@ -445,7 +445,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section class="hub-section">
       <h2>Latest Version 1.0 Updates</h2>
       <ul class="updates-list">
-        <li><span class="updates-date">2026-12-16</span><span>Updated all {CODES_COUNT} active launch codes (including <code>8BPTGJZNWM8Z</code> expiring Dec 17) and added full 1.0 guides across Neighbors, Dough farming, and flower breeding.</span></li>
+        <li><span class="updates-date">2026-12-16</span><span>Verified 16 launch codes (including <code>8BPTGJZNWM8Z</code> scheduled through Dec 17) and added full 1.0 guides across Neighbors, Dough farming, and flower breeding.</span></li>
         <li><span class="updates-date">2026-12-11</span><span><strong>Season of Snowfall</strong> launched with 3 limited Neighbors (Rebella, Medowlyn, Heyu) and Solo/Duo Travel Pass tiers running until Feb 22, 2027 (UTC+8).</span></li>
         <li><span class="updates-date">2026-12-04</span><span>Global launch on PC (HoYoPlay, Epic Games Store, Google Play Games PC), iOS, and Android. Check <a href="https://planet.hoyoverse.com/en-us/home" rel="noopener noreferrer" target="_blank">planet.hoyoverse.com</a> for official notices.</span></li>
       </ul>
@@ -874,7 +874,7 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
     </div>
 
     <ol class="quick-steps">
-      <li><strong>Match servers</strong> ({esc(SERVER_NAMES_TEXT)} — 4 separate servers, no transfers).</li>
+      <li><strong>Match servers</strong> ({esc(SERVER_NAMES_TEXT)} — {len(SERVERS)} separate servers, no transfers).</li>
       <li><strong>Pick galaxy:</strong> <a href="/petit-planet/hexia-vs-taffeh/">Hexia (Isaki) or Taffeh (Msafiri)</a>.</li>
       <li><strong>Redeem {CODES_COUNT} codes:</strong> <a href="/petit-planet/codes/">{TOTAL_CURIO_WHISTLES} Curio Sea Whistles &amp; {TOTAL_DOUGH:,} Dough</a>.</li>
       <li><strong>Push Mobai memos:</strong> unlock <em>First Starsea Voyage</em> &amp; <strong>Planet Maker</strong>.</li>
@@ -882,7 +882,7 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
     </ol>
 
     <section id="daily-reset">
-      <h2>Daily Reset Time Across All 4 Official Servers</h2>
+      <h2>Daily Reset Time Across All {len(SERVERS)} Official Servers</h2>
       {toc}
       <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
       <p class="pp-prose">Shops (Glenn's Goods Hot Picks, Greenmarket prices), Neighbor daily gift limits, StarDash refreshes, flower crossbreeding rolls, and 7-day check-ins reset every day at <strong>06:00 server time</strong>. Note that <strong>Asia</strong> and <strong>TW,HK,MO</strong> share the UTC+8 reset clock but remain two separate servers whose data cannot be transferred:</p>
@@ -923,7 +923,7 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
         <li><strong>Selling raw fish or bugs before donating:</strong> Always log first discoveries at the Omnigallery, then cook duplicates for higher Dough payouts.</li>
         <li><strong>Selling core upgrade materials to Glenn:</strong> Keep timber, stone, and ore buffers for house and Luca Arbor upgrades (Lv. 17/24/28 unlock Neighbor slots).</li>
         <li><strong>Ignoring Glenn's daily Hot Pick:</strong> Crafting one featured furniture piece often beats selling raw wood and stone by a wide margin.</li>
-        <li><strong>Picking a different server from your friends:</strong> Official launch offers four separate servers ({esc(SERVER_NAMES_TEXT)}) with no transfers (<a href="/petit-planet/multiplayer/">multiplayer rules</a>).</li>
+        <li><strong>Picking a different server from your friends:</strong> Official launch offers {len(SERVERS)} separate servers ({esc(SERVER_NAMES_TEXT)}) with no transfers (<a href="/petit-planet/multiplayer/">multiplayer rules</a>).</li>
       </ol>
     </section>
     """
@@ -999,7 +999,7 @@ def build_multiplayer() -> tuple[str, list[tuple[str, str]], list[str]]:
     ])
     faqs = [
         ("Does Petit Planet have shared-world co-op where two players build one planet?", "No. Each player owns and builds their own personal planet. Friends visit your planet (up to 7 visitors at once) to explore, water crops, trade, and socialize, or meet at the Galactic Bazaar."),
-        ("Can PC, iOS, and Android players play together?", f"Same-server PC, iOS, and Android co-op is community-reported at launch, while Official Launch FAQ (167464) confirms shared HoYoverse Account cloud sync on the same server and four strictly separate servers ({SERVER_NAMES_TEXT}) with no cross-server play or transfers. Official notices have not published a pairwise platform crossplay matrix."),
+        ("Can PC, iOS, and Android players play together?", f"Same-server PC, iOS, and Android co-op is community-reported at launch, while Official Launch FAQ (167464) confirms shared HoYoverse Account cloud sync on the same server and {len(SERVERS)} strictly separate servers ({SERVER_NAMES_TEXT}) with no cross-server play or transfers. Official notices have not published a pairwise platform crossplay matrix."),
         ("Why can't my friend harvest items or use tools on my planet?", "Community guides report that visiting tools and harvesting are governed by the host's Visitor Management settings and multiplayer Eco Vitality limits. Update Visitor Management if you want friends to gather resources."),
     ]
     body = f"""
@@ -1015,7 +1015,7 @@ def build_multiplayer() -> tuple[str, list[tuple[str, str]], list[str]]:
           <tr><td><strong>Visitors per Planet</strong></td><td>Up to <strong>7 guests + 1 host</strong> simultaneously (developer-reported &amp; community-verified).</td></tr>
           <tr><td><strong>Friend List Cap</strong></td><td>Up to <strong>75 friends</strong> in the YooHoo phone app (plus up to 5 Best Friends and 60 Acquaintances; community-reported).</td></tr>
           <tr><td><strong>Cross-Play &amp; Cross-Save</strong></td><td><span class="tag yes">Same-Server</span> Shared HoYoverse Account across Windows PC, iOS, and Android; PC/mobile same-server play is community-verified.</td></tr>
-          <tr><td><strong>Cross-Server Play</strong></td><td><span class="tag no">Unsupported</span> Official FAQ (167464): four separate servers (<strong>{esc(SERVER_NAMES_TEXT)}</strong>); Asia and TW,HK,MO are separate, and server transfers are not supported.</td></tr>
+          <tr><td><strong>Cross-Server Play</strong></td><td><span class="tag no">Unsupported</span> Official FAQ (167464): {len(SERVERS)} separate servers (<strong>{esc(SERVER_NAMES_TEXT)}</strong>); Asia and TW,HK,MO are separate, and server transfers are not supported.</td></tr>
           <tr><td><strong>Shared Permanent World</strong></td><td><span class="tag no">No</span> Every player manages an individual planet; co-op centers on visits, trading, and events.</td></tr>
           <tr><td><strong>Offline Planet Tours</strong></td><td><span class="tag yes">Supported</span> Share a <strong>Star Code</strong> from your Planet Owner Panel so online friends can tour your planet while you are offline.</td></tr>
         </tbody>
@@ -1041,7 +1041,7 @@ def build_multiplayer() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section id="star-codes">
       <h2>Visit Planets With Star Codes &amp; the Galactic Bazaar</h2>
       <p class="pp-prose">Generate a <strong>Star Code</strong> from your Planet Owner Panel to share your planet layout publicly or with friends—Star Codes allow online players on your server to tour even while you are offline. For live matchmaking, head to <strong>Elsasani Pier</strong> to visit the <strong>Galactic Bazaar</strong>, where you can chat with Planet Tenders across your server, hang out in cafes, trade Gold Stellar flowers with Nimue for Spellbubbles, and host <strong>Best Friend ceremonies</strong>.</p>
-      {fig('/assets/petit-planet/frames/multiplayer-visit.webp', 'Petit Planet multiplayer gathering scene with players seated around an outdoor table with cake and string lights', 'Host friends on your planet for outdoor gatherings, watering hybrid flowers, and checking Greenmarket prices.')}
+      {fig('/assets/petit-planet/frames/multiplayer-visit.webp', 'Petit Planet characters gathered around an outdoor table with cake, food, and candlelight', 'Host friends on your planet for outdoor gatherings, watering hybrid flowers, and checking Greenmarket prices.')}
     </section>
 
     <section id="eco-vitality">
@@ -1127,8 +1127,8 @@ def build_platforms() -> tuple[str, list[tuple[str, str]], list[str]]:
     </section>
 
     <section id="offline-save">
-      <h2>Offline Mode, Autosave &amp; 4-Server Lock</h2>
-      <p class="pp-prose">Petit Planet is an always-online live-service life simulator with <strong>automatic cloud saving</strong> linked to your HoYoverse account. There is no offline single-player mode. Official Launch FAQ (167464) confirms four separate servers—<strong>{esc(SERVER_NAMES_TEXT)}</strong>—where data is completely independent and <strong>server transfers are not supported</strong> (Asia and TW,HK,MO are separate servers even though both reset at UTC+8). Check our <a href="/petit-planet/multiplayer/">multiplayer guide</a> before creating your character.</p>
+      <h2>Offline Mode, Autosave &amp; {len(SERVERS)}-Server Lock</h2>
+      <p class="pp-prose">Petit Planet is an always-online live-service life simulator with <strong>automatic cloud saving</strong> linked to your HoYoverse account. There is no offline single-player mode. Official Launch FAQ (167464) confirms {len(SERVERS)} separate servers—<strong>{esc(SERVER_NAMES_TEXT)}</strong>—where data is completely independent and <strong>server transfers are not supported</strong> (Asia and TW,HK,MO are separate servers even though both reset at UTC+8). Check our <a href="/petit-planet/multiplayer/">multiplayer guide</a> before creating your character.</p>
     </section>
     """
     return body, faqs, []
@@ -1225,7 +1225,7 @@ def build_vs_heartopia() -> tuple[str, list[tuple[str, str]], list[str]]:
           <tr><td><strong>Multiplayer Style</strong></td><td>Visit friends' planets (up to 7 guests, offline Star Codes) + Galactic Bazaar</td><td>Shared open town neighborhoods, watering groups, and town events</td></tr>
           <tr><td><strong>Core Hobbies</strong></td><td>Farming, flower crossbreeding, fishing, bugs, cooking, StarDash deliveries</td><td>Fishing, cooking, gardening, birdwatching, insect catching, music</td></tr>
           <tr><td><strong>Monetization</strong></td><td>Cosmetic Starsea Call gacha (4 banner groups, 10-pull pity, non-expiring Curio Cloth/Blocks/Yarn/Blocks), 30-day Planet Nurturing Pass, Solo/Duo Travel Passes</td><td>Free-to-play with cosmetic fashion/housing gacha, passes, and daily progression cadence</td></tr>
-          <tr><td><strong>Daily Reset</strong></td><td>06:00 server time ({esc(SERVER_NAMES_TEXT)} — 4 independent servers)</td><td>Daily server schedule + rotating weather events (Rainbow/Snow)</td></tr>
+          <tr><td><strong>Daily Reset</strong></td><td>06:00 server time ({esc(SERVER_NAMES_TEXT)} — {len(SERVERS)} independent servers)</td><td>Daily server schedule + rotating weather events (Rainbow/Snow)</td></tr>
           <tr><td><strong>Account Link</strong></td><td>HoYoverse Account (separate from Heartopia)</td><td>XD / Steam Account (separate from Petit Planet)</td></tr>
         </tbody>
       </table>
@@ -1450,8 +1450,10 @@ def update_root_card() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build Petit Planet pages on Heartopia.Life.")
     parser.add_argument("--as-of", dest="as_of", default=None, help="Override UTC+8 date/timestamp for deterministic code expiration filtering (e.g. 2026-12-18).")
+    parser.add_argument("--as-of-updated", action="store_true", help="Filter codes against DATA['updated'] for deterministic cross-day CI drift checks.")
     args = parser.parse_args()
-    refresh_code_metrics(parse_as_of(args.as_of))
+    as_of_arg = DATA["updated"] if args.as_of_updated else args.as_of
+    refresh_code_metrics(parse_as_of(as_of_arg))
     for page in DATA["pages"]:
         slug = page["slug"]
         out_dir = ROOT / "petit-planet" / slug if slug else ROOT / "petit-planet"
