@@ -1,5 +1,5 @@
 name: Competitor sitemap watch (notify only)
-# SOP 05 §2.9.1 — weekly diff of Heartopia competitor sitemaps, one summary Issue per competitor + Gmail digest.
+# SOP 05 §2.9.1 — weekly diff of Heartopia & Loftia competitor sitemaps, one summary Issue per competitor + Gmail digest.
 # Never edits site files; robots.txt is respected.
 on:
   schedule:
@@ -19,6 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   competitors:
+    name: Heartopia competitors
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -28,7 +29,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Diff competitor sitemaps
+      - name: Diff Heartopia competitor sitemaps
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GMAIL_USERNAME: ${{ secrets.GMAIL_USERNAME }}
@@ -36,4 +37,25 @@ jobs:
           PATCH_ALERT_EMAIL: ${{ secrets.PATCH_ALERT_EMAIL || secrets.EVENT_ALERT_EMAIL }}
         run: >
           python scripts/site_watch.py competitors --config config/competitor-watch.json
+          ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+
+  competitors-loftia:
+    name: Loftia competitors
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Diff Loftia competitor sitemaps
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GMAIL_USERNAME: ${{ secrets.GMAIL_USERNAME }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PATCH_ALERT_EMAIL: ${{ secrets.PATCH_ALERT_EMAIL || secrets.EVENT_ALERT_EMAIL }}
+        run: >
+          python scripts/site_watch.py competitors --config config/competitor-watch-loftia.json
           ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}

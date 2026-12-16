@@ -9,10 +9,41 @@
       "appid": 2320980,
       "count": 10,
       "affected": [
-        "/loftia/ (Loftia 专区首页)",
-        "/loftia/fishing/ (钓鱼点位与鱼类)",
-        "/loftia/materials/ (材料获取)",
-        "/loftia/ (其余 7 篇攻略页，按公告内容复核)"
+        "/loftia/ (Loftia 专区首页、数据速览与 FAQ)",
+        "/loftia/fishing/ (28 种全鱼类图鉴与研究包)",
+        "/loftia/materials/ (18 种材料采集与精炼表)",
+        "/loftia/money-making/ (16 道高利润料理与 23 种作物 Dew/hr)",
+        "/loftia/tools-upgrades/ (11 项工具与工作台升级路径)",
+        "/loftia/pets/ (6 种现行宠物、Max Level 5 与 Frosted Skies 企鹅)",
+        "/loftia/beginner-guide/ (33 主线顺序与 11 类 Permit 费用)",
+        "/loftia/platforms/ (平台矩阵、$29.99 价格、联机与路线图)",
+        "/loftia/quests/ (高频卡关任务速查)",
+        "/loftia/rail-boots/ (Rail Boots 配方与制作)",
+        "/loftia/secret-lake/ (Secret Lake 路线与洞穴鱼)",
+        "/loftia/pineapple/ (Pineapple 种植与料理收益)",
+        "/loftia/scrambled-coordinates/ (Scrambled Coordinates 与 Cloud Adventures)",
+        "/loftia/steam-deck/ (Steam Deck 设置与手柄排错)",
+        "/loftia/buying-checklist/ (Early Access 购买决策)",
+        "/loftia/vs-heartopia-palia/ (Loftia vs Heartopia vs Palia 对比)"
+      ]
+    },
+    {
+      "id": "loftia-steam-store",
+      "name": "Loftia Steam 商店价格与平台元数据 (AppID 2320980)",
+      "type": "json",
+      "url": "https://store.steampowered.com/api/appdetails?appids=2320980&cc=us&l=english",
+      "fields": [
+        "2320980.data.price_overview.final_formatted",
+        "2320980.data.price_overview.discount_percent",
+        "2320980.data.platforms",
+        "2320980.data.release_date.date"
+      ],
+      "note": "仅监测美元基准售价、折扣比例、PC/Mac/Linux 平台支持与发售日期变动，不自动改写页面。",
+      "affected": [
+        "/loftia/platforms/ (平台与定价矩阵)",
+        "/loftia/buying-checklist/ (购买决策与定价)",
+        "/loftia/ (首页状态栏与官方信息区)",
+        "/loftia/vs-heartopia-palia/ (定价与平台对比)"
       ]
     },
     {

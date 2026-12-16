@@ -1,0 +1,26 @@
+{
+  "site": "heartopia.life/loftia",
+  "label": "competitor-watch",
+  "own_sitemap": "https://heartopia.life/sitemap.xml",
+  "max_urls_per_site": 4000,
+  "bulk_lastmod_ratio": 0.25,
+  "bulk_lastmod_min_count": 50,
+  "allow_partial_failure": true,
+  "competitors": [
+    {
+      "name": "loftiacodex.com",
+      "sitemap": "https://loftiacodex.com/sitemap-index.xml",
+      "include": "^https?://loftiacodex\\.com/(quests|spots|npcs|bins|skills|shops|economy|research|efforts|map|fishing|permits|chests|community-farm|fragments)"
+    },
+    {
+      "name": "loftia.th.gl",
+      "sitemap": "https://loftia.th.gl/sitemap.xml",
+      "include": "^https?://loftia\\.th\\.gl/(guides|db)/"
+    },
+    {
+      "name": "loftians.com",
+      "sitemap": "https://loftians.com/sitemap.xml",
+      "include": "^https?://(www\\.)?loftians\\.com/(guides|quests|recipes|crops|npcs|news|skills|pets)/"
+    }
+  ]
+}
