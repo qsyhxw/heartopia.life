@@ -1,5 +1,5 @@
 name: Version sentinel (notify only)
-# SOP 05 §2.9.1 — opens a GitHub Issue + Gmail digest when Loftia or DREADMOOR Steam announcements change.
+# SOP 05 §2.9.1 — opens a GitHub Issue + Gmail digest when Loftia/DREADMOOR Steam announcements or Petit Planet HoYoverse CMS / neighbor roster change.
 # Never edits site files.
 on:
   schedule:

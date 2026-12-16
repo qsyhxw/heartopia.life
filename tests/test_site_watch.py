@@ -1,4 +1,5 @@
 import io
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -128,6 +129,115 @@ class SiteWatchTests(unittest.TestCase):
         with mock.patch("sys.stdout", buf2):
             site_watch.send_digest(cfg, "competitors", ["a.com: timeout"], dry=True, notify_failures=False)
         self.assertIn("a.com: timeout", buf2.getvalue())
+
+    def test_hoyoverse_cms_pinned_item_immunity_and_change_detection(self):
+        # Pinned older item (165795, Dec 4) sits at index 0; newer post (168315, Dec 11) is at index 1.
+        src = {
+            "id": "petit-planet-cms-news",
+            "name": "Petit Planet CMS",
+            "type": "hoyoverse_cms",
+            "url": "https://example.invalid/cms",
+            "url_template": "https://planet.hoyoverse.com/en-us/home?detail={id}",
+            "affected": ["/petit-planet/"],
+        }
+        base_payload = {
+            "retcode": 0,
+            "data": {
+                "list": [
+                    {"iInfoId": 165795, "sTitle": "Starsea Call Probability Details", "dtStartTime": "2026-12-04 09:00:00"},
+                    {"iInfoId": 168315, "sTitle": "Fan Creations Guide v1.0", "dtStartTime": "2026-12-11 18:00:00"},
+                    {"iInfoId": 168255, "sTitle": "Season of Snowfall Travel Pass", "dtStartTime": "2026-12-10 10:30:00"},
+                ]
+            },
+        }
+        with mock.patch.object(site_watch, "http_get", return_value=json.dumps(base_payload).encode("utf-8")):
+            fp1, summary1, rows1 = site_watch.snapshot(src)
+
+        self.assertEqual(rows1[0]["id"], "168315")
+        self.assertEqual(rows1[0]["url"], "https://planet.hoyoverse.com/en-us/home?detail=168315")
+        self.assertEqual(fp1, "168315:168315")
+
+        # Unchanged run must produce zero issues and zero notices
+        prev_state = {"fp": fp1, "summary": summary1, "at": "2026-12-16T08:00Z"}
+        issues_same = FakeIssues({"sentinel:petit-planet-cms-news": (prev_state, "https://example.invalid/issues/10")})
+        cfg = {"site": "heartopia.life", "label": "auto-sentinel", "sources": [src]}
+        with mock.patch.object(site_watch, "http_get", return_value=json.dumps(base_payload).encode("utf-8")):
+            failures_same = site_watch.run_sentinel(cfg, issues_same)
+        self.assertEqual(failures_same, [])
+        self.assertEqual(issues_same.created, [])
+        self.assertEqual(site_watch.NOTICES, [])
+
+        # New announcement arrives below pinned index 0 -> must still trigger change Issue + notice
+        updated_payload = {
+            "retcode": 0,
+            "data": {
+                "list": [
+                    {"iInfoId": 165795, "sTitle": "Starsea Call Probability Details", "dtStartTime": "2026-12-04 09:00:00"},
+                    {"iInfoId": 169001, "sTitle": "Version 1.1 Update Maintenance Notice", "dtStartTime": "2026-12-20 10:00:00"},
+                    {"iInfoId": 168315, "sTitle": "Fan Creations Guide v1.0", "dtStartTime": "2026-12-11 18:00:00"},
+                ]
+            },
+        }
+        issues_new = FakeIssues({"sentinel:petit-planet-cms-news": (prev_state, "https://example.invalid/issues/10")})
+        with mock.patch.object(site_watch, "http_get", return_value=json.dumps(updated_payload).encode("utf-8")):
+            failures_new = site_watch.run_sentinel(cfg, issues_new)
+        self.assertEqual(failures_new, [])
+        self.assertEqual(len(issues_new.created), 1)
+        self.assertFalse(issues_new.created[0]["close"])
+        self.assertIn("Version 1.1 Update Maintenance Notice", issues_new.created[0]["title"])
+        self.assertIn("https://planet.hoyoverse.com/en-us/home?detail=169001", issues_new.created[0]["body"])
+        self.assertEqual(len(site_watch.NOTICES), 1)
+
+    def test_hoyoverse_cms_rejects_bad_or_empty_payload(self):
+        src = {"id": "pp-cms", "type": "hoyoverse_cms", "url": "https://example.invalid/cms"}
+        for bad in (
+            {"retcode": -1, "data": {"list": []}},
+            {"retcode": 0, "data": {"list": []}},
+            {"retcode": 0, "data": None},
+        ):
+            with mock.patch.object(site_watch, "http_get", return_value=json.dumps(bad).encode("utf-8")):
+                with self.assertRaises(site_watch.WatchError):
+                    site_watch.snapshot(src)
+
+    def test_json_keys_neighbors_watch_and_min_items_guard(self):
+        src = {
+            "id": "petit-planet-official-neighbors",
+            "name": "Petit Planet Neighbors",
+            "type": "json_keys",
+            "url": "https://example.invalid/m20260717.json",
+            "key_regex": r"^c-name-\d+$",
+            "min_items": 8,
+            "affected": ["/petit-planet/neighbors/"],
+        }
+        base_doc = {f"c-name-{i}": f"Neighbor{i}" for i in range(1, 11)}
+        base_doc["unrelated"] = "ignored"
+        with mock.patch.object(site_watch, "http_get", return_value=json.dumps(base_doc).encode("utf-8")):
+            fp1, summary1, rows1 = site_watch.snapshot(src)
+        self.assertEqual(rows1, [])
+        self.assertEqual(len(summary1["values"]), 10)
+        self.assertEqual(list(summary1["values"].keys())[0], "c-name-1")
+        self.assertEqual(list(summary1["values"].keys())[-1], "c-name-10")
+
+        # Adding neighbor 11 and removing neighbor 10 -> diff reports both
+        next_doc = dict(base_doc)
+        del next_doc["c-name-10"]
+        next_doc["c-name-11"] = "Starlight"
+        prev_state = {"fp": fp1, "summary": summary1, "at": "2026-12-16T08:00Z"}
+        issues = FakeIssues({"sentinel:petit-planet-official-neighbors": (prev_state, "https://example.invalid/issues/11")})
+        cfg = {"site": "heartopia.life", "label": "auto-sentinel", "sources": [src]}
+        with mock.patch.object(site_watch, "http_get", return_value=json.dumps(next_doc).encode("utf-8")):
+            failures = site_watch.run_sentinel(cfg, issues)
+        self.assertEqual(failures, [])
+        self.assertEqual(len(issues.created), 1)
+        self.assertIn("`c-name-11`: `None` → `Starlight`", issues.created[0]["body"])
+        self.assertIn("`c-name-10`: `Neighbor10` → `(removed)`", issues.created[0]["body"])
+        self.assertEqual(len(site_watch.NOTICES), 1)
+
+        # Too few items (e.g. broken upstream JSON) -> must raise WatchError and not overwrite baseline
+        broken_doc = {"c-name-1": "Yunguo"}
+        with mock.patch.object(site_watch, "http_get", return_value=json.dumps(broken_doc).encode("utf-8")):
+            with self.assertRaises(site_watch.WatchError):
+                site_watch.snapshot(src)
 
 
 if __name__ == "__main__":

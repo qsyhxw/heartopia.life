@@ -1,0 +1,70 @@
+name: Validate Petit Planet guides
+# SOP 05 §2.9.1 (PP-AUTO02) — read-only CI guardrail for /petit-planet/ build determinism, structure, and site-wide integration baseline.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'petit-planet/**'
+      - 'assets/petit-planet/**'
+      - 'data/petit-planet-pages.json'
+      - 'scripts/build_petit_planet.py'
+      - 'scripts/build-petit-planet.mjs'
+      - 'scripts/check-petit-planet.mjs'
+      - 'scripts/site_watch.py'
+      - 'config/sentinel.json'
+      - 'tests/test_site_watch.py'
+      - 'scripts/audit-monthly-integrations.mjs'
+      - 'scripts/integration-signature.mjs'
+      - 'config/integrations*.json'
+      - '.github/workflows/validate-petit-planet.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'petit-planet/**'
+      - 'assets/petit-planet/**'
+      - 'data/petit-planet-pages.json'
+      - 'scripts/build_petit_planet.py'
+      - 'scripts/build-petit-planet.mjs'
+      - 'scripts/check-petit-planet.mjs'
+      - 'scripts/site_watch.py'
+      - 'config/sentinel.json'
+      - 'tests/test_site_watch.py'
+      - 'scripts/audit-monthly-integrations.mjs'
+      - 'scripts/integration-signature.mjs'
+      - 'config/integrations*.json'
+      - '.github/workflows/validate-petit-planet.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-petit-planet-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Run site_watch unit tests
+        run: python -m unittest -v tests/test_site_watch.py
+      - name: Rebuild Petit Planet pages deterministically
+        run: node scripts/build-petit-planet.mjs
+      - name: Run Petit Planet structural and integration checks
+        run: node scripts/check-petit-planet.mjs
+      - name: Audit full-site integration baseline
+        run: node scripts/audit-monthly-integrations.mjs
+      - name: Verify generated Petit Planet files have zero drift
+        run: git diff --exit-code -- index.html petit-planet/

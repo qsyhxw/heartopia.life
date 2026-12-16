@@ -187,6 +187,58 @@ def snapshot(src):
         if any(v in (None, "") for v in vals.values()):
             raise WatchError(f"json field empty: {vals}")
         return json.dumps(vals, sort_keys=True), {"values": vals}, []
+    if t == "hoyoverse_cms":
+        payload = json.loads(http_get(src["url"]))
+        if not isinstance(payload, dict) or payload.get("retcode") != 0:
+            raise WatchError(f"hoyoverse_cms unexpected retcode: {payload.get('retcode') if isinstance(payload, dict) else type(payload).__name__}")
+        items = (payload.get("data") or {}).get("list")
+        if not isinstance(items, list) or not items:
+            raise WatchError("hoyoverse_cms returned no items")
+        url_tpl = src.get("url_template", "")
+        rows = []
+        for it in items:
+            if not isinstance(it, dict):
+                continue
+            iid = str(it.get("iInfoId") or "").strip()
+            title = str(it.get("sTitle") or "").strip()
+            start = str(it.get("dtStartTime") or "").strip()
+            if not iid or not title:
+                continue
+            rows.append({
+                "id": iid,
+                "title": title,
+                "url": url_tpl.format(id=iid) if url_tpl else "",
+                "date": start[:10],
+                "_sort_time": start,
+                "_sort_id": int(iid) if iid.isdigit() else 0,
+            })
+        if not rows:
+            raise WatchError("hoyoverse_cms yielded no valid rows")
+        # Sort by publish time desc, then numeric id desc so pinned items cannot mask newer posts.
+        rows.sort(key=lambda r: (r["_sort_time"], r["_sort_id"]), reverse=True)
+        clean_rows = [{k: v for k, v in r.items() if not k.startswith("_")} for r in rows]
+        fp_head, summary, kept = keep_matching(src, clean_rows)
+        if not kept:
+            return fp_head, summary, kept
+        max_id = max(kept, key=lambda r: int(r["id"]) if r["id"].isdigit() else 0)["id"]
+        return f"{fp_head}:{max_id}", summary, kept
+    if t == "json_keys":
+        data = json.loads(http_get(src["url"]))
+        if not isinstance(data, dict):
+            raise WatchError("json_keys expected a JSON object")
+        pat = re.compile(src["key_regex"])
+        matched = []
+        for k, v in data.items():
+            if pat.search(str(k)) and isinstance(v, str) and v.strip():
+                nums = [int(n) for n in re.findall(r"\d+", str(k))]
+                matched.append((nums, str(k), v.strip()))
+        min_items = int(src.get("min_items", 1))
+        if len(matched) < min_items:
+            raise WatchError(f"json_keys matched too few items ({len(matched)} < {min_items})")
+        matched.sort(key=lambda x: (x[0], x[1]))
+        vals = {k: v for _, k, v in matched}
+        fp = hashlib.sha256(json.dumps(vals, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
+        return fp, {"values": vals}, []
     if t == "rss":
         root = ET.fromstring(http_get(src["url"]))
         rows = []
@@ -246,6 +298,7 @@ def run_sentinel(cfg, issues):
             elif "values" in summary:
                 ov = prev.get("summary", {}).get("values", {})
                 body += [f"- `{k}`: `{ov.get(k)}` → `{v}`" for k, v in summary["values"].items() if ov.get(k) != v]
+                body += [f"- `{k}`: `{ov[k]}` → `(removed)`" for k in ov if k not in summary["values"]]
             else:
                 body.append(f"- 页面内容指纹 `{prev['fp']}` → `{fp}`（{summary['chars']} 字符）。开头：{summary['head'][:600]}")
             if src.get("note"):

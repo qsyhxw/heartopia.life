@@ -27,6 +27,47 @@
         "/dreadmoor/map/ (地图与航行)",
         "/dreadmoor/platforms/ (平台与配置)"
       ]
+    },
+    {
+      "id": "petit-planet-cms-news",
+      "name": "Petit Planet 官方公告/活动/概率 (HoYoverse CMS chan 1280)",
+      "type": "hoyoverse_cms",
+      "url": "https://sg-public-api-static.hoyoverse.com/content_v2_user/app/907f8382b1f64f32/getContentList?iChanId=1280&iPage=1&iPageSize=20&sLangKey=en-us",
+      "url_template": "https://planet.hoyoverse.com/en-us/home?detail={id}",
+      "note": "官方公告频道，含版本更新、Season 活动、Travel Pass、Starsea Call 概率与补偿兑换码线索。",
+      "affected": [
+        "/petit-planet/ (Petit Planet 专区首页)",
+        "/petit-planet/monetization/ (Starsea Call 概率与 Travel Pass)",
+        "/petit-planet/codes/ (有效兑换码清单)",
+        "/petit-planet/neighbors/ (限时邻居与入住规则)",
+        "/petit-planet/platforms/ (平台更新与 Switch 2 动态)"
+      ]
+    },
+    {
+      "id": "petit-planet-cms-videos",
+      "name": "Petit Planet 官方预告片/视频 (HoYoverse CMS chan 1279)",
+      "type": "hoyoverse_cms",
+      "url": "https://sg-public-api-static.hoyoverse.com/content_v2_user/app/907f8382b1f64f32/getContentList?iChanId=1279&iPage=1&iPageSize=15&sLangKey=en-us",
+      "url_template": "https://planet.hoyoverse.com/en-us/home?detail={id}",
+      "note": "官方宣传与版本预告片频道，常首发新赛季、新角色或新平台定档画面。",
+      "affected": [
+        "/petit-planet/ (Petit Planet 专区首页)",
+        "/petit-planet/neighbors/ (新邻居实机预览)",
+        "/petit-planet/platforms/ (Switch 2 等新平台预告)"
+      ]
+    },
+    {
+      "id": "petit-planet-official-neighbors",
+      "name": "Petit Planet 官网可入住邻居名录 (m20260717_en.json)",
+      "type": "json_keys",
+      "url": "https://fastcdn.hoyoverse.com/mi18n/hyg_global/m20260717hy2gujnke8/m20260717hy2gujnke8-en-us.json",
+      "key_regex": "^c-name-\\d+$",
+      "min_items": 8,
+      "note": "官网当前列出 10 位可入住邻居（c-name-1..10）；有新增或改名时需同步更新邻居数据库与头像素材。",
+      "affected": [
+        "/petit-planet/neighbors/ (10 位邻居检索表与礼物解锁)",
+        "/petit-planet/ (专区首页邻居预览与动态总数)"
+      ]
     }
   ]
 }
