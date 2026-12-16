@@ -1,11 +1,22 @@
 import fs from 'node:fs';
-import {groups} from './loftia-home.mjs';
+import {manifest, groups} from './loftia-home.mjs';
 
 const pages = JSON.parse(fs.readFileSync('data/loftia/pages.json', 'utf8'));
 const catalog = JSON.parse(fs.readFileSync('data/loftia/catalog.json', 'utf8'));
-const grouped = groups.flatMap(group => group.cards.map(card => card[0]));
+const grouped = groups.flatMap(group => group.cards.map(card => card.slug));
 const guidePages = pages.filter(page => !page.plain);
 const trustPages = pages.filter(page => page.plain);
+
+// Verify data/loftia-pages.json covers hub + all inner pages 1:1
+const manifestSlugs = manifest.pages.map(p => p.slug);
+const expectedSlugs = ['', ...pages.map(p => p.slug)];
+if (
+  new Set(manifestSlugs).size !== manifestSlugs.length ||
+  manifestSlugs.length !== expectedSlugs.length ||
+  expectedSlugs.some(s => !manifestSlugs.includes(s))
+) {
+  throw new Error('data/loftia-pages.json must match hub + data/loftia/pages.json 1:1');
+}
 
 if (
   new Set(grouped).size !== grouped.length ||
@@ -14,8 +25,8 @@ if (
 ) {
   throw new Error('Home task groups must cover each published Loftia guide exactly once');
 }
-if (groups.some(group => group.cards.some(card => !card[1]?.trim() || !card[2]?.trim()))) {
-  throw new Error('Missing home task title or summary');
+if (groups.some(group => group.cards.some(card => !card.title?.trim() || !card.summary?.trim() || !card.icon?.trim()))) {
+  throw new Error('Missing home task title, summary, or icon');
 }
 
 const allEntries = [
@@ -23,15 +34,37 @@ const allEntries = [
   ...pages.map(page => ({slug: page.slug, file: `loftia/${page.slug}/index.html`, plain: Boolean(page.plain)}))
 ];
 
+const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u;
+
 for (const entry of allEntries) {
   const {file, slug, plain} = entry;
   if (!fs.existsSync(file)) throw new Error(`Missing output file: ${file}`);
   const html = fs.readFileSync(file, 'utf8');
+
+  // Theme & CSS checks (02 §2.1)
+  const cssHrefs = [...html.matchAll(/<link[^>]+rel=["']stylesheet["'][^>]+href=["']([^"']+)["']/gi)].map(m => m[1]);
+  if (!cssHrefs.includes('/assets/loftia/theme.css')) {
+    throw new Error(`Missing /assets/loftia/theme.css in ${file}`);
+  }
+  if (slug === '' && !cssHrefs.includes('/assets/loftia/hub.css')) {
+    throw new Error(`Hub missing /assets/loftia/hub.css in ${file}`);
+  }
+  if (slug !== '' && cssHrefs.includes('/assets/loftia/hub.css')) {
+    throw new Error(`Inner page must not load hub.css: ${file}`);
+  }
+  if (cssHrefs.some(h => /assets\/(?!loftia\/)/.test(h) || /style\.css|home\.css/.test(h))) {
+    throw new Error(`Unexpected legacy or foreign stylesheet in ${file}: ${cssHrefs.join(', ')}`);
+  }
+  if (!/<body[^>]+class="[^"]*\bloftia-theme\b/.test(html)) {
+    throw new Error(`Body missing loftia-theme class in ${file}`);
+  }
+
   const header = html.match(/<header[\s\S]*?<\/header>/)?.[0] || '';
   if (/heartopia\.life/i.test(header)) throw new Error(`Unexpected host branding in section header: ${file}`);
   const firstHref = header.match(/<a[^>]+href="([^"]+)"/)?.[1];
   if (firstHref !== '/loftia/') throw new Error(`Wrong section home link in ${file}: ${firstHref}`);
   if ((html.match(/<h1\b/g) || []).length !== 1) throw new Error(`Expected exactly 1 H1 in ${file}`);
+  if (emojiRe.test(header)) throw new Error(`Emoji not allowed in header: ${file}`);
 
   if (plain) {
     if (html.includes('ads-2368.js') || html.includes('createAd(') || html.includes('heartopia_in_content')) {
@@ -65,14 +98,24 @@ for (const entry of allEntries) {
     throw new Error(`Wrong game navigation in ${file}`);
   }
 
+  // 5-block unified footer checks (02 §5.2)
   const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] || '';
-  for (const reqHref of ['/loftia/about/', '/loftia/contact/', '/privacy/#loftia', '/#more-games']) {
+  for (const reqHref of ['/loftia/about/', '/loftia/contact/', '/privacy/#loftia', '/#more-games', 'https://store.steampowered.com/app/2320980/Loftia/']) {
     if (!footer.includes(`href="${reqHref}"`)) throw new Error(`Footer missing ${reqHref} in ${file}`);
+  }
+  for (const reqText of ['Not affiliated with Qloud Games', 'Databases &amp; Daily Life', 'Tools, Quests &amp; Start', 'Recently Updated', 'Official Links']) {
+    if (!footer.includes(reqText)) throw new Error(`Footer missing 5-block section "${reqText}" in ${file}`);
+  }
+  const footerLinkCount = (footer.match(/<a\b/g) || []).length;
+  if (footerLinkCount < 15 || footerLinkCount > 25) {
+    throw new Error(`Footer link count ${footerLinkCount} outside 15-25 range in ${file}`);
   }
 
   if (slug === '') {
     if (!html.includes(`All ${catalog.fish.length} fish locations`)) throw new Error('Hub fish count mismatch');
     if (!html.includes('"@type":"FAQPage"')) throw new Error('Hub missing FAQPage JSON-LD');
+    if (!html.includes('lf-updates-strip')) throw new Error('Hub missing Latest Updates strip');
+    if (emojiRe.test(html)) throw new Error('Emoji found in hub HTML');
   }
   if (slug && !plain) {
     if (!html.includes('"@type":"BreadcrumbList"')) throw new Error(`Inner page missing BreadcrumbList: ${file}`);
@@ -89,4 +132,4 @@ if (!home || [...home.matchAll(/href="([^"]+)"/g)].some(match => !match[1].start
   throw new Error('Invalid root More games Loftia recommendation');
 }
 
-console.log(`Loftia structural checks PASS: ${allEntries.length} pages (${guidePages.length} guides + hub + ${trustPages.length} trust pages)`);
+console.log(`Loftia structural & theme checks PASS: ${allEntries.length} pages (${guidePages.length} guides + hub + ${trustPages.length} trust pages)`);

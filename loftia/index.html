@@ -13,7 +13,8 @@
   <meta property="og:url" content="https://heartopia.life/loftia/">
   <meta property="og:image" content="https://heartopia.life/assets/loftia/world.jpg">
   <link rel="icon" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/loftia/home.css">
+  <link rel="stylesheet" href="/assets/loftia/theme.css">
+  <link rel="stylesheet" href="/assets/loftia/hub.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can you sell fish in Loftia?","acceptedAnswer":{"@type":"Answer","text":"No. Fish cannot be sold directly for Dew in Early Access. Donate your catches to the Central Lake, Overgrowth, and Museum Research Stations to unlock tool and station upgrades—see the full 28-species Loftia fishing guide for every habitat."}},{"@type":"Question","name":"Are there active Loftia gift codes right now?","acceptedAnswer":{"@type":"Answer","text":"Loftia does not have permanent public free gift codes as of December 2026. Only Kickstarter/Backer keys (redeemed at loftia.gg/account) and limited-time Twitch Drops are active—check our platforms & drops guide for current eligibility."}},{"@type":"Question","name":"Is Loftia coming to Nintendo Switch, Switch 2, PS5, Xbox, or mobile?","acceptedAnswer":{"@type":"Answer","text":"Loftia is live now on Windows PC, macOS (Steam and Epic Games Store), and Steam Deck for $29.99 USD. Nintendo Switch is officially planned for 2027 (requiring Nintendo Switch Online). Switch 2, PS5, Xbox, and mobile have no announced release dates."}},{"@type":"Question","name":"Can you play Loftia solo or offline?","acceptedAnswer":{"@type":"Answer","text":"You can play Loftia solo without hitting any progression wall, and solo players can clear main quests and island upgrades alone. However, Loftia is an always-online MMO and does not support offline play."}},{"@type":"Question","name":"Why is the Progression tab locked in Loftia?","acceptedAnswer":{"@type":"Answer","text":"If the Progression screen inside your Pebblet is still grayed out, speak with Amani in Loftia City and finish her early permit quests. Relogging after completing the quest forces the tab to unlock if it stays stuck."}},{"@type":"Question","name":"What is the max pet level in Loftia, and how many pets can you adopt?","acceptedAnswer":{"@type":"Answer","text":"Earnable in-game pets cap at Friendship Level 5 (requiring 500 to 3,000 XP per tier). Six pets can be unlocked right now—Small Dog, Shorthair Cat, Capybara, Duck, Alpaca, and Tortoise—with a Pet Penguin teased for the December 17 Frosted Skies update."}}]}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR"></script>
 <script>
@@ -25,18 +26,18 @@
 <script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script>
 <script data-cfasync="false" async src="https://s.nitropay.com/ads-2368.js"></script>
 </head>
-<body class="loftia-home" data-format="hub">
+<body class="loftia-theme loftia-hub" data-format="hub">
   <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <div class="header-inner">
-      <a class="identity" href="/loftia/" aria-current="page">
-        <span class="identity-mark" aria-hidden="true">L</span>
-        <span>Loftia<span class="identity-sub">EXPLORATION &amp; EVERYDAY GUIDES</span></span>
+  <header class="lf-header">
+    <div class="lf-header-inner">
+      <a class="lf-brand" href="/loftia/" aria-current="page">
+        <span class="lf-brand-mark" aria-hidden="true"><img src="/assets/loftia/icons/propeller.webp" alt="" width="28" height="28"></span>
+        <span>Loftia<span class="lf-brand-sub">SOLARPUNK MMO GUIDES &amp; WIKI</span></span>
       </a>
-      <nav aria-label="Loftia"><a href="/loftia/#start">Start &amp; platforms</a><a href="/loftia/#explore">Tools &amp; quests</a><a href="/loftia/#collect">Databases</a><a href="/loftia/#faq">FAQ</a></nav>
+      <nav class="lf-nav" aria-label="Loftia"><a href="/loftia/" aria-current="page">All guides</a><a href="/loftia/fishing/">Fish</a><a href="/loftia/materials/">Materials</a><a href="/loftia/money-making/">Dew &amp; Food</a><a href="/loftia/tools-upgrades/">Tools</a><a href="/loftia/pets/">Pets</a></nav>
       <details>
         <summary>Menu</summary>
-        <div><a href="/loftia/#start">Start &amp; platforms</a><a href="/loftia/#explore">Tools &amp; quests</a><a href="/loftia/#collect">Databases</a><a href="/loftia/#faq">FAQ</a></div>
+        <div><a href="/loftia/" aria-current="page">All guides</a><a href="/loftia/fishing/">Fish</a><a href="/loftia/materials/">Materials</a><a href="/loftia/money-making/">Dew &amp; Food</a><a href="/loftia/tools-upgrades/">Tools</a><a href="/loftia/pets/">Pets</a></div>
       </details>
     </div>
   </header>
@@ -45,7 +46,7 @@
       <div class="hero-copy">
         <p class="eyebrow">UPDATED DECEMBER 16, 2026 · EARLY ACCESS PATCH #5</p>
         <h1>Loftia Guides &amp; Wiki</h1>
-        <p class="hero-description">Direct answers for Loftia’s solarpunk MMO—from all 28 aquatic catches and 18 crafting materials to top Dew recipes, tool upgrades, and every main story unlock.</p>
+        <p class="hero-description">Direct answers for Loftia’s solarpunk sky-island MMO—covering all 28 aquatic catches, 18 materials, top Dew recipes, tool upgrades, pets, and every main quest unlock.</p>
         <p class="status"><span aria-hidden="true"></span> Early Access · PC, Mac &amp; Steam Deck · $29.99 USD · Online MMO</p>
         <div class="hero-actions">
           <a class="button" href="/loftia/fishing/">All 28 fish locations <span aria-hidden="true">→</span></a>
@@ -55,38 +56,41 @@
       <div class="hero-visual">
         <img src="/assets/loftia/world.jpg" alt="Loftia players gathered beside waterfalls in a green Hanging Gardens valley" width="1920" height="1080" fetchpriority="high">
         <div class="visual-caption">
-          <span>NEXT MILESTONE: DEC 17 MAINTENANCE</span>
+          <span>DEC 17 MAINTENANCE · 16:00 UTC</span>
           <strong>Frosted Skies winter update incoming.</strong>
         </div>
       </div>
     </section>
 
     <div class="jump-bar">
-      <span>Quick jump:</span>
+      <span>Quick jump</span>
       <a href="/loftia/fishing/"><img class="lf-icon-sm" src="/assets/loftia/icons/european-mudminnow.webp" alt="" width="24" height="24">Fishing (28)</a>
       <a href="/loftia/materials/"><img class="lf-icon-sm" src="/assets/loftia/icons/carbon-fiber.webp" alt="" width="24" height="24">Materials (18)</a>
-      <a href="/loftia/money-making/"><img class="lf-icon-sm" src="/assets/loftia/icons/radish-kimchi.webp" alt="" width="24" height="24">Best Dew food</a>
+      <a href="/loftia/money-making/"><img class="lf-icon-sm" src="/assets/loftia/icons/radish-kimchi.webp" alt="" width="24" height="24">Dew &amp; Food</a>
       <a href="/loftia/rail-boots/"><img class="lf-icon-sm" src="/assets/loftia/icons/rail-boots.webp" alt="" width="24" height="24">Rail Boots</a>
       <a href="/loftia/tools-upgrades/"><img class="lf-icon-sm" src="/assets/loftia/icons/hammer-lv-2.webp" alt="" width="24" height="24">Tools</a>
       <a href="/loftia/pets/"><img class="lf-icon-sm" src="/assets/loftia/icons/carrot.webp" alt="" width="24" height="24">Pets (6)</a>
     </div>
 
-    <section class="lf-snapshot-wrap" aria-labelledby="snap-title">
-      <h2 id="snap-title" style="font-size:24px;margin:22px 0 12px">Early Access at a glance</h2>
-      <div class="lf-snapshot">
-        <div class="lf-snap-card">
+    <section class="lf-glance-wrap" aria-labelledby="snap-title">
+      <div class="lf-glance-head">
+        <h2 id="snap-title">Early Access at a glance</h2>
+        <span class="lf-glance-meta">28 fish · 18 materials · 23 crops · 33 quests</span>
+      </div>
+      <div class="lf-glance-cards">
+        <div class="lf-glance-card is-leaf">
           <p class="eyebrow">TOP DEW EARNERS</p>
           <h3>Radish Kimchi &amp; Gyoza (+45 Dew)</h3>
           <p>Compare all 23 crops by Dew/hour (Blue Cap Mushroom tops at 66 Dew/hr) and 16 cooked dishes.</p>
           <a href="/loftia/money-making/">Open money-making tables →</a>
         </div>
-        <div class="lf-snap-card">
+        <div class="lf-glance-card">
           <p class="eyebrow">PROGRESSION &amp; PERMITS</p>
           <h3>33 Main Quests &amp; 11 Permits</h3>
           <p>Progression tab locked? Speak to Amani in Loftia City, then check exact Dew and Bloom costs for island slots.</p>
           <a href="/loftia/beginner-guide/">Open quest &amp; permit guide →</a>
         </div>
-        <div class="lf-snap-card">
+        <div class="lf-glance-card is-sun">
           <p class="eyebrow">WINTER UPDATE NOTICE</p>
           <h3>Frosted Skies (Dec 17, 16:00 UTC)</h3>
           <p>Maintenance runs up to 1 hour. Official teaser lists a new World Project, island, Photo Mode, Trading, and Pet Penguin.</p>
@@ -95,17 +99,52 @@
       </div>
     </section>
 
+    <section class="lf-updates-strip" aria-labelledby="updates-title">
+      <div class="lf-updates-head">
+        <h2 id="updates-title">Latest guide updates</h2>
+        <span>Early Access Patch #5</span>
+      </div>
+      <div class="lf-updates-list">
+    <a class="lf-update-item" href="/loftia/money-making/">
+      <span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/radish-kimchi.webp" alt="" width="24" height="24" loading="lazy"></span>
+      <div>
+        <time datetime="2026-12-16">2026-12-16</time>
+        <strong>Money-Making &amp; Best Food</strong>
+        <span>23 crops ranked by Dew/hr + 16 top-profit recipes</span>
+      </div>
+    </a>
+  
+    <a class="lf-update-item" href="/loftia/pets/">
+      <span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/carrot.webp" alt="" width="24" height="24" loading="lazy"></span>
+      <div>
+        <time datetime="2026-12-16">2026-12-16</time>
+        <strong>All 6 Pets &amp; Max Level Guide</strong>
+        <span>Unlock paths, Lv.5 Friendship XP, and Penguin teaser</span>
+      </div>
+    </a>
+  
+    <a class="lf-update-item" href="/loftia/beginner-guide/">
+      <span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/scrambled-coordinates.webp" alt="" width="24" height="24" loading="lazy"></span>
+      <div>
+        <time datetime="2026-12-16">2026-12-16</time>
+        <strong>Beginner Guide, 33 Quests &amp; Permits</strong>
+        <span>Amani Progression unlock + all 11 Island Permit tiers</span>
+      </div>
+    </a>
+  </div>
+    </section>
+
     
-    <section id="start" class="task-group">
+    <section id="collect" class="task-group">
       <div class="section-heading">
-        <p class="eyebrow">01 / START & PLATFORMS</p>
-        <h2>Start your Loftia life</h2>
-        <p>Check platforms, first-hour progression, and how Loftia compares before settling into the clouds.</p>
+        <p class="eyebrow">01 / DATABASES &amp; DAILY LIFE</p>
+        <h2>Fish, materials, Dew &amp; pets</h2>
+        <p>Searchable tables for every habitat, refining gate, top-profit recipe, and adoptable companion.</p>
       </div>
       <div class="">
         
-        <div class="task-grid start">
-          <a class="task-card" href="/loftia/beginner-guide/"><div class="task-card-head"><img class="lf-icon-sm" src="/assets/loftia/icons/scrambled-coordinates.webp" alt="" width="24" height="24" loading="lazy"><h3>Beginner &amp; Progression Guide<span aria-hidden="true">↗</span></h3></div><p>First 30 minutes, all 33 main quests in order, Amani progression unlock, and all 11 Permit tiers.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/platforms/"><div class="task-card-head"><img class="lf-icon-sm" src="/assets/loftia/icons/propeller.webp" alt="" width="24" height="24" loading="lazy"><h3>Platforms, Price &amp; Co-op<span aria-hidden="true">↗</span></h3></div><p>Windows, Mac, Steam Deck, Switch 2027, $29.99 pricing, multiplayer rules, and codes/Twitch Drops.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/buying-checklist/"><div class="task-card-head"><img class="lf-icon-sm" src="/assets/loftia/icons/tomato-soup.webp" alt="" width="24" height="24" loading="lazy"><h3>Before You Buy Checklist<span aria-hidden="true">↗</span></h3></div><p>Evaluate Loftia’s Early Access loop, $29.99 buy-to-play model, and solo vs. social pacing.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/steam-deck/"><div class="task-card-head"><img class="lf-icon-sm" src="/assets/loftia/icons/hammer.webp" alt="" width="24" height="24" loading="lazy"><h3>Steam Deck Settings &amp; Fixes<span aria-hidden="true">↗</span></h3></div><p>Recommended 30 FPS cap, launch options, Patch #5 controller shortcuts, and adventure checks.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/vs-heartopia-palia/"><div class="task-card-head"><img class="lf-icon-sm" src="/assets/loftia/icons/blue-cap-mushroom.webp" alt="" width="24" height="24" loading="lazy"><h3>Loftia vs Heartopia vs Palia<span aria-hidden="true">↗</span></h3></div><p>Side-by-side comparison of monetization, platforms, co-op, and cozy gameplay loops.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a>
+        <div class="task-grid collect">
+          <a class="task-card" href="/loftia/fishing/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/european-mudminnow.webp" alt="" width="24" height="24" loading="lazy"></span><h3>All Fish Locations<span aria-hidden="true">↗</span></h3></div><p>Searchable 28-species habitat database (incl. Mudminnow &amp; Grouper) plus fish uses.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/materials/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/bioluminescent-ivy.webp" alt="" width="24" height="24" loading="lazy"></span><h3>Materials &amp; Refining<span aria-hidden="true">↗</span></h3></div><p>18 key gathering and refined resources from Bioluminescent Ivy to Magnets.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/money-making/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/radish-kimchi.webp" alt="" width="24" height="24" loading="lazy"></span><h3>Money-Making &amp; Best Food<span aria-hidden="true">↗</span></h3></div><p>23 crops ranked by Dew/hr and 16 top-profit dishes like Radish Kimchi.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/pets/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/carrot.webp" alt="" width="24" height="24" loading="lazy"></span><h3>All Pets &amp; Max Level<span aria-hidden="true">↗</span></h3></div><p>Unlock all 6 pets (Dog, Cat, Capybara, Duck, Alpaca, Tortoise) and Lv.5 XP.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/pineapple/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/pineapple.webp" alt="" width="24" height="24" loading="lazy"></span><h3>Growing Pineapple<span aria-hidden="true">↗</span></h3></div><p>Hazel’s Seed Shop unlock, 120-min Garden Bed math, and 4 pineapple dishes.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a>
         </div>
       </div>
     </section>
@@ -113,29 +152,29 @@
   
     <section id="explore" class="task-group">
       <div class="section-heading">
-        <p class="eyebrow">02 / EXPLORE & UNLOCK</p>
-        <h2>Tools, quests & hidden routes</h2>
+        <p class="eyebrow">02 / EXPLORE &amp; UNLOCK</p>
+        <h2>Tools, quests &amp; hidden routes</h2>
         <p>Clear blocked tool upgrades, locate missing NPCs, and reach Hanging Gardens and Gridfall shortcuts.</p>
       </div>
       <div class="explore-layout">
         <img class="explore-image" src="/assets/loftia/rails.jpg" alt="A Loftia character grinding an elevated air rail across Gridfall canyon" width="1920" height="1080" loading="lazy">
         <div class="task-grid explore">
-          <a class="task-card" href="/loftia/tools-upgrades/"><div class="task-card-head"><img class="lf-icon-sm" src="/assets/loftia/icons/hammer-lv-2.webp" alt="" width="24" height="24" loading="lazy"><h3>Tools &amp; Stations Upgrade Path<span aria-hidden="true">↗</span></h3></div><p>Unlock recipes and materials for Hammer Lv.2-3, Pruners Lv.2, Bounce Shoes, Propeller, and Locator.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/rail-boots/"><div class="task-card-head"><img class="lf-icon-sm" src="/assets/loftia/icons/rail-boots.webp" alt="" width="24" height="24" loading="lazy"><h3>Unlock Rail Boots<span aria-hidden="true">↗</span></h3></div><p>Claim the Electric Dreams recipe, farm 5 Magnets and 3 Carbon Fiber, and craft at Project Station Lv.3.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/quests/"><div class="task-card-head"><img class="lf-icon-sm" src="/assets/loftia/icons/locator.webp" alt="" width="24" height="24" loading="lazy"><h3>Stuck Quest Walkthroughs<span aria-hidden="true">↗</span></h3></div><p>Step-by-step checks for Slip, Zip, Hooray (Striker &amp; Lighter), Keeping the Lights On, and Following The Crumbs.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/secret-lake/"><div class="task-card-head"><img class="lf-icon-sm" src="/assets/loftia/icons/blind-cave-eel.webp" alt="" width="24" height="24" loading="lazy"><h3>Find the Secret Lake<span aria-hidden="true">↗</span></h3></div><p>Compare the Glider Propeller story route with the Bounce Shoes climb, plus Secret Lake cave catches.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/scrambled-coordinates/"><div class="task-card-head"><img class="lf-icon-sm" src="/assets/loftia/icons/scrambled-coordinates.webp" alt="" width="24" height="24" loading="lazy"><h3>Scrambled Coordinates &amp; Adventures<span aria-hidden="true">↗</span></h3></div><p>Gather your first 3 coordinates for Ryder, unlock the Daily Goodies Chest, and farm Blooms.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a>
+          <a class="task-card" href="/loftia/tools-upgrades/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/hammer-lv-2.webp" alt="" width="24" height="24" loading="lazy"></span><h3>Tools &amp; Stations Path<span aria-hidden="true">↗</span></h3></div><p>Unlock recipes for Hammer Lv.2-3, Pruners Lv.2, Bounce Shoes, Propeller, and Locator.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/rail-boots/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/rail-boots.webp" alt="" width="24" height="24" loading="lazy"></span><h3>Unlock Rail Boots<span aria-hidden="true">↗</span></h3></div><p>Claim Electric Dreams, farm 5 Magnets &amp; 3 Carbon Fiber, and craft at Station Lv.3.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/quests/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/locator.webp" alt="" width="24" height="24" loading="lazy"></span><h3>Stuck Quest Walkthroughs<span aria-hidden="true">↗</span></h3></div><p>Fixes for Slip, Zip, Hooray (Striker &amp; Lighter), Keeping the Lights On, and Crumbs.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/secret-lake/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/blind-cave-eel.webp" alt="" width="24" height="24" loading="lazy"></span><h3>Find the Secret Lake<span aria-hidden="true">↗</span></h3></div><p>Compare the Glider Propeller route with the Bounce Shoes climb plus cave catches.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/scrambled-coordinates/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/scrambled-coordinates.webp" alt="" width="24" height="24" loading="lazy"></span><h3>Scrambled Coordinates<span aria-hidden="true">↗</span></h3></div><p>First 3 coordinates for Ryder, Daily Goodies Chest unlock, and Bloom runs.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a>
         </div>
       </div>
     </section>
     <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
   
-    <section id="collect" class="task-group">
+    <section id="start" class="task-group">
       <div class="section-heading">
-        <p class="eyebrow">03 / DATABASES & DAILY LIFE</p>
-        <h2>Fish, materials, Dew & pets</h2>
-        <p>Filterable tables for every habitat, refining gate, top-profit recipe, and adoptable companion.</p>
+        <p class="eyebrow">03 / START &amp; PLATFORMS</p>
+        <h2>Start your Loftia life</h2>
+        <p>Check platforms, first-hour progression, and how Loftia compares before settling into the clouds.</p>
       </div>
       <div class="">
         
-        <div class="task-grid collect">
-          <a class="task-card" href="/loftia/fishing/"><div class="task-card-head"><img class="lf-icon-sm" src="/assets/loftia/icons/european-mudminnow.webp" alt="" width="24" height="24" loading="lazy"><h3>All Fish Locations<span aria-hidden="true">↗</span></h3></div><p>Searchable 28-species habitat database (incl. European Mudminnow &amp; Nassau Grouper) plus fish uses.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/materials/"><div class="task-card-head"><img class="lf-icon-sm" src="/assets/loftia/icons/bioluminescent-ivy.webp" alt="" width="24" height="24" loading="lazy"><h3>Materials &amp; Refining Database<span aria-hidden="true">↗</span></h3></div><p>18 key gathering and refined resources from Bioluminescent Ivy and Lignin to Magnets and Power Cables.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/money-making/"><div class="task-card-head"><img class="lf-icon-sm" src="/assets/loftia/icons/radish-kimchi.webp" alt="" width="24" height="24" loading="lazy"><h3>Money-Making &amp; Best Food<span aria-hidden="true">↗</span></h3></div><p>23 crops ranked by Dew/hour and 16 top-profit dishes like Radish Kimchi and Oyster Mushroom Gyoza.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/pets/"><div class="task-card-head"><img class="lf-icon-sm" src="/assets/loftia/icons/carrot.webp" alt="" width="24" height="24" loading="lazy"><h3>All Pets &amp; Max Level Guide<span aria-hidden="true">↗</span></h3></div><p>Unlock all 6 current pets (Dog, Cat, Capybara, Duck, Alpaca, Tortoise), Friendship Lv.5 XP, and outfits.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/pineapple/"><div class="task-card-head"><img class="lf-icon-sm" src="/assets/loftia/icons/pineapple.webp" alt="" width="24" height="24" loading="lazy"><h3>Growing Pineapple &amp; Recipes<span aria-hidden="true">↗</span></h3></div><p>Hazel’s Seed Shop unlock, 120-minute Garden Bed cycle, Dew profit math, and 4 pineapple dishes.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a>
+        <div class="task-grid start">
+          <a class="task-card" href="/loftia/beginner-guide/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/scrambled-coordinates.webp" alt="" width="24" height="24" loading="lazy"></span><h3>Beginner &amp; 33 Quests<span aria-hidden="true">↗</span></h3></div><p>First 30 minutes, all 33 main quests, Amani Progression fix, and 11 Permit tiers.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/platforms/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/propeller.webp" alt="" width="24" height="24" loading="lazy"></span><h3>Platforms, Price &amp; Co-op<span aria-hidden="true">↗</span></h3></div><p>PC, Mac, Steam Deck, Switch 2027, $29.99 pricing, co-op rules, and codes/Drops.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/buying-checklist/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/tomato-soup.webp" alt="" width="24" height="24" loading="lazy"></span><h3>Before You Buy<span aria-hidden="true">↗</span></h3></div><p>Evaluate Loftia’s Early Access loop, $29.99 model, and solo vs. social pacing.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/steam-deck/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/hammer.webp" alt="" width="24" height="24" loading="lazy"></span><h3>Steam Deck Settings<span aria-hidden="true">↗</span></h3></div><p>Recommended 30 FPS cap, launch options, Patch #5 shortcuts, and fixes.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a><a class="task-card" href="/loftia/vs-heartopia-palia/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/blue-cap-mushroom.webp" alt="" width="24" height="24" loading="lazy"></span><h3>Loftia vs Heartopia vs Palia<span aria-hidden="true">↗</span></h3></div><p>Compare pricing, platforms, co-op rules, and cozy progression loops.</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a>
         </div>
       </div>
     </section>
@@ -166,14 +205,25 @@
     </section>
   </main>
   <footer class="site-footer">
-    <div>
-      <a class="footer-brand" href="/loftia/">Loftia Guides</a>
-      <p>Independent fan guides hosted on Heartopia.Life. Not affiliated with Qloud Games.</p>
-      <div class="footer-links">
-        <a href="/loftia/about/">About</a>
-        <a href="/loftia/contact/">Contact</a>
-        <a href="/privacy/#loftia">Privacy</a>
-        <a href="/#more-games">More games</a>
+    <div class="lf-footer-inner">
+      <div class="lf-footer-grid">
+        <div class="lf-footer-about">
+          <a class="lf-footer-brand" href="/loftia/"><img src="/assets/loftia/icons/propeller.webp" alt="" width="26" height="26" loading="lazy"><span>Loftia Guides</span></a>
+          <p class="lf-footer-tagline">Independent Early Access guides for fish habitats, crafting materials, Dew recipes, tools, pets, and main quests.</p>
+          <p class="lf-footer-disclaimer">Unofficial fan section hosted on Heartopia.Life. Not affiliated with Qloud Games.</p>
+        </div>
+        <div class="lf-footer-col"><h3>Databases &amp; Daily Life</h3><ul><li><a href="/loftia/fishing/">All Fish Locations</a></li><li><a href="/loftia/materials/">Materials Database</a></li><li><a href="/loftia/money-making/">Money-Making &amp; Dew</a></li><li><a href="/loftia/pets/">All Pets &amp; Max Level</a></li><li><a href="/loftia/pineapple/">Growing Pineapple</a></li></ul></div><div class="lf-footer-col"><h3>Tools, Quests &amp; Start</h3><ul><li><a href="/loftia/beginner-guide/">Beginner &amp; Quests</a></li><li><a href="/loftia/tools-upgrades/">Tools &amp; Stations</a></li><li><a href="/loftia/rail-boots/">Rail Boots Unlock</a></li><li><a href="/loftia/quests/">Stuck Quests Guide</a></li><li><a href="/loftia/platforms/">Platforms &amp; Co-op</a></li></ul></div>
+        <div class="lf-footer-col">
+          <h3>Recently Updated</h3>
+          <ul><li><a href="/loftia/money-making/">Money-Making &amp; Dew</a></li><li><a href="/loftia/pets/">All Pets &amp; Max Level</a></li><li><a href="/loftia/scrambled-coordinates/">Scrambled Coordinates</a></li></ul>
+          <p class="lf-footer-version">Early Access Patch #5 · Updated December 16, 2026</p>
+          <h3 class="lf-footer-subhead">Official Links</h3>
+          <ul><li><a href="https://store.steampowered.com/app/2320980/Loftia/" rel="noopener noreferrer" target="_blank">Loftia on Steam ↗</a></li><li><a href="https://loftia.gg/early-access" rel="noopener noreferrer" target="_blank">Official Early Access FAQ ↗</a></li></ul>
+        </div>
+      </div>
+      <div class="lf-footer-bar">
+        <p>Loftia Guides · Independent wiki section on Heartopia.Life.</p>
+        <div class="footer-links"><a href="/loftia/about/">About</a><a href="/loftia/contact/">Contact</a><a href="/privacy/#loftia">Privacy</a><a href="/#more-games">More games</a></div>
       </div>
     </div>
   </footer>

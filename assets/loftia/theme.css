@@ -1,0 +1,920 @@
+/* Loftia Solarpunk Sky-Island Theme — shared across hub, all 15 guides, and trust pages */
+:root {
+  --lf-paper: #f6f8ef;
+  --lf-surface: #fffefb;
+  --lf-sky-top: #dff1fc;
+  --lf-sky-mid: #edf6ee;
+  --lf-sky-soft: #e3f2f9;
+  --lf-leaf-soft: #e7f2e2;
+  --lf-leaf-mid: #cfe2cc;
+  --lf-sun-soft: #fdf0e2;
+  --lf-ink: #173a40;
+  --lf-ink-strong: #102d33;
+  --lf-muted: #4a6368;
+  --lf-line: #c7dbc9;
+  --lf-line-strong: #9ab9a8;
+  --lf-accent: #146a7a;
+  --lf-accent-deep: #154952;
+  --lf-leaf: #39754d;
+  --lf-sun: #c76932;
+  --lf-footer-bg: #16373d;
+  --lf-footer-ink: #f4f7ee;
+  --lf-footer-muted: #bdd3cc;
+  --lf-footer-line: rgba(212, 236, 226, 0.22);
+  --lf-shadow: 0 6px 20px rgba(20, 62, 69, 0.06);
+  --lf-radius: 14px;
+  --lf-radius-sm: 10px;
+  --lf-font-display: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  --lf-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+
+body.loftia-theme {
+  margin: 0;
+  color: var(--lf-ink);
+  background: var(--lf-paper);
+  font: 16px/1.68 var(--lf-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.loftia-theme a {
+  color: var(--lf-accent);
+  text-underline-offset: 4px;
+}
+
+body.loftia-theme a:focus-visible,
+body.loftia-theme summary:focus-visible,
+body.loftia-theme button:focus-visible,
+body.loftia-theme input:focus-visible,
+body.loftia-theme select:focus-visible {
+  outline: 3px solid var(--lf-sun);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  background: var(--lf-surface);
+  color: var(--lf-ink-strong);
+  border: 2px solid var(--lf-accent);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 700;
+  z-index: 40;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* Shared Solarpunk Sky Header */
+header.lf-header {
+  background: linear-gradient(180deg, var(--lf-sky-top) 0%, var(--lf-sky-mid) 100%);
+  border-bottom: 1px solid var(--lf-line);
+}
+
+.lf-header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 13px 24px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--lf-ink-strong);
+  font: 700 22px/1.1 var(--lf-font-display);
+  flex-shrink: 0;
+}
+
+.lf-brand:hover {
+  color: var(--lf-accent);
+}
+
+.lf-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px 13px 6px 13px;
+  background: var(--lf-surface);
+  border: 1px solid var(--lf-line-strong);
+  box-shadow: 0 3px 10px rgba(20, 74, 84, 0.09);
+  flex-shrink: 0;
+}
+
+.lf-brand-mark img {
+  width: 28px;
+  height: 28px;
+  max-width: 28px;
+  max-height: 28px;
+  object-fit: contain;
+  display: block;
+}
+
+.lf-brand-sub {
+  display: block;
+  font: 700 10px/1.35 var(--lf-font-body);
+  letter-spacing: 1.25px;
+  color: var(--lf-muted);
+  margin-top: 2px;
+}
+
+.lf-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lf-nav a {
+  text-decoration: none;
+  color: var(--lf-ink);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.lf-nav a:hover {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--lf-accent-deep);
+}
+
+.lf-nav a[aria-current="page"] {
+  background: var(--lf-accent-deep);
+  color: #fff;
+}
+
+header.lf-header details {
+  display: none;
+}
+
+/* Shared Guide & Plain Article Layout */
+.loftia-guide main,
+.loftia-plain main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 24px 52px;
+}
+
+.loftia-guide article,
+.loftia-plain article {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.lf-breadcrumb {
+  font-size: 13px;
+  color: var(--lf-muted);
+  margin: 0 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.lf-breadcrumb a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.lf-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.lf-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--lf-muted);
+  background: var(--lf-leaf-soft);
+  border: 1px solid var(--lf-line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin: 0 0 12px;
+}
+
+.loftia-guide h1,
+.loftia-plain h1 {
+  font: 700 clamp(30px, 4.4vw, 46px)/1.14 var(--lf-font-display);
+  margin: 6px 0 16px;
+  color: var(--lf-ink-strong);
+  letter-spacing: -0.4px;
+}
+
+.loftia-guide h2,
+.loftia-plain h2 {
+  font: 700 26px/1.28 var(--lf-font-display);
+  margin: 36px 0 14px;
+  color: var(--lf-ink-strong);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--lf-leaf-mid);
+}
+
+.loftia-guide h3,
+.loftia-plain h3 {
+  font: 700 20px/1.35 var(--lf-font-display);
+  margin: 22px 0 10px;
+  color: var(--lf-ink);
+}
+
+.loftia-guide p,
+.loftia-plain p {
+  margin: 0 0 16px;
+  max-width: 74ch;
+}
+
+.loftia-guide ul,
+.loftia-guide ol,
+.loftia-plain ul,
+.loftia-plain ol {
+  margin: 0 0 18px;
+  padding-left: 22px;
+  max-width: 74ch;
+}
+
+.loftia-guide li,
+.loftia-plain li {
+  margin: 6px 0;
+}
+
+.answer {
+  font-size: 17.5px;
+  line-height: 1.64;
+  border: 1px solid var(--lf-line);
+  border-left: 5px solid var(--lf-leaf);
+  padding: 16px 20px;
+  background: linear-gradient(135deg, var(--lf-leaf-soft) 0%, var(--lf-surface) 100%);
+  border-radius: 4px var(--lf-radius-sm) var(--lf-radius-sm) 4px;
+  margin: 0 0 22px;
+  max-width: 78ch;
+  box-shadow: var(--lf-shadow);
+}
+
+.lf-callout {
+  background: var(--lf-surface);
+  border: 1px solid var(--lf-line);
+  border-radius: var(--lf-radius-sm);
+  padding: 16px 20px;
+  margin: 20px 0;
+  box-shadow: var(--lf-shadow);
+}
+
+.lf-callout strong {
+  color: var(--lf-ink-strong);
+}
+
+.lf-notice {
+  background: var(--lf-sun-soft);
+  border: 1px solid #e6c6a8;
+  border-left: 4px solid var(--lf-sun);
+  padding: 12px 16px;
+  border-radius: 4px 10px 10px 4px;
+  font-size: 14px;
+  margin: 16px 0;
+  color: #5b3117;
+}
+
+.label,
+figcaption {
+  font-size: 13px;
+  color: var(--lf-muted);
+}
+
+figure {
+  margin: 22px 0;
+}
+
+figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(68vh, 520px);
+  margin: 0 auto;
+  object-fit: contain;
+  background: transparent;
+  border-radius: var(--lf-radius);
+  border: 1px solid var(--lf-line);
+  box-shadow: var(--lf-shadow);
+}
+
+figure img.lf-panel-img {
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  background: #1b2838;
+}
+
+figcaption {
+  margin-top: 8px;
+}
+
+.lf-shot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.lf-shot-grid figure {
+  margin: 0;
+}
+
+/* Unified Item Icon Slot (Real In-Game Icons Only) */
+.lf-icon-slot {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 10px;
+  background: var(--lf-leaf-soft);
+  border: 1px solid var(--lf-line);
+  flex-shrink: 0;
+}
+
+.lf-icon-slot img {
+  width: 24px;
+  height: 24px;
+  max-width: 24px;
+  max-height: 24px;
+  object-fit: contain;
+  display: block;
+}
+
+.lf-item-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--lf-ink-strong);
+  min-width: 168px;
+}
+
+img.lf-icon {
+  width: 28px;
+  height: 28px;
+  max-width: 28px;
+  max-height: 28px;
+  min-width: 28px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--lf-leaf-soft);
+  border: 1px solid var(--lf-line);
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+img.lf-icon-sm {
+  width: 24px;
+  height: 24px;
+  max-width: 24px;
+  max-height: 24px;
+  object-fit: contain;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* Database Tables & Filter Controls */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0 22px;
+  border: 1px solid var(--lf-line);
+  border-radius: var(--lf-radius-sm);
+  background: var(--lf-surface);
+  box-shadow: var(--lf-shadow);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  min-width: 540px;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid #d9e7db;
+  padding: 11px 13px;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover td {
+  background: #f4f9f1;
+}
+
+th {
+  background: linear-gradient(180deg, var(--lf-sky-soft) 0%, var(--lf-leaf-soft) 100%);
+  font-weight: 700;
+  color: var(--lf-ink-strong);
+  white-space: nowrap;
+}
+
+.lf-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--lf-leaf-soft);
+  color: var(--lf-ink);
+  white-space: nowrap;
+}
+
+.lf-badge.rare {
+  background: var(--lf-sun-soft);
+  color: #823815;
+}
+
+.lf-badge.uncommon {
+  background: var(--lf-sky-soft);
+  color: #104e5e;
+}
+
+.lf-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 14px 0 12px;
+  padding: 14px;
+  background: var(--lf-surface);
+  border: 1px solid var(--lf-line);
+  border-radius: var(--lf-radius-sm);
+  box-shadow: var(--lf-shadow);
+}
+
+.lf-filter-bar input[type="search"] {
+  flex: 1 1 220px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--lf-line-strong);
+  border-radius: 9px;
+  font: 15px var(--lf-font-body);
+  background: #fff;
+  color: var(--lf-ink);
+}
+
+.lf-filter-bar select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--lf-line-strong);
+  border-radius: 9px;
+  font: 600 13px var(--lf-font-body);
+  background: #fff;
+  color: var(--lf-ink);
+  cursor: pointer;
+}
+
+.lf-filter-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lf-filter-bar button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--lf-line-strong);
+  border-radius: 999px;
+  background: var(--lf-paper);
+  color: var(--lf-ink);
+  font: 600 13px var(--lf-font-body);
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.lf-filter-bar button:hover {
+  background: var(--lf-leaf-soft);
+  border-color: var(--lf-leaf);
+}
+
+.lf-filter-bar button.is-active {
+  background: var(--lf-accent-deep);
+  color: #fff;
+  border-color: var(--lf-accent-deep);
+}
+
+.lf-filter-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lf-muted);
+  margin-left: auto;
+}
+
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 12px 16px;
+  background: var(--lf-sky-soft);
+  border: 1px solid var(--lf-line);
+  border-radius: var(--lf-radius-sm);
+  margin: 0 0 22px;
+  font-size: 13.5px;
+}
+
+.toc a {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--lf-accent-deep);
+}
+
+.toc a:hover {
+  text-decoration: underline;
+}
+
+.related {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 24px;
+}
+
+.related a {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--lf-surface);
+  border: 1px solid var(--lf-line);
+  border-radius: var(--lf-radius-sm);
+  text-decoration: none;
+  color: var(--lf-ink-strong);
+  box-shadow: var(--lf-shadow);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.related a:hover {
+  background: var(--lf-leaf-soft);
+  border-color: var(--lf-leaf);
+  transform: translateY(-1px);
+}
+
+.related-copy strong {
+  display: block;
+  font: 700 16px/1.3 var(--lf-font-display);
+  color: var(--lf-ink-strong);
+}
+
+.related-copy span {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--lf-muted);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+.heartopia-ad-slot {
+  margin: 26px auto;
+  text-align: center;
+}
+
+/* Unified 5-Block Game Footer (02 §5.2) */
+footer.site-footer {
+  background: linear-gradient(180deg, #1a3f46 0%, var(--lf-footer-bg) 100%);
+  color: var(--lf-footer-ink);
+  border-top: 3px solid var(--lf-leaf);
+  padding: 44px 24px 28px;
+  margin-top: 36px;
+}
+
+.lf-footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.lf-footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1.15fr;
+  gap: 28px 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--lf-footer-line);
+}
+
+body.loftia-theme footer.site-footer a,
+.lf-footer-brand,
+.lf-footer-col a,
+.footer-links a {
+  color: var(--lf-footer-ink);
+  text-decoration: none;
+}
+
+body.loftia-theme footer.site-footer a:hover,
+.lf-footer-brand:hover,
+.lf-footer-col a:hover,
+.footer-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.lf-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 22px/1.15 var(--lf-font-display);
+}
+
+.lf-footer-brand img {
+  width: 26px;
+  height: 26px;
+  max-width: 26px;
+  max-height: 26px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.lf-footer-tagline {
+  margin: 12px 0 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--lf-footer-ink);
+  max-width: 34ch;
+}
+
+.lf-footer-disclaimer {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--lf-footer-muted);
+  max-width: 36ch;
+}
+
+.lf-footer-col h3 {
+  margin: 0 0 12px;
+  font: 700 12px/1.3 var(--lf-font-body);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #a9d9c8;
+}
+
+.lf-footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.lf-footer-col a {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.lf-footer-version {
+  margin: 10px 0 16px;
+  font-size: 12px;
+  color: var(--lf-footer-muted);
+}
+
+.lf-footer-subhead {
+  margin: 14px 0 8px !important;
+}
+
+.lf-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding-top: 20px;
+  font-size: 13px;
+  color: var(--lf-footer-muted);
+}
+
+.lf-footer-bar p {
+  margin: 0;
+  max-width: none;
+  font-size: 13px;
+  color: var(--lf-footer-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  font-size: 13.5px;
+}
+
+.footer-links a {
+  font-weight: 600;
+}
+
+@media (max-width: 980px) {
+  .lf-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .lf-header-inner {
+    padding: 9px 16px;
+  }
+  .lf-brand {
+    font-size: 19px;
+    gap: 9px;
+  }
+  .lf-brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px 10px 5px 10px;
+  }
+  .lf-brand-mark img {
+    width: 24px;
+    height: 24px;
+    max-width: 24px;
+    max-height: 24px;
+  }
+  .lf-brand-sub {
+    font-size: 8.5px;
+    letter-spacing: 0.7px;
+  }
+  .lf-nav {
+    display: none;
+  }
+  header.lf-header details {
+    display: block;
+    position: relative;
+    flex-shrink: 0;
+  }
+  header.lf-header details summary {
+    cursor: pointer;
+    padding: 8px 14px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--lf-ink-strong);
+    border: 1px solid var(--lf-line-strong);
+    border-radius: 999px;
+    background: var(--lf-surface);
+    list-style: none;
+  }
+  header.lf-header details summary::-webkit-details-marker {
+    display: none;
+  }
+  header.lf-header details > div {
+    position: absolute;
+    right: 0;
+    top: 50px;
+    min-width: 210px;
+    background: var(--lf-surface);
+    border: 1px solid var(--lf-line-strong);
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 10px 28px rgba(20, 56, 63, 0.2);
+    z-index: 30;
+  }
+  header.lf-header details a {
+    display: block;
+    padding: 10px 12px;
+    min-height: 44px;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    color: var(--lf-ink-strong);
+  }
+  header.lf-header details a:hover {
+    background: var(--lf-leaf-soft);
+  }
+
+  .loftia-guide main,
+  .loftia-plain main {
+    padding: 14px 16px 32px;
+  }
+  .lf-breadcrumb {
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .lf-breadcrumb .bc-current {
+    display: none;
+  }
+  .lf-meta {
+    margin-bottom: 6px;
+    font-size: 11.5px;
+    padding: 3px 10px;
+  }
+  .loftia-guide h1,
+  .loftia-plain h1 {
+    font-size: 26px;
+    line-height: 1.16;
+    margin: 4px 0 10px;
+  }
+  .loftia-guide h2,
+  .loftia-plain h2 {
+    font-size: 21px;
+    margin: 24px 0 10px;
+  }
+  .lf-shot-grid,
+  .related {
+    grid-template-columns: 1fr;
+  }
+  .answer {
+    padding: 10px 14px;
+    font-size: 15px;
+    line-height: 1.48;
+    margin-bottom: 12px;
+  }
+  figure {
+    margin: 10px 0;
+  }
+  figure img {
+    max-height: 165px;
+  }
+  figcaption {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+  .toc {
+    padding: 8px 12px;
+    gap: 6px 14px;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .loftia-guide ol,
+  .loftia-guide ul {
+    margin-bottom: 12px;
+    padding-left: 20px;
+  }
+  .loftia-guide li {
+    margin: 4px 0;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .lf-filter-bar {
+    padding: 10px;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  th,
+  td {
+    padding: 9px 10px;
+    font-size: 14px;
+  }
+  .lf-filter-count {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  footer.site-footer {
+    padding: 30px 16px 24px;
+    margin-top: 24px;
+  }
+  .lf-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-bottom: 20px;
+  }
+  .lf-footer-col ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 14px;
+  }
+  .lf-footer-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .related a,
+  .lf-nav a,
+  .lf-filter-bar button {
+    transition: none;
+  }
+}

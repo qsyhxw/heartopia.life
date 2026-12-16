@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import {renderHome} from './loftia-home.mjs';
+import {manifest, renderHeader, renderFooter, renderHome} from './loftia-home.mjs';
 
 const pages = JSON.parse(fs.readFileSync('data/loftia/pages.json', 'utf8'));
 const catalog = JSON.parse(fs.readFileSync('data/loftia/catalog.json', 'utf8'));
@@ -171,7 +171,7 @@ function expandTokens(html) {
 }
 
 const pageBySlug = new Map(pages.map(p => [p.slug, p]));
-const navHtml = '<a href="/loftia/">All guides</a><a href="/loftia/fishing/">Fish</a><a href="/loftia/materials/">Materials</a><a href="/loftia/money-making/">Dew &amp; Food</a><a href="/loftia/tools-upgrades/">Tools</a><a href="/loftia/pets/">Pets</a>';
+const manifestBySlug = new Map(manifest.pages.map(p => [p.slug, p]));
 
 function renderFigure(fig, eager = false) {
   const src = `/assets/loftia/${fig.src}`;
@@ -183,6 +183,7 @@ function renderFigure(fig, eager = false) {
 function renderPage(page) {
   const route = `/loftia/${page.slug}/`;
   const isTrust = Boolean(page.plain);
+  const mEntry = manifestBySlug.get(page.slug) || {};
   const fullTitle = page.fullTitle || `${page.title} | Heartopia.Life`;
   const metaDesc = page.description || page.answer;
   const ogImage = page.image ? `https://heartopia.life/assets/loftia/${page.image}` : 'https://heartopia.life/assets/loftia/world.jpg';
@@ -219,13 +220,15 @@ function renderPage(page) {
     return `<section id="${secId}"><h2>${esc(title)}</h2>${extraHero}${expandTokens(body)}</section>${adSlot}`;
   }).join('');
 
-  const relatedSlugs = page.related || ['fishing', 'materials', 'tools-upgrades', 'beginner-guide'];
+  const relatedSlugs = mEntry.related || page.related || ['fishing', 'materials', 'tools-upgrades', 'beginner-guide'];
   const relatedCards = relatedSlugs
     .filter(s => s !== page.slug && pageBySlug.has(s))
     .slice(0, 4)
     .map(s => {
       const target = pageBySlug.get(s);
-      return `<a href="/loftia/${s}/">${esc(target.shortTitle || target.title)}<span>${esc(target.cardHint || target.answer.slice(0, 96))}</span></a>`;
+      const targetManifest = manifestBySlug.get(s);
+      const iconSlug = targetManifest?.icon || 'propeller';
+      return `<a href="/loftia/${s}/"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/${esc(iconSlug)}.webp" alt="" width="24" height="24" loading="lazy"></span><span class="related-copy"><strong>${esc(target.shortTitle || target.title)}</strong><span>${esc(target.cardHint || target.answer.slice(0, 96))}</span></span></a>`;
     }).join('');
 
   const relatedBlock = isTrust ? '' : `
@@ -236,10 +239,11 @@ function renderPage(page) {
   `;
 
   const scriptsInHead = isTrust ? analyticsScripts : `${headScripts}${usesFilter ? `\n${filterScriptTag}` : ''}`;
-  const bodyAttr = isTrust ? '' : ` data-format="${esc(page.format || 'other')}"`;
+  const bodyClass = isTrust ? 'loftia-theme loftia-plain' : 'loftia-theme loftia-guide';
+  const bodyAttr = isTrust ? ` class="${bodyClass}"` : ` class="${bodyClass}" data-format="${esc(page.format || 'other')}"`;
   const updatedLine = isTrust
-    ? `<p class="lf-meta">Heartopia.Life · Loftia Section · Updated ${esc(page.updated || catalog.updatedLabel)}</p>`
-    : `<p class="lf-meta">Heartopia.Life · Updated ${esc(page.updated || `${catalog.updatedLabel} · ${catalog.patch}`)}</p>`;
+    ? `<p class="lf-meta">Loftia Section · Updated ${esc(page.updated || catalog.updatedLabel)}</p>`
+    : `<p class="lf-meta">Updated ${esc(page.updated || `${catalog.updatedLabel} · ${catalog.patch}`)}</p>`;
 
   return `<!doctype html>
 <html lang="en">
@@ -256,22 +260,14 @@ function renderPage(page) {
   <meta property="og:url" content="https://heartopia.life${route}">
   <meta property="og:image" content="${ogImage}">
   <link rel="icon" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/loftia/style.css">
+  <link rel="stylesheet" href="${esc(manifest.theme_css)}">
   ${ldJsonTag}
   ${scriptsInHead}
 </head>
 <body${bodyAttr}>
-  <header>
-    <div>
-      <a class="brand" href="/loftia/">Loftia<small style="display:block;font:10px/1.5 system-ui,sans-serif;letter-spacing:1px">EXPLORATION &amp; EVERYDAY GUIDES</small></a>
-      <nav aria-label="Loftia">${navHtml}</nav>
-      <details>
-        <summary>Loftia menu</summary>
-        <div>${navHtml}</div>
-      </details>
-    </div>
-  </header>
-  <main>
+  <a class="skip" href="#main">Skip to content</a>
+  ${renderHeader(page.slug)}
+  <main id="main">
     <article>
       ${breadcrumbHtml}
       ${updatedLine}
@@ -284,17 +280,7 @@ function renderPage(page) {
       ${relatedBlock}
     </article>
   </main>
-  <footer class="site-footer">
-    <div>
-      <p>Heartopia.Life · Unofficial Loftia guides. Not affiliated with Qloud Games.</p>
-      <div class="footer-links">
-        <a href="/loftia/about/">About</a>
-        <a href="/loftia/contact/">Contact</a>
-        <a href="/privacy/#loftia">Privacy</a>
-        <a href="/#more-games">More games</a>
-      </div>
-    </div>
-  </footer>
+  ${renderFooter(catalog)}
   ${isTrust ? '' : adUnits}
 </body>
 </html>`;

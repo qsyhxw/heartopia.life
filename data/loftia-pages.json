@@ -1,0 +1,445 @@
+{
+  "game": "loftia",
+  "name": "Loftia",
+  "brand": "Loftia Guides",
+  "subtitle": "SOLARPUNK MMO GUIDES & WIKI",
+  "hub_url": "/loftia/",
+  "theme_css": "/assets/loftia/theme.css",
+  "hub_css": "/assets/loftia/hub.css",
+  "brand_icon": "/assets/loftia/icons/propeller.webp",
+  "updated": "2026-12-16",
+  "updated_label": "December 16, 2026",
+  "version": "Early Access Patch #5",
+  "contact_email": "contact@heartopia.life",
+  "nav": [
+    { "slug": "", "label": "All guides", "href": "/loftia/" },
+    { "slug": "fishing", "label": "Fish", "href": "/loftia/fishing/" },
+    { "slug": "materials", "label": "Materials", "href": "/loftia/materials/" },
+    { "slug": "money-making", "label": "Dew & Food", "href": "/loftia/money-making/" },
+    { "slug": "tools-upgrades", "label": "Tools", "href": "/loftia/tools-upgrades/" },
+    { "slug": "pets", "label": "Pets", "href": "/loftia/pets/" }
+  ],
+  "latest_updates": [
+    {
+      "slug": "money-making",
+      "title": "Money-Making & Best Food",
+      "date": "2026-12-16",
+      "note": "23 crops ranked by Dew/hr + 16 top-profit recipes",
+      "icon": "radish-kimchi"
+    },
+    {
+      "slug": "pets",
+      "title": "All 6 Pets & Max Level Guide",
+      "date": "2026-12-16",
+      "note": "Unlock paths, Lv.5 Friendship XP, and Penguin teaser",
+      "icon": "carrot"
+    },
+    {
+      "slug": "beginner-guide",
+      "title": "Beginner Guide, 33 Quests & Permits",
+      "date": "2026-12-16",
+      "note": "Amani Progression unlock + all 11 Island Permit tiers",
+      "icon": "scrambled-coordinates"
+    }
+  ],
+  "hub_groups": [
+    {
+      "id": "collect",
+      "label": "01 / DATABASES & DAILY LIFE",
+      "title": "Fish, materials, Dew & pets",
+      "intro": "Searchable tables for every habitat, refining gate, top-profit recipe, and adoptable companion.",
+      "cards": [
+        {
+          "slug": "fishing",
+          "title": "All Fish Locations",
+          "summary": "Searchable 28-species habitat database (incl. Mudminnow & Grouper) plus fish uses.",
+          "icon": "european-mudminnow"
+        },
+        {
+          "slug": "materials",
+          "title": "Materials & Refining",
+          "summary": "18 key gathering and refined resources from Bioluminescent Ivy to Magnets.",
+          "icon": "bioluminescent-ivy"
+        },
+        {
+          "slug": "money-making",
+          "title": "Money-Making & Best Food",
+          "summary": "23 crops ranked by Dew/hr and 16 top-profit dishes like Radish Kimchi.",
+          "icon": "radish-kimchi"
+        },
+        {
+          "slug": "pets",
+          "title": "All Pets & Max Level",
+          "summary": "Unlock all 6 pets (Dog, Cat, Capybara, Duck, Alpaca, Tortoise) and Lv.5 XP.",
+          "icon": "carrot"
+        },
+        {
+          "slug": "pineapple",
+          "title": "Growing Pineapple",
+          "summary": "Hazel’s Seed Shop unlock, 120-min Garden Bed math, and 4 pineapple dishes.",
+          "icon": "pineapple"
+        }
+      ]
+    },
+    {
+      "id": "explore",
+      "label": "02 / EXPLORE & UNLOCK",
+      "title": "Tools, quests & hidden routes",
+      "intro": "Clear blocked tool upgrades, locate missing NPCs, and reach Hanging Gardens and Gridfall shortcuts.",
+      "image": "rails.jpg",
+      "alt": "A Loftia character grinding an elevated air rail across Gridfall canyon",
+      "cards": [
+        {
+          "slug": "tools-upgrades",
+          "title": "Tools & Stations Path",
+          "summary": "Unlock recipes for Hammer Lv.2-3, Pruners Lv.2, Bounce Shoes, Propeller, and Locator.",
+          "icon": "hammer-lv-2"
+        },
+        {
+          "slug": "rail-boots",
+          "title": "Unlock Rail Boots",
+          "summary": "Claim Electric Dreams, farm 5 Magnets & 3 Carbon Fiber, and craft at Station Lv.3.",
+          "icon": "rail-boots"
+        },
+        {
+          "slug": "quests",
+          "title": "Stuck Quest Walkthroughs",
+          "summary": "Fixes for Slip, Zip, Hooray (Striker & Lighter), Keeping the Lights On, and Crumbs.",
+          "icon": "locator"
+        },
+        {
+          "slug": "secret-lake",
+          "title": "Find the Secret Lake",
+          "summary": "Compare the Glider Propeller route with the Bounce Shoes climb plus cave catches.",
+          "icon": "blind-cave-eel"
+        },
+        {
+          "slug": "scrambled-coordinates",
+          "title": "Scrambled Coordinates",
+          "summary": "First 3 coordinates for Ryder, Daily Goodies Chest unlock, and Bloom runs.",
+          "icon": "scrambled-coordinates"
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "label": "03 / START & PLATFORMS",
+      "title": "Start your Loftia life",
+      "intro": "Check platforms, first-hour progression, and how Loftia compares before settling into the clouds.",
+      "cards": [
+        {
+          "slug": "beginner-guide",
+          "title": "Beginner & 33 Quests",
+          "summary": "First 30 minutes, all 33 main quests, Amani Progression fix, and 11 Permit tiers.",
+          "icon": "scrambled-coordinates"
+        },
+        {
+          "slug": "platforms",
+          "title": "Platforms, Price & Co-op",
+          "summary": "PC, Mac, Steam Deck, Switch 2027, $29.99 pricing, co-op rules, and codes/Drops.",
+          "icon": "propeller"
+        },
+        {
+          "slug": "buying-checklist",
+          "title": "Before You Buy",
+          "summary": "Evaluate Loftia’s Early Access loop, $29.99 model, and solo vs. social pacing.",
+          "icon": "tomato-soup"
+        },
+        {
+          "slug": "steam-deck",
+          "title": "Steam Deck Settings",
+          "summary": "Recommended 30 FPS cap, launch options, Patch #5 shortcuts, and fixes.",
+          "icon": "hammer"
+        },
+        {
+          "slug": "vs-heartopia-palia",
+          "title": "Loftia vs Heartopia vs Palia",
+          "summary": "Compare pricing, platforms, co-op rules, and cozy progression loops.",
+          "icon": "blue-cap-mushroom"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "tagline": "Independent Early Access guides for fish habitats, crafting materials, Dew recipes, tools, pets, and main quests.",
+    "disclaimer": "Unofficial fan section hosted on Heartopia.Life. Not affiliated with Qloud Games.",
+    "columns": [
+      {
+        "title": "Databases & Daily Life",
+        "slugs": ["fishing", "materials", "money-making", "pets", "pineapple"]
+      },
+      {
+        "title": "Tools, Quests & Start",
+        "slugs": ["beginner-guide", "tools-upgrades", "rail-boots", "quests", "platforms"]
+      }
+    ],
+    "recent_slugs": ["money-making", "pets", "scrambled-coordinates"],
+    "official_links": [
+      {
+        "label": "Loftia on Steam",
+        "url": "https://store.steampowered.com/app/2320980/Loftia/"
+      },
+      {
+        "label": "Official Early Access FAQ",
+        "url": "https://loftia.gg/early-access"
+      }
+    ],
+    "info_links": [
+      { "label": "About", "href": "/loftia/about/" },
+      { "label": "Contact", "href": "/loftia/contact/" },
+      { "label": "Privacy", "href": "/privacy/#loftia" },
+      { "label": "More games", "href": "/#more-games" }
+    ]
+  },
+  "pages": [
+    {
+      "slug": "",
+      "title": "Loftia Guides & Wiki: Fish, Materials, Dew & Quests",
+      "shortTitle": "Loftia Guides",
+      "section": "Hub",
+      "format": "hub",
+      "icon": "propeller",
+      "nav": true,
+      "card": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-16"
+    },
+    {
+      "slug": "fishing",
+      "title": "Loftia fish locations and missing-fish checks",
+      "shortTitle": "All Fish Locations",
+      "section": "Databases",
+      "format": "database",
+      "icon": "european-mudminnow",
+      "nav": true,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-16",
+      "related": ["materials", "secret-lake", "tools-upgrades", "money-making"]
+    },
+    {
+      "slug": "materials",
+      "title": "Loftia materials chain for ivy, lignin and carbon fiber",
+      "shortTitle": "Materials Database",
+      "section": "Databases",
+      "format": "database",
+      "icon": "bioluminescent-ivy",
+      "nav": true,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-16",
+      "related": ["tools-upgrades", "rail-boots", "fishing", "quests"]
+    },
+    {
+      "slug": "money-making",
+      "title": "Loftia Money-Making Guide: Best Food & Crops for Dew",
+      "shortTitle": "Money-Making & Dew",
+      "section": "Databases",
+      "format": "database",
+      "icon": "radish-kimchi",
+      "nav": true,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-16",
+      "related": ["pineapple", "beginner-guide", "fishing", "materials"]
+    },
+    {
+      "slug": "tools-upgrades",
+      "title": "Loftia Tools & Stations Upgrade Guide (Hammer to Boots)",
+      "shortTitle": "Tools & Stations",
+      "section": "Explore",
+      "format": "database",
+      "icon": "hammer-lv-2",
+      "nav": true,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-16",
+      "related": ["materials", "rail-boots", "fishing", "secret-lake"]
+    },
+    {
+      "slug": "pets",
+      "title": "Loftia pets guide: how to get all 6 pets & max level",
+      "shortTitle": "All Pets & Max Level",
+      "section": "Databases",
+      "format": "location",
+      "icon": "carrot",
+      "nav": true,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-16",
+      "related": ["beginner-guide", "materials", "platforms", "quests"]
+    },
+    {
+      "slug": "rail-boots",
+      "title": "Loftia Rail Boots recipe and unlock checks",
+      "shortTitle": "Rail Boots Unlock",
+      "section": "Explore",
+      "format": "location",
+      "icon": "rail-boots",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-16",
+      "related": ["materials", "tools-upgrades", "quests", "secret-lake"]
+    },
+    {
+      "slug": "quests",
+      "title": "Loftia Quest Walkthroughs: Striker, Lighter & Crumbs",
+      "shortTitle": "Stuck Quests Guide",
+      "section": "Explore",
+      "format": "location",
+      "icon": "locator",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-16",
+      "related": ["rail-boots", "beginner-guide", "tools-upgrades", "materials"]
+    },
+    {
+      "slug": "secret-lake",
+      "title": "Loftia Secret Lake route and preparation",
+      "shortTitle": "Secret Lake Route",
+      "section": "Explore",
+      "format": "location",
+      "icon": "blind-cave-eel",
+      "nav": false,
+      "card": true,
+      "footer": false,
+      "plain": false,
+      "updated": "2026-12-16",
+      "related": ["fishing", "tools-upgrades", "materials", "rail-boots"]
+    },
+    {
+      "slug": "scrambled-coordinates",
+      "title": "Loftia Scrambled Coordinates & Cloud Adventures Guide",
+      "shortTitle": "Scrambled Coordinates",
+      "section": "Explore",
+      "format": "location",
+      "icon": "scrambled-coordinates",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-16",
+      "related": ["beginner-guide", "quests", "materials", "rail-boots"]
+    },
+    {
+      "slug": "pineapple",
+      "title": "Loftia pineapple seeds, growth time and unlock checks",
+      "shortTitle": "Growing Pineapple",
+      "section": "Databases",
+      "format": "location",
+      "icon": "pineapple",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-16",
+      "related": ["money-making", "beginner-guide", "materials", "pets"]
+    },
+    {
+      "slug": "beginner-guide",
+      "title": "Loftia Beginner Guide: 33 Main Quests & Island Permits",
+      "shortTitle": "Beginner & Quests",
+      "section": "Start",
+      "format": "beginner",
+      "icon": "scrambled-coordinates",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-16",
+      "related": ["tools-upgrades", "money-making", "fishing", "quests"]
+    },
+    {
+      "slug": "platforms",
+      "title": "Loftia Platforms, Price, Switch 2027, Co-op & Roadmap",
+      "shortTitle": "Platforms & Co-op",
+      "section": "Start",
+      "format": "platform",
+      "icon": "propeller",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-16",
+      "related": ["buying-checklist", "steam-deck", "vs-heartopia-palia", "beginner-guide"]
+    },
+    {
+      "slug": "buying-checklist",
+      "title": "Is Loftia Worth Buying? Early Access Decision Guide",
+      "shortTitle": "Before You Buy",
+      "section": "Start",
+      "format": "platform",
+      "icon": "tomato-soup",
+      "nav": false,
+      "card": true,
+      "footer": false,
+      "plain": false,
+      "updated": "2026-12-16",
+      "related": ["platforms", "vs-heartopia-palia", "beginner-guide", "steam-deck"]
+    },
+    {
+      "slug": "steam-deck",
+      "title": "Loftia on Steam Deck: reported settings and checks",
+      "shortTitle": "Steam Deck Settings",
+      "section": "Start",
+      "format": "fix",
+      "icon": "hammer",
+      "nav": false,
+      "card": true,
+      "footer": false,
+      "plain": false,
+      "updated": "2026-12-16",
+      "related": ["platforms", "buying-checklist", "beginner-guide", "scrambled-coordinates"]
+    },
+    {
+      "slug": "vs-heartopia-palia",
+      "title": "Loftia vs Heartopia vs Palia: Which Cozy MMO Fits You?",
+      "shortTitle": "Loftia vs Heartopia",
+      "section": "Start",
+      "format": "platform",
+      "icon": "blue-cap-mushroom",
+      "nav": false,
+      "card": true,
+      "footer": false,
+      "plain": false,
+      "updated": "2026-12-16",
+      "related": ["buying-checklist", "platforms", "beginner-guide", "money-making"]
+    },
+    {
+      "slug": "about",
+      "title": "About the Loftia Section on Heartopia.Life",
+      "shortTitle": "About Loftia Guides",
+      "section": "Info",
+      "format": "other",
+      "icon": "propeller",
+      "nav": false,
+      "card": false,
+      "footer": false,
+      "plain": true,
+      "updated": "2026-12-16"
+    },
+    {
+      "slug": "contact",
+      "title": "Contact the Loftia Guides Team",
+      "shortTitle": "Contact Loftia Guides",
+      "section": "Info",
+      "format": "other",
+      "icon": "propeller",
+      "nav": false,
+      "card": false,
+      "footer": false,
+      "plain": true,
+      "updated": "2026-12-16"
+    }
+  ]
+}

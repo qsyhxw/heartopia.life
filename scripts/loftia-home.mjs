@@ -1,50 +1,85 @@
 import fs from 'node:fs';
 
-export const groups = [
-  {
-    id: 'start',
-    label: '01 / START & PLATFORMS',
-    title: 'Start your Loftia life',
-    intro: 'Check platforms, first-hour progression, and how Loftia compares before settling into the clouds.',
-    cards: [
-      ['beginner-guide', 'Beginner & Progression Guide', 'First 30 minutes, all 33 main quests in order, Amani progression unlock, and all 11 Permit tiers.', 'scrambled-coordinates'],
-      ['platforms', 'Platforms, Price & Co-op', 'Windows, Mac, Steam Deck, Switch 2027, $29.99 pricing, multiplayer rules, and codes/Twitch Drops.', 'propeller'],
-      ['buying-checklist', 'Before You Buy Checklist', 'Evaluate Loftia’s Early Access loop, $29.99 buy-to-play model, and solo vs. social pacing.', 'tomato-soup'],
-      ['steam-deck', 'Steam Deck Settings & Fixes', 'Recommended 30 FPS cap, launch options, Patch #5 controller shortcuts, and adventure checks.', 'hammer'],
-      ['vs-heartopia-palia', 'Loftia vs Heartopia vs Palia', 'Side-by-side comparison of monetization, platforms, co-op, and cozy gameplay loops.', 'blue-cap-mushroom']
-    ]
-  },
-  {
-    id: 'explore',
-    label: '02 / EXPLORE & UNLOCK',
-    title: 'Tools, quests & hidden routes',
-    intro: 'Clear blocked tool upgrades, locate missing NPCs, and reach Hanging Gardens and Gridfall shortcuts.',
-    image: 'rails.jpg',
-    alt: 'A Loftia character grinding an elevated air rail across Gridfall canyon',
-    cards: [
-      ['tools-upgrades', 'Tools & Stations Upgrade Path', 'Unlock recipes and materials for Hammer Lv.2-3, Pruners Lv.2, Bounce Shoes, Propeller, and Locator.', 'hammer-lv-2'],
-      ['rail-boots', 'Unlock Rail Boots', 'Claim the Electric Dreams recipe, farm 5 Magnets and 3 Carbon Fiber, and craft at Project Station Lv.3.', 'rail-boots'],
-      ['quests', 'Stuck Quest Walkthroughs', 'Step-by-step checks for Slip, Zip, Hooray (Striker & Lighter), Keeping the Lights On, and Following The Crumbs.', 'locator'],
-      ['secret-lake', 'Find the Secret Lake', 'Compare the Glider Propeller story route with the Bounce Shoes climb, plus Secret Lake cave catches.', 'blind-cave-eel'],
-      ['scrambled-coordinates', 'Scrambled Coordinates & Adventures', 'Gather your first 3 coordinates for Ryder, unlock the Daily Goodies Chest, and farm Blooms.', 'scrambled-coordinates']
-    ]
-  },
-  {
-    id: 'collect',
-    label: '03 / DATABASES & DAILY LIFE',
-    title: 'Fish, materials, Dew & pets',
-    intro: 'Filterable tables for every habitat, refining gate, top-profit recipe, and adoptable companion.',
-    cards: [
-      ['fishing', 'All Fish Locations', 'Searchable 28-species habitat database (incl. European Mudminnow & Nassau Grouper) plus fish uses.', 'european-mudminnow'],
-      ['materials', 'Materials & Refining Database', '18 key gathering and refined resources from Bioluminescent Ivy and Lignin to Magnets and Power Cables.', 'bioluminescent-ivy'],
-      ['money-making', 'Money-Making & Best Food', '23 crops ranked by Dew/hour and 16 top-profit dishes like Radish Kimchi and Oyster Mushroom Gyoza.', 'radish-kimchi'],
-      ['pets', 'All Pets & Max Level Guide', 'Unlock all 6 current pets (Dog, Cat, Capybara, Duck, Alpaca, Tortoise), Friendship Lv.5 XP, and outfits.', 'carrot'],
-      ['pineapple', 'Growing Pineapple & Recipes', 'Hazel’s Seed Shop unlock, 120-minute Garden Bed cycle, Dew profit math, and 4 pineapple dishes.', 'pineapple']
-    ]
-  }
-];
+export const manifest = JSON.parse(fs.readFileSync('data/loftia-pages.json', 'utf8'));
+export const groups = manifest.hub_groups;
 
-const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+const manifestBySlug = new Map(manifest.pages.map(p => [p.slug, p]));
+const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+
+export function renderHeader(activeSlug = '') {
+  const navLinks = manifest.nav.map(item => {
+    const current = item.slug === activeSlug ? ' aria-current="page"' : '';
+    return `<a href="${esc(item.href)}"${current}>${esc(item.label)}</a>`;
+  }).join('');
+
+  const brandCurrent = activeSlug === '' ? ' aria-current="page"' : '';
+  return `<header class="lf-header">
+    <div class="lf-header-inner">
+      <a class="lf-brand" href="${esc(manifest.hub_url)}"${brandCurrent}>
+        <span class="lf-brand-mark" aria-hidden="true"><img src="${esc(manifest.brand_icon)}" alt="" width="28" height="28"></span>
+        <span>${esc(manifest.name)}<span class="lf-brand-sub">${esc(manifest.subtitle)}</span></span>
+      </a>
+      <nav class="lf-nav" aria-label="Loftia">${navLinks}</nav>
+      <details>
+        <summary>Menu</summary>
+        <div>${navLinks}</div>
+      </details>
+    </div>
+  </header>`;
+}
+
+export function renderFooter(catalog) {
+  const f = manifest.footer;
+  const updatedLabel = catalog?.updatedLabel || manifest.updated_label;
+  const patchLabel = catalog?.patch || manifest.version;
+
+  const colHtml = f.columns.map(col => {
+    const items = col.slugs.map(slug => {
+      const entry = manifestBySlug.get(slug);
+      if (!entry) throw new Error(`Unknown footer column slug in data/loftia-pages.json: ${slug}`);
+      return `<li><a href="/loftia/${esc(slug)}/">${esc(entry.shortTitle || entry.title)}</a></li>`;
+    }).join('');
+    return `<div class="lf-footer-col"><h3>${esc(col.title)}</h3><ul>${items}</ul></div>`;
+  }).join('');
+
+  const recentItems = f.recent_slugs.map(slug => {
+    const entry = manifestBySlug.get(slug);
+    if (!entry) throw new Error(`Unknown footer recent slug in data/loftia-pages.json: ${slug}`);
+    return `<li><a href="/loftia/${esc(slug)}/">${esc(entry.shortTitle || entry.title)}</a></li>`;
+  }).join('');
+
+  const officialItems = f.official_links.map(link =>
+    `<li><a href="${esc(link.url)}" rel="noopener noreferrer" target="_blank">${esc(link.label)} ↗</a></li>`
+  ).join('');
+
+  const infoLinks = f.info_links.map(link =>
+    `<a href="${esc(link.href)}">${esc(link.label)}</a>`
+  ).join('');
+
+  return `<footer class="site-footer">
+    <div class="lf-footer-inner">
+      <div class="lf-footer-grid">
+        <div class="lf-footer-about">
+          <a class="lf-footer-brand" href="${esc(manifest.hub_url)}"><img src="${esc(manifest.brand_icon)}" alt="" width="26" height="26" loading="lazy"><span>${esc(manifest.brand)}</span></a>
+          <p class="lf-footer-tagline">${esc(f.tagline)}</p>
+          <p class="lf-footer-disclaimer">${esc(f.disclaimer)}</p>
+        </div>
+        ${colHtml}
+        <div class="lf-footer-col">
+          <h3>Recently Updated</h3>
+          <ul>${recentItems}</ul>
+          <p class="lf-footer-version">${esc(patchLabel)} · Updated ${esc(updatedLabel)}</p>
+          <h3 class="lf-footer-subhead">Official Links</h3>
+          <ul>${officialItems}</ul>
+        </div>
+      </div>
+      <div class="lf-footer-bar">
+        <p>${esc(manifest.brand)} · Independent wiki section on Heartopia.Life.</p>
+        <div class="footer-links">${infoLinks}</div>
+      </div>
+    </div>
+  </footer>`;
+}
 
 export function renderHome({headScripts, adUnits}) {
   const catalog = JSON.parse(fs.readFileSync('data/loftia/catalog.json', 'utf8'));
@@ -56,33 +91,42 @@ export function renderHome({headScripts, adUnits}) {
   const permitCount = catalog.permits.length;
   const activePetCount = catalog.pets.filter(p => p.cat !== 'upcoming').length;
 
-  const nav = '<a href="/loftia/#start">Start &amp; platforms</a><a href="/loftia/#explore">Tools &amp; quests</a><a href="/loftia/#collect">Databases</a><a href="/loftia/#faq">FAQ</a>';
+  const updatesHtml = manifest.latest_updates.map(u => `
+    <a class="lf-update-item" href="/loftia/${esc(u.slug)}/">
+      <span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/${esc(u.icon)}.webp" alt="" width="24" height="24" loading="lazy"></span>
+      <div>
+        <time datetime="${esc(u.date)}">${esc(u.date)}</time>
+        <strong>${esc(u.title)}</strong>
+        <span>${esc(u.note)}</span>
+      </div>
+    </a>
+  `).join('');
 
   const sections = groups.map((g, i) => `
-    <section id="${g.id}" class="task-group">
+    <section id="${esc(g.id)}" class="task-group">
       <div class="section-heading">
-        <p class="eyebrow">${g.label}</p>
-        <h2>${g.title}</h2>
-        <p>${g.intro}</p>
+        <p class="eyebrow">${esc(g.label)}</p>
+        <h2>${esc(g.title)}</h2>
+        <p>${esc(g.intro)}</p>
       </div>
       <div class="${g.image ? 'explore-layout' : ''}">
-        ${g.image ? `<img class="explore-image" src="/assets/loftia/${g.image}" alt="${escape(g.alt)}" width="1920" height="1080" loading="lazy">` : ''}
-        <div class="task-grid ${g.id}">
-          ${g.cards.map(([slug, title, summary, icon]) => `<a class="task-card" href="/loftia/${slug}/"><div class="task-card-head"><img class="lf-icon-sm" src="/assets/loftia/icons/${icon}.webp" alt="" width="24" height="24" loading="lazy"><h3>${escape(title)}<span aria-hidden="true">↗</span></h3></div><p>${escape(summary)}</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a>`).join('')}
+        ${g.image ? `<img class="explore-image" src="/assets/loftia/${esc(g.image)}" alt="${esc(g.alt)}" width="1920" height="1080" loading="lazy">` : ''}
+        <div class="task-grid ${esc(g.id)}">
+          ${g.cards.map(card => `<a class="task-card" href="/loftia/${esc(card.slug)}/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/${esc(card.icon)}.webp" alt="" width="24" height="24" loading="lazy"></span><h3>${esc(card.title)}<span aria-hidden="true">↗</span></h3></div><p>${esc(card.summary)}</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a>`).join('')}
         </div>
       </div>
     </section>
     <div id="heartopia_in_content${i ? '_' + (i + 1) : ''}" class="heartopia-ad-slot"></div>
   `).join('');
 
-  const faqHtml = catalog.homeFaq.map(([q, a]) => `<details><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join('');
+  const faqHtml = catalog.homeFaq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   const faqSchema = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: catalog.homeFaq.map(([q, a]) => ({
       '@type': 'Question',
       name: q,
-      acceptedAnswer: { '@type': 'Answer', text: a }
+      acceptedAnswer: {'@type': 'Answer', text: a}
     }))
   });
 
@@ -96,37 +140,26 @@ export function renderHome({headScripts, adUnits}) {
   <meta name="description" content="Complete Loftia Early Access guides: ${fishCount} fish locations, ${matCount} materials, top Dew recipes, tool upgrades, all ${activePetCount} pets, ${questCount} main quests, and platform status.">
   <link rel="canonical" href="https://heartopia.life/loftia/">
   <meta property="og:title" content="Loftia Guides &amp; Wiki: Fish, Materials, Dew &amp; Quests">
-  <meta property="og:description" content="Searchable Loftia fishing, materials, money-making, tool upgrades, pets, and progression guides updated for ${escape(catalog.patch)}.">
+  <meta property="og:description" content="Searchable Loftia fishing, materials, money-making, tool upgrades, pets, and progression guides updated for ${esc(catalog.patch)}.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://heartopia.life/loftia/">
   <meta property="og:image" content="https://heartopia.life/assets/loftia/world.jpg">
   <link rel="icon" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/loftia/home.css">
+  <link rel="stylesheet" href="${esc(manifest.theme_css)}">
+  <link rel="stylesheet" href="${esc(manifest.hub_css)}">
   <script type="application/ld+json">${faqSchema}</script>
   ${headScripts}
 </head>
-<body class="loftia-home" data-format="hub">
+<body class="loftia-theme loftia-hub" data-format="hub">
   <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <div class="header-inner">
-      <a class="identity" href="/loftia/" aria-current="page">
-        <span class="identity-mark" aria-hidden="true">L</span>
-        <span>Loftia<span class="identity-sub">EXPLORATION &amp; EVERYDAY GUIDES</span></span>
-      </a>
-      <nav aria-label="Loftia">${nav}</nav>
-      <details>
-        <summary>Menu</summary>
-        <div>${nav}</div>
-      </details>
-    </div>
-  </header>
+  ${renderHeader('')}
   <main id="main">
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">UPDATED ${escape(catalog.updatedLabel.toUpperCase())} · ${escape(catalog.patch.toUpperCase())}</p>
+        <p class="eyebrow">UPDATED ${esc(catalog.updatedLabel.toUpperCase())} · ${esc(catalog.patch.toUpperCase())}</p>
         <h1>Loftia Guides &amp; Wiki</h1>
-        <p class="hero-description">Direct answers for Loftia’s solarpunk MMO—from all ${fishCount} aquatic catches and ${matCount} crafting materials to top Dew recipes, tool upgrades, and every main story unlock.</p>
-        <p class="status"><span aria-hidden="true"></span> Early Access · PC, Mac &amp; Steam Deck · ${escape(catalog.priceUsd)} USD · Online MMO</p>
+        <p class="hero-description">Direct answers for Loftia’s solarpunk sky-island MMO—covering all ${fishCount} aquatic catches, ${matCount} materials, top Dew recipes, tool upgrades, pets, and every main quest unlock.</p>
+        <p class="status"><span aria-hidden="true"></span> Early Access · PC, Mac &amp; Steam Deck · ${esc(catalog.priceUsd)} USD · Online MMO</p>
         <div class="hero-actions">
           <a class="button" href="/loftia/fishing/">All ${fishCount} fish locations <span aria-hidden="true">→</span></a>
           <a class="text-action" href="/loftia/beginner-guide/">New player &amp; quest order →</a>
@@ -135,44 +168,55 @@ export function renderHome({headScripts, adUnits}) {
       <div class="hero-visual">
         <img src="/assets/loftia/world.jpg" alt="Loftia players gathered beside waterfalls in a green Hanging Gardens valley" width="1920" height="1080" fetchpriority="high">
         <div class="visual-caption">
-          <span>NEXT MILESTONE: DEC 17 MAINTENANCE</span>
+          <span>DEC 17 MAINTENANCE · 16:00 UTC</span>
           <strong>Frosted Skies winter update incoming.</strong>
         </div>
       </div>
     </section>
 
     <div class="jump-bar">
-      <span>Quick jump:</span>
+      <span>Quick jump</span>
       <a href="/loftia/fishing/"><img class="lf-icon-sm" src="/assets/loftia/icons/european-mudminnow.webp" alt="" width="24" height="24">Fishing (${fishCount})</a>
       <a href="/loftia/materials/"><img class="lf-icon-sm" src="/assets/loftia/icons/carbon-fiber.webp" alt="" width="24" height="24">Materials (${matCount})</a>
-      <a href="/loftia/money-making/"><img class="lf-icon-sm" src="/assets/loftia/icons/radish-kimchi.webp" alt="" width="24" height="24">Best Dew food</a>
+      <a href="/loftia/money-making/"><img class="lf-icon-sm" src="/assets/loftia/icons/radish-kimchi.webp" alt="" width="24" height="24">Dew &amp; Food</a>
       <a href="/loftia/rail-boots/"><img class="lf-icon-sm" src="/assets/loftia/icons/rail-boots.webp" alt="" width="24" height="24">Rail Boots</a>
       <a href="/loftia/tools-upgrades/"><img class="lf-icon-sm" src="/assets/loftia/icons/hammer-lv-2.webp" alt="" width="24" height="24">Tools</a>
       <a href="/loftia/pets/"><img class="lf-icon-sm" src="/assets/loftia/icons/carrot.webp" alt="" width="24" height="24">Pets (${activePetCount})</a>
     </div>
 
-    <section class="lf-snapshot-wrap" aria-labelledby="snap-title">
-      <h2 id="snap-title" style="font-size:24px;margin:22px 0 12px">Early Access at a glance</h2>
-      <div class="lf-snapshot">
-        <div class="lf-snap-card">
+    <section class="lf-glance-wrap" aria-labelledby="snap-title">
+      <div class="lf-glance-head">
+        <h2 id="snap-title">Early Access at a glance</h2>
+        <span class="lf-glance-meta">${fishCount} fish · ${matCount} materials · ${cropCount} crops · ${questCount} quests</span>
+      </div>
+      <div class="lf-glance-cards">
+        <div class="lf-glance-card is-leaf">
           <p class="eyebrow">TOP DEW EARNERS</p>
           <h3>Radish Kimchi &amp; Gyoza (+45 Dew)</h3>
           <p>Compare all ${cropCount} crops by Dew/hour (Blue Cap Mushroom tops at 66 Dew/hr) and ${dishCount} cooked dishes.</p>
           <a href="/loftia/money-making/">Open money-making tables →</a>
         </div>
-        <div class="lf-snap-card">
+        <div class="lf-glance-card">
           <p class="eyebrow">PROGRESSION &amp; PERMITS</p>
           <h3>${questCount} Main Quests &amp; ${permitCount} Permits</h3>
           <p>Progression tab locked? Speak to Amani in Loftia City, then check exact Dew and Bloom costs for island slots.</p>
           <a href="/loftia/beginner-guide/">Open quest &amp; permit guide →</a>
         </div>
-        <div class="lf-snap-card">
+        <div class="lf-glance-card is-sun">
           <p class="eyebrow">WINTER UPDATE NOTICE</p>
           <h3>Frosted Skies (Dec 17, 16:00 UTC)</h3>
           <p>Maintenance runs up to 1 hour. Official teaser lists a new World Project, island, Photo Mode, Trading, and Pet Penguin.</p>
           <a href="/loftia/platforms/#roadmap">See patch &amp; roadmap status →</a>
         </div>
       </div>
+    </section>
+
+    <section class="lf-updates-strip" aria-labelledby="updates-title">
+      <div class="lf-updates-head">
+        <h2 id="updates-title">Latest guide updates</h2>
+        <span>${esc(catalog.patch)}</span>
+      </div>
+      <div class="lf-updates-list">${updatesHtml}</div>
     </section>
 
     ${sections}
@@ -189,9 +233,9 @@ export function renderHome({headScripts, adUnits}) {
       <div>
         <p class="eyebrow">OFFICIAL EARLY ACCESS FACTS</p>
         <h2 id="notes-title">Platforms &amp; online essentials</h2>
-        <p>Loftia launched into Early Access on ${escape(catalog.launchDate)} for Windows PC and macOS via Steam and the Epic Games Store at ${escape(catalog.priceUsd)} USD, with full controller and Steam Deck support.</p>
+        <p>Loftia launched into Early Access on ${esc(catalog.launchDate)} for Windows PC and macOS via Steam and the Epic Games Store at ${esc(catalog.priceUsd)} USD, with full controller and Steam Deck support.</p>
         <p>An internet connection is required even when playing solo. Nintendo Switch is planned for 2027 (Nintendo Switch Online required); Switch 2, PS5, Xbox, and mobile have no announced dates.</p>
-        <p class="small">Verified ${escape(catalog.updatedLabel)} against official Steam and Qloud Games listings.</p>
+        <p class="small">Verified ${esc(catalog.updatedLabel)} against official Steam and Qloud Games listings.</p>
       </div>
       <aside>
         <h3>Official links</h3>
@@ -200,18 +244,7 @@ export function renderHome({headScripts, adUnits}) {
       </aside>
     </section>
   </main>
-  <footer class="site-footer">
-    <div>
-      <a class="footer-brand" href="/loftia/">Loftia Guides</a>
-      <p>Independent fan guides hosted on Heartopia.Life. Not affiliated with Qloud Games.</p>
-      <div class="footer-links">
-        <a href="/loftia/about/">About</a>
-        <a href="/loftia/contact/">Contact</a>
-        <a href="/privacy/#loftia">Privacy</a>
-        <a href="/#more-games">More games</a>
-      </div>
-    </div>
-  </footer>
+  ${renderFooter(catalog)}
   ${adUnits}
 </body>
 </html>`;
