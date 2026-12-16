@@ -58,6 +58,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
+      - name: Install Python build dependencies
+        run: python -m pip install --disable-pip-version-check pillow
       - name: Run site_watch unit tests
         run: python -m unittest -v tests/test_site_watch.py
       - name: Rebuild Petit Planet pages deterministically
