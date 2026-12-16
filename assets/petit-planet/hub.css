@@ -1,0 +1,324 @@
+/* Petit Planet Hub Homepage layout (08 F9) - extends theme.css */
+body.petit-home main {
+  max-width: 1180px;
+  padding-top: 24px;
+}
+
+/* First viewport: Identity + Status + Actions + Key Art */
+.hub-hero {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 30px;
+  align-items: center;
+  padding: 10px 0 22px;
+}
+.hub-eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7c5c20;
+  margin: 0 0 10px;
+}
+.hub-hero h1 {
+  font-size: clamp(34px, 4.4vw, 52px);
+  margin: 0 0 12px;
+}
+.hub-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 0 0 14px;
+}
+.hub-pill {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #ece9db;
+  color: #25395e;
+  border: 1px solid #d9d5c5;
+}
+.hub-pill.live {
+  background: #e3f0e5;
+  color: #1f5c31;
+  border-color: #c2dec7;
+}
+.hub-intro {
+  font-size: 16.5px;
+  color: #3a475d;
+  max-width: 52ch;
+  margin: 0 0 18px;
+}
+.hub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #293d69;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+.btn-primary:hover { background: #1d2d52; color: #fff; }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #fffdf7;
+  color: #293d69;
+  border: 1px solid #c9c4b2;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+.btn-secondary:hover { background: #f2efe2; color: #22355c; }
+.hub-art {
+  margin: 0;
+  background: #fff;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid #e1ddd0;
+  box-shadow: 0 8px 24px rgba(35, 51, 78, 0.08);
+}
+.hub-art img {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 0;
+}
+
+/* 8 Task Entry Cards (F9) */
+.hub-section {
+  padding: 26px 0 12px;
+}
+.hub-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.hub-section-head h2 { margin: 0; }
+.hub-section-head p { margin: 0; color: #5b6472; font-size: 14.5px; }
+
+.task-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.task-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: #fffdf7;
+  border: 1px solid #dfdacc;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #22355c;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.task-card:hover {
+  border-color: #9e6718;
+  transform: translateY(-2px);
+}
+.task-card-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 158px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid #e7e3d6;
+  background: #1d293e;
+}
+.task-card-body {
+  padding: 14px 15px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.task-card-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #8f5c11;
+  margin-bottom: 5px;
+}
+.task-card h3 {
+  margin: 0 0 6px;
+  font-size: 16.5px;
+  line-height: 1.28;
+  color: #22355c;
+}
+.task-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #555f70;
+}
+
+/* Live Data Preview Block (Codes + Season of Snowfall) */
+.preview-band {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+  margin: 26px 0 12px;
+}
+.preview-panel {
+  background: #fffdf7;
+  border: 1px solid #dfdacc;
+  border-radius: 16px;
+  padding: 20px 22px;
+}
+.preview-panel.accent {
+  background: #eef2e7;
+  border-color: #cfd8c2;
+}
+.preview-panel h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+.preview-codes {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 16px;
+}
+.preview-codes li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid #e7e4d9;
+  font-size: 14px;
+}
+.preview-codes li:last-child { border-bottom: 0; }
+.neighbor-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+.neighbor-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fffdf8;
+  border: 1px solid #d5dccc;
+  border-radius: 999px;
+  padding: 4px 12px 4px 4px;
+  text-decoration: none;
+  color: #22355c;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.neighbor-mini img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Directory groups */
+.dir-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+.dir-card {
+  background: #fffdf7;
+  border: 1px solid #dfdacc;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.dir-card h3 { margin: 0 0 8px; font-size: 18px; }
+.dir-card p { font-size: 14px; color: #5b6472; margin-bottom: 12px; }
+.dir-card ul { list-style: none; padding: 0; margin: 0; }
+.dir-card li { padding: 6px 0; border-top: 1px solid #ece9dd; font-size: 14.5px; }
+.dir-card li:first-child { border-top: 0; }
+
+/* Updates + Beta Note */
+.updates-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.updates-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e3dfd2;
+  font-size: 14.5px;
+}
+.updates-date {
+  font-weight: 700;
+  color: #7c5c20;
+  min-width: 96px;
+}
+
+@media (max-width: 1020px) {
+  .task-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .preview-band, .dir-grid { grid-template-columns: 1fr; }
+}
+.hub-quick-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.hub-quick-strip a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fffdf7;
+  border: 1px solid #d5d0be;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #25395e;
+}
+.hub-quick-strip a:hover { border-color: #9e6718; background: #f3efe1; }
+@media (max-width: 760px) {
+  body.petit-home main { padding-top: 12px; }
+  .hub-hero { grid-template-columns: 1fr; gap: 10px; padding: 0 0 6px; }
+  .hub-eyebrow { margin-bottom: 6px; font-size: 10.5px; }
+  .hub-hero h1 { font-size: 28px; margin-bottom: 6px; }
+  .hub-status-row { gap: 6px; margin-bottom: 8px; }
+  .hub-pill { font-size: 11.5px; padding: 3px 9px; }
+  .hub-intro { font-size: 13.5px; line-height: 1.48; margin-bottom: 10px; }
+  .hub-actions { gap: 8px; }
+  .btn-primary, .btn-secondary { min-height: 40px; padding: 8px 14px; font-size: 13px; }
+  .hub-quick-strip { gap: 6px; margin-top: 8px; }
+  .hub-quick-strip a { min-height: 32px; padding: 4px 10px; font-size: 12px; }
+  .hub-art { padding: 4px; }
+  .hub-art img { max-height: 135px; }
+  .hub-section { padding: 10px 0 8px; }
+  .hub-section-head { margin-bottom: 10px; }
+  .task-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .task-card-thumb { max-height: 104px; }
+  .task-card-body { padding: 10px 11px 12px; }
+  .task-card h3 { font-size: 14.5px; }
+  .task-card p { font-size: 12.5px; }
+}

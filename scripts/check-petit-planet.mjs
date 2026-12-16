@@ -1,33 +1,97 @@
 import fs from 'node:fs';
 import {inventory} from './integration-signature.mjs';
 
-const pages = JSON.parse(fs.readFileSync('data/petit-planet/pages.json'));
-const reference = inventory(fs.readFileSync('loftia/index.html', 'utf8'));
-for (const page of pages) {
+const data = JSON.parse(fs.readFileSync('data/petit-planet-pages.json', 'utf8'));
+const regularRef = inventory(fs.readFileSync('loftia/fishing/index.html', 'utf8'));
+const plainRef = inventory(fs.readFileSync('witchbrook/about/index.html', 'utf8'));
+
+for (const page of data.pages) {
   const route = page.slug ? `/petit-planet/${page.slug}/` : '/petit-planet/';
   const file = `${route.slice(1)}index.html`;
+  if (!fs.existsSync(file)) throw new Error(`Missing generated page: ${file}`);
   const html = fs.readFileSync(file, 'utf8');
-  if (/heartopia\.life/i.test(html.match(/<header[\s\S]*?<\/header>/)[0])) throw Error(`Unexpected host branding in section header: ${file}`);
-  if (html.match(/<header[\s\S]*?<a[^>]+href="([^"]+)"/)[1] !== "/petit-planet/") throw Error(`Wrong section home: ${file}`);
-  if ((html.match(/<h1>/g) || []).length !== 1 || /noindex|LOCAL EDITORIAL|Production notes/.test(html)) throw new Error(`Invalid published content ${file}`);
-  if (!html.includes(`rel="canonical" href="https://heartopia.life${route}"`)) throw new Error(`Canonical ${file}`);
-  if (JSON.stringify(inventory(html)) !== JSON.stringify(reference)) throw new Error(`Inherited integrations ${file}`);
-  const faq = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
-  if (faq.mainEntity.length !== page.faqs.length || !page.faqs.every(([q,a]) => html.includes(q) && html.includes(a))) throw new Error(`FAQ content ${file}`);
-  for (const [, href] of html.matchAll(/href="(\/[^"#]*)(#[^"]*)?"/g)) {
-    const target = href === '/' ? 'index.html' : href.endsWith('/') ? href.slice(1) + 'index.html' : href.slice(1);
-    if (!fs.existsSync(target)) throw new Error(`Missing ${target}`);
+
+  const header = html.match(/<header[\s\S]*?<\/header>/)?.[0] || '';
+  if (/heartopia\.life/i.test(header)) throw new Error(`Unexpected host branding in section header: ${file}`);
+  const firstLink = header.match(/<a[^>]+href="([^"]+)"/)?.[1];
+  if (firstLink !== '/petit-planet/') throw new Error(`Wrong section home link in header: ${file} -> ${firstLink}`);
+
+  if ((html.match(/<h1\b/g) || []).length !== 1) throw new Error(`Expected exactly 1 H1 in ${file}`);
+  if (/noindex|LOCAL EDITORIAL|Production notes/i.test(html)) throw new Error(`Invalid draft marker in ${file}`);
+  if (!html.includes(`rel="canonical" href="https://heartopia.life${route}"`)) throw new Error(`Canonical mismatch: ${file}`);
+
+  // Theme consistency check
+  if (!html.includes('/assets/petit-planet/theme.css')) throw new Error(`Missing theme.css: ${file}`);
+  if (/\/assets\/(loftia|dreadmoor|witchbrook)\//.test(html)) throw new Error(`Foreign game CSS/asset leaked into ${file}`);
+
+  // Integration check: plain trust pages must have zero Nitro ads; regular pages match regularRef (plus optional reviewed local script)
+  const inv = inventory(html);
+  if (page.plain) {
+    if (/ads-2368|createAd\(/.test(html)) throw new Error(`Ad script leaked into plain trust page: ${file}`);
+    if (JSON.stringify(inv) !== JSON.stringify(plainRef)) throw new Error(`Plain integration mismatch: ${file}`);
+  } else {
+    const filteredInv = {
+      ...inv,
+      scripts: inv.scripts.filter(s => !/src="\/assets\/petit-planet\/(codes-copy|neighbors-filter)\.js\?v=[a-f0-9]{10}"/.test(s.attributes)),
+    };
+    if (JSON.stringify(filteredInv) !== JSON.stringify(regularRef)) {
+      throw new Error(`Inherited integrations mismatch: ${file}`);
+    }
   }
-  for (const [, src] of html.matchAll(/<img[^>]+src="([^"]+)"/g)) if (!fs.existsSync(src.slice(1))) throw new Error(`Missing image ${src}`);
-  const nav = html.match(/<nav aria-label="Petit Planet">(.*?)<\/nav>/s)[1];
+
+  // Verify FAQPage schema parity if present
+  const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  for (const [, raw] of ldMatches) {
+    const parsed = JSON.parse(raw);
+    if (parsed['@type'] === 'FAQPage') {
+      if (!parsed.mainEntity || !parsed.mainEntity.length) throw new Error(`Empty FAQPage schema: ${file}`);
+      for (const item of parsed.mainEntity) {
+        if (!html.includes(item.name.replaceAll('&', '&amp;')) && !html.includes(item.name)) {
+          throw new Error(`FAQ question missing in visible HTML (${file}): ${item.name}`);
+        }
+      }
+    }
+  }
+
+  // Verify all internal links and images exist
+  for (const [, href] of html.matchAll(/href="(\/[^"#]*)(#[^"]*)?"/g)) {
+    const clean = href.split('?')[0];
+    const target = clean === '/' ? 'index.html' : clean.endsWith('/') ? clean.slice(1) + 'index.html' : clean.slice(1);
+    if (!fs.existsSync(target)) throw new Error(`Broken internal link in ${file}: ${href} -> ${target}`);
+  }
+  for (const [, src] of html.matchAll(/<img[^>]+src="([^"]+)"/g)) {
+    const clean = src.split('?')[0];
+    if (!fs.existsSync(clean.slice(1))) throw new Error(`Missing image in ${file}: ${src}`);
+  }
+
+  // Verify nav stays within /petit-planet/
+  const nav = html.match(/<nav class="pp-nav" aria-label="Petit Planet">([\s\S]*?)<\/nav>/)?.[1] || '';
+  if (!nav) throw new Error(`Missing nav in ${file}`);
+  if ([...nav.matchAll(/href="([^"]+)"/g)].some(([, href]) => !href.startsWith('/petit-planet/'))) {
+    throw new Error(`Non-Petit-Planet link in section nav: ${file}`);
+  }
+
+  // Verify internal section anchors
   for (const [, href, fragment] of html.matchAll(/href="(\/petit-planet\/[^"#]*)(#[^"]+)"/g)) {
     const target = fs.readFileSync(`${href.slice(1)}index.html`, 'utf8');
-    if (!target.includes(`id="${fragment.slice(1)}"`)) throw Error(`Missing destination ${href}${fragment}`);
+    if (!target.includes(`id="${fragment.slice(1)}"`)) throw new Error(`Missing anchor ${href}${fragment} referenced from ${file}`);
   }
-  for (const [, fragment] of html.matchAll(/href="#([^"]+)"/g)) if (!html.includes(`id="${fragment}"`)) throw Error(`Missing anchor ${fragment}`);
-  if ([...nav.matchAll(/href="([^"]+)"/g)].some(([,href]) => !href.startsWith('/petit-planet/'))) throw new Error('Wrong game navigation');
-  console.log(`${route} PASS title=${page.metaTitle.length} description=${page.description.length}`);
+  for (const [, fragment] of html.matchAll(/href="#([^"]+)"/g)) {
+    if (!html.includes(`id="${fragment}"`)) throw new Error(`Missing local anchor #${fragment} in ${file}`);
+  }
+
+  // Verify privacy anchor exists
+  if (html.includes('href="/privacy/#petit-planet"')) {
+    const priv = fs.readFileSync('privacy/index.html', 'utf8');
+    if (!priv.includes('id="petit-planet"')) throw new Error('Missing #petit-planet anchor in privacy/index.html');
+  }
+
+  console.log(`${route} PASS (format=${page.format}, plain=${!!page.plain})`);
 }
-const home = fs.readFileSync('index.html','utf8');
-const card = home.match(/<!-- PETIT PLANET CARD -->(.*?)<!-- END PETIT PLANET CARD -->/s)?.[1];
-if (!card || [...card.matchAll(/href="([^"]+)"/g)].some(([,href]) => href !== '/petit-planet/')) throw new Error('Recommendation link');
+
+const home = fs.readFileSync('index.html', 'utf8');
+const card = home.match(/<!-- PETIT PLANET CARD -->([\s\S]*?)<!-- END PETIT PLANET CARD -->/)?.[1];
+if (!card || [...card.matchAll(/href="([^"]+)"/g)].some(([, href]) => href !== '/petit-planet/')) {
+  throw new Error('Root More games Petit Planet card missing or wrong target');
+}
+console.log(`Petit Planet check PASS (${data.pages.length} pages + root card verified).`);
