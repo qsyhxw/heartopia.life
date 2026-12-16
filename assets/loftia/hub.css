@@ -150,11 +150,12 @@
 
 .visual-caption span {
   display: inline-block;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 1.3px;
-  background: rgba(199, 105, 50, 0.92);
-  padding: 3px 9px;
+  letter-spacing: 1px;
+  background: #9f4414;
+  color: #ffffff;
+  padding: 4px 10px;
   border-radius: 999px;
 }
 
@@ -629,8 +630,9 @@
   }
   .eyebrow {
     margin-bottom: 4px;
-    font-size: 10px;
-    letter-spacing: 1.1px;
+    font-size: 9.5px;
+    letter-spacing: 0.55px;
+    line-height: 1.35;
   }
   .loftia-hub h1 {
     font-size: 27px;
@@ -679,8 +681,10 @@
     margin-top: 4px;
   }
   .jump-bar {
-    gap: 6px;
-    padding: 8px 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    padding: 8px;
     margin-bottom: 12px;
     font-size: 12.5px;
   }
@@ -688,9 +692,11 @@
     display: none;
   }
   .jump-bar a {
-    min-height: 36px;
+    min-height: 38px;
     padding: 4px 10px 4px 7px;
     font-size: 12.5px;
+    width: 100%;
+    justify-content: flex-start;
   }
   .lf-glance-head {
     flex-direction: column;

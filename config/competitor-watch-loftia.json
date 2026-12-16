@@ -2,15 +2,17 @@
   "site": "heartopia.life/loftia",
   "label": "competitor-watch",
   "own_sitemap": "https://heartopia.life/sitemap.xml",
+  "own_url_prefix": "/loftia/",
   "max_urls_per_site": 4000,
   "bulk_lastmod_ratio": 0.25,
   "bulk_lastmod_min_count": 50,
   "allow_partial_failure": true,
+  "notify_partial_failures": true,
   "competitors": [
     {
       "name": "loftiacodex.com",
       "sitemap": "https://loftiacodex.com/sitemap-index.xml",
-      "include": "^https?://loftiacodex\\.com/(quests|spots|npcs|bins|skills|shops|economy|research|efforts|map|fishing|permits|chests|community-farm|fragments)"
+      "include": "^https?://loftiacodex\\.com/(quests|spots|npcs|bins|skills|shops|economy|research|efforts|map|fishing|permits|chests|community-farm|fragments|pets|recipes|crops|tools|guides|materials)(?:/|$)"
     },
     {
       "name": "loftia.th.gl",

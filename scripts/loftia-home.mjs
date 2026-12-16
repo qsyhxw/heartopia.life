@@ -4,7 +4,14 @@ export const manifest = JSON.parse(fs.readFileSync('data/loftia-pages.json', 'ut
 export const groups = manifest.hub_groups;
 
 const manifestBySlug = new Map(manifest.pages.map(p => [p.slug, p]));
-const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+export const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+export const safeJsonLd = obj => JSON.stringify(obj).replaceAll('<', '\\u003c').replaceAll('>', '\\u003e').replaceAll('&', '\\u0026');
+export const assertSafeSlug = (value, label) => {
+  if (!/^[a-z0-9-]+$/.test(String(value))) {
+    throw new Error(`Invalid ${label}: ${value}`);
+  }
+  return String(value);
+};
 
 export function renderHeader(activeSlug = '') {
   const navLinks = manifest.nav.map(item => {
@@ -35,17 +42,20 @@ export function renderFooter(catalog) {
 
   const colHtml = f.columns.map(col => {
     const items = col.slugs.map(slug => {
+      assertSafeSlug(slug, 'footer column slug');
       const entry = manifestBySlug.get(slug);
       if (!entry) throw new Error(`Unknown footer column slug in data/loftia-pages.json: ${slug}`);
-      return `<li><a href="/loftia/${esc(slug)}/">${esc(entry.shortTitle || entry.title)}</a></li>`;
+      return `<li><a href="/loftia/${slug}/">${esc(entry.shortTitle || entry.title)}</a></li>`;
     }).join('');
     return `<div class="lf-footer-col"><h3>${esc(col.title)}</h3><ul>${items}</ul></div>`;
   }).join('');
 
-  const recentItems = f.recent_slugs.map(slug => {
-    const entry = manifestBySlug.get(slug);
-    if (!entry) throw new Error(`Unknown footer recent slug in data/loftia-pages.json: ${slug}`);
-    return `<li><a href="/loftia/${esc(slug)}/">${esc(entry.shortTitle || entry.title)}</a></li>`;
+  // Unified single source of truth shared with hub Latest Updates strip (L-01)
+  const recentItems = manifest.latest_updates.map(u => {
+    assertSafeSlug(u.slug, 'latest_updates slug');
+    const entry = manifestBySlug.get(u.slug);
+    if (!entry) throw new Error(`Unknown latest_updates slug in data/loftia-pages.json: ${u.slug}`);
+    return `<li><a href="/loftia/${u.slug}/">${esc(entry.shortTitle || u.title)}</a></li>`;
   }).join('');
 
   const officialItems = f.official_links.map(link =>
@@ -91,19 +101,32 @@ export function renderHome({headScripts, adUnits}) {
   const permitCount = catalog.permits.length;
   const activePetCount = catalog.pets.filter(p => p.cat !== 'upcoming').length;
 
-  const updatesHtml = manifest.latest_updates.map(u => `
-    <a class="lf-update-item" href="/loftia/${esc(u.slug)}/">
-      <span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/${esc(u.icon)}.webp" alt="" width="24" height="24" loading="lazy"></span>
+  // Compute economy highlights dynamically from catalog.json (M-02)
+  const topCrop = [...catalog.crops].sort((a, b) => b.dewPerHour - a.dewPerHour)[0];
+  const topRecipes = [...catalog.recipes].sort((a, b) => b.netProfit - a.netProfit);
+  const topBonus = topRecipes[0].netProfit;
+  const topDishHeading = `${topRecipes[0].name} & Gyoza (+${topBonus} Dew)`;
+  const milestone = catalog.upcomingMilestone;
+
+  const updatesHtml = manifest.latest_updates.map(u => {
+    assertSafeSlug(u.slug, 'latest_updates slug');
+    assertSafeSlug(u.icon, 'latest_updates icon');
+    return `
+    <a class="lf-update-item" href="/loftia/${u.slug}/">
+      <span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/${u.icon}.webp" alt="" width="24" height="24" loading="lazy"></span>
       <div>
         <time datetime="${esc(u.date)}">${esc(u.date)}</time>
         <strong>${esc(u.title)}</strong>
         <span>${esc(u.note)}</span>
       </div>
     </a>
-  `).join('');
+  `;
+  }).join('');
 
-  const sections = groups.map((g, i) => `
-    <section id="${esc(g.id)}" class="task-group">
+  const sections = groups.map((g, i) => {
+    assertSafeSlug(g.id, 'hub group id');
+    return `
+    <section id="${g.id}" class="task-group">
       <div class="section-heading">
         <p class="eyebrow">${esc(g.label)}</p>
         <h2>${esc(g.title)}</h2>
@@ -111,16 +134,21 @@ export function renderHome({headScripts, adUnits}) {
       </div>
       <div class="${g.image ? 'explore-layout' : ''}">
         ${g.image ? `<img class="explore-image" src="/assets/loftia/${esc(g.image)}" alt="${esc(g.alt)}" width="1920" height="1080" loading="lazy">` : ''}
-        <div class="task-grid ${esc(g.id)}">
-          ${g.cards.map(card => `<a class="task-card" href="/loftia/${esc(card.slug)}/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/${esc(card.icon)}.webp" alt="" width="24" height="24" loading="lazy"></span><h3>${esc(card.title)}<span aria-hidden="true">↗</span></h3></div><p>${esc(card.summary)}</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a>`).join('')}
+        <div class="task-grid ${g.id}">
+          ${g.cards.map(card => {
+            assertSafeSlug(card.slug, 'card slug');
+            assertSafeSlug(card.icon, 'card icon');
+            return `<a class="task-card" href="/loftia/${card.slug}/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/${card.icon}.webp" alt="" width="24" height="24" loading="lazy"></span><h3>${esc(card.title)}<span aria-hidden="true">↗</span></h3></div><p>${esc(card.summary)}</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a>`;
+          }).join('')}
         </div>
       </div>
     </section>
     <div id="heartopia_in_content${i ? '_' + (i + 1) : ''}" class="heartopia-ad-slot"></div>
-  `).join('');
+  `;
+  }).join('');
 
   const faqHtml = catalog.homeFaq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
-  const faqSchema = JSON.stringify({
+  const faqSchema = safeJsonLd({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: catalog.homeFaq.map(([q, a]) => ({
@@ -130,7 +158,7 @@ export function renderHome({headScripts, adUnits}) {
     }))
   });
 
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -168,8 +196,8 @@ export function renderHome({headScripts, adUnits}) {
       <div class="hero-visual">
         <img src="/assets/loftia/world.jpg" alt="Loftia players gathered beside waterfalls in a green Hanging Gardens valley" width="1920" height="1080" fetchpriority="high">
         <div class="visual-caption">
-          <span>DEC 17 MAINTENANCE · 16:00 UTC</span>
-          <strong>Frosted Skies winter update incoming.</strong>
+          <span>${esc(milestone.badge)}</span>
+          <strong>${esc(milestone.headline)}</strong>
         </div>
       </div>
     </section>
@@ -192,8 +220,8 @@ export function renderHome({headScripts, adUnits}) {
       <div class="lf-glance-cards">
         <div class="lf-glance-card is-leaf">
           <p class="eyebrow">TOP DEW EARNERS</p>
-          <h3>Radish Kimchi &amp; Gyoza (+45 Dew)</h3>
-          <p>Compare all ${cropCount} crops by Dew/hour (Blue Cap Mushroom tops at 66 Dew/hr) and ${dishCount} cooked dishes.</p>
+          <h3>${esc(topDishHeading)}</h3>
+          <p>Compare all ${cropCount} crops by Dew/hour (${esc(topCrop.name)} tops at ${topCrop.dewPerHour} Dew/hr) and ${dishCount} cooked dishes.</p>
           <a href="/loftia/money-making/">Open money-making tables →</a>
         </div>
         <div class="lf-glance-card">
@@ -203,10 +231,10 @@ export function renderHome({headScripts, adUnits}) {
           <a href="/loftia/beginner-guide/">Open quest &amp; permit guide →</a>
         </div>
         <div class="lf-glance-card is-sun">
-          <p class="eyebrow">WINTER UPDATE NOTICE</p>
-          <h3>Frosted Skies (Dec 17, 16:00 UTC)</h3>
-          <p>Maintenance runs up to 1 hour. Official teaser lists a new World Project, island, Photo Mode, Trading, and Pet Penguin.</p>
-          <a href="/loftia/platforms/#roadmap">See patch &amp; roadmap status →</a>
+          <p class="eyebrow">${esc(milestone.eyebrow)}</p>
+          <h3>${esc(milestone.title)}</h3>
+          <p>${esc(milestone.summary)}</p>
+          <a href="${esc(milestone.href)}">${esc(milestone.linkText)}</a>
         </div>
       </div>
     </section>
@@ -248,4 +276,5 @@ export function renderHome({headScripts, adUnits}) {
   ${adUnits}
 </body>
 </html>`;
+  return html.replaceAll('\r\n', '\n');
 }

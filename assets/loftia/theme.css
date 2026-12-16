@@ -430,6 +430,14 @@ tbody tr:hover td {
   background: #f4f9f1;
 }
 
+tbody tr.lf-empty-row td {
+  text-align: center;
+  color: var(--lf-muted);
+  padding: 18px 12px;
+  font-style: italic;
+  background: var(--lf-surface);
+}
+
 th {
   background: linear-gradient(180deg, var(--lf-sky-soft) 0%, var(--lf-leaf-soft) 100%);
   font-weight: 700;

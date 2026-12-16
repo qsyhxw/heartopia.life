@@ -239,6 +239,112 @@ class SiteWatchTests(unittest.TestCase):
             with self.assertRaises(site_watch.WatchError):
                 site_watch.snapshot(src)
 
+    def test_steam_news_detects_in_place_revision_and_upgrades_legacy_baseline(self):
+        src = {
+            "id": "loftia-steam-news",
+            "name": "Loftia Steam News",
+            "type": "steam_news",
+            "appid": 2320980,
+            "count": 10,
+            "affected": ["/loftia/"],
+        }
+        payload_v1 = {
+            "appnews": {
+                "newsitems": [
+                    {"appid": 2320980, "gid": "1851729137131814", "title": "Frosted Skies Maintenance", "url": "https://steam/1", "date": 1797379200, "contents": "Starts at 16:00 UTC."},
+                    {"appid": 2320980, "gid": "1851095567582842", "title": "Patch #5 Notes", "url": "https://steam/2", "date": 1796515200, "contents": "Old notes."},
+                ]
+            }
+        }
+        cfg = {"site": "heartopia.life", "label": "auto-sentinel", "sources": [src]}
+        # Legacy single-GID baseline should upgrade quietly when head GID unchanged
+        legacy_prev = {"fp": "1851729137131814", "summary": {"ids": ["1851729137131814", "1851095567582842"]}, "at": "2026-12-16T08:00Z"}
+        issues_upgrade = FakeIssues({"sentinel:loftia-steam-news": (legacy_prev, "https://example.invalid/issues/12")})
+        with mock.patch.object(site_watch, "http_get", return_value=json.dumps(payload_v1).encode("utf-8")):
+            failures = site_watch.run_sentinel(cfg, issues_upgrade)
+        self.assertEqual(failures, [])
+        self.assertEqual(len(issues_upgrade.created), 1)
+        self.assertTrue(issues_upgrade.created[0]["close"])
+        self.assertEqual(site_watch.NOTICES, [])
+
+        # Editing the existing announcement's contents with the same GID must trigger a [修订] change Issue
+        upgraded_state = issues_upgrade.created[0]["state"]
+        payload_v2 = json.loads(json.dumps(payload_v1))
+        payload_v2["appnews"]["newsitems"][0]["contents"] = "Delayed to 18:00 UTC + full Pet Penguin patch notes."
+        issues_rev = FakeIssues({"sentinel:loftia-steam-news": (upgraded_state, "https://example.invalid/issues/13")})
+        with mock.patch.object(site_watch, "http_get", return_value=json.dumps(payload_v2).encode("utf-8")):
+            failures_rev = site_watch.run_sentinel(cfg, issues_rev)
+        self.assertEqual(failures_rev, [])
+        self.assertEqual(len(issues_rev.created), 1)
+        self.assertFalse(issues_rev.created[0]["close"])
+        self.assertIn("[修订]", issues_rev.created[0]["body"])
+        self.assertEqual(len(site_watch.NOTICES), 1)
+
+    def test_competitors_own_url_prefix_and_majority_failure_and_filter_before_limit(self):
+        # Majority failure (2 of 3 enabled) must fail even with allow_partial_failure=True
+        cfg_3 = {
+            "site": "heartopia.life/loftia",
+            "allow_partial_failure": True,
+            "competitors": [
+                {"name": "a.com", "sitemap": "https://a.com/s.xml"},
+                {"name": "b.com", "sitemap": "https://b.com/s.xml"},
+                {"name": "c.com", "sitemap": "https://c.com/s.xml"},
+            ],
+        }
+        self.assertFalse(site_watch.should_fail_run(cfg_3, "competitors", ["a.com: timeout"]))
+        self.assertTrue(site_watch.should_fail_run(cfg_3, "competitors", ["a.com: timeout", "b.com: timeout"]))
+
+        # Filter before limit: 5 irrelevant URLs precede 2 matching URLs, limit=2 must still collect both matching URLs
+        xml_body = (
+            '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            + "".join(f"<url><loc>https://comp.test/ja/page-{i}</loc></url>" for i in range(5))
+            + "<url><loc>https://comp.test/guides/fishing</loc></url>"
+            + "<url><loc>https://comp.test/guides/cooking</loc></url>"
+            + "</urlset>"
+        ).encode("utf-8")
+        stats = {"raw": 0, "matched": 0, "truncated": False}
+        with mock.patch.object(site_watch, "http_get", return_value=xml_body):
+            found = site_watch.sitemap_urls(
+                "https://comp.test/sitemap.xml", 2,
+                include_re=site_watch.re.compile(r"^https://comp\.test/guides/"),
+                stats=stats,
+            )
+        self.assertEqual(len(found), 2)
+        self.assertEqual(stats["raw"], 7)
+
+        # own_url_prefix='/loftia/' must NOT match Heartopia /hobbies/fishing/ or /database/pets/
+        own_map = {
+            "https://heartopia.life/hobbies/fishing/": "2026-12-01",
+            "https://heartopia.life/database/pets/": "2026-12-01",
+            "https://heartopia.life/loftia/fishing/": "2026-12-16",
+        }
+        old_comp = {"https://comp.test/guides/fishing": "2026-12-01"}
+        new_comp = {
+            "https://comp.test/guides/fishing": "2026-12-01",
+            "https://comp.test/guides/pets": "2026-12-16",
+        }
+        prev_state = {"n": 1, "packed": site_watch.pack(old_comp), "at": "2026-12-01T00:00Z"}
+        issues = FakeIssues({"competitor:comp.test": (prev_state, "https://example.invalid/issues/1")})
+        cfg = {
+            "site": "heartopia.life/loftia",
+            "label": "competitor-watch",
+            "own_sitemap": "https://heartopia.life/sitemap.xml",
+            "own_url_prefix": "/loftia/",
+            "competitors": [{"name": "comp.test", "sitemap": "https://comp.test/sitemap.xml"}],
+        }
+
+        def fake_sitemap(u, limit, **kwargs):
+            return own_map if "heartopia.life" in u else new_comp
+
+        with mock.patch.object(site_watch, "allowed", return_value=True), \
+             mock.patch.object(site_watch, "sitemap_urls", side_effect=fake_sitemap):
+            failures = site_watch.run_competitors(cfg, issues)
+        self.assertEqual(failures, [])
+        self.assertEqual(len(issues.created), 1)
+        body = issues.created[0]["body"]
+        self.assertNotIn("/database/pets/", body)
+        self.assertIn("**未找到相近URL**", body)
+
 
 if __name__ == "__main__":
     unittest.main()

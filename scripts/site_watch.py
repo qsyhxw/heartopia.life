@@ -172,15 +172,30 @@ def snapshot(src):
     t = src["type"]
     if t == "steam_news":
         url = ("https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid="
-               f"{int(src['appid'])}&count={int(src.get('count', 10))}&maxlength=300"
+               f"{int(src['appid'])}&count={int(src.get('count', 10))}&maxlength=0"
                f"&feeds={src.get('feeds', 'steam_community_announcements')}")
         items = json.loads(http_get(url))["appnews"]["newsitems"]
         items = [i for i in items if int(i.get("appid", src["appid"])) == int(src["appid"])]
         if not items:
             raise WatchError("steam_news returned no items")
-        rows = [{"id": str(i["gid"]), "title": i["title"], "url": i["url"],
-                 "date": time.strftime("%Y-%m-%d", time.gmtime(i["date"]))} for i in items]
-        return keep_matching(src, rows)
+        rows = []
+        for i in items:
+            gid = str(i["gid"])
+            title = str(i.get("title") or "").strip()
+            date_str = time.strftime("%Y-%m-%d", time.gmtime(i["date"]))
+            norm_body = re.sub(r"\s+", " ", str(i.get("contents") or "")).strip()
+            rev = hashlib.sha256(f"{title}\n{date_str}\n{norm_body}".encode("utf-8")).hexdigest()[:12]
+            rows.append({"id": gid, "title": title, "url": i["url"], "date": date_str, "rev": rev})
+        fp_head, summary, kept = keep_matching(src, rows)
+        if not kept:
+            return fp_head, summary, kept
+        top = kept[: int(src.get("rev_window", 5))]
+        revs = {r["id"]: r["rev"] for r in top}
+        rev_fp = hashlib.sha256(
+            json.dumps([[r["id"], r["rev"]] for r in top], separators=(",", ":")).encode("utf-8")
+        ).hexdigest()[:12]
+        summary["revs"] = revs
+        return f"{fp_head}:{rev_fp}", summary, kept
     if t == "json":
         data = json.loads(http_get(src["url"]))
         vals = {f: get_path(data, f) for f in src["fields"]}
@@ -289,12 +304,33 @@ def run_sentinel(cfg, issues):
             if prev.get("fp") == fp:
                 print(f"{src['id']}: unchanged")
                 continue
+            # Smoothly upgrade legacy steam_news single-GID baseline without noisy false alarm
+            if (src["type"] == "steam_news" and rows
+                    and "revs" not in prev.get("summary", {})
+                    and prev.get("fp") == rows[0]["id"]):
+                url = issues.create(
+                    f"[哨兵基线升级] {src['id']} 已启用正文修订指纹",
+                    f"旧基线仅记录最新 GID（`{prev.get('fp')}`），最新公告未变，已静默升级为含正文摘要的新指纹：`{fp}`。",
+                    label, key, state, close=True,
+                )
+                print(f"{src['id']}: upgraded steam_news baseline quietly -> {url}")
+                continue
             body = [f"**来源**：{src.get('name', src['id'])}（{src['type']}）  ", f"**检测时间**：{state['at']}  ",
                     f"**上次记录**：{prev.get('at')} {prev_url or ''}", "", "### 变化"]
             if rows:
-                old = set(prev.get("summary", {}).get("ids", []))
-                new_rows = [r for r in rows if r["id"] not in old] or rows[:1]
-                body += [f"- {r.get('date', '')} [{r['title']}]({r['url']})" for r in new_rows]
+                old_ids = set(prev.get("summary", {}).get("ids", []))
+                old_revs = prev.get("summary", {}).get("revs", {})
+                new_rows = [r for r in rows if r["id"] not in old_ids]
+                rev_rows = [
+                    r for r in rows[: int(src.get("rev_window", 5))]
+                    if r["id"] in old_revs and r.get("rev") and old_revs[r["id"]] != r.get("rev")
+                ]
+                if new_rows:
+                    body += [f"- [新增] {r.get('date', '')} [{r['title']}]({r['url']})" for r in new_rows]
+                if rev_rows:
+                    body += [f"- [修订] {r.get('date', '')} [{r['title']}]({r['url']})（标题/时间/正文有变化）" for r in rev_rows]
+                if not new_rows and not rev_rows:
+                    body += [f"- {r.get('date', '')} [{r['title']}]({r['url']})" for r in rows[:1]]
             elif "values" in summary:
                 ov = prev.get("summary", {}).get("values", {})
                 body += [f"- `{k}`: `{ov.get(k)}` → `{v}`" for k, v in summary["values"].items() if ov.get(k) != v]
@@ -322,7 +358,9 @@ def run_sentinel(cfg, issues):
 
 # ---------- competitor watch ----------
 
-def sitemap_urls(url, limit, depth=0):
+def sitemap_urls(url, limit, depth=0, include_re=None, stats=None, raw_limit=25000):
+    if stats is None:
+        stats = {"raw": 0, "matched": 0, "truncated": False}
     root = ET.fromstring(http_get(url))
     tag = root.tag.split("}")[-1]
     out = {}
@@ -332,11 +370,16 @@ def sitemap_urls(url, limit, depth=0):
         if not loc:
             continue
         if tag == "sitemapindex":
-            if depth < 2:
-                out.update(sitemap_urls(loc, limit - len(out), depth + 1))
+            if depth < 2 and len(out) < limit and stats["raw"] < raw_limit:
+                sub = sitemap_urls(loc, limit - len(out), depth + 1, include_re=include_re, stats=stats, raw_limit=raw_limit)
+                out.update(sub)
         else:
-            out[loc] = mod
-        if len(out) >= limit:
+            stats["raw"] += 1
+            if include_re is None or include_re.search(loc):
+                out[loc] = mod
+                stats["matched"] += 1
+        if len(out) >= limit or stats["raw"] >= raw_limit:
+            stats["truncated"] = True
             break
     return out
 
@@ -385,6 +428,9 @@ def run_competitors(cfg, issues):
     own = {}
     if cfg.get("own_sitemap"):
         own = sitemap_urls(cfg["own_sitemap"], 20000)
+        own_prefix = cfg.get("own_url_prefix", "")
+        if own_prefix:
+            own = {u: m for u, m in own.items() if urllib.parse.urlsplit(u).path.startswith(own_prefix)}
     failures = []
     for comp in cfg["competitors"]:
         if comp.get("enabled", True) is False:
@@ -394,9 +440,17 @@ def run_competitors(cfg, issues):
         try:
             if not allowed(comp["sitemap"]):
                 raise WatchError("robots.txt disallows the sitemap; remove this competitor")
-            urls = sitemap_urls(comp["sitemap"], limit)
-            if comp.get("include"):
-                urls = {u: m for u, m in urls.items() if re.search(comp["include"], u)}
+            inc_re = re.compile(comp["include"]) if comp.get("include") else None
+            scan_stats = {"raw": 0, "matched": 0, "truncated": False}
+            try:
+                urls = sitemap_urls(comp["sitemap"], limit, include_re=inc_re, stats=scan_stats)
+            except TypeError:
+                # Backward-compatible fallback for unit test mocks with 2-arg signature
+                urls = sitemap_urls(comp["sitemap"], limit)
+                if inc_re:
+                    urls = {u: m for u, m in urls.items() if inc_re.search(u)}
+            if scan_stats.get("truncated"):
+                print(f"{comp['name']}: WARNING sitemap truncated (raw={scan_stats['raw']}, matched={len(urls)}, limit={limit})")
             if not urls:
                 raise WatchError("sitemap yielded 0 URLs after filtering")
             prev, prev_url = issues.last_state(label, key)
@@ -456,7 +510,7 @@ def should_fail_run(cfg, mode, failures):
         return False
     if mode == "competitors" and cfg.get("allow_partial_failure"):
         enabled = [c for c in cfg.get("competitors", []) if c.get("enabled", True) is not False]
-        return len(failures) >= max(1, len(enabled))
+        return len(failures) * 2 > max(1, len(enabled))
     return True
 
 
@@ -471,8 +525,9 @@ def main():
     issues = Issues(a.dry_run)
     failures = (run_sentinel if a.mode == "sentinel" else run_competitors)(cfg, issues)
     fail_run = should_fail_run(cfg, a.mode, failures)
+    notify_failures = fail_run or bool(cfg.get("notify_partial_failures"))
     try:
-        send_digest(cfg, a.mode, failures, a.dry_run, notify_failures=fail_run)
+        send_digest(cfg, a.mode, failures, a.dry_run, notify_failures=notify_failures)
     except Exception as e:  # email trouble must not hide the Issues already opened
         print(f"::warning::digest email failed: {e}", file=sys.stderr)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")

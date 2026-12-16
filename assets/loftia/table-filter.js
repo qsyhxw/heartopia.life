@@ -12,6 +12,26 @@
     var countEl = box.querySelector('[data-count]');
     var active = 'all';
 
+    if (countEl && !countEl.getAttribute('aria-live')) {
+      countEl.setAttribute('aria-live', 'polite');
+    }
+
+    var colCount = table.querySelectorAll('thead th').length || 1;
+    var emptyRow = document.createElement('tr');
+    emptyRow.className = 'lf-empty-row';
+    emptyRow.hidden = true;
+    var emptyCell = document.createElement('td');
+    emptyCell.colSpan = colCount;
+    emptyCell.textContent = 'No matching entries found. Clear the search box or switch the filter to All.';
+    emptyRow.appendChild(emptyCell);
+    tbody.appendChild(emptyRow);
+
+    function rowSearchText(row) {
+      return Array.prototype.map.call(row.cells, function (c) {
+        return (c.textContent || '').trim();
+      }).join(' ').toLowerCase();
+    }
+
     function sortRows() {
       if (!select) return;
       var mode = select.value;
@@ -26,7 +46,7 @@
         var tb = (b.cells[0] ? b.cells[0].textContent : '').trim().toLowerCase();
         return mode === 'za' ? tb.localeCompare(ta) : ta.localeCompare(tb);
       });
-      sorted.forEach(function (r) { tbody.appendChild(r); });
+      sorted.forEach(function (r) { tbody.insertBefore(r, emptyRow); });
     }
 
     function apply() {
@@ -34,13 +54,14 @@
       var shown = 0;
       rows.forEach(function (row) {
         var cat = (row.getAttribute('data-cat') || '').toLowerCase();
-        var text = (row.textContent || '').toLowerCase();
+        var text = rowSearchText(row);
         var catOk = active === 'all' || cat.split('|').indexOf(active) !== -1;
         var qOk = !q || text.indexOf(q) !== -1;
         var vis = catOk && qOk;
         row.hidden = !vis;
         if (vis) shown++;
       });
+      emptyRow.hidden = shown !== 0;
       if (countEl) countEl.textContent = shown + ' of ' + rows.length + ' entries';
     }
 
@@ -57,6 +78,7 @@
         apply();
       });
     });
+    sortRows();
     apply();
   }
 

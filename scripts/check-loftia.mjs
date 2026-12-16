@@ -3,11 +3,12 @@ import {manifest, groups} from './loftia-home.mjs';
 
 const pages = JSON.parse(fs.readFileSync('data/loftia/pages.json', 'utf8'));
 const catalog = JSON.parse(fs.readFileSync('data/loftia/catalog.json', 'utf8'));
+const mediaSources = JSON.parse(fs.readFileSync('data/loftia/media-sources.json', 'utf8'));
 const grouped = groups.flatMap(group => group.cards.map(card => card.slug));
 const guidePages = pages.filter(page => !page.plain);
 const trustPages = pages.filter(page => page.plain);
 
-// Verify data/loftia-pages.json covers hub + all inner pages 1:1
+// 1. Verify data/loftia-pages.json covers hub + all inner pages 1:1
 const manifestSlugs = manifest.pages.map(p => p.slug);
 const expectedSlugs = ['', ...pages.map(p => p.slug)];
 if (
@@ -29,17 +30,70 @@ if (groups.some(group => group.cards.some(card => !card.title?.trim() || !card.s
   throw new Error('Missing home task title, summary, or icon');
 }
 
+// 2. Verify recipe math & media-sources icon count (H-01, M-01)
+for (const r of catalog.recipes) {
+  if (!Number.isFinite(r.sellPrice) || !Number.isFinite(r.rawValue) || !Number.isFinite(r.seedCost) || !Number.isFinite(r.netProfit)) {
+    throw new Error(`Non-numeric recipe economy field in catalog.json: ${r.name}`);
+  }
+  if (r.sellPrice - r.rawValue !== r.netProfit) {
+    throw new Error(`Recipe profit math mismatch for ${r.name}: ${r.sellPrice} - ${r.rawValue} !== ${r.netProfit}`);
+  }
+}
+const actualIcons = fs.readdirSync('assets/loftia/icons').filter(f => f.endsWith('.webp')).length;
+const iconSource = mediaSources.assets.find(a => a.file === 'assets/loftia/icons/*.webp');
+if (!iconSource || iconSource.count !== actualIcons) {
+  throw new Error(`media-sources.json icon count (${iconSource?.count}) !== actual icons directory (${actualIcons})`);
+}
+
 const allEntries = [
   {slug: '', file: 'loftia/index.html', plain: false},
   ...pages.map(page => ({slug: page.slug, file: `loftia/${page.slug}/index.html`, plain: Boolean(page.plain)}))
 ];
 
 const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u;
+const seenTitles = new Set();
+const seenDescs = new Set();
+const htmlCache = new Map();
+
+function readCached(filePath) {
+  if (!htmlCache.has(filePath)) {
+    htmlCache.set(filePath, fs.readFileSync(filePath, 'utf8'));
+  }
+  return htmlCache.get(filePath);
+}
 
 for (const entry of allEntries) {
   const {file, slug, plain} = entry;
   if (!fs.existsSync(file)) throw new Error(`Missing output file: ${file}`);
-  const html = fs.readFileSync(file, 'utf8');
+  const html = readCached(file);
+
+  // Pure LF output check (M-05)
+  if (html.includes('\r')) {
+    throw new Error(`Mixed/CRLF line endings detected in ${file}`);
+  }
+
+  // Unique title, meta description & exact canonical check (M-07)
+  const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim();
+  const desc = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1]?.trim();
+  const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i)?.[1]?.trim();
+  const expectedCanonical = slug ? `https://heartopia.life/loftia/${slug}/` : 'https://heartopia.life/loftia/';
+  if (!title || seenTitles.has(title)) throw new Error(`Missing or duplicate <title> in ${file}: ${title}`);
+  if (!desc || seenDescs.has(desc)) throw new Error(`Missing or duplicate meta description in ${file}`);
+  if (canonical !== expectedCanonical) throw new Error(`Canonical mismatch in ${file}: ${canonical} !== ${expectedCanonical}`);
+  seenTitles.add(title);
+  seenDescs.add(desc);
+
+  // Full-page zero decorative emoji check (M-07)
+  if (emojiRe.test(html)) throw new Error(`Decorative emoji found in ${file}`);
+
+  // Parse all JSON-LD blocks (M-07)
+  for (const [, rawJson] of html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+    try {
+      JSON.parse(rawJson);
+    } catch (err) {
+      throw new Error(`Invalid JSON-LD in ${file}: ${err.message}`);
+    }
+  }
 
   // Theme & CSS checks (02 §2.1)
   const cssHrefs = [...html.matchAll(/<link[^>]+rel=["']stylesheet["'][^>]+href=["']([^"']+)["']/gi)].map(m => m[1]);
@@ -64,7 +118,6 @@ for (const entry of allEntries) {
   const firstHref = header.match(/<a[^>]+href="([^"]+)"/)?.[1];
   if (firstHref !== '/loftia/') throw new Error(`Wrong section home link in ${file}: ${firstHref}`);
   if ((html.match(/<h1\b/g) || []).length !== 1) throw new Error(`Expected exactly 1 H1 in ${file}`);
-  if (emojiRe.test(header)) throw new Error(`Emoji not allowed in header: ${file}`);
 
   if (plain) {
     if (html.includes('ads-2368.js') || html.includes('createAd(') || html.includes('heartopia_in_content')) {
@@ -83,10 +136,26 @@ for (const entry of allEntries) {
     if (!/<body[^>]+data-format=/.test(html)) throw new Error(`Missing data-format on body: ${file}`);
   }
 
-  for (const [, href] of html.matchAll(/href=["'](\/[^"'#]*)(?:#[^"']*)?["']/g)) {
-    const clean = href.split('?')[0];
-    const target = clean === '/' ? 'index.html' : clean.endsWith('/') ? clean.slice(1) + 'index.html' : clean.slice(1);
-    if (!fs.existsSync(target)) throw new Error(`Broken internal link ${href} in ${file}`);
+  // Verify internal links + #fragment targets exist (M-07)
+  for (const [, rawHref] of html.matchAll(/href=["']([^"']+)["']/g)) {
+    if (/^(https?:|mailto:)/i.test(rawHref)) continue;
+    const [pathPart, hashPart] = rawHref.split('#');
+    const clean = pathPart.split('?')[0];
+    const target = clean === ''
+      ? file
+      : clean === '/'
+        ? 'index.html'
+        : clean.endsWith('/')
+          ? clean.slice(1) + 'index.html'
+          : clean.slice(1);
+    if (!fs.existsSync(target)) throw new Error(`Broken internal link ${rawHref} in ${file}`);
+    if (hashPart && target.endsWith('.html')) {
+      const targetHtml = readCached(target);
+      const idPat = new RegExp(`id=["']${hashPart.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`);
+      if (!idPat.test(targetHtml)) {
+        throw new Error(`Broken fragment anchor #${hashPart} in ${rawHref} (referenced from ${file})`);
+      }
+    }
   }
   for (const [, src] of html.matchAll(/<img[^>]+src=["']([^"']+)/g)) {
     const clean = src.split('?')[0];
@@ -115,11 +184,21 @@ for (const entry of allEntries) {
     if (!html.includes(`All ${catalog.fish.length} fish locations`)) throw new Error('Hub fish count mismatch');
     if (!html.includes('"@type":"FAQPage"')) throw new Error('Hub missing FAQPage JSON-LD');
     if (!html.includes('lf-updates-strip')) throw new Error('Hub missing Latest Updates strip');
-    if (emojiRe.test(html)) throw new Error('Emoji found in hub HTML');
   }
   if (slug && !plain) {
     if (!html.includes('"@type":"BreadcrumbList"')) throw new Error(`Inner page missing BreadcrumbList: ${file}`);
   }
+}
+
+// 3. Verify sitemap.xml includes all 18 Loftia URLs without duplicates (M-07)
+const sitemapXml = fs.readFileSync('sitemap.xml', 'utf8');
+const sitemapLocs = [...sitemapXml.matchAll(/<loc>(https:\/\/heartopia\.life\/loftia\/[^<]*)<\/loc>/g)].map(m => m[1]);
+const expectedUrls = allEntries.map(e => (e.slug ? `https://heartopia.life/loftia/${e.slug}/` : 'https://heartopia.life/loftia/'));
+if (new Set(sitemapLocs).size !== sitemapLocs.length || sitemapLocs.length !== expectedUrls.length) {
+  throw new Error(`sitemap.xml Loftia URL count mismatch: got ${sitemapLocs.length}, expected ${expectedUrls.length}`);
+}
+for (const u of expectedUrls) {
+  if (!sitemapLocs.includes(u)) throw new Error(`sitemap.xml missing Loftia URL: ${u}`);
 }
 
 const privacyHtml = fs.readFileSync('privacy/index.html', 'utf8');
@@ -132,4 +211,4 @@ if (!home || [...home.matchAll(/href="([^"]+)"/g)].some(match => !match[1].start
   throw new Error('Invalid root More games Loftia recommendation');
 }
 
-console.log(`Loftia structural & theme checks PASS: ${allEntries.length} pages (${guidePages.length} guides + hub + ${trustPages.length} trust pages)`);
+console.log(`Loftia strict checks PASS: ${allEntries.length} pages, ${actualIcons} icons, ${catalog.recipes.length} verified recipes, sitemap & fragments verified`);

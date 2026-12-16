@@ -5,6 +5,15 @@
   "priceUsd": "$29.99",
   "launchDate": "November 3, 2026",
   "upcomingUpdate": "Frosted Skies winter update deploys December 17, 2026 at 11:00 AM EST / 4:00 PM UTC (up to 1 hour downtime; full notes follow maintenance).",
+  "upcomingMilestone": {
+    "badge": "DEC 17 MAINTENANCE · 16:00 UTC",
+    "headline": "Frosted Skies winter update incoming.",
+    "eyebrow": "WINTER UPDATE NOTICE",
+    "title": "Frosted Skies (Dec 17, 16:00 UTC)",
+    "summary": "Maintenance runs up to 1 hour. Official teaser lists a new World Project, island, Photo Mode, Trading, and Pet Penguin.",
+    "linkText": "See patch & roadmap status →",
+    "href": "/loftia/platforms/#roadmap"
+  },
   "fish": [
     {"name": "European Mudminnow", "icon": "european-mudminnow", "region": "The Hanging Gardens", "habitat": "Bamboo Forest", "tier": "Common", "cat": "bamboo", "notes": "Fast common catch in the Bamboo Forest waterways."},
     {"name": "Bia Goby", "icon": "bia-goby", "region": "The Hanging Gardens", "habitat": "Bamboo Forest", "tier": "Uncommon", "cat": "bamboo", "notes": "Target uncommon ripples in the Bamboo Forest."},
@@ -81,22 +90,22 @@
     {"name": "Coconut", "icon": "coconut", "dewPerHour": 8, "tier": "Tree", "cat": "low", "notes": "Tree crop for Tropical Smoothie and island cooking."}
   ],
   "recipes": [
-    {"name": "Radish Kimchi", "icon": "radish-kimchi", "netProfit": 45, "sellPrice": "185 Dew", "station": "Cooking Lv.3", "ingredients": "1 Radish, 1 Garlic, 1 Salt", "cat": "late", "notes": "Tied #1 net profit; unlock recipe at Kun's Shop after Mending What's Broken."},
-    {"name": "Oyster Mushroom Gyoza", "icon": "oyster-mushroom-gyoza", "netProfit": 45, "sellPrice": "180 Dew", "station": "Cooking Lv.3", "ingredients": "2 Oyster Mushrooms, 1 Spinach, 1 Garlic", "cat": "late", "notes": "Tied #1 net profit; foraged Oyster Mushrooms keep costs low."},
-    {"name": "Baba Ganoush", "icon": "baba-ganoush", "netProfit": 35, "sellPrice": "170 Dew", "station": "Cooking Lv.3", "ingredients": "Eggplant-based dish", "cat": "late", "notes": "Top tier runner-up when Eggplant stock is plentiful."},
-    {"name": "Summer Salad", "icon": "summer-salad", "netProfit": 35, "sellPrice": "170 Dew", "station": "Cooking Lv.2-3", "ingredients": "Fresh summer produce", "cat": "mid", "notes": "Strong mid-to-late Dew converter."},
-    {"name": "Bioluminescent Ivy Soup", "icon": "bioluminescent-ivy-soup", "netProfit": 35, "sellPrice": "High tier", "station": "Cooking Lv.2-3", "ingredients": "Includes foraged Bioluminescent Ivy", "cat": "mid", "notes": "Only cook with spare ivy after finishing Lignin upgrades."},
-    {"name": "Tomato Basil Soup", "icon": "tomato-basil-soup", "netProfit": 30, "sellPrice": "Mid-high", "station": "Cooking Lv.3", "ingredients": "2 Tomatoes + Basil", "cat": "late", "notes": "Pairs two 60 Dew/hr crops for fast turnover."},
-    {"name": "Pineapple Fried Rice", "icon": "pineapple-fried-rice", "netProfit": 30, "sellPrice": "170 Dew", "station": "Cooking Lv.2-3", "ingredients": "Pineapple + Rice", "cat": "mid", "notes": "Best profit use for extra Pineapple harvests."},
-    {"name": "Ful Medames", "icon": "ful-medames", "netProfit": 30, "sellPrice": "Mid-high", "station": "Cooking Lv.2", "ingredients": "Bean & herb blend", "cat": "mid", "notes": "Solid +30 Dew margin."},
-    {"name": "Miso Soup", "icon": "miso-soup", "netProfit": 30, "sellPrice": "Mid-high", "station": "Cooking Lv.2", "ingredients": "Soybean-based", "cat": "mid", "notes": "Turns low Dew/hr Soybeans into +30 Dew profit."},
-    {"name": "Chakalaka", "icon": "chakalaka", "netProfit": 30, "sellPrice": "Mid-high", "station": "Cooking Lv.2-3", "ingredients": "Spiced vegetable stew", "cat": "mid", "notes": "Consistent +30 Dew kitchen batch."},
-    {"name": "Ratatouille", "icon": "ratatouille", "netProfit": 30, "sellPrice": "Mid-high", "station": "Cooking Lv.2-3", "ingredients": "Mixed garden vegetables", "cat": "mid", "notes": "Great for clearing mixed Garden Bed harvests."},
-    {"name": "Pineapple Cake", "icon": "pineapple-cake", "netProfit": 25, "sellPrice": "Mid tier", "station": "Cooking Lv.2", "ingredients": "Pineapple + baking base", "cat": "early", "notes": "Alternative Pineapple sink when Rice is low."},
-    {"name": "Mushroom Soup", "icon": "mushroom-soup", "netProfit": 25, "sellPrice": "Mid tier", "station": "Cooking Lv.1-2", "ingredients": "Foraged mushrooms", "cat": "early", "notes": "High ROI because wild mushrooms cost 0 Dew."},
-    {"name": "Winter Soup", "icon": "winter-soup", "netProfit": 25, "sellPrice": "Mid tier", "station": "Cooking Lv.2", "ingredients": "Root vegetables", "cat": "early", "notes": "Easy early-mid soup recipe."},
-    {"name": "Gimbap", "icon": "gimbap", "netProfit": 25, "sellPrice": "Mid tier", "station": "Cooking Lv.2", "ingredients": "Rice + greens", "cat": "early", "notes": "Reliable +25 Dew profit per craft."},
-    {"name": "Waffles", "icon": "waffles", "netProfit": 25, "sellPrice": "Mid tier", "station": "Cooking Lv.1-2", "ingredients": "Wheat-based breakfast", "cat": "early", "notes": "Simple early Wheat converter."}
+    {"name": "Radish Kimchi", "icon": "radish-kimchi", "netProfit": 45, "sellPrice": 185, "rawValue": 140, "seedCost": 70, "station": "Cooking Lv.3", "ingredients": "1 Radish, 1 Garlic, 1 Salt (3 items)", "cat": "late", "notes": "Tied #1 cooking bonus (+45 over raw / +115 over seeds); unlock at Kun's Shop after Mending What's Broken."},
+    {"name": "Oyster Mushroom Gyoza", "icon": "oyster-mushroom-gyoza", "netProfit": 45, "sellPrice": 180, "rawValue": 135, "seedCost": 70, "station": "Cooking Lv.3", "ingredients": "2 Oyster Mushrooms, 1 Spinach, 1 Garlic", "cat": "late", "notes": "Tied #1 cooking bonus (+45 over raw / +110 over seeds); wild Oyster Mushrooms have 0 Dew seed cost."},
+    {"name": "Baba Ganoush", "icon": "baba-ganoush", "netProfit": 35, "sellPrice": 170, "rawValue": 135, "seedCost": 60, "station": "Cooking Lv.3", "ingredients": "1 Eggplant, 1 Garlic, 1 zero-cost seasoning", "cat": "late", "notes": "+35 Dew over raw (+110 over seeds); strong runner-up when Eggplant stock is plentiful."},
+    {"name": "Summer Salad", "icon": "summer-salad", "netProfit": 35, "sellPrice": 170, "rawValue": 135, "seedCost": 70, "station": "Cooking Lv.2-3", "ingredients": "3-item produce mix (135 Dew raw value)", "cat": "mid", "notes": "+35 Dew over raw (+100 over seeds); steady mid-to-late Dew converter."},
+    {"name": "Bioluminescent Ivy Soup", "icon": "bioluminescent-ivy-soup", "netProfit": 35, "sellPrice": 70, "rawValue": 35, "seedCost": 20, "station": "Cooking Lv.2-3", "ingredients": "1 Bioluminescent Ivy, 1 Onion", "cat": "mid", "notes": "Doubles the 35 Dew raw Onion value to 70 Dew (+35 bonus); only use spare ivy after Lignin upgrades."},
+    {"name": "Tomato Basil Soup", "icon": "tomato-basil-soup", "netProfit": 30, "sellPrice": 160, "rawValue": 130, "seedCost": 70, "station": "Cooking Lv.3", "ingredients": "2 Tomatoes, 1 Basil", "cat": "late", "notes": "+30 Dew over raw (+90 over seeds); pairs two 60 Dew/hr crops for fast turnover."},
+    {"name": "Pineapple Fried Rice", "icon": "pineapple-fried-rice", "netProfit": 30, "sellPrice": 170, "rawValue": 140, "seedCost": 60, "station": "Cooking Lv.2-3", "ingredients": "1 Pineapple, 1 Rice", "cat": "mid", "notes": "+30 Dew over raw (+110 over seeds); best profit use for extra Pineapple harvests."},
+    {"name": "Ful Medames", "icon": "ful-medames", "netProfit": 30, "sellPrice": 135, "rawValue": 105, "seedCost": 55, "station": "Cooking Lv.2", "ingredients": "3-item legume & crop dish (105 Dew raw value)", "cat": "mid", "notes": "+30 Dew over raw (+80 over seeds); solid mid-game margin."},
+    {"name": "Miso Soup", "icon": "miso-soup", "netProfit": 30, "sellPrice": 105, "rawValue": 75, "seedCost": 40, "station": "Cooking Lv.2", "ingredients": "1 Soybeans, 1 Enoki Mushroom, 1 Algae", "cat": "mid", "notes": "+30 Dew over raw (+65 over seeds); turns low Dew/hr Soybeans plus foraged items into steady profit."},
+    {"name": "Chakalaka", "icon": "chakalaka", "netProfit": 30, "sellPrice": 165, "rawValue": 135, "seedCost": 60, "station": "Cooking Lv.2-3", "ingredients": "3-item spiced vegetable dish (135 Dew raw value)", "cat": "mid", "notes": "+30 Dew over raw (+105 over seeds); consistent kitchen batch."},
+    {"name": "Ratatouille", "icon": "ratatouille", "netProfit": 30, "sellPrice": 145, "rawValue": 115, "seedCost": 55, "station": "Cooking Lv.2-3", "ingredients": "1 Tomato, 1 Eggplant, 1 Onion", "cat": "mid", "notes": "+30 Dew over raw (+90 over seeds); clears mixed Garden Bed harvests cleanly."},
+    {"name": "Pineapple Cake", "icon": "pineapple-cake", "netProfit": 25, "sellPrice": 135, "rawValue": 110, "seedCost": 50, "station": "Cooking Lv.2", "ingredients": "1 Pineapple, 1 Wheat + 5-Dew topping", "cat": "early", "notes": "+25 Dew over raw (+85 over seeds); alternative Pineapple sink when Rice is low."},
+    {"name": "Mushroom Soup", "icon": "mushroom-soup", "netProfit": 25, "sellPrice": 25, "rawValue": 0, "seedCost": 0, "station": "Cooking Lv.1-2", "ingredients": "4 zero-cost foraged mushrooms", "cat": "early", "notes": "+25 Dew pure profit (0 Dew raw / 0 Dew seed cost); top zero-investment early recipe."},
+    {"name": "Winter Soup", "icon": "winter-soup", "netProfit": 25, "sellPrice": 120, "rawValue": 95, "seedCost": 55, "station": "Cooking Lv.2", "ingredients": "3-item soup mix (95 Dew raw value)", "cat": "early", "notes": "+25 Dew over raw (+65 over seeds); easy early-mid soup recipe."},
+    {"name": "Gimbap", "icon": "gimbap", "netProfit": 25, "sellPrice": 155, "rawValue": 130, "seedCost": 60, "station": "Cooking Lv.2", "ingredients": "1 Rice, 1 Spinach + 1 zero-cost wrap", "cat": "early", "notes": "+25 Dew over raw (+95 over seeds); reliable profit per craft."},
+    {"name": "Waffles", "icon": "waffles", "netProfit": 25, "sellPrice": 120, "rawValue": 95, "seedCost": 45, "station": "Cooking Lv.1-2", "ingredients": "2 Wheat + 2 zero-cost + 5-Dew topping", "cat": "early", "notes": "+25 Dew over raw (+75 over seeds); simple early Wheat converter."}
   ],
   "tools": [
     {"name": "Project Station Lv.2", "icon": "copper-scraps", "category": "station", "unlock": "Complete Anadromous Odyssey bundle at Central Lake Research Station (Allis Shad, Atlantic Salmon, Atlantic Sturgeon, Rainbow Trout)", "materials": "3 Copper Scraps, 5 Screws, 5 Scrap Wire (7 Energy)", "purpose": "Required to craft Hammer Lv.2, Pruners Lv.2, and Bounce Shoes."},
@@ -186,7 +195,7 @@
   ],
   "homeFaq": [
     ["Can you sell fish in Loftia?", "No. Fish cannot be sold directly for Dew in Early Access. Donate your catches to the Central Lake, Overgrowth, and Museum Research Stations to unlock tool and station upgrades—see the full 28-species Loftia fishing guide for every habitat."],
-    ["Are there active Loftia gift codes right now?", "Loftia does not have permanent public free gift codes as of December 2026. Only Kickstarter/Backer keys (redeemed at loftia.gg/account) and limited-time Twitch Drops are active—check our platforms & drops guide for current eligibility."],
+    ["Are there active Loftia gift codes right now?", "Loftia does not have permanent public free gift codes as of December 2026. Only Kickstarter/Backer keys (redeemed at loftia.gg/account) are permanently claimable, while Twitch Drops are offered only during official limited-time campaign windows—check our platforms & drops guide for eligibility and linking steps."],
     ["Is Loftia coming to Nintendo Switch, Switch 2, PS5, Xbox, or mobile?", "Loftia is live now on Windows PC, macOS (Steam and Epic Games Store), and Steam Deck for $29.99 USD. Nintendo Switch is officially planned for 2027 (requiring Nintendo Switch Online). Switch 2, PS5, Xbox, and mobile have no announced release dates."],
     ["Can you play Loftia solo or offline?", "You can play Loftia solo without hitting any progression wall, and solo players can clear main quests and island upgrades alone. However, Loftia is an always-online MMO and does not support offline play."],
     ["Why is the Progression tab locked in Loftia?", "If the Progression screen inside your Pebblet is still grayed out, speak with Amani in Loftia City and finish her early permit quests. Relogging after completing the quest forces the tab to unlock if it stays stuck."],

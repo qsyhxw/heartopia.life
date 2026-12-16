@@ -19,6 +19,6 @@
     {"file": "assets/loftia/frames/coop-home-fps-hud.webp", "role": "In-game co-op interior with FPS/PING overlay", "source": "Steam Community Loftia gameplay screenshot by Aggie Usagi (appid 2320980, reviewed 2026-12-16)"},
     {"file": "assets/loftia/frames/steam-features-en.webp", "role": "Official English Steam store features panel", "source": "https://store.steampowered.com/app/2320980/Loftia/?l=english captured 2026-12-16"},
     {"file": "assets/loftia/frames/steam-sysreq-en.webp", "role": "Official English Steam store Windows/macOS system requirements panel", "source": "https://store.steampowered.com/app/2320980/Loftia/?l=english captured 2026-12-16"},
-    {"file": "assets/loftia/icons/*.webp", "role": "165 in-game Loftia item, fish, crop, dish, and tool icons", "source": "https://images.loftiacodex.com/icons/ (verified 2026-12-16, local copies for F4 database rows)"}
+    {"file": "assets/loftia/icons/*.webp", "count": 96, "role": "96 in-game Loftia item, fish, crop, dish, and tool icons", "source": "https://images.loftiacodex.com/icons/ (verified 2026-12-16, local copies for hub cards, nav badge, and F4 database rows)"}
   ]
 }

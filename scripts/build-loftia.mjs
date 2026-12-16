@@ -1,14 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import {manifest, renderHeader, renderFooter, renderHome} from './loftia-home.mjs';
+import {manifest, esc, safeJsonLd, assertSafeSlug, renderHeader, renderFooter, renderHome} from './loftia-home.mjs';
 
 const pages = JSON.parse(fs.readFileSync('data/loftia/pages.json', 'utf8'));
 const catalog = JSON.parse(fs.readFileSync('data/loftia/catalog.json', 'utf8'));
-const reference = fs.readFileSync('beginner-guide/index.html', 'utf8');
+const reference = fs.readFileSync('beginner-guide/index.html', 'utf8').replaceAll('\r\n', '\n');
 
-// Explicit allowlist extraction (00 §0.2 rule 7)
-const allScripts = [...reference.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].map(m => m[0]);
+// Explicit allowlist extraction (00 §0.2 rule 7), normalized to LF (M-05)
+const allScripts = [...reference.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].map(m => m[0].replaceAll('\r\n', '\n'));
 const gaLoader = allScripts.find(s => /googletagmanager\.com\/gtag\/js\?id=G-FRJ91G3VRR/.test(s));
 const gaInit = allScripts.find(s => /gtag\('config',\s*'G-FRJ91G3VRR'\)/.test(s));
 const nitroStub = allScripts.find(s => /window\.nitroAds/.test(s) && !/ads-2368\.js/.test(s));
@@ -29,10 +29,15 @@ const filterJsRaw = fs.readFileSync('assets/loftia/table-filter.js', 'utf8').rep
 const filterJsHash = crypto.createHash('sha256').update(filterJsRaw).digest('hex').slice(0, 10);
 const filterScriptTag = `<script src="/assets/loftia/table-filter.js?v=${filterJsHash}" defer></script>`;
 
-const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+function assertFiniteNum(val, label) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) throw new Error(`Invalid finite number for ${label}: ${val}`);
+  return n;
+}
 
 function iconHtml(slug, label) {
-  return `<span class="lf-item-cell"><img class="lf-icon" src="/assets/loftia/icons/${esc(slug)}.webp" alt="${esc(label)}" width="28" height="28" loading="lazy"><span>${esc(label)}</span></span>`;
+  assertSafeSlug(slug, 'icon slug');
+  return `<span class="lf-item-cell"><img class="lf-icon" src="/assets/loftia/icons/${slug}.webp" alt="${esc(label)}" width="28" height="28" loading="lazy"><span>${esc(label)}</span></span>`;
 }
 
 function tierBadge(tier) {
@@ -55,7 +60,7 @@ function renderFishTable() {
       <button type="button" data-filter="city" aria-pressed="false">Hills</button>
       <button type="button" data-filter="cave" aria-pressed="false">Cave / Secret Lake</button>
     </div>
-    <span class="lf-filter-count" data-count>${catalog.fish.length} of ${catalog.fish.length} entries</span>
+    <span class="lf-filter-count" data-count aria-live="polite">${catalog.fish.length} of ${catalog.fish.length} entries</span>
   </div>
   <div class="table-wrap"><table id="lf-fish-table"><thead><tr><th>Species</th><th>Rarity</th><th>District</th><th>Habitat</th><th>Catch &amp; Bundle Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
@@ -73,30 +78,42 @@ function renderMaterialsTable() {
       <button type="button" data-filter="city" aria-pressed="false">Loftia City</button>
       <button type="button" data-filter="refined" aria-pressed="false">Refined</button>
     </div>
-    <span class="lf-filter-count" data-count>${catalog.materials.length} of ${catalog.materials.length} entries</span>
+    <span class="lf-filter-count" data-count aria-live="polite">${catalog.materials.length} of ${catalog.materials.length} entries</span>
   </div>
   <div class="table-wrap"><table id="lf-mat-table"><thead><tr><th>Material</th><th>District</th><th>Tool / Station Gate</th><th>Where to Gather or Refine</th><th>Key Uses</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function renderRecipesTable() {
-  const rows = catalog.recipes.map((r, idx) => `<tr data-idx="${idx}" data-num="${r.netProfit}" data-cat="${esc(r.cat)}"><td>${iconHtml(r.icon, r.name)}</td><td><strong>+${r.netProfit} Dew</strong></td><td>${esc(r.sellPrice)}</td><td>${esc(r.station)}</td><td>${esc(r.ingredients)}</td><td>${esc(r.notes)}</td></tr>`).join('');
+  const rows = catalog.recipes.map((r, idx) => {
+    const net = assertFiniteNum(r.netProfit, `${r.name}.netProfit`);
+    const sell = assertFiniteNum(r.sellPrice, `${r.name}.sellPrice`);
+    const raw = assertFiniteNum(r.rawValue, `${r.name}.rawValue`);
+    const seed = assertFiniteNum(r.seedCost, `${r.name}.seedCost`);
+    if (sell - raw !== net) {
+      throw new Error(`Recipe profit math mismatch for ${r.name}: ${sell} - ${raw} !== ${net}`);
+    }
+    return `<tr data-idx="${idx}" data-num="${net}" data-cat="${esc(r.cat)}"><td>${iconHtml(r.icon, r.name)}</td><td><strong>+${net} Dew</strong></td><td>${sell} Dew</td><td>${raw} (${seed} seed)</td><td>${esc(r.station)}</td><td>${esc(r.ingredients)} — ${esc(r.notes)}</td></tr>`;
+  }).join('');
   return `
   <div class="lf-filter-bar filter-bar" data-table="lf-recipes-table">
     <input type="search" placeholder="Search ${catalog.recipes.length} top-profit dishes (e.g., Kimchi, Gyoza, Tomato)..." aria-label="Search Loftia dishes">
-    <select data-sort aria-label="Sort dishes"><option value="num-desc">Sort: Highest Dew profit</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <select data-sort aria-label="Sort dishes"><option value="num-desc">Sort: Highest cooking bonus</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
     <div class="lf-filter-btns">
       <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${catalog.recipes.length})</button>
       <button type="button" data-filter="late" aria-pressed="false">Late / Lv.3</button>
       <button type="button" data-filter="mid" aria-pressed="false">Mid-Game</button>
       <button type="button" data-filter="early" aria-pressed="false">Early / Budget</button>
     </div>
-    <span class="lf-filter-count" data-count>${catalog.recipes.length} of ${catalog.recipes.length} entries</span>
+    <span class="lf-filter-count" data-count aria-live="polite">${catalog.recipes.length} of ${catalog.recipes.length} entries</span>
   </div>
-  <div class="table-wrap"><table id="lf-recipes-table"><thead><tr><th>Dish</th><th>Net Profit</th><th>Sell Price</th><th>Station</th><th>Key Ingredients</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  <div class="table-wrap"><table id="lf-recipes-table"><thead><tr><th>Dish</th><th>Bonus</th><th>Sell</th><th>Raw (Seed)</th><th>Station</th><th>Ingredients &amp; Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function renderCropsTable() {
-  const rows = catalog.crops.map((c, idx) => `<tr data-idx="${idx}" data-num="${c.dewPerHour}" data-cat="${esc(c.cat)}"><td>${iconHtml(c.icon, c.name)}</td><td><strong>${c.dewPerHour} Dew/hr</strong></td><td>${tierBadge(c.tier)}</td><td>${esc(c.notes)}</td></tr>`).join('');
+  const rows = catalog.crops.map((c, idx) => {
+    const rate = assertFiniteNum(c.dewPerHour, `${c.name}.dewPerHour`);
+    return `<tr data-idx="${idx}" data-num="${rate}" data-cat="${esc(c.cat)}"><td>${iconHtml(c.icon, c.name)}</td><td><strong>${rate} Dew/hr</strong></td><td>${tierBadge(c.tier)}</td><td>${esc(c.notes)}</td></tr>`;
+  }).join('');
   return `
   <div class="lf-filter-bar filter-bar" data-table="lf-crops-table">
     <input type="search" placeholder="Search all ${catalog.crops.length} crops..." aria-label="Search Loftia crops">
@@ -108,7 +125,7 @@ function renderCropsTable() {
       <button type="button" data-filter="mid" aria-pressed="false">25-33 Dew/hr</button>
       <button type="button" data-filter="low" aria-pressed="false">Trees &amp; Specialty</button>
     </div>
-    <span class="lf-filter-count" data-count>${catalog.crops.length} of ${catalog.crops.length} entries</span>
+    <span class="lf-filter-count" data-count aria-live="polite">${catalog.crops.length} of ${catalog.crops.length} entries</span>
   </div>
   <div class="table-wrap"><table id="lf-crops-table"><thead><tr><th>Crop</th><th>Dew / Hour</th><th>Tier</th><th>Farming &amp; Recipe Role</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
@@ -126,7 +143,7 @@ function renderToolsTable() {
       <button type="button" data-filter="mobility" aria-pressed="false">Mobility</button>
       <button type="button" data-filter="utility" aria-pressed="false">Utility</button>
     </div>
-    <span class="lf-filter-count" data-count>${catalog.tools.length} of ${catalog.tools.length} entries</span>
+    <span class="lf-filter-count" data-count aria-live="polite">${catalog.tools.length} of ${catalog.tools.length} entries</span>
   </div>
   <div class="table-wrap"><table id="lf-tools-table"><thead><tr><th>Tool / Station</th><th>Unlock Source</th><th>Required Materials</th><th>What It Unlocks</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
@@ -147,7 +164,7 @@ function renderPermitsTable() {
 }
 
 function renderQuestsTable() {
-  const rows = catalog.mainQuests.map(([num, name, npcs, unlock]) => `<tr><td><strong>#${num}</strong></td><td>${esc(name)}</td><td>${esc(npcs)}</td><td>${esc(unlock)}</td></tr>`).join('');
+  const rows = catalog.mainQuests.map(([num, name, npcs, unlock]) => `<tr><td><strong>#${assertFiniteNum(num, 'quest num')}</strong></td><td>${esc(name)}</td><td>${esc(npcs)}</td><td>${esc(unlock)}</td></tr>`).join('');
   return `<div class="table-wrap"><table><thead><tr><th>#</th><th>Main Quest</th><th>Key NPCs</th><th>Unlocks &amp; Milestones</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
@@ -174,19 +191,25 @@ const pageBySlug = new Map(pages.map(p => [p.slug, p]));
 const manifestBySlug = new Map(manifest.pages.map(p => [p.slug, p]));
 
 function renderFigure(fig, eager = false) {
-  const src = `/assets/loftia/${fig.src}`;
+  if (!/^[a-z0-9/._-]+$/i.test(String(fig.src)) || String(fig.src).includes('..')) {
+    throw new Error(`Invalid figure src: ${fig.src}`);
+  }
+  const w = assertFiniteNum(fig.width || 960, `figure.width (${fig.src})`);
+  const h = assertFiniteNum(fig.height || 540, `figure.height (${fig.src})`);
+  const src = `/assets/loftia/${esc(fig.src)}`;
   const loadAttr = eager ? 'fetchpriority="high"' : 'loading="lazy"';
   const cap = fig.caption ? `<figcaption>${esc(fig.caption)}</figcaption>` : '';
-  return `<figure><img src="${src}" alt="${esc(fig.alt)}" width="${fig.width || 960}" height="${fig.height || 540}" ${loadAttr}>${cap}</figure>`;
+  return `<figure><img src="${src}" alt="${esc(fig.alt)}" width="${w}" height="${h}" ${loadAttr}>${cap}</figure>`;
 }
 
 function renderPage(page) {
+  assertSafeSlug(page.slug, 'page.slug');
   const route = `/loftia/${page.slug}/`;
   const isTrust = Boolean(page.plain);
   const mEntry = manifestBySlug.get(page.slug) || {};
   const fullTitle = page.fullTitle || `${page.title} | Heartopia.Life`;
   const metaDesc = page.description || page.answer;
-  const ogImage = page.image ? `https://heartopia.life/assets/loftia/${page.image}` : 'https://heartopia.life/assets/loftia/world.jpg';
+  const ogImage = page.image ? `https://heartopia.life/assets/loftia/${esc(page.image)}` : 'https://heartopia.life/assets/loftia/world.jpg';
   const usesFilter = Boolean(page.filterJs);
 
   let breadcrumbHtml = '';
@@ -194,7 +217,7 @@ function renderPage(page) {
   if (!isTrust) {
     const label = page.shortTitle || page.title;
     breadcrumbHtml = `<nav class="lf-breadcrumb" aria-label="Breadcrumb"><a href="/loftia/">Loftia Guides</a><span aria-hidden="true">›</span><span class="bc-current" aria-current="page">${esc(label)}</span></nav>`;
-    const bcSchema = JSON.stringify({
+    const bcSchema = safeJsonLd({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -206,7 +229,10 @@ function renderPage(page) {
   }
 
   const tocHtml = !isTrust && page.sections.length >= 4
-    ? `<div class="toc" aria-label="On this page">${page.sections.map(([title, , id], index) => `<a href="#${id || 'step-' + index}">${esc(title)}</a>`).join('')}</div>`
+    ? `<div class="toc" aria-label="On this page">${page.sections.map(([title, , id], index) => {
+        const secId = assertSafeSlug(id || `step-${index}`, `section id in ${page.slug}`);
+        return `<a href="#${secId}">${esc(title)}</a>`;
+      }).join('')}</div>`
     : '';
 
   const heroHtml = page.heroFigure ? renderFigure(page.heroFigure, true) : (page.image ? renderFigure({src: page.image, alt: page.alt, width: page.imageWidth || 960, height: page.imageHeight || 540, caption: page.caption}, true) : '');
@@ -214,7 +240,7 @@ function renderPage(page) {
   const firstScreenExtra = page.firstScreenHtml ? expandTokens(page.firstScreenHtml) : '';
 
   const sectionHtml = page.sections.map(([title, body, id], index) => {
-    const secId = id || `step-${index}`;
+    const secId = assertSafeSlug(id || `step-${index}`, `section id in ${page.slug}`);
     const adSlot = !isTrust && index === 0 ? '<div id="heartopia_in_content" class="heartopia-ad-slot"></div>' : '';
     const extraHero = deferHeroToFirstSection && index === 0 ? heroHtml : '';
     return `<section id="${secId}"><h2>${esc(title)}</h2>${extraHero}${expandTokens(body)}</section>${adSlot}`;
@@ -225,10 +251,11 @@ function renderPage(page) {
     .filter(s => s !== page.slug && pageBySlug.has(s))
     .slice(0, 4)
     .map(s => {
+      assertSafeSlug(s, 'related slug');
       const target = pageBySlug.get(s);
       const targetManifest = manifestBySlug.get(s);
-      const iconSlug = targetManifest?.icon || 'propeller';
-      return `<a href="/loftia/${s}/"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/${esc(iconSlug)}.webp" alt="" width="24" height="24" loading="lazy"></span><span class="related-copy"><strong>${esc(target.shortTitle || target.title)}</strong><span>${esc(target.cardHint || target.answer.slice(0, 96))}</span></span></a>`;
+      const iconSlug = assertSafeSlug(targetManifest?.icon || 'propeller', 'related icon');
+      return `<a href="/loftia/${s}/"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/${iconSlug}.webp" alt="" width="24" height="24" loading="lazy"></span><span class="related-copy"><strong>${esc(target.shortTitle || target.title)}</strong><span>${esc(target.cardHint || target.answer.slice(0, 96))}</span></span></a>`;
     }).join('');
 
   const relatedBlock = isTrust ? '' : `
@@ -245,7 +272,7 @@ function renderPage(page) {
     ? `<p class="lf-meta">Loftia Section · Updated ${esc(page.updated || catalog.updatedLabel)}</p>`
     : `<p class="lf-meta">Updated ${esc(page.updated || `${catalog.updatedLabel} · ${catalog.patch}`)}</p>`;
 
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -284,6 +311,7 @@ function renderPage(page) {
   ${isTrust ? '' : adUnits}
 </body>
 </html>`;
+  return html.replaceAll('\r\n', '\n');
 }
 
 for (const page of pages) {
