@@ -196,4 +196,8 @@ test('December compensation messages expire independently at 17:00 UTC-5', () =>
   assert.doesNotMatch(remaining, /Camouflage Bushes/);
   assert.match(remaining, /10 Wishing Stars/);
   assert.equal(decemberMailbox(Date.parse('2026-12-13T22:00:00Z')), '');
+  const dec16 = decemberMailbox(Date.parse('2026-12-17T00:00:00Z'));
+  assert.match(dec16, /December 19, 2026 at 17:00/);
+  assert.match(dec16, /5 Wishing Stars/);
+  assert.equal(decemberMailbox(Date.parse('2026-12-19T22:00:00Z')), '');
 });
