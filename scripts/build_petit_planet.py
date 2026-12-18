@@ -82,6 +82,8 @@ SEASONAL_NEIGHBORS = [n for n in NEIGHBORS if n["group"] == "seasonal"]
 SEASONAL_COUNT = len(SEASONAL_NEIGHBORS)
 STAFF_NPCS = DATA["staff_npcs"]
 STAFF_COUNT = len(STAFF_NPCS)
+BAZAAR_NPCS = DATA.get("bazaar_npcs", [])
+BAZAAR_COUNT = len(BAZAAR_NPCS)
 RECIPES = DATA.get("recipes", [])
 RECIPES_COUNT = len(RECIPES)
 VOICE_ACTORS = DATA.get("voice_actors", [])
@@ -188,7 +190,7 @@ def render_header(current_slug: str) -> str:
 
 
 def render_footer() -> str:
-    col1_slugs = ["", "codes", "neighbors", "recipes", "materials", "incline", "snowberry-islet", "galactic-bazaar"]
+    col1_slugs = ["", "codes", "updates", "neighbors", "recipes", "materials", "incline", "snowberry-islet", "galactic-bazaar"]
     col2_slugs = ["beginner-guide", "dough-farming", "flower-breeding", "monetization", "multiplayer", "platforms", "hexia-vs-taffeh", "voice-actors", "vs-heartopia"]
 
     def ul_links(slugs: list[str]) -> str:
@@ -426,6 +428,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
             <li><a href="/petit-planet/beginner-guide/">Beginner Guide, Map &amp; 06:00 Reset</a></li>
             <li><a href="/petit-planet/incline/">Incline &amp; Ramp Unlock (Luca Arbor Lv. 13)</a></li>
             <li><a href="/petit-planet/snowberry-islet/">Snowberry Islet &amp; Blueberry Puzzle</a></li>
+            <li><a href="/petit-planet/updates/">Updates, Patch Notes &amp; Starry Surprise Day</a></li>
             <li><a href="/petit-planet/codes/">Active Codes &amp; Web Redeem ({CODES_COUNT})</a></li>
           </ul>
         </div>
@@ -460,6 +463,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section class="hub-section">
       <h2>Latest Version 1.0 Updates</h2>
       <ul class="updates-list">
+        <li><span class="updates-date">2026-12-18</span><span>Launched our <a href="/petit-planet/updates/">Updates &amp; Patch Notes hub</a> tracking <strong>Jingle! It's Starry Surprise Day!</strong> (Dec 16–28) and Dec 14–17 hotfixes (including Planetmaker <em>Repair Damaged Terrain</em>); expanded <a href="/petit-planet/beginner-guide/#gameplay-loop">core gameplay &amp; Lv. 23 terraforming</a>, <a href="/petit-planet/neighbors/#bazaar-characters">Galactic Bazaar characters</a>, <a href="/petit-planet/multiplayer/#best-friend">Best Friend Ceremony</a>, and <a href="/petit-planet/materials/#frostpine-wood">Frostpine Wood &amp; Dreamcrown crops</a>.</span></li>
         <li><span class="updates-date">2026-12-18</span><span>Added six new guides covering <a href="/petit-planet/incline/">Incline crafting</a>, <a href="/petit-planet/snowberry-islet/">Snowberry Islet Blueberry Puzzle</a>, <a href="/petit-planet/galactic-bazaar/">Galactic Bazaar NPCs</a>, <a href="/petit-planet/recipes/">Cooking Recipes</a>, <a href="/petit-planet/materials/">Rare Materials</a>, and <a href="/petit-planet/voice-actors/">Voice Actors</a>; archived expired code <code>8BPTGJZNWM8Z</code>.</span></li>
         <li><span class="updates-date">2026-12-16</span><span>Published Version 1.0 guides across Neighbors, official Starsea Call probability tables, Dough farming, and flower breeding.</span></li>
         <li><span class="updates-date">2026-12-11</span><span><strong>Season of Snowfall</strong> launched with 3 limited Neighbors (Rebella, Medowlyn, Heyu) and Solo/Duo Travel Pass tiers running until Feb 22, 2027 (UTC+8).</span></li>
@@ -607,17 +611,24 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
         f'<tr id="{esc(s["name"].lower())}"><td><strong>{esc(s["name"])}</strong></td><td>{esc(s["role"])}</td><td>{esc(s["function"])}</td></tr>'
         for s in STAFF_NPCS
     )
+    bazaar_rows = "".join(
+        f'<tr id="char-{esc(b["slug"])}"><td><strong>{esc(b["name"])}</strong></td><td>{esc(b["role"])}</td><td>{esc(b["location"])}</td><td>{esc(b["function"])}</td></tr>'
+        for b in BAZAAR_NPCS
+    )
     toc = render_toc([
         ("roster", f"All {NEIGHBORS_COUNT} Neighbors"),
         ("unlock", "How to Invite Neighbors"),
         ("limits", "Slot Limits & Luca Arbor"),
         ("staff", f"{STAFF_COUNT} Coordinator NPCs"),
+        ("bazaar-characters", f"{BAZAAR_COUNT} Bazaar & AI Characters"),
+        ("character-customization", "Player Avatar Customization"),
         ("gifting", "Daily Gifting Tips"),
     ])
     faqs = [
         ("How many Neighbors can live on your planet in Petit Planet?", "Version 1.0 includes 10 movable Neighbors (7 permanent and 3 Season of Snowfall limited). You expand your planet's housing capacity by upgrading the Luca Arbor at Lv. 17, Lv. 24, and Lv. 28."),
         ("Can you evict or replace a Neighbor after they move in?", "No. Petit Planet currently has no option to make a settled Neighbor move out, so save open slots for priority Neighbors—especially the three Season of Snowfall limited characters before February 22, 2027."),
         ("How many gifts can you give a Neighbor each day?", "You can give each Neighbor one gift per day. Check the Expand Preference List button in the top-left of the gift screen before selecting an item."),
+        ("Can you change your player character appearance later in Petit Planet?", "Yes. Avatar creation has no gender lock, and you can edit your hairstyle, eye shape, skin tone, and outfits later through the Dress Up and Appearance menus on your in-game phone, or dye your hair at Nimue's Spell Salon in the Galactic Bazaar."),
     ]
     body = f"""
     <div class="answer-box">
@@ -690,6 +701,27 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
           <tbody>{staff_rows}</tbody>
         </table>
       </div>
+    </section>
+
+    <section id="bazaar-characters">
+      <h2>Galactic Bazaar &amp; AI Chat Characters ({BAZAAR_COUNT} Hub NPCs)</h2>
+      <p class="pp-prose">Beyond your home planet's {NEIGHBORS_COUNT} movable Neighbors and {STAFF_COUNT} coordinators, six stationed characters anchor the <a href="/petit-planet/galactic-bazaar/">Galactic Bazaar</a>—including three interactive AI-chat hosts (<strong>Nalo</strong>, <strong>Riffe</strong>, and <strong>Goodman</strong>) who respond directly to typed player messages. Pre-launch previews also introduced Mystic Scholar <strong>Frostia</strong>, who is not part of the Version 1.0 movable Neighbor pool yet:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Character</th><th>Role / Type</th><th>Location</th><th>Activity or Service</th></tr></thead>
+          <tbody>{bazaar_rows}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="character-customization">
+      <h2>Player Character Creation &amp; Appearance Customization</h2>
+      <p class="pp-prose">Your own Planet Tender avatar is created freely at launch with no strict gender lock—mix skin tones, eye shapes, colors, and hairstyles from the start, then adjust your look anytime afterward:</p>
+      <ul>
+        <li><strong>Edit face, hair &amp; outfits anytime:</strong> Open the <strong>Dress Up / Appearance</strong> menus on your in-game phone to change hairstyles, eyes, skin tone, and clothing.</li>
+        <li><strong>Buy everyday outfits with Dough:</strong> Check <strong>Glenn's Goods</strong> daily after the <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server reset</a> for rotating clothing stock, alongside seasonal Loomix Mart sets (<a href="/petit-planet/updates/#starry-surprise">Starry Surprise Day</a>) and <a href="/petit-planet/monetization/">Starsea Call</a> banners.</li>
+        <li><strong>Hair dye &amp; highlights:</strong> Visit <strong>Nimue's Spell Salon</strong> at the Galactic Bazaar to dye base hair colors with flowers or roll highlights with Spellbubbles (<a href="/petit-planet/monetization/#hair-dye">official dye odds</a>).</li>
+      </ul>
     </section>
 
     <section id="gifting">
@@ -885,14 +917,16 @@ def build_hexia_taffeh() -> tuple[str, list[tuple[str, str]], list[str]]:
 
 def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
     toc = render_toc([
+        ("gameplay-loop", "Core Gameplay Loop"),
         ("daily-reset", "06:00 Daily Reset Table"),
-        ("planet-maker", "Planet Maker & Inclines"),
+        ("planet-maker", "Planet Maker & Lv. 23 Terraforming"),
         ("world-map", "World Map & Starsea Navigation"),
         ("starsea-donate", "Starsea & Omnigallery Donations"),
         ("mistakes", "5 Early Mistakes to Avoid"),
     ])
     faqs = [
-        ("How do you unlock the Planet Maker App in Petit Planet?", "Progress through Mobai's early outdoor construction memos. Once unlocked on your phone, Planet Maker gives you a bird's-eye view to move crops, resources, and entire farm blocks."),
+        ("What is Petit Planet gameplay like—does it have combat?", "Petit Planet is a zero-combat cozy cosmic life simulator focused on crop farming, flower crossbreeding, fishing, bug catching, cooking, terraforming your floating planet, recruiting animal Neighbors via Starsea Voyages, and socializing at the Galactic Bazaar."),
+        ("How do you unlock full terraforming (Landscaping) in Petit Planet?", "Unlock the basic Planet Maker App through Mobai's early memos, unlock inclines at Luca Arbor Lv. 13, and unlock full Landscaping (Cliff Mode up to 8 layers and Water Mode) at Luca Arbor Lv. 23 by setting up the Stargazing Campsite for the Meteor Shower and finishing Mobai's Planet Landscaping Galore quest."),
         ("What time does Petit Planet reset every day?", f"Daily reset happens at 06:00 server time across all {len(SERVERS)} independent servers ({SERVER_RESET_FAQ_TEXT})."),
         ("Should I sell or donate my first fish and bugs?", "Always donate your first catch of every fish, insect, and marine creature to Mors at the Omnigallery / Eco Centre before cooking or selling duplicates for Dough."),
     ]
@@ -913,10 +947,28 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
       <li><strong>Donate first catches</strong> to Mors; gift Neighbors before 06:00.</li>
     </ol>
 
-    <section id="daily-reset">
-      <h2>Daily Reset Time Across All {len(SERVERS)} Official Servers</h2>
+    <section id="gameplay-loop">
+      <h2>Core Gameplay Loop: What You Do Each Day</h2>
       {toc}
       <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+      <p class="pp-prose">Petit Planet has <strong>no combat or battle timers</strong>. Daily gameplay revolves around six interconnected cozy loops that grow your <strong>Luca Arbor</strong> and open new terrain, recipes, and Neighbors:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Gameplay Pillar</th><th>Core Activities</th><th>Progression Payoff</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Farming &amp; Hybrids</strong></td><td>Plant crops, water paired beds before 06:00, breed rare colors (<a href="/petit-planet/flower-breeding/">Flower Breeding</a>)</td><td>Greenmarket Dough, Dreamcrown crops, and free Spellbubbles via Gold Stellar flowers</td></tr>
+            <tr><td><strong>Gathering &amp; Omnidex</strong></td><td>Fish, catch nocturnal insects, dig Meteorite Ore mounds, donate first catches to Mors</td><td>Omni-Vouchers for <a href="/petit-planet/galactic-bazaar/#giftarium">Giftarium</a> and Luca Arbor EXP</td></tr>
+            <tr><td><strong>Cooking &amp; StarDash</strong></td><td>Cook Pot/Oven/Blender dishes (<a href="/petit-planet/recipes/">35 verified recipes</a>) and fulfill phone deliveries</td><td>Fastest daily <a href="/petit-planet/dough-farming/">Dough income</a> and stamina/farming buffs</td></tr>
+            <tr><td><strong>Planet Sculpting</strong></td><td>Arrange layouts with Planet Maker, craft <a href="/petit-planet/incline/">Lv. 13 Inclines</a>, sculpt cliffs &amp; rivers at Lv. 23</td><td>Custom multi-tier floating planet shared via Star Codes</td></tr>
+            <tr><td><strong>Starsea Voyages</strong></td><td>Buy Star Anchors, sail from Elsasani Pier to Hexia/Taffeh/Snowfall outer islets</td><td>Opposite-galaxy materials (<a href="/petit-planet/materials/">Materials</a>) and all <a href="/petit-planet/neighbors/">10 free Neighbors</a></td></tr>
+            <tr><td><strong>Social &amp; Events</strong></td><td>Visit friends (up to 7 guests), join Galactic Bazaar mini-games, clear seasonal events (<a href="/petit-planet/updates/">Updates</a>)</td><td>Limited furniture, Keepsakes, and Best Friend ceremonies</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="daily-reset">
+      <h2>Daily Reset Time Across All {len(SERVERS)} Official Servers</h2>
       <p class="pp-prose">Shops (Glenn's Goods Hot Picks, Greenmarket prices), Neighbor daily gift limits, StarDash refreshes, flower crossbreeding rolls, and 7-day check-ins reset every day at <strong>06:00 server time</strong>. Note that <strong>Asia</strong> and <strong>TW,HK,MO</strong> share the UTC+8 reset clock but remain two separate servers whose data cannot be transferred:</p>
       <div class="table-wrap">
         <table>
@@ -935,7 +987,9 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
       <ul>
         <li><strong>Bulk resource gathering:</strong> Enter Planet Maker's overhead view, box-select scattered fruit, wood, or flowers, and move them into a single pile for faster pickup.</li>
         <li><strong>Multi-select layouts:</strong> Tap the <strong>three-dot menu</strong> in the upper-right corner of Planet Maker to enable multi-select, letting you shift whole crop grids or <a href="/petit-planet/flower-breeding/">flower breeding beds</a> intact.</li>
-        <li><strong>Inclines &amp; upper cliffs:</strong> Once your Luca Arbor reaches Lv. 13, claim Mobai's <em>Simple Wooden Ramp</em> Inspo Card to connect terraces—see our <a href="/petit-planet/incline/">Incline unlock and crafting guide</a>.</li>
+        <li><strong>Inclines &amp; upper cliffs (Luca Arbor Lv. 13):</strong> Claim Mobai's <em>Simple Wooden Ramp</em> Inspo Card to connect terraces—see our <a href="/petit-planet/incline/">Incline unlock and crafting guide</a>.</li>
+        <li><strong>Full Terraforming / Landscaping (Luca Arbor Lv. 23):</strong> Reach Lv. 23, build the <em>Stargazing Campsite</em> Vignette for the Meteor Shower milestone, and complete Mobai's <strong>Planet Landscaping Galore</strong> quest to unlock <strong>Cliff Mode</strong> (up to 8 layers high) and <strong>Water Mode</strong> inside Planet Maker.</li>
+        <li><strong>Fix broken terrain tiles:</strong> If landscaping leaves glitched or uneditable ground, open <strong>Planet Maker → <code>[...]</code> menu → Repair Damaged Terrain</strong> (added in the <a href="/petit-planet/updates/#patch-notes">Dec 14–17 hotfix</a>).</li>
       </ul>
       <div class="media-grid">
         {fig('/assets/petit-planet/frames/beginner-planetmaker.webp', 'Petit Planet outdoor table and garden decor preview shown in an illustrated scrapbook layout', 'Preview of decorated outdoor seating and garden layouts; unlock the Planet Maker App via Mobai to move crops and furniture in bulk.')}
@@ -1033,6 +1087,7 @@ def build_multiplayer() -> tuple[str, list[tuple[str, str]], list[str]]:
     toc = render_toc([
         ("add-friends", "Unlock & Add Friends (UID)"),
         ("star-codes", "Star Codes & Galactic Bazaar"),
+        ("best-friend", "Best Friend Ceremony & Kindred Gate"),
         ("eco-vitality", "Eco Vitality & Permissions"),
         ("gifting-coop", "Gifting & Co-Op Limits"),
     ])
@@ -1083,6 +1138,16 @@ def build_multiplayer() -> tuple[str, list[tuple[str, str]], list[str]]:
       {fig('/assets/petit-planet/frames/multiplayer-visit.webp', 'Petit Planet characters gathered around an outdoor table with cake, food, and candlelight', 'Host friends on your planet for outdoor gatherings, watering hybrid flowers, and checking Greenmarket prices.')}
     </section>
 
+    <section id="best-friend">
+      <h2>Best Friend Ceremony &amp; Kindred Gate</h2>
+      <p class="pp-prose">Beyond your 75-slot YooHoo friend list, Petit Planet lets you bond with up to <strong>5 Best Friends</strong>—unlocking a shared memories space, sailing across the Starsea together, and clearing late-game Luca Arbor co-op milestones:</p>
+      <ol class="quick-steps">
+        <li>Build your friendship level with a same-server friend through daily visits, chatting, watering crops, and exchanging gifts.</li>
+        <li>Once your friendship level meets the threshold, travel together to the <strong>Kindred Gate</strong> at the <strong>Galactic Bazaar harbor</strong>.</li>
+        <li>Send a <strong>Best Friend request</strong> at the Kindred Gate to trigger the Best Friend Ceremony cutscene and lock in your shared Best Friend slot.</li>
+      </ol>
+    </section>
+
     <section id="eco-vitality">
       <h2>Eco Vitality &amp; Visitor Permissions (Community-Reported)</h2>
       <p class="pp-prose">In Version 1.0 (community-reported), visitor gathering on another player's star is governed by multiplayer <strong>Eco Vitality</strong> limits to protect the host's ecosystem. If a visitor cannot use tools or gather materials on your planet, check your <strong>Visitor Management</strong> settings in-game as host and explicitly toggle harvesting permissions on.</p>
@@ -1094,6 +1159,7 @@ def build_multiplayer() -> tuple[str, list[tuple[str, str]], list[str]]:
         <li><strong>Boost flower mutations:</strong> Having friends water your paired flowers significantly raises rare hybrid odds (<a href="/petit-planet/flower-breeding/">flower breeding guide</a>).</li>
         <li><strong>Sell at better Greenmarket rates:</strong> Check a friend's Greenmarket crop prices before selling big harvests (<a href="/petit-planet/dough-farming/">Dough guide</a>).</li>
         <li><strong>Gift Duo Travel Passes:</strong> Duo and Wonder Duo Season of Snowfall passes include a giftable companion pass for a friend on your YooHoo list (<a href="/petit-planet/monetization/">pricing details</a>).</li>
+        <li><strong>Msafiri Co-Op Expedition note (Dec 2026 hotfix):</strong> HoYoverse temporarily disabled the cancel button on Msafiri's Co-Op Expedition while resolving a tracking bug—finishing all expedition steps still delivers full rewards (<a href="/petit-planet/updates/#patch-notes">patch tracker</a>).</li>
       </ul>
     </section>
     """
@@ -1316,7 +1382,7 @@ def build_about() -> tuple[str, list[tuple[str, str]], list[str]]:
       <p>This <strong>Petit Planet</strong> guide section on Heartopia.Life is an independent, unofficial fan resource built for English-speaking players across Windows PC, iOS, and Android. It is not affiliated with, endorsed by, or sponsored by HoYoverse or COGNOSPHERE.</p>
       <h2>What This Section Covers</h2>
       <ul>
-        <li><strong>Live Rewards &amp; Events:</strong> Active redemption codes ({CODES_COUNT} verified for Version 1.0), Season of Snowfall deadlines, and Snowberry Islet puzzle steps.</li>
+        <li><strong>Live Rewards &amp; Events:</strong> Active redemption codes ({CODES_COUNT} verified for Version 1.0), <a href="/petit-planet/updates/">patch notes and current events</a> (Jingle! It's Starry Surprise Day! and Season of Snowfall), and Snowberry Islet puzzle steps.</li>
         <li><strong>Verified Rosters &amp; Databases:</strong> All {NEIGHBORS_COUNT} official movable Neighbors with portraits and loved gifts, {RECIPES_COUNT} searchable cooking recipes, {VA_COUNT} EN/JP voice actor credits, official Starsea Call probability disclosures across all four banner groups, and Travel Pass rules.</li>
         <li><strong>Practical Gameplay Loops:</strong> Hexia vs Taffeh starter guidance, 06:00 server daily reset tables, Incline crafting, rare materials gathering, Galactic Bazaar NPC guides, Dough farming, flower crossbreeding, and multiplayer setup.</li>
       </ul>
@@ -1485,12 +1551,12 @@ def build_snowberry_islet() -> tuple[str, list[tuple[str, str]], list[str]]:
         <li><strong>Level Neighbor Keepsakes (Free Track):</strong> Each seasonal Neighbor carries 12 Keepsake levels awarding themed furniture, outfit pieces, Lucasprouts, Sea Whistles, Dough, and seasonal emotes.</li>
         <li><strong>Gather Snowflakes &amp; Snow Crystals:</strong> Daily winter weather on your planet lets you build snowmen and clear snow drifts for limited crafting blueprints, including Winter Adonis seeds for <a href="/petit-planet/flower-breeding/">Frostwhite hybrid breeding</a>.</li>
       </ul>
-      {fig('/assets/petit-planet/frames/snowfall-rewards.webp', 'Official Season of Snowfall winter event furniture preview showing Snowfall Gift Sleigh, Flarium Secret Bench, Flarium Marble Pillar, and Medowlyn', 'Participate in Season of Snowfall activities and Keepsake tracks to unlock winter furniture such as the Snowfall Gift Sleigh and Flarium decor.')}
+      {fig('/assets/petit-planet/frames/snowfall-rewards.webp', 'Official Season of Snowfall winter event furniture preview showing Florium Gift Sleigh, Florium Secret Bench, Florium Waltz Pillar, and Medowlyn', 'Participate in Season of Snowfall activities and Keepsake tracks to unlock winter furniture such as the Florium Gift Sleigh, Florium Secret Bench, and Florium Waltz Pillar.')}
     </section>
 
     <section id="seasonal-rewards">
       <h2>Key Season of Snowfall Deadlines</h2>
-      <p class="pp-prose">If you plan to buy the optional Solo or Duo <strong>Season of Snowfall Travel Pass</strong>, note that pass purchasing closes at <strong>02:59:59 UTC+8 on February 22, 2027</strong>—three hours before the season ends at 05:59:59 UTC+8 (see full pass tiers and refund warnings in our <a href="/petit-planet/monetization/#currencies">Monetization &amp; Travel Pass guide</a>). For free pulls during the event, grab all working <a href="/petit-planet/codes/">Petit Planet active codes</a>.</p>
+      <p class="pp-prose">If you plan to buy the optional Solo or Duo <strong>Season of Snowfall Travel Pass</strong>, note that pass purchasing closes at <strong>02:59:59 UTC+8 on February 22, 2027</strong>—three hours before the season ends at 05:59:59 UTC+8 (see full pass tiers and refund warnings in our <a href="/petit-planet/monetization/#currencies">Monetization &amp; Travel Pass guide</a>). For the concurrent December holiday event (<strong>Jingle! It's Starry Surprise Day!</strong>, Dec 16–28) and latest hotfixes, check our <a href="/petit-planet/updates/#starry-surprise">Petit Planet Updates &amp; Events hub</a> alongside all working <a href="/petit-planet/codes/">active codes</a>.</p>
     </section>
     """
     return body, faqs, []
@@ -1689,15 +1755,18 @@ def build_recipes() -> tuple[str, list[tuple[str, str]], list[str]]:
 
 def build_materials() -> tuple[str, list[tuple[str, str]], list[str]]:
     toc = render_toc([
-        ("quick-table", "All 6 High-Demand Materials at a Glance"),
+        ("quick-table", "All 8 High-Demand Materials at a Glance"),
         ("dracaena-baobab", "Dracaena Wood & Baobab Wood Locations"),
+        ("frostpine-wood", "Frostpine Wood (Welcoming Pine)"),
         ("tree-sap", "Tree Sap & Silkworm Farming"),
         ("meteorite-ore", "Meteorite Ore (Shovel Dirt Mounds)"),
+        ("dreamcrown", "Dreamcrown Giant Crops"),
         ("friendship-surprise-box", "Friendship Surprise Box Unlock & Use"),
     ])
     faqs = [
         ("How do you get Meteorite Ore in Petit Planet?", "Do not mine rocks with a pickaxe. After reaching Luca Arbor Level 9, walk around your planet looking for small dark brown dirt mounds and dig them up with your Shovel to collect Meteorite Ore."),
         ("Where do you find Dracaena Wood and Baobab Wood?", "Chop Dragon Blood Trees on Starsea Voyage islets (such as Nightshore Islet) for Dracaena Wood. Chop Baobab Trees in Taffeh mountain zones and Taffeh Starsea islets for Baobab Wood."),
+        ("How do you get Frostpine Wood in Petit Planet?", "Sail to Pinespring Islet (or Snowspring Islet) inside Hexia Zone H84 during Season of Snowfall and chop Welcoming Pine trees with your Mattock. You can also dig up saplings to plant at home or buy spare logs from a friend's Trading Rack."),
         ("How do you unlock and use the Friendship Surprise Box?", "Complete the early Brand-New Planet Station story quest to unlock the Friendship Surprise Box Inspo Card, craft it, then bring it when visiting a friend's planet to leave a wrapped gift and complete Loomix Footprints tasks."),
     ]
     body = f"""
@@ -1717,8 +1786,10 @@ def build_materials() -> tuple[str, list[tuple[str, str]], list[str]]:
           <tbody>
             <tr><td><strong>Dracaena Wood</strong></td><td>Starsea Voyage islets (e.g., Nightshore Islet Dragon Blood Trees)</td><td>Star Anchors + Axe / Mattock</td><td>Mid-game furniture blueprints &amp; Neighbor house upgrades</td></tr>
             <tr><td><strong>Baobab Wood</strong></td><td>Taffeh mountain areas &amp; Taffeh Starsea islets (Baobab Trees)</td><td>Highland access / Starsea Voyage + Axe</td><td>Msafiri's house upgrades &amp; savanna furniture sets</td></tr>
+            <tr><td><strong>Frostpine Wood</strong></td><td>Hexia Zone H84 — <strong>Pinespring Islet</strong> / Snowspring Islet (Welcoming Pine)</td><td>Season of Snowfall Starsea Voyage + Mattock (or friend's Trading Rack)</td><td>Heyu timed requests, bulletin board orders &amp; winter furniture</td></tr>
             <tr><td><strong>Tree Sap</strong></td><td>Starsea Travel Surprise Boxes/chests (primary) + rare tree-chopping drops</td><td>Starsea Voyages or Mattock on trees</td><td>Early construction &amp; Neighbor residence upgrades</td></tr>
             <tr><td><strong>Meteorite Ore</strong></td><td>Random dark brown dirt mounds on your home planet</td><td><strong>Luca Arbor Lv. 9+</strong> &amp; <strong>Shovel</strong> (not Pickaxe)</td><td>Lv. 23 Stargazing Campsite Vignette &amp; progression milestones</td></tr>
+            <tr><td><strong>Dreamcrown Crops</strong></td><td>Home planet grouped farm plots (adjacent 2×3 or double-row beds)</td><td>Fast 1-day crops (wheat/rice/peppers) after unlocking Plump &amp; Strange variants</td><td>High-value mutant harvests for requests, cooking &amp; Dough profit</td></tr>
             <tr><td><strong>Silkworm (Silk Moth)</strong></td><td>Resting on tree trunks after <strong>18:00 (6:00 PM)</strong> server time</td><td>Bug Net (walk slowly to avoid spooking)</td><td>Omnigallery donation; sells to Glenn for 14–18 Dough (winter Satin Moth: 37–48 Dough)</td></tr>
             <tr><td><strong>Friendship Surprise Box</strong></td><td>Crafted after unlocking Inspo Card in <em>Brand-New Planet Station</em></td><td>DIY Bench + visiting a friend's planet</td><td>Wrapped mystery gift for Loomix Footprints social tasks &amp; exclusive furniture</td></tr>
           </tbody>
@@ -1737,6 +1808,11 @@ def build_materials() -> tuple[str, list[tuple[str, str]], list[str]]:
       </div>
     </section>
 
+    <section id="frostpine-wood">
+      <h2>How to Get Frostpine Wood (Welcoming Pine)</h2>
+      <p class="pp-prose"><strong>Frostpine Wood</strong> is a Season of Snowfall specialty timber frequently requested by <a href="/petit-planet/neighbors/#heyu">Heyu</a> and winter bulletin board tasks. Sail into <strong>Hexia Zone H84</strong> and land on <strong>Pinespring Islet</strong> (also reported on Snowspring Islet), then chop <strong>Welcoming Pine</strong> trees with your Mattock. To avoid repeated voyages, dig up Welcoming Pine trees or gather saplings to transplant back on your home planet—or visit a same-server friend's <strong>Trading Rack</strong> if you are short for a timed order.</p>
+    </section>
+
     <section id="tree-sap">
       <h2>How to Farm Tree Sap &amp; Catch Silkworms</h2>
       <ul>
@@ -1748,6 +1824,11 @@ def build_materials() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section id="meteorite-ore">
       <h2>How to Get Meteorite Ore (Use a Shovel, Not a Pickaxe)</h2>
       <p class="pp-prose">The biggest mistake players make when stuck on <strong>Meteorite Ore</strong> is hitting rocks with a pickaxe. Meteorite Ore only begins appearing once your <strong>Luca Arbor reaches Level 9</strong>, spawning as small <strong>dark brown dirt mounds</strong> on your planet's ground. Equip your <strong>Shovel</strong> and dig every mound you spot each day so you have enough stockpiled before the Lv. 23 Stargazing Campsite Vignette and late <a href="/petit-planet/incline/">terrain upgrades</a>.</p>
+    </section>
+
+    <section id="dreamcrown">
+      <h2>How to Grow Dreamcrown Giant Crops</h2>
+      <p class="pp-prose"><strong>Dreamcrown</strong> crops are rare giant mutations prized for profit and late-game requests. Community farming setups use fast 1-day crops (such as wheat, rice, or peppers) planted in tight adjacent groups (2×3 blocks or double rows) and watered daily. Harvest and cycle <strong>Plump</strong> and <strong>Strange</strong> mutations side-by-side within the same plot block to trigger Dreamcrown formations—pair with <a href="/petit-planet/recipes/#dough-tip">Quick Tilling I dishes</a> when resetting large beds.</p>
     </section>
 
     <section id="friendship-surprise-box">
@@ -1841,9 +1922,92 @@ def build_voice_actors() -> tuple[str, list[tuple[str, str]], list[str]]:
     return body, faqs, []
 
 
+def build_updates() -> tuple[str, list[tuple[str, str]], list[str]]:
+    toc = render_toc([
+        ("active-events", "Active Events & Deadlines"),
+        ("starry-surprise", "Jingle! It's Starry Surprise Day! (Dec 16–28)"),
+        ("patch-notes", "Dec 4–17 Patch Notes & Hotfixes"),
+        ("schedule", "Update Cadence & Official Notices"),
+    ])
+    faqs = [
+        ("Is there a Petit Planet update or maintenance today?", "Petit Planet is running Version 1.0 (launched December 4, 2026) with rolling server-side hotfixes through December 14–17 and two active holiday/winter events: Jingle! It's Starry Surprise Day! (Dec 16–28) and Season of Snowfall (Dec 11–Feb 22). No scheduled server downtime is announced for December 18."),
+        ("When does Jingle! It's Starry Surprise Day! end and when do Stockings open?", "Jingle! It's Starry Surprise Day! runs from December 16 (06:00 server time) to December 28, 2026 (05:59:59 server time). Talk to Mobai starting December 20 to claim and hang your Starry Surprise Stocking, then open your glowing stocking on December 25 for return player gifts."),
+        ("How do you fix the Planetmaker damaged terrain bug after landscaping?", "Following the mid-December hotfix, open Planet Maker on your in-game phone, tap the [...] menu in the corner, and select Repair Damaged Terrain to restore glitched tiles."),
+    ]
+    body = f"""
+    <div class="answer-box">
+      <strong>Version 1.0 is live</strong> (checked {esc(DATA['updated'])}): two holiday/winter events are active right now—<strong>Jingle! It's Starry Surprise Day!</strong> (Dec 16–28) and <strong>Season of Snowfall</strong> (Dec 11–Feb 22)—alongside <strong>Dec 14–17 hotfixes</strong> adding <em>Repair Damaged Terrain</em> in Planet Maker and <a href="/petit-planet/codes/">{CODES_COUNT} active codes</a>.
+    </div>
+
+    <div class="table-wrap" id="active-events">
+      <table>
+        <thead><tr><th>Live Event / Banner</th><th>Active Window</th><th>Key Rewards &amp; Action</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Jingle! It's Starry Surprise Day!</strong></td><td><strong>Dec 16 (06:00) – Dec 28, 2026 (05:59:59 Server Time)</strong></td><td>Pop 3 daily star balloons with Starry Surprise Bells, shop Loomix Mart (Starlight Parade outfit), hang Stocking from Dec 20, unbox Dec 25.</td></tr>
+          <tr><td><strong>Season of Snowfall</strong></td><td><strong>Dec 11, 2026 – Feb 22, 2027 (05:59:59 UTC+8)</strong></td><td>Recruit 3 limited Neighbors (<a href="/petit-planet/neighbors/">Rebella, Medowlyn, Heyu</a>), solve <a href="/petit-planet/snowberry-islet/">Snowberry Islet</a>, level Keepsakes.</td></tr>
+          <tr><td><strong>Seasonal Picks Starsea Call</strong></td><td>Ends <strong>Jan 5, 2027 (05:59:59 Server Time)</strong></td><td>Cloud Waltz &amp; Unfallen Rain outfits (Yarn) + Sprouting Star furniture (Blocks); see <a href="/petit-planet/monetization/">official odds</a>.</td></tr>
+          <tr><td><strong>New Curios Outfits (Dreamseeker)</strong></td><td>Ends <strong>Jan 13, 2027 (05:59:59 Server Time)</strong></td><td>Galactic &amp; Astral Dreamseeker outfits using Curio Sea Whistles (Curio Cloth carries over).</td></tr>
+          <tr><td><strong>New Curios Furniture (Floradise)</strong></td><td>Ends <strong>Feb 24, 2027 (05:29:59 UTC+8)</strong></td><td>Floradise furniture set using Curio Sea Whistles (Curio Blocks carry over).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    {toc}
+    <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section id="starry-surprise">
+      <h2>Jingle! It's Starry Surprise Day! (Dec 16–28, 2026)</h2>
+      <p class="pp-prose">Petit Planet's December holiday celebration unfolds in four overlapping phases across your home planet and Loomix Mart:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Phase &amp; Dates</th><th>How to Participate</th><th>Event Rewards</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Balloon Pop &amp; Bells</strong><br>Dec 16 – Dec 27</td><td>Pick up <strong>Starry Surprise Bells</strong> on the ground, hold the action button to aim the arc, and throw at the <strong>3 daily star balloons</strong> drifting overhead.</td><td><strong>Starry Balloon Boxes</strong> containing crafting materials, holiday recipes, titles, reactions, a toggleable fireplace, and a Starry Surprise Candle Stand.</td></tr>
+            <tr><td><strong>2. Loomix Mart Holiday Stock</strong><br>Dec 16 – Dec 28</td><td>Visit Loomix Mart and spend in-game <strong>Footprints</strong> on rotating holiday items before Dec 28 reset.</td><td>Winter home decor and the festive <strong>Starlight Parade</strong> outfit set.</td></tr>
+            <tr><td><strong>3. Gift Planet &amp; Stocking</strong><br>Starts Dec 20</td><td>Talk to <strong>Mobai</strong> for the <em>Surprise from the Stars</em> quest, stargaze to spot the passing Gift Planet, write a wish, wrap a gift to send across the Starsea, and hang your <strong>Starry Surprise Stocking</strong> indoors.</td><td>Prepares your return Surprise Box and unlocks the Christmas Day exchange.</td></tr>
+            <tr><td><strong>4. Starry Surprise Eve &amp; Day</strong><br>Dec 24 – Dec 25</td><td>Check your glowing <strong>Starry Surprise Stocking</strong> on December 25 and speak with Mobai.</td><td>Return Surprise Boxes gifted by other players plus special holiday recipes from Mobai.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      {fig('/assets/petit-planet/frames/snowfall-rewards.webp', 'Official Season of Snowfall winter event furniture preview showing Florium Gift Sleigh, Florium Secret Bench, Florium Waltz Pillar, and Medowlyn', 'Alongside Starry Surprise Day, Season of Snowfall runs through Feb 22, 2027 with limited Neighbors and Florium furniture rewards.', eager=True)}
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="patch-notes">
+      <h2>December 2026 Patch Notes, Hotfixes &amp; Known Issues</h2>
+      <p class="pp-prose">HoYoverse deploys small Version 1.0 fixes through seamless hotfixes and official notices rather than long weekly maintenance windows. Key confirmed changes since launch:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Update / Notice</th><th>Key Fixes &amp; Player Impact</th></tr></thead>
+          <tbody>
+            <tr><td><strong>2026-12-16</strong></td><td>Account Penalty Notice (CMS 168410) &amp; Holiday Kickoff</td><td>Published fair-play enforcement notice against unauthorized third-party tools and opened <strong>Jingle! It's Starry Surprise Day!</strong> at 06:00 server time.</td></tr>
+            <tr><td><strong>2026-12-14 – 12-17</strong></td><td>Mid-December Optimization Hotfixes</td><td>Fixed damaged terrain failing to repair after landscaping (manual fix: <strong>Planet Maker → <code>[...]</code> → Repair Damaged Terrain</strong>); patched an exploit moving immovable facilities; temporarily disabled canceling <strong>Msafiri's Co-Op Expedition</strong> while fixing a tracking bug (full rewards still grant on completion); fixed Cooking Counter malfunctions, Greenmarket abnormal price spikes, Neighbor arrival/Heyu dialogue glitches, and removed rich-text color tags in MiniCorner.</td></tr>
+            <tr><td><strong>2026-12-11</strong></td><td>Season of Snowfall Launch &amp; Fan Creations Guide v1.0</td><td>Opened Season of Snowfall (Hexia Zone H84, <a href="/petit-planet/snowberry-islet/">Snowberry Islet</a>, 3 limited Neighbors, Solo/Duo Travel Pass) and released official Fan Creations guidelines.</td></tr>
+            <tr><td><strong>2026-12-05 – 12-06</strong></td><td>Launch Week Hotfixes</td><td>Fixed Omnidex search failures, Today's Greenmarket price-change icon display, stuck Memo objectives, photo-capture errors, furniture rendering glitches, and Neighbor dialogue loops.</td></tr>
+            <tr><td><strong>2026-12-04</strong></td><td>Version 1.0 Global Launch</td><td>Servers opened across America, Europe, Asia, and TW,HK,MO on PC (HoYoPlay, Epic, Google Play Games PC), iOS, and Android.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      {fig('/assets/petit-planet/frames/incline-ramp-place.webp', 'Petit Planet Planet Maker overhead build view showing cliff ledges, a wooden incline, water, and placement controls', 'If landscaping leaves glitched terrain after an edit, open Planet Maker, tap the [...] menu, and run Repair Damaged Terrain.')}
+    </section>
+
+    <section id="schedule">
+      <h2>Update Cadence, Daily Reset &amp; Official Channels</h2>
+      <ul>
+        <li><strong>Daily content &amp; event rollover:</strong> All event phases, Balloon Pop spawns, Glenn's Goods Hot Picks, and daily check-ins reset at <strong>06:00 server time</strong> (<a href="/petit-planet/beginner-guide/#daily-reset">all 4 server timezones</a>).</li>
+        <li><strong>Next major seasonal milestone:</strong> Season of Snowfall stays live through <strong>February 22, 2027 (05:59:59 UTC+8)</strong>, with Travel Pass sales closing three hours earlier at 02:59:59 UTC+8.</li>
+        <li><strong>Official announcements:</strong> Check full probability disclosures, fair-play notices, and major version announcements directly on the <a href="https://planet.hoyoverse.com/en-us/home" rel="noopener noreferrer" target="_blank">official Petit Planet website</a>, and bookmark our <a href="/petit-planet/codes/">Petit Planet Codes page</a> for newly dropped promotional codes.</li>
+      </ul>
+    </section>
+    """
+    return body, faqs, []
+
+
 BUILDERS = {
     "": build_hub,
     "codes": build_codes,
+    "updates": build_updates,
     "neighbors": build_neighbors,
     "monetization": build_monetization,
     "hexia-vs-taffeh": build_hexia_taffeh,

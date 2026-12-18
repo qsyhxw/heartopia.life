@@ -108,10 +108,10 @@
       "updated": "2026-12-18",
       "og_image": "/assets/petit-planet/store-ui/redeem-portal.webp",
       "related": [
+        "updates",
         "monetization",
         "beginner-guide",
         "neighbors",
-        "dough-farming",
         ""
       ]
     },
@@ -188,10 +188,10 @@
       "updated": "2026-12-18",
       "og_image": "/assets/petit-planet/frames/beginner-planetmaker.webp",
       "related": [
+        "updates",
         "incline",
         "materials",
         "recipes",
-        "hexia-vs-taffeh",
         ""
       ]
     },
@@ -328,10 +328,30 @@
       "updated": "2026-12-18",
       "og_image": "/assets/petit-planet/frames/snowberry-island.webp",
       "related": [
+        "updates",
         "neighbors",
         "incline",
         "materials",
+        ""
+      ]
+    },
+    {
+      "slug": "updates",
+      "title": "Petit Planet Updates & Patch Notes — Active Events",
+      "h1": "Petit Planet Updates, Patch Notes & Current Events",
+      "description": "Track Petit Planet Version 1.0 updates, Dec 4–17 hotfixes (Repair Damaged Terrain), and active events including Starry Surprise Day (Dec 16–28).",
+      "section": "Events",
+      "format": "other",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-18",
+      "og_image": "/assets/petit-planet/frames/snowfall-rewards.webp",
+      "related": [
+        "snowberry-islet",
         "codes",
+        "beginner-guide",
+        "neighbors",
         ""
       ]
     },
@@ -809,6 +829,50 @@
       "name": "Trixie",
       "role": "Event & Seasonal Manager",
       "function": "Runs seasonal tasks and limited-time planet activities."
+    }
+  ],
+  "bazaar_npcs": [
+    {
+      "slug": "nalo",
+      "name": "Nalo",
+      "role": "Cafe Untamed Manager (AI Chat)",
+      "location": "Galactic Bazaar — Cafe Untamed",
+      "function": "Hosts free-text AI conversations at Cafe Untamed and tied into the Final Beta memory carryover survey."
+    },
+    {
+      "slug": "riffe",
+      "name": "Riffe",
+      "role": "Bonfire Storyteller (AI Chat)",
+      "location": "Galactic Bazaar — Bonfire",
+      "function": "Runs Riffe's Story Soup, an interactive riddle and word-guessing mini-game around the Bazaar bonfire."
+    },
+    {
+      "slug": "goodman",
+      "name": "Goodman",
+      "role": "Entrance & Notice Board Host (AI Chat)",
+      "location": "Galactic Bazaar — Entrance / Notice Board",
+      "function": "Patrols near the entrance and triggers the Daily Mingle photo task when you message him in text chat."
+    },
+    {
+      "slug": "aleo",
+      "name": "Aleo",
+      "role": "Stage Mini-Game Host",
+      "location": "Galactic Bazaar — Aleo's Stage",
+      "function": "Hosts Pitch & Profit and Beat Boogie for the Bazaar Peel Palooza checklist."
+    },
+    {
+      "slug": "civilla",
+      "name": "Civilla",
+      "role": "Magic Wheel Host",
+      "location": "Galactic Bazaar — Central Plaza",
+      "function": "Operates the Hat-Trick Magic Wheel (1–6 ticket spins for plushies and Bazaar rewards)."
+    },
+    {
+      "slug": "nimue",
+      "name": "Nimue",
+      "role": "Spell Salon & Dye Exchange",
+      "location": "Galactic Bazaar — Spell Salon",
+      "function": "Handles hair dyeing and exchanges Gold Stellar hybrid flowers for free Spellbubbles."
     }
   ],
   "hub_cards": [
