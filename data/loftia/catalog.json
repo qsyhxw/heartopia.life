@@ -1,17 +1,19 @@
 {
-  "updated": "2026-12-16",
-  "updatedLabel": "December 16, 2026",
-  "patch": "Early Access Patch #5",
+  "updated": "2026-12-18",
+  "updatedLabel": "December 18, 2026",
+  "patch": "Frosted Skies Update",
   "priceUsd": "$29.99",
+  "saleStatusLabel": "$23.99 (20% off; reg. $29.99)",
+  "saleDetail": "currently 20% off at $23.99 USD on Steam through January 4, 2027 at 1:00 PM EST",
   "launchDate": "November 3, 2026",
-  "upcomingUpdate": "Frosted Skies winter update deploys December 17, 2026 at 11:00 AM EST / 4:00 PM UTC (up to 1 hour downtime; full notes follow maintenance).",
+  "upcomingUpdate": "Frosted Skies winter update is live (released December 17, 2026): Kindwood Tree World Project, Pet Penguin, Player Trading, Photo Mode, Kassim's Wishing Well daily fish Dew requests, and 20% off Steam Winter Sale ($23.99 through Jan 4, 2027).",
   "upcomingMilestone": {
-    "badge": "DEC 17 MAINTENANCE · 16:00 UTC",
-    "headline": "Frosted Skies winter update incoming.",
-    "eyebrow": "WINTER UPDATE NOTICE",
-    "title": "Frosted Skies (Dec 17, 16:00 UTC)",
-    "summary": "Maintenance runs up to 1 hour. Official teaser lists a new World Project, island, Photo Mode, Trading, and Pet Penguin.",
-    "linkText": "See patch & roadmap status →",
+    "badge": "FROSTED SKIES LIVE · 20% OFF",
+    "headline": "Winter update live & $23.99 Steam sale.",
+    "eyebrow": "FROSTED SKIES LIVE",
+    "title": "Frosted Skies + 20% Off ($23.99)",
+    "summary": "Kindwood Tree project, Pet Penguin, Player Trading, Wishing Well fish Dew requests, and 20% off Steam through Jan 4, 2027.",
+    "linkText": "See update & sale details →",
     "href": "/loftia/platforms/#roadmap"
   },
   "fish": [
@@ -127,7 +129,7 @@
     {"name": "Duck", "method": "Exploration Location Pieces", "requirements": "Collect 50 Duck Location Pieces from chests and exploration across regions", "maxLevel": "Level 5", "status": "Available now", "cat": "pieces"},
     {"name": "Alpaca", "method": "Exploration Location Pieces", "requirements": "Collect 50 Alpaca Location Pieces from world chests (Gridfall / regional exploration)", "maxLevel": "Level 5", "status": "Available now", "cat": "pieces"},
     {"name": "Tortoise", "method": "Exploration Location Pieces (drop rates tuned in late-Nov patch)", "requirements": "Collect 50 Tortoise Location Pieces from world chests and exploration drops", "maxLevel": "Level 5", "status": "Available now", "cat": "pieces"},
-    {"name": "Pet Penguin", "method": "Frosted Skies Winter Update (deploys Dec 17, 2026)", "requirements": "Exact adoption steps will be confirmed after Dec 17 16:00 UTC maintenance notes", "maxLevel": "TBA", "status": "Coming Dec 17", "cat": "upcoming"}
+    {"name": "Pet Penguin", "method": "Frosted Skies Winter Update (live since Dec 17, 2026)", "requirements": "Added with Frosted Skies alongside the Kindwood Tree World Project in Loftia City; also eligible for Joanna's Pet Styles after All Paws on Deck", "maxLevel": "Level 5", "status": "Available now", "cat": "world-project"}
   ],
   "petLevels": [
     {"level": "Level 1", "xp": "500 XP", "unlocks": "Starter pet interaction & first companionship milestone"},
@@ -146,7 +148,7 @@
     {"category": "Pet Habitats", "start": "1 (Free)", "tier1": "2 (500 Dew)", "tier2": "3 (2,500 Dew + 10 Bloom)", "tier3": "4 (5,000 Dew + 25 Bloom)", "tier4": "— (Max 4)"},
     {"category": "Island Presets", "start": "1 (Free)", "tier1": "2 (10,000 Dew + 10 Bloom)", "tier2": "3 (20,000 Dew + 25 Bloom)", "tier3": "— (Max 3)", "tier4": "—"},
     {"category": "Structural Items", "start": "10 (Free)", "tier1": "15 (500 Dew)", "tier2": "20 (1,000 Dew)", "tier3": "25 (5,000 Dew + 5 Bloom)", "tier4": "30 (10,000 Dew + 10 Bloom)"},
-    {"category": "Other Placeables", "start": "50 (Free)", "tier1": "75 (175 Dew)", "tier2": "100 (2,500 Dew)", "tier3": "125 (5,000 Dew + 5 Bloom)", "tier4": "150 (10,000 Dew + 10 Bloom)"},
+    {"category": "Other Placeables", "start": "50 (Free)", "tier1": "75 (175 Dew)", "tier2": "100 (2,500 Dew)", "tier3": "125 (5,000 Dew + 5 Bloom)", "tier4": "150 (10,000 Dew + 10 Bloom); +2 Frosted Skies tiers up to 200"},
     {"category": "Mannequins", "start": "1 (Free)", "tier1": "2 (1,000 Dew)", "tier2": "3 (2,500 Dew + 10 Bloom)", "tier3": "4 (5,000 Dew + 25 Bloom)", "tier4": "— (Max 4)"}
   ],
   "mainQuests": [
@@ -185,20 +187,20 @@
     [33, "Rooting for Survival", "Hazel, Herb", "Current Early Access finale arc"]
   ],
   "platforms": [
-    {"platform": "Windows PC (Steam)", "available": "Available now (EA Nov 3, 2026)", "price": "$29.99 USD", "onlineSub": "None (internet required)", "crossplay": "Confirmed with Epic & macOS servers"},
+    {"platform": "Windows PC (Steam)", "available": "Available now (EA Nov 3, 2026)", "price": "$29.99 USD ($23.99 Steam Sale, 20% off through Jan 4, 2027)", "onlineSub": "None (internet required)", "crossplay": "Confirmed with Epic & macOS servers"},
     {"platform": "Windows PC (Epic Games)", "available": "Available now (EA Nov 3, 2026)", "price": "$29.99 USD", "onlineSub": "None (internet required)", "crossplay": "Confirmed with Steam & macOS servers"},
-    {"platform": "macOS (Steam & Epic)", "available": "Available now (EA Nov 3, 2026)", "price": "$29.99 USD", "onlineSub": "None (internet required)", "crossplay": "Confirmed with Windows PC servers"},
-    {"platform": "Steam Deck", "available": "Supported now via Steam", "price": "$29.99 USD (Steam copy)", "onlineSub": "None (internet required)", "crossplay": "Same PC/Mac MMO servers; full controller support"},
+    {"platform": "macOS (Steam & Epic)", "available": "Available now (EA Nov 3, 2026)", "price": "$29.99 USD ($23.99 on Steam through Jan 4, 2027)", "onlineSub": "None (internet required)", "crossplay": "Confirmed with Windows PC servers"},
+    {"platform": "Steam Deck", "available": "Supported now via Steam", "price": "$29.99 USD ($23.99 Steam Sale through Jan 4, 2027)", "onlineSub": "None (internet required)", "crossplay": "Same PC/Mac MMO servers; full controller support"},
     {"platform": "Nintendo Switch", "available": "Planned for 2027", "price": "TBA", "onlineSub": "Nintendo Switch Online required ($20/yr US)", "crossplay": "Developer-researched; full cross-store matrix TBD"},
     {"platform": "PlayStation 5 & Xbox", "available": "Not announced", "price": "N/A", "onlineSub": "N/A", "crossplay": "No console dates confirmed beyond Switch"},
     {"platform": "Mobile (iOS / Android / iPad)", "available": "Not announced", "price": "N/A", "onlineSub": "N/A", "crossplay": "No mobile release announced as of Dec 2026"}
   ],
   "homeFaq": [
-    ["Can you sell fish in Loftia?", "No. Fish cannot be sold directly for Dew in Early Access. Donate your catches to the Central Lake, Overgrowth, and Museum Research Stations to unlock tool and station upgrades—see the full 28-species Loftia fishing guide for every habitat."],
+    ["Can you sell fish in Loftia?", "You still cannot sell raw fish directly at regular shops, but since the Frosted Skies update you can earn Dews from catches at Kassim's Wishing Well in the Bamboo Forest (8 daily fish requests, donated one fish at a time). Continue donating species to Research Stations and Contribution Bins for tool upgrades—see the full 28-species Loftia fishing guide."],
     ["Are there active Loftia gift codes right now?", "Loftia does not have permanent public free gift codes as of December 2026. Only Kickstarter/Backer keys (redeemed at loftia.gg/account) are permanently claimable, while Twitch Drops are offered only during official limited-time campaign windows—check our platforms & drops guide for eligibility and linking steps."],
-    ["Is Loftia coming to Nintendo Switch, Switch 2, PS5, Xbox, or mobile?", "Loftia is live now on Windows PC, macOS (Steam and Epic Games Store), and Steam Deck for $29.99 USD. Nintendo Switch is officially planned for 2027 (requiring Nintendo Switch Online). Switch 2, PS5, Xbox, and mobile have no announced release dates."],
+    ["Is Loftia coming to Nintendo Switch, Switch 2, PS5, Xbox, or mobile?", "Loftia is live now on Windows PC, macOS (Steam and Epic Games Store), and Steam Deck at $29.99 USD regular price (20% off at $23.99 USD on Steam through January 4, 2027 at 1:00 PM EST). Nintendo Switch is officially planned for 2027 (requiring Nintendo Switch Online). Switch 2, PS5, Xbox, and mobile have no announced release dates."],
     ["Can you play Loftia solo or offline?", "You can play Loftia solo without hitting any progression wall, and solo players can clear main quests and island upgrades alone. However, Loftia is an always-online MMO and does not support offline play."],
     ["Why is the Progression tab locked in Loftia?", "If the Progression screen inside your Pebblet is still grayed out, speak with Amani in Loftia City and finish her early permit quests. Relogging after completing the quest forces the tab to unlock if it stays stuck."],
-    ["What is the max pet level in Loftia, and how many pets can you adopt?", "Earnable in-game pets cap at Friendship Level 5 (requiring 500 to 3,000 XP per tier). Six pets can be unlocked right now—Small Dog, Shorthair Cat, Capybara, Duck, Alpaca, and Tortoise—with a Pet Penguin teased for the December 17 Frosted Skies update."]
+    ["What is the max pet level in Loftia, and how many pets can you adopt?", "Earnable in-game pets cap at Friendship Level 5 (requiring 500 to 3,000 XP per tier). Seven pets can be adopted right now—Small Dog, Shorthair Cat, Capybara, Duck, Alpaca, Tortoise, and the Pet Penguin added in the Frosted Skies update—plus 7 Pet Style bundles unlocked by inspiring Joanna after starting All Paws on Deck."]
   ]
 }

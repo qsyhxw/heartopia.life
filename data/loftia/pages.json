@@ -7,8 +7,8 @@
     "title": "Loftia fish locations and missing-fish checks",
     "fullTitle": "Loftia fish locations and missing-fish checks | Heartopia.Life",
     "description": "For Nassau Grouper and Giant Sea Bass, start at the Hanging Gardens lake. For Moapa Dace and Dalhousie Catfish, switch to Overgrowth. Bahia Brain Coral belongs to The Grove.",
-    "cardHint": "Searchable 28-species habitat database plus research bundles and fish uses.",
-    "answer": "All 28 Loftia aquatic species span 7 habitats (grouped into 6 filter zones below): Bamboo Forest, Lake / Deep Lake, Overgrowth, The Grove, Hills, and Underground Cave / Secret Lake. Fish cannot be sold for Dew—donate catches to Research Stations to unlock tool upgrades.",
+    "cardHint": "Searchable 28-species habitat database plus Wishing Well Dew requests and bundles.",
+    "answer": "All 28 Loftia aquatic species span 7 habitats (grouped into 6 filter zones below): Bamboo Forest, Lake / Deep Lake, Overgrowth, The Grove, Hills, and Underground Cave / Secret Lake. Raw fish still cannot be sold at regular shops, but since Frosted Skies you can earn Dews by donating catches to Kassim's Wishing Well (8 daily requests in Bamboo Forest) alongside Research Station bundles.",
     "image": "hanging-gardens.webp",
     "imageWidth": 1600,
     "imageHeight": 1600,
@@ -24,7 +24,7 @@
     "sections": [
       [
         "What to do with fish in Loftia (can you sell fish?)",
-        "<p>You cannot sell raw fish directly for Dew in Early Access. Keep your catches instead of discarding them—every species feeds into the core progression loop:</p><ul><li><strong>Research Station bundles:</strong> Donate species at Central Lake, Overgrowth, and Museum Research Stations to unlock Project Station Lv.2, Refining Station Lv.2, Hammer Lv.2, Pruners Lv.2, and Bounce Shoes.</li><li><strong>Contribution Bins:</strong> Floating Village and district Contribution Bins regularly request specific catches such as Atlantic Salmon and Ivell's Sea Anemone for community rewards.</li><li><strong>Story &amp; quest turn-ins:</strong> Quests such as <em>Blind Date</em> require subterranean catches like Haditha Cavefish.</li></ul><figure><img src=\"/assets/loftia/frames/floating-village-fishing-bin.webp\" alt=\"In-game Floating Village Contribution Bin tracker requesting Ivell Sea Anemone and Atlantic Salmon\" width=\"960\" height=\"600\" loading=\"lazy\"><figcaption>Floating Village Contribution Bin requesting Ivell's Sea Anemone and Atlantic Salmon in Early Access.</figcaption></figure>",
+        "<p>You still cannot sell raw fish directly for cash at regular shops, but the <strong>Frosted Skies update (December 17, 2026)</strong> gave extra catches a repeatable Dew payout alongside core progression:</p><ul><li><strong>Kassim's Wishing Well (Bamboo Forest):</strong> Complete up to <strong>8 daily fish requests</strong> for Dews and varying rewards. You can donate one fish at a time (Kassim checks them and releases them back into the water); completed requests refresh at the next daily reset, while unfinished requests keep their progress.</li><li><strong>Research Station bundles:</strong> Donate species at Central Lake, Overgrowth, and Museum Research Stations to unlock Project Station Lv.2, Refining Station Lv.2, Hammer Lv.2, Pruners Lv.2, and Bounce Shoes.</li><li><strong>Contribution Bins:</strong> Floating Village and district Contribution Bins regularly request specific catches such as Atlantic Salmon and Ivell's Sea Anemone for community rewards.</li><li><strong>Story &amp; quest turn-ins:</strong> Quests such as <em>Blind Date</em> require subterranean catches like Haditha Cavefish.</li></ul><figure><img src=\"/assets/loftia/frames/floating-village-fishing-bin.webp\" alt=\"In-game Floating Village Contribution Bin tracker requesting Ivell Sea Anemone and Atlantic Salmon\" width=\"960\" height=\"600\" loading=\"lazy\"><figcaption>Floating Village Contribution Bin requesting Ivell's Sea Anemone and Atlantic Salmon in Early Access.</figcaption></figure>",
         "what-to-do-with-fish"
       ],
       [
@@ -42,6 +42,7 @@
   {
     "slug": "materials",
     "shortTitle": "Materials Database",
+    "updated": "December 16, 2026 · Early Access Patch #5",
     "format": "database",
     "filterJs": true,
     "title": "Loftia materials chain for ivy, lignin and carbon fiber",
@@ -82,6 +83,7 @@
   {
     "slug": "rail-boots",
     "shortTitle": "Rail Boots Unlock",
+    "updated": "December 16, 2026 · Early Access Patch #5",
     "format": "location",
     "title": "Loftia Rail Boots recipe and unlock checks",
     "fullTitle": "Loftia Rail Boots recipe and unlock checks | Heartopia.Life",
@@ -121,11 +123,11 @@
     "slug": "pets",
     "shortTitle": "All Pets & Max Level",
     "format": "location",
-    "title": "Loftia pets guide: how to get all 6 pets & max level",
-    "fullTitle": "Loftia Pets Guide: How to Get All 6 Pets & Max Level",
-    "description": "Unlock all 6 Loftia pets (Dog, Cat, Capybara, Duck, Alpaca, Tortoise), farm Location Pieces, reach Friendship Max Level 5, and unlock pet outfits.",
-    "cardHint": "Dog, Cat, Capybara, Duck, Alpaca, Tortoise unlocks, Lv.5 XP table, and outfits.",
-    "answer": "Six pets can be adopted now in Loftia Early Access: Small Dog, Shorthair Cat, and Capybara via quests, plus Duck, Alpaca, and Tortoise via 50 Location Pieces each. Earnable pets cap at Friendship Level 5; a Pet Penguin arrives with Frosted Skies (Dec 17).",
+    "title": "Loftia pets guide: how to get all 7 pets & max level",
+    "fullTitle": "Loftia Pets Guide: How to Get All 7 Pets & Max Level",
+    "description": "Unlock all 7 Loftia pets (Dog, Cat, Capybara, Duck, Alpaca, Tortoise, Penguin), reach Max Level 5, and unlock Joanna's Pet Styles in Frosted Skies.",
+    "cardHint": "All 7 pets (incl. Penguin), Lv.5 XP table, and Joanna's Pet Styles.",
+    "answer": "Seven pets can be adopted in Loftia: Dog, Cat, and Capybara via quests, Duck, Alpaca, and Tortoise via 50 Location Pieces each, plus the Frosted Skies Pet Penguin. Earnable pets cap at Friendship Level 5.",
     "image": "frames/pet-duck-room.webp",
     "imageWidth": 960,
     "imageHeight": 540,
@@ -139,8 +141,8 @@
     ],
     "sections": [
       [
-        "All 6 earnable pets and how to unlock them",
-        "{{PETS_TABLE}}<p class='lf-notice'><strong>Frosted Skies update note:</strong> The official winter teaser announces a <strong>Pet Penguin</strong> and new pet hats for the December 17, 2026 update (16:00 UTC maintenance). Exact adoption steps will be added here once the full Update Notes go live.</p>",
+        "All 7 earnable pets and how to unlock them",
+        "{{PETS_TABLE}}<p class='lf-notice'><strong>Frosted Skies update (live Dec 17, 2026):</strong> The <strong>Pet Penguin</strong> is now live to adopt alongside the <strong>Kindwood Tree</strong> World Project in Loftia City. The Community Pass also includes the <strong>Holiday Pet Hats</strong> bundle (one hat each for Dog, Cat, Capybara, Alpaca, Tortoise, Duck, and Penguin), which opens automatically when claimed.</p>",
         "all-pets"
       ],
       [
@@ -154,8 +156,8 @@
         "piece-pets"
       ],
       [
-        "Pet Friendship max level (Level 5), XP table, and pet outfits",
-        "<p>Earnable in-game pets reach a maximum of <strong>Friendship Level 5</strong> (paid Backer Boutique cosmetic pets do not use the friendship XP track). Buying or claiming a pet outfit does not unlock the pet itself—adopt the companion first, then equip unlocked styles and accessories.</p>{{PET_LEVELS_TABLE}}",
+        "Pet Friendship max level (Level 5), XP table, and Joanna's Pet Styles",
+        "<p>Earnable in-game pets reach a maximum of <strong>Friendship Level 5</strong> (paid Backer Boutique cosmetic pets do not use the friendship XP track). Buying or claiming a pet outfit does not unlock the pet itself—adopt the companion first, then equip unlocked styles and accessories.</p><p><strong>Frosted Skies Pet Styles (<em>All Paws on Deck</em>):</strong> After finishing <em>Too Many Spores Spoil the Soup (#28)</em> and <em>Fur-ther Investigation (#26)</em>, visit Joanna in the Hanging Gardens to start <strong>All Paws on Deck</strong>. Inspiring Joanna unlocks <strong>7 Pet Style bundles</strong> across Dogs, Cats, Alpacas, Tortoises, Ducks, and Penguins (you must have adopted the matching pet first to unlock each bundle).</p>{{PET_LEVELS_TABLE}}",
         "friendship-level"
       ]
     ]
@@ -166,8 +168,8 @@
     "format": "location",
     "title": "Loftia Scrambled Coordinates & Cloud Adventures Guide",
     "fullTitle": "Loftia Scrambled Coordinates & Cloud Adventures Guide",
-    "description": "Get Scrambled Coordinates for Ryder's Adventure Awaits quest, unlock the Daily Goodies Chest, and farm Blooms in Cloud Adventures (updated for Patch #5).",
-    "cardHint": "First 3 coordinates, Daily Goodies Chest unlock, Patch #5 storage rule, and Blooms.",
+    "description": "Get Scrambled Coordinates for Ryder's Adventure Awaits quest, unlock the Daily Goodies Chest, and farm Blooms across the new Frosted Skies Gauntlets.",
+    "cardHint": "First 3 coordinates, Daily Goodies Chest, Frosted Skies Gauntlets, and Blooms.",
     "answer": "Accept Ryder's Adventure Awaits! (#6) quest first, then harvest grass, scrap, and clay around Loftia City until 3 Scrambled Coordinates drop. Return to Ryder to run your intro Cloud Adventure, claim the 15-coordinate completion reward, and unlock Scrambled Coordinates and Blooms in the Daily Goodies Chest.",
     "image": "frames/underground-story-npcs.webp",
     "imageWidth": 960,
@@ -187,8 +189,8 @@
         "first-three"
       ],
       [
-        "Daily Goodies Chest, Blooms, and Patch #5 storage changes",
-        "<p>Checking the Daily Goodies Chest before finishing Ryder's introductory adventure will not give coordinates—both <strong>Scrambled Coordinates</strong> and <strong>Blooms</strong> unlock in the chest only after you complete <em>Adventure Awaits!</em></p><div class='table-wrap'><table><thead><tr><th>Activity / Source</th><th>Coordinate Cost or Yield</th><th>Key Rule (Patch #5)</th></tr></thead><tbody><tr><td><strong>Intro Quest (Adventure Awaits!)</strong></td><td>Gather 3 -> Reward 15</td><td>Must be active before gathering in Loftia City</td></tr><tr><td><strong>Standard Cloud Adventure</strong></td><td>Costs 3 per run</td><td>Counts coordinates in both inventory and storage (Patch #5); grants Community XP</td></tr><tr><td><strong>Daily Goodies Chest</strong></td><td>Daily Coordinates &amp; Blooms</td><td>Unlocks after completing Ryder's intro adventure</td></tr></tbody></table></div><figure><img src=\"/assets/loftia/frames/bounce-shoes-quest-hud.webp\" alt=\"Loftia island scene showing the travel hot air balloon and quest tracker at night\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>After Patch #5, Hot Air Balloons also fast-travel between visited districts alongside Ryder's Airship runs.</figcaption></figure><p>Save your <strong>Blooms</strong> from Cloud Adventures and the Daily Goodies Chest for Tier 3–4 island <a href='/loftia/beginner-guide/#permits'>Permits</a> and alternative island layouts like the Autumn Island from Milo's shop.</p>",
+        "Daily Goodies Chest, Blooms, and Frosted Skies Adventure updates",
+        "<p>Checking the Daily Goodies Chest before finishing Ryder's introductory adventure will not give coordinates—both <strong>Scrambled Coordinates</strong> and <strong>Blooms</strong> unlock in the chest only after you complete <em>Adventure Awaits!</em></p><div class='table-wrap'><table><thead><tr><th>Activity / Source</th><th>Coordinate Cost or Yield</th><th>Key Rule (Frosted Skies)</th></tr></thead><tbody><tr><td><strong>Intro Quest (Adventure Awaits!)</strong></td><td>Gather 3 -> Reward 15</td><td>Must be active before gathering in Loftia City</td></tr><tr><td><strong>Standard Cloud Adventure</strong></td><td>Costs 3 per run</td><td>Counts coordinates in both inventory and storage; Bloom Boost I &amp; II and Community XP bugs fixed in Frosted Skies</td></tr><tr><td><strong>Daily Goodies Chest</strong></td><td>Daily Coordinates &amp; Blooms</td><td>Unlocks after completing Ryder's intro adventure</td></tr></tbody></table></div><p><strong>New Frosted Skies Adventure Gauntlets:</strong> Finishing the <strong>Kindwood Tree</strong> World Project unlocks new Adventure Islands and <strong>three new Gauntlets</strong>—<em>Bonk, Bonk, Bonk</em> (team Hammer switches), <em>Echo</em> (light-pattern memory), and <em>Pretty Fly</em> (riding wind currents). Leaving Urbex early now asks for confirmation, and Treasure Hunt sign-up alerts display the exact district, area, and countdown.</p><figure><img src=\"/assets/loftia/frames/bounce-shoes-quest-hud.webp\" alt=\"Loftia island scene showing the travel hot air balloon and quest tracker at night\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Hot Air Balloons fast-travel between visited districts alongside Ryder's Airship runs.</figcaption></figure><p>Save your <strong>Blooms</strong> from Cloud Adventures and the Daily Goodies Chest for Tier 3–4 island <a href='/loftia/beginner-guide/#permits'>Permits</a> and alternative island layouts like the Autumn Island from Milo's shop.</p>",
         "adventures-blooms"
       ]
     ]
@@ -200,7 +202,7 @@
     "title": "Loftia on Steam Deck: reported settings and checks",
     "fullTitle": "Loftia on Steam Deck: reported settings and checks | Heartopia.Life",
     "description": "Players report using a 30 FPS cap or the lower-powered launch option. Start with one change, compare the same area, and check adventure controls separately from exploration.",
-    "cardHint": "Recommended 30 FPS cap, launch options, Patch #5 controller shortcuts, and fixes.",
+    "cardHint": "Recommended 30 FPS cap, launch options, Frosted Skies controller shortcuts, and fixes.",
     "answer": "Loftia officially supports Steam Deck and full controller play in Early Access. For smooth handheld battery life and stable frame pacing in busy districts, cap the frame rate to 30 FPS or pick the lower-powered launch option, then test Cloud Adventure platforming controls separately from calm island exploration.",
     "firstScreenHtml": "<ol><li><strong>Lock to 30 FPS:</strong> Cap frame rate in Steam Quick Access (<code>...</code>) to cut fan noise and battery drain.</li><li><strong>Use lower-powered launch:</strong> Switch Steam launch options if Hanging Gardens or Gridfall stutters.</li><li><strong>Reboot on sudden drops:</strong> Restart the Deck after patches before stacking graphics tweaks.</li><li><strong>Test adventure controls:</strong> Check jump and glider sensitivity inside a Cloud Adventure separately.</li></ol>",
     "image": "frames/controller-hud-loftia.webp",
@@ -217,12 +219,12 @@
     "sections": [
       [
         "Symptom-to-fix table for Steam Deck and PC crashes",
-        "<div class='table-wrap'><table><thead><tr><th>Symptom</th><th>Likely Cause</th><th>Fix</th></tr></thead><tbody><tr><td>High fan noise or rapid battery drain</td><td>Uncapped FPS in busy multiplayer plazas</td><td>Apply a <strong>30 FPS</strong> cap in Steam Quick Access; busy hubs may still dip slightly (~25 FPS) during events.</td></tr><tr><td>Stuttering in Hanging Gardens / Gridfall</td><td>Default launch graphics preset</td><td>Select the lower-powered launch option on Steam and test one change at a time.</td></tr><tr><td>Recycler, Seed Maker, or Beehive awkward on D-pad</td><td>Old menu navigation before Patch #5</td><td>Update to <strong>Patch #5</strong> (Dec 9, 2026): use the direct controller shortcut to start stations immediately.</td></tr><tr><td>\"Your client is outdated\" or startup crash</td><td>Pending hotfix or stale Steam cache</td><td>Restart Steam to pull the latest Early Access patch, then verify integrity of game files.</td></tr></tbody></table></div>",
+        "<div class='table-wrap'><table><thead><tr><th>Symptom</th><th>Likely Cause</th><th>Fix</th></tr></thead><tbody><tr><td>High fan noise or rapid battery drain</td><td>Uncapped FPS in busy multiplayer plazas</td><td>Apply a <strong>30 FPS</strong> cap in Steam Quick Access; busy hubs may still dip slightly (~25 FPS) during events.</td></tr><tr><td>Stuttering in Hanging Gardens / Gridfall</td><td>Default launch graphics preset</td><td>Select the lower-powered launch option on Steam and test one change at a time.</td></tr><tr><td>Recycler, Seed Maker, or Beehive awkward on D-pad</td><td>Old menu navigation before Patch #5</td><td>Use the direct controller shortcut added in Patch #5 to start stations immediately.</td></tr><tr><td>Inventory sorting or Vending Machine pricing slow on gamepad</td><td>Pre-Frosted Skies menu controls</td><td>Update to <strong>Frosted Skies (Dec 17, 2026)</strong>: press the <strong>right stick</strong> to open the new inventory sort dropdown (Newest/Oldest/Rarer/Less Rare), and hold <code>+</code> / <code>-</code> in Vending Machines (controller focus also fixed).</td></tr><tr><td>\"Your client is outdated\" or startup crash</td><td>Pending hotfix or stale Steam cache</td><td>Restart Steam to pull the latest Early Access patch, then verify integrity of game files (Frosted Skies also repacked Windows/Mac builds for smaller future Steam patches).</td></tr></tbody></table></div>",
         "fixes"
       ],
       [
         "Controller support, performance HUD, and adventure checks",
-        "<p>Loftia includes native Xbox, DualShock, and DualSense controller layouts alongside keyboard and mouse. You can toggle the built-in FPS and ping readout in the top-right corner to verify whether a slowdown is local GPU load or regional server ping (Patch #5 also prioritizes your local region when joining worlds).</p><figure><img src=\"/assets/loftia/frames/coop-home-fps-hud.webp\" alt=\"Loftia multiplayer scene displaying the top-right FPS and PING performance overlay\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>The top-right FPS and PING overlay helps separate hardware frame pacing from server latency.</figcaption></figure><p>For full Windows and macOS minimum/recommended specs and Switch 2027 details, see the <a href='/loftia/platforms/'>Loftia platforms &amp; specs guide</a>.</p>",
+        "<p>Loftia includes native Xbox, DualShock, and DualSense controller layouts alongside keyboard and mouse. You can toggle the built-in FPS and ping readout in the top-right corner to verify whether a slowdown is local GPU load or regional server ping. Frosted Skies also added a configurable <strong>Compass</strong> under Gameplay Settings (everything, quests and NPCs, quests only, or off) and fixed the controller highlight on Hair Fuzz plus audio staying loud after switching windows.</p><figure><img src=\"/assets/loftia/frames/coop-home-fps-hud.webp\" alt=\"Loftia multiplayer scene displaying the top-right FPS and PING performance overlay\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>The top-right FPS and PING overlay helps separate hardware frame pacing from server latency.</figcaption></figure><p>For full Windows and macOS minimum/recommended specs and Switch 2027 details, see the <a href='/loftia/platforms/'>Loftia platforms &amp; specs guide</a>.</p>",
         "controller-hud"
       ]
     ]
@@ -230,6 +232,7 @@
   {
     "slug": "secret-lake",
     "shortTitle": "Secret Lake Route",
+    "updated": "December 16, 2026 · Early Access Patch #5",
     "format": "location",
     "title": "Loftia Secret Lake route and preparation",
     "fullTitle": "Loftia Secret Lake route and preparation | Heartopia.Life",
@@ -268,6 +271,7 @@
   {
     "slug": "pineapple",
     "shortTitle": "Growing Pineapple",
+    "updated": "December 16, 2026 · Early Access Patch #5",
     "format": "location",
     "title": "Loftia pineapple seeds, growth time and unlock checks",
     "fullTitle": "Loftia pineapple seeds, growth time and unlock checks | Heartopia.Life",
@@ -309,10 +313,10 @@
     "format": "platform",
     "title": "Is Loftia Worth Buying? Early Access Decision Guide",
     "fullTitle": "Is Loftia Worth Buying? Early Access Decision Guide",
-    "description": "Decide if Loftia's $29.99 Early Access fits you: solo vs. MMO co-op, gathering and quest volume, cosmetic shop boundaries, and current PC/Mac/Deck support.",
-    "cardHint": "Clear buy-or-wait decision matrix covering $29.99 pricing, loop, and EA scope.",
-    "answer": "Buy Loftia in Early Access ($29.99 USD on Steam and Epic, PC/Mac/Steam Deck) if you enjoy gathering-and-refining progression, island decorating, pet collecting, and optional neighborhood social play without gacha. Wait for 1.0 or the 2027 Switch release if you dislike fetch quests, want offline play, or expect a finished endgame.",
-    "firstScreenHtml": "<div class='table-wrap'><table><thead><tr><th>What You Want</th><th>Verdict</th><th>Why (Early Access Patch #5)</th></tr></thead><tbody><tr><td>Cozy gathering, farming &amp; decorating with zero gacha</td><td><strong>Buy now</strong></td><td>One-time $29.99 buy-to-play; Backer Boutique is cosmetic-only ($2-$8) with most outfits earned in-game.</td></tr><tr><td>Play solo with optional social events</td><td><strong>Buy now</strong></td><td>All 33 main quests and island permits are solo-friendly; Community Farms and World Projects stay optional.</td></tr><tr><td>Offline handheld play or console launch</td><td><strong>Wait</strong></td><td>Always-online MMO on PC/Mac/Steam Deck; Nintendo Switch planned for 2027 (NSO required), no PS5/Xbox/mobile dates.</td></tr><tr><td>Fast combat or minimal resource loops</td><td><strong>Skip / Wait</strong></td><td>Zero combat; mid-game centers on research bundles, refining chains, and tool tiers.</td></tr></tbody></table></div>",
+    "description": "Decide if Loftia Early Access fits you: $23.99 Steam Winter Sale (20% off, reg. $29.99), Frosted Skies update, solo vs. co-op, and PC/Mac/Deck support.",
+    "cardHint": "Clear buy-or-wait decision matrix covering $23.99 Steam sale, loop, and Frosted Skies.",
+    "answer": "Buy Loftia in Early Access—normally $29.99 USD and 20% off at $23.99 on Steam through January 4, 2027 (1:00 PM EST)—if you enjoy gathering-and-refining progression, island decorating, pet collecting, and optional social play without gacha. Wait for 1.0 or the 2027 Switch release if you dislike fetch quests, want offline play, or expect a finished endgame.",
+    "firstScreenHtml": "<div class='table-wrap'><table><thead><tr><th>What You Want</th><th>Verdict</th><th>Why (Frosted Skies Update)</th></tr></thead><tbody><tr><td>Cozy gathering, farming &amp; decorating with zero gacha</td><td><strong>Buy now</strong></td><td>One-time buy-to-play ($29.99 reg.; <strong>$23.99</strong> on Steam Winter Sale through Jan 4, 2027); Backer Boutique is cosmetic-only ($2-$8).</td></tr><tr><td>Play solo with optional social events</td><td><strong>Buy now</strong></td><td>All 33 main quests and island permits are solo-friendly; instanced Community Farms, Player Trading, and World Projects stay optional.</td></tr><tr><td>Offline handheld play or console launch</td><td><strong>Wait</strong></td><td>Always-online MMO on PC/Mac/Steam Deck; Nintendo Switch planned for 2027 (NSO required), no PS5/Xbox/mobile dates.</td></tr><tr><td>Fast combat or minimal resource loops</td><td><strong>Skip / Wait</strong></td><td>Zero combat; mid-game centers on research bundles, refining chains, and tool tiers.</td></tr></tbody></table></div>",
     "image": "frames/coop-island-trellis.webp",
     "imageWidth": 960,
     "imageHeight": 527,
@@ -327,12 +331,12 @@
     "sections": [
       [
         "What is included in Early Access right now",
-        "<ul><li><strong>Three explorable districts:</strong> Loftia City, The Hanging Gardens (fishing, Community Farms, Overgrowth, Secret Lake), and Gridfall (Concrete Jungle, Air Rails, Museum, Underground Urbex).</li><li><strong>Story &amp; progression depth:</strong> 33 main quests, 26 side quests, 4 Research Stations, 28 aquatic catches, 23 crops, 6 earnable pets (plus Pet Penguin teased for the December 17 Frosted Skies update), and 11 island Permit tiers.</li><li><strong>Active update cadence:</strong> Five patches shipped in the first 6 weeks (Patch #5 added the Wind Turbine World Project, Hot Air Balloon fast travel, and controller shortcuts), with the Frosted Skies winter update deploying December 17, 2026.</li></ul><figure><img class=\"lf-panel-img\" src=\"/assets/loftia/frames/steam-features-en.webp\" alt=\"Official English Steam store feature list for Loftia showing MMO, Online Co-op, and Full Controller Support\" width=\"396\" height=\"311\" loading=\"lazy\"><figcaption>Official Steam store feature listing verified December 16, 2026.</figcaption></figure>",
+        "<ul><li><strong>Three explorable districts:</strong> Loftia City, The Hanging Gardens (fishing, instanced Community Farms, Overgrowth, Secret Lake), and Gridfall (Concrete Jungle, Air Rails, Museum, Underground Urbex).</li><li><strong>Story &amp; progression depth:</strong> 33 main quests, side quests including Frosted Skies' <em>The Secret Loftian</em> and <em>All Paws on Deck</em>, 4 Research Stations, 28 aquatic catches (plus Kassim's Wishing Well daily Dew requests), 23 crops, 7 earnable pets including Pet Penguin, and 11 island Permit categories (with Other Placeables now reaching 200).</li><li><strong>Active update cadence:</strong> Five early patches plus the first free content update, <strong>Frosted Skies (December 17, 2026)</strong>, which added the Kindwood Tree World Project, Snowy Player Island, Player Trading, Photo Mode, three new Adventure Gauntlets, and Polish &amp; Traditional Chinese language options.</li></ul><figure><img class=\"lf-panel-img\" src=\"/assets/loftia/frames/steam-features-en.webp\" alt=\"Official English Steam store feature list for Loftia showing MMO, Online Co-op, and Full Controller Support\" width=\"396\" height=\"311\" loading=\"lazy\"><figcaption>Official Steam store feature listing for Loftia Early Access.</figcaption></figure>",
         "ea-content"
       ],
       [
-        "Key trade-offs before paying $29.99",
-        "<p>Loftia's core loop is deliberately methodical: unlocking higher-tier zones and mobility gear (Bounce Shoes, Locator, Rail Boots) requires completing fishing and material research bundles. Review our <a href='/loftia/materials/'>materials chain</a> and <a href='/loftia/tools-upgrades/'>tools upgrade guide</a> to see if that step-by-step crafting structure sounds rewarding to you.</p><p>Still deciding between cozy MMOs? Compare pricing, platforms, and progression side by side in <a href='/loftia/vs-heartopia-palia/'>Loftia vs Heartopia vs Palia</a>, or inspect system requirements on the <a href='/loftia/platforms/'>platforms page</a>. Check current regional pricing directly on the <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>Loftia Steam Store page ↗</a>.</p>",
+        "Key trade-offs before buying",
+        "<p>Loftia's core loop is deliberately methodical: unlocking higher-tier zones and mobility gear (Bounce Shoes, Locator, Rail Boots) requires completing fishing and material research bundles. Review our <a href='/loftia/materials/'>materials chain</a> and <a href='/loftia/tools-upgrades/'>tools upgrade guide</a> to see if that step-by-step crafting structure sounds rewarding to you. If you were waiting for a discount, the Steam Winter Sale cuts the $29.99 USD regular price by <strong>20% to $23.99 USD</strong> from December 17, 2026 (1:00 PM EST) to January 4, 2027 (1:00 PM EST).</p><p>Still deciding between cozy MMOs? Compare pricing, platforms, and progression side by side in <a href='/loftia/vs-heartopia-palia/'>Loftia vs Heartopia vs Palia</a>, or inspect system requirements on the <a href='/loftia/platforms/'>platforms page</a>. Check current regional pricing directly on the <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>Loftia Steam Store page ↗</a>.</p>",
         "trade-offs"
       ]
     ]
@@ -362,7 +366,7 @@
     "sections": [
       [
         "All 23 crops ranked by Dew per hour",
-        "<p>Choose fast 60+ Dew/hr crops (Blue Cap Mushroom, Tomato, Spinach, Basil, Cauliflower) when actively checking your island, or Grapes on Trellises for low-maintenance multi-harvest schedules. Remember that <strong>fish cannot be sold for Dew</strong>—save catches for <a href='/loftia/fishing/'>Research Stations</a>.</p>{{CROPS_TABLE}}",
+        "<p>Choose fast 60+ Dew/hr crops (Blue Cap Mushroom, Tomato, Spinach, Basil, Cauliflower) when actively checking your island, or Grapes on Trellises for low-maintenance multi-harvest schedules. While raw fish still cannot be sold directly at regular shops, the Frosted Skies update added <strong>Kassim's Wishing Well</strong> in the Bamboo Forest (8 daily fish requests that award Dews), alongside <a href='/loftia/fishing/'>Research Stations</a>.</p>{{CROPS_TABLE}}",
         "crops-dew-hour"
       ],
       [
@@ -372,7 +376,7 @@
       ],
       [
         "Scaling profits with Hydrofarms and Permits",
-        "<p>Once you unlock <strong>Hydrofarms</strong>, place them with their refill tanks facing open walkways so you can keep nutrient solution topped up without rearranging plots. Spend your early Dew profits on <strong>Garden Beds</strong> (Tier 1 is only 25 Dew) and <strong>Processing Stations</strong> (Tier 1 is 300 Dew) via Amani's Permits before buying cosmetics—see all 11 upgrade tracks in the <a href='/loftia/beginner-guide/#permits'>Permits table</a>.</p>",
+        "<p>Once you unlock <strong>Hydrofarms</strong>, place them with their refill tanks facing open walkways so you can keep nutrient solution topped up without rearranging plots. Spend your early Dew profits on <strong>Garden Beds</strong> (Tier 1 is only 25 Dew) and <strong>Processing Stations</strong> (Tier 1 is 300 Dew) via Amani's Permits before buying cosmetics—see all 11 upgrade tracks in the <a href='/loftia/beginner-guide/#permits'>Permits table</a>. Frosted Skies also added a dedicated <strong>Seeds and Tools tab</strong> in Personal Storage, direct transfers from Personal Storage into Share Boxes, and hold-to-adjust <code>+</code>/<code>-</code> pricing in Neighborhood Vending Machines.</p>",
         "hydrofarms"
       ]
     ]
@@ -380,6 +384,7 @@
   {
     "slug": "tools-upgrades",
     "shortTitle": "Tools & Stations",
+    "updated": "December 16, 2026 · Early Access Patch #5",
     "format": "database",
     "filterJs": true,
     "title": "Loftia Tools & Stations Upgrade Guide (Hammer to Boots)",
@@ -436,7 +441,7 @@
     "sections": [
       [
         "How to get a bigger island & unlock all 11 Permit tiers",
-        "<p>Traditional land-mass terraforming is not how island growth works in Early Access. You expand capacity in two ways:</p><ul><li><strong>Increase item &amp; farm caps with Permits:</strong> Talk to <strong>Amani</strong> to upgrade placement caps across 11 Permit categories (Garden Beds, Hydrofarms, Processing Stations, Pet Habitats, Island Presets, and more).</li><li><strong>Switch to a larger island plot:</strong> Buy alternative island variants such as the <strong>Autumn Island</strong> from <strong>Milo's shop</strong> using Blooms for roughly 20–30% more buildable footprint. If you use the Dome House, you can also place beds and stations on upper/roof space.</li></ul>{{PERMITS_TABLE}}<figure><img src=\"/assets/loftia/frames/coop-island-trellis.webp\" alt=\"Expanded Loftia player island featuring customized housing, paths, and grape Trellises\" width=\"960\" height=\"527\" loading=\"lazy\"><figcaption>Combining Amani's Permits with Trellises and Garden Beds maximizes farm output on your island.</figcaption></figure>",
+        "<p>Traditional land-mass terraforming is not how island growth works in Early Access. You expand capacity in two ways:</p><ul><li><strong>Increase item &amp; farm caps with Permits:</strong> Talk to <strong>Amani</strong> to upgrade placement caps across 11 Permit categories (Garden Beds, Hydrofarms, Processing Stations, Pet Habitats, Island Presets, and more). In <strong>Frosted Skies (Dec 17, 2026)</strong>, <strong>Other Placeables</strong> gained two new upgrade tiers, raising the decoration cap from <strong>150 to 200</strong>.</li><li><strong>Switch to a larger or seasonal island plot:</strong> Buy alternative island variants such as the <strong>Autumn Island</strong> from <strong>Milo's shop</strong> using Blooms for roughly 20–30% more buildable footprint, or unlock the <strong>Snowy Player Island</strong> for Sols after the Kindwood Tree World Project decoration phase. If you use the Dome House, you can also place beds and stations on upper/roof space.</li></ul>{{PERMITS_TABLE}}<figure><img src=\"/assets/loftia/frames/coop-island-trellis.webp\" alt=\"Expanded Loftia player island featuring customized housing, paths, and grape Trellises\" width=\"960\" height=\"527\" loading=\"lazy\"><figcaption>Combining Amani's Permits with Trellises and Garden Beds maximizes farm output on your island.</figcaption></figure>",
         "permits"
       ],
       [
@@ -446,7 +451,7 @@
       ],
       [
         "5 common beginner mistakes to avoid",
-        "<ul><li><strong>Trying to sell fish for Dew:</strong> Fish have no direct cash sell price—donate them to Research Stations and Contribution Bins instead.</li><li><strong>Checking the Daily Goodies Chest too early:</strong> It only grants Coordinates and Blooms after completing Ryder's <em>Adventure Awaits!</em></li><li><strong>Spending Carbon Fiber without a budget:</strong> Save 2 for the Locator and 3 for <a href='/loftia/rail-boots/'>Rail Boots</a>.</li><li><strong>Planting Pineapple in Trellises:</strong> Pineapple needs a Garden Bed; save Trellises for vertical crops like Grapes.</li><li><strong>Ignoring Global Village Effort status:</strong> Buying Kun's Lv.3 recipes during \"Good\" community status saves up to 200 Dew per recipe.</li></ul>",
+        "<ul><li><strong>Discarding extra fish or expecting a shop sell button:</strong> Raw fish cannot be sold at regular shops—donate species to Research Stations and Contribution Bins first, then turn extra catches into Dews via <strong>Kassim's Wishing Well</strong> (8 daily fish requests in Bamboo Forest, added in Frosted Skies).</li><li><strong>Checking the Daily Goodies Chest too early:</strong> It only grants Coordinates and Blooms after completing Ryder's <em>Adventure Awaits!</em></li><li><strong>Spending Carbon Fiber without a budget:</strong> Save 2 for the Locator and 3 for <a href='/loftia/rail-boots/'>Rail Boots</a>.</li><li><strong>Planting Pineapple in Trellises:</strong> Pineapple needs a Garden Bed; save Trellises for vertical crops like Grapes.</li><li><strong>Leaving the new Compass off when hunting NPCs:</strong> Turn on the Frosted Skies <strong>Compass</strong> under Gameplay Settings to track quests, NPCs, points of interest, and friends; also check Global Village Effort status before buying Kun's Lv.3 recipes to save up to 200 Dew per recipe.</li></ul>",
         "mistakes"
       ]
     ]
@@ -457,9 +462,9 @@
     "format": "platform",
     "title": "Loftia Platforms, Price, Switch 2027, Co-op & Roadmap",
     "fullTitle": "Loftia Platforms, Price, Switch 2027, Co-op & Roadmap",
-    "description": "Loftia platforms & pricing: PC, Mac & Steam Deck ($29.99), Switch 2027 (NSO required), PS5/Xbox/mobile status, solo/co-op MMO rules, and Frosted Skies.",
-    "cardHint": "7-platform matrix, $29.99 pricing, PC/Mac specs, co-op rules, and codes/Drops.",
-    "answer": "Loftia is available now in Early Access on Windows PC, macOS (Steam and Epic Games Store), and Steam Deck for $29.99 USD with full controller support. Nintendo Switch is planned for 2027 (requiring Nintendo Switch Online), while Switch 2, PS5, Xbox, and mobile have no announced release dates. An internet connection is always required, even when playing solo.",
+    "description": "Loftia platforms & pricing: PC, Mac & Steam Deck ($23.99 Steam sale, reg. $29.99), Switch 2027, PS5/Xbox/mobile status, co-op, and Frosted Skies.",
+    "cardHint": "7-platform matrix, $23.99 Steam sale (reg. $29.99), PC/Mac specs, co-op, and Frosted Skies.",
+    "answer": "Loftia is live in Early Access on Windows PC, macOS (Steam and Epic Games Store), and Steam Deck at $29.99 USD regular price—currently 20% off at $23.99 USD on Steam through January 4, 2027 (1:00 PM EST)—with full controller support. Nintendo Switch is planned for 2027 (Nintendo Switch Online required), while Switch 2, PS5, Xbox, and mobile have no announced dates. An internet connection is always required, even solo.",
     "firstScreenHtml": "{{PLATFORMS_TABLE}}",
     "image": "frames/coop-island-trellis.webp",
     "imageWidth": 960,
@@ -475,17 +480,17 @@
     "sections": [
       [
         "Official Steam features and PC / Mac system requirements",
-        "<p>Loftia is a one-time buy-to-play release (<strong>$29.99 USD</strong>, no deluxe tiers, no subscription, and no gacha). Optional cosmetics live in the Backer Boutique ($2–$4 per item, up to $8 per outfit bundle). Grab the PC/Mac client on the <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>official Steam Store ↗</a> or read Qloud Games' <a href='https://loftia.gg/early-access' rel='noopener noreferrer' target='_blank'>Early Access FAQ ↗</a>.</p><div class='lf-shot-grid'><figure><img class=\"lf-panel-img\" src=\"/assets/loftia/frames/steam-features-en.webp\" alt=\"Steam store features for Loftia listing MMO, Online Co-op, Family Sharing, and Full Controller Support\" width=\"396\" height=\"311\" loading=\"lazy\"><figcaption>Steam store feature tags (verified December 16, 2026).</figcaption></figure><figure><img class=\"lf-panel-img\" src=\"/assets/loftia/frames/steam-sysreq-en.webp\" alt=\"Steam minimum and recommended Windows system requirements for Loftia requiring 8 GB to 16 GB RAM and 10 GB storage\" width=\"780\" height=\"282\" loading=\"lazy\"><figcaption>Windows minimum (i3-10100F, 8 GB RAM, GTX 1050) and recommended (i5-12600K, 16 GB RAM, GTX 1660) specs; 10 GB storage.</figcaption></figure></div>",
+        "<p>Loftia is a one-time buy-to-play release (<strong>$29.99 USD</strong> regular price; <strong>20% off at $23.99 USD</strong> during the Steam Winter Sale from December 17, 2026 at 1:00 PM EST through January 4, 2027 at 1:00 PM EST—no deluxe tiers, no subscription, and no gacha). Optional cosmetics live in the Backer Boutique ($2–$4 per item, up to $8 per outfit bundle). Frosted Skies also added <strong>Polish</strong> and <strong>Traditional Chinese</strong> language options and repacked Windows/Mac builds for smaller future Steam patches. Grab the client on the <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>official Steam Store ↗</a> or read Qloud Games' <a href='https://loftia.gg/early-access' rel='noopener noreferrer' target='_blank'>Early Access FAQ ↗</a>.</p><div class='lf-shot-grid'><figure><img class=\"lf-panel-img\" src=\"/assets/loftia/frames/steam-features-en.webp\" alt=\"Steam store features for Loftia listing MMO, Online Co-op, Family Sharing, and Full Controller Support\" width=\"396\" height=\"311\" loading=\"lazy\"><figcaption>Steam store feature tags for Loftia Early Access.</figcaption></figure><figure><img class=\"lf-panel-img\" src=\"/assets/loftia/frames/steam-sysreq-en.webp\" alt=\"Steam minimum and recommended Windows system requirements for Loftia requiring 8 GB to 16 GB RAM and 10 GB storage\" width=\"780\" height=\"282\" loading=\"lazy\"><figcaption>Windows minimum (i3-10100F, 8 GB RAM, GTX 1050) and recommended (i5-12600K, 16 GB RAM, GTX 1660) specs; 10 GB storage.</figcaption></figure></div>",
         "specs"
       ],
       [
         "Multiplayer, solo play, and cross-progression rules",
-        "<ul><li><strong>Solo friendly, always online:</strong> You can complete the entire main storyline and upgrade your island alone without joining a group, but offline play is not supported.</li><li><strong>Co-op &amp; Neighborhoods:</strong> Share floating-island neighborhoods, decorate houses with friends, join Community Farming and Treasure Hunt events, and share adventure objectives (Patch #5 lets party members share <em>Bloom and Gloom</em> Seismic Sonar progress).</li><li><strong>Multiple platforms:</strong> Cross-play across PC/Mac storefronts is live; full console cross-play is still being evaluated ahead of Switch 2027, and owning Loftia on separate storefronts requires a copy per platform.</li></ul>",
+        "<ul><li><strong>Solo friendly, always online:</strong> You can complete the entire main storyline and upgrade your island alone without joining a group, but offline play is not supported.</li><li><strong>Co-op, Trading &amp; Instanced Farms:</strong> Share floating-island neighborhoods, decorate houses with friends, join <strong>instanced hourly Community Farm</strong> sessions (multiple groups can now participate simultaneously) and Treasure Hunts, and trade directly with nearby players within 100 meters via interact or <code>/trade PlayerName</code> (up to 4 eligible items plus Dews each; unavailable inside Adventures).</li><li><strong>Multiple platforms:</strong> Cross-play across PC/Mac storefronts is live; full console cross-play is still being evaluated ahead of Switch 2027, and owning Loftia on separate storefronts requires a copy per platform.</li></ul>",
         "multiplayer"
       ],
       [
-        "Patch #5 and Frosted Skies roadmap",
-        "<p><strong>Patch #5 (December 9, 2026)</strong> launched the Wind Turbine World Project, added Hot Air Balloon fast travel across all three visited districts, placed Community Farming and Treasure Hunt timers on the world map, improved Golden Chest fragment odds, and added controller station shortcuts.</p><p><strong>Frosted Skies Winter Update (December 17, 2026):</strong> Maintenance starts Thursday, December 17 at <strong>11:00 AM EST / 4:00 PM UTC</strong> for up to 1 hour. Official previews confirm a new World Project, new player island, Photo Mode, Player Trading, Pet Penguin, Holiday Chests, outfits, pet hats, and emotes—full mechanics will be verified once official Update Notes publish post-maintenance.</p>",
+        "Frosted Skies update (live Dec 17, 2026) and roadmap",
+        "<p><strong>Frosted Skies (December 17, 2026)</strong> is Loftia's first free Early Access content update and is now live alongside the <strong>20% off Steam Winter Sale ($23.99 USD until January 4, 2027 at 1:00 PM EST)</strong>:</p><ul><li><strong>Limited-time events:</strong> <em>The Season of Giving</em> Chest Bonus Event boosts regular and golden chest loot through <strong>Monday, December 21, 2026 at 12:00 PM EST</strong>. <strong>Holiday Chests</strong> spawn across districts, Adventures, and Urbex until <strong>January 26, 2027</strong> for fragments of five winter outfits (Cozy, Snow Angel, Nutcracker, Woodland Fawn, Snowpal), after which fragments rotate into Cella's Key Shop.</li><li><strong>New World Project &amp; island:</strong> Build and decorate <strong>The Kindwood Tree</strong> in Loftia City to unlock Holiday String Lights, Holiday Pet Hats, a <strong>Snowy Player Island</strong> (for Sols), and three new Adventure Gauntlets (<em>Bonk, Bonk, Bonk</em>, <em>Echo</em>, <em>Pretty Fly</em>).</li><li><strong>New systems &amp; QoL:</strong> <strong>Player Trading</strong>, <strong>Photo Mode &amp; Photo Album</strong> (HDR-ready, pose-preserving outfit swap), <strong>Pet Penguin</strong> + Joanna's 7 Pet Style bundles, <strong>Kassim's Wishing Well</strong> daily fish Dew requests, Other Placeables cap raised from <strong>150 to 200</strong>, returning 3-use cosmetic recipes, snow weather, Bubble Wand &amp; Snowballs, configurable Compass, and Polish/Traditional Chinese languages.</li></ul><p>Earlier, <strong>Patch #5 (December 9, 2026)</strong> added the Wind Turbine World Project, Hot Air Balloon fast travel across visited districts, world-map event timers, improved Golden Chest fragment odds, and controller station shortcuts. Bigger Early Access content updates continue through 2027.</p>",
         "roadmap"
       ],
       [
@@ -501,9 +506,9 @@
     "format": "location",
     "title": "Loftia Quest Walkthroughs: Striker, Lighter & Crumbs",
     "fullTitle": "Loftia Quest Walkthroughs: Striker, Lighter & Crumbs",
-    "description": "Unblock stuck Loftia quests: find Striker, Lighter & Breaker in Slip, Zip, Hooray!, Keeping the Lights On, Following The Crumbs, and Wind Turbine.",
-    "cardHint": "Step-by-step fixes for Striker/Lighter, Keeping the Lights On, Crumbs, Dome & Turbine.",
-    "answer": "Find Striker, Lighter, and Breaker on Gridfall's air-rail platforms with Rail Boots for Slip, Zip, Hooray!, track Dr. Marie near the Dome with your Locator in Following The Crumbs, and check Amani for the Wind Turbine project.",
+    "description": "Unblock stuck Loftia quests: find Striker, Lighter & Breaker in Slip, Zip, Hooray!, Following The Crumbs, Kindwood Tree, and Frosted Skies quests.",
+    "cardHint": "Fixes for Striker/Lighter, Keeping the Lights On, Crumbs, Kindwood Tree & side quests.",
+    "answer": "Find Striker, Lighter, and Breaker on Gridfall air rails with Rail Boots, track Dr. Marie near the Dome with your Locator, and check Project Bots or Amani for the Kindwood Tree project and Frosted Skies quests.",
     "image": "frames/gridfall-patchwork-plaza.webp",
     "imageWidth": 960,
     "imageHeight": 540,
@@ -532,8 +537,8 @@
         "following-the-crumbs"
       ],
       [
-        "Blind Date, Build the Dome, and Wind Turbine World Project",
-        "<ul><li><strong>Blind Date (#29):</strong> Requires catching subterranean fish such as <strong>Haditha Cavefish</strong> from the Underground Cave or <a href='/loftia/secret-lake/'>Secret Lake</a>.</li><li><strong>Build the Dome:</strong> Mid-to-late community and research construction project; completing its research phase unlocks advanced technology including the <strong>Particle Accelerator</strong> (used to craft shiny outfit variants).</li><li><strong>Wind Turbine World Project (Patch #5):</strong> Starting December 9, 2026, Project Bots and Amani's <em>Your Daily Do-Good</em> automatically direct your contributions toward building the Wind Turbine.</li><li><strong>Bloom and Gloom (#30):</strong> Assemble 5 Seismic Sonars—since Patch #5, adventure party members' assemblies also advance your counter.</li></ul>",
+        "Blind Date, World Projects (Kindwood Tree) & Frosted Skies side quests",
+        "<ul><li><strong>The Kindwood Tree World Project (Frosted Skies):</strong> Project Bots and Amani's <em>Your Daily Do-Good</em> now direct contributions to <strong>The Kindwood Tree</strong> in Loftia City (both build and decoration stages count). Finishing it unlocks the Snowy Player Island (for Sols) and three new Adventure Gauntlets; select decor rewards from the Dome, Wind Turbine, and Kindwood Tree can now be claimed multiple times using Sols.</li><li><strong>The Secret Loftian (Frosted Skies side quest):</strong> Talk to <strong>Pebble</strong> after finishing <em>Too Many Spores Spoil the Soup (#28)</em> and <em>Pebblethon: The Bounce Challenge</em>, follow the gift clues to deliver presents, and earn the <strong>Bubble Wand</strong> social toy.</li><li><strong>All Paws on Deck (Frosted Skies side quest):</strong> Visit <strong>Joanna</strong> in the Hanging Gardens after completing <em>Too Many Spores Spoil the Soup (#28)</em> and <em>Fur-ther Investigation (#26)</em> to unlock Inspire Joanna and 7 Pet Style bundles.</li><li><strong>Blind Date (#29):</strong> Requires catching subterranean fish such as <strong>Haditha Cavefish</strong> from the Underground Cave or <a href='/loftia/secret-lake/'>Secret Lake</a>.</li><li><strong>Build the Dome &amp; Wind Turbine:</strong> Earlier World Projects that unlock the <strong>Particle Accelerator</strong> (Dome) plus new Frosted Skies community rewards (Giant Lava Lamp &amp; Futuristic Project Station on Dome; Cloudy Fish Ceiling Light on Wind Turbine).</li><li><strong>Bloom and Gloom (#30):</strong> Assemble 5 Seismic Sonars—party members' assemblies also advance your counter.</li></ul>",
         "dome-turbine"
       ]
     ]
@@ -544,10 +549,10 @@
     "format": "platform",
     "title": "Loftia vs Heartopia vs Palia: Which Cozy MMO Fits You?",
     "fullTitle": "Loftia vs Heartopia vs Palia: Which Cozy MMO Fits You?",
-    "description": "Compare Loftia, Heartopia, Palia, and Petit Planet side by side: $29.99 buy-to-play vs. free-to-play, platforms, co-op, farming, fishing, and pets.",
+    "description": "Compare Loftia, Heartopia, Palia, and Petit Planet: $23.99 Steam sale (reg. $29.99) vs. free-to-play, platforms, co-op, farming, fishing, and pets.",
     "cardHint": "4-game comparison matrix for pricing, platforms, co-op, and cozy progression.",
-    "answer": "Pick Loftia if you want a $29.99 buy-to-play solarpunk MMO with zero gacha, floating-island co-op, and research-driven tool upgrades on PC, Mac, or Steam Deck. Pick Heartopia for free-to-play mobile/PC life sim with huge fish, insect, bird, and recipe catalogs, or Palia for free-to-play PC/console hunting and villager romance.",
-    "firstScreenHtml": "<div class='table-wrap'><table><thead><tr><th>Feature</th><th>Loftia</th><th>Heartopia</th><th>Palia</th><th>Petit Planet</th></tr></thead><tbody><tr><td><strong>Status (Dec 2026)</strong></td><td>Early Access (Nov 3, 2026)</td><td>Live globally</td><td>Live globally</td><td>Pre-release (PC/Mobile/Switch 2 TBA)</td></tr><tr><td><strong>Pricing Model</strong></td><td><strong>$29.99 buy-to-play</strong> (no gacha)</td><td>Free-to-play (gacha &amp; cosmetics)</td><td>Free-to-play (cosmetic shop)</td><td>Free-to-play (announced)</td></tr><tr><td><strong>Platforms</strong></td><td>PC, Mac, Steam Deck (Switch 2027)</td><td>PC (Steam), iOS, Android</td><td>PC, Switch, PS5, Xbox</td><td>PC, Mobile, Switch 2 (planned)</td></tr><tr><td><strong>Core Loop</strong></td><td>Solarpunk salvage, research bundles, Hydrofarms, Cloud Adventures</td><td>Hobbies (fishing, birds, insects, cooking), weather spawns, house building</td><td>Foraging, hunting, bug catching, villager romance, housing</td><td>Cozy planet life sim &amp; social hubs</td></tr><tr><td><strong>Pets &amp; Co-op</strong></td><td>6 earnable pets (Lv.5 friendship); shared neighborhoods &amp; World Projects</td><td>Adoptable cats/dogs; town visits &amp; watering groups</td><td>Cosmetic pets; shared server hunting &amp; cooking parties</td><td>Social neighbor islands</td></tr></tbody></table></div>",
+    "answer": "Pick Loftia if you want a buy-to-play solarpunk MMO ($29.99 regular; $23.99 on Steam Winter Sale through Jan 4, 2027) with zero gacha, Player Trading, and research-driven tool upgrades on PC, Mac, or Steam Deck. Pick Heartopia for free-to-play mobile/PC life sim collections, or Palia for free-to-play PC/console hunting and villager romance.",
+    "firstScreenHtml": "<div class='table-wrap'><table><thead><tr><th>Feature</th><th>Loftia</th><th>Heartopia</th><th>Palia</th><th>Petit Planet</th></tr></thead><tbody><tr><td><strong>Status (Dec 2026)</strong></td><td>Early Access (Frosted Skies live)</td><td>Live globally</td><td>Live globally</td><td>Live globally (Version 1.0, Dec 4, 2026)</td></tr><tr><td><strong>Pricing Model</strong></td><td><strong>$29.99 buy-to-play</strong> ($23.99 Steam sale through Jan 4; no gacha)</td><td>Free-to-play (gacha &amp; cosmetics)</td><td>Free-to-play (cosmetic shop)</td><td>Free-to-play (cosmetic gacha &amp; passes)</td></tr><tr><td><strong>Platforms</strong></td><td>PC, Mac, Steam Deck (Switch 2027)</td><td>PC (Steam), iOS, Android</td><td>PC, Switch, PS5, Xbox</td><td>PC (HoYoPlay/Epic), iOS, Android (Switch 2 2027)</td></tr><tr><td><strong>Core Loop</strong></td><td>Solarpunk salvage, research bundles, Hydrofarms, Cloud Adventures, Player Trading</td><td>Hobbies (fishing, birds, insects, cooking), weather spawns, house building</td><td>Foraging, hunting, bug catching, villager romance, housing</td><td>Planet building, Starsea Voyages, Neighbors, flower breeding</td></tr><tr><td><strong>Pets &amp; Co-op</strong></td><td>7 earnable pets (Lv.5 friendship); shared neighborhoods, Trading &amp; World Projects</td><td>Adoptable cats/dogs; town visits &amp; watering groups</td><td>Cosmetic pets; shared server hunting &amp; cooking parties</td><td>10 movable Neighbors; planet visits &amp; Galactic Bazaar</td></tr></tbody></table></div>",
     "image": "frames/coop-home-fps-hud.webp",
     "imageWidth": 960,
     "imageHeight": 540,
@@ -562,12 +567,12 @@
     "sections": [
       [
         "Loftia vs. Heartopia: which should you play first?",
-        "<p><strong>Choose Loftia</strong> if you play on PC, Mac, or Steam Deck and prefer paying $29.99 upfront so nearly all outfits, furniture, and pets unlock through gameplay instead of banners. Loftia also stands out for vertical movement—gliding, Bounce Shoes, and Air Rail grinding across Gridfall.</p><p><strong>Choose Heartopia</strong> if you want a free-to-play game on iOS, Android, or PC with deep collection databases, weather-dependent spawns, and weekly gift codes (explore our <a href='/codes/'>Heartopia codes</a> and <a href='/database/recipes/'>Heartopia recipes</a> if you play both).</p>",
+        "<p><strong>Choose Loftia</strong> if you play on PC, Mac, or Steam Deck and prefer paying once ($29.99 USD regular, or <strong>$23.99 USD</strong> at 20% off during the Steam Winter Sale through January 4, 2027) so outfits, furniture, and all 7 pets unlock through gameplay instead of banners. Loftia also stands out for vertical movement—gliding, Bounce Shoes, and Air Rail grinding across Gridfall—plus Player Trading and Photo Mode from Frosted Skies.</p><p><strong>Choose Heartopia</strong> if you want a free-to-play game on iOS, Android, or PC with deep collection databases, weather-dependent spawns, and weekly gift codes (explore our <a href='/codes/'>Heartopia codes</a> and <a href='/database/recipes/'>Heartopia recipes</a> if you play both).</p>",
         "vs-heartopia"
       ],
       [
         "Loftia vs. Palia, Animal Crossing, and Petit Planet",
-        "<ul><li><strong>Loftia vs. Palia:</strong> Palia is free to play and already live on consoles with villager romance and bow hunting; Loftia has zero combat or hunting, focuses on eco-friendly recycling and World Projects, and locks progression behind Research Station bundles rather than gold-only tool shops.</li><li><strong>Loftia vs. Animal Crossing:</strong> Animal Crossing works offline on Switch with real-time clocks; Loftia is an always-online PC/Mac MMO with shared neighborhoods and scheduled group events like Community Farming and Treasure Hunts.</li><li><strong>Loftia vs. Petit Planet:</strong> Loftia is playable right now in Early Access, whereas Petit Planet is still rolling out toward full release—track its current status in our <a href='/petit-planet/'>Petit Planet hub</a>.</li></ul><figure><img src=\"/assets/loftia/frames/hanging-gardens-cliff-view.webp\" alt=\"Floating islands, windmills, and waterfalls in Loftia Hanging Gardens\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Loftia's vertical floating-island exploration sets its world apart from flat-map life sims.</figcaption></figure>",
+        "<ul><li><strong>Loftia vs. Palia:</strong> Palia is free to play and already live on consoles with villager romance and bow hunting; Loftia has zero combat or hunting, focuses on eco-friendly recycling and World Projects, and locks progression behind Research Station bundles rather than gold-only tool shops.</li><li><strong>Loftia vs. Animal Crossing:</strong> Animal Crossing works offline on Switch with real-time clocks; Loftia is an always-online PC/Mac MMO with shared neighborhoods and scheduled group events like instanced Community Farming and Treasure Hunts.</li><li><strong>Loftia vs. Petit Planet:</strong> Loftia is a buy-to-play Steam/Epic Early Access MMO, while Petit Planet is live in Version 1.0 as a free-to-play HoYoverse planet life sim across PC, iOS, and Android—compare its launch details in our <a href='/petit-planet/'>Petit Planet hub</a>.</li></ul><figure><img src=\"/assets/loftia/frames/hanging-gardens-cliff-view.webp\" alt=\"Floating islands, windmills, and waterfalls in Loftia Hanging Gardens\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Loftia's vertical floating-island exploration sets its world apart from flat-map life sims.</figcaption></figure>",
         "vs-others"
       ]
     ]
@@ -575,6 +580,7 @@
   {
     "slug": "about",
     "plain": true,
+    "updated": "December 16, 2026",
     "shortTitle": "About Loftia Guides",
     "title": "About the Loftia Section on Heartopia.Life",
     "fullTitle": "About Loftia Guides | Heartopia.Life",
@@ -587,13 +593,14 @@
       ],
       [
         "Scope and editorial independence",
-        "<p>This section focuses on practical Early Access tasks: habitat-verified fish lists, crafting and refining chains, Dew-per-hour crop and kitchen tables, tool and Permit upgrade costs, pet unlocks, and platform availability. When a feature is announced only in a teaser (such as upcoming Frosted Skies mechanics), we mark it explicitly and wait for live update notes before publishing step-by-step numbers.</p><p>Spot an outdated price or patch change? Reach out via our <a href='/loftia/contact/'>Loftia Contact page</a>.</p>"
+        "<p>This section focuses on practical Early Access tasks: habitat-verified fish lists, crafting and refining chains, Dew-per-hour crop and kitchen tables, tool and Permit upgrade costs, pet unlocks, and platform availability. When a feature is announced only in a teaser (such as upcoming update previews), we mark it explicitly and wait for live update notes before publishing step-by-step numbers.</p><p>Spot an outdated price or patch change? Reach out via our <a href='/loftia/contact/'>Loftia Contact page</a>.</p>"
       ]
     ]
   },
   {
     "slug": "contact",
     "plain": true,
+    "updated": "December 16, 2026",
     "shortTitle": "Contact Loftia Guides",
     "title": "Contact the Loftia Guides Team",
     "fullTitle": "Contact Loftia Guides | Heartopia.Life",

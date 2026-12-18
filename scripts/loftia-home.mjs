@@ -187,7 +187,7 @@ export function renderHome({headScripts, adUnits}) {
         <p class="eyebrow">UPDATED ${esc(catalog.updatedLabel.toUpperCase())} · ${esc(catalog.patch.toUpperCase())}</p>
         <h1>Loftia Guides &amp; Wiki</h1>
         <p class="hero-description">Direct answers for Loftia’s solarpunk sky-island MMO—covering all ${fishCount} aquatic catches, ${matCount} materials, top Dew recipes, tool upgrades, pets, and every main quest unlock.</p>
-        <p class="status"><span aria-hidden="true"></span> Early Access · PC, Mac &amp; Steam Deck · ${esc(catalog.priceUsd)} USD · Online MMO</p>
+        <p class="status"><span aria-hidden="true"></span> Early Access · PC, Mac &amp; Steam Deck · ${esc(catalog.saleStatusLabel || `${catalog.priceUsd} USD`)} · Online MMO</p>
         <div class="hero-actions">
           <a class="button" href="/loftia/fishing/">All ${fishCount} fish locations <span aria-hidden="true">→</span></a>
           <a class="text-action" href="/loftia/beginner-guide/">New player &amp; quest order →</a>
@@ -261,7 +261,7 @@ export function renderHome({headScripts, adUnits}) {
       <div>
         <p class="eyebrow">OFFICIAL EARLY ACCESS FACTS</p>
         <h2 id="notes-title">Platforms &amp; online essentials</h2>
-        <p>Loftia launched into Early Access on ${esc(catalog.launchDate)} for Windows PC and macOS via Steam and the Epic Games Store at ${esc(catalog.priceUsd)} USD, with full controller and Steam Deck support.</p>
+        <p>Loftia launched into Early Access on ${esc(catalog.launchDate)} for Windows PC and macOS via Steam and the Epic Games Store at ${esc(catalog.priceUsd)} USD${catalog.saleDetail ? ` (${esc(catalog.saleDetail)})` : ''}, with full controller and Steam Deck support.</p>
         <p>An internet connection is required even when playing solo. Nintendo Switch is planned for 2027 (Nintendo Switch Online required); Switch 2, PS5, Xbox, and mobile have no announced dates.</p>
         <p class="small">Verified ${esc(catalog.updatedLabel)} against official Steam and Qloud Games listings.</p>
       </div>

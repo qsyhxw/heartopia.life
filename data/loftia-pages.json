@@ -7,9 +7,9 @@
   "theme_css": "/assets/loftia/theme.css",
   "hub_css": "/assets/loftia/hub.css",
   "brand_icon": "/assets/loftia/icons/propeller.webp",
-  "updated": "2026-12-16",
-  "updated_label": "December 16, 2026",
-  "version": "Early Access Patch #5",
+  "updated": "2026-12-18",
+  "updated_label": "December 18, 2026",
+  "version": "Frosted Skies Update",
   "contact_email": "contact@heartopia.life",
   "nav": [
     { "slug": "", "label": "All guides", "href": "/loftia/" },
@@ -21,25 +21,25 @@
   ],
   "latest_updates": [
     {
-      "slug": "money-making",
-      "title": "Money-Making & Best Food",
-      "date": "2026-12-16",
-      "note": "23 crops ranked by Dew/hr + 16 top-profit recipes",
-      "icon": "radish-kimchi"
+      "slug": "platforms",
+      "title": "Frosted Skies Live & 20% Off ($23.99)",
+      "date": "2026-12-18",
+      "note": "Steam Winter Sale through Jan 4, Trading, Photo Mode & Polish/ZH-TW",
+      "icon": "propeller"
     },
     {
       "slug": "pets",
-      "title": "All 6 Pets & Max Level Guide",
-      "date": "2026-12-16",
-      "note": "Unlock paths, Lv.5 Friendship XP, and Penguin teaser",
+      "title": "All 7 Pets, Penguin & Pet Styles",
+      "date": "2026-12-18",
+      "note": "Pet Penguin live + Joanna's All Paws on Deck 7 style bundles",
       "icon": "carrot"
     },
     {
-      "slug": "beginner-guide",
-      "title": "Beginner Guide, 33 Quests & Permits",
-      "date": "2026-12-16",
-      "note": "Amani Progression unlock + all 11 Island Permit tiers",
-      "icon": "scrambled-coordinates"
+      "slug": "fishing",
+      "title": "All 28 Fish & Wishing Well Dew",
+      "date": "2026-12-18",
+      "note": "Kassim's 8 daily Bamboo Forest fish requests now reward Dews",
+      "icon": "european-mudminnow"
     }
   ],
   "hub_groups": [
@@ -52,7 +52,7 @@
         {
           "slug": "fishing",
           "title": "All Fish Locations",
-          "summary": "Searchable 28-species habitat database (incl. Mudminnow & Grouper) plus fish uses.",
+          "summary": "Searchable 28-species habitat database plus Kassim's Wishing Well Dew requests.",
           "icon": "european-mudminnow"
         },
         {
@@ -70,7 +70,7 @@
         {
           "slug": "pets",
           "title": "All Pets & Max Level",
-          "summary": "Unlock all 6 pets (Dog, Cat, Capybara, Duck, Alpaca, Tortoise) and Lv.5 XP.",
+          "summary": "Unlock all 7 pets (incl. Frosted Skies Penguin), Joanna's Pet Styles, and Lv.5 XP.",
           "icon": "carrot"
         },
         {
@@ -104,7 +104,7 @@
         {
           "slug": "quests",
           "title": "Stuck Quest Walkthroughs",
-          "summary": "Fixes for Slip, Zip, Hooray (Striker & Lighter), Keeping the Lights On, and Crumbs.",
+          "summary": "Fixes for Striker/Lighter, Crumbs, Kindwood Tree project, and Frosted Skies quests.",
           "icon": "locator"
         },
         {
@@ -130,25 +130,25 @@
         {
           "slug": "beginner-guide",
           "title": "Beginner & 33 Quests",
-          "summary": "First 30 minutes, all 33 main quests, Amani Progression fix, and 11 Permit tiers.",
+          "summary": "First 30 minutes, all 33 main quests, Amani Progression fix, and 200-cap Permits.",
           "icon": "scrambled-coordinates"
         },
         {
           "slug": "platforms",
           "title": "Platforms, Price & Co-op",
-          "summary": "PC, Mac, Steam Deck, Switch 2027, $29.99 pricing, co-op rules, and codes/Drops.",
+          "summary": "PC, Mac, Steam Deck, Switch 2027, $23.99 Steam sale (reg. $29.99), and Frosted Skies.",
           "icon": "propeller"
         },
         {
           "slug": "buying-checklist",
           "title": "Before You Buy",
-          "summary": "Evaluate Loftia’s Early Access loop, $29.99 model, and solo vs. social pacing.",
+          "summary": "Evaluate Loftia’s Early Access loop, $23.99 Steam sale, and Frosted Skies scope.",
           "icon": "tomato-soup"
         },
         {
           "slug": "steam-deck",
           "title": "Steam Deck Settings",
-          "summary": "Recommended 30 FPS cap, launch options, Patch #5 shortcuts, and fixes.",
+          "summary": "Recommended 30 FPS cap, launch options, Frosted Skies controller shortcuts, and fixes.",
           "icon": "hammer"
         },
         {
@@ -202,7 +202,7 @@
       "card": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16"
+      "updated": "2026-12-18"
     },
     {
       "slug": "fishing",
@@ -215,7 +215,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "related": ["materials", "secret-lake", "tools-upgrades", "money-making"]
     },
     {
@@ -243,7 +243,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "related": ["pineapple", "beginner-guide", "fishing", "materials"]
     },
     {
@@ -262,7 +262,7 @@
     },
     {
       "slug": "pets",
-      "title": "Loftia pets guide: how to get all 6 pets & max level",
+      "title": "Loftia pets guide: how to get all 7 pets & max level",
       "shortTitle": "All Pets & Max Level",
       "section": "Databases",
       "format": "location",
@@ -271,7 +271,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "related": ["beginner-guide", "materials", "platforms", "quests"]
     },
     {
@@ -299,7 +299,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "related": ["rail-boots", "beginner-guide", "tools-upgrades", "materials"]
     },
     {
@@ -327,7 +327,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "related": ["beginner-guide", "quests", "materials", "rail-boots"]
     },
     {
@@ -355,7 +355,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "related": ["tools-upgrades", "money-making", "fishing", "quests"]
     },
     {
@@ -369,7 +369,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "related": ["buying-checklist", "steam-deck", "vs-heartopia-palia", "beginner-guide"]
     },
     {
@@ -383,7 +383,7 @@
       "card": true,
       "footer": false,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "related": ["platforms", "vs-heartopia-palia", "beginner-guide", "steam-deck"]
     },
     {
@@ -397,7 +397,7 @@
       "card": true,
       "footer": false,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "related": ["platforms", "buying-checklist", "beginner-guide", "scrambled-coordinates"]
     },
     {
@@ -411,7 +411,7 @@
       "card": true,
       "footer": false,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "related": ["buying-checklist", "platforms", "beginner-guide", "money-making"]
     },
     {
