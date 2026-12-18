@@ -30,13 +30,21 @@ if (groups.some(group => group.cards.some(card => !card.title?.trim() || !card.s
   throw new Error('Missing home task title, summary, or icon');
 }
 
-// 2. Verify recipe math & media-sources icon count (H-01, M-01)
+// 2. Verify recipe math, mapZones & media-sources icon count (H-01, M-01)
 for (const r of catalog.recipes) {
   if (!Number.isFinite(r.sellPrice) || !Number.isFinite(r.rawValue) || !Number.isFinite(r.seedCost) || !Number.isFinite(r.netProfit)) {
     throw new Error(`Non-numeric recipe economy field in catalog.json: ${r.name}`);
   }
   if (r.sellPrice - r.rawValue !== r.netProfit) {
     throw new Error(`Recipe profit math mismatch for ${r.name}: ${r.sellPrice} - ${r.rawValue} !== ${r.netProfit}`);
+  }
+}
+if (!Array.isArray(catalog.mapZones) || catalog.mapZones.length < 12) {
+  throw new Error('catalog.json missing mapZones array (>=12 entries)');
+}
+for (const z of catalog.mapZones) {
+  if (!z.name || !z.district || !z.unlock || !z.icon || !z.cat) {
+    throw new Error(`Incomplete mapZone entry in catalog.json: ${JSON.stringify(z)}`);
   }
 }
 const actualIcons = fs.readdirSync('assets/loftia/icons').filter(f => f.endsWith('.webp')).length;
@@ -184,6 +192,13 @@ for (const entry of allEntries) {
     if (!html.includes(`All ${catalog.fish.length} fish locations`)) throw new Error('Hub fish count mismatch');
     if (!html.includes('"@type":"FAQPage"')) throw new Error('Hub missing FAQPage JSON-LD');
     if (!html.includes('lf-updates-strip')) throw new Error('Hub missing Latest Updates strip');
+    if (!html.includes('hreflang="ja" href="https://heartopia.life/loftia/ja/"')) throw new Error('Hub missing ja hreflang');
+    if (!html.includes('hreflang="en" href="https://heartopia.life/loftia/"')) throw new Error('Hub missing en hreflang');
+  }
+  if (slug === 'ja') {
+    if (!html.includes('<html lang="ja">')) throw new Error('JA page missing lang="ja"');
+    if (!html.includes('hreflang="en" href="https://heartopia.life/loftia/"')) throw new Error('JA page missing en hreflang');
+    if (!html.includes('hreflang="ja" href="https://heartopia.life/loftia/ja/"')) throw new Error('JA page missing ja hreflang');
   }
   if (slug && !plain) {
     if (!html.includes('"@type":"BreadcrumbList"')) throw new Error(`Inner page missing BreadcrumbList: ${file}`);

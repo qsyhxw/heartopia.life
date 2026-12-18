@@ -37,7 +37,7 @@ function assertFiniteNum(val, label) {
 
 function iconHtml(slug, label) {
   assertSafeSlug(slug, 'icon slug');
-  return `<span class="lf-item-cell"><img class="lf-icon" src="/assets/loftia/icons/${slug}.webp" alt="${esc(label)}" width="28" height="28" loading="lazy"><span>${esc(label)}</span></span>`;
+  return `<span class="lf-item-cell"><img class="lf-icon" src="/assets/loftia/icons/${slug}.webp" alt="" width="28" height="28" loading="lazy"><span>${esc(label)}</span></span>`;
 }
 
 function tierBadge(tier) {
@@ -173,6 +173,24 @@ function renderPlatformsTable() {
   return `<div class="table-wrap"><table><thead><tr><th>Platform</th><th>Availability</th><th>Price</th><th>Online Subscription</th><th>Crossplay / Server Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+function renderMapTable() {
+  const rows = catalog.mapZones.map((z, idx) => `<tr data-idx="${idx}" data-cat="${esc(z.cat)}"><td>${iconHtml(z.icon, z.name)}</td><td>${esc(z.district)}</td><td>${esc(z.unlock)}</td><td>${esc(z.tools)}</td><td>${esc(z.highlights)}</td></tr>`).join('');
+  return `
+  <div class="lf-filter-bar filter-bar" data-table="lf-map-table">
+    <input type="search" placeholder="Search ${catalog.mapZones.length} Loftia zones (e.g., Bamboo, Secret Lake, Concrete Jungle, Wishing Well)..." aria-label="Search Loftia map zones">
+    <select data-sort aria-label="Sort map zones"><option value="default">Sort: Story unlock order</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <div class="lf-filter-btns">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${catalog.mapZones.length})</button>
+      <button type="button" data-filter="city" aria-pressed="false">Loftia City</button>
+      <button type="button" data-filter="gardens" aria-pressed="false">Hanging Gardens</button>
+      <button type="button" data-filter="gridfall" aria-pressed="false">Gridfall</button>
+      <button type="button" data-filter="special" aria-pressed="false">Transit</button>
+    </div>
+    <span class="lf-filter-count" data-count aria-live="polite">${catalog.mapZones.length} of ${catalog.mapZones.length} entries</span>
+  </div>
+  <div class="table-wrap"><table id="lf-map-table"><thead><tr><th>Sub-Zone / Landmark</th><th>District</th><th>Unlock Gate</th><th>Required Tools</th><th>Key Fish, Materials &amp; Features</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 function expandTokens(html) {
   return html
     .replaceAll('{{FISH_TABLE}}', renderFishTable)
@@ -184,7 +202,8 @@ function expandTokens(html) {
     .replaceAll('{{PET_LEVELS_TABLE}}', renderPetLevelsTable)
     .replaceAll('{{PERMITS_TABLE}}', renderPermitsTable)
     .replaceAll('{{QUESTS_TABLE}}', renderQuestsTable)
-    .replaceAll('{{PLATFORMS_TABLE}}', renderPlatformsTable);
+    .replaceAll('{{PLATFORMS_TABLE}}', renderPlatformsTable)
+    .replaceAll('{{MAP_TABLE}}', renderMapTable);
 }
 
 const pageBySlug = new Map(pages.map(p => [p.slug, p]));
@@ -272,15 +291,20 @@ function renderPage(page) {
     ? `<p class="lf-meta">Loftia Section · Updated ${esc(page.updated || catalog.updatedLabel)}</p>`
     : `<p class="lf-meta">Updated ${esc(page.updated || `${catalog.updatedLabel} · ${catalog.patch}`)}</p>`;
 
+  const pageLang = page.lang || 'en';
+  const hreflangTags = page.slug === 'ja'
+    ? `\n  <link rel="alternate" hreflang="en" href="https://heartopia.life/loftia/">\n  <link rel="alternate" hreflang="ja" href="https://heartopia.life/loftia/ja/">\n  <link rel="alternate" hreflang="x-default" href="https://heartopia.life/loftia/">`
+    : '';
+
   const html = `<!doctype html>
-<html lang="en">
+<html lang="${esc(pageLang)}">
 <head>
   <meta charset="utf-8">
   <script defer src="https://stats.megabonk.org/script.js" data-website-id="c26db431-b7f2-41af-8453-25f9017d12ff"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${esc(fullTitle)}</title>
   <meta name="description" content="${esc(metaDesc)}">
-  <link rel="canonical" href="https://heartopia.life${route}">
+  <link rel="canonical" href="https://heartopia.life${route}">${hreflangTags}
   <meta property="og:title" content="${esc(page.title)}">
   <meta property="og:description" content="${esc(metaDesc)}">
   <meta property="og:type" content="article">

@@ -93,6 +93,7 @@ export function renderFooter(catalog) {
 
 export function renderHome({headScripts, adUnits}) {
   const catalog = JSON.parse(fs.readFileSync('data/loftia/catalog.json', 'utf8'));
+  const mapCount = catalog.mapZones.length;
   const fishCount = catalog.fish.length;
   const matCount = catalog.materials.length;
   const cropCount = catalog.crops.length;
@@ -167,6 +168,9 @@ export function renderHome({headScripts, adUnits}) {
   <title>Loftia Guides &amp; Wiki: Fish, Materials, Dew &amp; Quests</title>
   <meta name="description" content="Complete Loftia Early Access guides: ${fishCount} fish locations, ${matCount} materials, top Dew recipes, tool upgrades, all ${activePetCount} pets, ${questCount} main quests, and platform status.">
   <link rel="canonical" href="https://heartopia.life/loftia/">
+  <link rel="alternate" hreflang="en" href="https://heartopia.life/loftia/">
+  <link rel="alternate" hreflang="ja" href="https://heartopia.life/loftia/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://heartopia.life/loftia/">
   <meta property="og:title" content="Loftia Guides &amp; Wiki: Fish, Materials, Dew &amp; Quests">
   <meta property="og:description" content="Searchable Loftia fishing, materials, money-making, tool upgrades, pets, and progression guides updated for ${esc(catalog.patch)}.">
   <meta property="og:type" content="website">
@@ -204,10 +208,10 @@ export function renderHome({headScripts, adUnits}) {
 
     <div class="jump-bar">
       <span>Quick jump</span>
+      <a href="/loftia/map/"><img class="lf-icon-sm" src="/assets/loftia/icons/propeller.webp" alt="" width="24" height="24">Map (${mapCount})</a>
       <a href="/loftia/fishing/"><img class="lf-icon-sm" src="/assets/loftia/icons/european-mudminnow.webp" alt="" width="24" height="24">Fishing (${fishCount})</a>
       <a href="/loftia/materials/"><img class="lf-icon-sm" src="/assets/loftia/icons/carbon-fiber.webp" alt="" width="24" height="24">Materials (${matCount})</a>
       <a href="/loftia/money-making/"><img class="lf-icon-sm" src="/assets/loftia/icons/radish-kimchi.webp" alt="" width="24" height="24">Dew &amp; Food</a>
-      <a href="/loftia/rail-boots/"><img class="lf-icon-sm" src="/assets/loftia/icons/rail-boots.webp" alt="" width="24" height="24">Rail Boots</a>
       <a href="/loftia/tools-upgrades/"><img class="lf-icon-sm" src="/assets/loftia/icons/hammer-lv-2.webp" alt="" width="24" height="24">Tools</a>
       <a href="/loftia/pets/"><img class="lf-icon-sm" src="/assets/loftia/icons/carrot.webp" alt="" width="24" height="24">Pets (${activePetCount})</a>
     </div>
@@ -215,7 +219,7 @@ export function renderHome({headScripts, adUnits}) {
     <section class="lf-glance-wrap" aria-labelledby="snap-title">
       <div class="lf-glance-head">
         <h2 id="snap-title">Early Access at a glance</h2>
-        <span class="lf-glance-meta">${fishCount} fish · ${matCount} materials · ${cropCount} crops · ${questCount} quests</span>
+        <span class="lf-glance-meta">${mapCount} zones · ${fishCount} fish · ${matCount} materials · ${questCount} quests</span>
       </div>
       <div class="lf-glance-cards">
         <div class="lf-glance-card is-leaf">

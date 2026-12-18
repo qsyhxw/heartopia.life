@@ -13,6 +13,7 @@
   "contact_email": "contact@heartopia.life",
   "nav": [
     { "slug": "", "label": "All guides", "href": "/loftia/" },
+    { "slug": "map", "label": "Map", "href": "/loftia/map/" },
     { "slug": "fishing", "label": "Fish", "href": "/loftia/fishing/" },
     { "slug": "materials", "label": "Materials", "href": "/loftia/materials/" },
     { "slug": "money-making", "label": "Dew & Food", "href": "/loftia/money-making/" },
@@ -21,25 +22,25 @@
   ],
   "latest_updates": [
     {
-      "slug": "platforms",
-      "title": "Frosted Skies Live & 20% Off ($23.99)",
+      "slug": "map",
+      "title": "World Map, 16 Zones & Holiday Chests",
       "date": "2026-12-18",
-      "note": "Steam Winter Sale through Jan 4, Trading, Photo Mode & Polish/ZH-TW",
+      "note": "Searchable district guide, Airtram/Balloon routes & Research Stations",
       "icon": "propeller"
     },
     {
-      "slug": "pets",
-      "title": "All 7 Pets, Penguin & Pet Styles",
+      "slug": "ja",
+      "title": "ロフティア日本語攻略・¥3,080セール",
       "date": "2026-12-18",
-      "note": "Pet Penguin live + Joanna's All Paws on Deck 7 style bundles",
-      "icon": "carrot"
+      "note": "Steam価格・日本語対応・Switch予定・金策・秘密の湖早見表",
+      "icon": "european-mudminnow"
     },
     {
-      "slug": "fishing",
-      "title": "All 28 Fish & Wishing Well Dew",
+      "slug": "platforms",
+      "title": "Frosted Skies, Demo Status & $23.99 Sale",
       "date": "2026-12-18",
-      "note": "Kassim's 8 daily Bamboo Forest fish requests now reward Dews",
-      "icon": "european-mudminnow"
+      "note": "Steam Winter Sale through Jan 4, 16 languages, Trading & demo FAQ",
+      "icon": "radish-kimchi"
     }
   ],
   "hub_groups": [
@@ -89,6 +90,12 @@
       "image": "rails.jpg",
       "alt": "A Loftia character grinding an elevated air rail across Gridfall canyon",
       "cards": [
+        {
+          "slug": "map",
+          "title": "World Map & Districts",
+          "summary": "Searchable 16-zone map guide: Loftia City, Hanging Gardens, Gridfall, fast travel & chests.",
+          "icon": "propeller"
+        },
         {
           "slug": "tools-upgrades",
           "title": "Tools & Stations Path",
@@ -156,6 +163,12 @@
           "title": "Loftia vs Heartopia vs Palia",
           "summary": "Compare pricing, platforms, co-op rules, and cozy progression loops.",
           "icon": "blue-cap-mushroom"
+        },
+        {
+          "slug": "ja",
+          "title": "日本語攻略（ロフティア）",
+          "summary": "Steam価格¥3,850（冬セール¥3,080）、Switch予定、金策、魚、ハンマーLv2・秘密の湖早見表。",
+          "icon": "european-mudminnow"
         }
       ]
     }
@@ -170,7 +183,7 @@
       },
       {
         "title": "Tools, Quests & Start",
-        "slugs": ["beginner-guide", "tools-upgrades", "rail-boots", "quests", "platforms"]
+        "slugs": ["map", "beginner-guide", "tools-upgrades", "rail-boots", "quests", "platforms"]
       }
     ],
     "official_links": [
@@ -184,6 +197,7 @@
       }
     ],
     "info_links": [
+      { "label": "日本語", "href": "/loftia/ja/" },
       { "label": "About", "href": "/loftia/about/" },
       { "label": "Contact", "href": "/loftia/contact/" },
       { "label": "Privacy", "href": "/privacy/#loftia" },
@@ -216,7 +230,21 @@
       "footer": true,
       "plain": false,
       "updated": "2026-12-18",
-      "related": ["materials", "secret-lake", "tools-upgrades", "money-making"]
+      "related": ["map", "materials", "secret-lake", "money-making"]
+    },
+    {
+      "slug": "map",
+      "title": "Loftia Map Guide: Districts, Fast Travel & Chest Routes",
+      "shortTitle": "World Map & Districts",
+      "section": "Explore",
+      "format": "database",
+      "icon": "propeller",
+      "nav": true,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-18",
+      "related": ["fishing", "materials", "secret-lake", "quests"]
     },
     {
       "slug": "materials",
@@ -413,6 +441,20 @@
       "plain": false,
       "updated": "2026-12-18",
       "related": ["buying-checklist", "platforms", "beginner-guide", "money-making"]
+    },
+    {
+      "slug": "ja",
+      "title": "ロフティア攻略：価格・Switch・日本語・金策まとめ",
+      "shortTitle": "日本語攻略（ロフティア）",
+      "section": "Start",
+      "format": "beginner",
+      "icon": "european-mudminnow",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-18",
+      "related": ["map", "fishing", "money-making", "platforms"]
     },
     {
       "slug": "about",

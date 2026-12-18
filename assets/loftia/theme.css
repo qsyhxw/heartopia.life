@@ -483,7 +483,7 @@ th {
   flex: 1 1 220px;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--lf-line-strong);
+  border: 1px solid #5d7b80;
   border-radius: 9px;
   font: 15px var(--lf-font-body);
   background: #fff;
@@ -493,7 +493,7 @@ th {
 .lf-filter-bar select {
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--lf-line-strong);
+  border: 1px solid #5d7b80;
   border-radius: 9px;
   font: 600 13px var(--lf-font-body);
   background: #fff;
@@ -510,7 +510,7 @@ th {
 .lf-filter-bar button {
   min-height: 44px;
   padding: 8px 14px;
-  border: 1px solid var(--lf-line-strong);
+  border: 1px solid #5d7b80;
   border-radius: 999px;
   background: var(--lf-paper);
   color: var(--lf-ink);
