@@ -15,6 +15,8 @@ AD_UNITS = next(block for block in blocks if "createAd('heartopia_anchor'" in bl
 
 def build():
     nav = ''.join(f'<a href="../{p["slug"]}/">{p["label"]}</a>' for p in DATA['pages'])
+    checked_iso = DATA.get('checked', '2026-11-12')
+    checked_label = DATA.get('checkedLabel', '12 November 2026')
     for page in DATA['pages']:
         slug = page['slug']
         canonical = f'https://heartopia.life/dreadmoor/{slug}/'
@@ -22,7 +24,7 @@ def build():
         related = ''.join(f'<li><a href="../{p["slug"]}/">{p["title"]}</a></li>' for p in DATA['pages'] if p != page)
         toc = ''.join(f'<a href="#{s["id"]}">{s["title"]}</a>' for s in page['sections'])
         sections = ''.join(f'<section id="{s["id"]}"><h2>{s["title"]}</h2>{s["html"]}</section>' + ('<div id="heartopia_in_content" class="heartopia-ad-slot"></div>' if i == 0 else '') for i,s in enumerate(page['sections']))
-        schema = json.dumps({'@context':'https://schema.org','@type':'Article','headline':page['title'],'dateModified':'2026-11-12','author':{'@type':'Organization','name':'Heartopia.Life'},'mainEntityOfPage':canonical,'image':f'https://heartopia.life/assets/dreadmoor/{page["image"]}.webp'})
+        schema = json.dumps({'@context':'https://schema.org','@type':'Article','headline':page['title'],'dateModified':checked_iso,'author':{'@type':'Organization','name':'Heartopia.Life'},'mainEntityOfPage':canonical,'image':f'https://heartopia.life/assets/dreadmoor/{page["image"]}.webp'})
         html = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{page['title']}</title><meta name="description" content="{page['description']}"><link rel="canonical" href="{canonical}">
@@ -30,10 +32,10 @@ def build():
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../../assets/guide-article-layout.css"><link rel="stylesheet" href="../../assets/dreadmoor/guide.css">
 {HEAD_SCRIPTS}<script type="application/ld+json">{schema}</script></head>
 <body class="dreadmoor-guide guide-layout"><a class="skip" href="#main">Skip to guide</a><header><a class="brand" href="/dreadmoor/">DREADMOOR <small>Fishing &amp; navigation guides</small></a><nav class="desktop" aria-label="DREADMOOR guides">{nav}</nav><details class="mobile"><summary>Menu</summary><nav aria-label="Mobile DREADMOOR guides">{nav}</nav></details></header>
-<main id="main"><p class="eyebrow">EARLY ACCESS · CHECKED 12 NOVEMBER 2026</p><h1>{page['h1']}</h1><p class="answer">{page['answer']}</p><nav class="toc" aria-label="On this page">{toc}</nav>
+<main id="main"><p class="eyebrow">EARLY ACCESS · CHECKED {checked_label.upper()}</p><h1>{page['h1']}</h1><p class="answer">{page['answer']}</p><nav class="toc" aria-label="On this page">{toc}</nav>
 
 <figure><img src="{image}" width="1280" height="720" alt="{page['alt']}"><figcaption>{page['caption']} Official Steam promotional gameplay image, Dream Dock / Digital Vortex Entertainment. Build unspecified.</figcaption></figure>
-{sections}<div id="heartopia_in_content_2" class="heartopia-ad-slot"></div><section><h2>Related DREADMOOR guides</h2><ul>{related}</ul></section><p class="method">Prepared from linked developer information and attributed player reports. Gameplay steps have not been personally tested. Early Access behavior may change after this check.</p><div id="heartopia_in_content_3" class="heartopia-ad-slot"></div></main>
+{sections}<div id="heartopia_in_content_2" class="heartopia-ad-slot"></div><section><h2>Related DREADMOOR guides</h2><ul>{related}</ul></section><p class="method">Updated {checked_label} for DREADMOOR Early Access. Patch details and mechanics may change with future updates.</p><div id="heartopia_in_content_3" class="heartopia-ad-slot"></div></main>
 <footer><p>Published by <a href="../../">Heartopia.Life</a>. Independent fan resource, unaffiliated with Dream Dock or Digital Vortex Entertainment.</p><nav aria-label="Site information"><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="/#more-games">More games</a></nav></footer>{AD_UNITS}</body></html>'''
         if slug == 'bloodgill':
             home_source = html
@@ -57,7 +59,7 @@ def build():
         if slug in ['map', 'platforms']:
             main.select_one('section').insert_after(figure.extract())
         labels = {'bloodgill':'Fishing & quests', 'map':'Map & navigation', 'platforms':'Platforms & controllers'}
-        copy.select_one('.eyebrow').string = labels[slug] + ' / Checked 12 November 2026'
+        copy.select_one('.eyebrow').string = labels[slug] + f' / Checked {checked_label}'
         for table in main.select('table'):
             headings = [th.get_text() for th in table.select('thead th')]
             for row in table.select('tbody tr'):
@@ -74,22 +76,29 @@ def build():
     (ROOT / 'dreadmoor/index.html').write_text(render_home(home_source), encoding='utf-8', newline='\n')
     card = '<!-- DREADMOOR CARD --><a href="/dreadmoor/" class="flex items-center gap-4 rounded-xl bg-white p-4 mt-4" style="max-width:560px"><img src="/assets/dreadmoor/fishing.webp" alt="DREADMOOR first-person fishing" width="120" height="68" loading="lazy" style="width:120px;height:68px;object-fit:cover;border-radius:8px"><span><strong>DREADMOOR</strong><br>Bloodgill fishing, map help and PC controller choices</span></a><!-- END DREADMOOR CARD -->'
     path = ROOT / 'index.html'
-    home = path.read_text(encoding='utf-8')
+    raw_home = path.read_bytes()
+    home_nl = '\r\n' if b'\r\n' in raw_home else '\n'
+    home = raw_home.decode('utf-8').replace('\r\n', '\n')
     assert 'id="more-games"' in home
     card_re = re.compile(r'<!-- DREADMOOR CARD -->.*?<!-- END DREADMOOR CARD -->', flags=re.S)
     if card_re.search(home):
         home = card_re.sub(lambda _: card, home, count=1)
     else:
         home = re.sub(r'(<section id="more-games"[\s\S]*?)(</section>)', lambda m: m[1] + card + m[2], home, count=1)
-    path.write_text(home, encoding='utf-8', newline='\n')
+    path.write_bytes(home.replace('\n', home_nl).encode('utf-8'))
     path = ROOT / 'sitemap.xml'
-    sitemap = path.read_text(encoding='utf-8')
+    raw_sitemap = path.read_bytes()
+    nl = '\r\n' if b'\r\n' in raw_sitemap else '\n'
+    sitemap = raw_sitemap.decode('utf-8').replace('\r\n', '\n')
     for page in [{'slug':''}] + DATA['pages']:
         url = 'https://heartopia.life/dreadmoor/' + (page['slug'] + '/' if page['slug'] else '')
-        if f'<loc>{url}</loc>' not in sitemap:
-            sitemap = sitemap.replace('</urlset>', f'<url><loc>{url}</loc><lastmod>2026-11-12</lastmod></url></urlset>')
+        pat = re.compile(rf'(<url>\s*<loc>{re.escape(url)}</loc>\s*<lastmod>)[^<]*(</lastmod>)')
+        if pat.search(sitemap):
+            sitemap = pat.sub(rf'\g<1>{checked_iso}\g<2>', sitemap, count=1)
+        else:
+            sitemap = sitemap.replace('</urlset>', f'<url><loc>{url}</loc><lastmod>{checked_iso}</lastmod></url></urlset>')
     ET.fromstring(sitemap)
-    path.write_text(sitemap, encoding='utf-8', newline='\n')
+    path.write_bytes(sitemap.replace('\n', nl).encode('utf-8'))
 
 if __name__ == '__main__':
     build()
