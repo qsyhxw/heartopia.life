@@ -39,13 +39,24 @@ for (const r of catalog.recipes) {
     throw new Error(`Recipe profit math mismatch for ${r.name}: ${r.sellPrice} - ${r.rawValue} !== ${r.netProfit}`);
   }
 }
-if (!Array.isArray(catalog.mapZones) || catalog.mapZones.length < 12) {
-  throw new Error('catalog.json missing mapZones array (>=12 entries)');
+if (!Array.isArray(catalog.mapZones) || catalog.mapZones.length !== 16) {
+  throw new Error(`catalog.json expected exactly 16 mapZones entries, got ${catalog.mapZones?.length}`);
 }
+const seenZoneNames = new Set();
+const seenZoneCats = new Set();
 for (const z of catalog.mapZones) {
-  if (!z.name || !z.district || !z.unlock || !z.icon || !z.cat) {
+  if (!z.name || !z.district || !z.unlock || !z.tools || !z.icon || !z.cat) {
     throw new Error(`Incomplete mapZone entry in catalog.json: ${JSON.stringify(z)}`);
   }
+  if (seenZoneNames.has(z.name)) throw new Error(`Duplicate mapZone name: ${z.name}`);
+  if (!fs.existsSync(`assets/loftia/icons/${z.icon}.webp`)) {
+    throw new Error(`Missing mapZone icon file: assets/loftia/icons/${z.icon}.webp`);
+  }
+  seenZoneNames.add(z.name);
+  seenZoneCats.add(z.cat);
+}
+for (const reqCat of ['city', 'gardens', 'gridfall', 'special']) {
+  if (!seenZoneCats.has(reqCat)) throw new Error(`Missing mapZones category: ${reqCat}`);
 }
 const actualIcons = fs.readdirSync('assets/loftia/icons').filter(f => f.endsWith('.webp')).length;
 const iconSource = mediaSources.assets.find(a => a.file === 'assets/loftia/icons/*.webp');
@@ -190,6 +201,9 @@ for (const entry of allEntries) {
 
   if (slug === '') {
     if (!html.includes(`All ${catalog.fish.length} fish locations`)) throw new Error('Hub fish count mismatch');
+    if (!html.includes(`Map (${catalog.mapZones.length})`) || !html.includes(`${catalog.mapZones.length} zones`)) {
+      throw new Error('Hub mapZones count mismatch');
+    }
     if (!html.includes('"@type":"FAQPage"')) throw new Error('Hub missing FAQPage JSON-LD');
     if (!html.includes('lf-updates-strip')) throw new Error('Hub missing Latest Updates strip');
     if (!html.includes('hreflang="ja" href="https://heartopia.life/loftia/ja/"')) throw new Error('Hub missing ja hreflang');

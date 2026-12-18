@@ -191,7 +191,7 @@ export function renderHome({headScripts, adUnits}) {
         <p class="eyebrow">UPDATED ${esc(catalog.updatedLabel.toUpperCase())} · ${esc(catalog.patch.toUpperCase())}</p>
         <h1>Loftia Guides &amp; Wiki</h1>
         <p class="hero-description">Direct answers for Loftia’s solarpunk sky-island MMO—covering all ${fishCount} aquatic catches, ${matCount} materials, top Dew recipes, tool upgrades, pets, and every main quest unlock.</p>
-        <p class="status"><span aria-hidden="true"></span> Early Access · PC, Mac &amp; Steam Deck · ${esc(catalog.saleStatusLabel || `${catalog.priceUsd} USD`)} · Online MMO</p>
+        <p class="status"><span aria-hidden="true"></span> Early Access · PC/Mac/Deck · ${esc(catalog.saleStatusLabel || `${catalog.priceUsd} USD`)} · Online MMO</p>
         <div class="hero-actions">
           <a class="button" href="/loftia/fishing/">All ${fishCount} fish locations <span aria-hidden="true">→</span></a>
           <a class="text-action" href="/loftia/beginner-guide/">New player &amp; quest order →</a>
@@ -280,5 +280,5 @@ export function renderHome({headScripts, adUnits}) {
   ${adUnits}
 </body>
 </html>`;
-  return html.replaceAll('\r\n', '\n');
+  return html.replaceAll('\r\n', '\n').replace(/[ \t]+$/gm, '');
 }

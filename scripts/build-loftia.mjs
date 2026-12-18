@@ -188,7 +188,7 @@ function renderMapTable() {
     </div>
     <span class="lf-filter-count" data-count aria-live="polite">${catalog.mapZones.length} of ${catalog.mapZones.length} entries</span>
   </div>
-  <div class="table-wrap"><table id="lf-map-table"><thead><tr><th>Sub-Zone / Landmark</th><th>District</th><th>Unlock Gate</th><th>Required Tools</th><th>Key Fish, Materials &amp; Features</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  <div class="table-wrap"><table id="lf-map-table"><thead><tr><th>Zone / Landmark</th><th>District</th><th>Access Gate</th><th>Useful Tools</th><th>Key Highlights</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function expandTokens(html) {
@@ -335,7 +335,7 @@ function renderPage(page) {
   ${isTrust ? '' : adUnits}
 </body>
 </html>`;
-  return html.replaceAll('\r\n', '\n');
+  return html.replaceAll('\r\n', '\n').replace(/[ \t]+$/gm, '');
 }
 
 for (const page of pages) {

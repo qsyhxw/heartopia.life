@@ -495,7 +495,7 @@
       ],
       [
         "Multiplayer, solo play, Player Trading & cross-progression",
-        "<ul><li><strong>Solo friendly, always online:</strong> You can complete all 33 main quests and upgrade your island alone without joining a group, but offline play is not supported.</li><li><strong>Co-op &amp; Instanced Farms:</strong> Share floating-island neighborhoods, decorate houses with friends, and join <strong>instanced hourly Community Farm</strong> sessions (multiple groups can participate simultaneously) and Treasure Hunts.</li><li><strong>Player Trading (added in Frosted Skies):</strong> Stand within <strong>100 meters</strong> of another player and interact—or type <code>/trade PlayerName</code> in chat—to offer up to <strong>4 eligible items plus Dews</strong> each, preview both offers, and chat before confirming. Trading is disabled inside Adventures.</li><li><strong>Multiple platforms:</strong> Cross-play across PC/Mac storefronts (Steam &amp; Epic) is live; full console cross-play is still being evaluated ahead of Switch 2027, and owning Loftia on separate storefronts requires a copy per platform.</li></ul>",
+        "<ul><li><strong>Solo friendly, always online:</strong> You can complete all 33 main quests and upgrade your island alone without joining a group, but offline play is not supported.</li><li><strong>Co-op &amp; Instanced Farms:</strong> Share floating-island neighborhoods, decorate houses with friends, and join <strong>instanced hourly Community Farm</strong> sessions (multiple groups can participate simultaneously) and Treasure Hunts.</li><li><strong>Player Trading (added in Frosted Skies):</strong> Both players must be in the <strong>same world</strong> and within <strong>100 meters</strong> of each other—then interact directly or type <code>/trade PlayerName</code> in chat to offer up to <strong>4 eligible items plus Dews</strong> each, preview both offers, and chat before confirming. Trading is disabled inside Adventures.</li><li><strong>Multiple platforms:</strong> Cross-play across PC/Mac storefronts (Steam &amp; Epic) is live; full console cross-play is still being evaluated ahead of Switch 2027, and owning Loftia on separate storefronts requires a copy per platform.</li></ul>",
         "multiplayer"
       ],
       [
@@ -596,12 +596,12 @@
     "fullTitle": "Loftia Map Guide: Districts, Fast Travel & Chest Routes",
     "description": "Explore every Loftia district, 16 sub-zones, Airtram & Hot Air Balloon routes, Research Stations, and Holiday Chest locations in Frosted Skies.",
     "cardHint": "Searchable 16-zone district map guide, fast travel, Research Stations & Holiday Chests.",
-    "answer": "Loftia's open world spans three main floating-island districts—Loftia City, The Hanging Gardens, and Gridfall—plus Cloud Adventures and Player Islands. Use the searchable 16-zone map directory below to check every sub-zone's quest unlock, required tool tier, fishing habitat, salvage loot, and fast-travel point.",
+    "answer": "Loftia's open world spans three main floating-island districts—Loftia City, The Hanging Gardens, and Gridfall—plus Cloud Adventures and Player Islands. Use the searchable 16-zone map directory below to check every sub-zone's access gate, useful tools for local activities, fishing habitat, salvage loot, and fast-travel point.",
     "image": "hanging-gardens.webp",
     "imageWidth": 1600,
     "imageHeight": 1600,
-    "alt": "The Hanging Gardens official map labeling Central Lake, Overgrowth, The Grove, Bamboo Forest, Windmill Island, and Secret Lake",
-    "caption": "Hanging Gardens map overview showing Central Lake, Bamboo Forest, Overgrowth, The Grove, Windmill Island, and Secret Lake.",
+    "alt": "Unlabeled top-down terrain overview of The Hanging Gardens floating islands, central lake, forest zones, and outer peaks",
+    "caption": "Unlabeled overhead overview of The Hanging Gardens; pair with the 16-zone directory above to match Central Lake, Bamboo Forest, Overgrowth, The Grove, Windmill Island, and Secret Lake.",
     "firstScreenHtml": "{{MAP_TABLE}}",
     "related": [
       "fishing",
@@ -617,7 +617,7 @@
       ],
       [
         "Fast travel, Compass settings & world map timers",
-        "<ul><li><strong>Airtram Stations:</strong> Primary inter-district rail transit linking Loftia City, The Hanging Gardens, and Gridfall once unlocked in Main Quest #11.</li><li><strong>Hot Air Balloons (Patch #5+):</strong> Direct fast-travel points (such as Windmill Island and district landings) that jump cleanly between any districts you have already visited.</li><li><strong>Ryder's Airship &amp; Adventure Islands:</strong> Launch Cloud Adventures (3 Scrambled Coordinates per run), including the three Frosted Skies gauntlets unlocked via the Kindwood Tree (<em>Bonk, Bonk, Bonk</em>, <em>Echo</em>, and <em>Pretty Fly</em>).</li><li><strong>World Map Timers &amp; Compass (Frosted Skies):</strong> Open the world map to see live timers for instanced hourly Community Farming and Treasure Hunts (sign-up alerts now name the exact district and area). Under Gameplay Settings, toggle the new <strong>Compass</strong> between Everything, Quests &amp; NPCs, Quests Only, or Off.</li></ul><figure><img src=\"/assets/loftia/frames/bounce-shoes-quest-hud.webp\" alt=\"Night view of a Loftia Hot Air Balloon fast-travel landing pad and active quest HUD\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Hot Air Balloon fast-travel points let you skip Airtram walks between visited districts.</figcaption></figure>",
+        "<ul><li><strong>Airtram Stations:</strong> Primary inter-district rail transit linking Loftia City, The Hanging Gardens, and Gridfall once unlocked in Main Quest #11.</li><li><strong>Hot Air Balloons (Patch #5+):</strong> Direct fast-travel points (such as Windmill Island and district landings) that jump cleanly between any districts you have already visited.</li><li><strong>Ryder's Airship &amp; Adventure Islands:</strong> Launch Cloud Adventures (3 Scrambled Coordinates per run), including the three Frosted Skies gauntlets unlocked via the Kindwood Tree (<em>Bonk, Bonk, Bonk</em>, <em>Echo</em>, and <em>Pretty Fly</em>).</li><li><strong>World Map Timers &amp; Compass (Frosted Skies):</strong> Open the world map to see live timers for instanced hourly Community Farming and Treasure Hunts (sign-up alerts now name the exact district and area). Under Gameplay Settings, toggle the new <strong>Compass</strong> between Everything, Quests &amp; NPCs, Quests Only, or Off.</li></ul><figure><img src=\"/assets/loftia/frames/bounce-shoes-quest-hud.webp\" alt=\"Nighttime Loftia scene showing a player, dog companion, Bounce Shoes quest HUD, and a Hot Air Balloon in the left background\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>A distant Hot Air Balloon visible on the left horizon during nighttime exploration; Patch #5 enabled Hot Air Balloon fast travel between visited districts.</figcaption></figure>",
         "fast-travel"
       ],
       [
@@ -646,8 +646,8 @@
     "image": "hanging-gardens.webp",
     "imageWidth": 1600,
     "imageHeight": 1600,
-    "alt": "ロフティアのハンギングガーデン全体マップ（中央湖・竹林・オーバーグロース・グローブ・秘密の湖の位置関係）",
-    "caption": "ハンギングガーデン全体マップ：中央湖・竹林・オーバーグロース・秘密の湖のエリア位置関係。",
+    "alt": "ロフティアのハンギングガーデンを上空から見た文字なし地形マップ（中央湖・森林・周辺の浮島）",
+    "caption": "ハンギングガーデン上空の文字なし全体地形図（中央湖・周囲の森・外周の浮島）。",
     "related": [
       "map",
       "fishing",
@@ -657,7 +657,7 @@
     "sections": [
       [
         "発売日・価格・日本語対応・Switch / PS5 / デモ状況",
-        "<p>2026年12月18日時点の公式Steamストアおよび『loftia.gg』発表に基づく最新情報です（大型無料アプデ「Frosted Skies」12月17日実装済み）。</p><div class='table-wrap'><table><thead><tr><th>項目</th><th>最新状況（2026年12月18日確認）</th></tr></thead><tbody><tr><td><strong>配信日・開発</strong></td><td>2026年11月3日（日本時間11月4日）早期アクセス開始 ／ Qloud Games</td></tr><tr><td><strong>対応機種（現在）</strong></td><td>Windows PC・macOS（Steam / Epic Games Store）・Steam Deck（コントローラー完全対応）</td></tr><tr><td><strong>価格・課金モデル</strong></td><td><strong>¥3,850 買い切り</strong>（ガチャ・月額なし）／ Steam冬セール20%オフ <strong>¥3,080</strong>（2027年1月5日まで）。Backer Boutiqueは見た目装備のみ（$2〜$8）</td></tr><tr><td><strong>日本語対応</strong></td><td><strong>日本語インターフェース・字幕に公式対応</strong>（Frosted Skiesでポーランド語・繁体字中国語を追加し全16言語）</td></tr><tr><td><strong>Switch / PS5 / スマホ</strong></td><td><strong>Nintendo Switch版は2027年予定</strong>（Nintendo Switch Online必須）。PS5・Xbox・Switch 2・スマホ（iOS/Android）版は未発表</td></tr><tr><td><strong>無料デモ・試遊</strong></td><td><strong>現在なし</strong>（Steam Next Fest無料デモは2026年10月19〜26日で終了済み）</td></tr><tr><td><strong>ソロ・オフライン</strong></td><td>メイン33クエスト・島拡張すべてソロ進行可能。ただし常時オンラインMMOのためオフライン不可</td></tr></tbody></table></div><p>さらに詳しい動作環境・クロスプレイ・プレイヤー間トレード（100m以内または <code>/trade プレイヤー名</code> で最大4アイテム＋Dew交換）は <a href='/loftia/platforms/'>Platforms &amp; Frosted Skies ガイド（英語）</a> を参照してください。Steamの最新価格は <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>Loftia 公式Steamストア ↗</a> で確認できます。</p>",
+        "<p>2026年12月18日時点の公式Steamストアおよび『loftia.gg』発表に基づく最新情報です（大型無料アプデ「Frosted Skies」12月17日実装済み）。</p><div class='table-wrap'><table><thead><tr><th>項目</th><th>最新状況（2026年12月18日確認）</th></tr></thead><tbody><tr><td><strong>配信日・開発</strong></td><td>2026年11月3日（日本時間11月4日）早期アクセス開始 ／ Qloud Games</td></tr><tr><td><strong>対応機種（現在）</strong></td><td>Windows PC・macOS（Steam / Epic Games Store）・Steam Deck（コントローラー完全対応）</td></tr><tr><td><strong>価格・課金モデル</strong></td><td><strong>¥3,850 買い切り</strong>（ガチャ・月額なし）／ Steam冬セール20%オフ <strong>¥3,080</strong>（2027年1月5日まで）。Backer Boutiqueは見た目装備のみ（$2〜$8）</td></tr><tr><td><strong>日本語対応</strong></td><td><strong>日本語インターフェース・字幕に公式対応</strong>（Frosted Skiesでポーランド語・繁体字中国語を追加し全16言語）</td></tr><tr><td><strong>Switch / PS5 / スマホ</strong></td><td><strong>Nintendo Switch版は2027年予定</strong>（Nintendo Switch Online必須）。PS5・Xbox・Switch 2・スマホ（iOS/Android）版は未発表</td></tr><tr><td><strong>無料デモ・試遊</strong></td><td><strong>現在なし</strong>（Steam Next Fest無料デモは2026年10月19〜26日で終了済み）</td></tr><tr><td><strong>ソロ・オフライン</strong></td><td>メイン33クエスト・島拡張すべてソロ進行可能。ただし常時オンラインMMOのためオフライン不可</td></tr></tbody></table></div><p>さらに詳しい動作環境・クロスプレイ・プレイヤー間トレード（同じワールド内で互いの距離が100m以内の場合、直接操作または <code>/trade プレイヤー名</code> で最大4アイテム＋Dew交換、Adventures内は不可）は <a href='/loftia/platforms/'>Platforms &amp; Frosted Skies ガイド（英語）</a> を参照してください。Steamの最新価格は <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>Loftia 公式Steamストア ↗</a> で確認できます。</p>",
         "ja-platforms"
       ],
       [
