@@ -3,17 +3,37 @@
   "name": "Petit Planet",
   "subtitle": "LAUNCH & GAME GUIDES",
   "hub_url": "/petit-planet/",
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "version": "Version 1.0 (Season of Snowfall)",
   "release_date": "December 4, 2026",
   "release_short": "Dec 4, 2026",
   "season_window": "December 11, 2026 – February 22, 2027 (UTC+8)",
   "contact_email": "contact@heartopia.life",
   "servers": [
-    { "name": "America", "timezone": "UTC-5", "reset": "06:00 AM EST / 03:00 AM PST", "note": "Independent save data; no server transfers." },
-    { "name": "Europe", "timezone": "UTC+1", "reset": "06:00 AM CET / 05:00 AM GMT (UK)", "note": "Independent save data; no server transfers." },
-    { "name": "Asia", "timezone": "UTC+8", "reset": "06:00 AM UTC+8", "note": "Separate from TW,HK,MO despite sharing UTC+8 reset." },
-    { "name": "TW,HK,MO", "timezone": "UTC+8", "reset": "06:00 AM UTC+8", "note": "Separate from Asia despite sharing UTC+8 reset." }
+    {
+      "name": "America",
+      "timezone": "UTC-5",
+      "reset": "06:00 AM EST / 03:00 AM PST",
+      "note": "Independent save data; no server transfers."
+    },
+    {
+      "name": "Europe",
+      "timezone": "UTC+1",
+      "reset": "06:00 AM CET / 05:00 AM GMT (UK)",
+      "note": "Independent save data; no server transfers."
+    },
+    {
+      "name": "Asia",
+      "timezone": "UTC+8",
+      "reset": "06:00 AM UTC+8",
+      "note": "Separate from TW,HK,MO despite sharing UTC+8 reset."
+    },
+    {
+      "name": "TW,HK,MO",
+      "timezone": "UTC+8",
+      "reset": "06:00 AM UTC+8",
+      "note": "Separate from Asia despite sharing UTC+8 reset."
+    }
   ],
   "official_links": [
     {
@@ -30,12 +50,36 @@
     }
   ],
   "nav": [
-    { "slug": "", "label": "Petit Planet", "href": "/petit-planet/" },
-    { "slug": "codes", "label": "Codes", "href": "/petit-planet/codes/" },
-    { "slug": "neighbors", "label": "Neighbors", "href": "/petit-planet/neighbors/" },
-    { "slug": "monetization", "label": "Gacha & Costs", "href": "/petit-planet/monetization/" },
-    { "slug": "beginner-guide", "label": "Beginner", "href": "/petit-planet/beginner-guide/" },
-    { "slug": "multiplayer", "label": "Multiplayer", "href": "/petit-planet/multiplayer/" }
+    {
+      "slug": "",
+      "label": "Petit Planet",
+      "href": "/petit-planet/"
+    },
+    {
+      "slug": "codes",
+      "label": "Codes",
+      "href": "/petit-planet/codes/"
+    },
+    {
+      "slug": "neighbors",
+      "label": "Neighbors",
+      "href": "/petit-planet/neighbors/"
+    },
+    {
+      "slug": "monetization",
+      "label": "Gacha & Costs",
+      "href": "/petit-planet/monetization/"
+    },
+    {
+      "slug": "beginner-guide",
+      "label": "Beginner",
+      "href": "/petit-planet/beginner-guide/"
+    },
+    {
+      "slug": "multiplayer",
+      "label": "Multiplayer",
+      "href": "/petit-planet/multiplayer/"
+    }
   ],
   "pages": [
     {
@@ -48,7 +92,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "og_image": "/assets/petit-planet/planet.webp"
     },
     {
@@ -61,9 +105,15 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "og_image": "/assets/petit-planet/store-ui/redeem-portal.webp",
-      "related": ["monetization", "beginner-guide", "neighbors", "dough-farming", ""]
+      "related": [
+        "monetization",
+        "beginner-guide",
+        "neighbors",
+        "dough-farming",
+        ""
+      ]
     },
     {
       "slug": "neighbors",
@@ -75,9 +125,15 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "og_image": "/assets/petit-planet/frames/neighbors-voyage.webp",
-      "related": ["hexia-vs-taffeh", "beginner-guide", "flower-breeding", "codes", ""]
+      "related": [
+        "voice-actors",
+        "snowberry-islet",
+        "galactic-bazaar",
+        "hexia-vs-taffeh",
+        ""
+      ]
     },
     {
       "slug": "monetization",
@@ -91,7 +147,13 @@
       "plain": false,
       "updated": "2026-12-16",
       "og_image": "/assets/petit-planet/store-ui/starsea-dreamseeker-banner.webp",
-      "related": ["codes", "neighbors", "vs-heartopia", "platforms", ""]
+      "related": [
+        "codes",
+        "neighbors",
+        "vs-heartopia",
+        "platforms",
+        ""
+      ]
     },
     {
       "slug": "hexia-vs-taffeh",
@@ -105,7 +167,13 @@
       "plain": false,
       "updated": "2026-12-16",
       "og_image": "/assets/petit-planet/frames/hexia-biome.webp",
-      "related": ["beginner-guide", "neighbors", "flower-breeding", "codes", ""]
+      "related": [
+        "beginner-guide",
+        "neighbors",
+        "flower-breeding",
+        "codes",
+        ""
+      ]
     },
     {
       "slug": "beginner-guide",
@@ -117,9 +185,15 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "og_image": "/assets/petit-planet/frames/beginner-planetmaker.webp",
-      "related": ["hexia-vs-taffeh", "dough-farming", "codes", "neighbors", ""]
+      "related": [
+        "incline",
+        "materials",
+        "recipes",
+        "hexia-vs-taffeh",
+        ""
+      ]
     },
     {
       "slug": "dough-farming",
@@ -131,9 +205,15 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "og_image": "/assets/petit-planet/frames/dough-stardash.webp",
-      "related": ["beginner-guide", "flower-breeding", "codes", "neighbors", ""]
+      "related": [
+        "recipes",
+        "materials",
+        "beginner-guide",
+        "codes",
+        ""
+      ]
     },
     {
       "slug": "multiplayer",
@@ -145,9 +225,15 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "og_image": "/assets/petit-planet/frames/multiplayer-friends.webp",
-      "related": ["platforms", "beginner-guide", "flower-breeding", "vs-heartopia", ""]
+      "related": [
+        "galactic-bazaar",
+        "materials",
+        "platforms",
+        "beginner-guide",
+        ""
+      ]
     },
     {
       "slug": "platforms",
@@ -161,7 +247,13 @@
       "plain": false,
       "updated": "2026-12-16",
       "og_image": "/assets/petit-planet/store-ui/official-device-specs.webp",
-      "related": ["multiplayer", "beginner-guide", "monetization", "vs-heartopia", ""]
+      "related": [
+        "multiplayer",
+        "beginner-guide",
+        "monetization",
+        "vs-heartopia",
+        ""
+      ]
     },
     {
       "slug": "flower-breeding",
@@ -175,7 +267,13 @@
       "plain": false,
       "updated": "2026-12-16",
       "og_image": "/assets/petit-planet/frames/flower-layout.webp",
-      "related": ["dough-farming", "hexia-vs-taffeh", "beginner-guide", "multiplayer", ""]
+      "related": [
+        "dough-farming",
+        "hexia-vs-taffeh",
+        "beginner-guide",
+        "multiplayer",
+        ""
+      ]
     },
     {
       "slug": "vs-heartopia",
@@ -189,7 +287,133 @@
       "plain": false,
       "updated": "2026-12-16",
       "og_image": "/assets/petit-planet/frames/beginner-planetmaker.webp",
-      "related": ["monetization", "platforms", "multiplayer", "beginner-guide", ""]
+      "related": [
+        "monetization",
+        "platforms",
+        "multiplayer",
+        "beginner-guide",
+        ""
+      ]
+    },
+    {
+      "slug": "incline",
+      "title": "Petit Planet Incline Guide — Unlock & Craft a Ramp",
+      "h1": "Petit Planet Incline Guide: How to Unlock & Craft",
+      "description": "Unlock and craft an incline in Petit Planet at Luca Arbor Lv. 13 using Mobai's Simple Wooden Ramp recipe (10 Broken Wood, 5 Stone) at your DIY Bench.",
+      "section": "Building",
+      "format": "location",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-18",
+      "og_image": "/assets/petit-planet/frames/incline-terraces.webp",
+      "related": [
+        "beginner-guide",
+        "materials",
+        "snowberry-islet",
+        "flower-breeding",
+        ""
+      ]
+    },
+    {
+      "slug": "snowberry-islet",
+      "title": "Petit Planet Snowberry Islet & Blueberry Puzzle",
+      "h1": "Petit Planet Snowberry Islet & Blueberry Puzzle",
+      "description": "Solve the Snowberry Islet Blueberry Puzzle in 4 steps for the Wandering Star, plus Season of Snowfall winter activities and rewards through Feb 22.",
+      "section": "Events",
+      "format": "location",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-18",
+      "og_image": "/assets/petit-planet/frames/snowberry-island.webp",
+      "related": [
+        "neighbors",
+        "incline",
+        "materials",
+        "codes",
+        ""
+      ]
+    },
+    {
+      "slug": "galactic-bazaar",
+      "title": "Petit Planet Galactic Bazaar — Goodman, Aleo & Wheel",
+      "h1": "Petit Planet Galactic Bazaar: Goodman, Aleo & Wheel",
+      "description": "Find Goodman for the photo task, play Aleo's Stage games, spin Civilla's Hat-Trick Magic Wheel, and spend Omni-Vouchers at Mors's Giftarium.",
+      "section": "Social",
+      "format": "location",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-18",
+      "og_image": "/assets/petit-planet/frames/bazaar-magic-wheel.webp",
+      "related": [
+        "multiplayer",
+        "neighbors",
+        "materials",
+        "beginner-guide",
+        ""
+      ]
+    },
+    {
+      "slug": "recipes",
+      "title": "Petit Planet Cooking Recipes — Dishes & Cookware",
+      "h1": "Petit Planet Cooking Recipes & Ingredient Guide",
+      "description": "Search {recipes_count} verified Petit Planet recipes by dish, cookware (Pot, Oven, Blender), or ingredient—including Lobster Bisque, Tempura, and Clam Chowder.",
+      "section": "Database",
+      "format": "other",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-18",
+      "og_image": "/assets/petit-planet/frames/recipes-cooking-ui.webp",
+      "related": [
+        "dough-farming",
+        "materials",
+        "neighbors",
+        "beginner-guide",
+        ""
+      ]
+    },
+    {
+      "slug": "materials",
+      "title": "Petit Planet Rare Materials — Wood, Sap & Meteorite",
+      "h1": "Petit Planet Rare Materials & Gathering Guide",
+      "description": "Find Dracaena Wood, Baobab Wood, Tree Sap, Meteorite Ore, Silkworms, and the Friendship Surprise Box in Petit Planet with exact islets and tools.",
+      "section": "Progression",
+      "format": "location",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-18",
+      "og_image": "/assets/petit-planet/frames/materials-dracaena-tree.webp",
+      "related": [
+        "incline",
+        "recipes",
+        "beginner-guide",
+        "galactic-bazaar",
+        ""
+      ]
+    },
+    {
+      "slug": "voice-actors",
+      "title": "Petit Planet Voice Actors — English & Japanese Cast",
+      "h1": "Petit Planet Voice Actors (English & Japanese)",
+      "description": "Check verified English and Japanese voice actors for Petit Planet Neighbors and coordinators—including Mors, Yunguo, Manna, Isaki, Glenn, and Rebella.",
+      "section": "Database",
+      "format": "other",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-18",
+      "og_image": "/assets/petit-planet/frames/voice-cast-group.webp",
+      "related": [
+        "neighbors",
+        "galactic-bazaar",
+        "snowberry-islet",
+        "codes",
+        ""
+      ]
     },
     {
       "slug": "about",
@@ -201,7 +425,7 @@
       "nav": false,
       "footer": false,
       "plain": true,
-      "updated": "2026-12-16",
+      "updated": "2026-12-18",
       "og_image": "/assets/petit-planet/planet.webp"
     },
     {
@@ -219,22 +443,214 @@
     }
   ],
   "codes": [
-    { "code": "PTPL1204", "reward": "10× Curio Sea Whistle", "whistles": 10, "lucasprouts": 0, "dough": 0, "added": "2026-12-04", "expiry": "Jan 3, 2027 (10:00 UTC+8)", "expires_iso": "2027-01-03", "expires_at": "2027-01-03T10:00:00+08:00", "status": "active", "note": "Pre-Launch Special Program" },
-    { "code": "PTPLCOZYGIFT", "reward": "5× Curio Sea Whistle", "whistles": 5, "lucasprouts": 0, "dough": 0, "added": "2026-12-11", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Launch bonus gift" },
-    { "code": "EB6BZW2FK4YV", "reward": "1× Sea Whistle, 60× Lucasprouts", "whistles": 0, "lucasprouts": 60, "dough": 0, "added": "2026-12-04", "expiry": "Feb 24, 2027 (23:59 UTC+8)", "expires_iso": "2027-02-24", "expires_at": "2027-02-24T23:59:59+08:00", "status": "active", "note": "Global launch code" },
-    { "code": "PTPL1204COZY", "reward": "60× Lucasprouts", "whistles": 0, "lucasprouts": 60, "dough": 0, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Launch promotion" },
-    { "code": "PTPL1204LIFE3", "reward": "3× Quartz", "whistles": 0, "lucasprouts": 0, "dough": 0, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Partnered creator code" },
-    { "code": "PTPL1204CHIITAN", "reward": "100× Dough, 2× Quartz", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Collaboration drop" },
-    { "code": "CUPTPL1204", "reward": "100× Dough, 10× Stone, 1× Quartz", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "Feb 24, 2027 (23:59 UTC+8)", "expires_iso": "2027-02-24", "expires_at": "2027-02-24T23:59:59+08:00", "status": "active", "note": "Launch countdown reward" },
-    { "code": "PTPL1204GA", "reward": "100× Dough, 10× Broken Wood, 8× Stone", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Launch resource pack" },
-    { "code": "PTPL1204LIFESIM", "reward": "100× Dough, 10× Broken Wood, 8× Stone", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Launch resource pack" },
-    { "code": "PTPL1204SMURFS", "reward": "100× Dough, 10× Flamewood", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Collaboration drop" },
-    { "code": "PTPL1204WINX", "reward": "100× Dough, 10× Raw Timber", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Collaboration drop" },
-    { "code": "PTPL1204LOOPY", "reward": "100× Dough, 2× Iron Ore", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Collaboration drop" },
-    { "code": "PTPL1204PLANET", "reward": "100× Dough, 10× Broken Seashell", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Launch resource pack" },
-    { "code": "PTPL1204MIRALA", "reward": "100× Dough, 10× Broken Wood", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Creator code" },
-    { "code": "PTPL1204MUFFIN", "reward": "100× Dough, 10× Broken Wood", "whistles": 0, "lucasprouts": 0, "dough": 100, "added": "2026-12-04", "expiry": "TBA", "expires_iso": null, "expires_at": null, "status": "active", "note": "Creator code" },
-    { "code": "8BPTGJZNWM8Z", "reward": "50× Dough", "whistles": 0, "lucasprouts": 0, "dough": 50, "added": "2026-12-10", "expiry": "Dec 17, 2026 (23:59 UTC+8)", "expires_iso": "2026-12-17", "expires_at": "2026-12-17T23:59:59+08:00", "status": "active", "note": "Short-window promo (redeem first)" }
+    {
+      "code": "PTPL1204",
+      "reward": "10× Curio Sea Whistle",
+      "whistles": 10,
+      "lucasprouts": 0,
+      "dough": 0,
+      "added": "2026-12-04",
+      "expiry": "Jan 3, 2027 (10:00 UTC+8)",
+      "expires_iso": "2027-01-03",
+      "expires_at": "2027-01-03T10:00:00+08:00",
+      "status": "active",
+      "note": "Pre-Launch Special Program"
+    },
+    {
+      "code": "PTPLCOZYGIFT",
+      "reward": "5× Curio Sea Whistle",
+      "whistles": 5,
+      "lucasprouts": 0,
+      "dough": 0,
+      "added": "2026-12-11",
+      "expiry": "TBA",
+      "expires_iso": null,
+      "expires_at": null,
+      "status": "active",
+      "note": "Launch bonus gift"
+    },
+    {
+      "code": "EB6BZW2FK4YV",
+      "reward": "1× Sea Whistle, 60× Lucasprouts",
+      "whistles": 0,
+      "lucasprouts": 60,
+      "dough": 0,
+      "added": "2026-12-04",
+      "expiry": "Feb 24, 2027 (23:59 UTC+8)",
+      "expires_iso": "2027-02-24",
+      "expires_at": "2027-02-24T23:59:59+08:00",
+      "status": "active",
+      "note": "Global launch code"
+    },
+    {
+      "code": "PTPL1204COZY",
+      "reward": "60× Lucasprouts",
+      "whistles": 0,
+      "lucasprouts": 60,
+      "dough": 0,
+      "added": "2026-12-04",
+      "expiry": "TBA",
+      "expires_iso": null,
+      "expires_at": null,
+      "status": "active",
+      "note": "Launch promotion"
+    },
+    {
+      "code": "PTPL1204LIFE3",
+      "reward": "3× Quartz",
+      "whistles": 0,
+      "lucasprouts": 0,
+      "dough": 0,
+      "added": "2026-12-04",
+      "expiry": "TBA",
+      "expires_iso": null,
+      "expires_at": null,
+      "status": "active",
+      "note": "Partnered creator code"
+    },
+    {
+      "code": "PTPL1204CHIITAN",
+      "reward": "100× Dough, 2× Quartz",
+      "whistles": 0,
+      "lucasprouts": 0,
+      "dough": 100,
+      "added": "2026-12-04",
+      "expiry": "TBA",
+      "expires_iso": null,
+      "expires_at": null,
+      "status": "active",
+      "note": "Collaboration drop"
+    },
+    {
+      "code": "CUPTPL1204",
+      "reward": "100× Dough, 10× Stone, 1× Quartz",
+      "whistles": 0,
+      "lucasprouts": 0,
+      "dough": 100,
+      "added": "2026-12-04",
+      "expiry": "Feb 24, 2027 (23:59 UTC+8)",
+      "expires_iso": "2027-02-24",
+      "expires_at": "2027-02-24T23:59:59+08:00",
+      "status": "active",
+      "note": "Launch countdown reward"
+    },
+    {
+      "code": "PTPL1204GA",
+      "reward": "100× Dough, 10× Broken Wood, 8× Stone",
+      "whistles": 0,
+      "lucasprouts": 0,
+      "dough": 100,
+      "added": "2026-12-04",
+      "expiry": "TBA",
+      "expires_iso": null,
+      "expires_at": null,
+      "status": "active",
+      "note": "Launch resource pack"
+    },
+    {
+      "code": "PTPL1204LIFESIM",
+      "reward": "100× Dough, 10× Broken Wood, 8× Stone",
+      "whistles": 0,
+      "lucasprouts": 0,
+      "dough": 100,
+      "added": "2026-12-04",
+      "expiry": "TBA",
+      "expires_iso": null,
+      "expires_at": null,
+      "status": "active",
+      "note": "Launch resource pack"
+    },
+    {
+      "code": "PTPL1204SMURFS",
+      "reward": "100× Dough, 10× Flamewood",
+      "whistles": 0,
+      "lucasprouts": 0,
+      "dough": 100,
+      "added": "2026-12-04",
+      "expiry": "TBA",
+      "expires_iso": null,
+      "expires_at": null,
+      "status": "active",
+      "note": "Collaboration drop"
+    },
+    {
+      "code": "PTPL1204WINX",
+      "reward": "100× Dough, 10× Raw Timber",
+      "whistles": 0,
+      "lucasprouts": 0,
+      "dough": 100,
+      "added": "2026-12-04",
+      "expiry": "TBA",
+      "expires_iso": null,
+      "expires_at": null,
+      "status": "active",
+      "note": "Collaboration drop"
+    },
+    {
+      "code": "PTPL1204LOOPY",
+      "reward": "100× Dough, 2× Iron Ore",
+      "whistles": 0,
+      "lucasprouts": 0,
+      "dough": 100,
+      "added": "2026-12-04",
+      "expiry": "TBA",
+      "expires_iso": null,
+      "expires_at": null,
+      "status": "active",
+      "note": "Collaboration drop"
+    },
+    {
+      "code": "PTPL1204PLANET",
+      "reward": "100× Dough, 10× Broken Seashell",
+      "whistles": 0,
+      "lucasprouts": 0,
+      "dough": 100,
+      "added": "2026-12-04",
+      "expiry": "TBA",
+      "expires_iso": null,
+      "expires_at": null,
+      "status": "active",
+      "note": "Launch resource pack"
+    },
+    {
+      "code": "PTPL1204MIRALA",
+      "reward": "100× Dough, 10× Broken Wood",
+      "whistles": 0,
+      "lucasprouts": 0,
+      "dough": 100,
+      "added": "2026-12-04",
+      "expiry": "TBA",
+      "expires_iso": null,
+      "expires_at": null,
+      "status": "active",
+      "note": "Creator code"
+    },
+    {
+      "code": "PTPL1204MUFFIN",
+      "reward": "100× Dough, 10× Broken Wood",
+      "whistles": 0,
+      "lucasprouts": 0,
+      "dough": 100,
+      "added": "2026-12-04",
+      "expiry": "TBA",
+      "expires_iso": null,
+      "expires_at": null,
+      "status": "active",
+      "note": "Creator code"
+    },
+    {
+      "code": "8BPTGJZNWM8Z",
+      "reward": "50× Dough",
+      "whistles": 0,
+      "lucasprouts": 0,
+      "dough": 50,
+      "added": "2026-12-10",
+      "expiry": "Dec 17, 2026 (23:59 UTC+8)",
+      "expires_iso": "2026-12-17",
+      "expires_at": "2026-12-17T23:59:59+08:00",
+      "status": "active",
+      "note": "Short-window promo (redeem first)"
+    }
   ],
   "neighbors": [
     {
@@ -369,11 +785,31 @@
     }
   ],
   "staff_npcs": [
-    { "name": "Mobai", "role": "Planet Coordinator", "function": "Handles outdoor building quests, Planet Maker App unlock, and core progression memos." },
-    { "name": "Glenn", "role": "Glenn's Goods Shopkeeper", "function": "Buys surplus items and pays bonus Dough for each day's rotating furniture Hot Pick." },
-    { "name": "Elsasani", "role": "Pier & Voyage Operator", "function": "Connects your planet pier to Starsea Voyages and the Galactic Bazaar social hub." },
-    { "name": "Mors", "role": "Omnigallery / Eco Curator", "function": "Tracks first-time fish, insect, and marine donations for collection rewards." },
-    { "name": "Trixie", "role": "Event & Seasonal Manager", "function": "Runs seasonal tasks and limited-time planet activities." }
+    {
+      "name": "Mobai",
+      "role": "Planet Coordinator",
+      "function": "Handles outdoor building quests, Planet Maker App unlock, and core progression memos."
+    },
+    {
+      "name": "Glenn",
+      "role": "Glenn's Goods Shopkeeper",
+      "function": "Buys surplus items and pays bonus Dough for each day's rotating furniture Hot Pick."
+    },
+    {
+      "name": "Elsasani",
+      "role": "Pier & Voyage Operator",
+      "function": "Connects your planet pier to Starsea Voyages and the Galactic Bazaar social hub."
+    },
+    {
+      "name": "Mors",
+      "role": "Omnigallery / Eco Curator",
+      "function": "Tracks first-time fish, insect, and marine donations for collection rewards."
+    },
+    {
+      "name": "Trixie",
+      "role": "Event & Seasonal Manager",
+      "function": "Runs seasonal tasks and limited-time planet activities."
+    }
   ],
   "hub_cards": [
     {
@@ -393,52 +829,571 @@
       "alt": "Petit Planet player harvesting crops beside starter Neighbor Yunguo"
     },
     {
+      "kicker": "Building",
+      "title": "Incline & Ramp Unlock",
+      "summary": "Reach Luca Arbor Lv. 13, grab Mobai's Simple Wooden Ramp recipe, and clear Craft an Incline.",
+      "href": "/petit-planet/incline/",
+      "thumb": "/assets/petit-planet/frames/incline-terraces.webp",
+      "alt": "Petit Planet multi-level island terrain connected by crafted wooden and stone inclines"
+    },
+    {
+      "kicker": "Winter Event",
+      "title": "Snowberry Islet & Puzzle",
+      "summary": "4-step Blueberry Puzzle solution, Wandering Star reward, and Season of Snowfall activities.",
+      "href": "/petit-planet/snowberry-islet/",
+      "thumb": "/assets/petit-planet/frames/snowberry-island.webp",
+      "alt": "Snow-covered pine forest path on a Season of Snowfall winter islet in Petit Planet"
+    },
+    {
+      "kicker": "Social Hub",
+      "title": "Galactic Bazaar & Goodman",
+      "summary": "Find Goodman for the photo quest, play Aleo's Stage, spin Magic Wheel, and unlock Giftarium.",
+      "href": "/petit-planet/galactic-bazaar/",
+      "thumb": "/assets/petit-planet/frames/bazaar-magic-wheel.webp",
+      "alt": "Civilla standing beside the glowing Hat-Trick Magic Wheel booth at the Galactic Bazaar"
+    },
+    {
+      "kicker": "Cooking",
+      "title": "{recipes_count} Cooking Recipes",
+      "summary": "Searchable Pot, Oven, and Blender recipes including Lobster Bisque, Tempura, and Clam Chowder.",
+      "href": "/petit-planet/recipes/",
+      "thumb": "/assets/petit-planet/frames/recipes-cooking-ui.webp",
+      "alt": "Petit Planet in-game cooking interface displaying Simple recipes and Cooking Skill level"
+    },
+    {
+      "kicker": "Gathering",
+      "title": "Rare Materials & Meteorite Ore",
+      "summary": "Exact islets and tools for Dracaena Wood, Baobab Wood, Tree Sap, Meteorite Ore, and Silkworms.",
+      "href": "/petit-planet/materials/",
+      "thumb": "/assets/petit-planet/frames/materials-dracaena-tree.webp",
+      "alt": "Petit Planet player gathering specialty wood beside a Dragon Blood tree on a Starsea islet"
+    },
+    {
       "kicker": "Gacha & Economy",
       "title": "Gacha Rates & Travel Pass",
       "summary": "Official 1.0 Starsea Call odds across all 4 banners, 10-pull pity, and Travel Pass rules.",
       "href": "/petit-planet/monetization/",
       "thumb": "/assets/petit-planet/store-ui/starsea-dreamseeker-banner.webp",
       "alt": "Official Galactic Dreamseeker and Astral Dreamseeker Limited-Time Starsea Call outfit banner"
+    }
+  ],
+  "recipes": [
+    {
+      "name": "Sea Urchin Lobster Bisque",
+      "level": 2,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Sea Urchin, 1× Lobster",
+      "strength": 40,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": true
     },
     {
-      "kicker": "First Choice",
-      "title": "Hexia vs Taffeh",
-      "summary": "Compare grass palette, fruit trees, native flowers, outfits, and Isaki vs Msafiri.",
-      "href": "/petit-planet/hexia-vs-taffeh/",
-      "thumb": "/assets/petit-planet/frames/hexia-biome.webp",
-      "alt": "Lush green grass and trees on a Petit Planet island environment"
+      "name": "Steamed Seafood",
+      "level": 2,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "2× Seafood (any)",
+      "strength": 45,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": true
     },
     {
-      "kicker": "Progression",
-      "title": "Beginner & Daily Reset",
-      "summary": "First 30-minute checklist, 4-server 06:00 reset table, Planet Maker App, and donations.",
-      "href": "/petit-planet/beginner-guide/",
-      "thumb": "/assets/petit-planet/frames/beginner-planetmaker.webp",
-      "alt": "Petit Planet outdoor table and garden decor preview shown in an illustrated scrapbook layout"
+      "name": "Spring Noodle Soup",
+      "level": 3,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "2× Wheat (any tier)",
+      "strength": 40,
+      "effect": "None (disliked by Rebella)",
+      "tier": "Simple",
+      "hot": true
     },
     {
-      "kicker": "Economy",
-      "title": "Fast Dough Farming",
-      "summary": "Rank StarDash deliveries, Glenn's Goods daily furniture Hot Picks, and top-profit dishes.",
-      "href": "/petit-planet/dough-farming/",
-      "thumb": "/assets/petit-planet/frames/dough-stardash.webp",
-      "alt": "Petit Planet kitchen cooking screen showing ingredient list and dish preparation"
+      "name": "Baked Rice Pudding",
+      "level": 4,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Rice, 1× Milk",
+      "strength": 35,
+      "effect": "Mighty Strike I",
+      "tier": "Specialty",
+      "hot": true
     },
     {
-      "kicker": "Co-Op",
-      "title": "Multiplayer & Galactic Bazaar",
-      "summary": "Add friends via YooHoo UID, share offline Star Codes, and review 4-server lock rules.",
-      "href": "/petit-planet/multiplayer/",
-      "thumb": "/assets/petit-planet/frames/multiplayer-friends.webp",
-      "alt": "Petit Planet multiplayer photo and postcard sharing screen with players together"
+      "name": "Chilled Fruit Noodles",
+      "level": 4,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Fruit, 1× Purple/Plump Wheat",
+      "strength": 60,
+      "effect": "Power Spread I",
+      "tier": "Specialty",
+      "hot": true
     },
     {
-      "kicker": "Devices",
-      "title": "Platforms, Specs & Switch 2",
-      "summary": "Official PC/iOS/Android specs, 18 GB SSD guide, Switch 2 (2027), and launch controller status.",
-      "href": "/petit-planet/platforms/",
-      "thumb": "/assets/petit-planet/store-ui/official-device-specs.webp",
-      "alt": "Official Petit Planet Recommended and Minimum Devices specs chart for PC, iOS, and Android"
+      "name": "Four Seasons Soup",
+      "level": 4,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Purple/Plump Fruit, 1× Vegetable",
+      "strength": 50,
+      "effect": "Quick Tilling I",
+      "tier": "Specialty",
+      "hot": true
+    },
+    {
+      "name": "Pineapple Risotto",
+      "level": 4,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Grain, 1× Purple/Plump Pineapple",
+      "strength": 60,
+      "effect": "Quick Tilling I",
+      "tier": "Specialty",
+      "hot": true
+    },
+    {
+      "name": "Crispy Stuffed Eggplant",
+      "level": 5,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Eggplant, 1× Meat, 1× Grain",
+      "strength": 45,
+      "effect": "None",
+      "tier": "Signature",
+      "hot": true
+    },
+    {
+      "name": "Golden Jade Salad",
+      "level": 5,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Tomato, 1× Purple/Rare Cucumber, 1× Cabbage",
+      "strength": 80,
+      "effect": "Power Spread I",
+      "tier": "Signature",
+      "hot": true
+    },
+    {
+      "name": "Chakalaka Clam Chowder",
+      "level": 5,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Pepper/Chili, 1× Vegetable, 1× Purple/Rare Shellfish",
+      "strength": 80,
+      "effect": "Quick Tilling I",
+      "tier": "Signature",
+      "hot": true
+    },
+    {
+      "name": "Seaside Skewers",
+      "level": 5,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Purple/Rare Seafood (Crab/Lobster), 1× Fruit, 1× Meat",
+      "strength": 70,
+      "effect": "Lightfoot I",
+      "tier": "Signature",
+      "hot": true
+    },
+    {
+      "name": "Crystal Fish Rice",
+      "level": 5,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Purple/Rare Freshwater Fish, 1× Rice, 1× Vegetable",
+      "strength": 90,
+      "effect": "Angler's Strength II",
+      "tier": "Signature",
+      "hot": true
+    },
+    {
+      "name": "Shrimp & Fish Tempura",
+      "level": 5,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Fish, 1× Grain, 1× Purple/Rare Shrimp or Lobster",
+      "strength": 80,
+      "effect": "Angler's Strength I",
+      "tier": "Signature",
+      "hot": true
+    },
+    {
+      "name": "Hearty Mixed Stew",
+      "level": 6,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Mushroom, 1× Purple/Rare Corn, 1× Vegetable",
+      "strength": 70,
+      "effect": "Quick Tilling I",
+      "tier": "Signature",
+      "hot": true
+    },
+    {
+      "name": "Aromatic Fruit Tea",
+      "level": 1,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "2× Fruit",
+      "strength": 30,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Blissful Floral & Fruit Tea",
+      "level": 1,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Flower, 1× Fruit or Flower",
+      "strength": 30,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Catch of the Day Soup",
+      "level": 1,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "2× Fish",
+      "strength": 40,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Forager's Salad",
+      "level": 1,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Mushroom, 1× Fruit or Flower",
+      "strength": 35,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Mushroom Soup",
+      "level": 1,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "2× Mushroom",
+      "strength": 30,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Veggie Stir-Fry",
+      "level": 1,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "2× Vegetable",
+      "strength": 30,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Crab and Clam Stir-Fry",
+      "level": 2,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Crab, 1× Shellfish",
+      "strength": 45,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Fruity Seafood Laksa",
+      "level": 2,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Fruit, 1× Seafood",
+      "strength": 45,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Full Sail Shrimp & Fish Soup",
+      "level": 2,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Saltwater Fish, 1× Shrimp or Lobster",
+      "strength": 40,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Grain Porridge",
+      "level": 2,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "2× Grain",
+      "strength": 40,
+      "effect": "Mighty Strike I",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Mushroom & Fish Broth",
+      "level": 2,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Mushroom, 1× Fish",
+      "strength": 40,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Seafood Congee",
+      "level": 2,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Seafood, 1× Grain",
+      "strength": 45,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Tomato Braised Fish",
+      "level": 2,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Tomato, 1× Freshwater Fish",
+      "strength": 45,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Fruit-Infused Fish Stew",
+      "level": 3,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Fruit, 1× Purple/Rare Fish",
+      "strength": 70,
+      "effect": "Angler's Strength I",
+      "tier": "Specialty",
+      "hot": false
+    },
+    {
+      "name": "Seafood Combo Noodle Soup",
+      "level": 3,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Purple/Rare Seafood, 1× Wheat",
+      "strength": 70,
+      "effect": "Lightfoot I",
+      "tier": "Specialty",
+      "hot": false
+    },
+    {
+      "name": "Mount Veggie Mash",
+      "level": 4,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Purple/Plump Potato, 1× Vegetable",
+      "strength": 60,
+      "effect": "None",
+      "tier": "Specialty",
+      "hot": false
+    },
+    {
+      "name": "Cloud-Froth Wheat Milk",
+      "level": 4,
+      "cookware": "Blender",
+      "cookware_key": "blender",
+      "ingredients": "1× Purple/Plump Grain, 1× Milk",
+      "strength": 55,
+      "effect": "Quick Tilling I",
+      "tier": "Specialty",
+      "hot": false
+    },
+    {
+      "name": "Vibrant Veggie Juice",
+      "level": 5,
+      "cookware": "Blender",
+      "cookware_key": "blender",
+      "ingredients": "1× Red Fruit, 1× Green Vegetable, 1× Yellow Fruit",
+      "strength": 50,
+      "effect": "None",
+      "tier": "Signature",
+      "hot": false
+    },
+    {
+      "name": "Fruity Popcorn",
+      "level": 5,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Corn, 1× Red Fruit, 1× Yellow Fruit",
+      "strength": 50,
+      "effect": "None",
+      "tier": "Signature",
+      "hot": false
+    },
+    {
+      "name": "Spicy Salsa Wrap",
+      "level": 5,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Purple/Rare Chili, 1× Meat, 1× Grain",
+      "strength": 75,
+      "effect": "Power Spread I",
+      "tier": "Signature",
+      "hot": false
+    },
+    {
+      "name": "Seared Seafood Platter",
+      "level": 5,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Purple/Rare Saltwater Fish, 1× Shrimp, 1× Shellfish",
+      "strength": 80,
+      "effect": "None",
+      "tier": "Signature",
+      "hot": false
+    }
+  ],
+  "voice_actors": [
+    {
+      "slug": "yunguo",
+      "name": "Yunguo",
+      "role": "Cultivator (Starter Neighbor)",
+      "avatar": "/assets/petit-planet/avatars/yunguo.webp",
+      "en_va": "Suzie Yeung",
+      "jp_va": "Hinaki Yano",
+      "status": "Verified (EN & JP)",
+      "known_for": "Eula (Genshin Impact), Yuffie (FFVII Remake) / Kitasan Black (Umamusume)"
+    },
+    {
+      "slug": "mors",
+      "name": "Mors",
+      "role": "Omnigallery Curator (NPC)",
+      "avatar": null,
+      "en_va": "John Patneaude",
+      "jp_va": "Makoto Furukawa",
+      "status": "Verified (EN & JP)",
+      "known_for": "Gepard (Honkai: Star Rail), Saitama (One Punch Man JP)"
+    },
+    {
+      "slug": "isaki",
+      "name": "Isaki",
+      "role": "Beetle Trainer (Hexia Neighbor)",
+      "avatar": "/assets/petit-planet/avatars/isaki.webp",
+      "en_va": "Lily Emil Lammers",
+      "jp_va": "Shinnosuke Tokudome",
+      "status": "Verified (EN & JP)",
+      "known_for": "English & Japanese Version 1.0 cast lists"
+    },
+    {
+      "slug": "msafiri",
+      "name": "Msafiri",
+      "role": "Adventure Guide (Taffeh Neighbor)",
+      "avatar": "/assets/petit-planet/avatars/msafiri.webp",
+      "en_va": "TBA (Not officially announced)",
+      "jp_va": "Futo Hamagami",
+      "status": "JP Verified · EN TBA",
+      "known_for": "Japanese Version 1.0 showcase card"
+    },
+    {
+      "slug": "dorjelang",
+      "name": "Dorjelang",
+      "role": "Hatmaker (Starsea Neighbor)",
+      "avatar": "/assets/petit-planet/avatars/dorjelang.webp",
+      "en_va": "Cory Yee",
+      "jp_va": "Ryota Takeuchi",
+      "status": "Verified (EN & JP)",
+      "known_for": "Gorou (Genshin Impact EN), Elias Ainsworth (JP)"
+    },
+    {
+      "slug": "manna",
+      "name": "Manna",
+      "role": "Action Actor (Starsea Neighbor)",
+      "avatar": "/assets/petit-planet/avatars/manna.webp",
+      "en_va": "Suzie Yeung",
+      "jp_va": "Hana Hishikawa",
+      "status": "Verified (EN & JP)",
+      "known_for": "Dual EN role with Yunguo / Yui Nagomi (Delicious Party Precure JP)"
+    },
+    {
+      "slug": "harpeno",
+      "name": "Harpeno",
+      "role": "Starsea Patrol Officer (Neighbor)",
+      "avatar": "/assets/petit-planet/avatars/harpeno.webp",
+      "en_va": "Laura Welsh",
+      "jp_va": "Ayaka Fukuhara",
+      "status": "Verified (EN & JP)",
+      "known_for": "Rin Shibuya (The Idolmaster Cinderella Girls JP)"
+    },
+    {
+      "slug": "tika",
+      "name": "Tika",
+      "role": "Agriculture Student (Neighbor)",
+      "avatar": "/assets/petit-planet/avatars/tika.webp",
+      "en_va": "TBA (Not officially announced)",
+      "jp_va": "Sumire Uesaka",
+      "status": "JP Verified · EN TBA",
+      "known_for": "Shalltear (Overlord), Alya (Roshidere JP)"
+    },
+    {
+      "slug": "rebella",
+      "name": "Rebella",
+      "role": "Gemsmith (Season of Snowfall)",
+      "avatar": "/assets/petit-planet/avatars/rebella.webp",
+      "en_va": "Amber Lee Connors",
+      "jp_va": "TBA (Pending official card)",
+      "status": "EN Verified · JP TBA",
+      "known_for": "Furina (Genshin Impact EN)"
+    },
+    {
+      "slug": "medowlyn",
+      "name": "Medowlyn",
+      "role": "Plushie Designer (Season of Snowfall)",
+      "avatar": "/assets/petit-planet/avatars/medowlyn.webp",
+      "en_va": "TBA (Not officially announced)",
+      "jp_va": "Takako Tanaka",
+      "status": "JP Verified · EN TBA",
+      "known_for": "Hina (Hinamatsuri JP)"
+    },
+    {
+      "slug": "heyu",
+      "name": "Heyu",
+      "role": "Hot Spring Innkeeper (Season of Snowfall)",
+      "avatar": "/assets/petit-planet/avatars/heyu.webp",
+      "en_va": "Howard Wang",
+      "jp_va": "Shohei Komatsu",
+      "status": "Verified (EN & JP)",
+      "known_for": "Luka (Honkai: Star Rail EN)"
+    },
+    {
+      "slug": "glenn",
+      "name": "Glenn",
+      "role": "Glenn's Goods Shopkeeper (NPC)",
+      "avatar": null,
+      "en_va": "Kendell Byrd",
+      "jp_va": "Ikumi Hasegawa",
+      "status": "Verified (EN & JP)",
+      "known_for": "Ikuyo Kita (Bocchi the Rock! JP), Vladilena Milize (86 JP)"
+    },
+    {
+      "slug": "mobai",
+      "name": "Mobai",
+      "role": "Planet Coordinator (NPC)",
+      "avatar": null,
+      "en_va": "TBA (Not officially announced)",
+      "jp_va": "Chikahiro Kobayashi",
+      "status": "JP Verified · EN TBA",
+      "known_for": "Saichi Sugimoto (Golden Kamuy), Legoshi (Beastars JP)"
     }
   ]
 }

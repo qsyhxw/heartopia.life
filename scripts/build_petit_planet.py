@@ -67,6 +67,7 @@ def is_code_active(code_row: dict, as_of: datetime) -> bool:
 AS_OF_UTC8 = parse_as_of(None)
 ALL_CODES = DATA["codes"]
 CODES: list[dict] = []
+EXPIRED_CODES: list[dict] = []
 CODES_COUNT = 0
 TOTAL_CURIO_WHISTLES = 0
 TOTAL_LUCASPROUTS = 0
@@ -81,12 +82,17 @@ SEASONAL_NEIGHBORS = [n for n in NEIGHBORS if n["group"] == "seasonal"]
 SEASONAL_COUNT = len(SEASONAL_NEIGHBORS)
 STAFF_NPCS = DATA["staff_npcs"]
 STAFF_COUNT = len(STAFF_NPCS)
+RECIPES = DATA.get("recipes", [])
+RECIPES_COUNT = len(RECIPES)
+VOICE_ACTORS = DATA.get("voice_actors", [])
+VA_COUNT = len(VOICE_ACTORS)
 
 
 def refresh_code_metrics(as_of: datetime) -> None:
-    global AS_OF_UTC8, CODES, CODES_COUNT, TOTAL_CURIO_WHISTLES, TOTAL_LUCASPROUTS, TOTAL_DOUGH, SCHEDULED_CODES
+    global AS_OF_UTC8, CODES, EXPIRED_CODES, CODES_COUNT, TOTAL_CURIO_WHISTLES, TOTAL_LUCASPROUTS, TOTAL_DOUGH, SCHEDULED_CODES
     AS_OF_UTC8 = as_of
     CODES = [c for c in ALL_CODES if is_code_active(c, as_of)]
+    EXPIRED_CODES = [c for c in ALL_CODES if not is_code_active(c, as_of)]
     CODES_COUNT = len(CODES)
     TOTAL_CURIO_WHISTLES = sum(int(c.get("whistles", 0)) for c in CODES)
     TOTAL_LUCASPROUTS = sum(int(c.get("lucasprouts", 0)) for c in CODES)
@@ -110,6 +116,8 @@ def fmt(text: str) -> str:
         neighbors_count=NEIGHBORS_COUNT,
         seasonal_count=SEASONAL_COUNT,
         staff_count=STAFF_COUNT,
+        recipes_count=RECIPES_COUNT,
+        va_count=VA_COUNT,
     )
 
 
@@ -137,6 +145,7 @@ THEME_CSS = f"/assets/petit-planet/theme.css?v={asset_ver('assets/petit-planet/t
 HUB_CSS = f"/assets/petit-planet/hub.css?v={asset_ver('assets/petit-planet/hub.css')}"
 COPY_JS = f"/assets/petit-planet/codes-copy.js?v={asset_ver('assets/petit-planet/codes-copy.js')}"
 FILTER_JS = f"/assets/petit-planet/neighbors-filter.js?v={asset_ver('assets/petit-planet/neighbors-filter.js')}"
+RECIPES_JS = f"/assets/petit-planet/recipes-filter.js?v={asset_ver('assets/petit-planet/recipes-filter.js')}"
 
 PAGE_MAP = {p["slug"]: p for p in DATA["pages"]}
 
@@ -179,8 +188,8 @@ def render_header(current_slug: str) -> str:
 
 
 def render_footer() -> str:
-    col1_slugs = ["", "codes", "neighbors", "monetization", "hexia-vs-taffeh"]
-    col2_slugs = ["beginner-guide", "dough-farming", "multiplayer", "platforms", "flower-breeding", "vs-heartopia"]
+    col1_slugs = ["", "codes", "neighbors", "recipes", "materials", "incline", "snowberry-islet", "galactic-bazaar"]
+    col2_slugs = ["beginner-guide", "dough-farming", "flower-breeding", "monetization", "multiplayer", "platforms", "hexia-vs-taffeh", "voice-actors", "vs-heartopia"]
 
     def ul_links(slugs: list[str]) -> str:
         items = []
@@ -410,29 +419,35 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
       </div>
       <div class="dir-grid">
         <div class="dir-card">
-          <h3>Start &amp; First Choices</h3>
-          <p>Day-one priorities, starter galaxy choice, and daily reset schedule.</p>
+          <h3>Start, Building &amp; Winter Event</h3>
+          <p>Day-one priorities, starter galaxy choice, inclines, and Season of Snowfall puzzles.</p>
           <ul>
             <li><a href="/petit-planet/hexia-vs-taffeh/">Hexia vs Taffeh Starter Galaxy</a></li>
-            <li><a href="/petit-planet/beginner-guide/">Beginner Guide &amp; 06:00 Daily Reset</a></li>
+            <li><a href="/petit-planet/beginner-guide/">Beginner Guide, Map &amp; 06:00 Reset</a></li>
+            <li><a href="/petit-planet/incline/">Incline &amp; Ramp Unlock (Luca Arbor Lv. 13)</a></li>
+            <li><a href="/petit-planet/snowberry-islet/">Snowberry Islet &amp; Blueberry Puzzle</a></li>
             <li><a href="/petit-planet/codes/">Active Codes &amp; Web Redeem ({CODES_COUNT})</a></li>
           </ul>
         </div>
         <div class="dir-card">
-          <h3>Neighbors, Dough &amp; Flowers</h3>
-          <p>Full Neighbor roster, fast currency loops, and hybrid flower chains.</p>
+          <h3>Neighbors, Recipes &amp; Gathering</h3>
+          <p>Full Neighbor roster, searchable recipes, rare materials, and hybrid flowers.</p>
           <ul>
             <li><a href="/petit-planet/neighbors/">All {NEIGHBORS_COUNT} Neighbors, Gifts &amp; Slot Limits</a></li>
+            <li><a href="/petit-planet/voice-actors/">English &amp; Japanese Voice Actors ({VA_COUNT} Cast)</a></li>
+            <li><a href="/petit-planet/recipes/">Cooking Recipes &amp; Cookware ({RECIPES_COUNT} Dishes)</a></li>
+            <li><a href="/petit-planet/materials/">Rare Materials (Wood, Sap &amp; Meteorite Ore)</a></li>
             <li><a href="/petit-planet/dough-farming/">Dough Farming &amp; Glenn's Goods Hot Picks</a></li>
             <li><a href="/petit-planet/flower-breeding/">Flower Breeding &amp; Rare Hybrid Layouts</a></li>
           </ul>
         </div>
         <div class="dir-card">
-          <h3>Platforms, Co-Op &amp; Economy</h3>
-          <p>Device specs, multiplayer rules, cosmetic gacha odds, and comparisons.</p>
+          <h3>Social Hub, Platforms &amp; Economy</h3>
+          <p>Galactic Bazaar NPCs, device specs, co-op rules, cosmetic gacha odds, and comparisons.</p>
           <ul>
+            <li><a href="/petit-planet/galactic-bazaar/">Galactic Bazaar: Goodman, Aleo &amp; Wheel</a></li>
+            <li><a href="/petit-planet/multiplayer/">Multiplayer, Star Codes &amp; Co-Op Rules</a></li>
             <li><a href="/petit-planet/monetization/">Starsea Call Gacha Rates &amp; Travel Pass</a></li>
-            <li><a href="/petit-planet/multiplayer/">Multiplayer, Star Codes &amp; Galactic Bazaar</a></li>
             <li><a href="/petit-planet/platforms/">Platforms, 18 GB PC Specs &amp; Switch 2</a></li>
             <li><a href="/petit-planet/vs-heartopia/">Petit Planet vs Heartopia Comparison</a></li>
           </ul>
@@ -445,7 +460,8 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section class="hub-section">
       <h2>Latest Version 1.0 Updates</h2>
       <ul class="updates-list">
-        <li><span class="updates-date">2026-12-16</span><span>Verified 16 launch codes (including <code>8BPTGJZNWM8Z</code> scheduled through Dec 17) and added full 1.0 guides across Neighbors, Dough farming, and flower breeding.</span></li>
+        <li><span class="updates-date">2026-12-18</span><span>Added six new guides covering <a href="/petit-planet/incline/">Incline crafting</a>, <a href="/petit-planet/snowberry-islet/">Snowberry Islet Blueberry Puzzle</a>, <a href="/petit-planet/galactic-bazaar/">Galactic Bazaar NPCs</a>, <a href="/petit-planet/recipes/">Cooking Recipes</a>, <a href="/petit-planet/materials/">Rare Materials</a>, and <a href="/petit-planet/voice-actors/">Voice Actors</a>; archived expired code <code>8BPTGJZNWM8Z</code>.</span></li>
+        <li><span class="updates-date">2026-12-16</span><span>Published Version 1.0 guides across Neighbors, official Starsea Call probability tables, Dough farming, and flower breeding.</span></li>
         <li><span class="updates-date">2026-12-11</span><span><strong>Season of Snowfall</strong> launched with 3 limited Neighbors (Rebella, Medowlyn, Heyu) and Solo/Duo Travel Pass tiers running until Feb 22, 2027 (UTC+8).</span></li>
         <li><span class="updates-date">2026-12-04</span><span>Global launch on PC (HoYoPlay, Epic Games Store, Google Play Games PC), iOS, and Android. Check <a href="https://planet.hoyoverse.com/en-us/home" rel="noopener noreferrer" target="_blank">planet.hoyoverse.com</a> for official notices.</span></li>
       </ul>
@@ -494,6 +510,20 @@ def build_codes() -> tuple[str, list[tuple[str, str]], list[str]]:
     whistle_summary = (
         f' Redeem {whistle_lead} first for {TOTAL_CURIO_WHISTLES} free Curio Sea Whistles'
         if whistle_codes else ""
+    )
+    expired_rows = "".join(
+        f'<tr><td><span class="code-pill">{esc(c["code"])}</span></td>'
+        f'<td>{esc(c["reward"])}</td>'
+        f'<td>{esc(c["expiry"])}</td>'
+        f'<td>Expired</td></tr>'
+        for c in EXPIRED_CODES
+    )
+    expired_block = (
+        '<h3>Recently Expired Codes</h3>'
+        '<div class="table-wrap"><table>'
+        '<thead><tr><th>Code</th><th>Former Reward</th><th>Expired</th><th>Status</th></tr></thead>'
+        f'<tbody>{expired_rows}</tbody></table></div>'
+        if EXPIRED_CODES else ""
     )
     faqs = [
         ("Why does the redemption website say no character was found?", "You must launch Petit Planet, select your regional server, and finish creating your character before redeeming codes on the web portal."),
@@ -546,6 +576,7 @@ def build_codes() -> tuple[str, list[tuple[str, str]], list[str]]:
       <ul>
         {scheduled_items}
       </ul>
+      {expired_block}
     </section>
 
     <section id="where-posted">
@@ -562,7 +593,7 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
         badge_cls = "limited" if n["group"] == "seasonal" else ("starter" if n["group"] == "starter" else "")
         search_blob = f'{n["name"]} {n["role"]} {n["group_label"]} {n["loved_gifts"]} {n["likes"]} {n["unlock"]}'
         rows.append(
-            f'<tr data-neighbor-row="1" data-order="{idx}" data-name="{esc(n["name"])}" data-group="{esc(n["group"])}" data-search="{esc(search_blob)}">'
+            f'<tr id="{esc(n["slug"])}" data-neighbor-row="1" data-order="{idx}" data-name="{esc(n["name"])}" data-group="{esc(n["group"])}" data-search="{esc(search_blob)}">'
             f'<td><div class="avatar-cell">'
             f'<img src="{esc(n["avatar"])}" width="52" height="52" alt="{esc(n["name"])} ({esc(n["role"])}) official portrait" loading="lazy">'
             f'<div><span class="avatar-name">{esc(n["name"])}</span><span class="avatar-role">{esc(n["role"])}</span></div>'
@@ -573,7 +604,7 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
             f"</tr>"
         )
     staff_rows = "".join(
-        f'<tr><td><strong>{esc(s["name"])}</strong></td><td>{esc(s["role"])}</td><td>{esc(s["function"])}</td></tr>'
+        f'<tr id="{esc(s["name"].lower())}"><td><strong>{esc(s["name"])}</strong></td><td>{esc(s["role"])}</td><td>{esc(s["function"])}</td></tr>'
         for s in STAFF_NPCS
     )
     toc = render_toc([
@@ -652,7 +683,7 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="staff">
       <h2>Stationary Planet Coordinators ({STAFF_COUNT} Non-Movable NPCs)</h2>
-      <p class="pp-prose">Five core coordinators run shops, voyages, and donations without taking up a Neighbor housing slot:</p>
+      <p class="pp-prose">Five core coordinators run shops, voyages, and donations without taking up a Neighbor housing slot. Progressing Mors's Omni-Gallery quests also unlocks the <a href="/petit-planet/galactic-bazaar/#giftarium">Giftarium shop</a> for Omni-Voucher rewards, and you can look up confirmed EN/JP cast credits on our <a href="/petit-planet/voice-actors/">Petit Planet Voice Actors list</a>:</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>NPC</th><th>Role</th><th>What They Handle</th></tr></thead>
@@ -855,7 +886,8 @@ def build_hexia_taffeh() -> tuple[str, list[tuple[str, str]], list[str]]:
 def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
     toc = render_toc([
         ("daily-reset", "06:00 Daily Reset Table"),
-        ("planet-maker", "Planet Maker App Tips"),
+        ("planet-maker", "Planet Maker & Inclines"),
+        ("world-map", "World Map & Starsea Navigation"),
         ("starsea-donate", "Starsea & Omnigallery Donations"),
         ("mistakes", "5 Early Mistakes to Avoid"),
     ])
@@ -903,11 +935,18 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
       <ul>
         <li><strong>Bulk resource gathering:</strong> Enter Planet Maker's overhead view, box-select scattered fruit, wood, or flowers, and move them into a single pile for faster pickup.</li>
         <li><strong>Multi-select layouts:</strong> Tap the <strong>three-dot menu</strong> in the upper-right corner of Planet Maker to enable multi-select, letting you shift whole crop grids or <a href="/petit-planet/flower-breeding/">flower breeding beds</a> intact.</li>
+        <li><strong>Inclines &amp; upper cliffs:</strong> Once your Luca Arbor reaches Lv. 13, claim Mobai's <em>Simple Wooden Ramp</em> Inspo Card to connect terraces—see our <a href="/petit-planet/incline/">Incline unlock and crafting guide</a>.</li>
       </ul>
       <div class="media-grid">
         {fig('/assets/petit-planet/frames/beginner-planetmaker.webp', 'Petit Planet outdoor table and garden decor preview shown in an illustrated scrapbook layout', 'Preview of decorated outdoor seating and garden layouts; unlock the Planet Maker App via Mobai to move crops and furniture in bulk.')}
         {fig('/assets/petit-planet/store-ui/luca-arbor-growth.webp', 'Official Planet Growth Rewards event graphic showing 10 Sea Whistles from Luca Arbor upgrades', 'Leveling your Luca Arbor unlocks planet milestones and 10 free Sea Whistles by Lv. 30.')}
       </div>
+    </section>
+
+    <section id="world-map">
+      <h2>World Map, Starsea Zones &amp; Fast Navigation</h2>
+      <p class="pp-prose">Petit Planet does not use one giant seamless continent—instead, navigation splits across three map layers: your personal <strong>Home Planet</strong> (plaza, coast, and unlocked Highland terraces), the <strong>Starsea Map</strong> (outer Hexia, Taffeh, and Season of Snowfall zones reached from Elsasani Pier with Star Anchors), and the <strong>Galactic Bazaar</strong> social hub. Use the Starsea Map to check first-encounter silhouettes and zone progress before teleporting to islets for <a href="/petit-planet/materials/">Dracaena Wood, Baobab Wood, and rare materials</a> or <a href="/petit-planet/snowberry-islet/">Snowberry Islet puzzles</a>.</p>
+      {fig('/assets/petit-planet/frames/starsea-map-ui.webp', 'Petit Planet Starsea Map navigation screen showing Taffeh Zone T31 progress, first-encounter silhouettes, and Teleport button', 'The Starsea Map tracks zone progress (0/12), available Neighbor encounters, and direct Teleport points across outer islets.')}
     </section>
 
     <section id="starsea-donate">
@@ -944,7 +983,7 @@ def build_dough() -> tuple[str, list[tuple[str, str]], list[str]]:
     <ol class="quick-steps">
       <li><strong>Run StarDash phone orders</strong> daily to scale Delivery Skill payouts.</li>
       <li><strong>Craft Glenn's daily Hot Pick</strong> furniture from spare wood and stone.</li>
-      <li><strong>Cook mastered dishes</strong> from duplicate catches instead of selling raw.</li>
+      <li><strong>Cook mastered dishes</strong> from duplicate catches instead of selling raw (<a href="/petit-planet/recipes/">full cooking recipes list</a>).</li>
       <li><strong>Compare Greenmarket rates</strong> on friends' planets via <a href="/petit-planet/multiplayer/">Star Codes</a>.</li>
       <li><strong>Sweep beach shells &amp; corals</strong> for zero-cost passive Dough.</li>
     </ol>
@@ -1000,7 +1039,7 @@ def build_multiplayer() -> tuple[str, list[tuple[str, str]], list[str]]:
     faqs = [
         ("Does Petit Planet have shared-world co-op where two players build one planet?", "No. Each player owns and builds their own personal planet. Friends visit your planet (up to 7 visitors at once) to explore, water crops, trade, and socialize, or meet at the Galactic Bazaar."),
         ("Can PC, iOS, and Android players play together?", f"Same-server PC, iOS, and Android co-op is community-reported at launch, while Official Launch FAQ (167464) confirms shared HoYoverse Account cloud sync on the same server and {len(SERVERS)} strictly separate servers ({SERVER_NAMES_TEXT}) with no cross-server play or transfers. Official notices have not published a pairwise platform crossplay matrix."),
-        ("Why can't my friend harvest items or use tools on my planet?", "Community guides report that visiting tools and harvesting are governed by the host's Visitor Management settings and multiplayer Eco Vitality limits. Update Visitor Management if you want friends to gather resources."),
+        ("Why can't my friend harvest items or use tools on my planet?", "In Version 1.0 (community-reported), visiting tools and harvesting are governed by the host's Visitor Management settings and multiplayer Eco Vitality limits. Update Visitor Management if you want friends to gather resources."),
     ]
     body = f"""
     <div class="answer-box">
@@ -1040,13 +1079,13 @@ def build_multiplayer() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="star-codes">
       <h2>Visit Planets With Star Codes &amp; the Galactic Bazaar</h2>
-      <p class="pp-prose">Generate a <strong>Star Code</strong> from your Planet Owner Panel to share your planet layout publicly or with friends—Star Codes allow online players on your server to tour even while you are offline. For live matchmaking, head to <strong>Elsasani Pier</strong> to visit the <strong>Galactic Bazaar</strong>, where you can chat with Planet Tenders across your server, hang out in cafes, trade Gold Stellar flowers with Nimue for Spellbubbles, and host <strong>Best Friend ceremonies</strong>.</p>
+      <p class="pp-prose">Generate a <strong>Star Code</strong> from your Planet Owner Panel to share your planet layout publicly or with friends—Star Codes allow online players on your server to tour even while you are offline. For live matchmaking, head to <strong>Elsasani Pier</strong> to visit the <a href="/petit-planet/galactic-bazaar/"><strong>Galactic Bazaar</strong></a>, where you can complete Goodman's photo task, join Aleo's Stage games, spin Civilla's Hat-Trick Magic Wheel, trade Gold Stellar flowers with Nimue for Spellbubbles, and host <strong>Best Friend ceremonies</strong>. When visiting a friend's planet, you can also craft and drop a <a href="/petit-planet/materials/#friendship-surprise-box">Friendship Surprise Box</a> for Loomix Footprints tasks.</p>
       {fig('/assets/petit-planet/frames/multiplayer-visit.webp', 'Petit Planet characters gathered around an outdoor table with cake, food, and candlelight', 'Host friends on your planet for outdoor gatherings, watering hybrid flowers, and checking Greenmarket prices.')}
     </section>
 
     <section id="eco-vitality">
       <h2>Eco Vitality &amp; Visitor Permissions (Community-Reported)</h2>
-      <p class="pp-prose">Community launch guides report that visitor gathering on another player's star is governed by multiplayer <strong>Eco Vitality</strong> limits to protect the host's ecosystem. If a visitor cannot use tools or gather materials on your planet, check your <strong>Visitor Management</strong> settings in-game as host and explicitly toggle harvesting permissions on.</p>
+      <p class="pp-prose">In Version 1.0 (community-reported), visitor gathering on another player's star is governed by multiplayer <strong>Eco Vitality</strong> limits to protect the host's ecosystem. If a visitor cannot use tools or gather materials on your planet, check your <strong>Visitor Management</strong> settings in-game as host and explicitly toggle harvesting permissions on.</p>
     </section>
 
     <section id="gifting-coop">
@@ -1277,9 +1316,9 @@ def build_about() -> tuple[str, list[tuple[str, str]], list[str]]:
       <p>This <strong>Petit Planet</strong> guide section on Heartopia.Life is an independent, unofficial fan resource built for English-speaking players across Windows PC, iOS, and Android. It is not affiliated with, endorsed by, or sponsored by HoYoverse or COGNOSPHERE.</p>
       <h2>What This Section Covers</h2>
       <ul>
-        <li><strong>Live Rewards &amp; Events:</strong> Active redemption codes ({CODES_COUNT} verified for Version 1.0) and Season of Snowfall deadlines.</li>
-        <li><strong>Verified Rosters &amp; Economy:</strong> All {NEIGHBORS_COUNT} official movable Neighbors with portraits and loved gifts, official Starsea Call probability disclosures across all four banner groups, and Travel Pass rules.</li>
-        <li><strong>Practical Gameplay Loops:</strong> Hexia vs Taffeh starter guidance, 06:00 server daily reset tables, Planet Maker App tips, Dough farming, flower crossbreeding, and multiplayer setup.</li>
+        <li><strong>Live Rewards &amp; Events:</strong> Active redemption codes ({CODES_COUNT} verified for Version 1.0), Season of Snowfall deadlines, and Snowberry Islet puzzle steps.</li>
+        <li><strong>Verified Rosters &amp; Databases:</strong> All {NEIGHBORS_COUNT} official movable Neighbors with portraits and loved gifts, {RECIPES_COUNT} searchable cooking recipes, {VA_COUNT} EN/JP voice actor credits, official Starsea Call probability disclosures across all four banner groups, and Travel Pass rules.</li>
+        <li><strong>Practical Gameplay Loops:</strong> Hexia vs Taffeh starter guidance, 06:00 server daily reset tables, Incline crafting, rare materials gathering, Galactic Bazaar NPC guides, Dough farming, flower crossbreeding, and multiplayer setup.</li>
       </ul>
       <h2>Editorial Verification Standards</h2>
       <p>Core facts—including Starsea Call drop rates, hair-dye guarantees, Travel Pass rules, official Neighbor rosters, and store listings—are checked directly against official HoYoverse notices, store pages, and current Version 1.0 gameplay footage. Every guide carries an explicit update date at the top so you know which version it reflects (currently <strong>{esc(DATA['version'])}</strong>, checked <strong>{esc(DATA['updated'])}</strong>).</p>
@@ -1311,6 +1350,497 @@ def build_contact() -> tuple[str, list[tuple[str, str]], list[str]]:
     return body, [], []
 
 
+def build_incline() -> tuple[str, list[tuple[str, str]], list[str]]:
+    toc = render_toc([
+        ("unlock", "Unlock Requirement (Luca Arbor Lv. 13)"),
+        ("craft-steps", "How to Craft an Incline"),
+        ("placement", "Placement & Terraforming Tips"),
+        ("stuck-fixes", "Mission Not Counting? Quick Fixes"),
+    ])
+    faqs = [
+        ("What Luca Arbor level unlocks inclines in Petit Planet?", "Reach Luca Arbor Level 13 to open the Highland Area and receive Mobai's Simple Wooden Ramp Inspo Card recipe."),
+        ("What materials do you need to craft a Simple Wooden Ramp?", "Craft a Simple Wooden Ramp at your DIY Bench using 10 Broken Wood and 5 Stone."),
+        ("Why did buying or placing a ramp not finish the Craft an Incline task?", "The Craft an Incline and Master of Paths objectives only count when you physically craft a ramp at your DIY Bench. Buying a pre-made ramp from a shop or moving an existing incline will not trigger completion."),
+    ]
+    body = f"""
+    <div class="answer-box">
+      Reach <strong>Luca Arbor Lv. 13</strong> for Mobai's <strong>Simple Wooden Ramp</strong> Inspo Card, then craft it at your <strong>DIY Bench</strong> (<strong>10 Broken Wood + 5 Stone</strong>)—buying a ramp will not count.
+    </div>
+
+    <figure class="lead-figure"><img src="/assets/petit-planet/frames/incline-terraces.webp" width="960" height="540" alt="Petit Planet multi-level island cliffs connected by crafted wooden and stone inclines leading toward a hilltop house" fetchpriority="high"></figure>
+
+    <section id="unlock">
+      <h2>How to Unlock Inclines (Luca Arbor Lv. 13)</h2>
+      {toc}
+      <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+      <p class="pp-prose">If no ramp or incline appears in your DIY Bench menu, your planet progression has not reached the Highland unlock milestone yet. Follow these prerequisites in order:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Milestone</th><th>Requirement</th><th>What Unlocks</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Planet Maker App</strong></td><td>Complete Mobai's early outdoor construction memos</td><td>Overhead placement and multi-select layout tools (<a href="/petit-planet/beginner-guide/#planet-maker">Beginner Guide</a>)</td></tr>
+            <tr><td><strong>Simple Wooden Ramp (Incline)</strong></td><td><strong>Luca Arbor Lv. 13</strong> + Highland Area story memo</td><td><strong>Simple Wooden Ramp</strong> Inspo Card from Mobai (clears <em>Craft an Incline</em> &amp; <em>Master of Paths</em>)</td></tr>
+            <tr><td><strong>Advanced Landscaping &amp; Campsite</strong></td><td><strong>Luca Arbor Lv. 23</strong> + Meteor Shower story milestone</td><td>Expanded mountain sculpting, cliff edges, and Stargazing Campsite Vignette (uses <a href="/petit-planet/materials/#meteorite-ore">Meteorite Ore</a>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="craft-steps">
+      <h2>Step-by-Step: Craft an Incline at the DIY Bench</h2>
+      <ol class="quick-steps">
+        <li>Upgrade your <strong>Luca Arbor to Level 13</strong> by completing daily planet growth memos and Omnigallery donations.</li>
+        <li>Speak with <strong>Mobai</strong> during the Highland Area unlock memo to claim the <strong>Simple Wooden Ramp</strong> Inspo Card.</li>
+        <li>Gather <strong>10× Broken Wood</strong> (chop trees or grab launch packs from <a href="/petit-planet/codes/">active codes</a>) and <strong>5× Stone</strong>.</li>
+        <li>Interact with your <strong>DIY Bench</strong>, select <strong>Simple Wooden Ramp</strong> under terrain/path structures, and press <strong>Craft</strong>.</li>
+        <li>The <em>Craft an Incline</em> task completes immediately once the crafting animation finishes—even before placing the ramp outdoors.</li>
+      </ol>
+      {fig('/assets/petit-planet/frames/incline-ramp-place.webp', 'Petit Planet Planet Maker build view showing a wooden incline and bridge placed beside a green cliff ledge', 'Open Planet Maker to align your crafted incline cleanly against a flat cliff edge or waterway bridge.')}
+    </section>
+
+    <section id="placement">
+      <h2>Placing Inclines &amp; Connecting Cliffs</h2>
+      <ul>
+        <li><strong>Flat cliff face required:</strong> Clear trees, flowers, and rocks along the base and top tiles of the cliff edge before snapping the incline into place in Planet Maker.</li>
+        <li><strong>Leave a 1-tile landing pad:</strong> Keep at least one unobstructed tile at the top and bottom of every ramp so Neighbors and visitors can walk up smoothly.</li>
+        <li><strong>Move whole builds safely:</strong> Use Planet Maker's upper-right three-dot menu for multi-select if you need to shift nearby <a href="/petit-planet/flower-breeding/">flower breeding beds</a> out of the way.</li>
+      </ul>
+    </section>
+
+    <section id="stuck-fixes">
+      <h2>Why Isn't "Craft an Incline" Completing?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td><strong>No incline recipe in DIY Bench</strong></td><td>Luca Arbor is still below Level 13 or Mobai's Inspo Card has not been learned from your bag.</td><td>Reach Lv. 13, finish Mobai's Highland memo, and open your inventory to learn the Simple Wooden Ramp Inspo Card.</td></tr>
+            <tr><td><strong>Bought or placed a ramp, still 0/1</strong></td><td>Mission strictly tracks the DIY Bench crafting action, not shop purchases or relocation.</td><td>Craft one fresh Simple Wooden Ramp (10 Broken Wood + 5 Stone) directly at your DIY Bench.</td></tr>
+            <tr><td><strong>Need an incline on your island before Lv. 13</strong></td><td>Terrain layout feels blocked while leveling your Luca Arbor.</td><td>Use Planet Maker to shift key stations onto the main tier first, or browse shared planet layout Star Codes until Lv. 13 unlocks full DIY crafting.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    """
+    return body, faqs, []
+
+
+def build_snowberry_islet() -> tuple[str, list[tuple[str, str]], list[str]]:
+    toc = render_toc([
+        ("blueberry-puzzle", "Blueberry Puzzle 4-Step Solution"),
+        ("snowberry-chest", "Wandering Star & Chest Rewards"),
+        ("winter-activities", "Season of Snowfall Activities"),
+        ("seasonal-rewards", "Keepsakes, Furniture & Deadlines"),
+    ])
+    faqs = [
+        ("How do you solve the Blueberry Puzzle on Snowberry Islet?", "Find the single Blueberry Seedling inside the pink-tile ring on the lower level near the Traveler's Audio Log, dig it up with Precision Farming set to Dig Only, carry it up the wooden stairs to the fenced blueberry bed beside the windmill, and plant it in the single empty soil tile to spawn the purple Wandering Star."),
+        ("Where is Snowberry Islet located in Petit Planet?", "Snowberry Islet is a Season of Snowfall winter Starsea Voyage destination inside Hexia Zone H84, active through February 22, 2027 (05:59:59 UTC+8)."),
+        ("When does the Season of Snowfall winter event end?", "Season of Snowfall runs from December 11, 2026 through February 22, 2027 (05:59:59 UTC+8). Travel Pass purchases close three hours earlier at 02:59:59 UTC+8 on February 22."),
+    ]
+    body = f"""
+    <div class="answer-box">
+      Dig the lone <strong>Blueberry Seedling</strong> in the lower pink-brick ring (<em>Dig Only</em>), climb the stairs to the windmill, and plant it in the empty bed slot to spawn the purple <strong>Wandering Star</strong>.
+    </div>
+
+    <figure class="lead-figure"><img src="/assets/petit-planet/frames/snowberry-island.webp" width="960" height="540" alt="Petit Planet Season of Snowfall snowy islet exploration path surrounded by frosted pine trees and winter terrain" fetchpriority="high"></figure>
+
+    <section id="blueberry-puzzle">
+      <h2>Snowberry Islet Blueberry Puzzle: 4-Step Solution</h2>
+      {toc}
+      <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+      <p class="pp-prose">When you land on <strong>Snowberry Islet</strong> during Season of Snowfall, the carrot-shaped Traveler's Audio Log hints at <em>"The Blueberry's Epic Solo Journey"</em>—meaning one stray blueberry plant is separated from the main windmill patch:</p>
+      <ol class="quick-steps">
+        <li><strong>Find the lone seedling:</strong> Stay on the lower snowy terrace near the fenced flower boxes and the carrot-shaped <strong>Traveler's Audio Log</strong>. Spot the single <strong>Blueberry Seedling</strong> sitting alone inside a small ring of pink bricks.</li>
+        <li><strong>Switch to Precision Farming (Dig Only):</strong> Equip your shovel, open <strong>Precision Farming</strong>, and set the mode to <strong>Dig Only</strong> so you uproot the whole Blueberry Seedling cleanly into your inventory instead of harvesting or clearing it.</li>
+        <li><strong>Climb to the windmill flowerbed:</strong> Walk up the wooden stairs to the upper terrace beside the windmill and inspect the fenced blueberry patch—one dirt tile in the grid is empty.</li>
+        <li><strong>Plant and claim the Wandering Star:</strong> Select the <strong>Blueberry Seedling</strong> from your farming quickslot and plant it into that bare tile. A purple <strong>Wandering Star</strong> spawns immediately on the snow beside the bed.</li>
+      </ol>
+      <div class="callout warn">
+        <strong>Do not leave without the chest:</strong> Before departing Snowberry Islet, check right beside the wooden windmill stairs for the island's bonus <strong>treasure chest</strong> containing extra seasonal materials.
+      </div>
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="snowberry-chest">
+      <h2>Snowberry Islet Checklist &amp; Other Winter Islets</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Winter Islet / Objective</th><th>Zone / Access</th><th>Key Action &amp; Reward</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Snowberry Islet (Blueberry Puzzle)</strong></td><td>Season of Snowfall · Hexia Zone H84</td><td>Move lone pink-tile Blueberry Seedling to upper windmill flowerbed → Purple <strong>Wandering Star</strong> + stair-side chest.</td></tr>
+            <tr><td><strong>Snowspring Planet &amp; Story Volumes</strong></td><td>Season of Snowfall seasonal route</td><td>Follow sequential winter chapters (starting with Vol. 1 <em>Snowstorm at the Hot Springs</em>) and meet the 3 seasonal Neighbors.</td></tr>
+            <tr><td><strong>Daily Snowman &amp; Snow Clearing</strong></td><td>Home Planet during winter snowfall</td><td>Build snowmen for <strong>Pure Snowflakes</strong> and clear snow piles for <strong>Snow Crystals</strong> to craft seasonal furniture.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="winter-activities">
+      <h2>Season of Snowfall Winter Event Overview</h2>
+      <p class="pp-prose"><strong>Season of Snowfall</strong> is Petit Planet's first Version 1.0 seasonal event, running from <strong>December 11, 2026 to February 22, 2027 (05:59:59 UTC+8)</strong>. Alongside winter Starsea islets like Snowberry Islet, focus on three time-limited goals before the seasonal planet drifts away:</p>
+      <ul>
+        <li><strong>Recruit all 3 seasonal Neighbors:</strong> Meet <a href="/petit-planet/neighbors/#rebella">Rebella</a>, <a href="/petit-planet/neighbors/#medowlyn">Medowlyn</a>, and <a href="/petit-planet/neighbors/#heyu">Heyu</a> twice on Starsea voyages and hit <strong>Bond Lv. 2</strong> before Feb 22 (lower than the usual Bond Lv. 3 requirement).</li>
+        <li><strong>Level Neighbor Keepsakes (Free Track):</strong> Each seasonal Neighbor carries 12 Keepsake levels awarding themed furniture, outfit pieces, Lucasprouts, Sea Whistles, Dough, and seasonal emotes.</li>
+        <li><strong>Gather Snowflakes &amp; Snow Crystals:</strong> Daily winter weather on your planet lets you build snowmen and clear snow drifts for limited crafting blueprints, including Winter Adonis seeds for <a href="/petit-planet/flower-breeding/">Frostwhite hybrid breeding</a>.</li>
+      </ul>
+      {fig('/assets/petit-planet/frames/snowfall-rewards.webp', 'Official Season of Snowfall winter event furniture preview showing Snowfall Gift Sleigh, Flarium Secret Bench, Flarium Marble Pillar, and Medowlyn', 'Participate in Season of Snowfall activities and Keepsake tracks to unlock winter furniture such as the Snowfall Gift Sleigh and Flarium decor.')}
+    </section>
+
+    <section id="seasonal-rewards">
+      <h2>Key Season of Snowfall Deadlines</h2>
+      <p class="pp-prose">If you plan to buy the optional Solo or Duo <strong>Season of Snowfall Travel Pass</strong>, note that pass purchasing closes at <strong>02:59:59 UTC+8 on February 22, 2027</strong>—three hours before the season ends at 05:59:59 UTC+8 (see full pass tiers and refund warnings in our <a href="/petit-planet/monetization/#currencies">Monetization &amp; Travel Pass guide</a>). For free pulls during the event, grab all working <a href="/petit-planet/codes/">Petit Planet active codes</a>.</p>
+    </section>
+    """
+    return body, faqs, []
+
+
+def build_galactic_bazaar() -> tuple[str, list[tuple[str, str]], list[str]]:
+    toc = render_toc([
+        ("npc-map", "All Bazaar NPCs & Giftarium Quick Table"),
+        ("goodman", "Goodman Location & Daily Photo Task"),
+        ("aleo", "Aleo's Stage Games (Pitch & Profit / Beat Boogie)"),
+        ("magic-wheel", "Civilla & Hat-Trick Magic Wheel"),
+        ("giftarium", "Mors's Giftarium & Omni-Vouchers"),
+    ])
+    faqs = [
+        ("How do you complete the Goodman photo task in Petit Planet?", "Travel to the Galactic Bazaar via Elsasani Pier, find the green-and-white rabbit NPC Goodman patrolling near the Bazaar entrance and Notice Board, open text chat beside him, and type a direct photo request such as 'Can you take my picture?' or 'Take a photo of me'."),
+        ("Where is the Giftarium in Petit Planet?", "The Giftarium is not in the Galactic Bazaar plaza—it is located inside Mors's Omni-Gallery on your home planet, unlocked after progressing Mors's museum questline around Chapter 4."),
+        ("How do you play the Hat-Trick Magic Wheel?", "Redeem or earn Hat-Trick Magic Tickets at the Prize Kiosk, talk to Civilla (the bunny in the purple wizard hat) at the central Galactic Bazaar plaza booth, pick numbers from 1 to 6, and spin for gold, silver, or bronze prizes."),
+    ]
+    body = f"""
+    <div class="answer-box">
+      At the <strong>Galactic Bazaar</strong>, chat with <strong>Goodman</strong> by the entrance for his photo task, play <strong>Aleo's Stage</strong> games, and spin <strong>Civilla's Magic Wheel</strong>; find the <strong>Giftarium</strong> inside <strong>Mors's Omni-Gallery</strong>.
+    </div>
+
+    <figure class="lead-figure"><img src="/assets/petit-planet/frames/bazaar-magic-wheel.webp" width="960" height="540" alt="Petit Planet Galactic Bazaar scene showing Civilla in a purple wizard hat beside the illuminated Hat-Trick Magic Wheel booth" fetchpriority="high"></figure>
+
+    <section id="npc-map">
+      <h2>Galactic Bazaar NPCs &amp; Giftarium Quick Directory</h2>
+      {toc}
+      <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>NPC / Location</th><th>Where to Find</th><th>Main Task or Shop</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Goodman</strong> (Green-and-white rabbit)</td><td>Galactic Bazaar entrance, near the Notice Board</td><td>Daily Mingle social prompt: open text chat and ask him to take your photo.</td></tr>
+            <tr><td><strong>Aleo</strong> (Pink bunny with star sunglasses)</td><td><strong>Aleo's Stage</strong> inside Galactic Bazaar</td><td>Hosts <em>Pitch &amp; Profit</em> (selling game) and <em>Beat Boogie</em> (rhythm/dance mini-game).</td></tr>
+            <tr><td><strong>Civilla</strong> (Purple wizard-hat bunny)</td><td>Central Bazaar plaza (Hat-Trick booth)</td><td>Runs the <strong>Hat-Trick Magic Wheel</strong> (1–6 number draw using Hat-Trick Magic Tickets).</td></tr>
+            <tr><td><strong>Prize Kiosk</strong></td><td>Galactic Bazaar central hub</td><td>Exchanges Bazaar rewards and issues <strong>Hat-Trick Magic Tickets</strong>.</td></tr>
+            <tr><td><strong>Nimue</strong></td><td>Galactic Bazaar exchange stall</td><td>Trades Gold Stellar flowers (<a href="/petit-planet/flower-breeding/">breeding guide</a>) for free hair-dye Spellbubbles.</td></tr>
+            <tr><td><strong>Giftarium</strong> (Mors's shop)</td><td><strong>Inside Omni-Gallery</strong> (Home Planet, ~Ch. 4)</td><td>Spends <strong>Omni-Vouchers</strong> from Omnidex donations on rotating furniture and outfit pieces.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="goodman">
+      <h2>Where to Find Goodman &amp; Clear the Photo Task</h2>
+      <p class="pp-prose"><strong>Goodman</strong> is a roaming green-and-white rabbit NPC patrolling around the Galactic Bazaar entrance and Notice Board. Unlike standard dialogue NPCs, Goodman reacts directly to chat text:</p>
+      <ol class="quick-steps">
+        <li>Sail from <strong>Elsasani Pier</strong> to the <strong>Galactic Bazaar</strong> (<a href="/petit-planet/multiplayer/">multiplayer unlock steps</a>).</li>
+        <li>Walk near the entrance Notice Board until you spot <strong>Goodman</strong>.</li>
+        <li>Stand beside him, open the <strong>text chat box</strong>, and type a clear request such as <code>Can you take my picture?</code> or <code>Take a photo of me</code>.</li>
+        <li>Follow his camera prompt to snap the photo and tick off the Daily Mingle objective.</li>
+      </ol>
+      {fig('/assets/petit-planet/frames/bazaar-stage-night.webp', 'Petit Planet players gathered at the Galactic Bazaar night stage with costumed rabbit NPCs Goodman and Aleo performing under string lights', 'Check the Bazaar entrance and main stage area to spot Goodman and Aleo during evening hub gatherings.')}
+    </section>
+
+    <section id="aleo">
+      <h2>Aleo's Stage: Pitch &amp; Profit &amp; Beat Boogie</h2>
+      <p class="pp-prose">Look for <strong>Aleo</strong>—the pink-and-white rabbit wearing star-shaped sunglasses—hosting activities on <strong>Aleo's Stage</strong>. Completing either stage mini-game counts toward the <strong>Bazaar Peel Palooza</strong> checklist:</p>
+      <ul>
+        <li><strong>Pitch &amp; Profit:</strong> An AI-judged sales pitch mini-game where you persuade the stage audience to earn Bazaar points.</li>
+        <li><strong>Beat Boogie:</strong> A dance and rhythm mini-game on the lit stage that pairs cleanly with friends during <a href="/petit-planet/multiplayer/">Galactic Bazaar meetups</a>.</li>
+      </ul>
+      {fig('/assets/petit-planet/frames/bazaar-peel-palooza.webp', 'Petit Planet Bazaar Peel Palooza task panel listing Aleo Game (Beat Boogie or Pitch & Profit), Hat-Trick Magic Wheel, Jelly for Goodies, and Cafe Untamed', 'Track all six Galactic Bazaar weekly/event objectives directly inside the Bazaar Peel Palooza checklist.')}
+    </section>
+
+    <section id="magic-wheel">
+      <h2>How to Play Civilla's Hat-Trick Magic Wheel</h2>
+      <ol class="quick-steps">
+        <li>Visit the <strong>Prize Kiosk</strong> at the Bazaar or complete daily Bazaar tasks to stock up on <strong>Hat-Trick Magic Tickets</strong>.</li>
+        <li>Walk to the glowing wheel booth in the central plaza and speak with <strong>Civilla</strong>.</li>
+        <li>Spend a ticket, choose numbers from <strong>1 to 6</strong>, and spin the wheel.</li>
+        <li>Matching numbers pay out Bronze, Silver, or Gold grand prizes—including exclusive Bazaar plushies and decorative items.</li>
+      </ol>
+    </section>
+
+    <section id="giftarium">
+      <h2>How to Unlock Mors's Giftarium &amp; Spend Omni-Vouchers</h2>
+      <p class="pp-prose">Players often search the Galactic Bazaar for the <strong>Giftarium</strong>, but it actually lives inside <strong>Mors's Omni-Gallery</strong> on your planet. Progress through <a href="/petit-planet/neighbors/#mors">Mors's</a> museum questline (around Chapter 4) to open the Giftarium counter. Every first-time fish, insect, or marine donation you log in the Omnidex earns <strong>Omni-Vouchers</strong>, which buy rotating exclusive furniture sets, gifts, and outfit pieces at the Giftarium.</p>
+      {fig('/assets/petit-planet/frames/mors-omnidex.webp', 'Petit Planet Omnidex fish collection gallery showing discovered specimens donated to Mors at the Omni-Gallery', 'Donate first-time catches to Mors to fill your Omnidex and earn Omni-Vouchers for the Giftarium shop.')}
+    </section>
+    """
+    return body, faqs, []
+
+
+def build_recipes() -> tuple[str, list[tuple[str, str]], list[str]]:
+    pot_count = sum(1 for r in RECIPES if r["cookware_key"] == "pot")
+    oven_count = sum(1 for r in RECIPES if r["cookware_key"] == "oven")
+    blender_count = sum(1 for r in RECIPES if r["cookware_key"] == "blender")
+    rows = []
+    for idx, r in enumerate(RECIPES):
+        badge_cls = "limited" if r.get("hot") else ""
+        hot_tag = ' <span class="tag starter">Popular</span>' if r.get("hot") else ""
+        search_blob = f'{r["name"]} {r["cookware"]} Lv.{r["level"]} {r["tier"]} {r["ingredients"]} {r["effect"]}'
+        rows.append(
+            f'<tr data-recipe-row="1" data-order="{idx}" data-name="{esc(r["name"])}" data-level="{r["level"]}" data-strength="{r["strength"]}" data-cookware="{esc(r["cookware_key"])}" data-search="{esc(search_blob)}">'
+            f'<td><strong>{esc(r["name"])}</strong>{hot_tag}<br><small>Chef Lv. {r["level"]} · {esc(r["tier"])}</small></td>'
+            f'<td><span class="tag {badge_cls}">{esc(r["cookware"])}</span></td>'
+            f'<td>{esc(r["ingredients"])}</td>'
+            f'<td>+{r["strength"]}</td>'
+            f'<td>{esc(r["effect"])}</td>'
+            f"</tr>"
+        )
+    toc = render_toc([
+        ("recipe-table", f"Searchable {RECIPES_COUNT} Recipes"),
+        ("cookware-rules", "Pot vs Oven vs Blender Rules"),
+        ("chef-levels", "Chef Level & Purple Ingredients"),
+        ("dough-tip", "Best Dishes for Dough & Gifting"),
+    ])
+    faqs = [
+        ("How do you make Sea Urchin Lobster Bisque in Petit Planet?", "Use a Cooking Pot at Chef Level 2+ with 1 Sea Urchin and 1 Lobster. It restores 40 Strength."),
+        ("How do you make Shrimp & Fish Tempura and Crystal Fish Rice?", "Both are Chef Level 5 Cooking Pot recipes. Shrimp & Fish Tempura takes 1 Fish, 1 Grain, and 1 Purple/Rare Shrimp or Lobster (+80 Strength, Angler's Strength I). Crystal Fish Rice takes 1 Purple/Rare Freshwater Fish, 1 Rice, and 1 Vegetable (+90 Strength, Angler's Strength II)."),
+        ("Why did my recipe turn into a Mysterious Dish?", "Using the wrong appliance (for example putting Baked Rice Pudding or Seaside Skewers in a Cooking Pot instead of an Oven) or missing a required Purple/Plump rarity ingredient causes cooking to fail into a Mysterious Dish."),
+    ]
+    body = f"""
+    <div class="answer-box">
+      Search all <strong>{RECIPES_COUNT} verified Version 1.0 recipes</strong> by dish, cookware (<strong>Cooking Pot</strong>, <strong>Oven</strong>, <strong>Blender</strong>), or ingredient—including Sea Urchin Lobster Bisque, Tempura, and Chakalaka Clam Chowder.
+    </div>
+
+    <div class="filter-bar" role="region" aria-label="Filter Petit Planet cooking recipes">
+      <input type="search" id="recipe-search" placeholder="Search dish, ingredient, or buff (e.g. Lobster, Oven, Quick Tilling)..." aria-label="Search Petit Planet recipes">
+      <select id="recipe-sort" aria-label="Sort cooking recipes">
+        <option value="default">Sort: Featured First</option>
+        <option value="level-asc">Sort: Chef Level (1–6)</option>
+        <option value="strength-desc">Sort: Highest Strength</option>
+        <option value="name-asc">Sort: Name (A–Z)</option>
+      </select>
+      <div class="filter-chips">
+        <button type="button" class="filter-chip active" data-recipe-filter="all" aria-pressed="true">All ({RECIPES_COUNT})</button>
+        <button type="button" class="filter-chip" data-recipe-filter="pot" aria-pressed="false">Cooking Pot ({pot_count})</button>
+        <button type="button" class="filter-chip" data-recipe-filter="oven" aria-pressed="false">Oven ({oven_count})</button>
+        <button type="button" class="filter-chip" data-recipe-filter="blender" aria-pressed="false">Blender ({blender_count})</button>
+      </div>
+    </div>
+    <div class="filter-status">
+      <span id="recipe-filter-status" aria-live="polite">Showing {RECIPES_COUNT} of {RECIPES_COUNT} verified cooking recipes</span>
+      <button type="button" id="recipe-filter-clear" class="filter-clear" hidden>Clear filters</button>
+    </div>
+
+    <div class="table-wrap" id="recipe-table">
+      <table>
+        <thead>
+          <tr><th>Dish &amp; Chef Lv.</th><th>Cookware</th><th>Ingredients (Community-Verified)</th><th>Strength</th><th>Buff / Notes</th></tr>
+        </thead>
+        <tbody id="recipe-tbody">
+          {"".join(rows)}
+          <tr id="recipe-empty-row" hidden><td colspan="5">No matching recipes found. Clear filters or try another dish name or ingredient.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    {toc}
+    <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section id="cookware-rules">
+      <h2>Cooking Pot vs Oven vs Blender</h2>
+      <p class="pp-prose">Matching the exact appliance is mandatory—even the right ingredients fail if placed into the wrong kitchen station. Early Level 1–3 dishes rely almost entirely on the <strong>Cooking Pot</strong>, while Level 4–5 specialties branch into the <strong>Oven</strong> (Baked Rice Pudding, Crispy Stuffed Eggplant, Seaside Skewers, Seared Seafood Platter) and <strong>Blender</strong> (Cloud-Froth Wheat Milk, Vibrant Veggie Juice).</p>
+      <div class="media-grid">
+        {fig('/assets/petit-planet/frames/recipes-cooking-ui.webp', 'Petit Planet in-game cooking screen showing Simple recipe slots, Mushroom Soup Proficiency Level 1, and Cooking Skill badge', 'Track recipe Proficiency Level in the kitchen menu—mastered dishes sell for more Dough and fill StarDash requests.', eager=True)}
+        {fig('/assets/petit-planet/frames/recipes-appliances.webp', 'Petit Planet kitchen counter displaying the Cooking Pot, Oven, and Blender side by side', 'Always confirm whether a recipe requires the Cooking Pot, Oven, or Blender before committing rare Purple-tier ingredients.')}
+      </div>
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="chef-levels">
+      <h2>Chef Level Unlocks &amp; Purple/Plump Ingredients</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Chef Level</th><th>Unlock Condition</th><th>What Opens Up</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Chef Lv. 1</strong></td><td>Starter kitchen setup</td><td>Basic 2-ingredient teas, soups, and salads in the Cooking Pot.</td></tr>
+            <tr><td><strong>Chef Lv. 2</strong></td><td>Cook 5 total dishes</td><td>Seafood soups, Grain Porridge (Mighty Strike I), Steamed Seafood, and Sea Urchin Lobster Bisque.</td></tr>
+            <tr><td><strong>Chef Lv. 3</strong></td><td>Learn 7 total recipes</td><td>Spring Noodle Soup (2× Wheat) plus first Purple-tier seafood and fish broths.</td></tr>
+            <tr><td><strong>Chef Lv. 4</strong></td><td>200 EXP + 3 Proficient dishes</td><td>Oven &amp; Blender recipes, Four Seasons Soup, Pineapple Risotto, Chilled Fruit Noodles, and Baked Rice Pudding.</td></tr>
+            <tr><td><strong>Chef Lv. 5–6</strong></td><td>25+ learned recipes</td><td>3-ingredient Signature dishes (Crystal Fish Rice, Shrimp &amp; Fish Tempura, Golden Jade Salad, Hearty Mixed Stew).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pp-prose">Generic ingredient slots (<em>Fruit</em>, <em>Vegetable</em>, <em>Grain</em>, <em>Fish</em>) accept any item in that category. Whenever a recipe lists a <strong>Purple / Plump / Rare</strong> ingredient—such as Purple Wheat, Purple Pineapple, Purple Corn, or Purple Shellfish—you must supply a higher-rarity harvest or catch to prevent a failed dish.</p>
+    </section>
+
+    <section id="dough-tip">
+      <h2>Best Recipes for Dough, Stamina Buffs &amp; Gifting</h2>
+      <ul>
+        <li><strong>Fast farming buffs:</strong> Cook <strong>Four Seasons Soup</strong>, <strong>Pineapple Risotto</strong>, or <strong>Hearty Mixed Stew</strong> for <em>Quick Tilling I</em> before planting large beds.</li>
+        <li><strong>Fishing sessions:</strong> Cook <strong>Crystal Fish Rice</strong> (+90 Strength, <em>Angler's Strength II</em>) or <strong>Shrimp &amp; Fish Tempura</strong> before hunting rare fish.</li>
+        <li><strong>Turn duplicates into Dough:</strong> Donate your first catch to Mors first, then cook surplus seafood and crops into proficient dishes for StarDash orders (<a href="/petit-planet/dough-farming/">Dough farming guide</a>) or daily <a href="/petit-planet/neighbors/">Neighbor gifts</a> (note that Rebella dislikes Spring Noodle Soup).</li>
+      </ul>
+    </section>
+    """
+    return body, faqs, [RECIPES_JS]
+
+
+def build_materials() -> tuple[str, list[tuple[str, str]], list[str]]:
+    toc = render_toc([
+        ("quick-table", "All 6 High-Demand Materials at a Glance"),
+        ("dracaena-baobab", "Dracaena Wood & Baobab Wood Locations"),
+        ("tree-sap", "Tree Sap & Silkworm Farming"),
+        ("meteorite-ore", "Meteorite Ore (Shovel Dirt Mounds)"),
+        ("friendship-surprise-box", "Friendship Surprise Box Unlock & Use"),
+    ])
+    faqs = [
+        ("How do you get Meteorite Ore in Petit Planet?", "Do not mine rocks with a pickaxe. After reaching Luca Arbor Level 9, walk around your planet looking for small dark brown dirt mounds and dig them up with your Shovel to collect Meteorite Ore."),
+        ("Where do you find Dracaena Wood and Baobab Wood?", "Chop Dragon Blood Trees on Starsea Voyage islets (such as Nightshore Islet) for Dracaena Wood. Chop Baobab Trees in Taffeh mountain zones and Taffeh Starsea islets for Baobab Wood."),
+        ("How do you unlock and use the Friendship Surprise Box?", "Complete the early Brand-New Planet Station story quest to unlock the Friendship Surprise Box Inspo Card, craft it, then bring it when visiting a friend's planet to leave a wrapped gift and complete Loomix Footprints tasks."),
+    ]
+    body = f"""
+    <div class="answer-box">
+      Chop <strong>Dragon Blood</strong> (Starsea islets) and <strong>Baobab</strong> (Taffeh) trees for rare wood, open Starsea boxes for <strong>Tree Sap</strong>, and <strong>dig brown dirt mounds with a Shovel</strong> (Lv. 9+) for <strong>Meteorite Ore</strong>.
+    </div>
+
+    <figure class="lead-figure"><img src="/assets/petit-planet/frames/materials-dracaena-tree.webp" width="960" height="540" alt="Petit Planet player chopping a Dragon Blood tree on an outer Starsea Voyage islet to harvest Dracaena Wood" fetchpriority="high"></figure>
+
+    <section id="quick-table">
+      <h2>Rare Materials &amp; Special Items Quick Reference</h2>
+      {toc}
+      <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Material / Item</th><th>Where to Find</th><th>Required Tool / Unlock</th><th>Key Use</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Dracaena Wood</strong></td><td>Starsea Voyage islets (e.g., Nightshore Islet Dragon Blood Trees)</td><td>Star Anchors + Axe / Mattock</td><td>Mid-game furniture blueprints &amp; Neighbor house upgrades</td></tr>
+            <tr><td><strong>Baobab Wood</strong></td><td>Taffeh mountain areas &amp; Taffeh Starsea islets (Baobab Trees)</td><td>Highland access / Starsea Voyage + Axe</td><td>Msafiri's house upgrades &amp; savanna furniture sets</td></tr>
+            <tr><td><strong>Tree Sap</strong></td><td>Starsea Travel Surprise Boxes/chests (primary) + rare tree-chopping drops</td><td>Starsea Voyages or Mattock on trees</td><td>Early construction &amp; Neighbor residence upgrades</td></tr>
+            <tr><td><strong>Meteorite Ore</strong></td><td>Random dark brown dirt mounds on your home planet</td><td><strong>Luca Arbor Lv. 9+</strong> &amp; <strong>Shovel</strong> (not Pickaxe)</td><td>Lv. 23 Stargazing Campsite Vignette &amp; progression milestones</td></tr>
+            <tr><td><strong>Silkworm (Silk Moth)</strong></td><td>Resting on tree trunks after <strong>18:00 (6:00 PM)</strong> server time</td><td>Bug Net (walk slowly to avoid spooking)</td><td>Omnigallery donation; sells to Glenn for 14–18 Dough (winter Satin Moth: 37–48 Dough)</td></tr>
+            <tr><td><strong>Friendship Surprise Box</strong></td><td>Crafted after unlocking Inspo Card in <em>Brand-New Planet Station</em></td><td>DIY Bench + visiting a friend's planet</td><td>Wrapped mystery gift for Loomix Footprints social tasks &amp; exclusive furniture</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="dracaena-baobab">
+      <h2>Dracaena Wood &amp; Baobab Wood Gathering Routes</h2>
+      <p class="pp-prose">Buy <strong>Star Anchors</strong> from Loomix Mart and depart from Elsasani Pier to cycle outer Starsea islets. Use the <strong>Starsea Map</strong> to target Taffeh-biome zones when you need <strong>Baobab Wood</strong> (tall thick-trunk savanna trees, especially needed if you picked <a href="/petit-planet/hexia-vs-taffeh/">Hexia at launch</a>) and Nightshore-type Starsea islets for <strong>Dracaena Wood</strong> from Dragon Blood Trees.</p>
+      <div class="media-grid">
+        {fig('/assets/petit-planet/frames/materials-baobab-trees.webp', 'Petit Planet Taffeh highland cliffs covered with thick-trunked Baobab trees beside blue water', 'Spot thick-trunked Baobab trees along Taffeh mountain terraces and outer Taffeh Starsea zones.')}
+        {fig('/assets/petit-planet/frames/starsea-map-ui.webp', 'Petit Planet Starsea Map showing Taffeh Zone T31 progress and Teleport button for material voyages', 'Check zone names and Teleport options on the Starsea Map to farm opposite-galaxy wood efficiently.')}
+      </div>
+    </section>
+
+    <section id="tree-sap">
+      <h2>How to Farm Tree Sap &amp; Catch Silkworms</h2>
+      <ul>
+        <li><strong>Tree Sap:</strong> Do not waste stamina chopping dozens of home trees hoping for low-rate mattock drops. Instead, loot <strong>Travel Surprise Boxes and treasure chests</strong> during Starsea Voyages—they drop reliable stacks of Tree Sap alongside wood and stone.</li>
+        <li><strong>Silkworm (Silk Moth):</strong> Wait until nighttime (<strong>after 18:00 server time</strong>) and walk slowly past tree trunks with your Bug Net ready. Running too close scares Silkworms away. Donate your first specimen to <a href="/petit-planet/galactic-bazaar/#giftarium">Mors's Omni-Gallery</a>, then sell extras to Glenn for 14–18 Dough (look for winter <strong>Satin Moths</strong> at 37–48 Dough during <a href="/petit-planet/snowberry-islet/">Season of Snowfall</a>).</li>
+      </ul>
+    </section>
+
+    <section id="meteorite-ore">
+      <h2>How to Get Meteorite Ore (Use a Shovel, Not a Pickaxe)</h2>
+      <p class="pp-prose">The biggest mistake players make when stuck on <strong>Meteorite Ore</strong> is hitting rocks with a pickaxe. Meteorite Ore only begins appearing once your <strong>Luca Arbor reaches Level 9</strong>, spawning as small <strong>dark brown dirt mounds</strong> on your planet's ground. Equip your <strong>Shovel</strong> and dig every mound you spot each day so you have enough stockpiled before the Lv. 23 Stargazing Campsite Vignette and late <a href="/petit-planet/incline/">terrain upgrades</a>.</p>
+    </section>
+
+    <section id="friendship-surprise-box">
+      <h2>How to Craft &amp; Gift a Friendship Surprise Box</h2>
+      <ol class="quick-steps">
+        <li>Finish the early <em>Brand-New Planet Station</em> story memo to unlock the <strong>Friendship Surprise Box</strong> Inspo Card.</li>
+        <li>Craft the box at your <strong>DIY Bench</strong> and wrap an item inside as a mystery gift.</li>
+        <li>Visit a friend's planet through the <a href="/petit-planet/multiplayer/">YooHoo app</a> on the same regional server.</li>
+        <li>Place the Friendship Surprise Box on their island to complete the <strong>Loomix Footprints</strong> social mission and unlock themed furniture rewards.</li>
+      </ol>
+    </section>
+    """
+    return body, faqs, []
+
+
+def build_voice_actors() -> tuple[str, list[tuple[str, str]], list[str]]:
+    en_confirmed = sum(1 for v in VOICE_ACTORS if not v["en_va"].startswith("TBA"))
+    jp_confirmed = sum(1 for v in VOICE_ACTORS if not v["jp_va"].startswith("TBA"))
+    rows = []
+    for v in VOICE_ACTORS:
+        if v["avatar"]:
+            lead = (
+                f'<div class="avatar-cell">'
+                f'<img src="{esc(v["avatar"])}" width="52" height="52" alt="" loading="lazy">'
+                f'<div><span class="avatar-name"><a href="/petit-planet/neighbors/#{esc(v["slug"])}">{esc(v["name"])}</a></span>'
+                f'<span class="avatar-role">{esc(v["role"])}</span></div></div>'
+            )
+        else:
+            lead = (
+                f'<div class="avatar-cell">'
+                f'<div><span class="avatar-name"><a href="/petit-planet/neighbors/#{esc(v["slug"])}">{esc(v["name"])}</a></span>'
+                f'<span class="avatar-role">{esc(v["role"])}</span></div></div>'
+            )
+        rows.append(
+            f'<tr id="{esc(v["slug"])}">'
+            f'<td>{lead}</td>'
+            f'<td><strong>{esc(v["en_va"])}</strong></td>'
+            f'<td>{esc(v["jp_va"])}</td>'
+            f'<td><small>{esc(v["known_for"])}</small></td>'
+            f"</tr>"
+        )
+    toc = render_toc([
+        ("cast-list", f"All {VA_COUNT} Characters (EN & JP)"),
+        ("mors-va", "Mors & Yunguo Cast Highlights"),
+        ("change-voice", "How to Switch Voice Language"),
+    ])
+    faqs = [
+        ("Who voices Mors in Petit Planet?", "Mors (the Omni-Gallery curator) is voiced by John Patneaude in English and Makoto Furukawa in Japanese."),
+        ("Who voices Yunguo and Manna in Petit Planet?", "Suzie Yeung voices both Yunguo and Manna in English. In Japanese, Hinaki Yano voices Yunguo and Hana Hishikawa voices Manna."),
+        ("Why are some English or Japanese voice actors listed as TBA?", "HoYoverse has not published a single complete in-game cast sheet for every language yet. Roles without an official announcement or verified actor disclosure are marked TBA until confirmed."),
+    ]
+    body = f"""
+    <div class="answer-box">
+      Verified Version 1.0 voice cast covering <strong>{VA_COUNT} major Petit Planet characters</strong> ({en_confirmed} confirmed English VAs and {jp_confirmed} confirmed Japanese VAs)—including <strong>Mors</strong> (John Patneaude EN / Makoto Furukawa JP), <strong>Yunguo</strong> (Suzie Yeung EN / Hinaki Yano JP), <strong>Rebella</strong> (Amber Lee Connors EN), and <strong>Glenn</strong> (Kendell Byrd EN / Ikumi Hasegawa JP). Unannounced credits remain marked <em>TBA</em> rather than guessed.
+    </div>
+
+    <div class="table-wrap" id="cast-list">
+      <table>
+        <thead>
+          <tr><th>Character</th><th>English VA</th><th>Japanese VA</th><th>Notable Credits / Notes</th></tr>
+        </thead>
+        <tbody>{"".join(rows)}</tbody>
+      </table>
+    </div>
+
+    {toc}
+    <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section id="mors-va">
+      <h2>Standout Cast Highlights (Mors, Yunguo &amp; Seasonal Trio)</h2>
+      <p class="pp-prose">Several HoYoverse favorites appear across both dubs. <strong>Mors</strong>—curator of the Omni-Gallery and <a href="/petit-planet/galactic-bazaar/#giftarium">Giftarium shop</a>—is voiced by <strong>John Patneaude</strong> (EN) and <strong>Makoto Furukawa</strong> (JP, known for Gepard in <em>Honkai: Star Rail</em>). <strong>Suzie Yeung</strong> pulls double duty in English as both starter cultivator <strong>Yunguo</strong> and action actor <strong>Manna</strong>, while <strong>Amber Lee Connors</strong> (Furina in <em>Genshin Impact</em>) voices Season of Snowfall's <strong>Rebella</strong> and <strong>Howard Wang</strong> voices <strong>Heyu</strong>.</p>
+      <div class="media-grid">
+        {fig('/assets/petit-planet/frames/mors-profile-card.webp', 'Official Petit Planet Planet Neighbor Scoop profile card featuring Omni-Gallery curator Mors holding an orange notebook', 'Mors (John Patneaude EN / Makoto Furukawa JP) runs the Omni-Gallery and unlocks the Giftarium.', eager=True)}
+        {fig('/assets/petit-planet/frames/voice-cast-group.webp', 'Petit Planet Version 1.0 launch scene showing Yunguo, Medowlyn, and players gathered around a glowing candlelight table', 'Browse loved gifts, Bond unlock levels, and Season of Snowfall deadlines for all 10 movable Neighbors.')}
+      </div>
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="change-voice">
+      <h2>How to Switch Voice-Over Language In-Game</h2>
+      <ol class="quick-steps">
+        <li>Open your in-game <strong>Phone</strong> (press <code>ESC</code> on PC or tap the phone icon on mobile).</li>
+        <li>Open <strong>Settings</strong> (gear icon) and switch to the <strong>Language</strong> tab.</li>
+        <li>Choose your preferred <strong>Voice-Over Language</strong> (English or Japanese) independently from your on-screen text language.</li>
+        <li>Download the selected voice pack if prompted—keep extra free storage beyond the base <a href="/petit-planet/platforms/#specs">18 GB PC / 10–12 GB mobile requirements</a>.</li>
+      </ol>
+      <p class="pp-prose">Looking for gift preferences and Starsea invite requirements? Check the full searchable <a href="/petit-planet/neighbors/">Petit Planet Neighbors roster</a>.</p>
+    </section>
+    """
+    return body, faqs, []
+
+
 BUILDERS = {
     "": build_hub,
     "codes": build_codes,
@@ -1323,6 +1853,12 @@ BUILDERS = {
     "platforms": build_platforms,
     "flower-breeding": build_flower_breeding,
     "vs-heartopia": build_vs_heartopia,
+    "incline": build_incline,
+    "snowberry-islet": build_snowberry_islet,
+    "galactic-bazaar": build_galactic_bazaar,
+    "recipes": build_recipes,
+    "materials": build_materials,
+    "voice-actors": build_voice_actors,
     "about": build_about,
     "contact": build_contact,
 }
@@ -1458,7 +1994,7 @@ def main() -> None:
         slug = page["slug"]
         out_dir = ROOT / "petit-planet" / slug if slug else ROOT / "petit-planet"
         out_dir.mkdir(parents=True, exist_ok=True)
-        html = render_page(page)
+        html = "\n".join(line.rstrip() for line in render_page(page).splitlines()) + "\n"
         (out_dir / "index.html").write_text(html, encoding="utf-8", newline="\n")
     update_root_card()
     print(f"Built {len(DATA['pages'])} Petit Planet pages ({CODES_COUNT} codes, {NEIGHBORS_COUNT} Neighbors, as_of={AS_OF_UTC8.isoformat()}).")

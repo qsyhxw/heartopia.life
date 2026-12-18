@@ -46,7 +46,7 @@ for (const page of data.pages) {
   } else {
     const filteredInv = {
       ...inv,
-      scripts: inv.scripts.filter(s => !/src="\/assets\/petit-planet\/(codes-copy|neighbors-filter)\.js\?v=[a-f0-9]{10}"/.test(s.attributes)),
+      scripts: inv.scripts.filter(s => !/src="\/assets\/petit-planet\/(codes-copy|neighbors-filter|recipes-filter)\.js\?v=[a-f0-9]{10}"/.test(s.attributes)),
     };
     if (JSON.stringify(filteredInv) !== JSON.stringify(regularRef)) {
       throw new Error(`Inherited integrations mismatch: ${file}`);
