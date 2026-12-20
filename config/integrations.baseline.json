@@ -15029,6 +15029,151 @@
         "heartopia_in_content",
         "heartopia_in_content_2"
       ]
+    },
+    "events/whimsy-business-wave/roly-poly-acorn-locations/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "b9d306ec07e65a3b0dbcb2e4ce75ae9ce57bf71e0e8a47b0c1ec19975acdac23"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "",
+          "sha256": "12b69f90167dd58463c4058e87b7ef07006c5696bf0d446283bb3a9b1ed68a5e"
+        }
+      ],
+      "containers": []
+    },
+    "id/events/whimsy-business-wave/roly-poly-acorn-locations/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "b9d306ec07e65a3b0dbcb2e4ce75ae9ce57bf71e0e8a47b0c1ec19975acdac23"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "",
+          "sha256": "ec180052eb026a677ad26f091c60e3dafa75c72bc9609d8f14687fff85153b81"
+        }
+      ],
+      "containers": []
+    },
+    "ja/events/whimsy-business-wave/roly-poly-acorn-locations/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "b9d306ec07e65a3b0dbcb2e4ce75ae9ce57bf71e0e8a47b0c1ec19975acdac23"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "",
+          "sha256": "50aab4232165f5a68dd852b540f2710a9ace4a3f922b6ba7eeb4a4caeb3bbdd1"
+        }
+      ],
+      "containers": []
+    },
+    "pt-br/events/whimsy-business-wave/roly-poly-acorn-locations/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "b9d306ec07e65a3b0dbcb2e4ce75ae9ce57bf71e0e8a47b0c1ec19975acdac23"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "",
+          "sha256": "73aa99bf00f790f02226ca0a0ce876dd687329e1e9bebca8278fdfbbdbef2da1"
+        }
+      ],
+      "containers": []
+    },
+    "zh-tw/events/whimsy-business-wave/roly-poly-acorn-locations/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "b9d306ec07e65a3b0dbcb2e4ce75ae9ce57bf71e0e8a47b0c1ec19975acdac23"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "",
+          "sha256": "dac31d25823d60d3275fdcac37f24a2d18679232f9cdf27c3bc6b5d4e582444e"
+        }
+      ],
+      "containers": []
     }
   },
   "authorization": "undefined; Umami inherited from user commit 6192025, exact script-only delta verified."
