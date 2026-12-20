@@ -190,14 +190,19 @@ def render_header(current_slug: str) -> str:
 
 
 def render_footer() -> str:
-    col1_slugs = ["", "codes", "updates", "neighbors", "recipes", "materials", "incline", "snowberry-islet", "galactic-bazaar"]
-    col2_slugs = ["beginner-guide", "dough-farming", "flower-breeding", "monetization", "multiplayer", "platforms", "hexia-vs-taffeh", "voice-actors", "vs-heartopia"]
+    col1_slugs = ["", "codes", "updates", "neighbors", "starsea-voyage", "recipes", "materials", "incline", "snowberry-islet", "galactic-bazaar"]
+    col2_slugs = ["beginner-guide", "dough-farming", "flower-breeding", "monetization", "multiplayer", "platforms", "hexia-vs-taffeh", "voice-actors", "vs-heartopia", "ja"]
 
     def ul_links(slugs: list[str]) -> str:
         items = []
         for s in slugs:
             p = PAGE_MAP[s]
-            label = "Petit Planet Hub" if s == "" else p["h1"].replace("Petit Planet ", "")
+            if s == "":
+                label = "Petit Planet Hub"
+            elif s == "ja":
+                label = "日本語攻略（プチプラネット）"
+            else:
+                label = p["h1"].replace("Petit Planet ", "")
             items.append(f'<li><a href="{route_for(s)}">{esc(label)}</a></li>')
         return "".join(items)
 
@@ -254,7 +259,7 @@ def render_breadcrumb(page: dict) -> tuple[str, dict | None]:
     return crumb_html, crumb_ld
 
 
-def render_related(slugs: list[str]) -> str:
+def render_related(slugs: list[str], lang: str = "en") -> str:
     cards = []
     for s in slugs:
         p = PAGE_MAP[s]
@@ -266,26 +271,28 @@ def render_related(slugs: list[str]) -> str:
             f"<span>{esc(desc)}</span>"
             "</a>"
         )
+    heading = "関連ガイド（英語・詳細データベース）" if lang == "ja" else "More Petit Planet Guides"
     return (
         '<section class="related-box">'
-        "<h2>More Petit Planet Guides</h2>"
+        f"<h2>{esc(heading)}</h2>"
         f'<div class="related-grid">{"".join(cards)}</div>'
         "</section>"
     )
 
 
-def render_faq(faqs: list[tuple[str, str]], url: str) -> tuple[str, dict]:
+def render_faq(faqs: list[tuple[str, str]], url: str, lang: str = "en") -> tuple[str, dict]:
     items = "".join(
         f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>"
         for q, a in faqs
     )
-    html = f'<section id="faq"><h2>Frequently Asked Questions</h2><div class="faq-list">{items}</div></section>'
+    heading = "よくある質問（FAQ）" if lang == "ja" else "Frequently Asked Questions"
+    html = f'<section id="faq"><h2>{esc(heading)}</h2><div class="faq-list">{items}</div></section>'
     ld = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "@id": f"{url}#faq",
         "url": url,
-        "inLanguage": "en",
+        "inLanguage": lang,
         "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
             for q, a in faqs
@@ -294,9 +301,9 @@ def render_faq(faqs: list[tuple[str, str]], url: str) -> tuple[str, dict]:
     return html, ld
 
 
-def render_toc(items: list[tuple[str, str]]) -> str:
+def render_toc(items: list[tuple[str, str]], aria_label: str = "On this page") -> str:
     links = "".join(f'<a href="#{hid}">{esc(label)}</a>' for hid, label in items)
-    return f'<nav class="toc" aria-label="On this page">{links}</nav>'
+    return f'<nav class="toc" aria-label="{esc(aria_label)}">{links}</nav>'
 
 
 # ---------------------------------------------------------------------------
@@ -426,6 +433,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
           <ul>
             <li><a href="/petit-planet/hexia-vs-taffeh/">Hexia vs Taffeh Starter Galaxy</a></li>
             <li><a href="/petit-planet/beginner-guide/">Beginner Guide, Map &amp; 06:00 Reset</a></li>
+            <li><a href="/petit-planet/starsea-voyage/">Starsea Voyage: Unlock, Encounter Islets &amp; Companions</a></li>
             <li><a href="/petit-planet/incline/">Incline &amp; Ramp Unlock (Luca Arbor Lv. 13)</a></li>
             <li><a href="/petit-planet/snowberry-islet/">Snowberry Islet &amp; Blueberry Puzzle</a></li>
             <li><a href="/petit-planet/updates/">Updates, Patch Notes &amp; Starry Surprise Day</a></li>
@@ -453,6 +461,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
             <li><a href="/petit-planet/monetization/">Starsea Call Gacha Rates &amp; Travel Pass</a></li>
             <li><a href="/petit-planet/platforms/">Platforms, 18 GB PC Specs &amp; Switch 2</a></li>
             <li><a href="/petit-planet/vs-heartopia/">Petit Planet vs Heartopia Comparison</a></li>
+            <li><a href="/petit-planet/ja/" lang="ja">日本語攻略まとめ（プチプラネット）</a></li>
           </ul>
         </div>
       </div>
@@ -463,6 +472,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section class="hub-section">
       <h2>Latest Version 1.0 Updates</h2>
       <ul class="updates-list">
+        <li><span class="updates-date">2026-12-20</span><span>Published the full <a href="/petit-planet/starsea-voyage/">Starsea Voyage &amp; Encounter Islets guide</a> (Heyu, Medowlyn, and Rebella seasonal islets, 2-companion perks, and depletion) and a dedicated <a href="/petit-planet/ja/" lang="ja">日本語攻略まとめ（プチプラネット）</a>; expanded <a href="/petit-planet/recipes/">Cooking Recipes to {RECIPES_COUNT} dishes</a> (adding Simmered Fish and Bamboo Soup and Carrot and Meat Stew) and added <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbor Outfit gifting steps</a> plus corrected Likes/Dislikes across all {NEIGHBORS_COUNT} Neighbors.</span></li>
         <li><span class="updates-date">2026-12-18</span><span>Launched our <a href="/petit-planet/updates/">Updates &amp; Patch Notes hub</a> tracking <strong>Jingle! It's Starry Surprise Day!</strong> (Dec 16–28) and Dec 14–17 hotfixes (including Planetmaker <em>Repair Damaged Terrain</em>); expanded <a href="/petit-planet/beginner-guide/#gameplay-loop">core gameplay &amp; Lv. 23 terraforming</a>, <a href="/petit-planet/neighbors/#bazaar-characters">Galactic Bazaar characters</a>, <a href="/petit-planet/multiplayer/#best-friend">Best Friend Ceremony</a>, and <a href="/petit-planet/materials/#frostpine-wood">Frostpine Wood &amp; Dreamcrown crops</a>.</span></li>
         <li><span class="updates-date">2026-12-18</span><span>Added six new guides covering <a href="/petit-planet/incline/">Incline crafting</a>, <a href="/petit-planet/snowberry-islet/">Snowberry Islet Blueberry Puzzle</a>, <a href="/petit-planet/galactic-bazaar/">Galactic Bazaar NPCs</a>, <a href="/petit-planet/recipes/">Cooking Recipes</a>, <a href="/petit-planet/materials/">Rare Materials</a>, and <a href="/petit-planet/voice-actors/">Voice Actors</a>; archived expired code <code>8BPTGJZNWM8Z</code>.</span></li>
         <li><span class="updates-date">2026-12-16</span><span>Published Version 1.0 guides across Neighbors, official Starsea Call probability tables, Dough farming, and flower breeding.</span></li>
@@ -595,7 +605,10 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
     rows = []
     for idx, n in enumerate(NEIGHBORS):
         badge_cls = "limited" if n["group"] == "seasonal" else ("starter" if n["group"] == "starter" else "")
-        search_blob = f'{n["name"]} {n["role"]} {n["group_label"]} {n["loved_gifts"]} {n["likes"]} {n["unlock"]}'
+        search_blob = (
+            f'{n["name"]} {n.get("ja_name", "")} {n["role"]} {n["group_label"]} '
+            f'{n["loved_gifts"]} {n["likes"]} {n["dislikes"]} {n["unlock"]} {n.get("encounter_islet", "")}'
+        )
         rows.append(
             f'<tr id="{esc(n["slug"])}" data-neighbor-row="1" data-order="{idx}" data-name="{esc(n["name"])}" data-group="{esc(n["group"])}" data-search="{esc(search_blob)}">'
             f'<td><div class="avatar-cell">'
@@ -604,7 +617,7 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
             f"</div></td>"
             f'<td><span class="tag {badge_cls}">{esc(n["group_label"])}</span></td>'
             f'<td>{esc(n["unlock"])}</td>'
-            f'<td><strong>Loved:</strong> {esc(n["loved_gifts"])}<br><small><strong>Likes:</strong> {esc(n["likes"])}</small></td>'
+            f'<td><strong>Loved:</strong> {esc(n["loved_gifts"])}<br><small><strong>Likes:</strong> {esc(n["likes"])}</small><br><small><strong>Avoid:</strong> {esc(n["dislikes"])}</small></td>'
             f"</tr>"
         )
     staff_rows = "".join(
@@ -618,6 +631,7 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
     toc = render_toc([
         ("roster", f"All {NEIGHBORS_COUNT} Neighbors"),
         ("unlock", "How to Invite Neighbors"),
+        ("neighbor-outfits", "Change Neighbor Clothes"),
         ("limits", "Slot Limits & Luca Arbor"),
         ("staff", f"{STAFF_COUNT} Coordinator NPCs"),
         ("bazaar-characters", f"{BAZAAR_COUNT} Bazaar & AI Characters"),
@@ -627,12 +641,13 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
     faqs = [
         ("How many Neighbors can live on your planet in Petit Planet?", "Version 1.0 includes 10 movable Neighbors (7 permanent and 3 Season of Snowfall limited). You expand your planet's housing capacity by upgrading the Luca Arbor at Lv. 17, Lv. 24, and Lv. 28."),
         ("Can you evict or replace a Neighbor after they move in?", "No. Petit Planet currently has no option to make a settled Neighbor move out, so save open slots for priority Neighbors—especially the three Season of Snowfall limited characters before February 22, 2027."),
-        ("How many gifts can you give a Neighbor each day?", "You can give each Neighbor one gift per day. Check the Expand Preference List button in the top-left of the gift screen before selecting an item."),
+        ("How many gifts can you give a Neighbor each day?", "You can give each Neighbor one accepted gift per day. If you offer a disliked item (for example, a meat dish to Heyu or seafood to Medowlyn), they politely hand it back without spending your daily gift turn. Check Expand Preference List before gifting."),
+        ("How do you change a Neighbor's clothes in Petit Planet?", "Raise that Neighbor to Bond Lv. 5, visit the green Neighbor Wardrobe kiosk inside Glenn's Goods to trade spare personal clothes for Neighbor Outfit Tokens, buy a neighbor-sized outfit you already own personally, then gift it via Got a sec? -> Please accept this gift! -> Clothing or use Suggest Outfit."),
         ("Can you change your player character appearance later in Petit Planet?", "Yes. Avatar creation has no gender lock, and you can edit your hairstyle, eye shape, skin tone, and outfits later through the Dress Up and Appearance menus on your in-game phone, or dye your hair at Nimue's Spell Salon in the Galactic Bazaar."),
     ]
     body = f"""
     <div class="answer-box">
-      Petit Planet Version 1.0 has <strong>{NEIGHBORS_COUNT} movable Neighbors</strong> (all free, zero gacha lock): 3 starter-path characters, 4 permanent Starsea Voyage characters, and <strong>{SEASONAL_COUNT} Season of Snowfall limited Neighbors</strong> (Rebella, Medowlyn, Heyu) available until February 22, 2027 (UTC+8). Names, roles, and portraits come from official HoYoverse data; gift preference tags below are community-reported—verify in-game via <em>Expand Preference List</em>.
+      Petit Planet Version 1.0 has <strong>{NEIGHBORS_COUNT} movable Neighbors</strong> (all free, zero gacha lock): 3 starter-path characters, 4 permanent Starsea Voyage characters, and <strong>{SEASONAL_COUNT} Season of Snowfall limited Neighbors</strong> (Rebella, Medowlyn, Heyu) available until February 22, 2027 (UTC+8). Names, roles, and portraits come from official HoYoverse data; Loved, Likes, and Avoid gift tags below are community-reported—verify in-game via <em>Expand Preference List</em>.
     </div>
 
     <div class="filter-bar" role="region" aria-label="Filter Petit Planet Neighbors">
@@ -658,7 +673,7 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
     <div class="table-wrap" id="roster">
       <table>
         <thead>
-          <tr><th>Neighbor</th><th>Availability</th><th>How to Unlock</th><th>Loved Gifts &amp; Preferences (Community-Reported)</th></tr>
+          <tr><th>Neighbor</th><th>Availability</th><th>How to Unlock</th><th>Loved, Likes &amp; Avoid Gifts (Community-Reported)</th></tr>
         </thead>
         <tbody id="neighbor-tbody">{"".join(rows)}</tbody>
       </table>
@@ -670,9 +685,9 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section id="unlock">
       <h2>How to Unlock and Invite Neighbors</h2>
       <ol class="quick-steps">
-        <li>Buy <strong>Star Anchors</strong> from Loomix Mart and depart from Elsasani Pier on <strong>Starsea Voyages</strong> to outer islets.</li>
-        <li>Find a Neighbor at their spawn zone to introduce yourself, then track them down a <strong>second time</strong> on the Starsea to exchange contact details.</li>
-        <li>Chat daily and deliver loved gifts to raise Bond Level: <strong>Bond Lv. 3 ("Like-Minded Buddy")</strong> for permanent Neighbors, or <strong>Bond Lv. 2</strong> for Season of Snowfall Neighbors.</li>
+        <li>Buy <strong>Star Anchors</strong> from Loomix Mart and depart from Elsasani Pier on <a href="/petit-planet/starsea-voyage/">Starsea Voyages</a> to outer islets.</li>
+        <li>Land on <strong>Encounter Islets</strong> to introduce yourself—during Season of Snowfall in Hexia Zone H84, look for <strong>Home of Yesteryear</strong> (Heyu), <strong>Cloudslumber Islet</strong> (Medowlyn), and <strong>Mineral Maze Islet</strong> (Rebella).</li>
+        <li>Track the same Neighbor down a <strong>second time</strong> on the Starsea to exchange contact details, then chat and deliver loved gifts daily until you reach <strong>Bond Lv. 3</strong> (permanent Neighbors) or <strong>Bond Lv. 2</strong> (Season of Snowfall Neighbors).</li>
         <li>Select <strong>Invite to Move In</strong> once you have an open housing slot on your planet, then complete their welcome quest.</li>
       </ol>
       <div class="callout warn">
@@ -682,6 +697,18 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
         {fig('/assets/petit-planet/frames/neighbors-voyage.webp', 'Petit Planet gameplay scene showing the player harvesting crops next to starter Neighbor Yunguo', 'Starter Neighbor Yunguo joins automatically during the opening story and helps around your planet.')}
         {fig('/assets/petit-planet/frames/neighbors-gift.webp', 'Petit Planet gameplay scene showing close-up daily interaction with Neighbor Yunguo', 'Chat and gift daily to raise Bond Level; check Expand Preference List in-game before gifting.')}
       </div>
+    </section>
+
+    <section id="neighbor-outfits">
+      <h2>How to Change Neighbor Clothes &amp; Gift Outfits</h2>
+      <p class="pp-prose">You cannot hand your own personal outfit directly to a Neighbor. Changing a Neighbor's clothes—and clearing the <strong>Neighbor Clothing</strong> life quest—uses the dedicated kiosk inside <strong>Glenn's Goods</strong> once you hit <strong>Bond Lv. 5</strong>:</p>
+      <ol class="quick-steps">
+        <li><strong>Reach Bond Lv. 5:</strong> Raise your target Neighbor (Yunguo is usually fastest) to Bond Level 5 and clear their Bond story step to unlock outfit gifting and outfit recommendations.</li>
+        <li><strong>Own the personal item first:</strong> The kiosk only lets you buy neighbor-compatible versions of clothing pieces you already own in your own wardrobe (bought from Glenn's Goods or Loomix Mart).</li>
+        <li><strong>Use the green Neighbor Wardrobe kiosk in Glenn's Goods:</strong> Walk to the back of Glenn's shop, open the green terminal, select <strong>Trade In</strong> to recycle spare or duplicate personal clothes into <strong>Neighbor Outfit Tokens</strong>, and buy a neighbor-sized outfit.</li>
+        <li><strong>Gift the outfit:</strong> Talk to your Bond Lv. 5+ Neighbor, choose <strong>Got a sec?</strong> → <strong>Please accept this gift!</strong>, switch to the <strong>Clothing</strong> tab, and hand over the kiosk outfit. They put it on immediately.</li>
+        <li><strong>Fix the empty "Suggest Outfit" quest menu:</strong> Because a newly gifted piece equips right away, their recommendation wardrobe can look blank. Open <strong>Suggest Outfit</strong>, unequip the piece they are currently wearing so it returns to the list, then select <strong>Put On</strong> to complete the quest objective.</li>
+      </ol>
     </section>
 
     <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
@@ -726,7 +753,7 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="gifting">
       <h2>Daily Gifting &amp; Bond Perks</h2>
-      <p class="pp-prose">Each Neighbor accepts <strong>one gift per day</strong> (resetting at <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server time</a>). Loved gifts grant the fastest Bond growth, while matching color or category tags (such as seafood, bamboo, or stews) work as reliable backups. Raising Bond levels unlocks custom house decor options, daily helper actions like watering or harvesting, and exclusive BFF outfits and diaries.</p>
+      <p class="pp-prose">Each Neighbor accepts <strong>one gift per day</strong> (resetting at <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server time</a>). Loved gifts grant the fastest Bond growth, while matching color or category tags (such as desserts for Heyu, plushies or flowers for Medowlyn, or stews for Harpeno) work as reliable backups. If you accidentally offer a disliked item, the Neighbor politely returns it without consuming your daily gift turn. Raising Bond levels unlocks custom house decor options, daily helper actions, <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbor outfit changes at Bond Lv. 5</a>, and exclusive BFF diaries; you can also cook loved dishes directly from our <a href="/petit-planet/recipes/">Cooking Recipes database</a>.</p>
     </section>
     """
     return body, faqs, [FILTER_JS]
@@ -1669,13 +1696,14 @@ def build_recipes() -> tuple[str, list[tuple[str, str]], list[str]]:
         ("dough-tip", "Best Dishes for Dough & Gifting"),
     ])
     faqs = [
+        ("How do you make Simmered Fish and Bamboo Soup and Carrot and Meat Stew?", "Both use the Cooking Pot. Simmered Fish and Bamboo Soup (Chef Lv. 6) takes 1 Purple/Rare Fish, 1 Vegetable, and 1 Bamboo Shoot (+80 Strength, Angler's Strength I). Carrot and Meat Stew (Chef Lv. 4) takes 1 Purple/Plump Carrot and 1 Meat (+50 Strength, Mighty Strike I)."),
         ("How do you make Sea Urchin Lobster Bisque in Petit Planet?", "Use a Cooking Pot at Chef Level 2+ with 1 Sea Urchin and 1 Lobster. It restores 40 Strength."),
         ("How do you make Shrimp & Fish Tempura and Crystal Fish Rice?", "Both are Chef Level 5 Cooking Pot recipes. Shrimp & Fish Tempura takes 1 Fish, 1 Grain, and 1 Purple/Rare Shrimp or Lobster (+80 Strength, Angler's Strength I). Crystal Fish Rice takes 1 Purple/Rare Freshwater Fish, 1 Rice, and 1 Vegetable (+90 Strength, Angler's Strength II)."),
-        ("Why did my recipe turn into a Mysterious Dish?", "Using the wrong appliance (for example putting Baked Rice Pudding or Seaside Skewers in a Cooking Pot instead of an Oven) or missing a required Purple/Plump rarity ingredient causes cooking to fail into a Mysterious Dish."),
+        ("Why did my recipe turn into a Mysterious Dish?", "Using the wrong appliance (for example putting Baked Rice Pudding, Cloudlet Cookies, or Seaside Skewers in a Cooking Pot instead of an Oven) or missing a required Purple/Plump rarity ingredient causes cooking to fail into a Mysterious Dish."),
     ]
     body = f"""
     <div class="answer-box">
-      Search all <strong>{RECIPES_COUNT} verified Version 1.0 recipes</strong> by dish, cookware (<strong>Cooking Pot</strong>, <strong>Oven</strong>, <strong>Blender</strong>), or ingredient—including Sea Urchin Lobster Bisque, Tempura, and Chakalaka Clam Chowder.
+      Search all <strong>{RECIPES_COUNT} verified Version 1.0 recipes</strong> by dish, cookware (<strong>Cooking Pot</strong>, <strong>Oven</strong>, <strong>Blender</strong>), or ingredient—including Simmered Fish and Bamboo Soup, Carrot and Meat Stew, Di San Xian, Cloudlet Cookies, and Sea Urchin Lobster Bisque.
     </div>
 
     <div class="filter-bar" role="region" aria-label="Filter Petit Planet cooking recipes">
@@ -1744,9 +1772,9 @@ def build_recipes() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section id="dough-tip">
       <h2>Best Recipes for Dough, Stamina Buffs &amp; Gifting</h2>
       <ul>
-        <li><strong>Fast farming buffs:</strong> Cook <strong>Four Seasons Soup</strong>, <strong>Pineapple Risotto</strong>, or <strong>Hearty Mixed Stew</strong> for <em>Quick Tilling I</em> before planting large beds.</li>
-        <li><strong>Fishing sessions:</strong> Cook <strong>Crystal Fish Rice</strong> (+90 Strength, <em>Angler's Strength II</em>) or <strong>Shrimp &amp; Fish Tempura</strong> before hunting rare fish.</li>
-        <li><strong>Turn duplicates into Dough:</strong> Donate your first catch to Mors first, then cook surplus seafood and crops into proficient dishes for StarDash orders (<a href="/petit-planet/dough-farming/">Dough farming guide</a>) or daily <a href="/petit-planet/neighbors/">Neighbor gifts</a> (note that Rebella dislikes Spring Noodle Soup).</li>
+        <li><strong>Fast farming &amp; gathering buffs:</strong> Cook <strong>Carrot and Meat Stew</strong> (<em>Mighty Strike I</em>, 1× Purple/Plump Carrot + 1× Meat) for single-strike tree and ore gathering, or <strong>Four Seasons Soup</strong> / <strong>Pineapple Risotto</strong> for <em>Quick Tilling I</em> before planting large beds.</li>
+        <li><strong>Fishing sessions:</strong> Cook <strong>Crystal Fish Rice</strong> (+90 Strength, <em>Angler's Strength II</em>), <strong>Simmered Fish and Bamboo Soup</strong> (+80 Strength, <em>Angler's Strength I</em>), or <strong>Shrimp &amp; Fish Tempura</strong> before hunting rare fish.</li>
+        <li><strong>Neighbor loved gifts &amp; Dough:</strong> Donate your first catch to Mors first, then cook signature loved dishes like <strong>Di San Xian</strong> (Heyu), <strong>Cloudlet Cookies</strong> (Medowlyn), <strong>BBQ Meatshrooms</strong> (Rebella), and <strong>Bamboo Apple Slushie</strong> (Yunguo) for Bond growth (<a href="/petit-planet/neighbors/">Neighbors gift table</a>) or sell proficient dishes via <a href="/petit-planet/dough-farming/">StarDash &amp; Glenn's Goods</a>.</li>
       </ul>
     </section>
     """
@@ -2004,11 +2032,265 @@ def build_updates() -> tuple[str, list[tuple[str, str]], list[str]]:
     return body, faqs, []
 
 
+def build_starsea_voyage() -> tuple[str, list[tuple[str, str]], list[str]]:
+    seasonal_rows = []
+    for n in SEASONAL_NEIGHBORS:
+        seasonal_rows.append(
+            f'<tr>'
+            f'<td><div class="avatar-cell">'
+            f'<img src="{esc(n["avatar"])}" width="52" height="52" alt="{esc(n["name"])} ({esc(n["role"])}) official portrait" loading="lazy">'
+            f'<div><span class="avatar-name">{esc(n["name"])}</span><span class="avatar-role">{esc(n["role"])}</span></div>'
+            f'</div></td>'
+            f'<td><strong>{esc(n.get("encounter_islet", "Hexia Zone H84"))}</strong></td>'
+            f'<td>Meet twice on Starsea Encounter Islets + Bond Lv. 2 before Feb 22, 2027 (05:59:59 UTC+8).</td>'
+            f'<td><a href="/petit-planet/neighbors/#{esc(n["slug"])}">Loved &amp; Avoid gifts</a></td>'
+            f'</tr>'
+        )
+    toc = render_toc([
+        ("unlock", "Unlock & Star Anchors"),
+        ("encounter-islets", "Encounter Islets & Seasonal Trio"),
+        ("companions", "Bringing 2 Companions"),
+        ("depletion", "Islet Depletion & Co-Op Voyages"),
+    ])
+    faqs = [
+        ("How do you unlock Starsea Voyage in Petit Planet?", "Progress your Main Memo until the Day 2 Travel Preparations task under When the Planet Grows, hand the Pink Toolbox to Elsasani at your planet's pier, and buy Star Anchors at Loomix Mart to launch."),
+        ("Where do you find Medowlyn, Heyu, and Rebella on Starsea Voyages?", "During Season of Snowfall (until February 22, 2027 UTC+8), all three seasonal Neighbors spawn on Encounter Islets in Hexia Zone H84: Cloudslumber Islet for Medowlyn, Home of Yesteryear Islet for Heyu, and Mineral Maze Islet for Rebella."),
+        ("How many companions can you bring on a Starsea Voyage?", "You can bring up to two settled Neighbors as companions on a Starsea Voyage. Each Neighbor has gathering specialties (such as harvesting, mining, or woodcutting) and weaker activities, so match companions to the materials you are farming."),
+        ("Why did an islet turn red and stop giving resources?", "Gathering too many materials on one trip depletes that islet's local ecosystem (shown in red). Leave and revisit on a later voyage to reroll fresh randomized resources, fish, and bugs."),
+    ]
+    body = f"""
+    <div class="answer-box">
+      <strong>Starsea Voyage</strong> unlocks on Day 2 via <strong>Travel Preparations</strong> (give Elsasani the Pink Toolbox + buy <strong>Star Anchors</strong> at Loomix Mart). Sail to reveal <code>?</code> islets and recruit <strong>Heyu</strong>, <strong>Medowlyn</strong>, and <strong>Rebella</strong> in Hexia H84 before Feb 22, 2027.
+    </div>
+
+    {fig('/assets/petit-planet/frames/starsea-map-ui.webp', 'Petit Planet Starsea Map showing Hexia Zone H83, Taffeh Zone T31, First Encounters Available Here silhouettes, 0/12 zone progress, and Teleport button', '', eager=True)}
+
+    <section id="unlock">
+      <h2>How to Unlock Starsea Voyage &amp; Get Star Anchors</h2>
+      {toc}
+      <ol class="quick-steps">
+        <li><strong>Advance the Main Memo to Day 2:</strong> Follow Mobai's early planet progression until you receive <strong>Travel Preparations</strong> under <em>When the Planet Grows</em>.</li>
+        <li><strong>Deliver the Pink Toolbox to Elsasani:</strong> Meet Elsasani down at your planet's pier to activate departure routes into the Starsea.</li>
+        <li><strong>Claim tutorial Star Anchors &amp; restock at Loomix Mart:</strong> You receive starter Star Anchors during the intro quest; afterward, exchange footprints/currency at Loomix Mart before setting sail.</li>
+        <li><strong>Pick your target galaxy zone:</strong> Switch between <strong>Hexia</strong>, <strong>Taffeh</strong>, and seasonal <strong>Hexia Zone H84</strong> tabs at the bottom of the Starsea Map to gather opposite-galaxy wood, crops, and bugs (<a href="/petit-planet/materials/">Rare Materials routes</a>).</li>
+      </ol>
+    </section>
+
+    <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section id="encounter-islets">
+      <h2>Encounter Islets, Unexplored (?) Nodes &amp; Seasonal Neighbors</h2>
+      <p class="pp-prose">Unvisited outer islands appear as <strong><code>?</code></strong> nodes on the Starsea Map. Landing once reveals the island's permanent name and ecosystem so you can revisit it directly. Whenever a voyage rolls a <strong>Chance Encounter</strong> or <strong>Encounter Islet</strong>, dock immediately—dynamic encounter nodes disappear once you leave the area without landing.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Seasonal Neighbor</th><th>Encounter Islet (Community-Reported)</th><th>Recruit Rule (Before Feb 22, 2027)</th><th>Gift Profile</th></tr>
+          </thead>
+          <tbody>{"".join(seasonal_rows)}</tbody>
+        </table>
+      </div>
+      <div class="callout warn">
+        <strong>Two encounters required:</strong> Your first meeting introduces the Neighbor and adds them to your tracker; find them a <strong>second time</strong> on a Starsea Encounter Islet to exchange contacts, then raise Bond to <strong>Lv. 2</strong> (Season of Snowfall trio) or <strong>Lv. 3</strong> (permanent Starsea quartet: Dorjelang, Manna, Harpeno, Tika, plus the opposite starter Isaki or Msafiri) with an open <a href="/petit-planet/neighbors/#limits">Luca Arbor housing slot</a>.
+      </div>
+      <div class="media-grid">
+        {fig('/assets/petit-planet/frames/snowberry-island.webp', 'Player carrying a suitcase along a snow-covered pine path on a Season of Snowfall winter islet', 'Season of Snowfall islets in Hexia Zone H84 host winter puzzles like Snowberry Islet alongside seasonal Neighbor encounters.')}
+        {fig('/assets/petit-planet/frames/materials-dracaena-tree.webp', 'Player gathering specialty wood beside a large tree near the shoreline on a night Starsea islet', 'Outer galaxy islets supply specialty wood, crops, and bugs missing from your starting galaxy.')}
+      </div>
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="companions">
+      <h2>Bringing Up to 2 Companions on Voyages</h2>
+      <p class="pp-prose">Before launching from Elsasani Pier, you can invite up to <strong>two settled Neighbors</strong> to ride along as voyage companions. Each Neighbor carries distinct gathering strengths and weak spots—matching companions to your farming goal saves stamina and boosts drop efficiency:</p>
+      <ul>
+        <li><strong>Check activity affinities before sailing:</strong> For example, <strong>Heyu</strong> excels at harvesting, mining, and woodcutting while struggling with fishing, bug-catching, and beachcombing. Pair him with a fishing- or bug-friendly Neighbor if you want mixed islet clearing.</li>
+        <li><strong>Donate first catches before selling:</strong> Every new fish, insect, or marine creature found on an outer islet should go straight to Mors at the Omnigallery before cooking surplus catches (<a href="/petit-planet/recipes/">Cooking Recipes guide</a>).</li>
+        <li><strong>Bring precision tools:</strong> Pack your shovel, axe, fishing rod, net, and watering can before departing—winter islets like <a href="/petit-planet/snowberry-islet/">Snowberry Islet</a> require <em>Precision Farming (Dig Only)</em> to solve the Blueberry Puzzle.</li>
+      </ul>
+    </section>
+
+    <section id="depletion">
+      <h2>Islet Depletion, Refresh Rules &amp; Co-Op Sailing</h2>
+      <ul>
+        <li><strong>Ecosystem depletion (red indicator):</strong> Harvesting too heavily in a single run pushes an islet into depletion, stopping further spawns on that visit. Leave the islet and dock again on a fresh voyage to roll a new randomized resource, fish, and bug pool.</li>
+        <li><strong>Zone progress tracking:</strong> Watch the <code>Progress (0/12)</code> counter and silhouette icons on the right side of the Starsea Map to see which sectors still hold uncollected First Encounters.</li>
+        <li><strong>Sailing with friends:</strong> Friends on the same regional server (America, Europe, Asia, or TW,HK,MO) can team up for Starsea exploration via <a href="/petit-planet/multiplayer/">YooHoo multiplayer &amp; Best Friend voyages</a>, though you still need to watch each server's independent <a href="/petit-planet/beginner-guide/#daily-reset">06:00 daily reset</a>.</li>
+      </ul>
+    </section>
+    """
+    return body, faqs, []
+
+
+def build_ja() -> tuple[str, list[tuple[str, str]], list[str]]:
+    neighbor_ja_rows = []
+    ja_unlock_map = {
+        "yunguo": "序盤ストーリーで自動加入（ヘシャ／タファ共通）",
+        "isaki": "ヘシャ選択で2人目に加入（タファの場合は星の海の旅で2回遭遇＋親密度Lv.3）",
+        "msafiri": "タファ選択で2人目に加入（ヘシャの場合は星の海の旅で2回遭遇＋親密度Lv.3）",
+        "dorjelang": "星の海の旅「出会いの島」で2回遭遇＋親密度Lv.3＋空き枠",
+        "manna": "星の海の旅「出会いの島」で2回遭遇＋親密度Lv.3＋空き枠",
+        "harpeno": "星の海の旅「出会いの島」で2回遭遇＋親密度Lv.3＋空き枠",
+        "tika": "星の海の旅「出会いの島」で2回遭遇＋親密度Lv.3＋空き枠",
+        "rebella": "雪見シーズン限定（ヘシャH84・鉱石迷路の島で2回遭遇＋親密度Lv.2／2027年2月22日まで）",
+        "medowlyn": "雪見シーズン限定（ヘシャH84・まどろむ雲の島で2回遭遇＋親密度Lv.2／2027年2月22日まで）",
+        "heyu": "雪見シーズン限定（ヘシャH84・故郷の島で2回遭遇＋親密度Lv.2／2027年2月22日まで）",
+    }
+    ja_pref_map = {
+        "yunguo": ("リンゴ、竹の丸太、竹リンゴスムージー、おばあちゃんの野菜チャーハン", "竹・農業家具・肥料・緑/赤", "黒・プラスチック"),
+        "isaki": ("カブトムシ、素朴な犬小屋、黄金ダイカブトマル像、カブトおにぎり", "虫・木製・ストリート/スポーツ・黄", "魚/水棲生物・クラシック"),
+        "msafiri": ("キバナサボテン鉢、干し草の山、手作りトラ猫ぬいぐるみ、オレンジスニーカー", "茶色・天然繊維・グリル料理", "飲み物・バスタブ・サラダ"),
+        "dorjelang": ("帽子職人の箱、冬虫夏草の薬、夢の貝類シーフード盛り合わせ", "赤/オレンジ・天然繊維・帽子・魚介・グリル", "カブトムシ・金属"),
+        "manna": ("桃林マスターの木人・梅花杭、プロ用プロジェクター", "黒/白・スリッパ・フルーツ料理", "唐辛子/スパイシー料理・クリーム色ゴミ箱"),
+        "harpeno": ("ハーバーライト照明/充電本棚、カラプルクラシチュー、EV充電スタンド", "マルチカラー・シチュー・木製・メガネ", "ノートPC・ガラス製品"),
+        "tika": ("アボカド、黒キャットアイサングラス、フルーツドーナツ、アボカドプランター", "農業家具・緑・木製・果実・毛糸", "雑草・勉強道具"),
+        "rebella": ("ゴールドフラックス鉱石、BBQミートシュルーム", "緑/ティール・石材・肉料理・冷蔵庫", "野菜料理・プラスチック・クラシック"),
+        "medowlyn": ("雲のクッキー、ふわふわ雲のぬいぐるみ、スリーピーナイトガウン", "ぬいぐるみ・青/白・ドレス・花・トマト料理", "金属・岸辺の生き物・魚介料理"),
+        "heyu": ("地三鮮、のんびり茶炉、長寿鶴の書道セット、迎客松の種", "白/黒・デザート・バスタブ・水辺家具", "肉料理（魚介類も拒否）"),
+    }
+    for n in NEIGHBORS:
+        loved_ja, likes_ja, dislikes_ja = ja_pref_map[n["slug"]]
+        badge_cls = "limited" if n["group"] == "seasonal" else ("starter" if n["group"] == "starter" else "")
+        group_ja = "雪見シーズン限定" if n["group"] == "seasonal" else ("初期/ストーリー" if n["group"] == "starter" else "常設（星の海）")
+        neighbor_ja_rows.append(
+            f'<tr id="ja-{esc(n["slug"])}">'
+            f'<td><div class="avatar-cell">'
+            f'<img src="{esc(n["avatar"])}" width="52" height="52" alt="{esc(n.get("ja_name", n["name"]))}（{esc(n["name"])}）公式アイコン" loading="lazy">'
+            f'<div><span class="avatar-name">{esc(n.get("ja_name", n["name"]))}</span><span class="avatar-role">{esc(n.get("ja_role", n["role"]))} · {esc(n["name"])}</span></div>'
+            f'</div></td>'
+            f'<td><span class="tag {badge_cls}">{esc(group_ja)}</span><br><small>{esc(ja_unlock_map[n["slug"]])}</small></td>'
+            f'<td><strong>大好物:</strong> {esc(loved_ja)}<br><small><strong>好き:</strong> {esc(likes_ja)}</small><br><small><strong>嫌い:</strong> {esc(dislikes_ja)}</small></td>'
+            f'</tr>'
+        )
+    toc = render_toc([
+        ("neighbors-ja", f"ご近所さん一覧({NEIGHBORS_COUNT}名)"),
+        ("medowlyn", "メードリンの出会い方"),
+        ("neighbor-outfits", "ご近所さんの服・着せ替え"),
+        ("starsea-voyage", "星の海の旅のやり方"),
+        ("flower-breeding", "花の交配・希少色"),
+        ("friends", "フレンド・マルチプレイ"),
+        ("recipes-ja", "人気料理レシピ速見表"),
+    ], aria_label="ページ内目次")
+    faqs = [
+        ("ご近所さんの服はどうやって着せ替え・プレゼントしますか？", "対象のご近所さんとの親密度をLv.5以上に上げた後、グレンのお店（Glenn's Goods）奥にある緑色の端末で不要な服を回収して「ご近所服コイン」と交換し、自分が所持している服のご近所さん版を購入します。その後「ちょっといい？」→「プレゼントを渡す」の衣類タブから渡すと即着用します。"),
+        ("メードリンはどこで出会えますか？いつまで移住に誘えますか？", "メードリンは雪見シーズン（2027年2月22日 05:59:59 UTC+8まで）限定のご近所さんです。星の海の旅でヘシャ星系 H84区の「出会い・まどろむ雲の島（Cloudslumber Islet）」に上陸して合計2回出会い、親密度をLv.2以上にすると自分の星へ招待できます。"),
+        ("メードリンやホーユイに嫌いな物を渡したらどうなりますか？", "嫌いな物（メードリンの場合は金属・岸辺の生き物・魚介料理、ホーユイの場合は肉料理や魚介）を渡しても丁寧に返却され、1日1回のプレゼント枠は消費されません。別の好物を渡し直せます。"),
+        ("星の海の旅はいつ解放されますか？", "メインメモを2日目付近の「旅の準備」まで進め、港のエルササニにピンクのツールボックスを渡すと解放されます。航海にはLoomix Martで購入できるスターアンカーを使います。"),
+        ("プチプラネットは基本無料ですか？どのサーバーを選べばいいですか？", "基本プレイ無料（PC・iOS・Android配信中、Switch 2は2027年予定）で、全10名のご近所さんはガチャ不要で解放できます。サーバーはAmerica・Europe・Asia・TW,HK,MOの4つが完全独立しておりデータ移行不可のため、フレンドと同じサーバー（日本からはAsiaが一般的）を選んでください。"),
+    ]
+    body = f"""
+    <div class="answer-box">
+      <strong>『プチプラネット（Petit Planet）』Ver.1.0 日本語攻略</strong>（基本無料／PC・iOS・Android・Switch 2は2027年予定）。ご近所さん<strong>{NEIGHBORS_COUNT}名</strong>の好物と嫌いな物、<strong>服の着せ替え</strong>、<strong>メードリン出会い方</strong>、<strong>星の海の旅</strong>、<strong>花の交配</strong>、<strong>フレンド手順</strong>を網羅。最新コード（<strong>{CODES_COUNT}件</strong>）は<a href="/petit-planet/codes/">英語コード一覧</a>へ。
+    </div>
+
+    {toc}
+
+    <section id="neighbors-ja">
+      <h2>ご近所さん全{NEIGHBORS_COUNT}名一覧＆好きなもの・嫌いなもの</h2>
+      <p class="pp-prose">ご近所さんの名前・職業・アイコンはHoYoverse公式日本語データに準拠し、好物・嫌いな物タグはコミュニティ検証をもとに整理しています。全{NEIGHBORS_COUNT}名ともガチャ不要で仲間にでき、現在移住済みの住民を追い出す機能はないため、<strong>雪見シーズン限定3名（リベーラ・メードリン・ホーユイ／2027年2月22日 05:59:59 UTC+8まで）</strong>のためにルカの樹（Lv.17／24／28で枠拡張）の空き枠を残しておくのが鉄則です。英語の絞り込み検索テーブルは<a href="/petit-planet/neighbors/">Neighborsデータベース</a>をご覧ください。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ご近所さん（公式名）</th><th>区分・出現／移住条件</th><th>大好物・好きなもの・嫌いなもの（コミュニティ検証）</th></tr>
+          </thead>
+          <tbody>{"".join(neighbor_ja_rows)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section id="medowlyn">
+      <h2>メードリン（＆季節限定住民）の出会い方と移住手順</h2>
+      <p class="pp-prose">ぬいぐるみデザイナーの<strong>メードリン（Medowlyn）</strong>は、雪見シーズン（2026年12月11日〜2027年2月22日 05:59:59 UTC+8）限定のご近所さんです。期間終了後は移住に誘えなくなるため、以下の手順で早めに2回遭遇しておきましょう。</p>
+      <ol class="quick-steps">
+        <li><strong>ヘシャ星系 H84区へ航海：</strong>港のエルササニから星の海の旅へ出発し、雪見シーズン対象エリア（Hexia H84）の未探索島・出会いの島を巡ります。</li>
+        <li><strong>「出会い・まどろむ雲の島（Cloudslumber Islet）」で2回遭遇：</strong>1回目で自己紹介、2回目の遭遇で連絡先を交換できます（同時期のホーユイは<em>Home of Yesteryear</em>、リベーラは<em>Mineral Maze Islet</em>に出現）。</li>
+        <li><strong>親密度をLv.2へ上げる：</strong>常設住民はLv.3必要ですが、雪見シーズン限定3名は<strong>親密度Lv.2</strong>で移住招待が可能です。大好物の<strong>雲のクッキー</strong>（オーブン：レア小麦×1＋ミルク×1）や花・青/白アイテム、トマト料理を贈るのが近道です。</li>
+        <li><strong>NGギフトに注意：</strong>メードリンは<strong>金属・岸辺の生き物・魚介料理</strong>が苦手です（ホーユイは肉料理・魚介が苦手）。返却されても1日1回の枠は減りません。</li>
+      </ol>
+    </section>
+
+    <section id="neighbor-outfits">
+      <h2>ご近所さんの服：着せ替え・プレゼントのやり方と注意点</h2>
+      <p class="pp-prose">プレイヤー自身が着ている服をそのまま渡すことはできず、<strong>親密度Lv.5</strong>とグレンのお店にある<strong>緑色の専用端末</strong>を使うのが正解です。</p>
+      <ol class="quick-steps">
+        <li><strong>親密度Lv.5まで上げる：</strong>対象のご近所さん（最初はユンカが最速）を親密度Lv.5にし、関連ストーリーを進めると着せ替え機能が解放されます。</li>
+        <li><strong>自分用の服を先に所持する：</strong>端末に並ぶご近所さん用の服は、プレイヤーがすでに所有している衣装（グレンのお店やLoomix Martで購入済み）に対応したラインナップです。</li>
+        <li><strong>グレンのお店の緑の端末で交換：</strong>店内奥の緑の端末（ご近所ワードローブ）を開き、不要な重複衣装を回収（Trade In）して<strong>ご近所服コイン</strong>を入手し、ご近所さん用の服を購入します。</li>
+        <li><strong>話しかけてプレゼントする：</strong>親密度Lv.5以上のご近所さんに話しかけ、「ちょっといい？」→「プレゼントを渡す」→衣類タブから渡すと即座に着替えてくれます。</li>
+        <li><strong>「コーディネートをおすすめする」が空欄に見える時の対処：</strong>渡した服をすぐ着用するため、手持ち一覧が空に見えることがあります。画面下部の装備枠から一度現在の服を外すと一覧に再表示され、選び直すことでクエスト目標を達成できます。</li>
+      </ol>
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="starsea-voyage">
+      <h2>星の海の旅（Starsea Voyage）：解放条件・出会いの島・枯渇仕様</h2>
+      <p class="pp-prose">メインメモを2日目付近の<strong>「旅の準備」</strong>まで進め、港のエルササニにピンクのツールボックスを渡すと<strong>星の海の旅</strong>が解放されます（詳細な英語解説は<a href="/petit-planet/starsea-voyage/">Starsea Voyage詳細ガイド</a>）。</p>
+      <ul>
+        <li><strong>未探索「？」島と出会いの島：</strong>マップ上の「？」島に一度上陸すると名前と生態系が判明し再訪可能になります。航海中に「出会いの島／Chance Encounter」が出た場合は、エリアを離れると消えるため最優先で上陸しましょう。</li>
+        <li><strong>同行者は最大2名：</strong>自分の星に住んでいるご近所さんを最大2名まで連れて行けます。採掘・伐採・収穫など得意分野が異なるため（例：ホーユイは伐採・採掘・収穫が得意だが釣り・虫取りは苦手）、目的に合わせて編成しましょう。</li>
+        <li><strong>生態系の枯渇とリセット：</strong>1回の航海で資源を採り尽くすと島が赤く表示されて枯渇状態になり、その場では再湧きしません。帰還後に改めて再訪すると資源・魚・虫が再抽選されます。</li>
+      </ul>
+      <div class="media-grid">
+        {fig('/assets/petit-planet/frames/starsea-map-ui.webp', '星の海の旅のマップ画面（ヘシャ区・タファ区・未遭遇シルエット・進捗0/12・テレポート表示）', 'マップ右側のシルエット表示で、その星域に未遭遇のご近所さんが残っているか確認できます。', eager=True)}
+        {fig('/assets/petit-planet/frames/snowberry-island.webp', '雪見シーズンの雪林の小道を探索するゲーム内画面', '雪見シーズン限定の冬島（スノーベリー小島のブルーベリー謎解きなど）もヘシャH84区から向かえます。')}
+      </div>
+    </section>
+
+    <section id="flower-breeding">
+      <h2>花の交配（花交配）の基本ルールと希少カラー</h2>
+      <p class="pp-prose">花の交配で希少色（バイオレット、ブラックベルベット、スターレース、冬限定フロストホワイトなど）を狙うコツは<strong>隣接配置・毎日水やり・摘み取り注意</strong>の3点です（全配合表は<a href="/petit-planet/flower-breeding/">英語・花交配テーブル</a>）。</p>
+      <ul>
+        <li><strong>市松（チェッカーボード）配置：</strong>親株となる2色の花を斜め・隣接マスに並べ、周囲に新芽が出る空き土マスを確保します。</li>
+        <li><strong>水やりとフレンド協力：</strong>毎日欠かさず水をやり、日次リセット（Asiaサーバーは朝06:00 UTC+8）後の開花を確認します。</li>
+        <li><strong>冬限定フロストホワイト：</strong>雪見シーズンの雪かきや雪だるま報酬で手に入るウィンターアドニス（Winter Adonis）の種が鍵になります。</li>
+      </ul>
+      {fig('/assets/petit-planet/frames/flower-hybrids.webp', '自分の星の水辺に並べて育てた赤・オレンジ系の花壇のゲーム内画面', '空きマスを確保して隣接植えし、開花前の不要な摘み取りを避けると希少カラーを安定量産できます。')}
+    </section>
+
+    <section id="friends">
+      <h2>フレンド追加・星コード・マルチプレイ権限</h2>
+      <p class="pp-prose">マルチプレイは<strong>同じサーバー（America／Europe／Asia／TW,HK,MO）同士のみ</strong>合流できます。後からサーバー移行はできないため、フレンドと必ず同じサーバーを選んでください（英語の詳細は<a href="/petit-planet/multiplayer/">Multiplayerガイド</a>）。</p>
+      <ul>
+        <li><strong>UIDと星コード（Star Code）：</strong>スマホ画面のフレンド機能からUID検索で申請するか、一時訪問用の星コードを共有して互いの星へ遊びに行けます。</li>
+        <li><strong>来客権限とエコバイタリティ：</strong>見知らぬ来客による採取や編集を防ぎたい場合は訪問権限設定を確認しましょう。仲良くなったフレンドとは<strong>親友の儀式（Best Friend Ceremony）</strong>で最大5名まで親友枠を結べます。</li>
+        <li><strong>銀河バザール（Galactic Bazaar）：</strong>港から行ける共有広場では、グッドマン写真タスク、アレオのステージ、魔帽ルーレット、ニムエの髪染めサロンなどを他プレイヤーと一緒に楽しめます（<a href="/petit-planet/galactic-bazaar/">銀河バザール攻略</a>）。</li>
+      </ul>
+      {fig('/assets/petit-planet/frames/multiplayer-friends.webp', 'フレンド同士で並んでポーズを取るゲーム内フォト画面', '同じサーバーのフレンドとはUID・星コードで互いの星を訪問でき、親友の儀式で星海探索も一緒に楽しめます。')}
+    </section>
+
+    <section id="recipes-ja">
+      <h2>人気料理レシピ速見表（全{RECIPES_COUNT}種データベース連携）</h2>
+      <p class="pp-prose">調理器具（<strong>鍋／オーブン／ミキサー</strong>）を間違えたり、紫ランク（レア／ぷっくり）指定の素材を通常品で代用すると失敗料理になります。全{RECIPES_COUNT}種の検索・絞り込みは<a href="/petit-planet/recipes/">英語レシピ検索データベース</a>をご活用ください。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>料理名（英語表記）</th><th>器具・Lv</th><th>必要素材</th><th>効果・用途</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>竹筍と魚の煮込みスープ</strong><br><small>Simmered Fish and Bamboo Soup</small></td><td>鍋 · Lv.6</td><td>レア魚×1、野菜×1、タケノコ×1</td><td>体力+80・釣り強化 I</td></tr>
+            <tr><td><strong>ニンジンと肉のシチュー</strong><br><small>Carrot and Meat Stew</small></td><td>鍋 · Lv.4</td><td>レア/ぷっくりニンジン×1、肉×1</td><td>体力+50・一撃採集 I</td></tr>
+            <tr><td><strong>地三鮮（ディサンシェン）</strong><br><small>Di San Xian</small></td><td>鍋 · Lv.5</td><td>ジャガイモ×1、レアナス×1、唐辛子/ピーマン×1</td><td>体力+70・ホーユイ大好物</td></tr>
+            <tr><td><strong>雲のクッキー</strong><br><small>Cloudlet Cookies</small></td><td>オーブン · Lv.4</td><td>レア小麦×1、ミルク×1</td><td>体力+50・メードリン大好物</td></tr>
+            <tr><td><strong>BBQミートシュルーム</strong><br><small>BBQ Meatshrooms</small></td><td>鍋 · Lv.4</td><td>キノコ×1、レア魚介×1</td><td>体力+65・リベーラ大好物</td></tr>
+            <tr><td><strong>竹リンゴスムージー</strong><br><small>Bamboo Apple Slushie</small></td><td>鍋 · Lv.3</td><td>タケノコ×1、レア果物×1</td><td>体力+55・ユンカ大好物</td></tr>
+          </tbody>
+        </table>
+      </div>
+      {fig('/assets/petit-planet/frames/recipes-cooking-ui.webp', '料理スキル画面と調理鍋インターフェースのゲーム内スクリーンショット', '熟練度を上げた料理はグレンのお店での売却額や依頼達成効率も上がります。')}
+    </section>
+    """
+    return body, faqs, []
+
+
 BUILDERS = {
     "": build_hub,
     "codes": build_codes,
     "updates": build_updates,
     "neighbors": build_neighbors,
+    "starsea-voyage": build_starsea_voyage,
     "monetization": build_monetization,
     "hexia-vs-taffeh": build_hexia_taffeh,
     "beginner-guide": build_beginner,
@@ -2023,6 +2305,7 @@ BUILDERS = {
     "recipes": build_recipes,
     "materials": build_materials,
     "voice-actors": build_voice_actors,
+    "ja": build_ja,
     "about": build_about,
     "contact": build_contact,
 }
@@ -2034,6 +2317,7 @@ def render_page(page: dict) -> str:
     url = f"{SITE}{route}"
     is_plain = bool(page.get("plain"))
     is_hub = slug == ""
+    page_lang = page.get("lang", "en")
 
     title = fmt(page["title"])
     desc = fmt(page["description"])
@@ -2049,16 +2333,24 @@ def render_page(page: dict) -> str:
 
     faq_block = ""
     if faqs and not is_hub:
-        faq_block, faq_ld = render_faq(faqs, url)
+        faq_block, faq_ld = render_faq(faqs, url, lang=page_lang)
         json_lds.append(faq_ld)
     elif faqs and is_hub:
-        _, faq_ld = render_faq(faqs, url)
+        _, faq_ld = render_faq(faqs, url, lang=page_lang)
         json_lds.append(faq_ld)
 
     ld_tags = "".join(
         f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c")}</script>'
         for obj in json_lds
     )
+
+    hreflang_tags = ""
+    if slug in ("", "ja"):
+        hreflang_tags = (
+            f'<link rel="alternate" hreflang="en" href="{SITE}/petit-planet/">'
+            f'<link rel="alternate" hreflang="ja" href="{SITE}/petit-planet/ja/">'
+            f'<link rel="alternate" hreflang="x-default" href="{SITE}/petit-planet/">'
+        )
 
     css_links = f'<link rel="stylesheet" href="{THEME_CSS}">'
     if is_hub:
@@ -2076,7 +2368,7 @@ def render_page(page: dict) -> str:
     if is_hub:
         main_content = f'<main id="main">{inner_html}</main>'
     else:
-        related_html = "" if is_plain else render_related(page.get("related", []))
+        related_html = "" if is_plain else render_related(page.get("related", []), lang=page_lang)
         ad_tail = "" if is_plain else '<div id="heartopia_in_content_3" class="heartopia-ad-slot"></div>'
         meta_line = f'Heartopia.Life · Updated {esc(page["updated"])}' if is_plain else f'Heartopia.Life · Updated {esc(page["updated"])} · {esc(DATA["version"])}'
         main_content = (
@@ -2093,13 +2385,14 @@ def render_page(page: dict) -> str:
 
     return (
         "<!doctype html>"
-        '<html lang="en">'
+        f'<html lang="{esc(page_lang)}">'
         "<head>"
         '<meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f"<title>{esc(title)}</title>"
         f'<meta name="description" content="{esc(desc)}">'
         f'<link rel="canonical" href="{url}">'
+        f"{hreflang_tags}"
         f'<meta property="og:title" content="{esc(title)}">'
         f'<meta property="og:description" content="{esc(desc)}">'
         f'<meta property="og:type" content="{"website" if is_hub else "article"}">'

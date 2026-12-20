@@ -3,7 +3,7 @@
   "name": "Petit Planet",
   "subtitle": "LAUNCH & GAME GUIDES",
   "hub_url": "/petit-planet/",
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "version": "Version 1.0 (Season of Snowfall)",
   "release_date": "December 4, 2026",
   "release_short": "Dec 4, 2026",
@@ -92,7 +92,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-20",
       "og_image": "/assets/petit-planet/planet.webp"
     },
     {
@@ -125,13 +125,13 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-20",
       "og_image": "/assets/petit-planet/frames/neighbors-voyage.webp",
       "related": [
+        "starsea-voyage",
         "voice-actors",
         "snowberry-islet",
         "galactic-bazaar",
-        "hexia-vs-taffeh",
         ""
       ]
     },
@@ -188,10 +188,10 @@
       "updated": "2026-12-18",
       "og_image": "/assets/petit-planet/frames/beginner-planetmaker.webp",
       "related": [
-        "updates",
+        "starsea-voyage",
         "incline",
-        "materials",
-        "recipes",
+        "hexia-vs-taffeh",
+        "neighbors",
         ""
       ]
     },
@@ -328,9 +328,9 @@
       "updated": "2026-12-18",
       "og_image": "/assets/petit-planet/frames/snowberry-island.webp",
       "related": [
+        "starsea-voyage",
         "updates",
         "neighbors",
-        "incline",
         "materials",
         ""
       ]
@@ -385,7 +385,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-20",
       "og_image": "/assets/petit-planet/frames/recipes-cooking-ui.webp",
       "related": [
         "dough-farming",
@@ -408,10 +408,10 @@
       "updated": "2026-12-18",
       "og_image": "/assets/petit-planet/frames/materials-dracaena-tree.webp",
       "related": [
+        "starsea-voyage",
         "incline",
         "recipes",
         "beginner-guide",
-        "galactic-bazaar",
         ""
       ]
     },
@@ -432,6 +432,48 @@
         "galactic-bazaar",
         "snowberry-islet",
         "codes",
+        ""
+      ]
+    },
+    {
+      "slug": "starsea-voyage",
+      "title": "Petit Planet Starsea Voyage — Islets, Unlock & Neighbors",
+      "h1": "Petit Planet Starsea Voyage Guide: Islets & Neighbors",
+      "description": "Unlock Starsea Voyage on Day 2 in Petit Planet, find Heyu, Medowlyn, and Rebella on Encounter Islets, pick 2 companions, and handle islet depletion.",
+      "section": "Exploration",
+      "format": "location",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-20",
+      "og_image": "/assets/petit-planet/frames/starsea-map-ui.webp",
+      "related": [
+        "neighbors",
+        "snowberry-islet",
+        "materials",
+        "beginner-guide",
+        ""
+      ]
+    },
+    {
+      "slug": "ja",
+      "lang": "ja",
+      "title": "プチプラネット攻略｜ご近所さん・服・メードリン・星の海",
+      "h1": "プチプラネット（Petit Planet）日本語攻略まとめ",
+      "description": "プチプラネットVer.1.0日本語攻略：ご近所さん10名の好物と嫌いな物、服の着せ替え、メードリン出会い方、星の海の旅、花の交配、フレンド手順。",
+      "section": "Japanese",
+      "format": "other",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-20",
+      "og_image": "/assets/petit-planet/frames/starsea-map-ui.webp",
+      "related": [
+        "neighbors",
+        "starsea-voyage",
+        "flower-breeding",
+        "multiplayer",
+        "recipes",
         ""
       ]
     },
@@ -683,8 +725,11 @@
       "avatar": "/assets/petit-planet/avatars/yunguo.webp",
       "unlock": "Joins automatically in the opening story for both Hexia and Taffeh.",
       "loved_gifts": "Apple, Bamboo Log, Bamboo Apple Slushie, Granny's Veggie Fried Rice",
-      "likes": "Farming decor, bamboo materials, fertilizer, green or red items",
-      "dislikes": "Black items, plastic items"
+      "likes": "Bamboo items, farm decor, fertilizer, green or red items",
+      "dislikes": "Black items, plastic items",
+      "ja_name": "ユンカ",
+      "ja_role": "栽培専門家",
+      "encounter_islet": "Opening Story (Home Planet)"
     },
     {
       "slug": "isaki",
@@ -696,8 +741,11 @@
       "avatar": "/assets/petit-planet/avatars/isaki.webp",
       "unlock": "Second Neighbor if you choose Hexia; otherwise meet twice on Starsea Voyage islets + Bond Lv. 3.",
       "loved_gifts": "Kabuto Beetle, Rustic Dog House, Golden Daikabutomaru Statue, Kabuto Rice Bun",
-      "likes": "Wooden items, sporty decor, beetles, yellow items",
-      "dislikes": "Aquatic creatures, classic-style items"
+      "likes": "Beetles, wood items, street/sporty decor, yellow items",
+      "dislikes": "Fish / aquatic creatures, classic-style items",
+      "ja_name": "イサキ",
+      "ja_role": "虫相撲トレーナー",
+      "encounter_islet": "Hexia Starter / Random Starsea Encounter Islets"
     },
     {
       "slug": "msafiri",
@@ -709,8 +757,11 @@
       "avatar": "/assets/petit-planet/avatars/msafiri.webp",
       "unlock": "Second Neighbor if you choose Taffeh; otherwise meet twice on Starsea Voyage islets + Bond Lv. 3.",
       "loved_gifts": "Yellowbloom Potted Cactus, Grainharvester's Haystacks, Handmade Tabby Cat Plushie, Sunny Orange Sneakers, Golden Savanna Tumbleweed",
-      "likes": "Brown items, natural fibers, grilled dishes, fruit, avocados",
-      "dislikes": "Field & Orchard Salad, bathtubs, drinks"
+      "likes": "Brown items, natural fiber, grilled dishes",
+      "dislikes": "Drinks, bathtubs, Field & Orchard Salad",
+      "ja_name": "サフィール",
+      "ja_role": "探検ガイド",
+      "encounter_islet": "Taffeh Starter / Random Starsea Encounter Islets"
     },
     {
       "slug": "dorjelang",
@@ -722,8 +773,11 @@
       "avatar": "/assets/petit-planet/avatars/dorjelang.webp",
       "unlock": "Meet twice on Starsea Voyage islets, then reach Bond Lv. 3 with an open planet slot.",
       "loved_gifts": "Cloudherder's Hatmaking Chest, Caterpillar Fungus Herbal Remedy, Dreamy Shellfish & Seafood Platter",
-      "likes": "Red or orange items, seafood, beetles, metal items",
-      "dislikes": "Check in-game Expand Preference List"
+      "likes": "Red or orange items, natural fiber, headwear, romantic decor, grilled dishes, seafood",
+      "dislikes": "Beetles, metal items",
+      "ja_name": "ドジェロ",
+      "ja_role": "帽子職人",
+      "encounter_islet": "Permanent Starsea Encounter Islets"
     },
     {
       "slug": "manna",
@@ -734,9 +788,12 @@
       "group_label": "Starsea Permanent",
       "avatar": "/assets/petit-planet/avatars/manna.webp",
       "unlock": "Meet twice on Starsea Voyage islets, then reach Bond Lv. 3 with an open planet slot.",
-      "loved_gifts": "Peach Grove Master Wooden Dummy, Peach Grove Master Plum Blossom Poles, Professional Projector, Cream Recycling Bin",
-      "likes": "Peppers, spicy dishes, stage and training props",
-      "dislikes": "Check in-game Expand Preference List"
+      "loved_gifts": "Peach Grove Master Wooden Dummy, Peach Grove Master Plum Blossom Poles, Professional Projector",
+      "likes": "Black or white items, slippers, fruit-containing dishes",
+      "dislikes": "Pepper-based dishes/items, Cream Recycling Bin",
+      "ja_name": "マーナ",
+      "ja_role": "アクション俳優",
+      "encounter_islet": "Permanent Starsea Encounter Islets"
     },
     {
       "slug": "harpeno",
@@ -747,9 +804,12 @@
       "group_label": "Starsea Permanent",
       "avatar": "/assets/petit-planet/avatars/harpeno.webp",
       "unlock": "Meet twice on Starsea Voyage islets, then reach Bond Lv. 3 with an open planet slot.",
-      "loved_gifts": "Harborlight Signal Mood Light, Carapulcra Stew, Harborlight Charging Bookcase, EV Charging Station, Laptop",
-      "likes": "Multicolored items, glass, electronics, stew dishes",
-      "dislikes": "Check in-game Expand Preference List"
+      "loved_gifts": "Harborlight Signal Mood Light, Carapulcra Stew, Harborlight Charging Bookcase, EV Charging Station",
+      "likes": "Multicolor items, stew dishes, wood items, glasses",
+      "dislikes": "Laptops, glass items",
+      "ja_name": "ハーペノ",
+      "ja_role": "星海巡査官",
+      "encounter_islet": "Permanent Starsea Encounter Islets"
     },
     {
       "slug": "tika",
@@ -761,8 +821,11 @@
       "avatar": "/assets/petit-planet/avatars/tika.webp",
       "unlock": "Meet twice on Starsea Voyage islets, then reach Bond Lv. 3 with an open planet slot.",
       "loved_gifts": "Avocado, Chic Black Cat-Eye Sunglasses, Fruit Fiesta Donut, Avocuddle Experimental Planter Box",
-      "likes": "Wildgrass, study supplies, plant-themed decor",
-      "dislikes": "Check in-game Expand Preference List"
+      "likes": "Farm decor, green items, wood items, tree fruit, fruit dishes, yarn",
+      "dislikes": "Wildgrass, study supplies",
+      "ja_name": "ティカ",
+      "ja_role": "農学生",
+      "encounter_islet": "Permanent Starsea Encounter Islets"
     },
     {
       "slug": "rebella",
@@ -772,10 +835,13 @@
       "group": "seasonal",
       "group_label": "Season of Snowfall (Limited)",
       "avatar": "/assets/petit-planet/avatars/rebella.webp",
-      "unlock": "Complete 2 Starsea encounters and reach Bond Lv. 2 before Feb 22, 2027 (UTC+8).",
+      "unlock": "Meet twice on Starsea Encounter Islets (Mineral Maze Islet, Hexia H84) and reach Bond Lv. 2 before Feb 22, 2027 (UTC+8).",
       "loved_gifts": "Goldflux Ore, BBQ Meatshrooms",
-      "likes": "Veggie dishes, plastic items, classic clothes",
-      "dislikes": "Check in-game Expand Preference List"
+      "likes": "Green or teal items, stone materials, meat dishes, fridges",
+      "dislikes": "Vegetarian dishes, plastic items, classic-style items",
+      "ja_name": "リベーラ",
+      "ja_role": "宝石職人",
+      "encounter_islet": "Mineral Maze Islet (Hexia Zone H84 · Season of Snowfall)"
     },
     {
       "slug": "medowlyn",
@@ -785,10 +851,13 @@
       "group": "seasonal",
       "group_label": "Season of Snowfall (Limited)",
       "avatar": "/assets/petit-planet/avatars/medowlyn.webp",
-      "unlock": "Complete 2 Starsea encounters and reach Bond Lv. 2 before Feb 22, 2027 (UTC+8).",
+      "unlock": "Meet twice on Starsea Encounter Islets (Cloudslumber Islet, Hexia H84) and reach Bond Lv. 2 before Feb 22, 2027 (UTC+8).",
       "loved_gifts": "Cloudlet Cookies, Fluffy Clouds Plushie, Sleepymoon Nightgown",
-      "likes": "Wildgrass, metal, shore-dwellers, seafood dishes",
-      "dislikes": "Check in-game Expand Preference List"
+      "likes": "Plushies, blue or white items, dresses, flowers, tomato dishes",
+      "dislikes": "Metal items, shore-dwellers, seafood dishes",
+      "ja_name": "メードリン",
+      "ja_role": "ぬいぐるみデザイナー",
+      "encounter_islet": "Cloudslumber Islet (Hexia Zone H84 · Season of Snowfall)"
     },
     {
       "slug": "heyu",
@@ -798,10 +867,13 @@
       "group": "seasonal",
       "group_label": "Season of Snowfall (Limited)",
       "avatar": "/assets/petit-planet/avatars/heyu.webp",
-      "unlock": "Complete 2 Starsea encounters and reach Bond Lv. 2 before Feb 22, 2027 (UTC+8).",
-      "loved_gifts": "Leisurely Pause Tea Stove, Crane of Longevity Calligraphy Set, Di San Xian, Welcoming Pine Seed",
-      "likes": "Meat dishes, traditional and cultural decor",
-      "dislikes": "Check in-game Expand Preference List"
+      "unlock": "Meet twice on Starsea Encounter Islets (Home of Yesteryear Islet, Hexia H84) and reach Bond Lv. 2 before Feb 22, 2027 (UTC+8).",
+      "loved_gifts": "Di San Xian, Leisurely Pause Tea Stove, Crane of Longevity Calligraphy Set, Welcoming Pine Seed",
+      "likes": "White or black items, desserts, bathtubs, water features",
+      "dislikes": "Meat dishes (also refuses seafood/fish items)",
+      "ja_name": "ホーユイ",
+      "ja_role": "温泉館のオーナー",
+      "encounter_islet": "Home of Yesteryear Islet (Hexia Zone H84 · Season of Snowfall)"
     }
   ],
   "staff_npcs": [
@@ -893,6 +965,14 @@
       "alt": "Petit Planet player harvesting crops beside starter Neighbor Yunguo"
     },
     {
+      "kicker": "Exploration",
+      "title": "Starsea Voyage & Islets",
+      "summary": "Day 2 unlock, Star Anchors, Heyu/Medowlyn/Rebella Encounter Islets, 2 companions, and depletion.",
+      "href": "/petit-planet/starsea-voyage/",
+      "thumb": "/assets/petit-planet/frames/starsea-map-ui.webp",
+      "alt": "Petit Planet Starsea Map showing Hexia and Taffeh Zones, First Encounters silhouettes, and Teleport"
+    },
+    {
       "kicker": "Building",
       "title": "Incline & Ramp Unlock",
       "summary": "Reach Luca Arbor Lv. 13, grab Mobai's Simple Wooden Ramp recipe, and clear Craft an Incline.",
@@ -931,17 +1011,75 @@
       "href": "/petit-planet/materials/",
       "thumb": "/assets/petit-planet/frames/materials-dracaena-tree.webp",
       "alt": "Petit Planet player gathering specialty wood beside a Dragon Blood tree on a Starsea islet"
-    },
-    {
-      "kicker": "Gacha & Economy",
-      "title": "Gacha Rates & Travel Pass",
-      "summary": "Official 1.0 Starsea Call odds across all 4 banners, 10-pull pity, and Travel Pass rules.",
-      "href": "/petit-planet/monetization/",
-      "thumb": "/assets/petit-planet/store-ui/starsea-dreamseeker-banner.webp",
-      "alt": "Official Galactic Dreamseeker and Astral Dreamseeker Limited-Time Starsea Call outfit banner"
     }
   ],
   "recipes": [
+    {
+      "name": "Simmered Fish and Bamboo Soup",
+      "level": 6,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Purple/Rare Fish, 1× Vegetable, 1× Bamboo Shoot",
+      "strength": 80,
+      "effect": "Angler's Strength I",
+      "tier": "Signature",
+      "hot": true
+    },
+    {
+      "name": "Carrot and Meat Stew",
+      "level": 4,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Purple/Plump Carrot, 1× Meat",
+      "strength": 50,
+      "effect": "Mighty Strike I",
+      "tier": "Specialty",
+      "hot": true
+    },
+    {
+      "name": "Bamboo Apple Slushie",
+      "level": 3,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Bamboo Shoot, 1× Purple/Rare Fruit",
+      "strength": 55,
+      "effect": "Yunguo Loved Gift",
+      "tier": "Specialty",
+      "hot": true
+    },
+    {
+      "name": "Di San Xian",
+      "level": 5,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Potato, 1× Purple Eggplant, 1× Chili or Pepper",
+      "strength": 70,
+      "effect": "Heyu Loved Gift",
+      "tier": "Signature",
+      "hot": true
+    },
+    {
+      "name": "Cloudlet Cookies",
+      "level": 4,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Purple/Plump Wheat, 1× Milk",
+      "strength": 50,
+      "effect": "Medowlyn Loved Gift",
+      "tier": "Specialty",
+      "hot": true
+    },
+    {
+      "name": "BBQ Meatshrooms",
+      "level": 4,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Mushroom, 1× Purple/Rare Seafood",
+      "strength": 65,
+      "effect": "Rebella Loved Gift",
+      "tier": "Specialty",
+      "hot": true
+    },
     {
       "name": "Sea Urchin Lobster Bisque",
       "level": 2,
