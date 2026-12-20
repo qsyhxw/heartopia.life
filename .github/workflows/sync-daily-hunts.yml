@@ -1,0 +1,113 @@
+name: Sync Daily Seasonal Hunts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/daily-hunts/*.json'
+      - 'scripts/build-daily-hunts.mjs'
+      - 'scripts/sync-daily-hunts.mjs'
+      - 'tests/daily-hunts.test.mjs'
+      - '.github/workflows/sync-daily-hunts.yml'
+  schedule:
+    # Run daily at 09:30 China Standard Time (01:30 UTC) after 06:00 server reset.
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Run checks without committing or opening issues
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: heartopia-derived-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-hunts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Run daily hunt unit tests
+        run: node --test tests/daily-hunts.test.mjs
+
+      - name: Advance unlocked days and rebuild daily hunt pages
+        id: sync
+        env:
+          HEARTOPIA_SYNC_DIR: ${{ runner.temp }}/heartopia-sync
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node scripts/sync-daily-hunts.mjs --check
+          else
+            node scripts/sync-daily-hunts.mjs
+          fi
+
+      - name: Refresh search index and sitemap
+        if: inputs.dry_run != true
+        run: |
+          node scripts/build-heartopia-search-index.mjs
+          node scripts/build-sitemap.mjs
+
+      - name: Presentation and content gate check
+        if: inputs.dry_run != true
+        shell: bash
+        run: |
+          mapfile -t HUNT_PAGES < <(node -e "import('./scripts/build-daily-hunts.mjs').then(m => console.log(m.buildAllDailyHunts({ dryRun: true }).join('\n')))")
+          if [ "${#HUNT_PAGES[@]}" -gt 0 ]; then
+            python3 scripts/v320_present.py . "${HUNT_PAGES[@]}"
+            python3 scripts/content_gate.py . "${HUNT_PAGES[@]}"
+          fi
+
+      - name: Save private hunt sync report
+        if: always() && steps.sync.outputs.report_file != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: heartopia-daily-hunts-report
+          path: ${{ steps.sync.outputs.report_file }}
+          retention-days: 14
+
+      - name: Commit verified daily hunt updates
+        if: inputs.dry_run != true
+        shell: bash
+        run: |
+          git add data/daily-hunts events id/events pt-br/events ja/events zh-tw/events data/heartopia-search-index.json sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No daily hunt changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(events): sync daily seasonal hunt unlocks and pages"
+          git pull --rebase origin main
+          git push
+
+      - name: Notify pending daily hunt locations (Issue + Email)
+        if: steps.sync.outputs.newly_unlocked != '0' && inputs.dry_run != true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GMAIL_USERNAME: ${{ secrets.GMAIL_USERNAME }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PATCH_ALERT_EMAIL: ${{ secrets.PATCH_ALERT_EMAIL || secrets.EVENT_ALERT_EMAIL }}
+          REPORT_FILE: ${{ steps.sync.outputs.report_file }}
+        run: python3 scripts/subtopic_radar.py --notify-hunt-report "$REPORT_FILE"

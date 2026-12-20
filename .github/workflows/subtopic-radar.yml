@@ -1,0 +1,66 @@
+name: High-Potential Subtopic Radar (Notify Only)
+
+on:
+  schedule:
+    # Run every day at 10:05 China Standard Time (02:05 UTC), after event monitor & daily hunt sync.
+    - cron: '5 2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print candidate briefs without opening GitHub Issues or sending email
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: heartopia-subtopic-radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Run subtopic radar tests
+        run: node --test tests/subtopic-radar.test.mjs
+
+      - name: Scan official announcements, competitor sitemaps, and community demand
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GMAIL_USERNAME: ${{ secrets.GMAIL_USERNAME }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PATCH_ALERT_EMAIL: ${{ secrets.PATCH_ALERT_EMAIL || secrets.EVENT_ALERT_EMAIL }}
+        run: >
+          python3 scripts/subtopic_radar.py
+          --config config/subtopic-radar.json
+          --out-json "${{ runner.temp }}/subtopic-radar-report.json"
+          ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+
+      - name: Save private radar report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: heartopia-subtopic-radar-report
+          path: ${{ runner.temp }}/subtopic-radar-report.json
+          retention-days: 14
+          if-no-files-found: ignore

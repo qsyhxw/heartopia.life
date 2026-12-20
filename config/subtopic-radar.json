@@ -1,0 +1,92 @@
+{
+  "site": "heartopia.life",
+  "label": "subtopic-radar",
+  "steam_appid": 4025700,
+  "steam_news_count": 5,
+  "own_sitemap_path": "sitemap.xml",
+  "competitor_config": "config/competitor-watch.json",
+  "reddit_subreddit": "heartopia",
+  "p0_threshold": 60,
+  "p1_threshold": 40,
+  "ignore_sections": [
+    "optimizations",
+    "bug fixes",
+    "maintenance period",
+    "important",
+    "new feature",
+    "new instrument",
+    "snowy & aurora",
+    "soothing bath"
+  ],
+  "high_intent_section_keywords": [
+    "resort",
+    "treasure hunt",
+    "recipe",
+    "exclusive event",
+    "challenge",
+    "penguin",
+    "gacha",
+    "catalog",
+    "store",
+    "crop",
+    "fish",
+    "insect",
+    "bird",
+    "concert",
+    "journal"
+  ],
+  "community_intent_keywords": [
+    "location",
+    "where",
+    "how to",
+    "guide",
+    "recipe",
+    "unlock",
+    "day 1",
+    "day 2",
+    "day 3",
+    "spawn",
+    "bubble",
+    "bug",
+    "star",
+    "best"
+  ],
+  "entity_aliases": {
+    "treasure-hunt": [
+      "roly-poly-acorn",
+      "roly-poly-acorn-locations",
+      "acorn-locations",
+      "treasure-hunt"
+    ],
+    "whimsy-resort": [
+      "whimsy-resort",
+      "resort-guide",
+      "whimsy-acorns"
+    ],
+    "limited-recipes": [
+      "holiday-treats",
+      "gilded-acorn-serving-cart",
+      "whimsy-recipes"
+    ],
+    "fashionwave-exclusive-events": [
+      "rainbow-fish-event",
+      "wonder-insect-event",
+      "colorful-parrot-event",
+      "wonder-oak-leaves",
+      "longhorn-cowfish",
+      "venezuelan-poodle-moth"
+    ],
+    "collectors-challenge": [
+      "collectors-challenge",
+      "resource-collection-box"
+    ],
+    "penguin-visit": [
+      "penguin-visit",
+      "penguins-trough"
+    ],
+    "banquet-gacha-acorn-tray": [
+      "banquet-gacha-acorn-tray",
+      "gacha-acorn-tray"
+    ]
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "id": "whimsy-business-wave-roly-poly-acorns",
+  "eventSlug": "whimsy-business-wave",
+  "slug": "roly-poly-acorn-locations",
+  "eventName": "Whimsy Business Wave",
+  "targetEntity": "Roly-Poly Acorn",
+  "startDate": "2026-12-19",
+  "endDate": "2027-01-30",
+  "updatedAt": "2026-12-20",
+  "total": 16,
+  "artwork": "/img/events/whimsy-business-wave.jpg",
+  "artworkAlt": "Heartopia Whimsy Business Wave key art for the 16-day Roly-Poly Acorn Treasure Hunt guide",
+  "unlockRule": "One Roly-Poly Acorn target color unlocks each day at 6:00 AM Server Time from December 19, 2026 through January 3, 2027. All unlocked targets stay collectible until January 30, 2027 at 5:59 AM (Server Time).",
+  "prerequisites": [
+    "Reach D.G. Member Level 7 and complete the Main Story quest 'The Answer Lies Within'.",
+    "Unlock the Whimsy Business Wave Start Phase (live since Dec 19, 6:00 AM Server Time).",
+    "Speak with Naughty to activate the daily Treasure Hunt prompt before searching (re-log or change maps if the prompt does not appear)."
+  ],
+  "howItWorks": [
+    "Check the active target color for the day in the Treasure Hunt panel after talking to Naughty.",
+    "Travel to the target spot and open your in-game Camera until the Roly-Poly Acorn registers on screen.",
+    "Snap a photo of the Roly-Poly Acorn so the matching furniture reward bubble spawns nearby.",
+    "Pop or touch the reward bubble to claim that day's themed Roly-Poly Acorn home decoration (such as Classic, Light Green, or Golden)."
+  ],
+  "redditKeywords": [
+    "roly-poly acorn",
+    "roly poly acorn",
+    "acorn location",
+    "treasure hunt"
+  ],
+  "locales": {
+    "en": {
+      "title": "Heartopia Roly-Poly Acorn Locations (Days 1–16): Whimsy Business Wave Treasure Hunt",
+      "description": "Track all 16 daily Roly-Poly Acorn photo targets and reward bubbles in Heartopia Whimsy Business Wave (Dec 19, 2026 – Jan 30, 2027) with an interactive checklist and verified locations.",
+      "eyebrow": "16-Day Treasure Hunt Tracker",
+      "h1": "Heartopia Roly-Poly Acorn Locations (Days 1–16)",
+      "intro": "During Whimsy Business Wave, 16 colored Roly-Poly Acorn photo targets unlock one per day starting December 19, 2026. Talk to Naughty first, photograph each target color, and pop the reward bubble to collect every seasonal acorn decoration before January 30, 2027.",
+      "backEvent": "Whimsy Business Wave Guide",
+      "allEvents": "All Events",
+      "checklistTitle": "16-Day Photo Target Checklist",
+      "searchPlaceholder": "Filter by day, color, or landmark...",
+      "filterAll": "All 16",
+      "filterVerified": "Confirmed",
+      "filterRemaining": "Unchecked",
+      "markDone": "Mark collected",
+      "markedDone": "Collected ✓",
+      "dayLabel": "Day",
+      "unlockLabel": "Unlocks",
+      "locationLabel": "Acorn Location",
+      "bubbleLabel": "Reward Bubble",
+      "statusVerified": "Confirmed",
+      "statusUnlocked": "Unlocked · Verifying",
+      "statusScheduled": "Scheduled",
+      "pendingLocation": "Unlocked in game — exact landmark is being verified before publishing.",
+      "pendingBubble": "Spawns near the acorn right after snapping a valid camera photo.",
+      "scheduledLocation": "Unlocks at 6:00 AM Server Time on the listed date.",
+      "scheduledBubble": "Spawns after photographing that day's target color.",
+      "stepsTitle": "How to Complete Each Day Without Missing the Bubble",
+      "prereqTitle": "Before You Search",
+      "faqTitle": "Roly-Poly Acorn Treasure Hunt FAQ",
+      "faqs": [
+        [
+          "Why is the Roly-Poly Acorn or reward bubble not spawning for me?",
+          "Make sure you are D.G. Member Level 7, have finished 'The Answer Lies Within', and have talked to Naughty to start the Treasure Hunt quest. If it still does not appear, re-log or switch maps to refresh the area."
+        ],
+        [
+          "Can I catch up on missed Roly-Poly Acorn days later?",
+          "Yes. Targets unlock one per day from December 19 through January 3, and you can collect unlocked Roly-Poly Acorns through January 30, 2027 at 5:59 AM (Server Time)."
+        ],
+        [
+          "Do I get the decoration immediately after taking the photo?",
+          "No—taking the photo spawns a separate reward bubble nearby. Walk up and pop or collect that bubble to add the Roly-Poly Acorn decoration to your inventory."
+        ]
+      ]
+    },
+    "zh-tw": {
+      "title": "心動小鎮 不倒翁橡果位置總覽（第 1–16 天）：妙想經營季尋寶打卡",
+      "description": "整理心動小鎮（Heartopia）妙想經營季（Whimsy Business Wave）16 天不倒翁橡果（Roly-Poly Acorn）每日拍照位置、家具泡泡與互動打卡清單。",
+      "eyebrow": "16 天尋寶打卡清單",
+      "h1": "心動小鎮 不倒翁橡果位置（第 1–16 天）",
+      "intro": "妙想經營季自 2026/12/19 起每日解鎖 1 種顏色的不倒翁橡果（共 16 天）。請先與小鬼（Naughty）對話開啟尋寶任務，找到當日目標拍照並戳破浮現的家具泡泡即可獲得對應擺飾。",
+      "backEvent": "返回妙想經營季總攻略",
+      "allEvents": "所有活動",
+      "checklistTitle": "16 天不倒翁橡果每日清單",
+      "searchPlaceholder": "搜尋天數、顏色或地標...",
+      "filterAll": "全部 16 天",
+      "filterVerified": "已核實位置",
+      "filterRemaining": "尚未打卡",
+      "markDone": "標記已收集",
+      "markedDone": "已收集 ✓",
+      "dayLabel": "第",
+      "daySuffix": "天",
+      "unlockLabel": "解鎖日期",
+      "locationLabel": "橡果位置",
+      "bubbleLabel": "獎勵泡泡",
+      "statusVerified": "已核實",
+      "statusUnlocked": "已解鎖 · 核實中",
+      "statusScheduled": "待解鎖",
+      "pendingLocation": "遊戲內已解鎖，正進行多源座標核實後更新。",
+      "pendingBubble": "對準當日橡果拍照後會於附近出現家具泡泡。",
+      "scheduledLocation": "將於表列日期伺服器時間 06:00 解鎖。",
+      "scheduledBubble": "拍下當日目標顏色後於附近出現。",
+      "stepsTitle": "每日尋寶步驟與注意事項",
+      "prereqTitle": "出發前必做檢查",
+      "faqTitle": "不倒翁橡果尋寶常見問題",
+      "faqs": [
+        [
+          "為什麼到了位置卻看不到不倒翁橡果或泡泡？",
+          "請先確認已達 D.G. Lv.7 並完成主線，且已找小鬼（Naughty）對話正式開啟尋寶任務；若仍未刷新可嘗試重登或切換地圖。"
+        ],
+        [
+          "錯過當天還可以補拍嗎？",
+          "可以。16 個目標自 12/19 至 1/3 逐日解鎖，已解鎖的目標可一路補收集至 2027/1/30 05:59（伺服器時間）。"
+        ],
+        [
+          "拍完照就能直接拿到擺飾嗎？",
+          "拍照只會觸發獎勵泡泡出現，記得上前碰觸或點開泡泡才算真正領到同款擺飾。"
+        ]
+      ]
+    },
+    "ja": {
+      "title": "ハートピア Roly-Poly Acorn（不倒翁ドングリ）場所一覧（1〜16日目）：奇想経営シーズン宝探し",
+      "description": "ハートピア（Heartopia）奇想経営シーズン（Whimsy Business Wave）の16日間Roly-Poly Acorn写真宝探しの場所・報酬バブル・進捗チェックリスト。",
+      "eyebrow": "16日間 宝探しチェックリスト",
+      "h1": "ハートピア Roly-Poly Acorn 場所一覧（1〜16日目）",
+      "intro": "2026年12月19日から毎日1色ずつ全16種のRoly-Poly Acorn写真ターゲットが解放されます。先にNaughtyと会話して宝探しを開始し、対象カラーを撮影して出現する報酬バブルを回収しましょう。",
+      "backEvent": "奇想経営シーズン攻略へ",
+      "allEvents": "イベント一覧",
+      "checklistTitle": "16日間ターゲット進捗リスト",
+      "searchPlaceholder": "日数・色・目印で検索...",
+      "filterAll": "全16日",
+      "filterVerified": "確認済み",
+      "filterRemaining": "未回収",
+      "markDone": "回収済みにする",
+      "markedDone": "回収済み ✓",
+      "dayLabel": "Day",
+      "unlockLabel": "解放日",
+      "locationLabel": "出現場所",
+      "bubbleLabel": "報酬バブル",
+      "statusVerified": "確認済み",
+      "statusUnlocked": "解放済み・確認中",
+      "statusScheduled": "解放待ち",
+      "pendingLocation": "ゲーム内で解放済み。正確な目印を確認次第反映します。",
+      "pendingBubble": "対象をカメラで撮影すると付近に報酬バブルが出現します。",
+      "scheduledLocation": "記載日のサーバー時間 6:00 に解放されます。",
+      "scheduledBubble": "撮影成功後に付近へ出現します。",
+      "stepsTitle": "取り逃がさないための手順",
+      "prereqTitle": "探索前の前提条件",
+      "faqTitle": "宝探しよくある質問",
+      "faqs": [
+        [
+          "現地にドングリやバブルが見当たらない場合は？",
+          "D.G.メンバーLv.7とメインストーリー完了に加え、Naughtyと会話して宝探し任務を開始しているか確認してください。表示されない場合は再ログインやマップ移動を試してください。"
+        ],
+        [
+          "当日逃しても後から回収できますか？",
+          "はい。12月19日〜1月3日にかけて毎日1種ずつ解放され、2027年1月30日 5:59（サーバー時間）までまとめて回収可能です。"
+        ]
+      ]
+    },
+    "id": {
+      "title": "Lokasi Roly-Poly Acorn Heartopia (Hari 1–16): Treasure Hunt Whimsy Business Wave",
+      "description": "Daftar lokasi 16 target foto Roly-Poly Acorn harian, gelembung hadiah, dan checklist progres untuk event Heartopia Whimsy Business Wave.",
+      "eyebrow": "Checklist Treasure Hunt 16 Hari",
+      "h1": "Lokasi Roly-Poly Acorn Heartopia (Hari 1–16)",
+      "intro": "Selama Whimsy Business Wave, 16 warna target foto Roly-Poly Acorn terbuka satu per hari mulai 19 Desember 2026. Bicara dengan Naughty terlebih dahulu, foto target harian, lalu ambil gelembung hadiahnya sebelum 30 Januari 2027.",
+      "backEvent": "Panduan Whimsy Business Wave",
+      "allEvents": "Semua Event",
+      "checklistTitle": "Checklist Target Foto 16 Hari",
+      "searchPlaceholder": "Cari hari, warna, atau lokasi...",
+      "filterAll": "Semua 16",
+      "filterVerified": "Terverifikasi",
+      "filterRemaining": "Belum diambil",
+      "markDone": "Tandai selesai",
+      "markedDone": "Terkumpul ✓",
+      "dayLabel": "Hari",
+      "unlockLabel": "Terbuka",
+      "locationLabel": "Lokasi Acorn",
+      "bubbleLabel": "Gelembung Hadiah",
+      "statusVerified": "Terverifikasi",
+      "statusUnlocked": "Terbuka · Diverifikasi",
+      "statusScheduled": "Terjadwal",
+      "pendingLocation": "Sudah terbuka di dalam game — lokasi pasti sedang diverifikasi.",
+      "pendingBubble": "Muncul di dekat acorn setelah berhasil difoto.",
+      "scheduledLocation": "Terbuka pukul 06.00 Waktu Server pada tanggal tertera.",
+      "scheduledBubble": "Muncul setelah memotret warna target hari tersebut.",
+      "stepsTitle": "Langkah Menyelesaikan Treasure Hunt",
+      "prereqTitle": "Syarat Sebelum Mencari",
+      "faqTitle": "FAQ Roly-Poly Acorn",
+      "faqs": [
+        [
+          "Mengapa Roly-Poly Acorn tidak muncul di lokasi?",
+          "Pastikan D.G. Member Level 7, Main Story selesai, dan Anda sudah berbicara dengan Naughty untuk memulai quest Treasure Hunt. Coba relog atau pindah peta jika belum muncul."
+        ],
+        [
+          "Apakah hari yang terlewat bisa dikejar nanti?",
+          "Ya. Target terbuka harian 19 Des – 3 Jan dan seluruh target yang terbuka dapat dikumpulkan hingga 30 Jan 2027 pukul 05.59 Waktu Server."
+        ]
+      ]
+    },
+    "pt-br": {
+      "title": "Locais de Roly-Poly Acorn em Heartopia (Dias 1–16): Caça ao Tesouro Whimsy Business Wave",
+      "description": "Acompanhe todos os 16 alvos fotográficos diários de Roly-Poly Acorn, bolhas de recompensa e checklist interativo no evento Whimsy Business Wave de Heartopia.",
+      "eyebrow": "Checklist da Caça ao Tesouro (16 Dias)",
+      "h1": "Locais de Roly-Poly Acorn (Dias 1–16)",
+      "intro": "Durante Whimsy Business Wave, 16 cores de Roly-Poly Acorn desbloqueiam uma por dia a partir de 19 de dezembro de 2026. Fale com Naughty primeiro, fotografe o alvo do dia e abra a bolha de recompensa antes de 30 de janeiro de 2027.",
+      "backEvent": "Guia Whimsy Business Wave",
+      "allEvents": "Todos os Eventos",
+      "checklistTitle": "Checklist de 16 Dias",
+      "searchPlaceholder": "Filtrar por dia, cor ou ponto de referência...",
+      "filterAll": "Todos os 16",
+      "filterVerified": "Verificados",
+      "filterRemaining": "Pendentes",
+      "markDone": "Marcar coletado",
+      "markedDone": "Coletado ✓",
+      "dayLabel": "Dia",
+      "unlockLabel": "Libera em",
+      "locationLabel": "Local do Acorn",
+      "bubbleLabel": "Bolha de Recompensa",
+      "statusVerified": "Verificado",
+      "statusUnlocked": "Liberado · Em verificação",
+      "statusScheduled": "Agendado",
+      "pendingLocation": "Já liberado no jogo — ponto exato em verificação.",
+      "pendingBubble": "Surge perto do acorn logo após tirar a foto.",
+      "scheduledLocation": "Libera às 06:00 (horário do servidor) na data indicada.",
+      "scheduledBubble": "Surge após fotografar a cor do dia.",
+      "stepsTitle": "Como Concluir Cada Dia",
+      "prereqTitle": "Antes de Procurar",
+      "faqTitle": "FAQ de Roly-Poly Acorn",
+      "faqs": [
+        [
+          "Por que o Roly-Poly Acorn não aparece para mim?",
+          "Confirme D.G. Member Nível 7, história principal concluída e fale com Naughty para ativar a missão da Caça ao Tesouro. Se necessário, relogue ou troque de mapa."
+        ],
+        [
+          "Posso recuperar dias perdidos depois?",
+          "Sim. Os 16 alvos desbloqueiam diariamente entre 19 dez e 3 jan e ficam disponíveis até 30 jan 2027 às 05:59 (horário do servidor)."
+        ]
+      ]
+    }
+  },
+  "routes": [
+    {
+      "day": 1,
+      "id": "day-1-classic-roly-poly-acorn",
+      "unlockDate": "2026-12-19",
+      "name": "Classic Roly-Poly Acorn",
+      "color": "Classic",
+      "status": "verified",
+      "location": "Near the Old Sea Bus Stop (talk to Naughty first to activate the hunt).",
+      "rewardBubble": "Floats back and forth between the Old Sea Bus Stop sign and the area entrance after photographing the acorn."
+    },
+    {
+      "day": 2,
+      "id": "day-2-roly-poly-acorn",
+      "unlockDate": "2026-12-20",
+      "name": "Day 2 Roly-Poly Acorn",
+      "color": "Pending verification",
+      "status": "unlocked_pending",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 3,
+      "id": "day-3-roly-poly-acorn",
+      "unlockDate": "2026-12-21",
+      "name": "Day 3 Roly-Poly Acorn",
+      "color": "Unlocks Dec 21",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 4,
+      "id": "day-4-roly-poly-acorn",
+      "unlockDate": "2026-12-22",
+      "name": "Day 4 Roly-Poly Acorn",
+      "color": "Unlocks Dec 22",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 5,
+      "id": "day-5-roly-poly-acorn",
+      "unlockDate": "2026-12-23",
+      "name": "Day 5 Roly-Poly Acorn",
+      "color": "Unlocks Dec 23",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 6,
+      "id": "day-6-roly-poly-acorn",
+      "unlockDate": "2026-12-24",
+      "name": "Day 6 Roly-Poly Acorn",
+      "color": "Unlocks Dec 24",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 7,
+      "id": "day-7-roly-poly-acorn",
+      "unlockDate": "2026-12-25",
+      "name": "Day 7 Roly-Poly Acorn",
+      "color": "Unlocks Dec 25",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 8,
+      "id": "day-8-roly-poly-acorn",
+      "unlockDate": "2026-12-26",
+      "name": "Day 8 Roly-Poly Acorn",
+      "color": "Unlocks Dec 26",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 9,
+      "id": "day-9-roly-poly-acorn",
+      "unlockDate": "2026-12-27",
+      "name": "Day 9 Roly-Poly Acorn",
+      "color": "Unlocks Dec 27",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 10,
+      "id": "day-10-roly-poly-acorn",
+      "unlockDate": "2026-12-28",
+      "name": "Day 10 Roly-Poly Acorn",
+      "color": "Unlocks Dec 28",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 11,
+      "id": "day-11-roly-poly-acorn",
+      "unlockDate": "2026-12-29",
+      "name": "Day 11 Roly-Poly Acorn",
+      "color": "Unlocks Dec 29",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 12,
+      "id": "day-12-roly-poly-acorn",
+      "unlockDate": "2026-12-30",
+      "name": "Day 12 Roly-Poly Acorn",
+      "color": "Unlocks Dec 30",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 13,
+      "id": "day-13-roly-poly-acorn",
+      "unlockDate": "2026-12-31",
+      "name": "Day 13 Roly-Poly Acorn",
+      "color": "Unlocks Dec 31",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 14,
+      "id": "day-14-roly-poly-acorn",
+      "unlockDate": "2027-01-01",
+      "name": "Day 14 Roly-Poly Acorn",
+      "color": "Unlocks Jan 1",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 15,
+      "id": "day-15-roly-poly-acorn",
+      "unlockDate": "2027-01-02",
+      "name": "Day 15 Roly-Poly Acorn",
+      "color": "Unlocks Jan 2",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 16,
+      "id": "day-16-roly-poly-acorn",
+      "unlockDate": "2027-01-03",
+      "name": "Day 16 Roly-Poly Acorn",
+      "color": "Unlocks Jan 3",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    }
+  ]
+}
