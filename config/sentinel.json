@@ -80,7 +80,9 @@
         "/petit-planet/galactic-bazaar/ (银河集市活动与 Giftarium)",
         "/petit-planet/recipes/ (烹饪食谱与新菜品)",
         "/petit-planet/voice-actors/ (官方配音演员名单更新)",
-        "/petit-planet/platforms/ (平台更新与 Switch 2 动态)"
+        "/petit-planet/platforms/ (平台更新与 Switch 2 动态)",
+        "/petit-planet/starsea-voyage/ (星海之旅、偶遇岛与限定邻居航行规则)",
+        "/petit-planet/ja/ (日文综合攻略枢纽)"
       ]
     },
     {
@@ -104,13 +106,19 @@
       "url": "https://fastcdn.hoyoverse.com/mi18n/hyg_global/m20260717hy2gujnke8/m20260717hy2gujnke8-en-us.json",
       "key_regex": "^c-(name|type|avatar)-\\d+$",
       "group_regex": "^c-(name|type|avatar)-(\\d+)$",
-      "required_group_parts": ["name", "type", "avatar"],
+      "required_group_parts": [
+        "name",
+        "type",
+        "avatar"
+      ],
       "min_groups": 10,
       "min_items": 30,
       "note": "监控官网全部可入住邻居的名称、头衔与头像 URL（按编号强校验三字段完整且不少于 10 人/30 项，防止上游异常缩减或残缺覆盖基线）。",
       "affected": [
         "/petit-planet/neighbors/ (10 位邻居检索表与礼物解锁)",
-        "/petit-planet/ (专区首页邻居预览与动态总数)"
+        "/petit-planet/ (专区首页邻居预览与动态总数)",
+        "/petit-planet/starsea-voyage/ (限定与常驻邻居偶遇岛索引)",
+        "/petit-planet/ja/ (日文公式名ご近所さん一覧)"
       ]
     }
   ]
