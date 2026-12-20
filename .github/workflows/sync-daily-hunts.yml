@@ -6,6 +6,7 @@ on:
     paths:
       - 'data/daily-hunts/*.json'
       - 'scripts/config/daily-hunt-*.json'
+      - 'scripts/bootstrap-daily-hunts.mjs'
       - 'scripts/build-daily-hunts.mjs'
       - 'scripts/sync-daily-hunts.mjs'
       - 'tests/daily-hunts.test.mjs'
@@ -53,6 +54,15 @@ jobs:
       - name: Run daily hunt unit tests
         run: node --test tests/daily-hunts.test.mjs
 
+      - name: Auto-detect and bootstrap new seasonal daily hunts from official announcements
+        id: bootstrap
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node scripts/bootstrap-daily-hunts.mjs --dry-run
+          else
+            node scripts/bootstrap-daily-hunts.mjs
+          fi
+
       - name: Sync unlocks and auto-verify high-confidence locations (Plan 1 + Plan 2 consensus)
         id: sync
         env:
@@ -92,7 +102,7 @@ jobs:
         if: inputs.dry_run != true
         shell: bash
         run: |
-          git add data/daily-hunts events id/events pt-br/events ja/events zh-tw/events data/heartopia-search-index.json sitemap.xml
+          git add data/daily-hunts scripts/config/daily-hunt-sources.json events id/events pt-br/events ja/events zh-tw/events data/heartopia-search-index.json sitemap.xml
           if git diff --cached --quiet; then
             echo "No high-confidence daily hunt changes for main."
             exit 0
@@ -121,7 +131,7 @@ jobs:
             python3 scripts/v320_present.py . "${HUNT_PAGES[@]}"
             python3 scripts/content_gate.py . "${HUNT_PAGES[@]}"
           fi
-          git add data/daily-hunts events id/events pt-br/events ja/events zh-tw/events data/heartopia-search-index.json sitemap.xml
+          git add data/daily-hunts scripts/config/daily-hunt-sources.json events id/events pt-br/events ja/events zh-tw/events data/heartopia-search-index.json sitemap.xml
           if git diff --cached --quiet; then
             echo "No PR draft diff produced."
             exit 0

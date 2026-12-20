@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { assertNoBlockedFields, effectiveStatus, renderHuntPage } from '../scripts/build-daily-hunts.mjs';
+import { buildHuntConfigObject, detectDailyHuntFromAnnouncement } from '../scripts/bootstrap-daily-hunts.mjs';
 import {
   advanceHuntStatuses,
   parseEnDailyHuntEntries,
@@ -133,3 +134,37 @@ test('end-to-end fixture sync splits high-confidence auto_publish and single-sou
   assert.equal(report.hunts[0].prCandidates[0].day, 3);
   assert.equal(report.hunts[0].prCandidates[0].color, 'Sky Blue');
 });
+
+test('auto-bootstrap detects a brand-new seasonal daily hunt announcement and builds valid 5-locale config', () => {
+  const futureNews = {
+    title: 'New Fashionwave: Starlight Carnival',
+    date: Math.floor(Date.parse('2027-02-10T09:00:00Z') / 1000),
+    contents: [
+      '[p]Start Phase: February 14, 6:00 AM - March 28, 2027, 5:59 AM (Server Time)[/p]',
+      '[p]How to Join: Reach D.G. Member Level 7 and complete "The Answer Lies Within".[/p]',
+      '[p]\\[Treasure Hunt][/p]',
+      '[p]During Starlight Carnival, 14 treasure hunt photo targets will unlock, one per day. Each day, find the Starry Lantern in that day\'s color and take a photo of it to spawn a reward bubble.[/p]',
+    ].join(''),
+  };
+  const detected = detectDailyHuntFromAnnouncement(futureNews, []);
+  assert.ok(detected);
+  assert.equal(detected.eventSlug, 'starlight-carnival');
+  assert.equal(detected.targetEntity, 'Starry Lantern');
+  assert.equal(detected.slug, 'starry-lantern-locations');
+  assert.equal(detected.total, 14);
+  assert.equal(detected.startDate, '2027-02-14');
+  assert.equal(detected.endDate, '2027-03-28');
+
+  const cfg = buildHuntConfigObject(detected, '2027-02-15');
+  assert.doesNotThrow(() => assertNoBlockedFields(cfg, 'starlight-carnival.json'));
+  assert.equal(cfg.routes.length, 14);
+  assert.equal(cfg.routes[0].status, 'unlocked_pending');
+  assert.equal(cfg.routes[1].status, 'unlocked_pending');
+  assert.equal(cfg.routes[2].status, 'scheduled');
+  assert.deepEqual(Object.keys(cfg.locales).sort(), ['en', 'id', 'ja', 'pt-br', 'zh-tw']);
+
+  const html = renderHuntPage(cfg, 'en', '2027-02-15');
+  assert.match(html, /Starry Lantern Locations \(Days 1–14\)/);
+  assert.match(html, /0\/14 Confirmed · 2\/14 Unlocked/);
+});
+
