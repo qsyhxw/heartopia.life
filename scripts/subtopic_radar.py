@@ -437,29 +437,53 @@ def send_gmail(subject: str, body: str, dry_run: bool):
     print(f"Radar digest email sent to {to}.")
 
 
+def format_hunt_pr_body(report: dict) -> str:
+    lines = [
+        f"## 每日寻宝单源 / 新词候选位置待审（{report.get('checkedAt', '')}）",
+        "",
+        "以下位置仅命中单一来源或含词典未收录新地标，已自动生成五语页面并通过 `content_gate.py`。核对无误后点击 **Merge** 即可上线：",
+        "",
+    ]
+    for h in report.get("hunts", []):
+        if not h.get("prCandidates"):
+            continue
+        lines.append(f"### {h['eventSlug']} / {h['targetEntity']}")
+        for item in h["prCandidates"]:
+            lines.append(f"- **Day {item['day']} — {item['name']}**（`{item['reason']}`）")
+            lines.append(f"  - 位置：{item['location']}")
+            lines.append(f"  - 泡泡：{item['rewardBubble']}")
+        lines.append("")
+    return "\n".join(lines)
+
+
 def notify_hunt_report(report_path: str, dry_run: bool):
     report = json.loads(Path(report_path).read_text(encoding="utf-8"))
-    lines = [f"## 每日寻宝新解锁待核实坐标提醒（{report.get('checkedAt', '')}）", ""]
-    has_new = False
+    pr_url = os.environ.get("PR_URL", "").strip()
+    lines = [f"## 每日寻宝自动同步播报（{report.get('checkedAt', '')}）", ""]
+    has_event = False
     for h in report.get("hunts", []):
-        if not h.get("newlyUnlocked"):
+        auto_days = h.get("autoPublishedDays", [])
+        pr_days = h.get("prCandidates", [])
+        new_days = h.get("newlyUnlocked", [])
+        if not (auto_days or pr_days or new_days):
             continue
-        has_new = True
-        days = ", ".join(f"Day {d}" for d in h["newlyUnlocked"])
-        lines.append(f"### {h['eventSlug']} / {h['targetEntity']}（新解锁：{days}）")
-        lines.append(f"- 数据文件：`data/daily-hunts/{h['eventSlug']}.json`")
-        lines.append(f"- 专题路径：`/events/{h['eventSlug']}/{h['slug']}/`")
-        lines.append(f"- 当前待核实总天数：{len(h.get('pendingDays', []))} 天")
-        if h.get("communityLeads"):
-            lines.append("- 社区最新线索标题：")
-            for lead in h["communityLeads"][:5]:
-                lines.append(f"  - {lead['title']} (score={lead['score']})")
+        has_event = True
+        lines.append(f"### {h['eventSlug']} / {h['targetEntity']}")
+        lines.append(f"- 数据文件：`data/daily-hunts/{h['eventSlug']}.json` · 专题路径：`/events/{h['eventSlug']}/{h['slug']}/`")
+        if auto_days:
+            lines.append(f"- **已自动直推上线（{len(auto_days)} 天）**：" + ", ".join(f"Day {d['day']} ({d['name']})" for d in auto_days))
+        if pr_days:
+            lines.append(f"- **已自动建审核 PR（{len(pr_days)} 天，一键 Merge 上线）**：" + ", ".join(f"Day {d['day']} ({d['reason']})" for d in pr_days))
+            if pr_url:
+                lines.append(f"  - 审核 PR：{pr_url}")
+        if new_days:
+            lines.append("- **今日新解锁待线索**：" + ", ".join(f"Day {d}" for d in new_days))
         lines.append("")
-    if not has_new:
-        print("No newly unlocked daily hunt days to notify.")
+    if not has_event:
+        print("No daily hunt status changes to notify.")
         return
     body = "\n".join(lines)
-    title = f"[heartopia.life] 每日寻宝新解锁待核实（{report.get('checkedAt', '')}）"
+    title = f"[heartopia.life] 每日寻宝同步：直推 {report.get('autoPublishedTotal', 0)} · 待审 PR {report.get('prCandidatesTotal', 0)} · 新解锁 {report.get('newlyUnlockedTotal', 0)}"
     issues = GitHubIssues(dry_run)
     url = issues.create(title, body, "daily-hunt-sync", "daily-hunt-unlock", {"checkedAt": report.get("checkedAt")})
     send_gmail(title, f"{body}\nIssue: {url}\n", dry_run)
@@ -472,7 +496,12 @@ def main():
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--out-json", default="")
     parser.add_argument("--notify-hunt-report", default="")
+    parser.add_argument("--format-hunt-pr", default="")
     args = parser.parse_args()
+
+    if args.format_hunt_pr:
+        print(format_hunt_pr_body(json.loads(Path(args.format_hunt_pr).read_text(encoding="utf-8"))))
+        return
 
     if args.notify_hunt_report:
         notify_hunt_report(args.notify_hunt_report, args.dry_run)

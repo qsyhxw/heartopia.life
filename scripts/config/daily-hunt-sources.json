@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "competitorWatchConfig": "config/competitor-watch.json",
+  "hunts": {
+    "whimsy-business-wave-roly-poly-acorns": {
+      "zhEntityKeywords": ["不倒翁橡果", "橡果"],
+      "enEntityKeywords": ["roly-poly acorn", "roly poly acorn", "acorn"],
+      "competitorUrlKeywords": [
+        "roly-poly-acorn",
+        "acorn-location",
+        "acorn-locations",
+        "whimsy-business-wave",
+        "treasure-hunt"
+      ],
+      "trustedSources": []
+    }
+  }
+}

@@ -5,17 +5,18 @@ on:
     branches: [main]
     paths:
       - 'data/daily-hunts/*.json'
+      - 'scripts/config/daily-hunt-*.json'
       - 'scripts/build-daily-hunts.mjs'
       - 'scripts/sync-daily-hunts.mjs'
       - 'tests/daily-hunts.test.mjs'
       - '.github/workflows/sync-daily-hunts.yml'
   schedule:
-    # Run daily at 09:30 China Standard Time (01:30 UTC) after 06:00 server reset.
-    - cron: '30 1 * * *'
+    # Run twice daily at 09:30 and 16:00 China Standard Time (01:30 & 08:00 UTC).
+    - cron: '30 1,8 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Run checks without committing or opening issues
+        description: Run checks without committing, opening PRs, or sending notifications
         required: false
         type: boolean
         default: false
@@ -23,6 +24,7 @@ on:
 permissions:
   contents: write
   issues: write
+  pull-requests: write
 
 concurrency:
   group: heartopia-derived-sync
@@ -51,7 +53,7 @@ jobs:
       - name: Run daily hunt unit tests
         run: node --test tests/daily-hunts.test.mjs
 
-      - name: Advance unlocked days and rebuild daily hunt pages
+      - name: Sync unlocks and auto-verify high-confidence locations (Plan 1 + Plan 2 consensus)
         id: sync
         env:
           HEARTOPIA_SYNC_DIR: ${{ runner.temp }}/heartopia-sync
@@ -62,13 +64,13 @@ jobs:
             node scripts/sync-daily-hunts.mjs
           fi
 
-      - name: Refresh search index and sitemap
+      - name: Refresh search index and sitemap for main updates
         if: inputs.dry_run != true
         run: |
           node scripts/build-heartopia-search-index.mjs
           node scripts/build-sitemap.mjs
 
-      - name: Presentation and content gate check
+      - name: Presentation and content gate check (main)
         if: inputs.dry_run != true
         shell: bash
         run: |
@@ -86,23 +88,60 @@ jobs:
           path: ${{ steps.sync.outputs.report_file }}
           retention-days: 14
 
-      - name: Commit verified daily hunt updates
+      - name: Commit and push high-confidence updates directly to main
         if: inputs.dry_run != true
         shell: bash
         run: |
           git add data/daily-hunts events id/events pt-br/events ja/events zh-tw/events data/heartopia-search-index.json sitemap.xml
           if git diff --cached --quiet; then
-            echo "No daily hunt changes to commit."
+            echo "No high-confidence daily hunt changes for main."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(events): sync daily seasonal hunt unlocks and pages"
+          git commit -m "chore(events): auto-sync verified daily hunt locations and unlocks"
           git pull --rebase origin main
           git push
 
-      - name: Notify pending daily hunt locations (Issue + Email)
-        if: steps.sync.outputs.newly_unlocked != '0' && inputs.dry_run != true
+      - name: Open or update review PR for single-source / new-term candidates
+        id: pr
+        if: steps.sync.outputs.pr_candidates != '0' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_FILE: ${{ steps.sync.outputs.report_file }}
+        shell: bash
+        run: |
+          BRANCH="chore/daily-hunt-review"
+          git checkout -B "$BRANCH" origin/main
+          node scripts/sync-daily-hunts.mjs --apply-pr-drafts
+          node scripts/build-heartopia-search-index.mjs
+          node scripts/build-sitemap.mjs
+          mapfile -t HUNT_PAGES < <(node -e "import('./scripts/build-daily-hunts.mjs').then(m => console.log(m.buildAllDailyHunts({ dryRun: true }).join('\n')))")
+          if [ "${#HUNT_PAGES[@]}" -gt 0 ]; then
+            python3 scripts/v320_present.py . "${HUNT_PAGES[@]}"
+            python3 scripts/content_gate.py . "${HUNT_PAGES[@]}"
+          fi
+          git add data/daily-hunts events id/events pt-br/events ja/events zh-tw/events data/heartopia-search-index.json sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No PR draft diff produced."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(events): draft daily hunt locations for 1-click review"
+          git push --force-with-lease origin "$BRANCH"
+          PR_BODY=$(python3 scripts/subtopic_radar.py --format-hunt-pr "$REPORT_FILE")
+          EXISTING=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url // ""')
+          if [ -n "$EXISTING" ]; then
+            gh pr edit "$EXISTING" --body "$PR_BODY"
+            echo "pr_url=$EXISTING" >> "$GITHUB_OUTPUT"
+          else
+            URL=$(gh pr create --base main --head "$BRANCH" --title "chore(events): review daily hunt candidate locations" --body "$PR_BODY")
+            echo "pr_url=$URL" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Notify auto-published / PR review / newly unlocked summary
+        if: (steps.sync.outputs.auto_published != '0' || steps.sync.outputs.pr_candidates != '0' || steps.sync.outputs.newly_unlocked != '0') && inputs.dry_run != true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -110,4 +149,5 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           PATCH_ALERT_EMAIL: ${{ secrets.PATCH_ALERT_EMAIL || secrets.EVENT_ALERT_EMAIL }}
           REPORT_FILE: ${{ steps.sync.outputs.report_file }}
+          PR_URL: ${{ steps.pr.outputs.pr_url }}
         run: python3 scripts/subtopic_radar.py --notify-hunt-report "$REPORT_FILE"
