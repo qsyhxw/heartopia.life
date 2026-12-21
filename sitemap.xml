@@ -2078,42 +2078,6 @@
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
-    <url>
-        <loc>https://heartopia.life/witchbrook/</loc>
-        <lastmod>2026-12-21</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://heartopia.life/witchbrook/characters-romance/</loc>
-        <lastmod>2026-12-21</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://heartopia.life/witchbrook/co-op-multiplayer/</loc>
-        <lastmod>2026-12-21</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://heartopia.life/witchbrook/mossport-map/</loc>
-        <lastmod>2026-12-15</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://heartopia.life/witchbrook/about/</loc>
-        <lastmod>2026-12-15</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.5</priority>
-    </url>
-    <url>
-        <loc>https://heartopia.life/witchbrook/contact/</loc>
-        <lastmod>2026-12-15</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.5</priority>
-    </url>
 <url>
         <loc>https://heartopia.life/loftia/about/</loc>
         <lastmod>2026-12-18</lastmod>
@@ -2269,5 +2233,47 @@
         <lastmod>2026-12-21</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/witchbrook/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/witchbrook/dev-updates/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/witchbrook/characters-romance/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/witchbrook/co-op-multiplayer/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/witchbrook/mossport-map/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/witchbrook/about/</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/witchbrook/contact/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
     </url>
 </urlset>
