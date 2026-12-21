@@ -85,6 +85,28 @@
   },
   "entries": [
     {
+      "id": "2026-12-21-a8d0512964fef88f",
+      "timestamp": "2026-12-21T01:13:45.747Z",
+      "date": "2026-12-21",
+      "title": "Database records updated",
+      "summary": "1 Event updated",
+      "signature": "a8d0512964fef88f",
+      "changes": [
+        {
+          "category": "Events",
+          "singular": "Event",
+          "categoryId": "events",
+          "action": "updated",
+          "count": 1,
+          "items": [
+            "Night of Divination"
+          ],
+          "truncated": false,
+          "url": "/events/"
+        }
+      ]
+    },
+    {
       "id": "2026-12-21-41a286717cef3558",
       "timestamp": "2026-12-21T00:33:18.284Z",
       "date": "2026-12-21",
