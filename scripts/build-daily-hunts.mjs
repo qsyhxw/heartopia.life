@@ -238,12 +238,12 @@ ${cards}
 `;
 }
 
-export function buildAllDailyHunts({ todayIso = new Date().toISOString().slice(0, 10), dryRun = false } = {}) {
-  if (!fs.existsSync(huntsDir)) return [];
-  const files = fs.readdirSync(huntsDir).filter((f) => f.endsWith('.json')).sort();
+export function buildAllDailyHunts({ todayIso = new Date().toISOString().slice(0, 10), dryRun = false, huntsDir: customHuntsDir = huntsDir } = {}) {
+  if (!fs.existsSync(customHuntsDir)) return [];
+  const files = fs.readdirSync(customHuntsDir).filter((f) => f.endsWith('.json')).sort();
   const written = [];
   for (const file of files) {
-    const hunt = JSON.parse(fs.readFileSync(path.join(huntsDir, file), 'utf8'));
+    const hunt = JSON.parse(fs.readFileSync(path.join(customHuntsDir, file), 'utf8'));
     assertNoBlockedFields(hunt, `data/daily-hunts/${file}`);
     for (const localeKey of Object.keys(hunt.locales || {})) {
       if (!LOCALE_META[localeKey]) continue;

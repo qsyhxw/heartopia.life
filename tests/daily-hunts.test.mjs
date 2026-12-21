@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { assertNoBlockedFields, effectiveStatus, renderHuntPage } from '../scripts/build-daily-hunts.mjs';
@@ -28,16 +29,23 @@ test('effectiveStatus respects verified locations and daily unlock dates', () =>
 });
 
 test('advanceHuntStatuses flips due days without overwriting verified entries', () => {
-  const { hunt, newlyUnlocked, pendingDays } = advanceHuntStatuses(sample, '2026-12-22');
+  const fixture = structuredClone(sample);
+  fixture.routes[1] = { ...fixture.routes[1], status: 'unlocked_pending', color: 'Pending verification', location: '', rewardBubble: '' };
+  fixture.routes[2] = { ...fixture.routes[2], status: 'scheduled', color: 'Unlocks Dec 21', location: '', rewardBubble: '' };
+  fixture.routes[3] = { ...fixture.routes[3], status: 'scheduled', color: 'Unlocks Dec 22', location: '', rewardBubble: '' };
+  fixture.routes[4] = { ...fixture.routes[4], status: 'scheduled', color: 'Unlocks Dec 23', location: '', rewardBubble: '' };
+
+  const { hunt, newlyUnlocked, pendingDays } = advanceHuntStatuses(fixture, '2026-12-22');
   assert.equal(hunt.routes[0].status, 'verified');
-  assert.equal(hunt.routes[0].location, sample.routes[0].location);
+  assert.equal(hunt.routes[0].location, fixture.routes[0].location);
   assert.deepEqual(newlyUnlocked, [3, 4]);
   assert.equal(pendingDays.length, 3);
   assert.equal(hunt.routes[4].status, 'scheduled');
 });
 
 test('renderHuntPage outputs bidirectional hreflang, interactive checklist, and data-format', () => {
-  const html = renderHuntPage(sample, 'en', '2026-12-20');
+  const html = renderHuntPage(sample, 'en', '2026-12-21');
+  const verifiedCount = sample.routes.filter((r) => effectiveStatus(r, '2026-12-21') === 'verified').length;
   assert.match(html, /<body data-format="other"/);
   assert.match(html, /hreflang="zh-Hant"/);
   assert.match(html, /hreflang="ja"/);
@@ -45,7 +53,7 @@ test('renderHuntPage outputs bidirectional hreflang, interactive checklist, and 
   assert.match(html, /hreflang="pt-BR"/);
   assert.match(html, /Classic Roly-Poly Acorn/);
   assert.match(html, /data-hunt-check="day-1-classic-roly-poly-acorn"/);
-  assert.match(html, /1\/16 Confirmed/);
+  assert.match(html, new RegExp(`${verifiedCount}\\/16 Confirmed`));
 });
 
 test('Plan 1: Chinese structured parser translates known terms with zero unknown tokens and auto-publishes from trusted primary', () => {
@@ -107,32 +115,43 @@ test('Plan 2: multi-source consensus auto-publishes while single source or new t
 });
 
 test('end-to-end fixture sync splits high-confidence auto_publish and single-source open_pr cleanly', async () => {
-  const report = await syncAllDailyHunts({
-    todayIso: '2026-12-21',
-    checkOnly: true,
-    fixtureData: {
-      sources: [
-        {
-          id: 'zh-trusted',
-          type: 'zh-guide',
-          trustedPrimary: true,
-          html: '<p>第二天 金色不倒翁橡果</p><p>位置：旧海码头旁边</p><p>家具泡泡：旧海入口附近</p>',
-        },
-        {
-          id: 'competitor:single',
-          type: 'en-guide',
-          trustedPrimary: false,
-          html: '<p>Day 3 Sky Blue Roly-Poly Acorn</p><p>Location: Near the Flower Field windmill.</p>',
-        },
-      ],
-    },
-  });
-  assert.equal(report.autoPublishedTotal, 1);
-  assert.equal(report.prCandidatesTotal, 1);
-  assert.equal(report.hunts[0].autoPublishedDays[0].day, 2);
-  assert.equal(report.hunts[0].autoPublishedDays[0].color, 'Golden');
-  assert.equal(report.hunts[0].prCandidates[0].day, 3);
-  assert.equal(report.hunts[0].prCandidates[0].color, 'Sky Blue');
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heartopia-hunt-test-'));
+  try {
+    const fixtureHunt = structuredClone(sample);
+    fixtureHunt.routes[1] = { ...fixtureHunt.routes[1], status: 'unlocked_pending', color: 'Pending verification', location: '', rewardBubble: '' };
+    fixtureHunt.routes[2] = { ...fixtureHunt.routes[2], status: 'scheduled', color: 'Unlocks Dec 21', location: '', rewardBubble: '' };
+    fs.writeFileSync(path.join(tmpDir, 'whimsy-business-wave.json'), JSON.stringify(fixtureHunt, null, 2), 'utf8');
+
+    const report = await syncAllDailyHunts({
+      todayIso: '2026-12-21',
+      checkOnly: true,
+      huntsDir: tmpDir,
+      fixtureData: {
+        sources: [
+          {
+            id: 'zh-trusted',
+            type: 'zh-guide',
+            trustedPrimary: true,
+            html: '<p>第二天 金色不倒翁橡果</p><p>位置：旧海码头旁边</p><p>家具泡泡：旧海入口附近</p>',
+          },
+          {
+            id: 'competitor:single',
+            type: 'en-guide',
+            trustedPrimary: false,
+            html: '<p>Day 3 Sky Blue Roly-Poly Acorn</p><p>Location: Near the Flower Field windmill.</p>',
+          },
+        ],
+      },
+    });
+    assert.equal(report.autoPublishedTotal, 1);
+    assert.equal(report.prCandidatesTotal, 1);
+    assert.equal(report.hunts[0].autoPublishedDays[0].day, 2);
+    assert.equal(report.hunts[0].autoPublishedDays[0].color, 'Golden');
+    assert.equal(report.hunts[0].prCandidates[0].day, 3);
+    assert.equal(report.hunts[0].prCandidates[0].color, 'Sky Blue');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });
 
 test('auto-bootstrap detects a brand-new seasonal daily hunt announcement and builds valid 5-locale config', () => {

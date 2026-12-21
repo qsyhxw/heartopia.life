@@ -393,6 +393,7 @@ export async function syncAllDailyHunts({
   applyPrDrafts = false,
   offline = false,
   fixtureData = null,
+  huntsDir: customHuntsDir = huntsDir,
 } = {}) {
   const report = {
     checkedAt: todayIso,
@@ -402,10 +403,10 @@ export async function syncAllDailyHunts({
     pendingTotal: 0,
     hunts: [],
   };
-  if (!fs.existsSync(huntsDir)) return report;
+  if (!fs.existsSync(customHuntsDir)) return report;
 
-  for (const file of fs.readdirSync(huntsDir).filter((f) => f.endsWith('.json')).sort()) {
-    const abs = path.join(huntsDir, file);
+  for (const file of fs.readdirSync(customHuntsDir).filter((f) => f.endsWith('.json')).sort()) {
+    const abs = path.join(customHuntsDir, file);
     const original = JSON.parse(fs.readFileSync(abs, 'utf8'));
     assertNoBlockedFields(original, `data/daily-hunts/${file}`);
 
@@ -475,7 +476,7 @@ export async function syncAllDailyHunts({
     });
   }
 
-  const rendered = buildAllDailyHunts({ todayIso, dryRun: checkOnly });
+  const rendered = buildAllDailyHunts({ todayIso, dryRun: checkOnly, huntsDir: customHuntsDir });
   report.renderedPages = rendered.length;
   return report;
 }
