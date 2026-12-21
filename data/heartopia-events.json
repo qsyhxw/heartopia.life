@@ -1,8 +1,21 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20",
-  "count": 19,
+  "generatedAt": "2026-12-21",
+  "count": 20,
   "events": [
+    {
+      "slug": "night-of-divination",
+      "localSlug": "night-of-divination",
+      "name": "Night of Divination",
+      "status": "archive",
+      "type": "",
+      "startDate": "October 10, 2026",
+      "endDate": "November 21, 2026",
+      "dateLabel": "Oct 10 → Nov 21, 2026",
+      "officialUrl": "",
+      "officialImageUrl": "",
+      "officialVerified": false
+    },
     {
       "slug": "autumn-moon-treasury",
       "localSlug": "autumn-moon-treasury",

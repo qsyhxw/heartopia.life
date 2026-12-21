@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "trackedCategories": [
     {
       "id": "fish",
@@ -81,9 +81,31 @@
     "ingredients": 34,
     "collectibles": 41,
     "npcs": 19,
-    "events": 19
+    "events": 20
   },
   "entries": [
+    {
+      "id": "2026-12-21-41a286717cef3558",
+      "timestamp": "2026-12-21T00:33:18.284Z",
+      "date": "2026-12-21",
+      "title": "New Events added",
+      "summary": "+1 Event",
+      "signature": "41a286717cef3558",
+      "changes": [
+        {
+          "category": "Events",
+          "singular": "Event",
+          "categoryId": "events",
+          "action": "added",
+          "count": 1,
+          "items": [
+            "Night of Divination"
+          ],
+          "truncated": false,
+          "url": "/events/"
+        }
+      ]
+    },
     {
       "id": "2026-12-20-6909cb3c71a2c922",
       "timestamp": "2026-12-20T00:14:58.961Z",

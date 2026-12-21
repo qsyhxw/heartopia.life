@@ -199,10 +199,18 @@ function parseFxTweet(text, source) {
 }
 
 function officialRevisionSignal(html, source) {
-  const markers = [
-    html.match(/Build by[^<\n]+/i)?.[0],
-    html.match(/updatedAt["': ]+(\d{10,})/i)?.[1],
+  const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1];
+  const ogTitle = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i)?.[1];
+  const ogImage = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)?.[1];
+  const assets = [
     ...[...html.matchAll(/(?:src|href)=(["'])(https:\/\/[^"']+(?:\.js|\.css|\.png|\.jpg|\.webp))\1/gi)].map((match) => match[2]),
+    ...[...html.matchAll(/https:\/\/website\.xdcdn\.net\/poster\/[^\s"'()<>`]+/gi)].map((match) => match[0]),
+  ];
+  const markers = [
+    title ? `title:${clean(title)}` : '',
+    ogTitle ? `og:title:${clean(ogTitle)}` : '',
+    ogImage ? `og:image:${ogImage.trim()}` : '',
+    ...new Set(assets),
   ].filter(Boolean).sort();
   const revision = hash(markers.join('|') || clean(html).slice(0, 5000));
   const item = record(source, `${source.label} page revision`, source.url, '');
@@ -214,7 +222,20 @@ function officialRevisionSignal(html, source) {
 
 const steamFixture = option('--parse-steam-fixture');
 const fxFixture = option('--parse-fx-fixture');
-if (steamFixture || fxFixture) {
+const revisionFixture = option('--parse-revision-fixture');
+if (steamFixture || fxFixture || revisionFixture) {
+  if (revisionFixture) {
+    const source = EVENT_DISCOVERY_SOURCES.find((item) => item.id === 'official-home') || {
+      id: 'official-home',
+      label: 'Official Heartopia website',
+      kind: 'official',
+      url: 'https://heartopia.xd.com/',
+      revisionOnly: true,
+    };
+    const parsed = officialRevisionSignal(fs.readFileSync(path.resolve(revisionFixture), 'utf8'), source);
+    console.log(JSON.stringify(parsed, null, 2));
+    process.exit(0);
+  }
   const source = EVENT_DISCOVERY_SOURCES.find((item) => item.format === (steamFixture ? 'steam-rss' : 'fx-tweet'));
   const parsed = steamFixture
     ? parseSteamFeed(fs.readFileSync(path.resolve(steamFixture), 'utf8'), source)
@@ -276,14 +297,24 @@ const inferredCandidates = signals
 const officialEventCandidates = [...new Map(
   [...discoveredCandidates, ...inferredCandidates].map((candidate) => [`${candidate.slug}:${candidate.url}`, candidate]),
 ).values()];
-const report = { generatedAt: now.toISOString(), firstRun: !hadBaseline, sources: sourceResults, newSignals, officialEventCandidates };
+const officialNewSignals = newSignals.filter((signal) => signal.sourceKind === 'official');
+const actionableOfficialSignals = officialNewSignals.filter((signal) => signal.signalType !== 'source-update');
+const report = {
+  generatedAt: now.toISOString(),
+  firstRun: !hadBaseline,
+  sources: sourceResults,
+  newSignals,
+  actionableOfficialSignals,
+  officialEventCandidates,
+};
 
 fs.mkdirSync(outputDir, { recursive: true });
 fs.writeFileSync(snapshotFile, `${JSON.stringify({ generatedAt: report.generatedAt, signals }, null, 2)}\n`);
 fs.writeFileSync(reportFile, `${JSON.stringify(report, null, 2)}\n`);
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, [
   `report_file=${reportFile}`, `snapshot_file=${snapshotFile}`,
-  `official_signal_count=${newSignals.filter((signal) => signal.sourceKind === 'official').length}`,
+  `official_signal_count=${officialNewSignals.length}`,
+  `actionable_official_signal_count=${actionableOfficialSignals.length}`,
   `source_warning_count=${sourceResults.filter((source) => !source.ok).length}`, '',
 ].join('\n'));
-console.log(`Event source discovery: ${sourceResults.filter((source) => source.ok).length}/${EVENT_DISCOVERY_SOURCES.length} sources, ${newSignals.length} new signals.`);
+console.log(`Event source discovery: ${sourceResults.filter((source) => source.ok).length}/${EVENT_DISCOVERY_SOURCES.length} sources, ${newSignals.length} new signals (${actionableOfficialSignals.length} actionable official).`);

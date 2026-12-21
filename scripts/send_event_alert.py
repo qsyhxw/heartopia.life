@@ -61,7 +61,11 @@ def read_source_signals(environment: Mapping[str, str]) -> list[Mapping[str, obj
         data = json.loads(report_file.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return []
-    return [signal for signal in data.get("newSignals", []) if signal.get("sourceKind") == "official"]
+    return [
+        signal
+        for signal in data.get("newSignals", [])
+        if signal.get("sourceKind") == "official" and signal.get("signalType") != "source-update"
+    ]
 
 
 def build_update_email(report: Mapping[str, object], environment: Mapping[str, str]) -> tuple[str, str]:

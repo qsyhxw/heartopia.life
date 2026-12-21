@@ -139,7 +139,7 @@ jobs:
           echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Send new event Gmail alert
-        if: steps.changes.outputs.new_count != '0' || steps.sources.outputs.official_signal_count != '0'
+        if: steps.changes.outputs.new_count != '0' || steps.sources.outputs.actionable_official_signal_count != '0'
         env:
           GMAIL_USERNAME: ${{ secrets.GMAIL_USERNAME }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -180,6 +180,7 @@ jobs:
             echo "## Daily Heartopia Event Monitor"
             echo ""
             echo "- New official signals: ${{ steps.sources.outputs.official_signal_count || '0' }}"
+            echo "- Actionable official signals: ${{ steps.sources.outputs.actionable_official_signal_count || '0' }}"
             echo "- Official images downloaded: ${{ steps.artwork.outputs.downloaded_count || '0' }}"
             echo "- Source warnings: ${{ steps.sources.outputs.source_warning_count || '0' }}"
             echo "- Events awaiting local artwork: ${{ steps.facts.outputs.pending_count || '0' }}"

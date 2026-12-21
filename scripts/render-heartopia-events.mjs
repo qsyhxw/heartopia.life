@@ -23,7 +23,7 @@ const profiles = {
     "type": "Gilded Acorn Exhibition",
     "period": "December 3, 7:00 AM – January 14, 2027, 5:59 AM (Server Time)",
     "summary": "Use Exhibition Passes to draw the Winter Picking (Bell Bearer) and Winter Picking (Bell Guardian) outfit sets in 3 color variations each. No duplicates; all items in a single exhibition are guaranteed within 10 draws.",
-    "internalHref": "/events/whimsy-business-wave/#banners",
+    "internalHref": "/events/whimsy-business-wave/winter-picking/",
     "officialUrl": "https://store.steampowered.com/news/app/4025700/view/667257940512604217",
     "artwork": "winter-2026",
     "imageAlt": "Heartopia winter exhibition artwork for Winter Picking"
@@ -33,7 +33,7 @@ const profiles = {
     "type": "Moonlight Treasure Box",
     "period": "December 3, 7:00 AM – January 14, 2027, 5:59 AM (Server Time)",
     "summary": "Spend Moonlight Crystals to draw the Lost City (Off-Road) and Lost City (Trek) outfit sets in 3 color variations each. No duplicates per box; all items are guaranteed within 12 draws.",
-    "internalHref": "/events/whimsy-business-wave/#banners",
+    "internalHref": "/events/whimsy-business-wave/lost-city/",
     "officialUrl": "https://store.steampowered.com/news/app/4025700/view/667257940512604217",
     "imageAlt": "Official Heartopia event banner artwork for Moonlight Treasure Box: Lost City"
   },
@@ -140,6 +140,34 @@ const profiles = {
           'The preview does not give complete task steps, unlock requirements, reward quantities, or exchange costs.',
           'Use the live event panel after the update to confirm server times and claim deadlines.',
           'This page will remain a preview until the monitor receives publishable official details.',
+        ],
+      },
+    ],
+  },
+  'night-of-divination': {
+    type: 'Seasonal festival',
+    period: 'October 10, 6:00 AM – November 21, 5:59 AM (Server Time)',
+    summary: 'Autumn night festival introducing the permanent Pumpkin Carving hobby, Night of Divination Catalog and Azure Festival Store, Hollow Trees in Forest Island, Inspiration Card Tables, Trick or Treat Troop, and limited Spider Lily, Cape Gooseberry, fish, insects, and nocturnal birds.',
+    officialUrl: 'https://store.steampowered.com/news/app/4025700/view/1846018067932623',
+    imageAlt: 'Night of Divination autumn festival artwork featuring spooky forest lighting and event outfits',
+    guideSections: [
+      {
+        eyebrow: 'Permanent unlock & entry',
+        title: 'Key features & permanent Pumpkin Carving hobby',
+        items: [
+          'Entry required D.G. Member Level 7 and completion of Main Story "The Answer Lies Within".',
+          'Pumpkin Carving launched October 10 and remains permanently available after the festival ends: unlock with Azure, plant Pumpkin Seeds from Blanc in the Grow Box for Grimkin Pumpkins, and carve at a Carving Bench.',
+          'Three Inspiration Card Tables debuted across the Festival Pack (Relief), Festival Store (Nature), and Self-Service Lab research.',
+          'Unused Festival Tokens automatically converted to Gold at a 1:1 ratio via mailbox after November 21.',
+        ],
+      },
+      {
+        eyebrow: 'Limited collections & mini-events',
+        title: 'Seasonal wildlife, crops, and co-op activities',
+        items: [
+          'Limited crops & flowers: Spider Lily and Cape Gooseberry at Blanc, plus festival recipes and ingredients at Massimo and Honey Mushrooms in Fishing Village Square.',
+          'Limited wildlife: Cuttlefish, Sea Angel, Dung Beetle, Bats, Ravens, and Owls; Hollow Trees on Forest Island spawned nocturnal bats at night and owls during the day starting October 17.',
+          'Co-op events: Trick or Treat Troop (7-day friend check-in for the 2-person action), Town Special Report (hidden Bubble emote clues), and Collector\'s Challenge (Oct 24 – Nov 21).',
         ],
       },
     ],

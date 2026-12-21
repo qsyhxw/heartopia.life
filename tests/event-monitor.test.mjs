@@ -201,3 +201,27 @@ test('December compensation messages expire independently at 17:00 UTC-5', () =>
   assert.match(dec16, /5 Wishing Stars/);
   assert.equal(decemberMailbox(Date.parse('2026-12-19T22:00:00Z')), '');
 });
+
+test('official website revision fingerprint ignores build timestamps but catches asset updates', () => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'heartopia-revision-'));
+  const baseHtml = (buildDate, ogImage) => `<!doctype html><html><head>
+    <!-- Build by Rocket V4.0.1, Date: ${buildDate} -->
+    <title>Heartopia | A Relaxing Slow-life Simulation</title>
+    <meta property="og:image" content="${ogImage}">
+    <script src="https://poster.xd.com/_nuxt/4.0.1/entry.bL2sWrZ.js"></script>
+  </head><body><script>window.__DATA__={updatedAt:${Date.now()}};</script></body></html>`;
+  const runRevision = (name, html) => {
+    const file = path.join(temp, name);
+    fs.writeFileSync(file, html);
+    const result = spawnSync(process.execPath, [discovery, '--parse-revision-fixture', file], { cwd: root, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    return JSON.parse(result.stdout);
+  };
+  const first = runRevision('a.html', baseHtml('12/19/2026, 09:00:00', 'https://website.xdcdn.net/poster/45213/image/Fh2X5Ny9.png'));
+  const rebuilt = runRevision('b.html', baseHtml('12/20/2026, 09:59:03', 'https://website.xdcdn.net/poster/45213/image/Fh2X5Ny9.png'));
+  const updated = runRevision('c.html', baseHtml('12/20/2026, 09:59:03', 'https://website.xdcdn.net/poster/45213/image/NewBanner2026.png'));
+  assert.equal(first.id, rebuilt.id);
+  assert.notEqual(first.id, updated.id);
+  assert.equal(first.signalType, 'source-update');
+  fs.rmSync(temp, { recursive: true, force: true });
+});

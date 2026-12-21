@@ -51,6 +51,12 @@ export const OFFICIAL_EVENT_IMAGE_HOSTS = Object.freeze([
 // replace these known-good assets with a generic Steam "Notice" enclosure.
 export const VERIFIED_EVENT_ARTWORK_SOURCES = Object.freeze([
   {
+    slug: 'night-of-divination',
+    title: 'Night of Divination',
+    imageUrl: 'https://raw.githubusercontent.com/deskoxp/htpimagstor/main/webcms/eventos/1791815682454-evento-saveclip.app_836221304_17966954127028630_2921999070236052031_n.webp',
+    url: 'https://www.heartodex.com/en/events/night-of-divination/',
+  },
+  {
     slug: 'autumn-moon-treasury',
     title: 'Autumn Moon Treasury',
     imageUrl: 'https://raw.githubusercontent.com/deskoxp/htpimagstor/main/webcms/eventos/1790465453223-evento-captura_de_pantalla_2026-09-26_202950.webp',
