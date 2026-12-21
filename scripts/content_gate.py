@@ -153,7 +153,9 @@ def check(path, root, domain, allow):
     elif need == "filter" and not re.search(r"(?i)<input|<select", main):
         findings.append(("WARN", "no search/filter control"))
     elif need == "hub":
-        cards = len(re.findall(r'(?i)<a\b[^>]*href="/[^"]*"', first))
+        hub_match = re.search(r'(?is)<(div|section|nav|ul|ol)\b[^>]*data-hub-entries\b[^>]*>.*?</\1>', main)
+        hub_scope = hub_match.group(0) if hub_match else first
+        cards = len(re.findall(r'(?i)<a\b[^>]*href="/[^"]*"', hub_scope))
         if cards < 6:
             findings.append(("WARN", f"hub first screen has {cards} internal entries (<6)"))
 
