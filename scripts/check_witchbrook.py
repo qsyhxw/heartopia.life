@@ -83,6 +83,10 @@ def main() -> None:
             for slot in ("heartopia_in_content", "heartopia_in_content_2", "heartopia_in_content_3"):
                 require(f'id="{slot}"' in raw, f"{rel}: missing ad slot {slot}")
             require(bool(soup.select_one("body[data-format]")), f"{rel}: missing data-format")
+            require(
+                soup.select_one('body[data-lifecycle="pre-release"]') is not None,
+                f"{rel}: missing data-lifecycle=\"pre-release\"",
+            )
 
         # 5. JSON-LD FAQ parity (question + answer text + order) & BreadcrumbList check
         faq_details = soup.select("#faq details")
@@ -124,7 +128,7 @@ def main() -> None:
             alts.append(alt.lower())
         require(len(alts) == len(set(alts)), f"{rel}: duplicate alt text detected")
 
-        # 8. Page-specific fact & format assertions (B01-B06)
+        # 8. Page-specific fact & format assertions (B01-B06 + 2026-12-16 dev blog)
         if slug == "characters-romance":
             rows = soup.select("#wb-char-tbody tr")
             require(len(rows) == len(covenmates), f"{rel}: table rows {len(rows)} != {len(covenmates)}")
@@ -132,10 +136,15 @@ def main() -> None:
             require(len(avatars) == len(covenmates), f"{rel}: every covenmate row must have a portrait icon")
             require("Ann Cotton" in raw, f"{rel}: missing 10th revealed covenmate Ann Cotton")
             require(f"Revealed ({revealed_count})" in raw, f"{rel}: filter revealed count mismatch")
+            require("Going Steady" in raw and "lock" in raw.lower(), f"{rel}: missing 2026-12-16 Going Steady lock rule")
         elif slug == "co-op-multiplayer":
             require("/assets/witchbrook/steam-coop-features.webp" in raw, f"{rel}: missing F7 Steam store feature screenshot")
             require("/assets/witchbrook/steam-pc-specs.webp" in raw, f"{rel}: missing F7 Steam PC specs screenshot")
             require("Switch 1 Confirmed (Day 1)" in raw and "Cross-vendor matrix TBD" in raw, f"{rel}: crossplay matrix must distinguish confirmed vs TBD")
+            for cottage in DATA["coop_cottages"]:
+                require(cottage in raw, f"{rel}: missing official co-op cottage name {cottage}")
+            require("building permit" in raw.lower() and "telekinesis" in raw.lower(), f"{rel}: missing 2026-12-16 cottage permit/telekinesis rules")
+            require("Going Steady" in raw and "offline" in raw.lower(), f"{rel}: missing 2026-12-16 Going Steady lock or offline save rules")
         elif slug == "mossport-map":
             require("/assets/witchbrook/mossport-map-overview.webp" in raw, f"{rel}: missing official Mossport map image")
             rows = soup.select("#districts tbody tr")
@@ -144,6 +153,9 @@ def main() -> None:
         elif slug == "":
             require("all 11 confirmed" not in raw.lower(), f"{rel}: hub still contains conflicting 11-area claim")
             require(f"{revealed_count} of {len(covenmates)}" in raw, f"{rel}: hub revealed count mismatch")
+            require("gone gold" in raw.lower(), f"{rel}: hub missing Gone Gold status")
+            require(soup.select_one("#development-update") is not None, f"{rel}: hub missing #development-update section")
+            require(f"Launch Languages ({len(DATA['launch_languages'])})" in raw, f"{rel}: hub missing launch languages count")
 
     # 9. Root More games card (entire card internal only)
     root_home = BeautifulSoup((ROOT / "index.html").read_text(encoding="utf-8"), "html.parser")

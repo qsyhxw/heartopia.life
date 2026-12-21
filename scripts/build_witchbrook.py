@@ -44,6 +44,10 @@ UNREVEALED_COUNT = len(UNREVEALED_COVENMATES)
 AREA_GROUPS = DATA["mossport_areas"]
 AREA_COUNT = len(AREA_GROUPS)
 MAP_MARKERS_COUNT = int(DATA["official_map_markers_count"])
+LAUNCH_LANGUAGES = DATA["launch_languages"]
+LAUNCH_LANGUAGES_COUNT = len(LAUNCH_LANGUAGES)
+COOP_COTTAGES = DATA["coop_cottages"]
+DEV_UPDATES = DATA["dev_updates"]
 
 
 def esc(value: str) -> str:
@@ -51,7 +55,7 @@ def esc(value: str) -> str:
 
 
 def asset_ver(rel_path: str) -> str:
-    raw = (ROOT / rel_path).read_bytes()
+    raw = (ROOT / rel_path).read_bytes().replace(b"\r\n", b"\n")
     return hashlib.sha256(raw).hexdigest()[:10]
 
 
@@ -240,6 +244,7 @@ def render_shell(
     if include_ads:
         tail_scripts += AD_UNITS
 
+    lifecycle_attr = "" if page.get("plain") else ' data-lifecycle="pre-release"'
     return (
         "<!doctype html>\n"
         '<html lang="en">\n'
@@ -264,7 +269,7 @@ def render_shell(
         + "\n"
         + schema_tags
         + "\n</head>\n"
-        f'<body class="{" ".join(body_classes)}" data-format="{esc(page["format"])}">\n'
+        f'<body class="{" ".join(body_classes)}" data-format="{esc(page["format"])}"{lifecycle_attr}>\n'
         '<a class="wb-skip" href="#main">Skip to content</a>\n'
         '<header class="wb-header"><div class="wb-header-inner">'
         f'<a class="wb-brand" href="/witchbrook/">Witchbrook<small>{esc(DATA["subtitle"])}</small></a>'
@@ -281,10 +286,15 @@ def render_shell(
 
 def hub_faqs() -> list[dict[str, str]]:
     names = ", ".join(c["name"] for c in REVEALED_COVENMATES)
+    cottages_text = ", ".join(COOP_COTTAGES)
     return [
         {
+            "q": "What is the latest Witchbrook development update — has the game gone gold?",
+            "a_html": f'Yes. In the December 16, 2026 official dev blog ("Multiplayer in Mossport"), Chucklefish and Robotality confirmed that Witchbrook has <strong>gone gold</strong> and passed console certification ahead of its <strong>{esc(DATA["release_date"])}</strong> release, with remaining pre-launch work focused on bug fixes and localization review. The update also detailed 4-player online co-op rules, the {len(COOP_COTTAGES)} unlockable cottages ({esc(cottages_text)}), and character profiles for Ann, Vivi, and Klaus.',
+        },
+        {
             "q": "When is the Witchbrook release date?",
-            "a_html": f"Chucklefish and Robotality announced a digital launch on <strong>{esc(DATA['release_date'])}</strong> across PC (Steam), Nintendo Switch, Nintendo Switch 2, PlayStation 5, Xbox One, and Xbox Series X|S, with physical Standard and Collector's editions planned after digital release.",
+            "a_html": f"Chucklefish and Robotality locked a simultaneous digital launch on <strong>{esc(DATA['release_date'])}</strong> across PC (Steam), Nintendo Switch, Nintendo Switch 2, PlayStation 5, Xbox One, and Xbox Series X|S, with physical Standard and Collector's editions planned after digital release.",
         },
         {
             "q": "How much does Witchbrook cost and is it on Xbox Game Pass?",
@@ -292,11 +302,11 @@ def hub_faqs() -> list[dict[str, str]]:
         },
         {
             "q": "Does Witchbrook have local couch co-op or split-screen?",
-            "a_html": 'No. Witchbrook supports 1–4 player online co-op only and does not include local same-screen split-screen. Read the <a href="/witchbrook/co-op-multiplayer/">Witchbrook Co-Op &amp; Crossplay Guide</a> for Switch 1/Switch 2 rules and requirements.',
+            "a_html": 'No. Witchbrook supports 1–4 player online co-op only and does not include local same-screen split-screen. Read the <a href="/witchbrook/co-op-multiplayer/">Witchbrook Co-Op &amp; Crossplay Guide</a> for hosting unlock timing, cottage unlocks, Switch 1/Switch 2 rules, and progression carry-over.',
         },
         {
             "q": "Is there a Witchbrook demo on Steam right now?",
-            "a_html": "No public playable demo is listed on Steam (AppID 1846700) as of December 15, 2026. All pages in this section track official pre-launch information.",
+            "a_html": "No public playable demo is listed on Steam (AppID 1846700) as of December 21, 2026. All pages in this section track official pre-launch information.",
         },
         {
             "q": "How many romanceable characters are in Witchbrook?",
@@ -324,20 +334,29 @@ def build_hub(page: dict) -> str:
         "</div>"
         for c in REVEALED_COVENMATES
     )
+    dev_rows = "".join(
+        "<tr>"
+        f"<td><strong>{esc(item['date'])}</strong></td>"
+        f"<td><strong>{esc(item['title'])}</strong></td>"
+        f"<td>{esc(item['summary'])}</td>"
+        "</tr>"
+        for item in DEV_UPDATES
+    )
+    languages_str = ", ".join(LAUNCH_LANGUAGES)
     faqs = hub_faqs()
     main_html = f"""
 <section class="wb-hero" aria-label="Witchbrook launch overview">
   <div class="wb-hero-copy">
     <p class="wb-meta-line">
-      <span class="wb-pill">Pre-Launch · Unofficial</span>
-      <span>Heartopia.Life · Updated {esc(DATA['updated'])} · Info subject to launch build</span>
+      <span class="wb-pill">Pre-Launch · Gone Gold</span>
+      <span>Heartopia.Life · Updated {esc(page['updated'])} · Pre-release information, subject to change</span>
     </p>
     <h1>{esc(page['h1'])}</h1>
-    <p class="wb-hero-lead">Witchbrook is Chucklefish and Robotality's seaside magic-school life-sim RPG set in Mossport. It has not released yet: digital launch is set for <strong>{esc(DATA['release_date'])}</strong> at <strong>{esc(DATA['price_usd'])}</strong>, with Day One Xbox Game Pass and 1–4 player online co-op.</p>
+    <p class="wb-hero-lead">Witchbrook is Chucklefish and Robotality's seaside magic-school life-sim RPG set in Mossport. The game has officially <strong>gone gold</strong> ahead of its <strong>{esc(DATA['release_date'])}</strong> digital launch at <strong>{esc(DATA['price_usd'])}</strong>, with Day One Xbox Game Pass, {LAUNCH_LANGUAGES_COUNT} launch languages, and 1–4 player online co-op.</p>
     <table class="wb-glance-table" aria-label="Witchbrook launch snapshot">
       <tbody>
-        <tr><th>Release</th><td>{esc(DATA['release_short'])} (No Steam Demo)</td></tr>
-        <tr><th>Price</th><td>{esc(DATA['price_usd'])} · Xbox Game Pass Day One</td></tr>
+        <tr><th>Status</th><td>Gone Gold (Dec 16, 2026) · No Steam Demo</td></tr>
+        <tr><th>Release</th><td>{esc(DATA['release_short'])} · {esc(DATA['price_usd'])} · Game Pass Day One</td></tr>
         <tr><th>Platforms</th><td>PC (Steam), Switch, Switch 2, PS5, Xbox</td></tr>
         <tr><th>Co-Op</th><td>1–4 Online · No Couch Split-Screen</td></tr>
       </tbody>
@@ -371,10 +390,24 @@ def build_hub(page: dict) -> str:
 <section id="latest-updates">
   <h2>Latest Pre-Launch Updates</h2>
   <ul class="wb-updates-list">
+    <li><span class="wb-update-date">2026-12-21</span><span>Incorporated the Dec 16 official <em>Multiplayer in Mossport</em> dev blog: added the <strong>Gone Gold</strong> milestone timeline, {LAUNCH_LANGUAGES_COUNT} launch languages, full <a href="/witchbrook/co-op-multiplayer/">co-op cottages &amp; character vs host-world progression rules</a>, and updated <a href="/witchbrook/characters-romance/#coop-dating">co-op Going Steady lock rules</a>.</span></li>
     <li><span class="wb-update-date">2026-12-15</span><span>Updated the <a href="/witchbrook/characters-romance/">Characters &amp; Romance Database</a> with all {REVEALED_COUNT} officially revealed covenmates (including Ann Cotton), birthdays, home addresses, and official portraits.</span></li>
-    <li><span class="wb-update-date">2026-12-15</span><span>Published the <a href="/witchbrook/co-op-multiplayer/">Co-Op &amp; Crossplay Guide</a> separating confirmed Switch 1/Switch 2 crossplay from unconfirmed cross-vendor pairings, plus Steam store multiplayer and PC spec verification.</span></li>
     <li><span class="wb-update-date">2026-12-15</span><span>Added the <a href="/witchbrook/mossport-map/">Mossport Map &amp; Travel Guide</a> featuring the official illustrated Mossport map overview and {AREA_COUNT} grouped areas covering all {MAP_MARKERS_COUNT} official map markers.</span></li>
   </ul>
+</section>
+
+<section id="development-update">
+  <h2>Witchbrook Development Update &amp; Milestone Timeline</h2>
+  <p><strong>Development status: Gone Gold.</strong> On December 16, 2026, Chucklefish and co-developer Robotality confirmed that Witchbrook passed console certification across all launch platforms, locking in the <strong>{esc(DATA['release_date'])}</strong> launch window with final pre-release work limited to bug fixes and localization checks. Read the full <a href="https://www.witchbrook.com/multiplayer-in-mossport/" rel="noopener noreferrer" target="_blank">official Multiplayer in Mossport dev blog</a> for the complete studio Q&amp;A.</p>
+  <p class="wb-scroll-hint">Swipe table horizontally to read all {len(DEV_UPDATES)} major official dev blog milestones.</p>
+  <div class="wb-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Official Milestone / Dev Blog</th><th>Key Confirmed Details</th></tr>
+      </thead>
+      <tbody>{dev_rows}</tbody>
+    </table>
+  </div>
 </section>
 
 <section id="release-platforms">
@@ -386,10 +419,12 @@ def build_hub(page: dict) -> str:
         <tr><th>Detail</th><th>Confirmed Status</th><th>Notes</th></tr>
       </thead>
       <tbody>
+        <tr><td><strong>Development Status</strong></td><td>{esc(DATA['dev_status'])}</td><td>Final pre-launch polish focused on bug fixes and localization review; no further delay expected.</td></tr>
         <tr><td><strong>Release Date</strong></td><td>{esc(DATA['release_date'])}</td><td>Simultaneous digital launch across PC and consoles.</td></tr>
         <tr><td><strong>Digital Price</strong></td><td>{esc(DATA['price_usd'])}</td><td>Physical Standard and Collector's editions follow post-launch.</td></tr>
         <tr><td><strong>Platforms</strong></td><td>PC (Steam), Switch, Switch 2, PS5, Xbox One, Xbox Series X|S</td><td>Day One on Xbox Game Pass for PC and Xbox consoles.</td></tr>
-        <tr><td><strong>Multiplayer</strong></td><td>1–4 Player Online Co-Op</td><td>No local split-screen; Switch 1/2 crossplay confirmed, full cross-vendor matrix pending. <a href="/witchbrook/co-op-multiplayer/">Full breakdown</a>.</td></tr>
+        <tr><td><strong>Launch Languages ({LAUNCH_LANGUAGES_COUNT})</strong></td><td>{esc(languages_str)}</td><td>Confirmed on Steam (AppID 1846700) and the official release announcement.</td></tr>
+        <tr><td><strong>Multiplayer</strong></td><td>1–4 Player Online Co-Op</td><td>No local split-screen; unlocks after enrollment &amp; starting your witch business; Switch 1/2 crossplay confirmed, full cross-vendor matrix pending. <a href="/witchbrook/co-op-multiplayer/">Full breakdown</a>.</td></tr>
         <tr><td><strong>PC Minimum Specs</strong></td><td>Windows 10+ 64-bit, Quad-core CPU, 8 GB RAM, DX11 GPU (4 GB VRAM), 2 GB storage</td><td>No native Mac/Linux builds planned; developers report good Proton performance on Steam Deck (Valve badge pending).</td></tr>
       </tbody>
     </table>
@@ -478,7 +513,7 @@ def build_characters(page: dict) -> str:
         },
         {
             "q": "Can two co-op players date the same character?",
-            "a_html": 'Yes. Official multiplayer previews confirm that online co-op friends track relationships independently and can even pursue the same covenmate in a shared session. See the <a href="/witchbrook/co-op-multiplayer/">Co-Op &amp; Crossplay Guide</a>.',
+            "a_html": 'Two players can both ask the same covenmate out on dates, but once one player starts Going Steady with that character, that covenmate locks off from every other player in that host world. You cannot Go Steady with another player friend, though you can share a cottage. See the <a href="/witchbrook/co-op-multiplayer/#yew-lane">Co-Op Progression &amp; Dating Rules</a>.',
         },
     ]
     main_html = f"""
@@ -487,8 +522,8 @@ def build_characters(page: dict) -> str:
   <span>Characters &amp; Romance</span>
 </nav>
 <p class="wb-meta-line">
-  <span class="wb-pill">Pre-Launch Info</span>
-  <span>Heartopia.Life · Updated {esc(DATA['updated'])} · Data: {esc(DATA['data_version'])}</span>
+  <span class="wb-pill">Pre-Release Info</span>
+  <span>Heartopia.Life · Updated {esc(page['updated'])} · Pre-release information, subject to change · Data: {esc(DATA['data_version'])}</span>
 </p>
 <h1>{esc(page['h1'])}</h1>
 <div class="wb-answer-box">
@@ -566,11 +601,11 @@ def build_characters(page: dict) -> str:
 
 <section id="date-cards">
   <h2>Post Office Cards, Planning Dates &amp; Going Steady</h2>
-  <p>Witchbrook uses a dedicated <strong>stationery card system</strong> to manage relationship milestones:</p>
+  <p>Witchbrook uses a dedicated <strong>stationery card system</strong> sold at Mossport's post office—with both classic stationery and rotating seasonal designs—to manage relationship milestones:</p>
   <ol>
-    <li><strong>Send cards for milestones:</strong> Send specialized cards to invite classmates on dates, confess romantic feelings, confirm "going steady" status, or break up cleanly if you change direction.</li>
-    <li><strong>Customize your dates:</strong> Pick venues around Mossport—from seaside strolls to cozy cafés—producing tailored date outcomes that can go smoothly or turn awkward.</li>
-    <li><strong>Combine gifts with shared time:</strong> Daily conversation, gifts, and seasonal events raise bond progress alongside formal date cards.</li>
+    <li><strong>Send cards for milestones:</strong> Send specialized cards to invite classmates on dates, confirm "Going Steady" status (which unlocks relationship privileges like sleepovers), or break up cleanly if you change direction.</li>
+    <li><strong>Plan two-activity dates with 200+ chatter spots:</strong> Choose two activities around Mossport for each date and pay attention to over 200 world "date chatter" moments along the way to gauge whether your partner is enjoying the outing—dates can end warmly or awkwardly at drop-off.</li>
+    <li><strong>Combine gifts with shared time:</strong> Daily conversation, gifts, and seasonal events build bond points; each covenmate has distinct relationship thresholds before opening up.</li>
   </ol>
 </section>
 
@@ -578,7 +613,12 @@ def build_characters(page: dict) -> str:
 
 <section id="coop-dating">
   <h2>Romance in 4-Player Online Co-Op</h2>
-  <p>In <a href="/witchbrook/co-op-multiplayer/">Witchbrook online co-op</a>, relationship progression stays personal rather than locked to the session host. Friends can court separate covenmates or pursue the same romance option inside a shared Mossport world.</p>
+  <p>In <a href="/witchbrook/co-op-multiplayer/">Witchbrook online co-op</a>, relationship stats stay tied to your individual character across worlds, but <strong>Going Steady is exclusive per host world</strong>:</p>
+  <ul>
+    <li><strong>Same-covenmate rivalry:</strong> Multiple players can date the same covenmate at the same time, but the moment one player enters <strong>Going Steady</strong> with that covenmate, they lock off from all other players in that host world.</li>
+    <li><strong>Player-to-player romance:</strong> You can only Go Steady with an NPC covenmate—not with another multiplayer friend—though players can live in the same cottage and even share a bed.</li>
+    <li><strong>Visiting as a Guest:</strong> Your relationship points carry over into a friend's world, while your Going Steady status only applies in the host world where you first entered it. If your preferred covenmate is still single in the Host's world and your points are high enough, you can ask them to Go Steady there right away.</li>
+  </ul>
 </section>
 
 {render_faq_block(faqs, 'Characters & Romance FAQ')}
@@ -596,10 +636,19 @@ def build_characters(page: dict) -> str:
 
 
 def build_coop(page: dict) -> str:
+    cottages_str = ", ".join(COOP_COTTAGES)
     faqs = [
         {
             "q": "Does Witchbrook have local couch co-op or split-screen on Switch or PC?",
             "a_html": "No. Witchbrook supports 1–4 player online co-op only and does not include local same-screen split-screen or couch co-op on any platform.",
+        },
+        {
+            "q": "When does multiplayer unlock and do co-op players each get a cottage?",
+            "a_html": f"Online co-op unlocks within a couple of in-game days once you enroll at Witchbrook College and start your witch business. Each extra player permanently unlocks a dedicated cottage in the Host's lands ({esc(cottages_str)}), and solo players can also construct them by buying a building permit at the College shop.",
+        },
+        {
+            "q": "Can I keep playing my character if the co-op Host is offline?",
+            "a_html": "You cannot enter a Host's world while they are offline, but your character is stored independently and can continue in solo mode—returning to your last solo date and season while keeping all college progress, Knowledge Collection, relationship points, inventory, and money earned in co-op.",
         },
         {
             "q": "Can Nintendo Switch 1 and Nintendo Switch 2 players play Witchbrook together?",
@@ -616,12 +665,12 @@ def build_coop(page: dict) -> str:
   <span>Co-Op &amp; Crossplay</span>
 </nav>
 <p class="wb-meta-line">
-  <span class="wb-pill">Pre-Launch Info</span>
-  <span>Heartopia.Life · Updated {esc(DATA['updated'])} · Subject to Jan 28, 2027 launch build</span>
+  <span class="wb-pill">Pre-Release Info · Gone Gold</span>
+  <span>Heartopia.Life · Updated {esc(page['updated'])} · Pre-release information, subject to change for Jan 28, 2027 launch</span>
 </p>
 <h1>{esc(page['h1'])}</h1>
 <div class="wb-answer-box">
-  <p><strong>Witchbrook supports 1–4 player online co-op on every launch platform, with NO local couch co-op or split-screen.</strong> Day One crossplay between <strong>Nintendo Switch and Nintendo Switch 2</strong> is confirmed, while full cross-vendor crossplay pairings (PC/PS5/Xbox/Switch) have not yet been itemized in an official launch FAQ.</p>
+  <p><strong>Witchbrook supports 1–4 player online co-op on every launch platform, with NO local couch co-op or split-screen.</strong> Online co-op unlocks within a few in-game days after enrolling at Witchbrook College and opening your witch business. Day One crossplay between <strong>Nintendo Switch and Nintendo Switch 2</strong> is confirmed, while full cross-vendor crossplay pairings (PC/PS5/Xbox/Switch) have not yet been itemized in an official launch FAQ.</p>
 </div>
 
 <p class="wb-scroll-hint">Swipe table horizontally to check subscription and crossplay status per platform.</p>
@@ -643,8 +692,10 @@ def build_coop(page: dict) -> str:
 
 <nav class="toc" aria-label="On this page">
   <a href="#couch-coop">Couch Co-Op &amp; Store Features</a>
+  <a href="#how-to-start">How to Unlock &amp; Join</a>
   <a href="#switch-crossplay">Switch 1 &amp; Switch 2 Setup</a>
-  <a href="#yew-lane">Shared vs Individual Rules</a>
+  <a href="#yew-lane">Cottages, Progression &amp; Dating</a>
+  <a href="#offline-saves">Offline Play &amp; Save Slots</a>
   <a href="#pc-specs">PC &amp; Steam Deck Specs</a>
   <a href="#faq">FAQ</a>
 </nav>
@@ -665,9 +716,19 @@ def build_coop(page: dict) -> str:
   </figure>
 </section>
 
+<section id="how-to-start">
+  <h2>How to Unlock and Start Online Co-Op</h2>
+  <p>Multiplayer unlocks quickly—typically within a couple of in-game days—once two story milestones are complete:</p>
+  <ol>
+    <li><strong>Complete early setup:</strong> Officially enroll at Witchbrook College and open your witch business.</li>
+    <li><strong>Host or open your lobby:</strong> As Host, send direct invites to up to 3 friends, or switch off <strong>invite only</strong> so Guest players can join straight from your Steam Friend List.</li>
+    <li><strong>Bring an existing character:</strong> Guests join using their own character save, carrying personal academic progress, Knowledge Collection, relationship stats, inventory, and money into the Host's world.</li>
+  </ol>
+</section>
+
 <section id="switch-crossplay">
   <h2>Nintendo Switch &amp; Switch 2 Co-Op Checklist</h2>
-  <p>Nintendo Switch and Nintendo Switch 2 players can join the same online Mossport session from Day One. Exact invite menus are not yet shown pre-launch, but the required hardware and subscriptions are clear:</p>
+  <p>Nintendo Switch and Nintendo Switch 2 players can join the same online Mossport session from Day One. Exact console invite menus are not yet shown pre-launch, but the required hardware and subscriptions are clear:</p>
   <ol>
     <li><strong>Separate consoles:</strong> Two Switch 1 units, two Switch 2 units, or one of each.</li>
     <li><strong>Individual game copies:</strong> Each console requires its own {esc(DATA['price_usd'])} digital copy (or post-launch physical copy).</li>
@@ -678,19 +739,23 @@ def build_coop(page: dict) -> str:
 <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
 
 <section id="yew-lane">
-  <h2>What Co-Op Players Share vs Keep Separate</h2>
-  <p>Going online expands the neighborhood around <strong>Shadbrook Cottage along Yew Lane</strong> so visiting friends receive their own cottages and gardens while sharing Mossport.</p>
+  <h2>Cottages, Character vs Host-World Progression &amp; Co-Op Rules</h2>
+  <p>Each extra friend who joins permanently unlocks one of {len(COOP_COTTAGES)} named cottages on the player lands alongside Shadbrook Cottage along Yew Lane: the <strong>Sunroom</strong>, <strong>Overlook</strong>, and <strong>Waterwheel</strong> cottages. Guests can claim separate cottages or bunk together in one, and unlocked cottages stay in the Host's world even when playing solo later. Solo players can also build them by purchasing a <strong>building permit from the College shop</strong>. Both Host and Guests can redecorate cottages live in co-op using the <strong>telekinesis spell</strong> to move furniture.</p>
+  <p class="wb-scroll-hint">Swipe table horizontally to compare what follows your character vs what stays in the Host's world.</p>
   <div class="wb-table-wrap">
     <table>
       <thead>
-        <tr><th>System</th><th>Shared or Individual?</th><th>Confirmed Pre-Launch Behavior</th></tr>
+        <tr><th>System</th><th>Tied To</th><th>Confirmed Co-Op Behavior</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Town &amp; Events</strong></td><td>Shared</td><td>Explore <a href="/witchbrook/mossport-map/">Mossport</a>, attend seasonal festivals, and race brooms together.</td></tr>
-        <tr><td><strong>Housing (Yew Lane)</strong></td><td>Individual cottages in a shared lane</td><td>Land along Yew Lane expands to provide extra customizable cottages and gardens for co-op companions.</td></tr>
-        <tr><td><strong>Witch Business</strong></td><td>Shared collaboration</td><td>Team up on magical deliveries and errands together.</td></tr>
-        <tr><td><strong>Classes &amp; Study Bonuses</strong></td><td>Individual progress + co-op bonus</td><td>Attend classes together and trigger the "Study with a friend" bonus shown in the Study Session notebook.</td></tr>
-        <tr><td><strong>Romance &amp; Covenmates</strong></td><td>Individual (can overlap)</td><td>Friends can pursue separate <a href="/witchbrook/characters-romance/">covenmates</a> or pursue the same romance option independently.</td></tr>
+        <tr><td><strong>Cottages ({esc(cottages_str)})</strong></td><td>Host World</td><td>Permanently unlocked on the Host's land when friends join; Guests can live separately or bunk together, and anyone can redecorate using telekinesis. Solo players unlock them via a College shop building permit.</td></tr>
+        <tr><td><strong>College, Exams &amp; Graduation</strong></td><td>Your Character</td><td>Every player must attend classes, pass exams, and graduate individually; progress carries over when visiting another world.</td></tr>
+        <tr><td><strong>Knowledge &amp; Study Bonuses</strong></td><td>Your Character (Co-Op Share)</td><td>Foraging, crafting new magical items, or banishing demons shares Knowledge with all players on-screen at the time, plus a dedicated bonus for studying together.</td></tr>
+        <tr><td><strong>Witch Business &amp; Earnings</strong></td><td>Host World</td><td>Business name, requests, crafting, deliveries, and rank belong to the Host's world; payouts go to a shared dropbox that players can split equally (or take outright).</td></tr>
+        <tr><td><strong>Inventory, Money &amp; Relationship Points</strong></td><td>Your Character</td><td>Held inventory, earned money, and NPC relationship stats travel with your character between solo and Guest sessions.</td></tr>
+        <tr><td><strong>In-Game Date &amp; Season</strong></td><td>Host World</td><td>Time follows whichever world you are currently inside; returning to your solo file loads your last solo date while keeping character progress earned in co-op.</td></tr>
+        <tr><td><strong>Festivals &amp; Event Tokens</strong></td><td>Shared Goal / Personal Spend</td><td>Team mini-games such as Halloween trick-or-treating pool tokens toward team goals, but event shop items can only be bought with tokens you personally accrued.</td></tr>
+        <tr><td><strong>Romance &amp; Going Steady</strong></td><td>Host World Lock</td><td>Friends can pursue the same <a href="/witchbrook/characters-romance/#coop-dating">covenmate</a>, but once one player starts <strong>Going Steady</strong>, that covenmate locks off from everyone else in that host world. Going Steady applies only in the world where it began, and players cannot Go Steady with each other (though they can share a cottage or bed).</td></tr>
       </tbody>
     </table>
   </div>
@@ -698,6 +763,15 @@ def build_coop(page: dict) -> str:
     <img src="/assets/witchbrook/study-session-ui.webp" width="1280" height="720" alt="Witchbrook Study Session UI showing New Knowledge, Merits Earned, and the Study with a friend bonus slot" loading="lazy">
     <figcaption>In-game Study Session notebook displaying the dedicated bonus slot for studying with a friend.</figcaption>
   </figure>
+</section>
+
+<section id="offline-saves">
+  <h2>Offline Play &amp; Multiple Character Save Slots</h2>
+  <p>If your co-op Host is offline, you cannot load into their world without them. However, Witchbrook supports <strong>multiple character save slots</strong>, and your Guest character always remains playable in single player:</p>
+  <ul>
+    <li><strong>Continue solo anytime:</strong> Loading your Guest character into single player resumes your own solo calendar date and season without losing the academic progress, Knowledge Collection, relationship stats, inventory, or money you earned in your friend's world.</li>
+    <li><strong>Separate solo vs co-op characters:</strong> Because time, cottages, and business rank stay tied to each Host's world, keeping one character slot for solo play and a second character slot for your regular co-op group prevents mismatched pacing.</li>
+  </ul>
 </section>
 
 <section id="pc-specs">
@@ -752,8 +826,8 @@ def build_map(page: dict) -> str:
   <span>Mossport Map</span>
 </nav>
 <p class="wb-meta-line">
-  <span class="wb-pill">Pre-Launch Info</span>
-  <span>Heartopia.Life · Updated {esc(DATA['updated'])} · {AREA_COUNT} grouped areas / {MAP_MARKERS_COUNT} official markers</span>
+  <span class="wb-pill">Pre-Release Info</span>
+  <span>Updated {esc(page['updated'])} · Subject to change · {AREA_COUNT} areas / {MAP_MARKERS_COUNT} markers</span>
 </p>
 <h1>{esc(page['h1'])}</h1>
 <div class="wb-answer-box">
@@ -846,7 +920,7 @@ def build_about(page: dict) -> str:
     main_html = f"""
 <p class="wb-meta-line">
   <span class="wb-pill wb-pill-emerald">Unofficial Fan Section</span>
-  <span>Heartopia.Life · Updated {esc(DATA['updated'])} · <a href="/witchbrook/">Back to Witchbrook Hub</a></span>
+  <span>Heartopia.Life · Updated {esc(page['updated'])} · <a href="/witchbrook/">Back to Witchbrook Hub</a></span>
 </p>
 <h1>{esc(page['h1'])}</h1>
 <div class="wb-answer-box">
@@ -884,7 +958,7 @@ def build_contact(page: dict) -> str:
     main_html = f"""
 <p class="wb-meta-line">
   <span class="wb-pill wb-pill-emerald">Editorial Contact</span>
-  <span>Heartopia.Life · Updated {esc(DATA['updated'])} · <a href="/witchbrook/">Back to Witchbrook Hub</a></span>
+  <span>Heartopia.Life · Updated {esc(page['updated'])} · <a href="/witchbrook/">Back to Witchbrook Hub</a></span>
 </p>
 <h1>{esc(page['h1'])}</h1>
 <div class="wb-answer-box">
@@ -921,8 +995,9 @@ def update_root_more_games() -> None:
         '<!-- END WITCHBROOK CARD -->'
     )
     path = ROOT / "index.html"
-    raw = path.read_text(encoding="utf-8")
-    nl = "\r\n" if "\r\n" in raw else "\n"
+    raw_bytes = path.read_bytes()
+    nl = "\r\n" if b"\r\n" in raw_bytes else "\n"
+    raw = raw_bytes.decode("utf-8")
     text = raw.replace("\r\n", "\n")
     card_re = re.compile(r"<!-- WITCHBROOK CARD -->.*?<!-- END WITCHBROOK CARD -->", flags=re.S)
     if card_re.search(text):
@@ -940,8 +1015,9 @@ def update_root_more_games() -> None:
 
 def update_sitemap() -> None:
     path = ROOT / "sitemap.xml"
-    raw = path.read_text(encoding="utf-8")
-    nl = "\r\n" if "\r\n" in raw else "\n"
+    raw_bytes = path.read_bytes()
+    nl = "\r\n" if b"\r\n" in raw_bytes else "\n"
+    raw = raw_bytes.decode("utf-8")
     text = raw.replace("\r\n", "\n")
     for p in DATA["pages"]:
         url = SITE + route_for(p["slug"])
@@ -974,7 +1050,7 @@ def main() -> None:
     }
     for page in DATA["pages"]:
         slug = page["slug"]
-        out_html = builders[slug](page)
+        out_html = "\n".join(line.rstrip() for line in builders[slug](page).splitlines()) + "\n"
         target = ROOT / "witchbrook" / (f"{slug}/index.html" if slug else "index.html")
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(out_html, encoding="utf-8", newline="\n")

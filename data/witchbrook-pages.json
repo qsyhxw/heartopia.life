@@ -3,13 +3,68 @@
   "name": "Witchbrook",
   "subtitle": "MAGIC COLLEGE & MOSSPORT GUIDES",
   "hub_url": "/witchbrook/",
-  "updated": "2026-12-15",
-  "data_version": "Official witchbrook.com & Steam AppID 1846700 snapshot (2026-12-15)",
+  "updated": "2026-12-21",
+  "data_version": "Official witchbrook.com & Steam AppID 1846700 snapshot (2026-12-21, Gone Gold & Multiplayer Dev Blog)",
+  "dev_status": "Gone Gold (Dec 16, 2026 · Console certification passed)",
   "release_date": "January 28, 2027",
   "release_short": "Jan 28, 2027",
   "price_usd": "$24.99 USD",
   "contact_email": "contact@heartopia.life",
   "official_map_markers_count": 15,
+  "launch_languages": [
+    "English",
+    "French",
+    "German",
+    "Spanish (Spain)",
+    "Brazilian Portuguese",
+    "Japanese",
+    "Korean",
+    "Russian",
+    "Simplified Chinese",
+    "Traditional Chinese"
+  ],
+  "coop_cottages": [
+    "Sunroom",
+    "Overlook",
+    "Waterwheel"
+  ],
+  "dev_updates": [
+    {
+      "date": "2026-12-16",
+      "title": "Dev Blog: Multiplayer in Mossport (Gone Gold)",
+      "summary": "Confirmed Witchbrook has gone gold across all launch platforms with console certification complete; detailed 1–4 player online co-op unlock timing, 3 extra cottages (Sunroom, Overlook, Waterwheel) plus solo building permits, telekinesis co-op decorating, character vs host-world progression, Going Steady lock rules, and profiles for Ann, Vivi, and Klaus."
+    },
+    {
+      "date": "2026-10-28",
+      "title": "Release Date Announcement & PS5 Day One",
+      "summary": "Locked January 28, 2027 digital launch at $24.99 USD, added PlayStation 5 for Day One release alongside PC (Steam), Switch, Switch 2, and Xbox (Game Pass Day One), confirmed 10 launch languages, and announced post-launch physical Standard and Collector's editions."
+    },
+    {
+      "date": "2026-09-10",
+      "title": "Dev Blog: Dating on Campus",
+      "summary": "Confirmed 11 romanceable covenmate slots, post-office stationery cards (date, going steady, breakup), two-activity date planning with 200+ world date-chatter spots, and introduced Leif Blomgren and Evadne Gladwin."
+    },
+    {
+      "date": "2026-08-12",
+      "title": "Dev Blog: Building a Home",
+      "summary": "Showcased Shadbrook Cottage interior/garden customization, 600+ color-swap furniture items at Harbour Home, and added Korean and Russian localization."
+    },
+    {
+      "date": "2026-06-18",
+      "title": "Dev Blog: Life at Witchbrook",
+      "summary": "Detailed the seasonal academic year, college enrollment, semester exams, spellcasting progression, and running a witch delivery business."
+    },
+    {
+      "date": "2025-11-26",
+      "title": "Dev Blog: Express Yourself! & Winter Preview",
+      "summary": "Revealed layered character customization and seasonal weather life in Mossport (followed by the Dec 15, 2025 Winter comes to Mossport update)."
+    },
+    {
+      "date": "2025-10-15",
+      "title": "Development Update & World Map Reveal",
+      "summary": "Shifted launch out of Winter 2025 to expand world detail, platforms, and languages, and unveiled the interactive Map of Mossport."
+    }
+  ],
   "official_links": [
     { "label": "Official Witchbrook Site", "url": "https://www.witchbrook.com/" },
     { "label": "Steam Store Page", "url": "https://store.steampowered.com/app/1846700/Witchbrook/" },
@@ -32,7 +87,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-15",
+      "updated": "2026-12-21",
       "og_image": "/assets/witchbrook/college-bridge.webp"
     },
     {
@@ -45,7 +100,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-15",
+      "updated": "2026-12-21",
       "og_image": "/assets/witchbrook/calico-romance.webp",
       "related": ["co-op-multiplayer", "mossport-map", ""]
     },
@@ -59,7 +114,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-15",
+      "updated": "2026-12-21",
       "og_image": "/assets/witchbrook/coop-festival.webp",
       "related": ["characters-romance", "mossport-map", ""]
     },
@@ -227,7 +282,7 @@
       "season_order": 225,
       "home": "1 Shadhollow Forest",
       "portrait": "/assets/witchbrook/portraits/vivi.webp",
-      "details": "Determined, curious woodland explorer living inside Shadhollow Forest who investigates every natural marvel."
+      "details": "Curious woodland newcomer from the big city living in a rustic cottage inside Shadhollow Forest, filling field notes and helping a magical salamander she found in the woods."
     },
     {
       "slug": "klaus",
@@ -237,7 +292,7 @@
       "season_order": 413,
       "home": "4 Adelard Cross",
       "portrait": "/assets/witchbrook/portraits/klaus.webp",
-      "details": "Bookish, quiet student with a vivid imagination and an adventurous streak beneath his reserved exterior."
+      "details": "Shy, bookish student often helping behind the library desk who channels his vivid imagination into developing his own tabletop role-playing game campaigns."
     },
     {
       "slug": "ann",
