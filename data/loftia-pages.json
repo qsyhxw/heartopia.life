@@ -12,35 +12,63 @@
   "version": "Frosted Skies Update",
   "contact_email": "contact@heartopia.life",
   "nav": [
-    { "slug": "", "label": "All guides", "href": "/loftia/" },
-    { "slug": "map", "label": "Map", "href": "/loftia/map/" },
-    { "slug": "fishing", "label": "Fish", "href": "/loftia/fishing/" },
-    { "slug": "materials", "label": "Materials", "href": "/loftia/materials/" },
-    { "slug": "money-making", "label": "Dew & Food", "href": "/loftia/money-making/" },
-    { "slug": "tools-upgrades", "label": "Tools", "href": "/loftia/tools-upgrades/" },
-    { "slug": "pets", "label": "Pets", "href": "/loftia/pets/" }
-  ],
-  "latest_updates": [
     {
-      "slug": "referral-codes",
-      "title": "Referral Codes, Pre-Reg & Gift Code Status",
-      "date": "2026-12-21",
-      "note": "Live loftia.gg/register check, saved pre-reg/demo rewards & active free drops",
-      "icon": "scrambled-coordinates"
+      "slug": "",
+      "label": "All guides",
+      "href": "/loftia/"
     },
     {
       "slug": "map",
-      "title": "World Map, 16 Zones & Holiday Chests",
-      "date": "2026-12-18",
-      "note": "Searchable district guide, Airtram/Balloon routes & Research Stations",
-      "icon": "propeller"
+      "label": "Map",
+      "href": "/loftia/map/"
     },
     {
-      "slug": "ja",
-      "title": "ロフティア日本語攻略・¥3,080セール",
-      "date": "2026-12-18",
-      "note": "Steam価格・日本語対応・Switch予定・金策・秘密の湖早見表",
-      "icon": "european-mudminnow"
+      "slug": "fishing",
+      "label": "Fish",
+      "href": "/loftia/fishing/"
+    },
+    {
+      "slug": "materials",
+      "label": "Materials",
+      "href": "/loftia/materials/"
+    },
+    {
+      "slug": "money-making",
+      "label": "Dew & Food",
+      "href": "/loftia/money-making/"
+    },
+    {
+      "slug": "tools-upgrades",
+      "label": "Tools",
+      "href": "/loftia/tools-upgrades/"
+    },
+    {
+      "slug": "pets",
+      "label": "Pets",
+      "href": "/loftia/pets/"
+    }
+  ],
+  "latest_updates": [
+    {
+      "slug": "secret-loftian",
+      "title": "The Secret Loftian: All 11 Answers & Bubble Wand",
+      "date": "2026-12-21",
+      "note": "Exact Pebble-to-Kun gift order, clues & fast Gridfall routing",
+      "icon": "locator"
+    },
+    {
+      "slug": "datapads",
+      "title": "All 30 Datapad Locations (City, Gardens & Gridfall)",
+      "date": "2026-12-21",
+      "note": "Searchable 30-entry lore database with Hammer Lv.2 & Rail Boots gates",
+      "icon": "memory-tiles"
+    },
+    {
+      "slug": "frosted-skies",
+      "title": "Frosted Skies Guide & Estella's {{ESTELLA_COUNT}}-Item Holiday Shop",
+      "date": "2026-12-21",
+      "note": "{{ESTELLA_TOTAL_DEW}} price table, Holiday Chests (3 Purple Keys), Snowballs & Penguin",
+      "icon": "estella-fireplace"
     }
   ],
   "hub_groups": [
@@ -79,6 +107,12 @@
           "title": "Growing Pineapple",
           "summary": "Hazel’s Seed Shop unlock, 120-min Garden Bed math, and 4 pineapple dishes.",
           "icon": "pineapple"
+        },
+        {
+          "slug": "frosted-skies",
+          "title": "Frosted Skies & Estella Shop",
+          "summary": "All {{ESTELLA_COUNT}} winter decor items ({{ESTELLA_TOTAL_DEW}}), Holiday Chests, Snowballs & 200-Sol Penguin.",
+          "icon": "estella-fireplace"
         }
       ]
     },
@@ -97,6 +131,12 @@
           "icon": "propeller"
         },
         {
+          "slug": "datapads",
+          "title": "All 30 Datapads",
+          "summary": "Searchable 30-entry database for Loftia City (10), Hanging Gardens (10) & Gridfall (10).",
+          "icon": "memory-tiles"
+        },
+        {
           "slug": "tools-upgrades",
           "title": "Tools & Stations Path",
           "summary": "Unlock recipes for Hammer Lv.2-3, Pruners Lv.2, Bounce Shoes, Propeller, and Locator.",
@@ -112,6 +152,12 @@
           "slug": "quests",
           "title": "Stuck Quest Walkthroughs",
           "summary": "Fixes for Striker/Lighter, Crumbs, Kindwood Tree project, and Frosted Skies quests.",
+          "icon": "locator"
+        },
+        {
+          "slug": "secret-loftian",
+          "title": "The Secret Loftian",
+          "summary": "All 11 gift clues in order (Pebble to Kun), fast Gridfall routing & Bubble Wand.",
           "icon": "locator"
         },
         {
@@ -185,11 +231,25 @@
     "columns": [
       {
         "title": "Databases & Daily Life",
-        "slugs": ["fishing", "materials", "money-making", "pets", "pineapple"]
+        "slugs": [
+          "fishing",
+          "materials",
+          "money-making",
+          "pets",
+          "pineapple"
+        ]
       },
       {
         "title": "Tools, Quests & Start",
-        "slugs": ["map", "beginner-guide", "tools-upgrades", "rail-boots", "quests", "platforms", "referral-codes"]
+        "slugs": [
+          "map",
+          "beginner-guide",
+          "tools-upgrades",
+          "rail-boots",
+          "quests",
+          "platforms",
+          "referral-codes"
+        ]
       }
     ],
     "official_links": [
@@ -203,11 +263,26 @@
       }
     ],
     "info_links": [
-      { "label": "日本語", "href": "/loftia/ja/" },
-      { "label": "About", "href": "/loftia/about/" },
-      { "label": "Contact", "href": "/loftia/contact/" },
-      { "label": "Privacy", "href": "/privacy/#loftia" },
-      { "label": "More games", "href": "/#more-games" }
+      {
+        "label": "日本語",
+        "href": "/loftia/ja/"
+      },
+      {
+        "label": "About",
+        "href": "/loftia/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/loftia/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/#loftia"
+      },
+      {
+        "label": "More games",
+        "href": "/#more-games"
+      }
     ]
   },
   "pages": [
@@ -222,7 +297,7 @@
       "card": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18"
+      "updated": "2026-12-21"
     },
     {
       "slug": "fishing",
@@ -236,7 +311,12 @@
       "footer": true,
       "plain": false,
       "updated": "2026-12-18",
-      "related": ["map", "materials", "secret-lake", "money-making"]
+      "related": [
+        "map",
+        "materials",
+        "secret-lake",
+        "money-making"
+      ]
     },
     {
       "slug": "map",
@@ -249,8 +329,13 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
-      "related": ["fishing", "materials", "secret-lake", "quests"]
+      "updated": "2026-12-21",
+      "related": [
+        "datapads",
+        "frosted-skies",
+        "fishing",
+        "secret-lake"
+      ]
     },
     {
       "slug": "materials",
@@ -264,7 +349,12 @@
       "footer": true,
       "plain": false,
       "updated": "2026-12-16",
-      "related": ["tools-upgrades", "rail-boots", "fishing", "quests"]
+      "related": [
+        "tools-upgrades",
+        "rail-boots",
+        "fishing",
+        "quests"
+      ]
     },
     {
       "slug": "money-making",
@@ -278,7 +368,12 @@
       "footer": true,
       "plain": false,
       "updated": "2026-12-18",
-      "related": ["pineapple", "beginner-guide", "fishing", "materials"]
+      "related": [
+        "pineapple",
+        "beginner-guide",
+        "fishing",
+        "materials"
+      ]
     },
     {
       "slug": "tools-upgrades",
@@ -292,7 +387,12 @@
       "footer": true,
       "plain": false,
       "updated": "2026-12-16",
-      "related": ["materials", "rail-boots", "fishing", "secret-lake"]
+      "related": [
+        "materials",
+        "rail-boots",
+        "fishing",
+        "secret-lake"
+      ]
     },
     {
       "slug": "pets",
@@ -306,7 +406,12 @@
       "footer": true,
       "plain": false,
       "updated": "2026-12-18",
-      "related": ["beginner-guide", "materials", "platforms", "quests"]
+      "related": [
+        "beginner-guide",
+        "materials",
+        "platforms",
+        "quests"
+      ]
     },
     {
       "slug": "rail-boots",
@@ -320,7 +425,12 @@
       "footer": true,
       "plain": false,
       "updated": "2026-12-16",
-      "related": ["materials", "tools-upgrades", "quests", "secret-lake"]
+      "related": [
+        "materials",
+        "tools-upgrades",
+        "quests",
+        "secret-lake"
+      ]
     },
     {
       "slug": "quests",
@@ -333,8 +443,13 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
-      "related": ["rail-boots", "beginner-guide", "tools-upgrades", "materials"]
+      "updated": "2026-12-21",
+      "related": [
+        "secret-loftian",
+        "frosted-skies",
+        "rail-boots",
+        "beginner-guide"
+      ]
     },
     {
       "slug": "secret-lake",
@@ -348,7 +463,12 @@
       "footer": false,
       "plain": false,
       "updated": "2026-12-16",
-      "related": ["fishing", "tools-upgrades", "materials", "rail-boots"]
+      "related": [
+        "fishing",
+        "tools-upgrades",
+        "materials",
+        "rail-boots"
+      ]
     },
     {
       "slug": "scrambled-coordinates",
@@ -362,7 +482,12 @@
       "footer": true,
       "plain": false,
       "updated": "2026-12-18",
-      "related": ["beginner-guide", "quests", "materials", "rail-boots"]
+      "related": [
+        "beginner-guide",
+        "quests",
+        "materials",
+        "rail-boots"
+      ]
     },
     {
       "slug": "pineapple",
@@ -376,7 +501,12 @@
       "footer": true,
       "plain": false,
       "updated": "2026-12-16",
-      "related": ["money-making", "beginner-guide", "materials", "pets"]
+      "related": [
+        "money-making",
+        "beginner-guide",
+        "materials",
+        "pets"
+      ]
     },
     {
       "slug": "beginner-guide",
@@ -390,7 +520,12 @@
       "footer": true,
       "plain": false,
       "updated": "2026-12-18",
-      "related": ["tools-upgrades", "money-making", "fishing", "quests"]
+      "related": [
+        "tools-upgrades",
+        "money-making",
+        "fishing",
+        "quests"
+      ]
     },
     {
       "slug": "platforms",
@@ -403,8 +538,13 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
-      "related": ["buying-checklist", "steam-deck", "vs-heartopia-palia", "beginner-guide"]
+      "updated": "2026-12-21",
+      "related": [
+        "buying-checklist",
+        "steam-deck",
+        "vs-heartopia-palia",
+        "beginner-guide"
+      ]
     },
     {
       "slug": "buying-checklist",
@@ -418,7 +558,12 @@
       "footer": false,
       "plain": false,
       "updated": "2026-12-18",
-      "related": ["platforms", "vs-heartopia-palia", "beginner-guide", "steam-deck"]
+      "related": [
+        "platforms",
+        "vs-heartopia-palia",
+        "beginner-guide",
+        "steam-deck"
+      ]
     },
     {
       "slug": "steam-deck",
@@ -432,7 +577,12 @@
       "footer": false,
       "plain": false,
       "updated": "2026-12-18",
-      "related": ["platforms", "buying-checklist", "beginner-guide", "scrambled-coordinates"]
+      "related": [
+        "platforms",
+        "buying-checklist",
+        "beginner-guide",
+        "scrambled-coordinates"
+      ]
     },
     {
       "slug": "vs-heartopia-palia",
@@ -446,7 +596,12 @@
       "footer": false,
       "plain": false,
       "updated": "2026-12-18",
-      "related": ["buying-checklist", "platforms", "beginner-guide", "money-making"]
+      "related": [
+        "buying-checklist",
+        "platforms",
+        "beginner-guide",
+        "money-making"
+      ]
     },
     {
       "slug": "ja",
@@ -460,7 +615,12 @@
       "footer": true,
       "plain": false,
       "updated": "2026-12-18",
-      "related": ["map", "fishing", "money-making", "platforms"]
+      "related": [
+        "map",
+        "fishing",
+        "money-making",
+        "platforms"
+      ]
     },
     {
       "slug": "referral-codes",
@@ -474,7 +634,69 @@
       "footer": true,
       "plain": false,
       "updated": "2026-12-21",
-      "related": ["platforms", "buying-checklist", "beginner-guide", "map"]
+      "related": [
+        "platforms",
+        "buying-checklist",
+        "beginner-guide",
+        "map"
+      ]
+    },
+    {
+      "slug": "secret-loftian",
+      "title": "The Secret Loftian Quest in Loftia: All 11 Answers",
+      "shortTitle": "The Secret Loftian",
+      "section": "Explore",
+      "format": "location",
+      "icon": "locator",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-21",
+      "related": [
+        "frosted-skies",
+        "quests",
+        "map",
+        "datapads"
+      ]
+    },
+    {
+      "slug": "datapads",
+      "title": "All 30 Loftia Datapad Locations: City, Gardens & Gridfall",
+      "shortTitle": "All 30 Datapads",
+      "section": "Explore",
+      "format": "database",
+      "icon": "memory-tiles",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-21",
+      "related": [
+        "map",
+        "tools-upgrades",
+        "rail-boots",
+        "secret-lake"
+      ]
+    },
+    {
+      "slug": "frosted-skies",
+      "title": "Loftia Frosted Skies Guide: Estella Shop, Chests & Snow",
+      "shortTitle": "Frosted Skies Update",
+      "section": "Databases",
+      "format": "database",
+      "icon": "estella-fireplace",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-21",
+      "related": [
+        "secret-loftian",
+        "pets",
+        "map",
+        "money-making"
+      ]
     },
     {
       "slug": "about",

@@ -204,8 +204,69 @@ function renderReferralRewardsTable() {
   return `<div class="table-wrap"><table><thead><tr><th>Reward Item</th><th>Campaign Window</th><th>Source Level</th><th>Original Requirement</th><th>Dec 2026 Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+function renderDatapadsTable() {
+  const dps = catalog.datapads || [];
+  const cityCount = dps.filter(d => d.cat === 'city').length;
+  const gardensCount = dps.filter(d => d.cat === 'gardens').length;
+  const gridfallCount = dps.filter(d => d.cat === 'gridfall').length;
+  const rows = dps.map((d, idx) => `<tr data-idx="${idx}" data-cat="${esc(d.cat)}"><td>${iconHtml(d.icon, d.name)}</td><td>${esc(d.district)}</td><td>${esc(d.landmark)}</td><td>${esc(d.gate)}</td><td>${esc(d.route)}</td></tr>`).join('');
+  return `
+  <div class="lf-filter-bar filter-bar" data-table="lf-datapads-table">
+    <input type="search" placeholder="Search all ${dps.length} datapads (e.g., Chanzui, Overgrowth, Museum, Urbex)..." aria-label="Search Loftia datapads">
+    <select data-sort aria-label="Sort datapads"><option value="default">Sort: District route order</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <div class="lf-filter-btns">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${dps.length})</button>
+      <button type="button" data-filter="city" aria-pressed="false">Loftia City (${cityCount})</button>
+      <button type="button" data-filter="gardens" aria-pressed="false">Hanging Gardens (${gardensCount})</button>
+      <button type="button" data-filter="gridfall" aria-pressed="false">Gridfall (${gridfallCount})</button>
+    </div>
+    <span class="lf-filter-count" data-count aria-live="polite">${dps.length} of ${dps.length} entries</span>
+  </div>
+  <div class="table-wrap"><table id="lf-datapads-table"><thead><tr><th>Datapad Title</th><th>District</th><th>Landmark</th><th>Access / Tool Gate</th><th>How to Reach It</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderEstellaShopTable() {
+  const items = catalog.estellaHolidayShop || [];
+  const totalDew = items.reduce((sum, item) => sum + assertFiniteNum(item.priceDew, `${item.name}.priceDew`), 0);
+  const rows = items.map((item, idx) => {
+    const price = assertFiniteNum(item.priceDew, `${item.name}.priceDew`);
+    return `<tr data-idx="${idx}" data-num="${price}" data-cat="${esc(item.cat)}"><td>${iconHtml(item.icon, item.name)}</td><td><strong>${price.toLocaleString('en-US')} Dew</strong></td><td>${esc(item.cat === 'indoor' ? 'Indoor & Seating' : item.cat === 'lighting' ? 'Lighting & Fire' : item.cat === 'trees' ? 'Snowy Trees & Bushes' : 'Snow & Rocks')}</td><td>${esc(item.notes)}</td></tr>`;
+  }).join('');
+  return `
+  <p class="lf-notice"><strong>Full shop total:</strong> Buying one of every <strong>${items.length} seasonal items</strong> in Estella's Holiday Shop costs <strong>${totalDew.toLocaleString('en-US')} Dew</strong> (unlocks after completing <em>A Call From the Gardens</em> and <em>Home D&eacute;cor Crisis</em>).</p>
+  <div class="lf-filter-bar filter-bar" data-table="lf-estella-table">
+    <input type="search" placeholder="Search all ${items.length} Estella holiday items (e.g., Fireplace, Couch, Snow Pile)..." aria-label="Search Estella Holiday Shop items">
+    <select data-sort aria-label="Sort Estella shop items"><option value="num-desc">Sort: Highest Dew price</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <div class="lf-filter-btns">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${items.length})</button>
+      <button type="button" data-filter="indoor" aria-pressed="false">Indoor &amp; Seating</button>
+      <button type="button" data-filter="lighting" aria-pressed="false">Lighting &amp; Fire</button>
+      <button type="button" data-filter="trees" aria-pressed="false">Snowy Trees &amp; Bushes</button>
+      <button type="button" data-filter="snow" aria-pressed="false">Snow &amp; Rocks</button>
+    </div>
+    <span class="lf-filter-count" data-count aria-live="polite">${items.length} of ${items.length} entries</span>
+  </div>
+  <div class="table-wrap"><table id="lf-estella-table"><thead><tr><th>Item</th><th>Price</th><th>Category</th><th>Decor &amp; Budget Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderSecretLoftianTable() {
+  const steps = catalog.secretLoftianSteps || [];
+  const rows = steps.map(s => `<tr><td><strong>Step ${assertFiniteNum(s.step, 'secretLoftian.step')}</strong></td><td><strong>${esc(s.giver)}</strong></td><td>${esc(s.clue)}</td><td><strong>${esc(s.recipient)}</strong></td><td>${esc(s.district)} — ${esc(s.routeTip)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Step</th><th>Quest Giver</th><th>Gift &amp; Dialogue Clue</th><th>Secret Loftian</th><th>Fastest Route Location</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+const estellaItems = catalog.estellaHolidayShop || [];
+const estellaCountStr = String(estellaItems.length);
+const estellaTotalDewStr = `${estellaItems.reduce((sum, item) => sum + assertFiniteNum(item.priceDew, `${item.name}.priceDew`), 0).toLocaleString('en-US')} Dew`;
+
+function expandDynamicText(str) {
+  return String(str ?? '')
+    .replaceAll('{{ESTELLA_COUNT}}', estellaCountStr)
+    .replaceAll('{{ESTELLA_TOTAL_DEW}}', estellaTotalDewStr);
+}
+
 function expandTokens(html) {
-  return html
+  return expandDynamicText(html)
     .replaceAll('{{FISH_TABLE}}', renderFishTable)
     .replaceAll('{{MATERIALS_TABLE}}', renderMaterialsTable)
     .replaceAll('{{RECIPES_TABLE}}', renderRecipesTable)
@@ -218,7 +279,10 @@ function expandTokens(html) {
     .replaceAll('{{PLATFORMS_TABLE}}', renderPlatformsTable)
     .replaceAll('{{MAP_TABLE}}', renderMapTable)
     .replaceAll('{{REFERRAL_STATUS_TABLE}}', renderReferralStatusTable)
-    .replaceAll('{{REFERRAL_REWARDS_TABLE}}', renderReferralRewardsTable);
+    .replaceAll('{{REFERRAL_REWARDS_TABLE}}', renderReferralRewardsTable)
+    .replaceAll('{{DATAPADS_TABLE}}', renderDatapadsTable)
+    .replaceAll('{{ESTELLA_SHOP_TABLE}}', renderEstellaShopTable)
+    .replaceAll('{{SECRET_LOFTIAN_TABLE}}', renderSecretLoftianTable);
 }
 
 const pageBySlug = new Map(pages.map(p => [p.slug, p]));
@@ -241,8 +305,8 @@ function renderPage(page) {
   const route = `/loftia/${page.slug}/`;
   const isTrust = Boolean(page.plain);
   const mEntry = manifestBySlug.get(page.slug) || {};
-  const fullTitle = page.fullTitle || `${page.title} | Heartopia.Life`;
-  const metaDesc = page.description || page.answer;
+  const fullTitle = expandDynamicText(page.fullTitle || `${page.title} | Heartopia.Life`);
+  const metaDesc = expandDynamicText(page.description || page.answer);
   const ogImage = page.image ? `https://heartopia.life/assets/loftia/${esc(page.image)}` : 'https://heartopia.life/assets/loftia/world.jpg';
   const usesFilter = Boolean(page.filterJs);
 
@@ -266,8 +330,8 @@ function renderPage(page) {
         '@type': 'FAQPage',
         mainEntity: page.faq.map(([q, a]) => ({
           '@type': 'Question',
-          name: q,
-          acceptedAnswer: {'@type': 'Answer', text: a}
+          name: expandDynamicText(q),
+          acceptedAnswer: {'@type': 'Answer', text: expandDynamicText(a)}
         }))
       });
       ldJsonTag += `\n  <script type="application/ld+json">${faqSchema}</script>`;
@@ -294,7 +358,7 @@ function renderPage(page) {
     const extraHero = deferHeroToFirstSection && index === 0 ? heroHtml : '';
     return `<section id="${secId}"><h2>${esc(title)}</h2>${extraHero}${expandTokens(body)}</section>${adSlot}`;
   }).join('') + (hasFaq
-    ? `<section id="faq" class="lf-faq-inline"><h2>Frequently asked questions</h2><div class="lf-faq-list">${page.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`
+    ? `<section id="faq" class="lf-faq-inline"><h2>Frequently asked questions</h2><div class="lf-faq-list">${page.faq.map(([q, a]) => `<details><summary>${esc(expandDynamicText(q))}</summary><p>${esc(expandDynamicText(a))}</p></details>`).join('')}</div></section>`
     : '');
 
   const relatedSlugs = mEntry.related || page.related || ['fishing', 'materials', 'tools-upgrades', 'beginner-guide'];
@@ -306,7 +370,7 @@ function renderPage(page) {
       const target = pageBySlug.get(s);
       const targetManifest = manifestBySlug.get(s);
       const iconSlug = assertSafeSlug(targetManifest?.icon || 'propeller', 'related icon');
-      return `<a href="/loftia/${s}/"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/${iconSlug}.webp" alt="" width="24" height="24" loading="lazy"></span><span class="related-copy"><strong>${esc(target.shortTitle || target.title)}</strong><span>${esc(target.cardHint || target.answer.slice(0, 96))}</span></span></a>`;
+      return `<a href="/loftia/${s}/"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/${iconSlug}.webp" alt="" width="24" height="24" loading="lazy"></span><span class="related-copy"><strong>${esc(target.shortTitle || target.title)}</strong><span>${esc(expandDynamicText(target.cardHint || target.answer.slice(0, 96)))}</span></span></a>`;
     }).join('');
 
   const relatedBlock = isTrust ? '' : `
@@ -355,7 +419,7 @@ function renderPage(page) {
       ${breadcrumbHtml}
       ${updatedLine}
       <h1>${esc(page.title)}</h1>
-      ${page.answer ? `<p class="answer">${esc(page.answer)}</p>` : ''}
+      ${page.answer ? `<p class="answer">${esc(expandDynamicText(page.answer))}</p>` : ''}
       ${firstScreenExtra}
       ${deferHeroToFirstSection ? '' : heroHtml}
       ${tocHtml}

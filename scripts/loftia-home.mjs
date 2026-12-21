@@ -102,6 +102,11 @@ export function renderHome({headScripts, adUnits}) {
   const permitCount = catalog.permits.length;
   const activePetCount = catalog.pets.filter(p => p.cat !== 'upcoming').length;
 
+  const estellaItems = catalog.estellaHolidayShop || [];
+  const estellaCount = String(estellaItems.length);
+  const estellaTotalDew = `${estellaItems.reduce((sum, item) => sum + Number(item.priceDew || 0), 0).toLocaleString('en-US')} Dew`;
+  const expandMetricText = s => String(s ?? '').replaceAll('{{ESTELLA_COUNT}}', estellaCount).replaceAll('{{ESTELLA_TOTAL_DEW}}', estellaTotalDew);
+
   // Compute economy highlights dynamically from catalog.json (M-02)
   const topCrop = [...catalog.crops].sort((a, b) => b.dewPerHour - a.dewPerHour)[0];
   const topRecipes = [...catalog.recipes].sort((a, b) => b.netProfit - a.netProfit);
@@ -117,8 +122,8 @@ export function renderHome({headScripts, adUnits}) {
       <span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/${u.icon}.webp" alt="" width="24" height="24" loading="lazy"></span>
       <div>
         <time datetime="${esc(u.date)}">${esc(u.date)}</time>
-        <strong>${esc(u.title)}</strong>
-        <span>${esc(u.note)}</span>
+        <strong>${esc(expandMetricText(u.title))}</strong>
+        <span>${esc(expandMetricText(u.note))}</span>
       </div>
     </a>
   `;
@@ -139,7 +144,7 @@ export function renderHome({headScripts, adUnits}) {
           ${g.cards.map(card => {
             assertSafeSlug(card.slug, 'card slug');
             assertSafeSlug(card.icon, 'card icon');
-            return `<a class="task-card" href="/loftia/${card.slug}/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/${card.icon}.webp" alt="" width="24" height="24" loading="lazy"></span><h3>${esc(card.title)}<span aria-hidden="true">↗</span></h3></div><p>${esc(card.summary)}</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a>`;
+            return `<a class="task-card" href="/loftia/${card.slug}/"><div class="task-card-head"><span class="lf-icon-slot" aria-hidden="true"><img src="/assets/loftia/icons/${card.icon}.webp" alt="" width="24" height="24" loading="lazy"></span><h3>${esc(expandMetricText(card.title))}<span aria-hidden="true">↗</span></h3></div><p>${esc(expandMetricText(card.summary))}</p><span class="read-link">Open guide <span aria-hidden="true">→</span></span></a>`;
           }).join('')}
         </div>
       </div>
@@ -248,7 +253,7 @@ export function renderHome({headScripts, adUnits}) {
         <div class="lf-glance-card is-sun">
           <p class="eyebrow">${esc(milestone.eyebrow)}</p>
           <h3>${esc(milestone.title)}</h3>
-          <p>${esc(milestone.summary)}</p>
+          <p>${esc(expandMetricText(milestone.summary))}</p>
           <a href="${esc(milestone.href)}">${esc(milestone.linkText)}</a>
         </div>
       </div>

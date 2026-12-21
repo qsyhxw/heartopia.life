@@ -58,6 +58,59 @@ for (const z of catalog.mapZones) {
 for (const reqCat of ['city', 'gardens', 'gridfall', 'special']) {
   if (!seenZoneCats.has(reqCat)) throw new Error(`Missing mapZones category: ${reqCat}`);
 }
+if (!Array.isArray(catalog.datapads) || catalog.datapads.length !== 30) {
+  throw new Error(`catalog.json expected exactly 30 datapads entries, got ${catalog.datapads?.length}`);
+}
+for (const [catKey, expCount] of [['city', 10], ['gardens', 10], ['gridfall', 10]]) {
+  const got = catalog.datapads.filter(d => d.cat === catKey).length;
+  if (got !== expCount) throw new Error(`catalog.datapads category ${catKey} expected ${expCount}, got ${got}`);
+}
+const seenDatapadIds = new Set();
+const seenDatapadNames = new Set();
+for (const d of catalog.datapads) {
+  if (!d.id || !d.name || !d.district || !d.landmark || !d.gate || !d.route || !d.icon) {
+    throw new Error(`Incomplete datapad entry in catalog.json: ${JSON.stringify(d)}`);
+  }
+  if (seenDatapadIds.has(d.id)) throw new Error(`Duplicate datapad id: ${d.id}`);
+  if (seenDatapadNames.has(d.name)) throw new Error(`Duplicate datapad name: ${d.name}`);
+  seenDatapadIds.add(d.id);
+  seenDatapadNames.add(d.name);
+  if (!fs.existsSync(`assets/loftia/icons/${d.icon}.webp`)) {
+    throw new Error(`Missing datapad icon file: assets/loftia/icons/${d.icon}.webp`);
+  }
+}
+if (!Array.isArray(catalog.estellaHolidayShop) || catalog.estellaHolidayShop.length !== 23) {
+  throw new Error(`catalog.json expected exactly 23 estellaHolidayShop entries, got ${catalog.estellaHolidayShop?.length}`);
+}
+const seenEstellaNames = new Set();
+let estellaTotalDew = 0;
+for (const item of catalog.estellaHolidayShop) {
+  if (!item.name || !Number.isInteger(item.priceDew) || item.priceDew <= 0 || !item.icon) {
+    throw new Error(`Invalid estellaHolidayShop entry: ${JSON.stringify(item)}`);
+  }
+  if (seenEstellaNames.has(item.name)) throw new Error(`Duplicate estellaHolidayShop item: ${item.name}`);
+  seenEstellaNames.add(item.name);
+  estellaTotalDew += item.priceDew;
+  if (!fs.existsSync(`assets/loftia/icons/${item.icon}.webp`)) {
+    throw new Error(`Missing estellaHolidayShop icon file: assets/loftia/icons/${item.icon}.webp`);
+  }
+}
+const estellaTotalText = `${estellaTotalDew.toLocaleString('en-US')} Dew`;
+if (!Array.isArray(catalog.secretLoftianSteps) || catalog.secretLoftianSteps.length !== 11) {
+  throw new Error(`catalog.json expected exactly 11 secretLoftianSteps entries, got ${catalog.secretLoftianSteps?.length}`);
+}
+for (let i = 0; i < catalog.secretLoftianSteps.length; i++) {
+  const step = catalog.secretLoftianSteps[i];
+  if (step.step !== i + 1 || !step.giver || !step.recipient || !step.clue || !step.district) {
+    throw new Error(`Invalid secretLoftianSteps[${i}]: ${JSON.stringify(step)}`);
+  }
+  if (i > 0 && step.giver !== catalog.secretLoftianSteps[i - 1].recipient) {
+    throw new Error(`Broken Secret Loftian chain at step ${step.step}: expected giver ${catalog.secretLoftianSteps[i - 1].recipient}, got ${step.giver}`);
+  }
+}
+if (catalog.secretLoftianSteps[0].giver !== 'Pebble' || catalog.secretLoftianSteps[10].recipient !== 'Pebble') {
+  throw new Error('Secret Loftian chain must start and end with Pebble');
+}
 const actualIcons = fs.readdirSync('assets/loftia/icons').filter(f => f.endsWith('.webp')).length;
 const iconSource = mediaSources.assets.find(a => a.file === 'assets/loftia/icons/*.webp');
 if (!iconSource || iconSource.count !== actualIcons) {
@@ -204,10 +257,26 @@ for (const entry of allEntries) {
     if (!html.includes(`Map (${catalog.mapZones.length})`) || !html.includes(`${catalog.mapZones.length} zones`)) {
       throw new Error('Hub mapZones count mismatch');
     }
+    if (!html.includes(estellaTotalText)) throw new Error(`Hub missing dynamic Estella total (${estellaTotalText})`);
     if (!html.includes('"@type":"FAQPage"')) throw new Error('Hub missing FAQPage JSON-LD');
     if (!html.includes('lf-updates-strip')) throw new Error('Hub missing Latest Updates strip');
     if (!html.includes('hreflang="ja" href="https://heartopia.life/loftia/ja/"')) throw new Error('Hub missing ja hreflang');
     if (!html.includes('hreflang="en" href="https://heartopia.life/loftia/"')) throw new Error('Hub missing en hreflang');
+  }
+  if (slug === 'frosted-skies') {
+    const answerBlock = html.match(/<p class="answer">([\s\S]*?)<\/p>/i)?.[1] || '';
+    const noticeBlock = html.match(/<p class="lf-notice">([\s\S]*?)<\/p>/i)?.[1] || '';
+    const faqBlock = html.match(/<section id="faq"[\s\S]*?<\/section>/i)?.[0] || '';
+    if (!desc.includes(estellaTotalText)) throw new Error(`${file} meta description missing dynamic Estella total (${estellaTotalText})`);
+    if (!answerBlock.includes(estellaTotalText)) throw new Error(`${file} first-screen answer missing dynamic Estella total (${estellaTotalText})`);
+    if (!noticeBlock.includes(estellaTotalText)) throw new Error(`${file} table notice missing dynamic Estella total (${estellaTotalText})`);
+    if (!faqBlock.includes(estellaTotalText)) throw new Error(`${file} FAQ missing dynamic Estella total (${estellaTotalText})`);
+  }
+  if (slug === 'map') {
+    if (!html.includes(estellaTotalText)) throw new Error(`${file} missing dynamic Estella total (${estellaTotalText})`);
+  }
+  if (html.includes('{{ESTELLA_')) {
+    throw new Error(`Unexpanded dynamic Estella token in ${file}`);
   }
   if (slug === 'ja') {
     if (!html.includes('<html lang="ja">')) throw new Error('JA page missing lang="ja"');
