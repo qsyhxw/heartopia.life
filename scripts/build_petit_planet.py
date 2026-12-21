@@ -190,8 +190,8 @@ def render_header(current_slug: str) -> str:
 
 
 def render_footer() -> str:
-    col1_slugs = ["", "codes", "updates", "neighbors", "starsea-voyage", "recipes", "materials", "incline", "snowberry-islet", "galactic-bazaar"]
-    col2_slugs = ["beginner-guide", "dough-farming", "flower-breeding", "monetization", "multiplayer", "platforms", "hexia-vs-taffeh", "voice-actors", "vs-heartopia", "ja"]
+    col1_slugs = ["", "codes", "updates", "neighbors", "tika", "starsea-voyage", "recipes", "materials", "incline", "snowberry-islet", "galactic-bazaar"]
+    col2_slugs = ["beginner-guide", "dough-farming", "flower-breeding", "monetization", "multiplayer", "platforms", "mac", "hexia-vs-taffeh", "voice-actors", "vs-heartopia", "ja"]
 
     def ul_links(slugs: list[str]) -> str:
         items = []
@@ -445,6 +445,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
           <p>Full Neighbor roster, searchable recipes, rare materials, and hybrid flowers.</p>
           <ul>
             <li><a href="/petit-planet/neighbors/">All {NEIGHBORS_COUNT} Neighbors, Gifts &amp; Slot Limits</a></li>
+            <li><a href="/petit-planet/tika/">Tika Guide: Fruit-Laden Islet, Missing Shears &amp; Gifts</a></li>
             <li><a href="/petit-planet/voice-actors/">English &amp; Japanese Voice Actors ({VA_COUNT} Cast)</a></li>
             <li><a href="/petit-planet/recipes/">Cooking Recipes &amp; Cookware ({RECIPES_COUNT} Dishes)</a></li>
             <li><a href="/petit-planet/materials/">Rare Materials (Wood, Sap &amp; Meteorite Ore)</a></li>
@@ -460,6 +461,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
             <li><a href="/petit-planet/multiplayer/">Multiplayer, Star Codes &amp; Co-Op Rules</a></li>
             <li><a href="/petit-planet/monetization/">Starsea Call Gacha Rates &amp; Travel Pass</a></li>
             <li><a href="/petit-planet/platforms/">Platforms, 18 GB PC Specs &amp; Switch 2</a></li>
+            <li><a href="/petit-planet/mac/">Play on Mac? macOS Status &amp; Workarounds</a></li>
             <li><a href="/petit-planet/vs-heartopia/">Petit Planet vs Heartopia Comparison</a></li>
             <li><a href="/petit-planet/ja/" lang="ja">日本語攻略まとめ（プチプラネット）</a></li>
           </ul>
@@ -472,6 +474,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section class="hub-section">
       <h2>Latest Version 1.0 Updates</h2>
       <ul class="updates-list">
+        <li><span class="updates-date">2026-12-21</span><span>Published the dedicated <a href="/petit-planet/tika/">Tika Neighbor guide</a> (Taffeh Zone T31 Fruit-Laden Islet unlock, <em>Search for the Missing Shears!</em> beach location, furniture quest, Bond Lv. 4 weeding skill, and JP VA) and <a href="/petit-planet/mac/">Petit Planet on Mac guide</a> (native macOS/App Store status, Apple Silicon vs Intel comparison, PlayCover crash notes, and Fair Play account rules); added <strong>Fruit Fiesta Donut</strong> to our <a href="/petit-planet/recipes/">Cooking Recipes database ({RECIPES_COUNT} dishes)</a> and updated <a href="/petit-planet/platforms/#mac">Platforms</a> with macOS status.</span></li>
         <li><span class="updates-date">2026-12-20</span><span>Published the full <a href="/petit-planet/starsea-voyage/">Starsea Voyage &amp; Encounter Islets guide</a> (Heyu, Medowlyn, and Rebella seasonal islets, 2-companion perks, and depletion) and a dedicated <a href="/petit-planet/ja/" lang="ja">日本語攻略まとめ（プチプラネット）</a>; expanded <a href="/petit-planet/recipes/">Cooking Recipes to {RECIPES_COUNT} dishes</a> (adding Simmered Fish and Bamboo Soup and Carrot and Meat Stew) and added <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbor Outfit gifting steps</a> plus corrected Likes/Dislikes across all {NEIGHBORS_COUNT} Neighbors.</span></li>
         <li><span class="updates-date">2026-12-18</span><span>Launched our <a href="/petit-planet/updates/">Updates &amp; Patch Notes hub</a> tracking <strong>Jingle! It's Starry Surprise Day!</strong> (Dec 16–28) and Dec 14–17 hotfixes (including Planetmaker <em>Repair Damaged Terrain</em>); expanded <a href="/petit-planet/beginner-guide/#gameplay-loop">core gameplay &amp; Lv. 23 terraforming</a>, <a href="/petit-planet/neighbors/#bazaar-characters">Galactic Bazaar characters</a>, <a href="/petit-planet/multiplayer/#best-friend">Best Friend Ceremony</a>, and <a href="/petit-planet/materials/#frostpine-wood">Frostpine Wood &amp; Dreamcrown crops</a>.</span></li>
         <li><span class="updates-date">2026-12-18</span><span>Added six new guides covering <a href="/petit-planet/incline/">Incline crafting</a>, <a href="/petit-planet/snowberry-islet/">Snowberry Islet Blueberry Puzzle</a>, <a href="/petit-planet/galactic-bazaar/">Galactic Bazaar NPCs</a>, <a href="/petit-planet/recipes/">Cooking Recipes</a>, <a href="/petit-planet/materials/">Rare Materials</a>, and <a href="/petit-planet/voice-actors/">Voice Actors</a>; archived expired code <code>8BPTGJZNWM8Z</code>.</span></li>
@@ -609,14 +612,16 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
             f'{n["name"]} {n.get("ja_name", "")} {n["role"]} {n["group_label"]} '
             f'{n["loved_gifts"]} {n["likes"]} {n["dislikes"]} {n["unlock"]} {n.get("encounter_islet", "")}'
         )
+        name_html = f'<a href="/petit-planet/tika/">{esc(n["name"])}</a>' if n["slug"] == "tika" else esc(n["name"])
+        unlock_extra = ' <a href="/petit-planet/tika/">Full Tika guide</a>' if n["slug"] == "tika" else ""
         rows.append(
             f'<tr id="{esc(n["slug"])}" data-neighbor-row="1" data-order="{idx}" data-name="{esc(n["name"])}" data-group="{esc(n["group"])}" data-search="{esc(search_blob)}">'
             f'<td><div class="avatar-cell">'
             f'<img src="{esc(n["avatar"])}" width="52" height="52" alt="{esc(n["name"])} ({esc(n["role"])}) official portrait" loading="lazy">'
-            f'<div><span class="avatar-name">{esc(n["name"])}</span><span class="avatar-role">{esc(n["role"])}</span></div>'
+            f'<div><span class="avatar-name">{name_html}</span><span class="avatar-role">{esc(n["role"])}</span></div>'
             f"</div></td>"
             f'<td><span class="tag {badge_cls}">{esc(n["group_label"])}</span></td>'
-            f'<td>{esc(n["unlock"])}</td>'
+            f'<td>{esc(n["unlock"])}{unlock_extra}</td>'
             f'<td><strong>Loved:</strong> {esc(n["loved_gifts"])}<br><small><strong>Likes:</strong> {esc(n["likes"])}</small><br><small><strong>Avoid:</strong> {esc(n["dislikes"])}</small></td>'
             f"</tr>"
         )
@@ -1196,18 +1201,20 @@ def build_multiplayer() -> tuple[str, list[tuple[str, str]], list[str]]:
 def build_platforms() -> tuple[str, list[tuple[str, str]], list[str]]:
     toc = render_toc([
         ("specs", "Download Size & PC Requirements"),
+        ("mac", "Mac / macOS Status"),
         ("steam-deck", "Steam Deck & Controller Support"),
         ("offline-save", "Offline Mode & Autosave"),
     ])
     faqs = [
         ("Is Petit Planet coming to Nintendo Switch 1 or PS5?", "No. Nintendo Switch 1, PS5, and Xbox have no announced versions. Only Nintendo Switch 2 is officially scheduled for 2027."),
+        ("Can you play Petit Planet on Mac or macOS?", "No native macOS version exists, and the official iOS/iPadOS App Store listing (id6776621908) does not enable Apple Silicon Mac downloads. Intel Macs can run the official Windows PC client via Boot Camp, while Apple Silicon workarounds like PlayCover, CrossOver, and Parallels are unofficial and carry crash or Fair Play account risks."),
         ("How many GB is Petit Planet on PC, iOS, and Android?", "Official Recommended Devices notices list 18 GB of free storage on PC (SSD recommended), 10 GB on iOS, and 12 GB on Android."),
         ("Does Petit Planet support controllers or Steam Deck at launch?", "No native controller support is available in the Version 1.0 launch build (official FAQ 167464 recommends keyboard and mouse on PC, with controller support planned for future updates). Petit Planet is not natively on Steam; Steam Deck users rely on unofficial Desktop Mode Proton setups with keyboard/mouse input mapping."),
         ("Does Petit Planet work offline or have manual saves?", f"No. Petit Planet requires an active internet connection and automatically saves progress to your HoYoverse cloud account, locked to your chosen server ({SERVER_NAMES_TEXT})."),
     ]
     body = f"""
     <div class="answer-box">
-      Petit Planet is live now on <strong>Windows PC</strong> (HoYoPlay, Epic Games Store, and Google Play Games PC), <strong>iOS</strong>, and <strong>Android</strong> (compatible with HarmonyOS; emulators not supported), with <strong>Nintendo Switch 2 planned for 2027</strong>. Native <strong>controller support is not available in Version 1.0</strong> (keyboard and mouse recommended on PC; controller support planned later).
+      Petit Planet is live now on <strong>Windows PC</strong> (HoYoPlay, Epic Games Store, and Google Play Games PC), <strong>iOS</strong>, and <strong>Android</strong> (compatible with HarmonyOS; emulators not supported), with <strong>Nintendo Switch 2 planned for 2027</strong>. There is <strong>no native macOS version</strong> (<a href="/petit-planet/mac/">full Mac options &amp; limits</a>), and native <strong>controller support is not available in Version 1.0</strong>.
     </div>
 
     <div class="table-wrap">
@@ -1217,6 +1224,7 @@ def build_platforms() -> tuple[str, list[tuple[str, str]], list[str]]:
           <tr><td><strong>Windows PC</strong> (HoYoPlay / Epic / Google Play Games)</td><td><span class="tag yes">Live (Dec 4, 2026)</span></td><td>Free-to-Play</td><td>None</td><td><span class="tag yes">Same-Server Sync</span> Shared HoYoverse Account; PC/mobile same-server play community-verified</td></tr>
           <tr><td><strong>iOS / iPadOS</strong> (App Store)</td><td><span class="tag yes">Live (Dec 4, 2026)</span></td><td>Free-to-Play</td><td>None</td><td><span class="tag yes">Same-Server Sync</span> Shared HoYoverse Account; PC/mobile same-server play community-verified</td></tr>
           <tr><td><strong>Android</strong> (Google Play; HarmonyOS compatible)</td><td><span class="tag yes">Live (Dec 4, 2026)</span></td><td>Free-to-Play</td><td>None</td><td><span class="tag yes">Same-Server Sync</span> Shared HoYoverse Account; official notice states emulators are not currently supported</td></tr>
+          <tr><td><strong>macOS / MacBook</strong> (Apple Silicon &amp; Intel)</td><td><span class="tag no">Not Available</span></td><td>—</td><td>—</td><td>No native Mac client or Mac App Store listing; <a href="/petit-planet/mac/">compare Mac workarounds &amp; Boot Camp</a></td></tr>
           <tr><td><strong>Nintendo Switch 2</strong></td><td><span class="tag tbd">Planned 2027</span></td><td>TBA (F2P expected)</td><td>TBA</td><td><span class="tag tbd">TBD</span> (console launch window &amp; crossplay/transfer rules pending)</td></tr>
           <tr><td><strong>Nintendo Switch 1</strong></td><td><span class="tag no">Not Available</span></td><td>—</td><td>—</td><td>No release plan announced</td></tr>
           <tr><td><strong>PS5 &amp; Xbox Series X|S</strong></td><td><span class="tag no">Not Available</span></td><td>—</td><td>—</td><td>No PlayStation or Xbox version announced</td></tr>
@@ -1249,6 +1257,11 @@ def build_platforms() -> tuple[str, list[tuple[str, str]], list[str]]:
     </section>
 
     <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="mac">
+      <h2>Mac &amp; macOS Status (Apple Silicon vs Intel)</h2>
+      <p class="pp-prose">Petit Planet has <strong>no native macOS build</strong>, and HoYoverse has not opted the iOS/iPadOS App Store app (<code>id6776621908</code>) into Apple Silicon Mac App Store downloads. Older <strong>Intel Macs</strong> can run the official Windows version natively through Boot Camp if they meet the GPU and 18 GB storage specs above. On <strong>Apple Silicon Macs (M1–M4)</strong>, community options such as PlayCover, CrossOver, Parallels, or third-party wrappers remain unofficial and face startup crashes or Fair Play account-enforcement risks. Read our full <a href="/petit-planet/mac/">Petit Planet on Mac compatibility &amp; workaround breakdown</a> before testing unofficial tools.</p>
+    </section>
 
     <section id="steam-deck">
       <h2>Controller Support &amp; Unofficial Steam Deck Notes</h2>
@@ -1679,9 +1692,10 @@ def build_recipes() -> tuple[str, list[tuple[str, str]], list[str]]:
     for idx, r in enumerate(RECIPES):
         badge_cls = "limited" if r.get("hot") else ""
         hot_tag = ' <span class="tag starter">Popular</span>' if r.get("hot") else ""
+        row_slug = re.sub(r"[^a-z0-9]+", "-", r["name"].lower()).strip("-")
         search_blob = f'{r["name"]} {r["cookware"]} Lv.{r["level"]} {r["tier"]} {r["ingredients"]} {r["effect"]}'
         rows.append(
-            f'<tr data-recipe-row="1" data-order="{idx}" data-name="{esc(r["name"])}" data-level="{r["level"]}" data-strength="{r["strength"]}" data-cookware="{esc(r["cookware_key"])}" data-search="{esc(search_blob)}">'
+            f'<tr id="{esc(row_slug)}" data-recipe-row="1" data-order="{idx}" data-name="{esc(r["name"])}" data-level="{r["level"]}" data-strength="{r["strength"]}" data-cookware="{esc(r["cookware_key"])}" data-search="{esc(search_blob)}">'
             f'<td><strong>{esc(r["name"])}</strong>{hot_tag}<br><small>Chef Lv. {r["level"]} · {esc(r["tier"])}</small></td>'
             f'<td><span class="tag {badge_cls}">{esc(r["cookware"])}</span></td>'
             f'<td>{esc(r["ingredients"])}</td>'
@@ -1774,7 +1788,7 @@ def build_recipes() -> tuple[str, list[tuple[str, str]], list[str]]:
       <ul>
         <li><strong>Fast farming &amp; gathering buffs:</strong> Cook <strong>Carrot and Meat Stew</strong> (<em>Mighty Strike I</em>, 1× Purple/Plump Carrot + 1× Meat) for single-strike tree and ore gathering, or <strong>Four Seasons Soup</strong> / <strong>Pineapple Risotto</strong> for <em>Quick Tilling I</em> before planting large beds.</li>
         <li><strong>Fishing sessions:</strong> Cook <strong>Crystal Fish Rice</strong> (+90 Strength, <em>Angler's Strength II</em>), <strong>Simmered Fish and Bamboo Soup</strong> (+80 Strength, <em>Angler's Strength I</em>), or <strong>Shrimp &amp; Fish Tempura</strong> before hunting rare fish.</li>
-        <li><strong>Neighbor loved gifts &amp; Dough:</strong> Donate your first catch to Mors first, then cook signature loved dishes like <strong>Di San Xian</strong> (Heyu), <strong>Cloudlet Cookies</strong> (Medowlyn), <strong>BBQ Meatshrooms</strong> (Rebella), and <strong>Bamboo Apple Slushie</strong> (Yunguo) for Bond growth (<a href="/petit-planet/neighbors/">Neighbors gift table</a>) or sell proficient dishes via <a href="/petit-planet/dough-farming/">StarDash &amp; Glenn's Goods</a>.</li>
+        <li><strong>Neighbor loved gifts &amp; Dough:</strong> Donate your first catch to Mors first, then cook signature loved dishes like <strong>Fruit Fiesta Donut</strong> (<a href="/petit-planet/tika/">Tika</a>), <strong>Di San Xian</strong> (Heyu), <strong>Cloudlet Cookies</strong> (Medowlyn), <strong>BBQ Meatshrooms</strong> (Rebella), and <strong>Bamboo Apple Slushie</strong> (Yunguo) for Bond growth (<a href="/petit-planet/neighbors/">Neighbors gift table</a>) or sell proficient dishes via <a href="/petit-planet/dough-farming/">StarDash &amp; Glenn's Goods</a>.</li>
       </ul>
     </section>
     """
@@ -1877,17 +1891,18 @@ def build_voice_actors() -> tuple[str, list[tuple[str, str]], list[str]]:
     jp_confirmed = sum(1 for v in VOICE_ACTORS if not v["jp_va"].startswith("TBA"))
     rows = []
     for v in VOICE_ACTORS:
+        target_href = "/petit-planet/tika/" if v["slug"] == "tika" else f'/petit-planet/neighbors/#{esc(v["slug"])}'
         if v["avatar"]:
             lead = (
                 f'<div class="avatar-cell">'
                 f'<img src="{esc(v["avatar"])}" width="52" height="52" alt="" loading="lazy">'
-                f'<div><span class="avatar-name"><a href="/petit-planet/neighbors/#{esc(v["slug"])}">{esc(v["name"])}</a></span>'
+                f'<div><span class="avatar-name"><a href="{target_href}">{esc(v["name"])}</a></span>'
                 f'<span class="avatar-role">{esc(v["role"])}</span></div></div>'
             )
         else:
             lead = (
                 f'<div class="avatar-cell">'
-                f'<div><span class="avatar-name"><a href="/petit-planet/neighbors/#{esc(v["slug"])}">{esc(v["name"])}</a></span>'
+                f'<div><span class="avatar-name"><a href="{target_href}">{esc(v["name"])}</a></span>'
                 f'<span class="avatar-role">{esc(v["role"])}</span></div></div>'
             )
         rows.append(
@@ -2090,7 +2105,7 @@ def build_starsea_voyage() -> tuple[str, list[tuple[str, str]], list[str]]:
         </table>
       </div>
       <div class="callout warn">
-        <strong>Two encounters required:</strong> Your first meeting introduces the Neighbor and adds them to your tracker; find them a <strong>second time</strong> on a Starsea Encounter Islet to exchange contacts, then raise Bond to <strong>Lv. 2</strong> (Season of Snowfall trio) or <strong>Lv. 3</strong> (permanent Starsea quartet: Dorjelang, Manna, Harpeno, Tika, plus the opposite starter Isaki or Msafiri) with an open <a href="/petit-planet/neighbors/#limits">Luca Arbor housing slot</a>.
+        <strong>Two encounters required:</strong> Your first meeting introduces the Neighbor and adds them to your tracker; find them a <strong>second time</strong> on a Starsea Encounter Islet to exchange contacts, then raise Bond to <strong>Lv. 2</strong> (Season of Snowfall trio) or <strong>Lv. 3</strong> (permanent Starsea quartet: Dorjelang, Manna, Harpeno, <a href="/petit-planet/tika/">Tika on Fruit-Laden Islet in Taffeh T31</a>, plus the opposite starter Isaki or Msafiri) with an open <a href="/petit-planet/neighbors/#limits">Luca Arbor housing slot</a>.
       </div>
       <div class="media-grid">
         {fig('/assets/petit-planet/frames/snowberry-island.webp', 'Player carrying a suitcase along a snow-covered pine path on a Season of Snowfall winter islet', 'Season of Snowfall islets in Hexia Zone H84 host winter puzzles like Snowberry Islet alongside seasonal Neighbor encounters.')}
@@ -2104,7 +2119,7 @@ def build_starsea_voyage() -> tuple[str, list[tuple[str, str]], list[str]]:
       <h2>Bringing Up to 2 Companions on Voyages</h2>
       <p class="pp-prose">Before launching from Elsasani Pier, you can invite up to <strong>two settled Neighbors</strong> to ride along as voyage companions. Each Neighbor carries distinct gathering strengths and weak spots—matching companions to your farming goal saves stamina and boosts drop efficiency:</p>
       <ul>
-        <li><strong>Check activity affinities before sailing:</strong> For example, <strong>Heyu</strong> excels at harvesting, mining, and woodcutting while struggling with fishing, bug-catching, and beachcombing. Pair him with a fishing- or bug-friendly Neighbor if you want mixed islet clearing.</li>
+        <li><strong>Check activity affinities before sailing:</strong> For example, <strong>Heyu</strong> excels at harvesting, mining, and woodcutting while struggling with fishing, bug-catching, and beachcombing, whereas <a href="/petit-planet/tika/#voyage-voice">Tika</a> brings Expert-tier harvesting and beachcombing plus fishing and bug-catching support. Pair complementary Neighbors for full islet clears.</li>
         <li><strong>Donate first catches before selling:</strong> Every new fish, insect, or marine creature found on an outer islet should go straight to Mors at the Omnigallery before cooking surplus catches (<a href="/petit-planet/recipes/">Cooking Recipes guide</a>).</li>
         <li><strong>Bring precision tools:</strong> Pack your shovel, axe, fishing rod, net, and watering can before departing—winter islets like <a href="/petit-planet/snowberry-islet/">Snowberry Islet</a> require <em>Precision Farming (Dig Only)</em> to solve the Blueberry Puzzle.</li>
       </ul>
@@ -2285,11 +2300,233 @@ def build_ja() -> tuple[str, list[tuple[str, str]], list[str]]:
     return body, faqs, []
 
 
+def build_tika() -> tuple[str, list[tuple[str, str]], list[str]]:
+    toc = render_toc([
+        ("how-to-get", "Find & Unlock Tika (Taffeh T31)"),
+        ("missing-shears", "Missing Shears Beach Location"),
+        ("furniture-quest", "Invitation & Furniture Quest"),
+        ("gifts", "Loved, Likes & Avoid Gifts"),
+        ("bond-rewards", "Bond Lv. 1–7 & Weeding Skill"),
+        ("voyage-voice", "Voyage Perks & Voice Actor"),
+    ])
+    faqs = [
+        ("Where do you find Tika in Petit Planet?", "Meet Tika on Fruit-Laden Islet inside Taffeh Zone T31 during Starsea Voyages. Encounter her twice to exchange contacts, finish Search for the Missing Shears!, and reach Bond Lv. 3 with an open planet slot to invite her to move in."),
+        ("Where are Tika's Big Shears in Petit Planet?", "Leave the Starsea islet and return to your home planet's beach. Walk along the sandy shoreline near the water to find Tika's Big Shears buried in the sand, dig them up, and invite Tika via Starcove to hand them back."),
+        ("What are Tika's favorite gifts in Petit Planet?", "Community-reported loved gifts for Tika are Avocado, Fruit Fiesta Donut (Oven: 1 Wheat + 1 Purple/Rare Fruit), Chic Black Cat-Eye Sunglasses, and the Avocuddle Experimental Planter Box. Avoid Wildgrass and study supplies."),
+        ("Can you marry Tika, or what is Tika's weeding ability?", "Petit Planet does not have a marriage or romance system. Searches for Tika wedding usually refer to Weeding Practice Lesson, unlocked at Bond Lv. 4, which lets you ask Tika to clear Wildgrass from your planet."),
+        ("Who voices Tika in Petit Planet and what animal is she?", "Tika is an alpaca-themed Agriculture Student (official Japanese name: ティカ). She is voiced by Sumire Uesaka in Japanese, while her English voice actor is currently TBA."),
+    ]
+    body = f"""
+    <div class="answer-box">
+      <strong>Tika</strong> (JP: ティカ) is a permanent Starsea Neighbor—an alpaca-themed <strong>Agriculture Student</strong> from the <strong>Taffeh</strong> galaxy. Meet her twice on <strong>Fruit-Laden Islet (Taffeh Zone T31)</strong>, dig up her <strong>Big Shears</strong> on your home planet's beach, and reach <strong>Bond Lv. 3</strong> to invite her in. At <strong>Bond Lv. 4</strong>, she unlocks <strong>Weeding Practice Lesson</strong> to clear Wildgrass on your planet.
+    </div>
+
+    <div class="table-wrap" id="profile">
+      <table>
+        <thead><tr><th>Attribute</th><th>Verified Details</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Name &amp; Official Role</strong></td><td><div class="avatar-cell"><img src="/assets/petit-planet/avatars/tika.webp" width="52" height="52" alt="" fetchpriority="high"><div><span class="avatar-name">Tika (ティカ)</span><span class="avatar-role">Agriculture Student · "A Little More Grown-Up Today!" (Official)</span></div></div></td></tr>
+          <tr><td><strong>Availability</strong></td><td><span class="tag ">Starsea Permanent</span> Free to recruit (no seasonal deadline or gacha lock)</td></tr>
+          <tr><td><strong>Species &amp; Birthday</strong></td><td>Alpaca · August 16 (Community-Reported)</td></tr>
+          <tr><td><strong>Encounter Location</strong></td><td><strong>Fruit-Laden Islet</strong> in <strong>Taffeh Zone T31</strong> (<a href="/petit-planet/starsea-voyage/">Starsea Voyage</a>, Community-Reported)</td></tr>
+          <tr><td><strong>Move-In Requirement</strong></td><td>2 Starsea encounters + <em>Search for the Missing Shears!</em> + <strong>Bond Lv. 3</strong> + open <a href="/petit-planet/neighbors/#limits">Luca Arbor slot</a></td></tr>
+          <tr><td><strong>Loved Gifts</strong></td><td>Avocado, Fruit Fiesta Donut, Chic Black Cat-Eye Sunglasses, Avocuddle Experimental Planter Box (Community-Reported)</td></tr>
+          <tr><td><strong>Voyage Specialties</strong></td><td>Harvesting (Expert), Beachcombing (Expert), Fishing (Enthusiast), Bug-Catching (Enthusiast) (Community-Reported)</td></tr>
+          <tr><td><strong>Voice Actor</strong></td><td>Japanese: <strong>Sumire Uesaka</strong> · English: <strong>TBA</strong> (<a href="/petit-planet/voice-actors/#tika">full cast list</a>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    {fig('/assets/petit-planet/frames/tika-official-art.webp', 'Official Petit Planet illustration of Neighbor Tika standing inside a halved avocado holding her gardening shears beside a planter box', 'Official HoYoverse artwork of Tika with her signature gardening shears and avocado planter.')}
+
+    {toc}
+    <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section id="how-to-get">
+      <h2>How to Find &amp; Unlock Tika (Taffeh Zone T31)</h2>
+      <p class="pp-prose">Unlike starter Neighbors (<a href="/petit-planet/hexia-vs-taffeh/">Isaki or Msafiri</a>), Tika belongs to the permanent Starsea Voyage pool and never expires. Follow these steps after unlocking voyages on Day 2:</p>
+      <ol class="quick-steps">
+        <li><strong>Unlock Starsea Voyage:</strong> Complete <em>Travel Preparations</em> for Elsasani and buy <strong>Star Anchors</strong> at Loomix Mart (<a href="/petit-planet/starsea-voyage/#unlock">voyage unlock steps</a>).</li>
+        <li><strong>Sail to Taffeh Zone T31:</strong> Switch to the <strong>Taffeh</strong> tab on the Starsea Map and dock at <strong>Fruit-Laden Islet</strong> (unvisited nodes appear as <code>?</code>) to register Tika in Starcove on your first meeting.</li>
+        <li><strong>Trigger the Second Encounter:</strong> Find Tika a <strong>second time</strong> on an Encounter Islet to exchange contacts and start her Bond Lv. 2 quest, <em>Search for the Missing Shears!</em></li>
+        <li><strong>Reach Bond Lv. 3 &amp; Place Her House:</strong> Return her missing shears, invite her to move in once you have an open Luca Arbor slot, collect <strong>Tika's Building Kit</strong> from Mobai, and place it on your planet.</li>
+      </ol>
+      {fig('/assets/petit-planet/frames/starsea-map-ui.webp', 'Petit Planet Starsea Map showing Taffeh Zone T31 and First Encounters Available Here silhouettes', 'Check the Taffeh Zone T31 sector on the Starsea Map for First Encounters and Fruit-Laden Islet.')}
+    </section>
+
+    <section id="missing-shears">
+      <h2>Search for the Missing Shears! (Where to Find Tika's Big Shears)</h2>
+      <p class="pp-prose">Many players get stuck looking around the Starsea islet after Tika mentions losing her shears to a fish. The quest item does <strong>not</strong> spawn on the voyage island—it spawns back on your home planet:</p>
+      <ol class="quick-steps">
+        <li><strong>Return to your home planet:</strong> Sail back from the Starsea after Tika starts <em>Search for the Missing Shears!</em></li>
+        <li><strong>Walk your home beach shoreline:</strong> Inspect the wet sand along your coast until you spot a dig prompt for <strong>Tika's Big Shears</strong> buried in the sand.</li>
+        <li><strong>Dig up and deliver:</strong> Pick up the Big Shears, open <strong>Starcove</strong> to invite Tika for a visit (or talk to her during her next visit), and hand them over.</li>
+        <li><strong>Invite to Move In:</strong> Turning in the shears advances Tika toward <strong>Bond Lv. 3</strong>, unlocking her permanent move-in option if you have a free housing slot.</li>
+      </ol>
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="furniture-quest">
+      <h2>Tika's Invitation &amp; Desired Furniture Quest</h2>
+      <p class="pp-prose">Once Tika settles on your planet and sends her message for <strong>Tika's Invitation</strong>, visit her doorstep to start <strong>Prepare Tika's Furniture</strong> and <strong>Tika's Desired Furniture</strong> (Community-Reported checklist):</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Required Item</th><th>How to Get It</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Sunlit Pendant Light</strong></td><td>Buy directly from <strong>Glenn's Goods</strong></td><td>Check daily stock after the <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server reset</a>.</td></tr>
+            <tr><td><strong>Avocuddle Lounge Chair</strong></td><td>Craft at your <strong>DIY Bench</strong></td><td>Learn the Inspo Card from Tika's quest step before crafting.</td></tr>
+            <tr><td><strong>1×1 Potted Plant</strong></td><td>Any 1×1 footprint potted plant</td><td>Keep the plant in your inventory before entering Tika's house.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pp-prose">Submit all three items inside Tika's home to trigger her room setup cutscene and claim completion rewards such as the <strong>Rainbow Fruit Rice Bowl</strong>. Her separate planter request also introduces the <strong>Avocuddle Experimental Planter Box</strong> (DIY recipe: <strong>10× Dracaena Wood + 2× Tree Sap</strong>—check our <a href="/petit-planet/materials/">Rare Materials guide</a> for fast farming routes).</p>
+    </section>
+
+    <section id="gifts">
+      <h2>Tika's Loved Gifts, Likes &amp; Avoid List (Community-Reported)</h2>
+      <p class="pp-prose">Each Neighbor accepts <strong>one gift per day</strong> (resetting at 06:00 server time). Giving Tika a disliked item returns it without spending your daily gift turn. Always verify tags in-game via <em>Expand Preference List</em>:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tier</th><th>Items / Categories</th><th>Easiest Way to Source</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Avocado</strong></td><td>Shake mature Avocado Trees on Taffeh home planets or Starsea Voyage islets (digging and replanting an existing Avocado Tree also counts for tree-planting steps).</td></tr>
+            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Fruit Fiesta Donut</strong></td><td>Bake in the <strong>Oven</strong> (Chef Lv. 4): <code>1× Wheat + 1× Purple/Rare Fruit</code> (+80 Strength, <em>Spreading Joy II</em>). See <a href="/petit-planet/recipes/#fruit-fiesta-donut">Cooking Recipes</a>.</td></tr>
+            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Chic Black Cat-Eye Sunglasses</strong></td><td>Rotating clothing stock at Glenn's Goods or Loomix Mart.</td></tr>
+            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Avocuddle Experimental Planter Box</strong></td><td>Craft via Inspo Card at DIY Bench: <code>10× Dracaena Wood + 2× Tree Sap</code>.</td></tr>
+            <tr><td><span class="tag starter">Likes (Easy Backup)</span></td><td>Farm decor, green items, wood items, tree fruit, fruit dishes, yarn</td><td>Use spare tree fruit or simple fruit dishes whenever you lack Avocados or Purple Fruit.</td></tr>
+            <tr><td><span class="tag no">Avoid (Disliked)</span></td><td><strong>Wildgrass</strong>, <strong>study supplies</strong></td><td>Politely refused; never hand over weeds or desk study items.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="bond-rewards">
+      <h2>Bond Level Rewards (Lv. 1–7) &amp; Weeding Skill</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bond Level</th><th>Quest / Milestone (Community-Reported)</th><th>Key Unlock or Benefit</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Lv. 1</strong></td><td>Reunite with the Neighbor in the Starsea</td><td>Registers Tika in Starcove after your first Fruit-Laden Islet meeting.</td></tr>
+            <tr><td><strong>Lv. 2</strong></td><td>Search for the Missing Shears!</td><td>Unlocks Casual Visits via Starcove and starts the beach shears hunt.</td></tr>
+            <tr><td><strong>Lv. 3</strong></td><td>Tika's Handy Tools</td><td>Unlocks <strong>Invite to Move In</strong> (requires an open Luca Arbor housing slot).</td></tr>
+            <tr><td><strong>Lv. 4</strong></td><td>Weeding Practice Lesson / The Mysterious Gaze</td><td>Ask Tika to clear <strong>Wildgrass</strong> across your planet + unlocks Photo Together.</td></tr>
+            <tr><td><strong>Lv. 5</strong></td><td>Tika's Secret</td><td>Unlocks <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbor Outfit gifting</a> via Glenn's Goods green terminal.</td></tr>
+            <tr><td><strong>Lv. 6</strong></td><td>Grown-Up Tika</td><td>Unlocks <strong>Homi Decor</strong> to help renovate and redecorate Tika's house.</td></tr>
+            <tr><td><strong>Lv. 7</strong></td><td>Tika Palta</td><td>Continued Bond story progression and milestone rewards.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>"Tika wedding" vs "Weeding":</strong> Petit Planet has no romance or marriage system. Queries about a Tika wedding come from a spelling mix-up with her Bond Lv. 4 perk, <strong>Weeding Practice Lesson</strong>, which helps keep Wildgrass off your planet.
+      </div>
+    </section>
+
+    <section id="voyage-voice">
+      <h2>Starsea Voyage Companion Perks &amp; Voice Actor</h2>
+      <ul>
+        <li><strong>Top-tier gathering partner:</strong> Community companion logs rate Tika as an <strong>Expert</strong> at both <strong>Harvesting</strong> and <strong>Beachcombing</strong>, and an <strong>Enthusiast</strong> at <strong>Fishing</strong> and <strong>Bug-Catching</strong>—making her an easy pick for one of your two <a href="/petit-planet/starsea-voyage/#companions">Starsea Voyage companion slots</a> alongside a woodcutting/mining specialist like Heyu or Msafiri.</li>
+        <li><strong>Voice cast:</strong> Tika's Japanese voice actor is <strong>Sumire Uesaka</strong> (上坂すみれ; also known for Obsidian in <em>Honkai: Star Rail</em> and Shalltear in <em>Overlord</em>). Her English voice actor has not been officially announced yet (listed as TBA on our <a href="/petit-planet/voice-actors/#tika">Voice Actors page</a>).</li>
+      </ul>
+    </section>
+    """
+    return body, faqs, []
+
+
+def build_mac() -> tuple[str, list[tuple[str, str]], list[str]]:
+    toc = render_toc([
+        ("official-status", "Official macOS & App Store Status"),
+        ("apple-silicon", "Apple Silicon Workarounds & PlayCover"),
+        ("intel-bootcamp", "Intel Mac Boot Camp Setup"),
+        ("account-safety", "Fair Play & Account Risk Warning"),
+        ("best-alternatives", "Safest Cross-Save Alternatives"),
+    ])
+    faqs = [
+        ("Is Petit Planet available on Mac natively?", "No. Petit Planet launched on December 4, 2026 for Windows PC (HoYoPlay, Epic Games Store, Google Play Games PC), iOS/iPadOS, and Android, with Nintendo Switch 2 planned for 2027. HoYoverse has not released or announced a native macOS version."),
+        ("Can you download Petit Planet from the Mac App Store on M1, M2, M3, or M4 Macs?", "No. The official Apple App Store listing (id6776621908) supports iPhone and iPadOS 15.0+ only and lists zero Mac devices, so Apple Silicon Macs cannot install the iOS version directly from the Mac App Store."),
+        ("Why does Petit Planet crash on startup in PlayCover on Mac?", "Community PlayCover bug reports (Issue #2311) trace the immediate crash to a Unity keyboard initialization conflict. Enabling Ignore Unity Keyboard Initialization Error under PlayCover Settings -> Bypasses/Misc is the standard first step, but recent macOS builds can still crash on foreground launch."),
+        ("Can using third-party Mac launchers or emulators get your Petit Planet account banned?", "HoYoverse officially states emulators are not supported, and its Fair Play Statement and December 16, 2026 Account Penalty Notice (460 penalized accounts) strictly ban unauthorized third-party plug-ins, scripts, or client modifications. Avoid tools that alter game files or falsify device environments on your main account."),
+        ("Is Petit Planet on GeForce NOW or Steam for Mac?", "No. Petit Planet is not natively listed on Steam and has no official GeForce NOW cloud launch announced as of December 21, 2026."),
+    ]
+    body = f"""
+    <div class="answer-box">
+      <strong>No native Mac version exists.</strong> Petit Planet runs officially on <strong>Windows PC</strong>, <strong>iOS/iPadOS</strong>, and <strong>Android</strong>—not macOS—and HoYoverse has disabled Apple Silicon Mac downloads on the official App Store listing (<code>id6776621908</code>). <strong>Intel Macs</strong> can run the official Windows client via Boot Camp; <strong>Apple Silicon (M1–M4)</strong> workarounds remain unofficial, unstable, and carry Fair Play account risks.
+    </div>
+
+    <div class="table-wrap" id="mac-options">
+      <table>
+        <thead><tr><th>Method / Option</th><th>Mac Hardware</th><th>Status (Dec 2026)</th><th>Verdict &amp; Account Risk</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Native macOS / Mac App Store</strong></td><td>Apple Silicon &amp; Intel</td><td><span class="tag no">Not Available</span></td><td>Official iOS App Store listing (<code>id6776621908</code>) lists 0 Mac devices; no native macOS build announced.</td></tr>
+          <tr><td><strong>Windows via Boot Camp</strong></td><td>Intel Macs only</td><td><span class="tag yes">Official Windows Client</span></td><td>Safest Mac option on Intel hardware if your GPU meets GTX 1060 / RX 590 and 18 GB free SSD specs.</td></tr>
+          <tr><td><strong>PlayCover (iOS IPA Sideload)</strong></td><td>Apple Silicon (M1–M4)</td><td><span class="tag tbd">Unofficial / Crash-Prone</span></td><td>Community-reported Unity keyboard <code>SIGABRT</code> launch crash; PlayCover GitHub <code>#2311</code> remains open on newer macOS builds even with workaround enabled.</td></tr>
+          <tr><td><strong>CrossOver / Wine</strong></td><td>Apple Silicon &amp; Intel</td><td><span class="tag no">Unofficial / Unstable</span></td><td>Community testing reports HoYoPlay launcher and Unity initialization crashes after client updates.</td></tr>
+          <tr><td><strong>Parallels Desktop (Win ARM VM)</strong></td><td>Apple Silicon (M1–M4)</td><td><span class="tag tbd">Unofficial / Heavy Stutter</span></td><td>Runs slowly with frame pacing stutters; official notices state emulators/virtual environments are unsupported.</td></tr>
+          <tr><td><strong>Third-Party Launchers (e.g., YAAGL)</strong></td><td>Apple Silicon</td><td><span class="tag no">Unofficial / Account Risk</span></td><td>Community wrappers bypass HoYoPlay, but modifying clients or using unauthorized plug-ins violates HoYoverse Fair Play rules.</td></tr>
+          <tr><td><strong>Official Alternative (iPad / iPhone / PC)</strong></td><td>Any owner</td><td><span class="tag yes">Official &amp; Safe</span></td><td>Best zero-risk experience: shared HoYoverse account syncs progress automatically on your chosen regional server.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    {toc}
+    <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section id="official-status">
+      <h2>Official macOS, Mac App Store &amp; Cloud Status</h2>
+      <p class="pp-prose">According to HoYoverse's Official Launch FAQ (167464) and Recommended Devices notices (167463 / 167465), Petit Planet officially supports <strong>Windows PC</strong> (HoYoPlay, Epic Games Store, Google Play Games PC), <strong>iOS/iPadOS 15.0+</strong>, and <strong>Android 9+</strong> (compatible with HarmonyOS), with Nintendo Switch 2 planned for 2027. Direct verification of the <a href="https://apps.apple.com/us/app/petit-planet/id6776621908" rel="noopener noreferrer" target="_blank">official Apple App Store listing</a> confirms 132 supported iPhone/iPad models (3.76 GB initial download; 10 GB free recommended) and <strong>zero Mac compatibility entries</strong>.</p>
+      <p class="pp-prose">Petit Planet is also <strong>not listed on Steam</strong> and has <strong>no official GeForce NOW</strong> cloud streaming release as of December 21, 2026. Check full cross-device requirements on our <a href="/petit-planet/platforms/">Platforms, PC Specs &amp; File Size page</a>.</p>
+      {fig('/assets/petit-planet/store-ui/official-device-specs.webp', 'Official Petit Planet Recommended and Minimum Devices specification chart covering Windows PC, iOS, and Android', 'Official HoYoverse device chart lists Windows PC, iOS, and Android only—no macOS client is supported.', eager=True)}
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="apple-silicon">
+      <h2>Apple Silicon (M1–M4) Community Workarounds &amp; Known Blockers</h2>
+      <p class="pp-prose">Because Apple Silicon Macs cannot use Boot Camp and cannot install the iOS app natively from the Mac App Store, players looking at unofficial macOS setups run into four distinct hurdles (Community-Reported):</p>
+      <ul>
+        <li><strong>PlayCover (decrypted iOS IPA):</strong> Launching <code>com.HoYoverse.Planet</code> under PlayCover triggers a Unity iOS keyboard trampoline crash (<code>SIGABRT</code>). Inside PlayCover, open <strong>Settings → Bypasses/Misc</strong> and enable <strong>Ignore Unity Keyboard Initialization Error</strong>. However, open GitHub tracking (<code>PlayCover/PlayCover#2311</code>) documents that foreground launches on newer macOS builds can still close after one second even with that setting enabled, requiring Nightly updates and community patches.</li>
+        <li><strong>CrossOver / Wine:</strong> Standard CrossOver bottles running HoYoPlay frequently hit launcher failures or Unity initialization crashes after game patches, making them unreliable for daily play.</li>
+        <li><strong>Parallels Desktop (Windows 11 ARM VM):</strong> While a Windows ARM VM can open Windows apps on M-series Macs, graphical overhead causes heavy stuttering and high battery/memory drain compared to native iPad or Windows hardware.</li>
+        <li><strong>Community Mac wrappers (e.g., YAAGL):</strong> Open-source launchers circulate in Mac gaming communities to bypass HoYoPlay, but they require manual patching after HoYoverse updates and sit outside official client support (see account risk warning below).</li>
+      </ul>
+    </section>
+
+    <section id="intel-bootcamp">
+      <h2>Intel Mac: Native Windows via Boot Camp (Only Official Mac Path)</h2>
+      <p class="pp-prose">If you own an older <strong>Intel-based Mac</strong> with a dedicated GPU, Apple's Boot Camp lets you boot directly into <strong>Windows 10 (64-bit)</strong> and run the official PC client without emulation or wrappers:</p>
+      <ol class="quick-steps">
+        <li>Verify your Intel Mac meets the official Windows minimum specs: <strong>Windows 10 (64-bit) recommended</strong>, <strong>8 GB+ RAM</strong> (16 GB recommended), a DirectX 11.1 GPU equivalent to <strong>GTX 1060 / RX 590</strong> or higher, and at least <strong>18 GB free SSD space</strong>.</li>
+        <li>Boot into your Windows Boot Camp partition and install the official launcher from the <a href="https://planet.hoyoverse.com/en-us/home" rel="noopener noreferrer" target="_blank">Petit Planet HoYoPlay page</a> (or Epic Games Store).</li>
+        <li>Open the bottom-left library icon in HoYoPlay, select <strong>Petit Planet</strong>, and use keyboard and mouse (native controller support is not available in Version 1.0).</li>
+      </ol>
+      {fig('/assets/petit-planet/store-ui/hoyoplay-library.webp', 'Official HoYoPlay PC launcher screenshot showing the bottom-left game library button and Petit Planet card', 'Install Petit Planet through HoYoPlay on a native Windows 10/11 PC or Intel Mac Boot Camp partition.')}
+    </section>
+
+    <section id="account-safety">
+      <h2>Official Fair Play Rules &amp; Account Risk Warning</h2>
+      <div class="callout warn">
+        <strong>Official Enforcement Notice (CMS 168410, Dec 16, 2026):</strong> HoYoverse penalized <strong>460 accounts</strong> between December 4 and December 15, 2026 (credit score deductions, chat restrictions, recovery of illicit gains, and account bans) under its <em>Fair Play Statement</em>. HoYoverse strictly prohibits unauthorized third-party plug-ins, scripts, or tools that alter operating environments, modify game files, or falsify device information—and official device notices explicitly state that <strong>emulators are not supported</strong>.
+      </div>
+      <p class="pp-prose">If you care about keeping your cosmetics, Travel Pass, or Starsea Call pulls safe, do <strong>not</strong> use client patchers, decrypted IPA injectors, or unofficial launchers on your primary HoYoverse account. Official customer support for account inquiries is available in-game or via <code>planetcs_en@hoyoverse.com</code>.</p>
+    </section>
+
+    <section id="best-alternatives">
+      <h2>Safest Cross-Save Alternatives for Mac Owners</h2>
+      <ul>
+        <li><strong>Play on iPad or iPhone (recommended for Apple users):</strong> Any iPad Air (2019+) or iPhone XS+ on iOS/iPadOS 15+ runs the official App Store build natively (10 GB free), with automatic cloud saves tied to your HoYoverse account.</li>
+        <li><strong>Use a Windows PC or Android device:</strong> Progress syncs seamlessly across PC, iOS, and Android as long as you stay on the same regional server (<strong>{esc(SERVER_NAMES_TEXT)}</strong>—no server transfers). Review server lock and co-op rules in our <a href="/petit-planet/multiplayer/">Multiplayer &amp; Cross-Play guide</a> before creating your planet.</li>
+      </ul>
+    </section>
+    """
+    return body, faqs, []
+
+
 BUILDERS = {
     "": build_hub,
     "codes": build_codes,
     "updates": build_updates,
     "neighbors": build_neighbors,
+    "tika": build_tika,
     "starsea-voyage": build_starsea_voyage,
     "monetization": build_monetization,
     "hexia-vs-taffeh": build_hexia_taffeh,
@@ -2297,6 +2534,7 @@ BUILDERS = {
     "dough-farming": build_dough,
     "multiplayer": build_multiplayer,
     "platforms": build_platforms,
+    "mac": build_mac,
     "flower-breeding": build_flower_breeding,
     "vs-heartopia": build_vs_heartopia,
     "incline": build_incline,

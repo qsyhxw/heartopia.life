@@ -3,7 +3,7 @@
   "name": "Petit Planet",
   "subtitle": "LAUNCH & GAME GUIDES",
   "hub_url": "/petit-planet/",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "version": "Version 1.0 (Season of Snowfall)",
   "release_date": "December 4, 2026",
   "release_short": "Dec 4, 2026",
@@ -92,7 +92,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "og_image": "/assets/petit-planet/planet.webp"
     },
     {
@@ -125,13 +125,13 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "og_image": "/assets/petit-planet/frames/neighbors-voyage.webp",
       "related": [
+        "tika",
         "starsea-voyage",
         "voice-actors",
         "snowberry-islet",
-        "galactic-bazaar",
         ""
       ]
     },
@@ -245,12 +245,12 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-21",
       "og_image": "/assets/petit-planet/store-ui/official-device-specs.webp",
       "related": [
+        "mac",
         "multiplayer",
         "beginner-guide",
-        "monetization",
         "vs-heartopia",
         ""
       ]
@@ -385,7 +385,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "og_image": "/assets/petit-planet/frames/recipes-cooking-ui.webp",
       "related": [
         "dough-farming",
@@ -425,12 +425,12 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-21",
       "og_image": "/assets/petit-planet/frames/voice-cast-group.webp",
       "related": [
+        "tika",
         "neighbors",
         "galactic-bazaar",
-        "snowberry-islet",
         "codes",
         ""
       ]
@@ -445,13 +445,13 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "og_image": "/assets/petit-planet/frames/starsea-map-ui.webp",
       "related": [
+        "tika",
         "neighbors",
         "snowberry-islet",
         "materials",
-        "beginner-guide",
         ""
       ]
     },
@@ -474,6 +474,46 @@
         "flower-breeding",
         "multiplayer",
         "recipes",
+        ""
+      ]
+    },
+    {
+      "slug": "tika",
+      "title": "Petit Planet Tika Guide — Unlock, Shears, Gifts & Bond",
+      "h1": "Petit Planet Tika Guide: Unlock, Shears & Gifts",
+      "description": "Find Tika on Fruit-Laden Islet (Taffeh T31), solve Missing Shears, finish her furniture quest, and check loved gifts, Bond Lv. 4 weeding, and JP VA.",
+      "section": "Database",
+      "format": "entry",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-21",
+      "og_image": "/assets/petit-planet/frames/tika-official-art.webp",
+      "related": [
+        "neighbors",
+        "starsea-voyage",
+        "recipes",
+        "voice-actors",
+        ""
+      ]
+    },
+    {
+      "slug": "mac",
+      "title": "Can You Play Petit Planet on Mac? macOS Status & Options",
+      "h1": "Can You Play Petit Planet on Mac?",
+      "description": "Petit Planet has no native macOS app or Mac App Store version. Compare Apple Silicon vs Intel options, PlayCover crash status, and account rules.",
+      "section": "Systems",
+      "format": "platform",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-21",
+      "og_image": "/assets/petit-planet/store-ui/official-device-specs.webp",
+      "related": [
+        "platforms",
+        "multiplayer",
+        "beginner-guide",
+        "vs-heartopia",
         ""
       ]
     },
@@ -819,13 +859,13 @@
       "group": "permanent",
       "group_label": "Starsea Permanent",
       "avatar": "/assets/petit-planet/avatars/tika.webp",
-      "unlock": "Meet twice on Starsea Voyage islets, then reach Bond Lv. 3 with an open planet slot.",
+      "unlock": "Meet twice on Fruit-Laden Islet (Taffeh Zone T31), return her Big Shears, and reach Bond Lv. 3 with an open planet slot.",
       "loved_gifts": "Avocado, Chic Black Cat-Eye Sunglasses, Fruit Fiesta Donut, Avocuddle Experimental Planter Box",
       "likes": "Farm decor, green items, wood items, tree fruit, fruit dishes, yarn",
       "dislikes": "Wildgrass, study supplies",
       "ja_name": "ティカ",
       "ja_role": "農学生",
-      "encounter_islet": "Permanent Starsea Encounter Islets"
+      "encounter_islet": "Fruit-Laden Islet (Taffeh Zone T31)"
     },
     {
       "slug": "rebella",
@@ -1014,6 +1054,17 @@
     }
   ],
   "recipes": [
+    {
+      "name": "Fruit Fiesta Donut",
+      "level": 4,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Wheat, 1× Purple/Rare Fruit (e.g., Plump/Strange Dragon Fruit, Melon, or Strawberry)",
+      "strength": 80,
+      "effect": "Spreading Joy II (Tika loved gift)",
+      "tier": "Signature",
+      "hot": true
+    },
     {
       "name": "Simmered Fish and Bamboo Soup",
       "level": 6,

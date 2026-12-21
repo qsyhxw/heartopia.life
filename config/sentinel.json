@@ -82,7 +82,9 @@
         "/petit-planet/voice-actors/ (官方配音演员名单更新)",
         "/petit-planet/platforms/ (平台更新与 Switch 2 动态)",
         "/petit-planet/starsea-voyage/ (星海之旅、偶遇岛与限定邻居航行规则)",
-        "/petit-planet/ja/ (日文综合攻略枢纽)"
+        "/petit-planet/ja/ (日文综合攻略枢纽)",
+        "/petit-planet/tika/ (Tika 偶遇、大剪刀任务、家具与送礼指南)",
+        "/petit-planet/mac/ (Mac / macOS 游玩状态、替代方案与风控边界)"
       ]
     },
     {
@@ -96,7 +98,8 @@
       "affected": [
         "/petit-planet/ (Petit Planet 专区首页)",
         "/petit-planet/neighbors/ (新邻居实机预览)",
-        "/petit-planet/platforms/ (Switch 2 等新平台预告)"
+        "/petit-planet/platforms/ (Switch 2 等新平台预告)",
+        "/petit-planet/mac/ (macOS 或新平台官方发布预告)"
       ]
     },
     {
@@ -118,7 +121,8 @@
         "/petit-planet/neighbors/ (10 位邻居检索表与礼物解锁)",
         "/petit-planet/ (专区首页邻居预览与动态总数)",
         "/petit-planet/starsea-voyage/ (限定与常驻邻居偶遇岛索引)",
-        "/petit-planet/ja/ (日文公式名ご近所さん一覧)"
+        "/petit-planet/ja/ (日文公式名ご近所さん一覧)",
+        "/petit-planet/tika/ (Tika 官网头衔、立绘与角色档案)"
       ]
     }
   ]
