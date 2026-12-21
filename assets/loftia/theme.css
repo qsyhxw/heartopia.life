@@ -559,6 +559,57 @@ th {
   text-decoration: underline;
 }
 
+.lf-faq-inline .lf-faq-list {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 22px;
+}
+
+.lf-faq-inline details {
+  display: block;
+  background: var(--lf-surface);
+  border: 1px solid var(--lf-line);
+  border-radius: var(--lf-radius-sm);
+  box-shadow: var(--lf-shadow);
+  overflow: hidden;
+}
+
+.lf-faq-inline summary {
+  cursor: pointer;
+  padding: 14px 16px;
+  min-height: 44px;
+  font: 700 16.5px/1.35 var(--lf-font-display);
+  color: var(--lf-ink-strong);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lf-faq-inline summary::-webkit-details-marker {
+  display: none;
+}
+
+.lf-faq-inline summary:after {
+  content: "+";
+  font: 700 20px var(--lf-font-body);
+  color: var(--lf-leaf);
+  flex-shrink: 0;
+}
+
+.lf-faq-inline details[open] summary:after {
+  content: "−";
+}
+
+.lf-faq-inline details p {
+  margin: 0;
+  padding: 0 16px 15px;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: #365054;
+}
+
 .related {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-21",
   "assets": [
     {"file": "assets/loftia/world.jpg", "role": "Hub hero artwork (F9 only)", "source": "Steam AppID 2320980 official store media (Qloud Games)"},
     {"file": "assets/loftia/rails.jpg", "role": "Hub explore group banner (F9 only)", "source": "Steam AppID 2320980 official store media (Qloud Games)"},
@@ -19,6 +19,9 @@
     {"file": "assets/loftia/frames/coop-home-fps-hud.webp", "role": "In-game co-op interior with FPS/PING overlay", "source": "Steam Community Loftia gameplay screenshot by Aggie Usagi (appid 2320980, reviewed 2026-12-16)"},
     {"file": "assets/loftia/frames/steam-features-en.webp", "role": "Official English Steam store features panel", "source": "https://store.steampowered.com/app/2320980/Loftia/?l=english captured 2026-12-16"},
     {"file": "assets/loftia/frames/steam-sysreq-en.webp", "role": "Official English Steam store Windows/macOS system requirements panel", "source": "https://store.steampowered.com/app/2320980/Loftia/?l=english captured 2026-12-16"},
+    {"file": "assets/loftia/frames/loftia-register-form-en.webp", "role": "Live official loftia.gg/register English signup form confirming no referral code field", "source": "https://loftia.gg/register/?lang=en captured 2026-12-21"},
+    {"file": "assets/loftia/frames/loftia-prereg-rewards.webp", "role": "Official Pre-registration Rewards announcement graphic (Steam Hat & Early Loftian Shirt)", "source": "Steam AppID 2320980 official announcement 1844115010487958 (2026-09-16, reviewed 2026-12-21)"},
+    {"file": "assets/loftia/frames/loftia-demo-pebble-couch.webp", "role": "Official Steam Next Fest demo friend-invite teaser graphic (Pebble Couch)", "source": "Steam AppID 2320980 official announcement 1846018067929550 (2026-10-08, reviewed 2026-12-21)"},
     {"file": "assets/loftia/icons/*.webp", "count": 96, "role": "96 in-game Loftia item, fish, crop, dish, and tool icons", "source": "https://images.loftiacodex.com/icons/ (verified 2026-12-16, local copies for hub cards, nav badge, and F4 database rows)"}
   ]
 }

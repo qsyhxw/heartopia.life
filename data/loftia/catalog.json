@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-18",
-  "updatedLabel": "December 18, 2026",
+  "updated": "2026-12-21",
+  "updatedLabel": "December 21, 2026",
   "patch": "Frosted Skies Update",
   "priceUsd": "$29.99",
   "saleStatusLabel": "$23.99 (20% off; reg. $29.99)",
@@ -213,10 +213,84 @@
     {"name": "Concrete Jungle", "icon": "carbon-fiber", "district": "Gridfall", "unlock": "Gridfall progression past Historical Quarter", "tools": "Hammer Lv.3 (Carbon Fiber), Pruners Lv.2 (Power Cables), Locator", "cat": "gridfall", "highlights": "Dense late-game salvage sub-zone for Carbon Fiber (Lockboxes & Piles of Cars), Power Cables, and Residential Artifacts."},
     {"name": "Gridfall Underground & Urbex", "icon": "sand", "district": "Gridfall", "unlock": "Main Quest #22 (Beneath the Surface)", "tools": "Locator & salvage tools helpful for servers, sand, and artifacts", "cat": "gridfall", "highlights": "Old servers behind Urbex doors (Magnets), Sand piles for Glass, Holiday Chests (until Jan 26, 2027), and Underground Cave fish pools."}
   ],
+  "referralStatus": [
+    {
+      "channel": "Public Gift / Promo Codes",
+      "status": "None Active",
+      "badge": "rare",
+      "rewards": "No universal free item codes in Early Access",
+      "action": "Skip third-party code generators; check official Steam or Discord announcements if a future promo launches."
+    },
+    {
+      "channel": "Website Referral Codes (loftia.gg/register?ref=...)",
+      "status": "Field Removed",
+      "badge": "rare",
+      "rewards": "Pre-registration & Next Fest demo referral campaign closed",
+      "action": "The signup form at loftia.gg/register only shows Name, Email, and age confirmation—even when opened with a ?ref= link."
+    },
+    {
+      "channel": "Saved Pre-Reg & Demo Rewards",
+      "status": "Claimable (Eligible)",
+      "badge": "default",
+      "rewards": "Steam Hat, Early Loftian Shirt, Demo Banner; plus community-reported Pebble Couch/Chair & Early Bird pet outfit",
+      "action": "Log into loftia.gg/account and link the exact same email inside your Steam or Epic Early Access client."
+    },
+    {
+      "channel": "Kickstarter & Backer Keys",
+      "status": "Active (Backers)",
+      "badge": "uncommon",
+      "rewards": "Steam keys and pledge cosmetics (outfits, trails, pets)",
+      "action": "Sign in at loftia.gg/account to retrieve your Steam key and sync pledge entitlements to your in-game profile."
+    },
+    {
+      "channel": "Frosted Skies Free Rewards & Drops",
+      "status": "Live Now",
+      "badge": "default",
+      "rewards": "5 Holiday Chest winter outfits (until Jan 26, 2027), Kindwood Tree project rewards, windowed Twitch Drops",
+      "action": "Farm Holiday Chests across all 6 zones or contribute to The Kindwood Tree in Loftia City; no code required."
+    }
+  ],
+  "referralRewards": [
+    {
+      "item": "Steam Hat",
+      "campaign": "Pre-Registration (Sep 16 – Nov 2, 2026)",
+      "sourceType": "Official announcement",
+      "requirement": "Create or sign into a loftia.gg account and pre-register before Early Access.",
+      "availability": "Closed to new signups; claimable in-game for linked pre-registered accounts."
+    },
+    {
+      "item": "Early Loftian Shirt",
+      "campaign": "Pre-Registration (Sep 16 – Nov 2, 2026)",
+      "sourceType": "Official announcement",
+      "requirement": "Same loftia.gg pre-registration flow as the Steam Hat.",
+      "availability": "Closed to new signups; claimable in-game for linked pre-registered accounts."
+    },
+    {
+      "item": "Demo Banner",
+      "campaign": "Steam Next Fest Demo (Oct 19 – Oct 26, 2026)",
+      "sourceType": "Official announcement",
+      "requirement": "Play the Next Fest demo until entering the Player Neighborhood (~10 min), then link email & claim on loftia.gg.",
+      "availability": "Demo closed Oct 26, 2026; saved on accounts that claimed during the event."
+    },
+    {
+      "item": "Pebble Couch",
+      "campaign": "Next Fest Demo Friend Invite",
+      "sourceType": "Official teaser + Community-reported tier",
+      "requirement": "Shown in the official Oct 8 Next Fest invite teaser; community-reported as unlocked by referring friends who reached the demo neighborhood (often noted alongside a 2-friend tier).",
+      "availability": "Demo invite window closed; no live referral tracker on public loftia.gg pages."
+    },
+    {
+      "item": "Pebble Chair & Early Bird Pet Outfit",
+      "campaign": "Pre-Registration & Demo Referral",
+      "sourceType": "Community-reported",
+      "requirement": "Community-reported rewards for friends signing up via a 12-character referral link and entering the demo neighborhood (1-friend invite tier).",
+      "availability": "Not listed on public official pages as of Dec 2026; check loftia.gg/account if you participated in Oct 2026."
+    }
+  ],
   "homeFaq": [
     ["Can you sell fish in Loftia?", "You still cannot sell raw fish directly at regular shops, but since the Frosted Skies update you can earn Dews from catches at Kassim's Wishing Well in the Bamboo Forest (8 daily fish requests, donated one fish at a time). Continue donating species to Research Stations and Contribution Bins for tool upgrades—see the full 28-species Loftia fishing guide."],
     ["Is there a free Loftia demo right now?", "No public free demo is available on Steam or the Epic Games Store as of December 18, 2026. The limited-time Steam Next Fest demo ran from October 19 to October 26, 2026 and ended before Early Access launched on November 3, 2026 ($29.99 USD regular; 20% off at $23.99 USD on Steam through January 4, 2027)."],
-    ["Are there active Loftia gift codes right now?", "Loftia does not have permanent public free gift codes as of December 2026. Only Kickstarter/Backer keys (redeemed at loftia.gg/account) are permanently claimable, while Twitch Drops are offered only during official limited-time campaign windows—check our platforms & drops guide for eligibility and linking steps."],
+    ["Are there active Loftia referral codes or gift codes right now?", "Loftia has no active public free gift codes or open referral code box as of December 21, 2026—the loftia.gg/register form no longer shows a referral code field after pre-registration and the October Next Fest demo ended. Eligible pre-registered accounts, Kickstarter backers (via loftia.gg/account), and active Frosted Skies Holiday Chest runs (through January 26, 2027) are covered in our Loftia referral & gift codes guide."],
     ["Is Loftia coming to Nintendo Switch, Switch 2, PS5, Xbox, or mobile?", "Loftia is live now on Windows PC, macOS (Steam and Epic Games Store), and Steam Deck at $29.99 USD regular price (20% off at $23.99 USD on Steam through January 4, 2027 at 1:00 PM EST). Nintendo Switch is officially planned for 2027 (requiring Nintendo Switch Online). Switch 2, PS5, Xbox, and mobile have no announced release dates."],
     ["Can you play Loftia solo or offline?", "You can play Loftia solo without hitting any progression wall, and solo players can clear main quests and island upgrades alone. However, Loftia is an always-online MMO and does not support offline play."],
     ["Why is the Progression tab locked in Loftia?", "If the Progression screen inside your Pebblet is still grayed out, speak with Amani in Loftia City and finish her early permit quests. Relogging after completing the quest forces the tab to unlock if it stays stuck."],

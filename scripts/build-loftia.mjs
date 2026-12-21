@@ -191,6 +191,19 @@ function renderMapTable() {
   <div class="table-wrap"><table id="lf-map-table"><thead><tr><th>Zone / Landmark</th><th>District</th><th>Access Gate</th><th>Useful Tools</th><th>Key Highlights</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+function renderReferralStatusTable() {
+  const rows = (catalog.referralStatus || []).map(item => {
+    const cls = item.badge && item.badge !== 'default' ? ` ${esc(item.badge)}` : '';
+    return `<tr><td><strong>${esc(item.channel)}</strong></td><td><span class="lf-badge${cls}">${esc(item.status)}</span></td><td>${esc(item.rewards)}</td><td>${esc(item.action)}</td></tr>`;
+  }).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Code / Reward Channel</th><th>Status (Dec 2026)</th><th>What It Covers</th><th>What to Do</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderReferralRewardsTable() {
+  const rows = (catalog.referralRewards || []).map(item => `<tr><td><strong>${esc(item.item)}</strong></td><td>${esc(item.campaign)}</td><td>${esc(item.sourceType)}</td><td>${esc(item.requirement)}</td><td>${esc(item.availability)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Reward Item</th><th>Campaign Window</th><th>Source Level</th><th>Original Requirement</th><th>Dec 2026 Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 function expandTokens(html) {
   return html
     .replaceAll('{{FISH_TABLE}}', renderFishTable)
@@ -203,7 +216,9 @@ function expandTokens(html) {
     .replaceAll('{{PERMITS_TABLE}}', renderPermitsTable)
     .replaceAll('{{QUESTS_TABLE}}', renderQuestsTable)
     .replaceAll('{{PLATFORMS_TABLE}}', renderPlatformsTable)
-    .replaceAll('{{MAP_TABLE}}', renderMapTable);
+    .replaceAll('{{MAP_TABLE}}', renderMapTable)
+    .replaceAll('{{REFERRAL_STATUS_TABLE}}', renderReferralStatusTable)
+    .replaceAll('{{REFERRAL_REWARDS_TABLE}}', renderReferralRewardsTable);
 }
 
 const pageBySlug = new Map(pages.map(p => [p.slug, p]));
@@ -245,13 +260,28 @@ function renderPage(page) {
       ]
     });
     ldJsonTag = `<script type="application/ld+json">${bcSchema}</script>`;
+    if (Array.isArray(page.faq) && page.faq.length) {
+      const faqSchema = safeJsonLd({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: page.faq.map(([q, a]) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: {'@type': 'Answer', text: a}
+        }))
+      });
+      ldJsonTag += `\n  <script type="application/ld+json">${faqSchema}</script>`;
+    }
   }
 
+  const hasFaq = !isTrust && Array.isArray(page.faq) && page.faq.length > 0;
+  const tocItems = page.sections.map(([title, , id], index) => {
+    const secId = assertSafeSlug(id || `step-${index}`, `section id in ${page.slug}`);
+    return `<a href="#${secId}">${esc(title)}</a>`;
+  });
+  if (hasFaq) tocItems.push('<a href="#faq">Frequently asked questions</a>');
   const tocHtml = !isTrust && page.sections.length >= 4
-    ? `<div class="toc" aria-label="On this page">${page.sections.map(([title, , id], index) => {
-        const secId = assertSafeSlug(id || `step-${index}`, `section id in ${page.slug}`);
-        return `<a href="#${secId}">${esc(title)}</a>`;
-      }).join('')}</div>`
+    ? `<div class="toc" aria-label="On this page">${tocItems.join('')}</div>`
     : '';
 
   const heroHtml = page.heroFigure ? renderFigure(page.heroFigure, true) : (page.image ? renderFigure({src: page.image, alt: page.alt, width: page.imageWidth || 960, height: page.imageHeight || 540, caption: page.caption}, true) : '');
@@ -263,7 +293,9 @@ function renderPage(page) {
     const adSlot = !isTrust && index === 0 ? '<div id="heartopia_in_content" class="heartopia-ad-slot"></div>' : '';
     const extraHero = deferHeroToFirstSection && index === 0 ? heroHtml : '';
     return `<section id="${secId}"><h2>${esc(title)}</h2>${extraHero}${expandTokens(body)}</section>${adSlot}`;
-  }).join('');
+  }).join('') + (hasFaq
+    ? `<section id="faq" class="lf-faq-inline"><h2>Frequently asked questions</h2><div class="lf-faq-list">${page.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`
+    : '');
 
   const relatedSlugs = mEntry.related || page.related || ['fishing', 'materials', 'tools-upgrades', 'beginner-guide'];
   const relatedCards = relatedSlugs
