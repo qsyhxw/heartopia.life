@@ -34,6 +34,23 @@ def main() -> None:
     covenmates = DATA["covenmates"]
     revealed_count = sum(1 for c in covenmates if c["status"] == "revealed")
     area_count = len(DATA["mossport_areas"])
+    dev_updates = DATA["dev_blogs"]
+    updates_count = len(dev_updates)
+    official_blog_count = sum(1 for b in dev_updates if b.get("channel") == "Official Dev Blog")
+    steam_only_count = sum(1 for b in dev_updates if b.get("channel") == "Steam Announcement")
+    oracle_count = len(DATA["oracle_issues"])
+    lang_count = len(DATA["languages"])
+
+    # A04 / B01 channel count assertions
+    require(official_blog_count == 11, f"expected 11 Official Dev Blog entries, got {official_blog_count}")
+    require(steam_only_count == 1, f"expected 1 Steam Announcement entry, got {steam_only_count}")
+    require(updates_count == official_blog_count + steam_only_count == 12, f"expected 12 merged updates, got {updates_count}")
+    require(oracle_count == 5, f"expected 5 Witchbrook Oracle issues, got {oracle_count}")
+
+    # Exact sitemap set parity for /witchbrook/ prefix
+    expected_wb_urls = {SITE + (f"/witchbrook/{p['slug']}/" if p["slug"] else "/witchbrook/") for p in DATA["pages"]}
+    actual_wb_urls = {loc for loc in sm_entries if loc.startswith(f"{SITE}/witchbrook/")}
+    require(actual_wb_urls == expected_wb_urls, f"sitemap /witchbrook/ mismatch: expected {sorted(expected_wb_urls)}, got {sorted(actual_wb_urls)}")
 
     for page in DATA["pages"]:
         slug = page["slug"]
@@ -42,6 +59,13 @@ def main() -> None:
         require(file_path.exists(), f"Missing {rel}")
         raw = file_path.read_text(encoding="utf-8")
         soup = BeautifulSoup(raw, "html.parser")
+
+        # B01-B03 regression guards across all pages
+        require("all 12 official dev blogs" not in raw.lower(), f"{rel}: B01 regression - do not call 12 cross-channel updates '12 official dev blogs'")
+        require("12 official dev blogs" not in raw.lower(), f"{rel}: B01 regression - distinguish 11 dev blogs + 1 Steam First Look")
+        require("console certification passed on dec 16" not in raw.lower(), f"{rel}: B02 regression - Dec 16 is confirmation date, not certification date")
+        require("or post-launch physical copy" not in raw.lower(), f"{rel}: B03 regression - physical platforms not yet announced")
+        require("game pass core/standard/ultimate" not in raw.lower(), f"{rel}: B03 regression - use current Xbox Game Pass Essential/Premium/Ultimate tiers")
 
         # 1. Brand return & no host domain in header
         brand = soup.select_one("header a.wb-brand")
@@ -83,10 +107,7 @@ def main() -> None:
             for slot in ("heartopia_in_content", "heartopia_in_content_2", "heartopia_in_content_3"):
                 require(f'id="{slot}"' in raw, f"{rel}: missing ad slot {slot}")
             require(bool(soup.select_one("body[data-format]")), f"{rel}: missing data-format")
-            require(
-                soup.select_one('body[data-lifecycle="pre-release"]') is not None,
-                f"{rel}: missing data-lifecycle=\"pre-release\"",
-            )
+            require(bool(soup.select_one('body[data-lifecycle="pre-release"]')), f"{rel}: missing pre-release data-lifecycle")
 
         # 5. JSON-LD FAQ parity (question + answer text + order) & BreadcrumbList check
         faq_details = soup.select("#faq details")
@@ -128,23 +149,39 @@ def main() -> None:
             alts.append(alt.lower())
         require(len(alts) == len(set(alts)), f"{rel}: duplicate alt text detected")
 
-        # 8. Page-specific fact & format assertions (B01-B06 + 2026-12-16 dev blog)
-        if slug == "characters-romance":
+        # 8. Page-specific fact & format assertions
+        if slug == "dev-updates":
+            upd_rows = soup.select("#wb-upd-tbody tr")
+            require(len(upd_rows) == updates_count, f"{rel}: dev update rows {len(upd_rows)} != {updates_count}")
+            row_blogs = sum(1 for tr in upd_rows if tr.get("data-channel") == "Official Dev Blog")
+            row_steam = sum(1 for tr in upd_rows if tr.get("data-channel") == "Steam Announcement")
+            require(row_blogs == 11 and row_steam == 1, f"{rel}: DOM channel split {row_blogs}/{row_steam} != 11/1")
+            for tr in upd_rows:
+                require(bool(tr.get("data-date")) and tr.get("data-category") in ("milestone", "systems", "world"), f"{rel}: invalid dev update row data attributes")
+            oracle_rows = soup.select("#witchbrook-oracle tbody tr")
+            require(len(oracle_rows) == oracle_count, f"{rel}: oracle rows {len(oracle_rows)} != {oracle_count}")
+            require("/assets/witchbrook/gone-gold-celebration.webp" in raw, f"{rel}: missing Gone Gold image")
+            require("/assets/witchbrook/telekinesis-coop-decor.webp" in raw, f"{rel}: missing telekinesis image")
+            require(f"{lang_count} Confirmed Launch Languages" in raw, f"{rel}: language count mismatch")
+            require("/assets/witchbrook/updates-filter.js?v=" in raw, f"{rel}: missing updates-filter.js")
+        elif slug == "characters-romance":
             rows = soup.select("#wb-char-tbody tr")
             require(len(rows) == len(covenmates), f"{rel}: table rows {len(rows)} != {len(covenmates)}")
             avatars = soup.select("#wb-char-tbody img.wb-char-avatar")
             require(len(avatars) == len(covenmates), f"{rel}: every covenmate row must have a portrait icon")
             require("Ann Cotton" in raw, f"{rel}: missing 10th revealed covenmate Ann Cotton")
+            require("Going Steady" in raw and "locked off" in raw, f"{rel}: missing Dec 16 Going Steady co-op exclusivity rule")
             require(f"Revealed ({revealed_count})" in raw, f"{rel}: filter revealed count mismatch")
-            require("Going Steady" in raw and "lock" in raw.lower(), f"{rel}: missing 2026-12-16 Going Steady lock rule")
         elif slug == "co-op-multiplayer":
             require("/assets/witchbrook/steam-coop-features.webp" in raw, f"{rel}: missing F7 Steam store feature screenshot")
             require("/assets/witchbrook/steam-pc-specs.webp" in raw, f"{rel}: missing F7 Steam PC specs screenshot")
+            require("/assets/witchbrook/multiplayer-session-ui.webp" in raw, f"{rel}: missing Dec 16 Multiplayer Session UI screenshot")
+            require("/assets/witchbrook/yew-lane-cottages-map.webp" in raw, f"{rel}: missing Dec 16 Yew Lane cottages map screenshot")
+            require("/assets/witchbrook/waterwheel-cottage-winter.webp" in raw, f"{rel}: missing Dec 16 Waterwheel winter cottage screenshot")
+            for cottage in ("Sunroom", "Overlook", "Waterwheel"):
+                require(cottage in raw, f"{rel}: missing multiplayer cottage {cottage}")
+            require("Essential, Premium, or Ultimate" in raw, f"{rel}: missing updated Xbox Game Pass online tier names")
             require("Switch 1 Confirmed (Day 1)" in raw and "Cross-vendor matrix TBD" in raw, f"{rel}: crossplay matrix must distinguish confirmed vs TBD")
-            for cottage in DATA["coop_cottages"]:
-                require(cottage in raw, f"{rel}: missing official co-op cottage name {cottage}")
-            require("building permit" in raw.lower() and "telekinesis" in raw.lower(), f"{rel}: missing 2026-12-16 cottage permit/telekinesis rules")
-            require("Going Steady" in raw and "offline" in raw.lower(), f"{rel}: missing 2026-12-16 Going Steady lock or offline save rules")
         elif slug == "mossport-map":
             require("/assets/witchbrook/mossport-map-overview.webp" in raw, f"{rel}: missing official Mossport map image")
             rows = soup.select("#districts tbody tr")
@@ -153,9 +190,7 @@ def main() -> None:
         elif slug == "":
             require("all 11 confirmed" not in raw.lower(), f"{rel}: hub still contains conflicting 11-area claim")
             require(f"{revealed_count} of {len(covenmates)}" in raw, f"{rel}: hub revealed count mismatch")
-            require("gone gold" in raw.lower(), f"{rel}: hub missing Gone Gold status")
-            require(soup.select_one("#development-update") is not None, f"{rel}: hub missing #development-update section")
-            require(f"Launch Languages ({len(DATA['launch_languages'])})" in raw, f"{rel}: hub missing launch languages count")
+            require("/witchbrook/dev-updates/" in raw, f"{rel}: hub missing /witchbrook/dev-updates/ entry")
 
     # 9. Root More games card (entire card internal only)
     root_home = BeautifulSoup((ROOT / "index.html").read_text(encoding="utf-8"), "html.parser")
@@ -170,8 +205,10 @@ def main() -> None:
     require('id="witchbrook"' in privacy_html, 'privacy/index.html missing id="witchbrook" section')
 
     print(
-        f"PASS Witchbrook strict check ({len(DATA['pages'])} pages, {revealed_count}/{len(covenmates)} covenmates + portraits, "
-        f"{area_count} area groups, F7 store screenshots, FAQ Q/A parity, ad & script allowlist)"
+        f"PASS Witchbrook strict check ({len(DATA['pages'])} pages, {updates_count} official updates "
+        f"[{official_blog_count} dev blogs + {steam_only_count} Steam First Look], {oracle_count} Oracle issues, "
+        f"{revealed_count}/{len(covenmates)} covenmates + portraits, {area_count} area groups, "
+        "F7 store & multiplayer UI screenshots, FAQ Q/A parity, B01-B03 guards, ad & script allowlist)"
     )
 
 

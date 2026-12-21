@@ -4,18 +4,18 @@
   "subtitle": "MAGIC COLLEGE & MOSSPORT GUIDES",
   "hub_url": "/witchbrook/",
   "updated": "2026-12-21",
-  "data_version": "Official witchbrook.com & Steam AppID 1846700 snapshot (2026-12-21, Gone Gold & Multiplayer Dev Blog)",
-  "dev_status": "Gone Gold (Dec 16, 2026 · Console certification passed)",
+  "data_version": "Official witchbrook.com & Steam AppID 1846700 snapshot (2026-12-21, Gone Gold)",
+  "milestone_status": "Gone Gold (confirmed Dec 16, 2026)",
   "release_date": "January 28, 2027",
   "release_short": "Jan 28, 2027",
   "price_usd": "$24.99 USD",
   "contact_email": "contact@heartopia.life",
   "official_map_markers_count": 15,
-  "launch_languages": [
+  "languages": [
     "English",
     "French",
     "German",
-    "Spanish (Spain)",
+    "Spanish",
     "Brazilian Portuguese",
     "Japanese",
     "Korean",
@@ -23,55 +23,15 @@
     "Simplified Chinese",
     "Traditional Chinese"
   ],
-  "coop_cottages": [
-    "Sunroom",
-    "Overlook",
-    "Waterwheel"
-  ],
-  "dev_updates": [
-    {
-      "date": "2026-12-16",
-      "title": "Dev Blog: Multiplayer in Mossport (Gone Gold)",
-      "summary": "Confirmed Witchbrook has gone gold across all launch platforms with console certification complete; detailed 1–4 player online co-op unlock timing, 3 extra cottages (Sunroom, Overlook, Waterwheel) plus solo building permits, telekinesis co-op decorating, character vs host-world progression, Going Steady lock rules, and profiles for Ann, Vivi, and Klaus."
-    },
-    {
-      "date": "2026-10-28",
-      "title": "Release Date Announcement & PS5 Day One",
-      "summary": "Locked January 28, 2027 digital launch at $24.99 USD, added PlayStation 5 for Day One release alongside PC (Steam), Switch, Switch 2, and Xbox (Game Pass Day One), confirmed 10 launch languages, and announced post-launch physical Standard and Collector's editions."
-    },
-    {
-      "date": "2026-09-10",
-      "title": "Dev Blog: Dating on Campus",
-      "summary": "Confirmed 11 romanceable covenmate slots, post-office stationery cards (date, going steady, breakup), two-activity date planning with 200+ world date-chatter spots, and introduced Leif Blomgren and Evadne Gladwin."
-    },
-    {
-      "date": "2026-08-12",
-      "title": "Dev Blog: Building a Home",
-      "summary": "Showcased Shadbrook Cottage interior/garden customization, 600+ color-swap furniture items at Harbour Home, and added Korean and Russian localization."
-    },
-    {
-      "date": "2026-06-18",
-      "title": "Dev Blog: Life at Witchbrook",
-      "summary": "Detailed the seasonal academic year, college enrollment, semester exams, spellcasting progression, and running a witch delivery business."
-    },
-    {
-      "date": "2025-11-26",
-      "title": "Dev Blog: Express Yourself! & Winter Preview",
-      "summary": "Revealed layered character customization and seasonal weather life in Mossport (followed by the Dec 15, 2025 Winter comes to Mossport update)."
-    },
-    {
-      "date": "2025-10-15",
-      "title": "Development Update & World Map Reveal",
-      "summary": "Shifted launch out of Winter 2025 to expand world detail, platforms, and languages, and unveiled the interactive Map of Mossport."
-    }
-  ],
   "official_links": [
     { "label": "Official Witchbrook Site", "url": "https://www.witchbrook.com/" },
+    { "label": "Official Dev Blog", "url": "https://www.witchbrook.com/blog/" },
     { "label": "Steam Store Page", "url": "https://store.steampowered.com/app/1846700/Witchbrook/" },
     { "label": "Official Map of Mossport", "url": "https://www.witchbrook.com/map-of-mossport/" }
   ],
   "nav": [
     { "slug": "", "label": "Witchbrook", "href": "/witchbrook/" },
+    { "slug": "dev-updates", "label": "Dev Updates", "href": "/witchbrook/dev-updates/" },
     { "slug": "characters-romance", "label": "Characters & Romance", "href": "/witchbrook/characters-romance/" },
     { "slug": "co-op-multiplayer", "label": "Co-Op & Crossplay", "href": "/witchbrook/co-op-multiplayer/" },
     { "slug": "mossport-map", "label": "Mossport Map", "href": "/witchbrook/mossport-map/" }
@@ -91,6 +51,20 @@
       "og_image": "/assets/witchbrook/college-bridge.webp"
     },
     {
+      "slug": "dev-updates",
+      "title": "Witchbrook Dev Updates — Gone Gold, Dev Blogs & Oracle",
+      "h1": "Witchbrook Dev Updates, Dev Blogs & Oracle Tracker",
+      "description": "Witchbrook has gone gold for its Jan 28, 2027 launch. Filter all 12 official developer updates (11 dev blogs + Steam First Look), 5 Oracle issues, and news.",
+      "section": "Updates",
+      "format": "other",
+      "nav": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-21",
+      "og_image": "/assets/witchbrook/gone-gold-celebration.webp",
+      "related": ["co-op-multiplayer", "characters-romance", "mossport-map", ""]
+    },
+    {
       "slug": "characters-romance",
       "title": "Witchbrook Romance Guide — 10 Revealed Covenmates",
       "h1": "Witchbrook Characters & Romance Guide",
@@ -102,7 +76,7 @@
       "plain": false,
       "updated": "2026-12-21",
       "og_image": "/assets/witchbrook/calico-romance.webp",
-      "related": ["co-op-multiplayer", "mossport-map", ""]
+      "related": ["dev-updates", "co-op-multiplayer", "mossport-map", ""]
     },
     {
       "slug": "co-op-multiplayer",
@@ -116,7 +90,7 @@
       "plain": false,
       "updated": "2026-12-21",
       "og_image": "/assets/witchbrook/coop-festival.webp",
-      "related": ["characters-romance", "mossport-map", ""]
+      "related": ["dev-updates", "characters-romance", "mossport-map", ""]
     },
     {
       "slug": "mossport-map",
@@ -130,7 +104,7 @@
       "plain": false,
       "updated": "2026-12-15",
       "og_image": "/assets/witchbrook/mossport-map-overview.webp",
-      "related": ["characters-romance", "co-op-multiplayer", ""]
+      "related": ["dev-updates", "characters-romance", "co-op-multiplayer", ""]
     },
     {
       "slug": "about",
@@ -142,7 +116,7 @@
       "nav": false,
       "footer": false,
       "plain": true,
-      "updated": "2026-12-15",
+      "updated": "2026-12-21",
       "og_image": "/assets/witchbrook/college-bridge.webp"
     },
     {
@@ -161,15 +135,22 @@
   ],
   "hub_cards": [
     {
+      "title": "Dev Updates, Gone Gold & Oracle",
+      "summary": "Gone Gold milestone, all {updates} official developer updates ({official_blogs} dev blogs + Steam First Look), {oracle} Oracle issues, and {langs} languages.",
+      "href": "/witchbrook/dev-updates/",
+      "thumb": "/assets/witchbrook/thumb-dev-updates.webp",
+      "alt": "Golden celebration room in Witchbrook filled with trophies, golden ducks, gift boxes, and a crowned character"
+    },
+    {
       "title": "Characters & Romance Roster",
-      "summary": "{revealed} of {total} covenmates revealed with birthdays, addresses, portraits, and date card rules.",
+      "summary": "{revealed} of {total} covenmates revealed with birthdays, addresses, portraits, and Going Steady co-op rules.",
       "href": "/witchbrook/characters-romance/",
       "thumb": "/assets/witchbrook/thumb-characters.webp",
       "alt": "Apartment above Calico in Mossport showing a heart icon above a pink-haired classmate"
     },
     {
-      "title": "Co-Op, Couch Co-Op & Crossplay",
-      "summary": "1–4 player online co-op, no local split-screen, Switch 1/2 crossplay, and Steam specs.",
+      "title": "Co-Op, Cottages & Crossplay",
+      "summary": "1–4 player online co-op, Sunroom/Overlook/Waterwheel cottages, progression rules, and Switch 1/2 crossplay.",
       "href": "/witchbrook/co-op-multiplayer/",
       "thumb": "/assets/witchbrook/thumb-coop.webp",
       "alt": "Online co-op players with visible nameplates visiting stalls and the Dough Bros truck at a Mossport market"
@@ -182,25 +163,148 @@
       "alt": "Illustrated Map of Mossport overview from Witchbrook College in the north to the southern coast"
     },
     {
-      "title": "Release Date, Price & Platforms",
-      "summary": "Jan 28, 2027 digital launch at $24.99, Day One Xbox Game Pass, and Steam PC specs.",
+      "title": "Release Date, Price & Languages",
+      "summary": "Jan 28, 2027 digital launch at $24.99, Day One Xbox Game Pass, {langs} languages, and Steam PC specs.",
       "href": "/witchbrook/#release-platforms",
       "thumb": "/assets/witchbrook/thumb-platforms.webp",
       "alt": "Mossport downtown street showing a local town bus, moped rider, and outdoor cafe seating"
     },
     {
       "title": "Magic Classes & Progression",
-      "summary": "Alchemy, Astrology, Tarot, and Rituals exams plus earning College Merits.",
+      "summary": "Alchemy, Astrology, Tarot, and Rituals exams plus earning College Merits and Stardew Valley comparison.",
       "href": "/witchbrook/#magic-classes",
       "thumb": "/assets/witchbrook/thumb-classes.webp",
       "alt": "Professor Wixx leading a practical alchemy demonstration inside a Witchbrook classroom"
+    }
+  ],
+  "dev_blogs": [
+    {
+      "date": "2026-12-16",
+      "channel": "Official Dev Blog",
+      "title": "Dev Blog: Multiplayer in Mossport",
+      "category": "milestone",
+      "category_label": "Milestone & Co-Op",
+      "summary": "Confirmed Witchbrook had passed console certification and gone gold for its Jan 28, 2027 launch, spotlighted Ann Cotton, Vivi Barcenas, and Klaus Landry, and published the full online co-op Q&A (Sunroom, Overlook, and Waterwheel cottages, solo building permits, telekinesis decorating, character vs host-world progression, Going Steady exclusivity, and offline host rules)."
     },
     {
-      "title": "Witchbrook vs Stardew Valley",
-      "summary": "How Witchbrook shifts focus from large-scale farming to magic college, witch errands, and broom flight.",
-      "href": "/witchbrook/#stardew-comparison",
-      "thumb": "/assets/witchbrook/thumb-stardew.webp",
-      "alt": "A witch summoning a rain cloud to water garden beds outside a glass greenhouse"
+      "date": "2026-10-31",
+      "channel": "Official Dev Blog",
+      "title": "Trick or Treat (Halloween Dev Post)",
+      "category": "world",
+      "category_label": "World & Events",
+      "summary": "Shared a seasonal Halloween festival teaser highlighting Mossport trick-or-treating and holiday community festivities."
+    },
+    {
+      "date": "2026-10-27",
+      "channel": "Official Dev Blog",
+      "title": "Release Date Announcement",
+      "category": "milestone",
+      "category_label": "Milestone & Release",
+      "summary": "Locked the January 28, 2027 release date (cross-posted to Steam on Oct 28), confirmed PlayStation 5 Day One launch (with PlayEveryWare), set the $24.99 digital price, revealed post-launch physical Standard and Collector's Editions (platforms to be announced later), confirmed all 10 launch languages, introduced covenmate Kiara Chandra, and debuted the Autumn Suite OST track."
+    },
+    {
+      "date": "2026-09-10",
+      "channel": "Official Dev Blog",
+      "title": "Dev Blog: Dating on Campus",
+      "category": "systems",
+      "category_label": "Gameplay & Characters",
+      "summary": "Detailed the stationery card romance system (Date, Confession, Going Steady, and Breakup cards), customizable Mossport date venues, final internal playtest progress, and character profiles for Leif Blomgren and Evadne Gladwin."
+    },
+    {
+      "date": "2026-08-12",
+      "channel": "Official Dev Blog",
+      "title": "Dev Blog: Building a Home",
+      "category": "systems",
+      "category_label": "Gameplay & Systems",
+      "summary": "Showcased cottage interior decoration, witch gardens, outbuildings, and multiplayer friend cottages; confirmed final text submission to localization teams and added Korean and Russian language support."
+    },
+    {
+      "date": "2026-06-19",
+      "channel": "Official Dev Blog",
+      "title": "Dev Blog: Life at Witchbrook",
+      "category": "systems",
+      "category_label": "Gameplay & Systems",
+      "summary": "Walked through a student witch's academic year—enrollment, witch business orders, classes, assignments, exams, wellbeing, graduation, and covenmate storylines—plus studio playtest and translation updates (cross-posted to Steam on Jun 18)."
+    },
+    {
+      "date": "2025-12-15",
+      "channel": "Official Dev Blog",
+      "title": "Dev Blog: Winter comes to Mossport",
+      "category": "world",
+      "category_label": "World & Characters",
+      "summary": "Revealed Mossport's winter snowscape and seasonal decorations, featured composer David Fenn's Winter Suite soundtrack preview, and introduced witch-mechanic covenmate Pip Marin."
+    },
+    {
+      "date": "2025-11-26",
+      "channel": "Official Dev Blog",
+      "title": "Dev Blog: Express Yourself!",
+      "category": "systems",
+      "category_label": "Gameplay & Systems",
+      "summary": "Senior Artist Jade Evans broke down the character creator and its 11-layer clothing system (excluding hair, fringes, and facial hair), totaling 1,300 hand-drawn animation frames across inclusive skin tones and styles."
+    },
+    {
+      "date": "2025-10-15",
+      "channel": "Official Dev Blog",
+      "title": "Development Update & World Map Reveal",
+      "category": "milestone",
+      "category_label": "Milestone & World",
+      "summary": "Announced the shift out of the original Winter 2025 window to expand platform and language scope, and unveiled the interactive illustrated Map of Mossport with 15 playable landmarks."
+    },
+    {
+      "date": "2025-08-12",
+      "channel": "Official Dev Blog",
+      "title": "Dev Blog: Back to School",
+      "category": "world",
+      "category_label": "World & Characters",
+      "summary": "Producer Rosie Ball explained Witchbrook College's magic curriculum (Alchemy, Astrology, Tarot, and higher-tier Rituals and Arcane Arts), Cambridge-inspired architecture, and introduced campus news editor Eli Ivers."
+    },
+    {
+      "date": "2025-06-05",
+      "channel": "Official Dev Blog",
+      "title": "Dev Blog: Spellbound by Simulation",
+      "category": "systems",
+      "category_label": "Gameplay & Systems",
+      "summary": "CTO Rodrigo detailed the simulation powering Mossport's seasons, autonomous NPC daily schedules, weather, and town transit traffic, and introduced classmate Hana Satō."
+    },
+    {
+      "date": "2025-03-27",
+      "channel": "Steam Announcement",
+      "title": "Witchbrook First Look",
+      "category": "milestone",
+      "category_label": "Milestone & Release",
+      "summary": "Steam announcement launching the First Look trailer, confirming co-development between Chucklefish and Robotality, and revealing up to 4-player online co-op."
+    }
+  ],
+  "oracle_issues": [
+    {
+      "issue": "Issue #5",
+      "in_world_date": "20th Summer",
+      "title": "The Quiet Side of Summer",
+      "highlights": "A stroll along the quiet end of Parasol Sands, a study tip on the Mossport bus loop, and a community plea about flyers."
+    },
+    {
+      "issue": "Issue #4",
+      "in_world_date": "1st Summer",
+      "title": "A Shore Thing: Welcome to the Boardwalk!",
+      "highlights": "Summer arrives at the seaside boardwalk, an amateur photographer deals with a seagull problem, and Mossport missed connections."
+    },
+    {
+      "issue": "Issue #3",
+      "in_world_date": "21st Spring",
+      "title": "Civic Witchcraft: Helping Your Community",
+      "highlights": "What civic witchcraft means in Mossport, a student nervous about entering the library, and local craft submissions."
+    },
+    {
+      "issue": "Issue #2",
+      "in_world_date": "1st Spring",
+      "title": "Bursting in Blooms: Annual Tulip Festival Returns",
+      "highlights": "Annual Tulip Festival preview, greeting from new Witchbrook Oracle editor Eli Ivers, and a student struggling to stay on a broom."
+    },
+    {
+      "issue": "Issue #1",
+      "in_world_date": "Autumn 28th October",
+      "title": "Autumn Comes To Mossport",
+      "highlights": "A pumpkin-growing scandal at Wild Flower, Dear Dusty advice on doughnut romance, and an organized Mossport trick-or-treat."
     }
   ],
   "covenmates": [
@@ -272,7 +376,7 @@
       "season_order": 315,
       "home": "2 Casterwick Avenue",
       "portrait": "/assets/witchbrook/portraits/kiara.webp",
-      "details": "Sharp, formidable witch with a piercing stare and pragmatic command of arcane and demonic matters."
+      "details": "Sharp, formidable post-grad witch with a piercing stare and pragmatic command of arcane and demonic matters."
     },
     {
       "slug": "vivi",
@@ -282,7 +386,7 @@
       "season_order": 225,
       "home": "1 Shadhollow Forest",
       "portrait": "/assets/witchbrook/portraits/vivi.webp",
-      "details": "Curious woodland newcomer from the big city living in a rustic cottage inside Shadhollow Forest, filling field notes and helping a magical salamander she found in the woods."
+      "details": "Curious woodland newcomer from the big city living deep in Shadhollow Forest; fills field notes on local nature and cares for a wandering magical salamander."
     },
     {
       "slug": "klaus",
@@ -292,7 +396,7 @@
       "season_order": 413,
       "home": "4 Adelard Cross",
       "portrait": "/assets/witchbrook/portraits/klaus.webp",
-      "details": "Shy, bookish student often helping behind the library desk who channels his vivid imagination into developing his own tabletop role-playing game campaigns."
+      "details": "Bookish, scholarly student often helping behind the college library desk and designing his own tabletop RPG campaigns."
     },
     {
       "slug": "ann",
@@ -302,7 +406,7 @@
       "season_order": 421,
       "home": "6 Ori Lane",
       "portrait": "/assets/witchbrook/portraits/ann.webp",
-      "details": "Shy, soft-spoken covenmate living at 6 Ori Lane who gives the sense she is quietly hiding more than just her thoughts."
+      "details": "Shy, soft-spoken wallflower living at 6 Ori Lane who gives the sense she is quietly hiding more than just her thoughts."
     },
     {
       "slug": "coming-soon-11",
@@ -332,7 +436,7 @@
       "area": "Shadbrook Cottage & Yew Lane",
       "zone": "West / Residential",
       "official_markers": "Shadbrook Cottage",
-      "activities": "Decorate your two-story cottage, tend the greenhouse garden, fish nearby waters, and host co-op neighbour cottages along Yew Lane."
+      "activities": "Decorate your two-story cottage, tend the greenhouse garden, fish nearby waters, and unlock Sunroom, Overlook, and Waterwheel cottages along Yew Lane."
     },
     {
       "area": "Market Row & High Street",
