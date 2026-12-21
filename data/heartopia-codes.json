@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-20",
+  "lastChecked": "2026-12-21",
   "sources": [
     "https://heartopia-plus.com/giftcode/",
     "https://heartopia-life.me/wiki/codes",
@@ -14,12 +14,30 @@
   ],
   "active": [
     {
+      "code": "HAPPYHOUR",
+      "reward": "50 Moonlight Crystals, 50,000 Gold, 3 Mermaid Perfume, 3 Mermaid Fish Attractor, 5 Crafty Repair Kits, 10 Premium Fertilizer",
+      "expires": "2027-01-31 15:59 UTC",
+      "expiresAt": "2027-01-31T15:59:00.000Z",
+      "status": "new",
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "sourceCount": 3,
+      "sources": [
+        "https://heartopia-plus.com/giftcode/",
+        "https://heartopiaguide.com/codes/",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
+      ],
+      "verification": "Confirmed by 3 independent current sources",
+      "note": "Cross-checked across three independent trackers on 2026-12-21. No in-game redemption test.",
+      "needsCheck": false
+    },
+    {
       "code": "letsgoall100",
-      "reward": "Free rewards",
-      "expires": "2026-12-24 / 2026-12-31 (?)",
+      "reward": "10 Wishing Stars, 1 Rainbow Bouquet, 2 Surprise Gacha",
+      "expires": "2026-12-31 15:59 UTC",
       "status": "active",
       "firstSeen": "2026-11-19",
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "sourceCount": 4,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
@@ -29,16 +47,17 @@
         "https://heartopia-plus.com/giftcode/"
       ],
       "verification": "Confirmed by independent current lists",
-      "note": "Reports disagree on the deadline. Recheck before December 24.",
-      "needsCheck": false
+      "note": "Rewards and 2026-12-31 15:59 UTC deadline cross-checked on 2026-12-21.",
+      "needsCheck": false,
+      "expiresAt": "2026-12-31T15:59:00.000Z"
     },
     {
       "code": "WHIMSY12",
-      "reward": "Free rewards",
-      "expires": "2027-01-03",
+      "reward": "300 Moonlight Crystals",
+      "expires": "2027-01-03 21:59 UTC",
       "status": "active",
       "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "sourceCount": 6,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
@@ -50,9 +69,9 @@
         "https://heartopia-plus.com/giftcode/"
       ],
       "verification": "Confirmed by independent current lists",
-      "note": "Only the expiry date is corroborated. Reward amounts differ across lists.",
+      "note": "Rewards and deadline cross-checked on 2026-12-21. No in-game redemption test.",
       "needsCheck": false,
-      "expiresAt": "2027-01-03T23:59:00.000Z"
+      "expiresAt": "2027-01-03T21:59:00.000Z"
     },
     {
       "code": "MANAGE1205",
@@ -60,7 +79,7 @@
       "expires": "2027-01-03 21:59 UTC",
       "status": "active",
       "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "sourceCount": 5,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
@@ -83,7 +102,7 @@
       "expiresAt": "2027-01-03T21:59:00.000Z",
       "status": "active",
       "firstSeen": "2026-12-06",
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "sourceCount": 6,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
@@ -105,7 +124,7 @@
       "expires": "2027-02-05 15:59 UTC",
       "status": "active",
       "firstSeen": "2026-12-07",
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "sourceCount": 6,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
@@ -127,7 +146,7 @@
       "expires": "2027-01-03 21:59 UTC",
       "status": "active",
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "sourceCount": 5,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
@@ -161,17 +180,17 @@
       "reward": "10 Moonlight Crystals",
       "expiresAt": "2026-12-24T03:00:00.000Z",
       "expires": "2026-12-24 03:00 UTC",
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "needsCheck": false
     },
     {
       "code": "n8a5q3m1r7k2",
-      "reward": "Free rewards",
-      "expires": "2027-02-05 23:59 UTC",
-      "expiresAt": "2027-02-05T23:59:00.000Z",
-      "status": "new",
+      "reward": "3 Wishing Stars, 5 Repair Kits, 10 Growth Boosters",
+      "expires": "2027-02-05 15:59 UTC",
+      "expiresAt": "2027-02-05T15:59:00.000Z",
+      "status": "active",
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "sourceCount": 6,
       "sources": [
         "https://hatopedia.com/",
@@ -182,7 +201,7 @@
         "https://heartopia-plus.com/giftcode/"
       ],
       "verification": "Confirmed by 2 independent current sources",
-      "note": "Automatically published after the code quality gate passed.",
+      "note": "Rewards and deadline cross-checked on 2026-12-21.",
       "needsCheck": false
     }
   ],

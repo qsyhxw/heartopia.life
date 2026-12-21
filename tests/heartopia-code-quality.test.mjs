@@ -130,3 +130,14 @@ test('partial outage blocks even one unsupported withdrawal but permits confirme
   assert.throws(() => checkPublication(six, six.slice(1), 9, 12, 9, pending), /partial outage/);
   checkPublication(six, six.slice(1), 9, 12, 9, []);
 });
+
+test('captures all-uppercase alphabetic event codes in active sections while blocking UI words', () => {
+  const one = extractCandidateSignals('<h2>Active codes</h2><p>HAPPYHOUR — Expires 2027-01-31 15:59 UTC | SETTINGS MAILBOX</p>', 'https://one.example/codes', known, stopwords);
+  const two = extractCandidateSignals('<h2>配布中のギフトコード</h2><tr><td>HAPPYHOUR</td><td>月の水晶×50</td></tr>', 'https://two.example/codes', known, stopwords);
+  assert.equal(one.has('settings'), false);
+  assert.equal(one.has('mailbox'), false);
+  assert.equal(one.has('happyhour'), true);
+  assert.deepEqual([...one.get('happyhour').expiryHints], ['2027-01-31T15:59:00.000Z']);
+  const hit = mergeSignal(mergeSignal(null, one.get('happyhour')), two.get('happyhour'));
+  assert.deepEqual(promotionDecision(hit), { publish: true, reason: 'two_independent_current_sources' });
+});

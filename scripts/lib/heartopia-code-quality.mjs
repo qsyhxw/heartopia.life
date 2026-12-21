@@ -106,6 +106,22 @@ export function earliestExpiry(hit) {
   return values[0] || null;
 }
 
+const UPPER_UI_STOPWORDS = new Set([
+  'HEADING', 'HEARTOPIA', 'REWARDS', 'EXPIRED', 'WORKING', 'GENERAL', 'MAILBOX', 'SETTINGS',
+  'UPDATED', 'CURRENT', 'ACTIVE', 'REDEEM', 'CLAIMED', 'OFFICIAL', 'DISCORD',
+  'TWITTER', 'YOUTUBE', 'FACEBOOK', 'PRIVACY', 'CONTACT', 'JANUARY', 'FEBRUARY',
+  'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER', 'MOONLIGHT', 'CRYSTALS',
+  'WISHING', 'MERMAID', 'PERFUME', 'FERTILIZER', 'TROUBLESHOOT', 'FREQUENTLY',
+  'QUESTIONS', 'NAVIGATION', 'SUMMARY', 'ARCHIVE', 'HISTORY', 'WINDOWS', 'ANDROID'
+]);
+
+function isUppercaseAlphaCode(code, section, isHeadingLine = false) {
+  return !isHeadingLine
+    && section === 'active'
+    && /^[A-Z]{7,20}$/.test(code)
+    && !UPPER_UI_STOPWORDS.has(code);
+}
+
 export function extractCandidateSignals(html, url, knownCodes, stopwords) {
   const role = sourceRole(url);
   const source = sourceIdentity(url);
@@ -118,10 +134,11 @@ export function extractCandidateSignals(html, url, knownCodes, stopwords) {
   const tokenRe = /\b[A-Za-z0-9][A-Za-z0-9_-]{5,31}\b/g;
 
   for (const line of htmlToLines(html)) {
+    const isHeadingLine = line.startsWith('[[HEADING]]');
     section = sectionFromLine(line) || section;
-    // 把每个日期分配给同一行里最近的「含字母和数字」的 token（即码候选），避免一行多码时串号。
+    // 把每个日期分配给同一行里最近的码候选（含字母+数字，或 active 区块里的全大写词码），避免一行多码时串号。
     const spots = [...line.matchAll(/\b[A-Za-z0-9][A-Za-z0-9_-]{5,31}\b/g)]
-      .filter((m) => /[a-z]/i.test(m[0]) && /\d/.test(m[0]))
+      .filter((m) => (/[a-z]/i.test(m[0]) && /\d/.test(m[0])) || isUppercaseAlphaCode(m[0], section, isHeadingLine))
       .map((m) => ({ index: m.index, key: normalizeCode(m[0]) }));
     const hintsByKey = new Map();
     for (const date of extractExpiryHints(line)) {
@@ -143,7 +160,8 @@ export function extractCandidateSignals(html, url, knownCodes, stopwords) {
       // 过滤 CSS 类名（如 text-neutral-700、bg-neutral-100、border-0），它们常出现在攻略页的内联样式里。
       if (/^(text|bg|border|font|ring|shadow|flex|grid|gap|space|rounded|leading|tracking|min|max|inset|object|overflow|z|opacity|items|justify)-/i.test(code)) continue;
       if (!knownCodes.has(key)) {
-        if (!/^[a-z0-9_-]+$/i.test(code) || !/\d/.test(code) || !/[a-z]/i.test(code)) continue;
+        const hasAlphaNum = /^[a-z0-9_-]+$/i.test(code) && /\d/.test(code) && /[a-z]/i.test(code);
+        if (!hasAlphaNum && !isUppercaseAlphaCode(code, section, isHeadingLine)) continue;
         if (!section && !/\b(codes?|redeem|gift|rewards?|active|expired|working|claim)\b|ギフトコード|선물 코드|兌換碼|禮包碼/i.test(line)) continue;
       }
 
