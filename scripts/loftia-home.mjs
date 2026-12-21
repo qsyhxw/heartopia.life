@@ -186,36 +186,47 @@ export function renderHome({headScripts, adUnits}) {
   <a class="skip" href="#main">Skip to content</a>
   ${renderHeader('')}
   <main id="main">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">UPDATED ${esc(catalog.updatedLabel.toUpperCase())} · ${esc(catalog.patch.toUpperCase())}</p>
-        <h1>Loftia Guides &amp; Wiki</h1>
-        <p class="hero-description">Direct answers for Loftia’s solarpunk sky-island MMO—covering all ${fishCount} aquatic catches, ${matCount} materials, top Dew recipes, tool upgrades, pets, and every main quest unlock.</p>
-        <p class="status"><span aria-hidden="true"></span> Early Access · PC/Mac/Deck · ${esc(catalog.saleStatusLabel || `${catalog.priceUsd} USD`)} · Online MMO</p>
-        <div class="hero-actions">
-          <a class="button" href="/loftia/fishing/">All ${fishCount} fish locations <span aria-hidden="true">→</span></a>
-          <a class="text-action" href="/loftia/beginner-guide/">New player &amp; quest order →</a>
+    <section class="lf-sky-hero hero" aria-label="Loftia Early Access overview">
+      <img class="lf-sky-bg" src="/assets/loftia/world.jpg" alt="" width="1920" height="1080" aria-hidden="true" fetchpriority="high">
+      <div class="lf-sky-hero-in">
+        <div class="hero-copy">
+          <p class="eyebrow">UPDATED ${esc(catalog.updatedLabel.toUpperCase())} · ${esc(catalog.patch.toUpperCase())}</p>
+          <h1>Loftia Guides &amp; Wiki</h1>
+          <p class="hero-description">Direct answers for Loftia’s solarpunk sky-island MMO—covering all ${fishCount} aquatic catches, ${matCount} materials, top Dew recipes, tool upgrades, pets, and every main quest unlock.</p>
+          <p class="status"><span aria-hidden="true"></span> Early Access · PC/Mac/Deck · ${esc(catalog.saleStatusLabel || `${catalog.priceUsd} USD`)} · Online MMO</p>
+          <div class="hero-actions">
+            <a class="button" href="/loftia/fishing/">All ${fishCount} fish locations <span aria-hidden="true">→</span></a>
+            <a class="text-action" href="/loftia/beginner-guide/">New player &amp; quest order →</a>
+          </div>
         </div>
-      </div>
-      <div class="hero-visual">
-        <img src="/assets/loftia/world.jpg" alt="Loftia players gathered beside waterfalls in a green Hanging Gardens valley" width="1920" height="1080" fetchpriority="high">
-        <div class="visual-caption">
-          <span>${esc(milestone.badge)}</span>
-          <strong>${esc(milestone.headline)}</strong>
+        <div class="hero-visual">
+          <img src="/assets/loftia/hanging-gardens.webp" alt="Loftia solarpunk Hanging Gardens floating sky islands with waterfalls and green terraces" width="1280" height="720" fetchpriority="high">
+          <div class="visual-caption">
+            <span>${esc(milestone.badge)}</span>
+            <strong>${esc(milestone.headline)}</strong>
+          </div>
+          <div class="lf-island-stats" aria-label="Loftia Early Access coverage">
+            <div><strong>${mapCount}</strong><span>Sky Zones</span></div>
+            <div><strong>${fishCount}</strong><span>Fish</span></div>
+            <div><strong>${matCount}</strong><span>Materials</span></div>
+            <div><strong>${activePetCount}</strong><span>Pets</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="jump-bar">
-      <span>Quick jump</span>
-      <a href="/loftia/map/"><img class="lf-icon-sm" src="/assets/loftia/icons/propeller.webp" alt="" width="24" height="24">Map (${mapCount})</a>
-      <a href="/loftia/fishing/"><img class="lf-icon-sm" src="/assets/loftia/icons/european-mudminnow.webp" alt="" width="24" height="24">Fishing (${fishCount})</a>
-      <a href="/loftia/materials/"><img class="lf-icon-sm" src="/assets/loftia/icons/carbon-fiber.webp" alt="" width="24" height="24">Materials (${matCount})</a>
-      <a href="/loftia/money-making/"><img class="lf-icon-sm" src="/assets/loftia/icons/radish-kimchi.webp" alt="" width="24" height="24">Dew &amp; Food</a>
-      <a href="/loftia/tools-upgrades/"><img class="lf-icon-sm" src="/assets/loftia/icons/hammer-lv-2.webp" alt="" width="24" height="24">Tools</a>
-      <a href="/loftia/pets/"><img class="lf-icon-sm" src="/assets/loftia/icons/carrot.webp" alt="" width="24" height="24">Pets (${activePetCount})</a>
+    <div class="lf-dock-wrap">
+      <nav class="jump-bar lf-cards" data-hub-entries aria-label="Core Loftia databases">
+        <a href="/loftia/map/"><span class="lf-dock-ic"><img class="lf-icon-sm" src="/assets/loftia/icons/propeller.webp" alt="" width="28" height="28"></span><span class="lf-dock-txt"><strong>Map (${mapCount})</strong><small>${mapCount} zones</small></span></a>
+        <a href="/loftia/fishing/"><span class="lf-dock-ic"><img class="lf-icon-sm" src="/assets/loftia/icons/european-mudminnow.webp" alt="" width="28" height="28"></span><span class="lf-dock-txt"><strong>Fishing</strong><small>${fishCount} catches</small></span></a>
+        <a href="/loftia/materials/"><span class="lf-dock-ic"><img class="lf-icon-sm" src="/assets/loftia/icons/carbon-fiber.webp" alt="" width="28" height="28"></span><span class="lf-dock-txt"><strong>Materials</strong><small>${matCount} items</small></span></a>
+        <a href="/loftia/money-making/"><span class="lf-dock-ic"><img class="lf-icon-sm" src="/assets/loftia/icons/radish-kimchi.webp" alt="" width="28" height="28"></span><span class="lf-dock-txt"><strong>Dew &amp; Food</strong><small>Top profits</small></span></a>
+        <a href="/loftia/tools-upgrades/"><span class="lf-dock-ic"><img class="lf-icon-sm" src="/assets/loftia/icons/hammer-lv-2.webp" alt="" width="28" height="28"></span><span class="lf-dock-txt"><strong>Tools</strong><small>Upgrades</small></span></a>
+        <a href="/loftia/pets/"><span class="lf-dock-ic"><img class="lf-icon-sm" src="/assets/loftia/icons/carrot.webp" alt="" width="28" height="28"></span><span class="lf-dock-txt"><strong>Pets</strong><small>${activePetCount} companions</small></span></a>
+      </nav>
     </div>
 
+    <div class="lf-body-wrap">
     <section class="lf-glance-wrap" aria-labelledby="snap-title">
       <div class="lf-glance-head">
         <h2 id="snap-title">Early Access at a glance</h2>
@@ -275,6 +286,7 @@ export function renderHome({headScripts, adUnits}) {
         <a href="https://loftia.gg/early-access" rel="noopener noreferrer" target="_blank">Official Early Access FAQ (loftia.gg) ↗</a>
       </aside>
     </section>
+    </div>
   </main>
   ${renderFooter(catalog)}
   ${adUnits}

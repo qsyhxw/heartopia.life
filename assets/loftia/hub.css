@@ -1,4 +1,4 @@
-/* Loftia Hub Layout — loaded ONLY on /loftia/ alongside /assets/loftia/theme.css */
+/* Loftia Hub Layout (SOP v3.48 — Full-Bleed Solarpunk Sky-Island Horizon + Straddling 6-Island Eco Dock + Sunlit Garden Body) */
 .loftia-hub h1,
 .loftia-hub h2,
 .loftia-hub h3,
@@ -7,43 +7,91 @@
 }
 
 .loftia-hub main {
+  max-width: none;
+  margin: 0;
+  padding: 0 0 24px;
+}
+
+.lf-body-wrap {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 24px 12px;
+  padding: 0 24px;
 }
 
 .eyebrow {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 1.45px;
   color: var(--lf-leaf);
   margin-bottom: 8px;
 }
 
-/* Solarpunk Sky-Island Hero (compact so glance cards appear above 900px fold on desktop) */
-.hero {
-  display: grid;
-  grid-template-columns: 1.08fr 1fr;
-  gap: 34px;
-  align-items: center;
-  margin: 20px 0 18px;
-  padding: 26px 28px;
-  border-radius: 22px;
-  background: linear-gradient(135deg, #e2f3fc 0%, #eff7ea 54%, #fbf7eb 100%);
-  border: 1px solid var(--lf-line);
-  box-shadow: var(--lf-shadow);
+/* Full-Bleed Solarpunk Sky-Island Horizon */
+.lf-sky-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #0b3c49 0%, #155c63 48%, #227757 100%);
+  color: #f6fcf7;
+  border-bottom: 3px solid #f4c668;
 }
 
-.loftia-hub h1 {
-  font: 700 clamp(32px, 4vw, 48px)/1.08 var(--lf-font-display);
-  letter-spacing: -0.8px;
-  color: var(--lf-ink-strong);
+.lf-sky-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 38%;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.lf-sky-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    96deg,
+    rgba(9, 44, 52, 0.92) 0%,
+    rgba(13, 66, 70, 0.78) 50%,
+    rgba(19, 86, 68, 0.48) 100%
+  );
+  pointer-events: none;
+}
+
+.lf-sky-hero-in {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 66px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(300px, 440px);
+  gap: 28px;
+  align-items: center;
+}
+
+.lf-sky-hero .eyebrow {
+  display: inline-block;
+  background: rgba(244, 198, 104, 0.18);
+  border: 1px solid rgba(244, 198, 104, 0.55);
+  color: #ffe3a3;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.loftia-hub .lf-sky-hero h1 {
+  font: 800 clamp(32px, 4.3vw, 50px)/1.06 var(--lf-font-display);
+  letter-spacing: -0.6px;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(5, 25, 30, 0.35);
 }
 
 .hero-description {
-  max-width: 52ch;
+  max-width: 54ch;
   margin-top: 12px;
-  color: #365458;
+  color: #e4f6ee;
   font-size: 15.5px;
   line-height: 1.58;
 }
@@ -55,28 +103,20 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  flex-wrap: nowrap;
-  color: var(--lf-accent-deep);
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid var(--lf-line);
+  flex-wrap: wrap;
+  color: #f6fcf7;
+  background: rgba(8, 36, 43, 0.62);
+  border: 1px solid rgba(173, 232, 212, 0.42);
   border-radius: 999px;
-  padding: 5px 11px;
+  padding: 5px 12px;
   font-weight: 600;
   max-width: 100%;
-}
-
-@media (max-width: 640px) {
-  .status {
-    flex-wrap: wrap;
-    border-radius: 14px;
-    padding: 7px 12px;
-  }
 }
 
 .status > span {
   width: 8px;
   height: 8px;
-  background: var(--lf-leaf);
+  background: #6ee7a8;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -84,142 +124,208 @@
 .hero-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   margin-top: 16px;
   flex-wrap: wrap;
 }
 
-.button {
+.lf-sky-hero .button {
   display: inline-flex;
   align-items: center;
   gap: 9px;
   min-height: 44px;
-  padding: 10px 18px;
-  background: var(--lf-accent-deep);
-  color: #fff !important;
+  padding: 10px 20px;
+  background: #f4c668;
+  color: #0e2c30 !important;
   text-decoration: none;
   border-radius: 999px;
-  font-weight: 700;
-  font-size: 14px;
-  box-shadow: 0 4px 12px rgba(21, 73, 82, 0.2);
+  font-weight: 800;
+  font-size: 14.5px;
+  box-shadow: 0 6px 18px rgba(6, 28, 32, 0.3);
   transition: background 0.15s ease, transform 0.15s ease;
 }
 
-.button:hover {
-  background: var(--lf-accent);
+.lf-sky-hero .button:hover {
+  background: #ffe098;
   transform: translateY(-1px);
 }
 
-.text-action {
+.lf-sky-hero .text-action {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 4px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(226, 248, 240, 0.65);
+  background: rgba(255, 255, 255, 0.1);
   font-size: 14px;
   font-weight: 700;
-  color: var(--lf-accent-deep);
+  color: #ffffff;
   text-decoration: none;
 }
 
-.text-action:hover {
-  text-decoration: underline;
+.lf-sky-hero .text-action:hover {
+  background: rgba(255, 255, 255, 0.22);
 }
 
+/* Floating Sky-Island Telemetry Card */
 .hero-visual {
   position: relative;
-  height: 310px;
-  border-radius: 48px 16px 16px 16px;
+  border-radius: 26px 14px 20px 14px;
   overflow: hidden;
-  background: #b8d8c0;
-  border: 1px solid var(--lf-line);
+  background: #0d323a;
+  border: 2px solid rgba(244, 198, 104, 0.72);
+  box-shadow: 0 18px 40px rgba(4, 24, 30, 0.42);
 }
 
 .hero-visual > img {
   width: 100%;
-  height: 100%;
+  height: 205px;
   object-fit: cover;
-  object-position: 52% center;
+  object-position: center;
   display: block;
 }
 
-.hero-visual:after {
-  content: "";
-  position: absolute;
-  inset: 50% 0 0;
-  background: linear-gradient(transparent, rgba(12, 42, 46, 0.86));
-}
-
 .visual-caption {
-  position: absolute;
-  bottom: 16px;
-  left: 20px;
-  right: 18px;
-  color: #fff;
-  z-index: 1;
+  padding: 12px 16px 10px;
+  background: linear-gradient(180deg, #103b43 0%, #0b2b32 100%);
+  color: #ffffff;
+  border-top: 1px solid rgba(173, 232, 212, 0.24);
 }
 
 .visual-caption span {
   display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  background: #9f4414;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  background: #c8641f;
   color: #ffffff;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: 999px;
 }
 
 .visual-caption strong {
   display: block;
-  font: 700 20px/1.28 var(--lf-font-display);
-  margin-top: 6px;
+  font: 800 17px/1.26 var(--lf-font-display);
+  margin-top: 5px;
+  color: #ffffff;
 }
 
-/* Quick Jump Bar */
-.jump-bar {
-  display: flex;
-  gap: 8px 10px;
-  align-items: center;
-  flex-wrap: wrap;
-  padding: 12px 14px;
-  margin-bottom: 18px;
-  background: var(--lf-surface);
-  border: 1px solid var(--lf-line);
-  border-radius: var(--lf-radius);
-  box-shadow: var(--lf-shadow);
-  font-size: 13.5px;
+.lf-island-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #082228;
+  border-top: 1px solid rgba(173, 232, 212, 0.2);
 }
 
-.jump-bar > span {
-  margin-right: auto;
-  color: var(--lf-muted);
+.lf-island-stats > div {
+  padding: 8px 6px;
+  text-align: center;
+  border-right: 1px solid rgba(173, 232, 212, 0.16);
+}
+
+.lf-island-stats > div:last-child {
+  border-right: 0;
+}
+
+.lf-island-stats strong {
+  display: block;
+  font: 800 16px/1.15 var(--lf-font-display);
+  color: #ffe3a3;
+}
+
+.lf-island-stats span {
+  display: block;
+  font-size: 10.5px;
   font-weight: 700;
-  font-size: 12.5px;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
+  color: #bfe4d8;
+  margin-top: 2px;
+}
+
+/* Straddling 6-Island Eco Dock */
+.lf-dock-wrap {
+  position: relative;
+  z-index: 3;
+  max-width: 1180px;
+  margin: -42px auto 22px;
+  padding: 0 24px;
+}
+
+.jump-bar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px;
+  background: #ffffff;
+  border: 2px solid var(--lf-accent-deep);
+  border-top: 4px solid var(--lf-leaf);
+  border-radius: 18px;
+  box-shadow: 0 14px 32px rgba(11, 56, 66, 0.14);
 }
 
 .jump-bar a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 7px;
-  min-height: 38px;
-  padding: 5px 12px 5px 8px;
-  border-radius: 999px;
-  background: var(--lf-paper);
+  gap: 9px;
+  min-height: 54px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f5fbf4 0%, #eaf6f8 100%);
   border: 1px solid var(--lf-line);
-  font-weight: 600;
   text-decoration: none;
   color: var(--lf-ink-strong);
-  transition: background 0.14s ease, border-color 0.14s ease;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
 }
 
 .jump-bar a:hover {
-  background: var(--lf-leaf-soft);
-  border-color: var(--lf-leaf);
+  background: var(--lf-sun-soft);
+  border-color: var(--lf-sun);
+  transform: translateY(-2px);
 }
 
-/* Above-the-fold Glance Cards (class contains "glance" & "cards" for desktop fold check) */
+.lf-dock-ic {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--lf-line);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.lf-dock-ic img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+}
+
+.lf-dock-txt {
+  min-width: 0;
+}
+
+.lf-dock-txt strong {
+  display: block;
+  font: 800 13.5px/1.2 var(--lf-font-display);
+  color: var(--lf-ink-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lf-dock-txt small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--lf-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Above-the-fold Sunlit Glance Board */
 .lf-glance-wrap {
   margin: 0 0 22px;
 }
@@ -233,14 +339,14 @@
 }
 
 .lf-glance-head h2 {
-  font: 700 24px/1.2 var(--lf-font-display);
+  font: 800 24px/1.2 var(--lf-font-display);
   color: var(--lf-ink-strong);
 }
 
 .lf-glance-meta {
   font-size: 13px;
-  font-weight: 600;
-  color: var(--lf-muted);
+  font-weight: 700;
+  color: var(--lf-leaf);
 }
 
 .lf-glance-cards {
@@ -250,9 +356,9 @@
 }
 
 .lf-glance-card {
-  background: var(--lf-surface);
-  border: 1px solid var(--lf-line);
-  border-top: 3px solid var(--lf-accent);
+  background: linear-gradient(180deg, #ffffff 0%, #f7fcf8 100%);
+  border: 1.5px solid var(--lf-line);
+  border-top: 4px solid var(--lf-accent);
   border-radius: var(--lf-radius);
   padding: 16px 18px;
   box-shadow: var(--lf-shadow);
@@ -262,10 +368,12 @@
 
 .lf-glance-card.is-sun {
   border-top-color: var(--lf-sun);
+  background: linear-gradient(180deg, #ffffff 0%, #fff9ee 100%);
 }
 
 .lf-glance-card.is-leaf {
   border-top-color: var(--lf-leaf);
+  background: linear-gradient(180deg, #ffffff 0%, #f1faf1 100%);
 }
 
 .lf-glance-card .eyebrow {
@@ -273,7 +381,7 @@
 }
 
 .lf-glance-card h3 {
-  font: 700 18px/1.28 var(--lf-font-display);
+  font: 800 18px/1.28 var(--lf-font-display);
   margin-bottom: 6px;
   color: var(--lf-ink-strong);
 }
@@ -288,8 +396,8 @@
 .lf-glance-card a {
   margin-top: auto;
   font-size: 13px;
-  font-weight: 700;
-  color: var(--lf-accent);
+  font-weight: 800;
+  color: var(--lf-accent-deep);
   text-decoration: none;
 }
 
@@ -297,10 +405,10 @@
   text-decoration: underline;
 }
 
-/* Latest Updates Strip (02 §4 / F9) */
+/* Latest Updates Strip */
 .lf-updates-strip {
-  background: var(--lf-sky-soft);
-  border: 1px solid var(--lf-line);
+  background: linear-gradient(135deg, #dff2fb 0%, #e7f6ea 100%);
+  border: 1.5px solid var(--lf-line);
   border-radius: var(--lf-radius);
   padding: 16px 18px;
   margin: 0 0 12px;
@@ -315,7 +423,7 @@
 }
 
 .lf-updates-head h2 {
-  font: 700 20px/1.25 var(--lf-font-display);
+  font: 800 20px/1.25 var(--lf-font-display);
   color: var(--lf-ink-strong);
 }
 
@@ -323,7 +431,7 @@
   font-size: 12px;
   font-weight: 700;
   color: var(--lf-accent-deep);
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.85);
   border: 1px solid var(--lf-line);
   border-radius: 999px;
   padding: 3px 10px;
@@ -363,7 +471,7 @@
 
 .lf-update-item strong {
   display: block;
-  font: 700 15px/1.28 var(--lf-font-display);
+  font: 800 15px/1.28 var(--lf-font-display);
   color: var(--lf-ink-strong);
 }
 
@@ -377,7 +485,7 @@
 
 /* Task Groups & Cards */
 .task-group {
-  padding: 34px 0 8px;
+  padding: 32px 0 8px;
   scroll-margin-top: 24px;
 }
 
@@ -387,8 +495,8 @@
 
 .loftia-hub .task-group h2,
 .loftia-hub .lf-faq h2 {
-  font: 700 30px/1.2 var(--lf-font-display);
-  letter-spacing: -0.4px;
+  font: 800 28px/1.2 var(--lf-font-display);
+  letter-spacing: -0.3px;
   color: var(--lf-ink-strong);
 }
 
@@ -409,7 +517,7 @@
 }
 
 .task-card {
-  border: 1px solid var(--lf-line);
+  border: 1.5px solid var(--lf-line);
   border-radius: var(--lf-radius);
   padding: 18px 20px;
   text-decoration: none;
@@ -439,7 +547,7 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
-  font: 700 18.5px/1.25 var(--lf-font-display);
+  font: 800 18px/1.25 var(--lf-font-display);
   width: 100%;
   color: var(--lf-ink-strong);
 }
@@ -460,8 +568,8 @@
 .read-link {
   margin-top: auto;
   font-size: 13px;
-  font-weight: 700;
-  color: var(--lf-accent);
+  font-weight: 800;
+  color: var(--lf-accent-deep);
 }
 
 .explore-layout {
@@ -478,7 +586,7 @@
   max-height: 520px;
   object-fit: cover;
   border-radius: var(--lf-radius);
-  border: 1px solid var(--lf-line);
+  border: 1.5px solid var(--lf-line);
   display: block;
 }
 
@@ -501,7 +609,7 @@
 
 /* FAQ Accordion */
 .lf-faq {
-  padding: 34px 0 12px;
+  padding: 32px 0 12px;
 }
 
 .lf-faq-list {
@@ -513,7 +621,7 @@
 .lf-faq details {
   display: block;
   background: var(--lf-surface);
-  border: 1px solid var(--lf-line);
+  border: 1.5px solid var(--lf-line);
   border-radius: var(--lf-radius-sm);
   box-shadow: var(--lf-shadow);
 }
@@ -521,7 +629,7 @@
 .lf-faq summary {
   cursor: pointer;
   padding: 15px 18px;
-  font: 700 17px/1.35 var(--lf-font-display);
+  font: 800 16.5px/1.35 var(--lf-font-display);
   color: var(--lf-ink-strong);
   list-style: none;
   display: flex;
@@ -548,7 +656,7 @@
 .lf-faq details p {
   padding: 0 18px 16px;
   font-size: 14.5px;
-  color: #365054;
+  color: #314d50;
   line-height: 1.62;
   max-width: 80ch;
 }
@@ -559,14 +667,14 @@
   grid-template-columns: 1.45fr 1fr;
   gap: 36px;
   background: linear-gradient(135deg, var(--lf-leaf-soft) 0%, var(--lf-sky-soft) 100%);
-  border: 1px solid var(--lf-line);
+  border: 1.5px solid var(--lf-line);
   border-radius: var(--lf-radius);
   padding: 28px 30px;
   margin: 34px 0 16px;
 }
 
 .field-notes h2 {
-  font: 700 26px/1.22 var(--lf-font-display);
+  font: 800 25px/1.22 var(--lf-font-display);
   color: var(--lf-ink-strong);
 }
 
@@ -574,7 +682,7 @@
   font-size: 14.5px;
   line-height: 1.6;
   margin: 10px 0;
-  color: #314d50;
+  color: #2c4a4e;
 }
 
 .field-notes .small {
@@ -588,7 +696,7 @@
 }
 
 .field-notes h3 {
-  font: 700 20px/1.25 var(--lf-font-display);
+  font: 800 19px/1.25 var(--lf-font-display);
   color: var(--lf-ink-strong);
   margin-bottom: 10px;
 }
@@ -601,13 +709,14 @@
   color: var(--lf-accent-deep);
 }
 
-@media (max-width: 980px) {
-  .hero {
-    gap: 22px;
-    padding: 20px;
+@media (max-width: 1020px) {
+  .lf-sky-hero-in {
+    grid-template-columns: 1fr;
+    padding: 22px 20px 58px;
+    gap: 18px;
   }
-  .hero-visual {
-    height: 270px;
+  .jump-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .lf-glance-cards,
   .lf-updates-list,
@@ -622,91 +731,66 @@
     height: 220px;
     min-height: 0;
   }
-  .field-notes {
-    gap: 24px;
-  }
 }
 
 @media (max-width: 760px) {
-  .loftia-hub main {
-    padding: 0 14px 8px;
+  .lf-body-wrap,
+  .lf-dock-wrap {
+    padding: 0 14px;
   }
-  .hero {
-    grid-template-columns: 1fr;
-    margin: 12px 0 12px;
-    padding: 14px 14px 12px;
-    gap: 10px;
-    border-radius: 16px;
+  .lf-sky-hero-in {
+    padding: 16px 14px 44px;
+    gap: 12px;
   }
-  .eyebrow {
-    margin-bottom: 4px;
-    font-size: 9.5px;
-    letter-spacing: 0.55px;
-    line-height: 1.35;
-  }
-  .loftia-hub h1 {
-    font-size: 27px;
-    letter-spacing: -0.4px;
+  .loftia-hub .lf-sky-hero h1 {
+    font-size: 28px;
   }
   .hero-description {
-    font-size: 13.5px;
-    margin-top: 6px;
-    line-height: 1.46;
+    display: none;
   }
   .status {
-    display: block;
     margin-top: 8px;
     font-size: 11.5px;
-    line-height: 1.45;
-    border-radius: 12px;
-    padding: 6px 11px;
-  }
-  .status > span {
-    display: inline-block;
-    vertical-align: middle;
-    margin-right: 6px;
+    padding: 5px 10px;
   }
   .hero-actions {
     margin-top: 10px;
-    gap: 10px;
+    gap: 8px;
   }
-  .button {
-    padding: 9px 14px;
-    font-size: 13.5px;
-  }
-  .text-action {
+  .lf-sky-hero .button,
+  .lf-sky-hero .text-action {
     font-size: 13px;
+    padding: 8px 13px;
   }
   .hero-visual {
-    height: 138px;
-    border-radius: 24px 12px 12px 12px;
+    display: none;
   }
-  .visual-caption {
-    bottom: 10px;
-    left: 12px;
-    right: 12px;
-  }
-  .visual-caption strong {
-    font-size: 15px;
-    margin-top: 4px;
+  .lf-dock-wrap {
+    margin: -28px auto 16px;
   }
   .jump-bar {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 7px;
     padding: 8px;
-    margin-bottom: 12px;
-    font-size: 12.5px;
-  }
-  .jump-bar > span {
-    display: none;
   }
   .jump-bar a {
-    min-height: 38px;
-    padding: 4px 10px 4px 7px;
+    min-height: 46px;
+    padding: 6px 8px;
+    gap: 7px;
+  }
+  .lf-dock-ic {
+    width: 28px;
+    height: 28px;
+  }
+  .lf-dock-ic img {
+    width: 20px;
+    height: 20px;
+  }
+  .lf-dock-txt strong {
     font-size: 12.5px;
-    width: 100%;
-    justify-content: flex-start;
+  }
+  .lf-dock-txt small {
+    font-size: 10.5px;
   }
   .lf-glance-head {
     flex-direction: column;
@@ -720,29 +804,6 @@
   .lf-updates-list {
     grid-template-columns: 1fr;
     gap: 10px;
-  }
-  .lf-glance-card {
-    padding: 13px 14px;
-  }
-  .lf-updates-strip {
-    padding: 12px;
-  }
-  .lf-updates-head h2 {
-    font-size: 18px;
-  }
-  /* 02 §4: 2-column mobile task grid so entries stay compact and scannable */
-  .task-group {
-    padding-top: 22px;
-  }
-  .loftia-hub .task-group h2,
-  .loftia-hub .lf-faq h2 {
-    font-size: 23px;
-  }
-  .section-heading {
-    margin-bottom: 12px;
-  }
-  .section-heading > p:last-child {
-    font-size: 13.5px;
   }
   .task-grid,
   .task-grid.collect,
@@ -758,37 +819,15 @@
     padding: 12px 11px;
     border-radius: 12px;
   }
-  .task-card-head {
-    gap: 8px;
-    margin-bottom: 7px;
-    align-items: flex-start;
-  }
-  .task-card .lf-icon-slot {
-    width: 30px;
-    height: 30px;
-    min-width: 30px;
-    border-radius: 8px;
-  }
-  .task-card .lf-icon-slot img {
-    width: 22px;
-    height: 22px;
-    max-width: 22px;
-    max-height: 22px;
-  }
   .task-card h3 {
     font-size: 14.5px;
-    line-height: 1.25;
   }
   .task-card h3 > span {
     display: none;
   }
   .task-card p {
     font-size: 12.2px;
-    line-height: 1.4;
     margin-bottom: 8px;
-  }
-  .read-link {
-    font-size: 12px;
   }
   .explore-image {
     height: 165px;
@@ -807,7 +846,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button,
+  .lf-sky-hero .button,
   .task-card,
   .jump-bar a,
   .lf-update-item {
