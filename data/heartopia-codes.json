@@ -21,11 +21,12 @@
       "status": "new",
       "firstSeen": "2026-12-21",
       "lastSeen": "2026-12-21",
-      "sourceCount": 3,
+      "sourceCount": 4,
       "sources": [
         "https://heartopia-plus.com/giftcode/",
         "https://heartopiaguide.com/codes/",
-        "https://www.memuplay.com/blog/heartopia-codes.html"
+        "https://www.memuplay.com/blog/heartopia-codes.html",
+        "https://genzgamecode.com/games/heartopia/"
       ],
       "verification": "Confirmed by 3 independent current sources",
       "note": "Cross-checked across three independent trackers on 2026-12-21. No in-game redemption test.",
@@ -38,13 +39,14 @@
       "status": "active",
       "firstSeen": "2026-11-19",
       "lastSeen": "2026-12-21",
-      "sourceCount": 4,
+      "sourceCount": 5,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
         "https://www.heartopialog.com/p/redeem-codes.html",
         "https://heartopia-life.me/wiki/codes",
         "https://www.memuplay.com/blog/heartopia-codes.html",
-        "https://heartopia-plus.com/giftcode/"
+        "https://heartopia-plus.com/giftcode/",
+        "https://heartopiaguide.com/codes/"
       ],
       "verification": "Confirmed by independent current lists",
       "note": "Rewards and 2026-12-31 15:59 UTC deadline cross-checked on 2026-12-21.",
@@ -103,7 +105,7 @@
       "status": "active",
       "firstSeen": "2026-12-06",
       "lastSeen": "2026-12-21",
-      "sourceCount": 6,
+      "sourceCount": 5,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
         "https://www.mrguider.org/codes/heartopia-codes/",
@@ -203,6 +205,36 @@
       "verification": "Confirmed by 2 independent current sources",
       "note": "Rewards and deadline cross-checked on 2026-12-21.",
       "needsCheck": false
+    },
+    {
+      "code": "q2r6k9n4a8m5",
+      "reward": "Free rewards",
+      "expires": "No posted expiry",
+      "status": "new",
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "sourceCount": 2,
+      "sources": [
+        "https://hatopedia.com/",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
+      ],
+      "verification": "Confirmed by 2 independent current sources",
+      "note": "Automatically published after the code quality gate passed."
+    },
+    {
+      "code": "EXPLORE",
+      "reward": "Free rewards",
+      "expires": "No posted expiry",
+      "status": "new",
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "sourceCount": 2,
+      "sources": [
+        "https://hatopedia.com/",
+        "https://www.pcgamer.com/games/heartopia-codes/"
+      ],
+      "verification": "Confirmed by 2 independent current sources",
+      "note": "Automatically published after the code quality gate passed."
     }
   ],
   "expired": [
@@ -1638,7 +1670,7 @@
         "a5n7k2q8r4m1",
         "These codes have expired and can no longer be redeemed for rewards. r6q1m9a3n7k5 a5n7k2q8r4m1 m3r9k6a4q2n7 q8a2n7m5r3k9 n1q6m4r9k8a2 p7k5a3n9r2m8 a4m8r2k7n6q5 k9n3m5q1a7r4 r2q7a4m9k3n6"
       ],
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "sourceCount": 1,
       "reason": "conflicting_or_expired_evidence"
     },
@@ -1653,7 +1685,7 @@
       "contexts": [
         "Copyright © 2026 網雲科技(統一編號 82351448)|宜蘭縣冬山鄉柯林村境安一路156巷7號四樓|官方 LINE @stone1126"
       ],
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "sourceCount": 0,
       "reason": "insufficient_independent_evidence"
     },
@@ -1661,7 +1693,7 @@
       "code": "r6q1m9a3n7k5",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
@@ -1682,7 +1714,7 @@
       "code": "m3r9k6a4q2n7",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "status": "awaiting_cross_check",
       "sourceCount": 1,
       "sources": [
@@ -1705,7 +1737,7 @@
       "code": "q8a2n7m5r3k9",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
@@ -1726,7 +1758,7 @@
       "code": "n1q6m4r9k8a2",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
@@ -1747,7 +1779,7 @@
       "code": "p7k5a3n9r2m8",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
@@ -1768,7 +1800,7 @@
       "code": "a4m8r2k7n6q5",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
@@ -1796,7 +1828,7 @@
       "contexts": [
         "Maono PD200W review"
       ],
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "sourceCount": 1,
       "reason": "insufficient_independent_evidence"
     },
@@ -1811,7 +1843,7 @@
       "contexts": [
         "Gold x50000"
       ],
-      "lastSeen": "2026-12-20",
+      "lastSeen": "2026-12-21",
       "sourceCount": 1,
       "reason": "insufficient_independent_evidence"
     },
@@ -1826,7 +1858,187 @@
       "contexts": [
         "Simulation · Muji123"
       ],
-      "lastSeen": "2026-12-17",
+      "lastSeen": "2026-12-21",
+      "sourceCount": 1,
+      "reason": "insufficient_independent_evidence"
+    },
+    {
+      "code": "DISCOVERIES",
+      "reward": "Unknown",
+      "firstSeen": "2026-12-21",
+      "status": "awaiting_cross_check",
+      "sources": [
+        "https://hatopedia.com/"
+      ],
+      "contexts": [
+        "&hearts; 6752+ DISCOVERIES"
+      ],
+      "lastSeen": "2026-12-21",
+      "sourceCount": 1,
+      "reason": "insufficient_independent_evidence"
+    },
+    {
+      "code": "FEATURED",
+      "reward": "Unknown",
+      "firstSeen": "2026-12-21",
+      "status": "awaiting_cross_check",
+      "sources": [
+        "https://hatopedia.com/"
+      ],
+      "contexts": [
+        "// FEATURED"
+      ],
+      "lastSeen": "2026-12-21",
+      "sourceCount": 1,
+      "reason": "insufficient_independent_evidence"
+    },
+    {
+      "code": "EXHIBITIONS",
+      "reward": "Unknown",
+      "firstSeen": "2026-12-21",
+      "status": "awaiting_cross_check",
+      "sources": [
+        "https://hatopedia.com/"
+      ],
+      "contexts": [
+        "// EXHIBITIONS"
+      ],
+      "lastSeen": "2026-12-21",
+      "sourceCount": 1,
+      "reason": "insufficient_independent_evidence"
+    },
+    {
+      "code": "HATOPEDIA",
+      "reward": "Unknown",
+      "firstSeen": "2026-12-21",
+      "status": "awaiting_cross_check",
+      "sources": [
+        "https://hatopedia.com/"
+      ],
+      "contexts": [
+        "(C) 2026 HATOPEDIA"
+      ],
+      "lastSeen": "2026-12-21",
+      "sourceCount": 1,
+      "reason": "insufficient_independent_evidence"
+    },
+    {
+      "code": "MAGAZINE",
+      "reward": "Unknown",
+      "firstSeen": "2026-12-21",
+      "status": "awaiting_cross_check",
+      "sources": [
+        "https://www.pcgamer.com/games/heartopia-codes/"
+      ],
+      "contexts": [
+        "FIND OUT ABOUT OUR MAGAZINE"
+      ],
+      "lastSeen": "2026-12-21",
+      "sourceCount": 1,
+      "reason": "insufficient_independent_evidence"
+    },
+    {
+      "code": "ACCOUNT",
+      "reward": "Unknown",
+      "firstSeen": "2026-12-21",
+      "status": "awaiting_cross_check",
+      "sources": [
+        "https://www.pcgamer.com/games/heartopia-codes/"
+      ],
+      "contexts": [
+        "MY ACCOUNT"
+      ],
+      "lastSeen": "2026-12-21",
+      "sourceCount": 1,
+      "reason": "insufficient_independent_evidence"
+    },
+    {
+      "code": "HARDWARE",
+      "reward": "Unknown",
+      "firstSeen": "2026-12-21",
+      "status": "awaiting_cross_check",
+      "sources": [
+        "https://www.pcgamer.com/games/heartopia-codes/"
+      ],
+      "contexts": [
+        "HARDWARE BUYING GUIDES"
+      ],
+      "lastSeen": "2026-12-21",
+      "sourceCount": 1,
+      "reason": "insufficient_independent_evidence"
+    },
+    {
+      "code": "REVIEWS",
+      "reward": "Unknown",
+      "firstSeen": "2026-12-21",
+      "status": "awaiting_cross_check",
+      "sources": [
+        "https://www.pcgamer.com/games/heartopia-codes/"
+      ],
+      "contexts": [
+        "LATEST GAME REVIEWS"
+      ],
+      "lastSeen": "2026-12-21",
+      "sourceCount": 1,
+      "reason": "insufficient_independent_evidence"
+    },
+    {
+      "code": "INTERNATIONAL",
+      "reward": "Unknown",
+      "firstSeen": "2026-12-21",
+      "status": "awaiting_cross_check",
+      "sources": [
+        "https://www.memuplay.com/blog/heartopia-codes.html"
+      ],
+      "contexts": [
+        "Action · GARENA INTERNATIONAL I"
+      ],
+      "lastSeen": "2026-12-21",
+      "sourceCount": 1,
+      "reason": "insufficient_independent_evidence"
+    },
+    {
+      "code": "MOONTON",
+      "reward": "Unknown",
+      "firstSeen": "2026-12-21",
+      "status": "awaiting_cross_check",
+      "sources": [
+        "https://www.memuplay.com/blog/heartopia-codes.html"
+      ],
+      "contexts": [
+        "Action · MOONTON"
+      ],
+      "lastSeen": "2026-12-21",
+      "sourceCount": 1,
+      "reason": "insufficient_independent_evidence"
+    },
+    {
+      "code": "BATTLEGROUNDS",
+      "reward": "Unknown",
+      "firstSeen": "2026-12-21",
+      "status": "awaiting_cross_check",
+      "sources": [
+        "https://www.memuplay.com/blog/heartopia-codes.html"
+      ],
+      "contexts": [
+        "BATTLEGROUNDS MOBILE INDIA"
+      ],
+      "lastSeen": "2026-12-21",
+      "sourceCount": 1,
+      "reason": "insufficient_independent_evidence"
+    },
+    {
+      "code": "KRAFTON",
+      "reward": "Unknown",
+      "firstSeen": "2026-12-21",
+      "status": "awaiting_cross_check",
+      "sources": [
+        "https://www.memuplay.com/blog/heartopia-codes.html"
+      ],
+      "contexts": [
+        "Action · KRAFTON, Inc."
+      ],
+      "lastSeen": "2026-12-21",
       "sourceCount": 1,
       "reason": "insufficient_independent_evidence"
     },
@@ -1949,7 +2161,7 @@
     }
   ],
   "automation": {
-    "lastRun": "2026-12-20T13:20:51.141Z",
+    "lastRun": "2026-12-21T16:52:35.277Z",
     "successfulIndependentSources": 9,
     "policy": "Official announcement, or two independent current-source confirmations; conflicting candidates are withheld."
   }
