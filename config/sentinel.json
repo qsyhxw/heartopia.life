@@ -125,6 +125,43 @@
         "/petit-planet/ja/ (日文公式名ご近所さん一覧)",
         "/petit-planet/tika/ (Tika 官网头衔、立绘与角色档案)"
       ]
+    },
+    {
+      "id": "witchbrook-steam-news",
+      "name": "Witchbrook Steam 官方公告与开发日志 (AppID 1846700)",
+      "type": "steam_news",
+      "appid": 1846700,
+      "count": 10,
+      "note": "监控 Witchbrook 官方 Dev Blog、发售前预载/解锁时间、第 11 位 Covenmate 公布、跨平台 FAQ 与发售后补丁及旧公告正文修订，不自动改写页面。",
+      "affected": [
+        "/witchbrook/ (Witchbrook 专区首页、发售状态、10 语言与 FAQ)",
+        "/witchbrook/dev-updates/ (官方开发者更新归档、Oracle 与里程碑追踪)",
+        "/witchbrook/co-op-multiplayer/ (4 人线上联机、三座小屋、跨平台矩阵与 Steam Deck 状态)",
+        "/witchbrook/characters-romance/ (11 槽位角色名录、第 11 位公布与恋爱机制)",
+        "/witchbrook/mossport-map/ (Mossport 区域地图与交通方式)"
+      ]
+    },
+    {
+      "id": "witchbrook-steam-store",
+      "name": "Witchbrook Steam 商店发售状态/价格/Demo 元数据 (AppID 1846700)",
+      "type": "json",
+      "url": "https://store.steampowered.com/api/appdetails?appids=1846700&cc=us&l=english",
+      "fields": [
+        "1846700.data.release_date.coming_soon",
+        "1846700.data.release_date.date",
+        "1846700.data.platforms"
+      ],
+      "optional_fields": [
+        "1846700.data.price_overview.final_formatted",
+        "1846700.data.price_overview.discount_percent",
+        "1846700.data.demos"
+      ],
+      "note": "强校验发售状态、日期与 PC/Mac/Linux 平台字段；可选监测预购/首发美元定价、折扣与公开 Demo 上线变动（未发售阶段缺失记 null，一旦上线即触发提醒），不自动改写页面。",
+      "affected": [
+        "/witchbrook/ (专区首页发售状态、价格与无 Demo 核对)",
+        "/witchbrook/dev-updates/ (发售里程碑、价格与 Demo 状态表)",
+        "/witchbrook/co-op-multiplayer/ (PC 定价、平台支持与系统要求)"
+      ]
     }
   ]
 }

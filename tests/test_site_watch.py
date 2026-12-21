@@ -407,6 +407,76 @@ class SiteWatchTests(unittest.TestCase):
         self.assertNotIn("/database/pets/", body)
         self.assertIn("**未找到相近URL**", body)
 
+    def test_json_optional_fields_prelaunch_and_change(self):
+        src = {
+            "id": "witchbrook-steam-store",
+            "type": "json",
+            "url": "https://store.steampowered.com/api/appdetails?appids=1846700&cc=us&l=english",
+            "fields": [
+                "1846700.data.release_date.coming_soon",
+                "1846700.data.release_date.date",
+                "1846700.data.platforms",
+            ],
+            "optional_fields": [
+                "1846700.data.price_overview.final_formatted",
+                "1846700.data.demos",
+            ],
+        }
+        prelaunch = json.dumps({
+            "1846700": {
+                "success": True,
+                "data": {
+                    "release_date": {"coming_soon": True, "date": "Jan 28, 2027"},
+                    "platforms": {"windows": True, "mac": False, "linux": False},
+                },
+            }
+        }).encode("utf-8")
+        launched = json.dumps({
+            "1846700": {
+                "success": True,
+                "data": {
+                    "release_date": {"coming_soon": False, "date": "Jan 28, 2027"},
+                    "platforms": {"windows": True, "mac": False, "linux": False},
+                    "price_overview": {"final_formatted": "$24.99"},
+                    "demos": [{"appid": 999999}],
+                },
+            }
+        }).encode("utf-8")
+        broken_required = json.dumps({
+            "1846700": {
+                "success": True,
+                "data": {
+                    "release_date": {"coming_soon": True, "date": ""},
+                    "platforms": {"windows": True, "mac": False, "linux": False},
+                },
+            }
+        }).encode("utf-8")
+
+        with mock.patch.object(site_watch, "http_get", return_value=prelaunch):
+            fp1, sum1, _ = site_watch.snapshot(src)
+        self.assertIsNone(sum1["values"]["1846700.data.price_overview.final_formatted"])
+        self.assertIsNone(sum1["values"]["1846700.data.demos"])
+
+        with mock.patch.object(site_watch, "http_get", return_value=launched):
+            fp2, sum2, _ = site_watch.snapshot(src)
+        self.assertNotEqual(fp1, fp2)
+        self.assertFalse(sum2["values"]["1846700.data.release_date.coming_soon"])
+        self.assertEqual(sum2["values"]["1846700.data.price_overview.final_formatted"], "$24.99")
+
+        with mock.patch.object(site_watch, "http_get", return_value=broken_required):
+            with self.assertRaises(site_watch.WatchError):
+                site_watch.snapshot(src)
+
+    def test_sentinel_config_includes_witchbrook_sources(self):
+        cfg_path = Path(__file__).resolve().parents[1] / "config" / "sentinel.json"
+        cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+        by_id = {s["id"]: s for s in cfg["sources"]}
+        self.assertIn("witchbrook-steam-news", by_id)
+        self.assertIn("witchbrook-steam-store", by_id)
+        self.assertEqual(by_id["witchbrook-steam-news"]["appid"], 1846700)
+        self.assertGreaterEqual(len(by_id["witchbrook-steam-news"]["affected"]), 5)
+        self.assertIn("1846700.data.price_overview.final_formatted", by_id["witchbrook-steam-store"]["optional_fields"])
+
 
 if __name__ == "__main__":
     unittest.main()

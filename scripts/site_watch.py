@@ -158,6 +158,16 @@ def get_path(obj, dotted):
     return obj
 
 
+def get_path_optional(obj, dotted):
+    cur = obj
+    for part in dotted.split("."):
+        try:
+            cur = cur[int(part)] if isinstance(cur, list) else cur[part]
+        except (KeyError, IndexError, TypeError, ValueError):
+            return None
+    return cur
+
+
 def keep_matching(src, rows):
     """Optional `title_match` regex drops sales/soundtrack posts; an empty match set is not a failure."""
     if src.get("title_match"):
@@ -199,8 +209,10 @@ def snapshot(src):
     if t == "json":
         data = json.loads(http_get(src["url"]))
         vals = {f: get_path(data, f) for f in src["fields"]}
-        if any(v in (None, "") for v in vals.values()):
+        if any(v is None or v == "" for v in vals.values()):
             raise WatchError(f"json field empty: {vals}")
+        for f in src.get("optional_fields", []):
+            vals[f] = get_path_optional(data, f)
         return json.dumps(vals, sort_keys=True), {"values": vals}, []
     if t == "hoyoverse_cms":
         max_pages = max(1, int(src.get("max_pages", 1)))
