@@ -20,5 +20,14 @@ for item in updates:
         html = re.sub(r'(<main\b[^>]*>)', lambda m: m[0] + block, html, count=1)
     for before, after in item.get('replacements', []):
         html = html.replace(before, after)
+    script_src = item.get('script')
+    if script_src:
+        tag = f'<script src="{script_src}"></script>'
+        base_src = script_src.split('?', 1)[0]
+        existing_re = re.compile(r'<script\s+src="' + re.escape(base_src) + r'(?:\?[^"]*)?"\s*></script>', re.I)
+        if existing_re.search(html):
+            html = existing_re.sub(tag, html, count=1)
+        else:
+            html = html.replace('</body>', f'    {tag}\n</body>', 1)
     target.write_text(html, encoding='utf-8')
     print(item['file'])
