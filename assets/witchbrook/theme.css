@@ -20,7 +20,12 @@ html { scroll-padding-top: 24px; }
 
 body.witchbrook-theme {
   margin: 0;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(184, 125, 46, 0.08), transparent 32%),
+    linear-gradient(rgba(31, 66, 61, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 66, 61, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
   color: var(--ink);
   font: 16.5px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   overflow-x: clip;

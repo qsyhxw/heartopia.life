@@ -1,169 +1,439 @@
-/* Witchbrook hub homepage layout (F9 pre-launch) */
-.wb-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 18px;
-  align-items: center;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 16px 18px;
-  box-shadow: 0 6px 20px rgba(31, 66, 61, 0.08);
-  margin-bottom: 16px;
+/* Witchbrook Hub Layout (SOP v3.48 — Full-Bleed Mossport Dusk College Stage + Straddling 10-Covenmates Roster + Grimoire Ledger Index) */
+body[data-format="hub"] .wb-main {
+  max-width: none;
+  margin: 0;
+  padding: 0 0 56px;
 }
-.wb-hero-copy h1 { margin-bottom: 8px; font-size: clamp(26px, 3.6vw, 38px); }
-.wb-hero-lead {
-  font-size: 15.5px;
-  color: var(--muted);
-  margin: 0 0 10px;
-  line-height: 1.5;
+
+.wb-hub-body {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
-.wb-glance-table {
-  width: 100%;
-  min-width: 0 !important;
-  border-collapse: collapse;
-  margin: 12px 0 14px;
-  font-size: 14px !important;
-  background: var(--pale);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+
+/* Full-Bleed Mossport College Twilight Stage */
+.wb-college-stage {
+  position: relative;
   overflow: hidden;
+  background-color: #132c29;
+  background-image:
+    linear-gradient(100deg, rgba(16, 40, 37, 0.94) 0%, rgba(24, 52, 54, 0.85) 54%, rgba(39, 44, 82, 0.72) 100%),
+    url("/assets/witchbrook/college-bridge.webp");
+  background-size: cover;
+  background-position: 75% 40%;
+  color: #faf4e8;
+  border-bottom: 3px solid var(--gold);
 }
-.wb-glance-table th,
-.wb-glance-table td {
-  padding: 6px 10px !important;
-  border-bottom: 1px solid #e2d5be !important;
-  text-align: left;
+
+.wb-stage-in {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 430px);
+  gap: 28px;
+  align-items: center;
 }
-.wb-glance-table th {
-  width: 92px;
-  color: var(--emerald);
+
+.wb-stage-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 10px;
+  font-size: 12.5px;
   font-weight: 700;
-  background: #ebe0ca;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ebd5a7;
 }
-.wb-glance-table tr:last-child th,
-.wb-glance-table tr:last-child td { border-bottom: 0 !important; }
+
+.wb-crest-tag {
+  background: #e4be73;
+  color: #162e2a;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.wb-college-stage h1 {
+  color: #fffdf8;
+  font-size: clamp(28px, 4.1vw, 44px);
+  line-height: 1.1;
+  margin: 0 0 10px;
+}
+
+.wb-stage-lead {
+  color: #e9e4d7;
+  font-size: 15.5px;
+  line-height: 1.56;
+  margin: 0 0 14px;
+  max-width: 56ch;
+}
+
+.wb-fact-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.wb-fact-strip > div {
+  background: rgba(12, 29, 27, 0.68);
+  border: 1px solid rgba(228, 190, 115, 0.42);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.wb-fact-strip span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e4be73;
+}
+
+.wb-fact-strip strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.25;
+  color: #fffdf8;
+  margin-top: 2px;
+}
+
 .wb-hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 14px;
 }
-.wb-hero-media {
+
+.wb-stage-btn-primary,
+.wb-stage-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 14.5px;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+}
+
+.wb-stage-btn-primary {
+  background: #e4be73;
+  color: #162e2a !important;
+  border-color: #f3d79b;
+}
+
+.wb-stage-btn-primary:hover {
+  background: #f5d694;
+}
+
+.wb-stage-btn-secondary {
+  background: rgba(255, 253, 248, 0.12);
+  color: #fffdf8 !important;
+  border-color: rgba(228, 190, 115, 0.65);
+}
+
+.wb-stage-btn-secondary:hover {
+  background: rgba(255, 253, 248, 0.22);
+}
+
+/* Framed Pixel-Art College Showcase */
+.wb-stage-frame {
+  position: relative;
   margin: 0;
-  border-radius: 13px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--emerald-dark);
+  padding: 8px;
+  background: rgba(250, 244, 232, 0.09);
+  border: 2px solid #e4be73;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(7, 19, 18, 0.48);
 }
-.wb-hero-media img {
+
+.wb-stage-frame img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: min(56vh, 380px);
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  border-radius: 8px;
 }
 
-/* Task cards grid (6 entries above/near first fold) */
-.wb-section-kicker {
-  margin: 0 0 12px !important;
-  border: 0 !important;
-  padding: 0 !important;
-  font-size: 20px !important;
+.wb-frame-seal {
+  position: absolute;
+  top: -12px;
+  right: 14px;
+  background: #48488a;
+  color: #fffdf8;
+  border: 1.5px solid #e4be73;
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
-.wb-task-grid {
+
+/* Straddling 10-Covenmates Roster Bar */
+.wb-coven-wrap {
+  position: relative;
+  z-index: 3;
+  max-width: 1120px;
+  margin: -40px auto 24px;
+  padding: 0 20px;
+}
+
+.wb-coven-strip {
+  background: var(--surface);
+  border: 2px solid var(--emerald);
+  border-top: 4px solid var(--gold);
+  border-radius: 16px;
+  padding: 14px 18px 16px;
+  box-shadow: 0 14px 30px rgba(22, 48, 44, 0.14);
+}
+
+.wb-coven-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.wb-coven-head h2 {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  font-size: 19px;
+  color: var(--emerald);
+}
+
+.wb-coven-head p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.wb-coven-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--emerald);
+  color: #fffdf8 !important;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wb-coven-all:hover {
+  background: var(--indigo);
+}
+
+.wb-coven-rail {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 18px 0 26px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
 }
-.wb-task-card {
+
+.wb-coven-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #f6efe0;
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.14s ease, transform 0.14s ease;
+  min-width: 0;
+}
+
+.wb-coven-chip:hover {
+  border-color: var(--indigo);
+  background: #fffdf8;
+  transform: translateY(-1px);
+}
+
+.wb-coven-chip img {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1.5px solid var(--gold);
+  flex: 0 0 38px;
+}
+
+.wb-coven-chip span {
+  min-width: 0;
+}
+
+.wb-coven-chip strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--emerald);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wb-coven-chip small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Grimoire Two-Column Ledger Spread (Replaces 3x2 Boxes) */
+.wb-grimoire-section {
+  margin: 0 0 24px;
+}
+
+.wb-grimoire-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.wb-lead-scroll {
   display: flex;
   flex-direction: column;
   text-decoration: none;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  border: 2px solid var(--emerald);
+  border-radius: 16px;
   overflow: hidden;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
-.wb-task-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--indigo);
-  box-shadow: 0 6px 18px rgba(31, 66, 61, 0.1);
-}
-.wb-task-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  object-fit: cover;
-  border-bottom: 1px solid var(--line);
-}
-.wb-task-card-body {
-  padding: 12px 14px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.wb-task-card strong {
-  color: var(--emerald);
-  font-size: 16px;
-  line-height: 1.3;
-}
-.wb-task-card span {
-  color: var(--muted);
-  font-size: 13.5px;
-  line-height: 1.45;
+  color: var(--ink);
+  box-shadow: 0 8px 22px rgba(22, 48, 44, 0.08);
 }
 
-/* Data preview band */
-.wb-preview-band {
-  background: linear-gradient(180deg, #f5ecdc 0%, #faf4e8 100%);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 18px 20px;
-  margin: 22px 0;
+.wb-lead-scroll:hover {
+  border-color: var(--indigo);
 }
-.wb-preview-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 12px;
+
+.wb-lead-media {
+  aspect-ratio: 16 / 9;
+  background: var(--emerald-dark);
+  border-bottom: 3px solid var(--gold);
+  overflow: hidden;
 }
-.wb-preview-header h2 {
-  margin: 0;
-  border: 0;
-  padding: 0;
-  font-size: 22px;
-}
-.wb-roster-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.wb-roster-pill {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 6px 10px;
-  font-size: 13.5px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.wb-roster-pill img {
-  width: 32px;
-  height: 32px;
-  border-radius: 7px;
+
+.wb-lead-media img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border: 1px solid var(--line);
-  flex: 0 0 32px;
+  display: block;
 }
-.wb-roster-pill strong { color: var(--emerald); }
-.wb-roster-pill small { color: var(--muted); margin-left: 4px; }
+
+.wb-lead-copy {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+}
+
+.wb-lead-tag {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.wb-lead-copy strong {
+  font: 700 22px/1.22 Georgia, "Times New Roman", serif;
+  color: var(--emerald);
+}
+
+.wb-lead-copy p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.wb-lead-cta {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--indigo);
+}
+
+.wb-index-list {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-top: 3px solid var(--emerald);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.wb-index-row {
+  display: grid;
+  grid-template-columns: 30px 84px minmax(0, 1fr) 20px;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 16px;
+  text-decoration: none;
+  color: var(--ink);
+  border-bottom: 1px solid var(--pale);
+  transition: background 0.14s ease;
+}
+
+.wb-index-row:last-child {
+  border-bottom: 0;
+}
+
+.wb-index-row:hover {
+  background: #f6efe0;
+}
+
+.wb-index-num {
+  font: 700 15px/1 Georgia, "Times New Roman", serif;
+  color: var(--gold);
+}
+
+.wb-index-row img {
+  width: 84px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  display: block;
+}
+
+.wb-index-body strong {
+  display: block;
+  font: 700 15.5px/1.25 Georgia, "Times New Roman", serif;
+  color: var(--emerald);
+  margin-bottom: 2px;
+}
+
+.wb-index-body span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.wb-index-arrow {
+  font-weight: 800;
+  color: var(--indigo);
+}
 
 .wb-updates-list {
   list-style: none;
@@ -176,6 +446,7 @@
   margin: 0;
   background: var(--surface);
   border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
   border-radius: 12px;
   padding: 12px 15px;
   display: flex;
@@ -190,16 +461,69 @@
   min-width: 88px;
 }
 
-@media (max-width: 900px) {
-  .wb-hero { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
-  .wb-task-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 960px) {
+  .wb-stage-in {
+    grid-template-columns: 1fr;
+    padding: 22px 18px 54px;
+    gap: 18px;
+  }
+  .wb-coven-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wb-grimoire-spread {
+    grid-template-columns: 1fr;
+  }
 }
 
-@media (max-width: 600px) {
-  .wb-hero { padding: 14px; }
-  .wb-hero-media img { max-height: 220px; }
-  .wb-task-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .wb-task-card-body { padding: 9px 10px 11px; }
-  .wb-task-card strong { font-size: 14.5px; }
-  .wb-task-card span { font-size: 12.5px; }
+@media (max-width: 640px) {
+  .wb-stage-in {
+    padding: 16px 14px 42px;
+    gap: 12px;
+  }
+  .wb-stage-lead,
+  .wb-stage-frame {
+    display: none;
+  }
+  .wb-fact-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .wb-fact-strip > div {
+    padding: 6px 8px;
+  }
+  .wb-coven-wrap,
+  .wb-hub-body {
+    padding: 0 14px;
+  }
+  .wb-coven-wrap {
+    margin: -28px auto 16px;
+  }
+  .wb-coven-strip {
+    padding: 12px;
+  }
+  .wb-coven-head p {
+    display: none;
+  }
+  .wb-coven-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .wb-coven-chip img {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+  .wb-index-row {
+    grid-template-columns: 24px 66px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .wb-index-row img {
+    width: 66px;
+    height: 44px;
+  }
+  .wb-index-arrow {
+    display: none;
+  }
 }

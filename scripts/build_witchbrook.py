@@ -373,64 +373,86 @@ def hub_faqs() -> list[dict[str, str]]:
 
 
 def build_hub(page: dict) -> str:
-    cards_html = "".join(
-        f'<a class="wb-task-card" href="{esc(c["href"])}">'
+    lead_card = DATA["hub_cards"][0]
+    rest_cards = DATA["hub_cards"][1:]
+    rest_cards_html = "".join(
+        f'<a class="wb-index-row" href="{esc(c["href"])}">'
+        f'<span class="wb-index-num">{idx:02d}</span>'
         f'{img_tag(c["thumb"], c["alt"], loading="eager")}'
-        f'<div class="wb-task-card-body"><strong>{esc(c["title"])}</strong><span>{esc(fmt_text(c["summary"]))}</span></div>'
+        f'<div class="wb-index-body"><strong>{esc(c["title"])}</strong><span>{esc(fmt_text(c["summary"]))}</span></div>'
+        f'<span class="wb-index-arrow" aria-hidden="true">&rarr;</span>'
         "</a>"
-        for c in DATA["hub_cards"]
+        for idx, c in enumerate(rest_cards, start=2)
     )
     roster_pills = "".join(
-        f'<div class="wb-roster-pill">'
-        f'<img src="{esc(c["portrait"])}" width="32" height="32" alt="{esc(c["name"])} official character portrait" loading="lazy">'
+        f'<a class="wb-coven-chip" href="/witchbrook/characters-romance/">'
+        f'<img src="{esc(c["portrait"])}" width="40" height="40" alt="{esc(c["name"])} official character portrait" loading="eager">'
         f'<span><strong>{esc(c["name"])}</strong><small>{esc(c["birthday"])}</small></span>'
-        "</div>"
+        "</a>"
         for c in REVEALED_COVENMATES
     )
     faqs = hub_faqs()
     lang_str = ", ".join(LANGUAGES)
     main_html = f"""
-<section class="wb-hero" aria-label="Witchbrook launch overview">
-  <div class="wb-hero-copy">
-    <p class="wb-meta-line">
-      <span class="wb-pill wb-pill-emerald">Gone Gold · Pre-Release</span>
-      <span>Heartopia.Life · Updated {esc(DATA['updated'])} · Pre-release information, subject to final launch build</span>
-    </p>
-    <h1>{esc(page['h1'])}</h1>
-    <p class="wb-hero-lead">Witchbrook is Chucklefish and Robotality's seaside magic-school life-sim RPG set in Mossport. On December 16, 2026 the studio confirmed it had passed console certification and <strong>gone gold</strong> for its <strong>{esc(DATA['release_date'])}</strong> digital launch at <strong>{esc(DATA['price_usd'])}</strong>, with Day One Xbox Game Pass and 1–4 player online co-op.</p>
-    <table class="wb-glance-table" aria-label="Witchbrook launch snapshot">
-      <tbody>
-        <tr><th>Release</th><td>{esc(DATA['release_short'])} · Gone Gold (No Steam Demo)</td></tr>
-        <tr><th>Price</th><td>{esc(DATA['price_usd'])} · Xbox Game Pass Day One</td></tr>
-        <tr><th>Platforms</th><td>PC (Steam), Switch, Switch 2, PS5, Xbox</td></tr>
-        <tr><th>Co-Op</th><td>1–4 Online · 3 Extra Cottages · No Split-Screen</td></tr>
-      </tbody>
-    </table>
-    <div class="wb-hero-actions">
-      <a class="wb-btn" href="/witchbrook/dev-updates/">Dev Updates &amp; Gone Gold</a>
-      <a class="wb-btn wb-btn-secondary" href="/witchbrook/characters-romance/">{REVEALED_COUNT} Revealed Covenmates</a>
+<section class="wb-college-stage" aria-label="Witchbrook launch overview">
+  <div class="wb-stage-in">
+    <div class="wb-stage-copy">
+      <p class="wb-stage-kicker">
+        <span class="wb-crest-tag">Gone Gold · Pre-Release</span>
+        <span>Updated {esc(DATA['updated'])} · Mossport Enrollment</span>
+      </p>
+      <h1>{esc(page['h1'])}</h1>
+      <p class="wb-stage-lead">Chucklefish &amp; Robotality's seaside magic-school life-sim RPG passed console certification and <strong>went gold</strong> for its <strong>{esc(DATA['release_date'])}</strong> digital launch at <strong>{esc(DATA['price_usd'])}</strong>, with Day One Xbox Game Pass and 1–4 player online co-op.</p>
+      <div class="wb-fact-strip" aria-label="Witchbrook launch snapshot">
+        <div><span>Release</span><strong>{esc(DATA['release_short'])}</strong></div>
+        <div><span>Price</span><strong>{esc(DATA['price_usd'])} · Game Pass</strong></div>
+        <div><span>Platforms</span><strong>PC · Switch 1/2 · PS5 · Xbox</strong></div>
+        <div><span>Co-Op</span><strong>1–4 Online (No Split)</strong></div>
+      </div>
+      <div class="wb-hero-actions">
+        <a class="wb-stage-btn-primary" href="/witchbrook/dev-updates/">Dev Updates &amp; Gone Gold</a>
+        <a class="wb-stage-btn-secondary" href="/witchbrook/characters-romance/">{REVEALED_COUNT} Revealed Covenmates</a>
+      </div>
     </div>
+    <figure class="wb-stage-frame">
+      <span class="wb-frame-seal">Mossport · {LANG_COUNT} Languages</span>
+      {img_tag('/assets/witchbrook/college-bridge.webp', 'A student witch flying on a broom across the stone bridge in front of Witchbrook College', loading='eager')}
+    </figure>
   </div>
-  <figure class="wb-hero-media">
-    {img_tag('/assets/witchbrook/college-bridge.webp', 'A student witch flying on a broom across the stone bridge in front of Witchbrook College', loading='eager')}
-  </figure>
 </section>
 
-<section aria-label="Core Witchbrook guides">
-  <p class="wb-section-kicker">Core Pre-Launch Guides</p>
-  <div class="wb-task-grid wb-cards">{cards_html}</div>
+<div class="wb-coven-wrap">
+  <section class="wb-coven-strip" aria-labelledby="roster-preview-heading">
+    <div class="wb-coven-head">
+      <div>
+        <h2 id="roster-preview-heading">{REVEALED_COUNT} of {TOTAL_COVENMATES} Revealed Covenmates</h2>
+        <p>Gender-unrestricted romance in Mossport ({UNREVEALED_COUNT} final slot still unrevealed on witchbrook.com).</p>
+      </div>
+      <a class="wb-coven-all" href="/witchbrook/characters-romance/">All {TOTAL_COVENMATES} profiles &rarr;</a>
+    </div>
+    <div class="wb-coven-rail">{roster_pills}</div>
+  </section>
+</div>
+
+<div class="wb-hub-body">
+<section class="wb-grimoire-section" data-hub-entries aria-label="Core Witchbrook guides">
+  <div class="wb-grimoire-spread wb-cards">
+    <a class="wb-lead-scroll" href="{esc(lead_card['href'])}">
+      <div class="wb-lead-media">{img_tag(lead_card['thumb'], lead_card['alt'], loading='eager')}</div>
+      <div class="wb-lead-copy">
+        <span class="wb-lead-tag">01 · Featured Pre-Launch Tracker</span>
+        <strong>{esc(lead_card['title'])}</strong>
+        <p>{esc(fmt_text(lead_card['summary']))}</p>
+        <span class="wb-lead-cta">Open tracker &rarr;</span>
+      </div>
+    </a>
+    <div class="wb-index-list">
+      {rest_cards_html}
+    </div>
+  </div>
 </section>
 
 <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
-
-<section class="wb-preview-band" aria-labelledby="roster-preview-heading">
-  <div class="wb-preview-header">
-    <h2 id="roster-preview-heading">{REVEALED_COUNT} of {TOTAL_COVENMATES} Romanceable Covenmates Revealed</h2>
-    <a href="/witchbrook/characters-romance/">Open searchable character database &rarr;</a>
-  </div>
-  <p>Romance is optional and unrestricted by gender. {REVEALED_COUNT} covenmates have official profiles, birthdays, and addresses; {UNREVEALED_COUNT} final slot is still marked Coming soon on witchbrook.com.</p>
-  <div class="wb-roster-pills">{roster_pills}</div>
-</section>
 
 <section id="latest-updates">
   <h2>Latest Pre-Launch Updates</h2>
@@ -503,6 +525,7 @@ def build_hub(page: dict) -> str:
 {render_faq_block(faqs, 'Witchbrook Pre-Launch FAQ')}
 
 <div id="heartopia_in_content_3" class="heartopia-ad-slot"></div>
+</div>
 """
     return render_shell(
         page,
