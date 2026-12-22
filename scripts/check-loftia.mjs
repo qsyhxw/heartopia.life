@@ -127,6 +127,32 @@ for (const item of catalog.patchHistory) {
     throw new Error(`Incomplete patchHistory entry: ${JSON.stringify(item)}`);
   }
 }
+if (!Array.isArray(catalog.patchChanges) || catalog.patchChanges.length < 20) {
+  throw new Error(`catalog.json expected >=20 patchChanges entries, got ${catalog.patchChanges?.length}`);
+}
+const seenPatchChangeCats = new Set();
+for (const item of catalog.patchChanges) {
+  if (!item.change || !item.icon || !item.patch || !item.date || !item.type || !item.cat || !item.impact) {
+    throw new Error(`Incomplete patchChanges entry: ${JSON.stringify(item)}`);
+  }
+  if (!fs.existsSync(`assets/loftia/icons/${item.icon}.webp`)) {
+    throw new Error(`Missing patchChanges icon file: assets/loftia/icons/${item.icon}.webp`);
+  }
+  seenPatchChangeCats.add(item.cat);
+}
+for (const reqCat of ['frosted', 'patch5', 'patch4-3', 'patch2-1']) {
+  if (!seenPatchChangeCats.has(reqCat)) throw new Error(`Missing patchChanges category: ${reqCat}`);
+}
+if (!Array.isArray(catalog.maintenanceWindows) || catalog.maintenanceWindows.length < 6) {
+  throw new Error(`catalog.json expected >=6 maintenanceWindows entries, got ${catalog.maintenanceWindows?.length}`);
+}
+for (const m of catalog.maintenanceWindows) {
+  if (!m.date || !m.release || !m.window || !m.downtime || !m.status) {
+    throw new Error(`Incomplete maintenanceWindows entry: ${JSON.stringify(m)}`);
+  }
+}
+const patchChangesCountStr = String(catalog.patchChanges.length);
+const eaPatchCountStr = String(catalog.maintenanceWindows.filter(m => !/launch/i.test(m.release)).length);
 const actualIcons = fs.readdirSync('assets/loftia/icons').filter(f => f.endsWith('.webp')).length;
 const iconSource = mediaSources.assets.find(a => a.file === 'assets/loftia/icons/*.webp');
 if (!iconSource || iconSource.count !== actualIcons) {
@@ -291,8 +317,28 @@ for (const entry of allEntries) {
   if (slug === 'map') {
     if (!html.includes(estellaTotalText)) throw new Error(`${file} missing dynamic Estella total (${estellaTotalText})`);
   }
-  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{PATCH_HISTORY_TABLE}}')) {
+  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{PATCH_HISTORY_TABLE}}') || html.includes('{{PATCH_CHANGES_') || html.includes('{{MAINTENANCE_TABLE}}') || html.includes('{{EA_PATCH_COUNT}}')) {
     throw new Error(`Unexpanded dynamic token in ${file}`);
+  }
+  if (slug === 'updates') {
+    const answerBlock = html.match(/<p class="answer">([\s\S]*?)<\/p>/i)?.[1] || '';
+    const filterBlock = html.match(/<div class="lf-filter-bar[\s\S]*?<\/div>\s*<span[^>]*data-count[\s\S]*?<\/span>/i)?.[0] || '';
+    const faqBlock = html.match(/<section id="faq"[\s\S]*?<\/section>/i)?.[0] || '';
+    if (!desc.includes(`${eaPatchCountStr} Early Access patches`) || !desc.includes(`${patchChangesCountStr} key changes`)) {
+      throw new Error(`${file} meta description missing dynamic patch counts (${eaPatchCountStr} / ${patchChangesCountStr})`);
+    }
+    if (!answerBlock.includes(`${patchChangesCountStr} key changes`) || !answerBlock.includes(`${eaPatchCountStr} official patches`)) {
+      throw new Error(`${file} first-screen answer missing dynamic patch counts`);
+    }
+    if (!filterBlock.includes(`All (${patchChangesCountStr})`) || !filterBlock.includes(`${patchChangesCountStr} of ${patchChangesCountStr} entries`)) {
+      throw new Error(`${file} filter bar missing dynamic patchChanges count (${patchChangesCountStr})`);
+    }
+    if (!html.includes('"@type":"FAQPage"') || !faqBlock.includes(`${eaPatchCountStr} official Early Access updates`)) {
+      throw new Error(`${file} missing FAQPage JSON-LD or dynamic FAQ patch count`);
+    }
+    if (html.includes('support@loftia.gg')) {
+      throw new Error(`${file} must not expose raw support@loftia.gg email (triggers CF email obfuscation)`);
+    }
   }
   if (slug === 'platforms') {
     if (!html.includes('Study Cafe, Clubs &amp; NPC Friendships') || !html.includes('Frosted Skies (Content Update #1)')) {

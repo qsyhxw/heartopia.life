@@ -7,8 +7,8 @@
   "theme_css": "/assets/loftia/theme.css",
   "hub_css": "/assets/loftia/hub.css",
   "brand_icon": "/assets/loftia/icons/propeller.webp",
-  "updated": "2026-12-21",
-  "updated_label": "December 21, 2026",
+  "updated": "2026-12-22",
+  "updated_label": "December 22, 2026",
   "version": "Frosted Skies Update",
   "contact_email": "contact@heartopia.life",
   "nav": [
@@ -50,25 +50,25 @@
   ],
   "latest_updates": [
     {
-      "slug": "secret-loftian",
-      "title": "The Secret Loftian: All 11 Answers & Bubble Wand",
-      "date": "2026-12-21",
-      "note": "Exact Pebble-to-Kun gift order, clues & fast Gridfall routing",
-      "icon": "locator"
-    },
-    {
-      "slug": "datapads",
-      "title": "All 30 Datapad Locations (City, Gardens & Gridfall)",
-      "date": "2026-12-21",
-      "note": "Searchable 30-entry lore database with Hammer Lv.2 & Rail Boots gates",
+      "slug": "updates",
+      "title": "Loftia Update Today & All {{EA_PATCH_COUNT}} EA Patch Notes",
+      "date": "2026-12-22",
+      "note": "Live Dec 22 status, searchable {{PATCH_CHANGES_COUNT}}-change patch log, maintenance windows & server fixes",
       "icon": "memory-tiles"
     },
     {
       "slug": "frosted-skies",
       "title": "Frosted Skies Guide & Estella's {{ESTELLA_COUNT}}-Item Holiday Shop",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "note": "{{ESTELLA_TOTAL_DEW}} price table, Holiday Chests (3 Purple Keys), Snowballs & Penguin",
       "icon": "estella-fireplace"
+    },
+    {
+      "slug": "secret-loftian",
+      "title": "The Secret Loftian: All 11 Answers & Bubble Wand",
+      "date": "2026-12-21",
+      "note": "Exact Pebble-to-Kun gift order, clues & fast Gridfall routing",
+      "icon": "locator"
     }
   ],
   "hub_groups": [
@@ -191,6 +191,12 @@
           "title": "Platforms, Price & Co-op",
           "summary": "PC, Mac, Steam Deck, Switch 2027, $23.99 Steam sale (reg. $29.99), and 2027 future updates roadmap.",
           "icon": "propeller"
+        },
+        {
+          "slug": "updates",
+          "title": "Updates & Patch Notes",
+          "summary": "Live Dec 22 update check, searchable {{PATCH_CHANGES_COUNT}}-change patch log, maintenance times & server fixes.",
+          "icon": "memory-tiles"
         },
         {
           "slug": "referral-codes",
@@ -696,6 +702,25 @@
         "pets",
         "map",
         "money-making"
+      ]
+    },
+    {
+      "slug": "updates",
+      "title": "Loftia Update Today, Patch Notes & Server Status",
+      "shortTitle": "Updates & Patch Notes",
+      "section": "Start",
+      "format": "database",
+      "icon": "memory-tiles",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-22",
+      "related": [
+        "frosted-skies",
+        "platforms",
+        "steam-deck",
+        "beginner-guide"
       ]
     },
     {

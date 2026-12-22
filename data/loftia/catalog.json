@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-21",
-  "updatedLabel": "December 21, 2026",
+  "updated": "2026-12-22",
+  "updatedLabel": "December 22, 2026",
   "patch": "Frosted Skies Update",
   "priceUsd": "$29.99",
   "saleStatusLabel": "$23.99 (20% off; reg. $29.99)",
@@ -1584,8 +1584,8 @@
       "Finish Too Many Spores Spoil the Soup (#28) and Pebblethon: The Bounce Challenge, then speak to Pebble in Loftia City to start The Secret Loftian. Deliver all 11 clues in order (Pebble -> Milo -> Cliff -> Mita -> Dr. Marie -> Joanna -> Hazel -> Estella -> Linda -> Leela -> Kun -> Pebble) to receive the Bubble Wand social toy."
     ],
     [
-      "What future updates and 2027 roadmap features are planned for Loftia?",
-      "Qloud Games has not published a dated 2027 roadmap calendar yet, but its official Steam Early Access listing confirms the Study Cafe, Clubs, NPC Friendships, new islands and regions, extra questlines and NPCs, and a 2027 Nintendo Switch port during an estimated one-year Early Access period. All future content updates are free with no planned paid expansions, though the base price ($29.99 regular; $23.99 on Steam through January 4, 2027) may increase closer to 1.0."
+      "Is there a Loftia update today, and what is on the 2027 roadmap?",
+      "No new Loftia patch or server maintenance is scheduled for December 22, 2026; the latest live build is the free Frosted Skies update (December 17, 2026), with Holiday Chests active until January 26, 2027. For 2027, Qloud Games has not published a dated roadmap calendar yet, but official Steam listings confirm Study Cafe, Clubs, NPC Friendships, new islands and regions, extra questlines, and a 2027 Nintendo Switch port as free content updates."
     ]
   ],
   "datapads": [
@@ -2148,7 +2148,7 @@
       "feature": "Public 2027 Roadmap Calendar",
       "status": "No dated schedule yet",
       "badge": "uncommon",
-      "details": "Official loftia.gg/roadmap and /updates pages return 404 as of Dec 22, 2026; Qloud Games is gathering future-update priorities through official Discord feedback threads.",
+      "details": "Official loftia.gg/roadmap and /updates pages return 404 as of Dec 22, 2026 (live patch notes and known issues post on loftia.gg/news and Steam News); Qloud Games is gathering future-update priorities through official Discord feedback threads.",
       "takeaway": "Do not expect fixed month-by-month dates yet—watch official Steam News for the first dated 2027 milestone drop."
     },
     {
@@ -2236,6 +2236,275 @@
       "date": "Nov 3, 2026",
       "release": "Early Access Launch",
       "highlights": "PC and macOS (Steam & Epic) plus Steam Deck debut with 3 districts (Loftia City, The Hanging Gardens, Gridfall), 4 main story chapters, and 14 launch languages."
+    }
+  ],
+  "patchChanges": [
+    {
+      "change": "Kindwood Tree World Project & Snowy Island",
+      "icon": "estella-large-snowy-pine-tree",
+      "patch": "Frosted Skies",
+      "date": "Dec 17, 2026",
+      "type": "Content",
+      "cat": "frosted",
+      "impact": "New Loftia City World Project unlocking Holiday String Lights, Holiday Pet Hats, a Snowy Player Island for Sols, and 3 new Adventure Gauntlets (Bonk, Bonk, Bonk; Echo; Pretty Fly)."
+    },
+    {
+      "change": "Player Trading (Items & Dews)",
+      "icon": "scrambled-coordinates",
+      "patch": "Frosted Skies",
+      "date": "Dec 17, 2026",
+      "type": "Content",
+      "cat": "frosted",
+      "impact": "Trade up to 4 eligible items plus Dews with another player in the same world within 100 meters (interact or type /trade PlayerName); disabled inside Cloud Adventures."
+    },
+    {
+      "change": "Photo Mode & HDR Photo Album",
+      "icon": "locator",
+      "patch": "Frosted Skies",
+      "date": "Dec 17, 2026",
+      "type": "Content",
+      "cat": "frosted",
+      "impact": "Open from Menu Hub for camera tilt, FOV, depth-of-field blur, filters, gridlines, UI/NPC toggles, outfit swapping without losing poses, and HDR album screenshots."
+    },
+    {
+      "change": "Pet Penguin & Joanna's 7 Pet Styles",
+      "icon": "carrot",
+      "patch": "Frosted Skies",
+      "date": "Dec 17, 2026",
+      "type": "Content",
+      "cat": "frosted",
+      "impact": "Unlockable Pet Penguin (200 Sols via Kindwood Tree milestone) plus Joanna's All Paws on Deck quest unlocking 7 Pet Style bundles (must own each matching pet first)."
+    },
+    {
+      "change": "Estella Holiday Shop, Holiday Chests & Snowballs",
+      "icon": "estella-fireplace",
+      "patch": "Frosted Skies",
+      "date": "Dec 17, 2026",
+      "type": "Content",
+      "cat": "frosted",
+      "impact": "23 seasonal decor items at Estella's shop (20,500 Dew total), Holiday Chests (3 Purple Keys across 6 zones through Jan 26, 2027), Cella's 400 Dew Holiday Gift Boxes, and throwable Snowballs."
+    },
+    {
+      "change": "The Secret Loftian Quest & Bubble Wand",
+      "icon": "estella-snow-pebble",
+      "patch": "Frosted Skies",
+      "date": "Dec 17, 2026",
+      "type": "Content",
+      "cat": "frosted",
+      "impact": "11-step Pebble-to-Kun holiday delivery quest chain rewarding the Bubble Wand social toy."
+    },
+    {
+      "change": "Kassim's Wishing Well (8 Daily Fish Requests)",
+      "icon": "european-mudminnow",
+      "patch": "Frosted Skies",
+      "date": "Dec 17, 2026",
+      "type": "QoL",
+      "cat": "frosted",
+      "impact": "Bamboo Forest Wishing Well accepts 1 fish at a time across 8 daily requests for Dews; completed requests refresh at daily reset while unfinished ones retain progress."
+    },
+    {
+      "change": "Instanced Community Farm & 200 Decor Cap",
+      "icon": "blue-cap-mushroom",
+      "patch": "Frosted Skies",
+      "date": "Dec 17, 2026",
+      "type": "QoL",
+      "cat": "frosted",
+      "impact": "Multiple groups can now join hourly Community Farming at once; Other Placeables permit expanded from 150 to 200; configurable Compass added to Gameplay Settings."
+    },
+    {
+      "change": "Inventory Sorting, Storage Transfer & Build Repack",
+      "icon": "electronic-scraps",
+      "patch": "Frosted Skies",
+      "date": "Dec 17, 2026",
+      "type": "QoL",
+      "cat": "frosted",
+      "impact": "Added Newest/Oldest/Rarity sort dropdown (Right Stick on gamepad), Seeds & Tools storage tab, direct Personal Storage to Share Box transfer, Polish & Traditional Chinese, and smaller future Steam patches."
+    },
+    {
+      "change": "3-Use Cosmetic Recipes & Adventure/Share Box Fixes",
+      "icon": "fabric-scraps",
+      "patch": "Frosted Skies",
+      "date": "Dec 17, 2026",
+      "type": "Fix",
+      "cat": "frosted",
+      "impact": "Restored Uncommon/Rare/Very Rare cosmetic recipes with 3 crafts each; fixed Bloom Boost I & II, Adventure Community XP, invisible canceled decor, and unfocused window audio."
+    },
+    {
+      "change": "Hot Air Balloon Inter-District Fast Travel",
+      "icon": "propeller",
+      "patch": "Patch #5",
+      "date": "Dec 9, 2026",
+      "type": "QoL",
+      "cat": "patch5",
+      "impact": "Travel directly between Loftia City, The Hanging Gardens, and Gridfall via Hot Air Balloons once each district has been visited."
+    },
+    {
+      "change": "Wind Turbine World Project & Map Event Timers",
+      "icon": "power-cable",
+      "patch": "Patch #5",
+      "date": "Dec 9, 2026",
+      "type": "Content",
+      "cat": "patch5",
+      "impact": "Project Bots and Your Daily Do-Good shifted to Wind Turbine ahead of Frosted Skies; world map now displays live countdowns for Community Farming and Treasure Hunts."
+    },
+    {
+      "change": "Golden Chest 1-Star Fragment Removal",
+      "icon": "memory-tiles",
+      "patch": "Patch #5",
+      "date": "Dec 9, 2026",
+      "type": "Balance",
+      "cat": "patch5",
+      "impact": "Removed Uncommon (1-star) fragments from Golden Chests across Loftia City, Hanging Gardens, and Gridfall to raise Rare and Very Rare fragment odds."
+    },
+    {
+      "change": "Regional Matchmaking Priority & Restart Alerts",
+      "icon": "rail-boots",
+      "patch": "Patch #5",
+      "date": "Dec 9, 2026",
+      "type": "QoL",
+      "cat": "patch5",
+      "impact": "Joining worlds now prefers Party world -> Regional Friend -> Any Regional world, cutting cross-region ping; added clear server-restart notices for Neighborhoods."
+    },
+    {
+      "change": "Carry Perks Buff, 10s Fall Rescue & Controller Shortcuts",
+      "icon": "hammer-lv-2",
+      "patch": "Patch #5",
+      "date": "Dec 9, 2026",
+      "type": "Fix",
+      "cat": "patch5",
+      "impact": "Seed/Crop Carry Limit perks buffed to +15/+25/+30; falling 10s teleports to safety; direct gamepad Start shortcuts for Recycler/Seed Maker/Beehive; per-character island permissions fixed."
+    },
+    {
+      "change": "Permit Unlocks Tied to Quests & Recipes",
+      "icon": "adobe",
+      "patch": "Patch #4",
+      "date": "Nov 25, 2026",
+      "type": "Fix",
+      "cat": "patch4-3",
+      "impact": "Fixed blocked Island Presets and Structural Items unlocks after It's On the House by reading completed quests/recipes instead of held items."
+    },
+    {
+      "change": "Station Recycling & Full-Bag Hydrofarm Protection",
+      "icon": "scrap-wood",
+      "patch": "Patch #4",
+      "date": "Nov 25, 2026",
+      "type": "QoL",
+      "cat": "patch4-3",
+      "impact": "Allowed recycling Refining, Carpentry, Tailoring, Cooking, Storage, Share Box, and Hydrofarms (Project Station remains protected); dropped Hydrofarms now keep level and tank."
+    },
+    {
+      "change": "Urbex Logout Recovery & Smooth Wheel Controls",
+      "icon": "magnets",
+      "patch": "Patch #4",
+      "date": "Nov 25, 2026",
+      "type": "Fix",
+      "cat": "patch4-3",
+      "impact": "Logging out inside Urbex safely returns you outside the door so interactions do not break; Tool & Emote Wheels now track mouse and thumbsticks smoothly."
+    },
+    {
+      "change": "Main Quest Blocker Fixes (Herb, Kassim & Dance Class)",
+      "icon": "carbon-fiber",
+      "patch": "Patch #3",
+      "date": "Nov 19, 2026",
+      "type": "Fix",
+      "cat": "patch4-3",
+      "impact": "Resolved progression soft-locks in Everything is Connected, A Call From the Gardens, Too Many Spores Spoil the Soup, Your Daily Do-Good, and Dance Class."
+    },
+    {
+      "change": "Dew Cap Warning, 20-Stack Housing & Island Presets Rename",
+      "icon": "radish-kimchi",
+      "patch": "Patch #3",
+      "date": "Nov 19, 2026",
+      "type": "QoL",
+      "cat": "patch4-3",
+      "impact": "Shipping Bin now displays Dew count and warns before exceeding the Dew cap; housing items stack up to 20; Island Slots permit renamed to Island Presets."
+    },
+    {
+      "change": "400ms High-Ping Threshold & Faster Connection Recovery",
+      "icon": "copper-scraps",
+      "patch": "Patch #3",
+      "date": "Nov 19, 2026",
+      "type": "QoL",
+      "cat": "patch4-3",
+      "impact": "Raised high-ping indicator from 300ms to 400ms, improved Loftia City crowd performance, and sped up returning to title screen with clear server error notices."
+    },
+    {
+      "change": "Pet Max Friendship Cap (Lv.5) & Fishing Rebalance",
+      "icon": "nassau-grouper",
+      "patch": "Patch #2",
+      "date": "Nov 10, 2026",
+      "type": "Balance",
+      "cat": "patch2-1",
+      "impact": "Set earnable pet friendship cap to Level 5 (paid pets start fully unlocked), rebalanced rare vs. uncommon fishing ripples, and swapped Basic Mannequin (Lv.2) and Seed Maker (Lv.3)."
+    },
+    {
+      "change": "Crash Fixes, Shader Preloading & 100-Friend Cap",
+      "icon": "bounce-shoes",
+      "patch": "Patch #2",
+      "date": "Nov 10, 2026",
+      "type": "Fix",
+      "cat": "patch2-1",
+      "impact": "Fixed Tool/Emote Wheel crashes and stuck Milo dialogues, improved Windows/Mac shader preloading, and added a temporary 100-friend cap to prevent Friends menu freezing."
+    },
+    {
+      "change": "Battery Capacity Self-Fix & Partial Vending Retrieval",
+      "icon": "rubber",
+      "patch": "Patch #1",
+      "date": "Nov 6, 2026",
+      "type": "Fix",
+      "cat": "patch2-1",
+      "impact": "Auto-corrected stuck battery capacities on login/map travel, fixed House Showcase endless loading screens, allowed partial Vending Machine withdrawals, and capped Share Box to 1 per island."
+    }
+  ],
+  "maintenanceWindows": [
+    {
+      "date": "Dec 17, 2026",
+      "release": "Frosted Skies (Content Update #1)",
+      "window": "Thu, Dec 17 · 11:00 AM EST / 4:00 PM UTC",
+      "downtime": "1 hour",
+      "status": "Live (latest build as of Dec 22, 2026)"
+    },
+    {
+      "date": "Dec 9, 2026 (Dec 10 AEDT)",
+      "release": "Early Access Patch #5",
+      "window": "Wed, Dec 9 · 3:00 PM EST / 8:00 PM UTC",
+      "downtime": "1 hour",
+      "status": "Completed"
+    },
+    {
+      "date": "Nov 25, 2026 (Nov 26 AEDT)",
+      "release": "Early Access Patch #4",
+      "window": "Wed, Nov 25 · 3:00 PM EST / 8:00 PM UTC",
+      "downtime": "Up to 1 hour",
+      "status": "Completed"
+    },
+    {
+      "date": "Nov 19, 2026",
+      "release": "Early Access Patch #3",
+      "window": "Thu, Nov 19 · 7:00 AM EST / 12:00 PM UTC",
+      "downtime": "Up to 1 hour",
+      "status": "Completed"
+    },
+    {
+      "date": "Nov 10, 2026",
+      "release": "Early Access Patch #2",
+      "window": "Tue, Nov 10 · 12:50 AM EST / 5:50 AM UTC",
+      "downtime": "2 hours",
+      "status": "Completed"
+    },
+    {
+      "date": "Nov 6, 2026",
+      "release": "Early Access Patch #1",
+      "window": "Launch-week rolling patch (notes posted 16:53 UTC)",
+      "downtime": "No scheduled window announced",
+      "status": "Completed"
+    },
+    {
+      "date": "Nov 3, 2026",
+      "release": "Early Access Launch",
+      "window": "Tue, Nov 3 · 1:04 PM EST / 6:04 PM UTC",
+      "downtime": "Launch opening",
+      "status": "Completed"
     }
   ]
 }

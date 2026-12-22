@@ -270,14 +270,50 @@ function renderPatchHistoryTable() {
   return `<div class="table-wrap"><table><thead><tr><th>Release Date</th><th>Update / Patch</th><th>Key Additions &amp; Fixes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+function renderPatchChangesTable() {
+  const items = catalog.patchChanges || [];
+  const frostedCount = items.filter(x => x.cat === 'frosted').length;
+  const patch5Count = items.filter(x => x.cat === 'patch5').length;
+  const midCount = items.filter(x => x.cat === 'patch4-3').length;
+  const earlyCount = items.filter(x => x.cat === 'patch2-1').length;
+  const rows = items.map((item, idx) => {
+    const typeCls = item.type === 'Content' ? '' : item.type === 'Fix' ? 'rare' : 'uncommon';
+    return `<tr data-idx="${idx}" data-cat="${esc(item.cat)}"><td>${iconHtml(item.icon, item.change)}</td><td><strong>${esc(item.patch)}</strong><br><small>${esc(item.date)}</small></td><td><span class="lf-badge ${typeCls}">${esc(item.type)}</span></td><td>${esc(item.impact)}</td></tr>`;
+  }).join('');
+  return `
+  <div class="lf-filter-bar filter-bar" data-table="lf-updates-table">
+    <input type="search" placeholder="Search ${items.length} key patch changes (e.g., Trading, Balloon, Permit, Golden Chest, Penguin)..." aria-label="Search Loftia patch notes">
+    <select data-sort aria-label="Sort patch changes"><option value="default">Sort: Newest patch first</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <div class="lf-filter-btns">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${items.length})</button>
+      <button type="button" data-filter="frosted" aria-pressed="false">Frosted Skies (${frostedCount})</button>
+      <button type="button" data-filter="patch5" aria-pressed="false">Patch #5 (${patch5Count})</button>
+      <button type="button" data-filter="patch4-3" aria-pressed="false">Patches #3–#4 (${midCount})</button>
+      <button type="button" data-filter="patch2-1" aria-pressed="false">Patches #1–#2 (${earlyCount})</button>
+    </div>
+    <span class="lf-filter-count" data-count aria-live="polite">${items.length} of ${items.length} entries</span>
+  </div>
+  <div class="table-wrap"><table id="lf-updates-table"><thead><tr><th>Change / Feature</th><th>Patch &amp; Date</th><th>Category</th><th>Gameplay Impact &amp; Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderMaintenanceTable() {
+  const items = catalog.maintenanceWindows || [];
+  const rows = items.map(item => `<tr><td><strong>${esc(item.date)}</strong></td><td><strong>${esc(item.release)}</strong></td><td>${esc(item.window)}</td><td>${esc(item.downtime)}</td><td>${esc(item.status)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Release</th><th>Official Window (EST / UTC)</th><th>Downtime</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 const estellaItems = catalog.estellaHolidayShop || [];
 const estellaCountStr = String(estellaItems.length);
 const estellaTotalDewStr = `${estellaItems.reduce((sum, item) => sum + assertFiniteNum(item.priceDew, `${item.name}.priceDew`), 0).toLocaleString('en-US')} Dew`;
+const patchChangesCountStr = String((catalog.patchChanges || []).length);
+const eaPatchCountStr = String((catalog.maintenanceWindows || []).filter(m => !/launch/i.test(m.release)).length);
 
 function expandDynamicText(str) {
   return String(str ?? '')
     .replaceAll('{{ESTELLA_COUNT}}', estellaCountStr)
-    .replaceAll('{{ESTELLA_TOTAL_DEW}}', estellaTotalDewStr);
+    .replaceAll('{{ESTELLA_TOTAL_DEW}}', estellaTotalDewStr)
+    .replaceAll('{{PATCH_CHANGES_COUNT}}', patchChangesCountStr)
+    .replaceAll('{{EA_PATCH_COUNT}}', eaPatchCountStr);
 }
 
 function expandTokens(html) {
@@ -299,7 +335,9 @@ function expandTokens(html) {
     .replaceAll('{{ESTELLA_SHOP_TABLE}}', renderEstellaShopTable)
     .replaceAll('{{SECRET_LOFTIAN_TABLE}}', renderSecretLoftianTable)
     .replaceAll('{{ROADMAP_TABLE}}', renderRoadmapTable)
-    .replaceAll('{{PATCH_HISTORY_TABLE}}', renderPatchHistoryTable);
+    .replaceAll('{{PATCH_HISTORY_TABLE}}', renderPatchHistoryTable)
+    .replaceAll('{{PATCH_CHANGES_TABLE}}', renderPatchChangesTable)
+    .replaceAll('{{MAINTENANCE_TABLE}}', renderMaintenanceTable);
 }
 
 const pageBySlug = new Map(pages.map(p => [p.slug, p]));

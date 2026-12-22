@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "assets": [
     {
       "file": "assets/loftia/world.jpg",
@@ -150,6 +150,11 @@
       "file": "assets/loftia/frames/datapad-gridfall-history-lessons.webp",
       "role": "In-game New Discovery popup for History Lessons datapad at the Gridfall Museum",
       "source": "YouTube gameplay frame from KCjalapenoGAMES (https://www.youtube.com/watch?v=vHVbYHQ_sgA @ 1:54, reviewed 2026-12-21)"
+    },
+    {
+      "file": "assets/loftia/frames/loftia-news-hub-en.webp",
+      "role": "Official loftia.gg/news English Patch Notes tab showing Frosted Skies (Dec 17, 2026) and Patch #5 (Dec 10, 2026) beside Known Issues and Troubleshooting tabs",
+      "source": "https://loftia.gg/news?lang=en captured 2026-12-22 (960x543 WebP)"
     },
     {
       "file": "assets/loftia/icons/*.webp",

@@ -105,7 +105,13 @@ export function renderHome({headScripts, adUnits}) {
   const estellaItems = catalog.estellaHolidayShop || [];
   const estellaCount = String(estellaItems.length);
   const estellaTotalDew = `${estellaItems.reduce((sum, item) => sum + Number(item.priceDew || 0), 0).toLocaleString('en-US')} Dew`;
-  const expandMetricText = s => String(s ?? '').replaceAll('{{ESTELLA_COUNT}}', estellaCount).replaceAll('{{ESTELLA_TOTAL_DEW}}', estellaTotalDew);
+  const patchChangesCount = String((catalog.patchChanges || []).length);
+  const eaPatchCount = String((catalog.maintenanceWindows || []).filter(m => !/launch/i.test(m.release)).length);
+  const expandMetricText = s => String(s ?? '')
+    .replaceAll('{{ESTELLA_COUNT}}', estellaCount)
+    .replaceAll('{{ESTELLA_TOTAL_DEW}}', estellaTotalDew)
+    .replaceAll('{{PATCH_CHANGES_COUNT}}', patchChangesCount)
+    .replaceAll('{{EA_PATCH_COUNT}}', eaPatchCount);
 
   // Compute economy highlights dynamically from catalog.json (M-02)
   const topCrop = [...catalog.crops].sort((a, b) => b.dewPerHour - a.dewPerHour)[0];
