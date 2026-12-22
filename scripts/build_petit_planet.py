@@ -474,8 +474,9 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section class="hub-section">
       <h2>Latest Version 1.0 Updates</h2>
       <ul class="updates-list">
-        <li><span class="updates-date">2026-12-21</span><span>Published the dedicated <a href="/petit-planet/tika/">Tika Neighbor guide</a> (Taffeh Zone T31 Fruit-Laden Islet unlock, <em>Search for the Missing Shears!</em> beach location, furniture quest, Bond Lv. 4 weeding skill, and JP VA) and <a href="/petit-planet/mac/">Petit Planet on Mac guide</a> (native macOS/App Store status, Apple Silicon vs Intel comparison, PlayCover crash notes, and Fair Play account rules); added <strong>Fruit Fiesta Donut</strong> to our <a href="/petit-planet/recipes/">Cooking Recipes database ({RECIPES_COUNT} dishes)</a> and updated <a href="/petit-planet/platforms/#mac">Platforms</a> with macOS status.</span></li>
-        <li><span class="updates-date">2026-12-20</span><span>Published the full <a href="/petit-planet/starsea-voyage/">Starsea Voyage &amp; Encounter Islets guide</a> (Heyu, Medowlyn, and Rebella seasonal islets, 2-companion perks, and depletion) and a dedicated <a href="/petit-planet/ja/" lang="ja">日本語攻略まとめ（プチプラネット）</a>; expanded <a href="/petit-planet/recipes/">Cooking Recipes to {RECIPES_COUNT} dishes</a> (adding Simmered Fish and Bamboo Soup and Carrot and Meat Stew) and added <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbor Outfit gifting steps</a> plus corrected Likes/Dislikes across all {NEIGHBORS_COUNT} Neighbors.</span></li>
+        <li><span class="updates-date">2026-12-22</span><span>Expanded our searchable <a href="/petit-planet/recipes/">Cooking Recipes database to {RECIPES_COUNT} verified dishes</a>—adding <a href="/petit-planet/recipes/#pitaya-berry-bowl">Pitaya Berry Bowl</a> (Chef Lv. 7 Pot), <a href="/petit-planet/recipes/#berry-bloom-milk">Berry Bloom Milk</a> (Chef Lv. 6 Blender), <a href="/petit-planet/recipes/#spicy-smashatouille-rice">Spicy Smashatouille Rice</a> (Chef Lv. 6 Pot), <a href="/petit-planet/recipes/#seafood-clay-pot-rice">Seafood Clay Pot Rice</a> (Chef Lv. 4 Oven), and 6 additional high-demand dishes, plus Blender/Oven unlock steps and Chef Lv. 5–7 progression.</span></li>
+        <li><span class="updates-date">2026-12-21</span><span>Published the dedicated <a href="/petit-planet/tika/">Tika Neighbor guide</a> (Taffeh Zone T31 Fruit-Laden Islet unlock, <em>Search for the Missing Shears!</em> beach location, furniture quest, Bond Lv. 4 weeding skill, and JP VA) and <a href="/petit-planet/mac/">Petit Planet on Mac guide</a> (native macOS/App Store status, Apple Silicon vs Intel comparison, PlayCover crash notes, and Fair Play account rules); added <strong>Fruit Fiesta Donut</strong> to our <a href="/petit-planet/recipes/">Cooking Recipes database (42 dishes)</a> and updated <a href="/petit-planet/platforms/#mac">Platforms</a> with macOS status.</span></li>
+        <li><span class="updates-date">2026-12-20</span><span>Published the full <a href="/petit-planet/starsea-voyage/">Starsea Voyage &amp; Encounter Islets guide</a> (Heyu, Medowlyn, and Rebella seasonal islets, 2-companion perks, and depletion) and a dedicated <a href="/petit-planet/ja/" lang="ja">日本語攻略まとめ（プチプラネット）</a>; expanded <a href="/petit-planet/recipes/">Cooking Recipes to 41 dishes</a> (adding Simmered Fish and Bamboo Soup and Carrot and Meat Stew) and added <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbor Outfit gifting steps</a> plus corrected Likes/Dislikes across all {NEIGHBORS_COUNT} Neighbors.</span></li>
         <li><span class="updates-date">2026-12-18</span><span>Launched our <a href="/petit-planet/updates/">Updates &amp; Patch Notes hub</a> tracking <strong>Jingle! It's Starry Surprise Day!</strong> (Dec 16–28) and Dec 14–17 hotfixes (including Planetmaker <em>Repair Damaged Terrain</em>); expanded <a href="/petit-planet/beginner-guide/#gameplay-loop">core gameplay &amp; Lv. 23 terraforming</a>, <a href="/petit-planet/neighbors/#bazaar-characters">Galactic Bazaar characters</a>, <a href="/petit-planet/multiplayer/#best-friend">Best Friend Ceremony</a>, and <a href="/petit-planet/materials/#frostpine-wood">Frostpine Wood &amp; Dreamcrown crops</a>.</span></li>
         <li><span class="updates-date">2026-12-18</span><span>Added six new guides covering <a href="/petit-planet/incline/">Incline crafting</a>, <a href="/petit-planet/snowberry-islet/">Snowberry Islet Blueberry Puzzle</a>, <a href="/petit-planet/galactic-bazaar/">Galactic Bazaar NPCs</a>, <a href="/petit-planet/recipes/">Cooking Recipes</a>, <a href="/petit-planet/materials/">Rare Materials</a>, and <a href="/petit-planet/voice-actors/">Voice Actors</a>; archived expired code <code>8BPTGJZNWM8Z</code>.</span></li>
         <li><span class="updates-date">2026-12-16</span><span>Published Version 1.0 guides across Neighbors, official Starsea Call probability tables, Dough farming, and flower breeding.</span></li>
@@ -990,7 +991,7 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
           <tbody>
             <tr><td><strong>Farming &amp; Hybrids</strong></td><td>Plant crops, water paired beds before 06:00, breed rare colors (<a href="/petit-planet/flower-breeding/">Flower Breeding</a>)</td><td>Greenmarket Dough, Dreamcrown crops, and free Spellbubbles via Gold Stellar flowers</td></tr>
             <tr><td><strong>Gathering &amp; Omnidex</strong></td><td>Fish, catch nocturnal insects, dig Meteorite Ore mounds, donate first catches to Mors</td><td>Omni-Vouchers for <a href="/petit-planet/galactic-bazaar/#giftarium">Giftarium</a> and Luca Arbor EXP</td></tr>
-            <tr><td><strong>Cooking &amp; StarDash</strong></td><td>Cook Pot/Oven/Blender dishes (<a href="/petit-planet/recipes/">35 verified recipes</a>) and fulfill phone deliveries</td><td>Fastest daily <a href="/petit-planet/dough-farming/">Dough income</a> and stamina/farming buffs</td></tr>
+            <tr><td><strong>Cooking &amp; StarDash</strong></td><td>Cook Pot/Oven/Blender dishes (<a href="/petit-planet/recipes/">{RECIPES_COUNT} verified recipes</a>) and fulfill phone deliveries</td><td>Fastest daily <a href="/petit-planet/dough-farming/">Dough income</a> and stamina/farming buffs</td></tr>
             <tr><td><strong>Planet Sculpting</strong></td><td>Arrange layouts with Planet Maker, craft <a href="/petit-planet/incline/">Lv. 13 Inclines</a>, sculpt cliffs &amp; rivers at Lv. 23</td><td>Custom multi-tier floating planet shared via Star Codes</td></tr>
             <tr><td><strong>Starsea Voyages</strong></td><td>Buy Star Anchors, sail from Elsasani Pier to Hexia/Taffeh/Snowfall outer islets</td><td>Opposite-galaxy materials (<a href="/petit-planet/materials/">Materials</a>) and all <a href="/petit-planet/neighbors/">10 free Neighbors</a></td></tr>
             <tr><td><strong>Social &amp; Events</strong></td><td>Visit friends (up to 7 guests), join Galactic Bazaar mini-games, clear seasonal events (<a href="/petit-planet/updates/">Updates</a>)</td><td>Limited furniture, Keepsakes, and Best Friend ceremonies</td></tr>
@@ -1693,7 +1694,8 @@ def build_recipes() -> tuple[str, list[tuple[str, str]], list[str]]:
         badge_cls = "limited" if r.get("hot") else ""
         hot_tag = ' <span class="tag starter">Popular</span>' if r.get("hot") else ""
         row_slug = re.sub(r"[^a-z0-9]+", "-", r["name"].lower()).strip("-")
-        search_blob = f'{r["name"]} {r["cookware"]} Lv.{r["level"]} {r["tier"]} {r["ingredients"]} {r["effect"]}'
+        aliases = f' {r["aliases"]}' if r.get("aliases") else ""
+        search_blob = f'{r["name"]} {r["cookware"]} Lv.{r["level"]} {r["tier"]} {r["ingredients"]} {r["effect"]}{aliases}'
         rows.append(
             f'<tr id="{esc(row_slug)}" data-recipe-row="1" data-order="{idx}" data-name="{esc(r["name"])}" data-level="{r["level"]}" data-strength="{r["strength"]}" data-cookware="{esc(r["cookware_key"])}" data-search="{esc(search_blob)}">'
             f'<td><strong>{esc(r["name"])}</strong>{hot_tag}<br><small>Chef Lv. {r["level"]} · {esc(r["tier"])}</small></td>'
@@ -1705,26 +1707,28 @@ def build_recipes() -> tuple[str, list[tuple[str, str]], list[str]]:
         )
     toc = render_toc([
         ("recipe-table", f"Searchable {RECIPES_COUNT} Recipes"),
-        ("cookware-rules", "Pot vs Oven vs Blender Rules"),
-        ("chef-levels", "Chef Level & Purple Ingredients"),
+        ("cookware-rules", "Pot vs Oven vs Blender & Unlocks"),
+        ("chef-levels", "Chef Level 1–7 & Purple Ingredients"),
         ("dough-tip", "Best Dishes for Dough & Gifting"),
     ])
     faqs = [
+        ("How do you make Pitaya Berry Bowl and Berry Bloom Milk in Petit Planet?", "Pitaya Berry Bowl (Chef Lv. 7) uses the Cooking Pot with 1 Dragon Fruit, 1 Blueberry, and 1 Milk (+50 Strength, Spreading Joy I). Berry Bloom Milk (Chef Lv. 6) uses the Blender with 1 Purple/Rare Strawberry (Plump or Strange), 1 Flower, and 1 Milk (+60 Strength, Spreading Joy I)."),
+        ("How do you make Spicy Smashatouille Rice (Ratatouille Rice) and Seafood Clay Pot Rice?", "Spicy Smashatouille Rice (Chef Lv. 6, often searched as Spicy Smash Ratatouille Rice) uses the Cooking Pot with 1 Purple/Rare Eggplant, 1 Pepper or Chili, and 1 Rice (+70 Strength, Power Spread I). Seafood Clay Pot Rice (Claypot Rice, Chef Lv. 4) uses the Oven with 1 Purple/Rare Seafood and 1 Grain (+70 Strength, Lightfoot I); using regular Fish instead of Rare Seafood makes Fish Baked Clay Pot Rice (+45 Strength)."),
         ("How do you make Simmered Fish and Bamboo Soup and Carrot and Meat Stew?", "Both use the Cooking Pot. Simmered Fish and Bamboo Soup (Chef Lv. 6) takes 1 Purple/Rare Fish, 1 Vegetable, and 1 Bamboo Shoot (+80 Strength, Angler's Strength I). Carrot and Meat Stew (Chef Lv. 4) takes 1 Purple/Plump Carrot and 1 Meat (+50 Strength, Mighty Strike I)."),
         ("How do you make Sea Urchin Lobster Bisque in Petit Planet?", "Use a Cooking Pot at Chef Level 2+ with 1 Sea Urchin and 1 Lobster. It restores 40 Strength."),
         ("How do you make Shrimp & Fish Tempura and Crystal Fish Rice?", "Both are Chef Level 5 Cooking Pot recipes. Shrimp & Fish Tempura takes 1 Fish, 1 Grain, and 1 Purple/Rare Shrimp or Lobster (+80 Strength, Angler's Strength I). Crystal Fish Rice takes 1 Purple/Rare Freshwater Fish, 1 Rice, and 1 Vegetable (+90 Strength, Angler's Strength II)."),
-        ("Why did my recipe turn into a Mysterious Dish?", "Using the wrong appliance (for example putting Baked Rice Pudding, Cloudlet Cookies, or Seaside Skewers in a Cooking Pot instead of an Oven) or missing a required Purple/Plump rarity ingredient causes cooking to fail into a Mysterious Dish."),
+        ("Why did my recipe turn into a Mysterious Dish?", "Using the wrong appliance (for example putting Berry Bloom Milk in a Cooking Pot instead of a Blender, or Seafood Clay Pot Rice and Cloudlet Cookies in a Pot instead of an Oven) or missing a required Purple/Plump rarity ingredient causes cooking to fail into a Mysterious Dish."),
     ]
     body = f"""
     <div class="answer-box">
-      Search all <strong>{RECIPES_COUNT} verified Version 1.0 recipes</strong> by dish, cookware (<strong>Cooking Pot</strong>, <strong>Oven</strong>, <strong>Blender</strong>), or ingredient—including Simmered Fish and Bamboo Soup, Carrot and Meat Stew, Di San Xian, Cloudlet Cookies, and Sea Urchin Lobster Bisque.
+      Search all <strong>{RECIPES_COUNT} verified Version 1.0 recipes</strong> by dish, cookware (<strong>Cooking Pot</strong>, <strong>Oven</strong>, <strong>Blender</strong>), or ingredient—including <strong>Pitaya Berry Bowl</strong>, <strong>Berry Bloom Milk</strong>, <strong>Spicy Smashatouille Rice</strong>, <strong>Seafood Clay Pot Rice</strong>, Simmered Fish and Bamboo Soup, and Sea Urchin Lobster Bisque.
     </div>
 
     <div class="filter-bar" role="region" aria-label="Filter Petit Planet cooking recipes">
-      <input type="search" id="recipe-search" placeholder="Search dish, ingredient, or buff (e.g. Lobster, Oven, Quick Tilling)..." aria-label="Search Petit Planet recipes">
+      <input type="search" id="recipe-search" placeholder="Search dish, ingredient, or buff (e.g. Pitaya, Berry Bloom, Claypot, Oven)..." aria-label="Search Petit Planet recipes">
       <select id="recipe-sort" aria-label="Sort cooking recipes">
         <option value="default">Sort: Featured First</option>
-        <option value="level-asc">Sort: Chef Level (1–6)</option>
+        <option value="level-asc">Sort: Chef Level (1–7)</option>
         <option value="strength-desc">Sort: Highest Strength</option>
         <option value="name-asc">Sort: Name (A–Z)</option>
       </select>
@@ -1756,8 +1760,8 @@ def build_recipes() -> tuple[str, list[tuple[str, str]], list[str]]:
     <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
 
     <section id="cookware-rules">
-      <h2>Cooking Pot vs Oven vs Blender</h2>
-      <p class="pp-prose">Matching the exact appliance is mandatory—even the right ingredients fail if placed into the wrong kitchen station. Early Level 1–3 dishes rely almost entirely on the <strong>Cooking Pot</strong>, while Level 4–5 specialties branch into the <strong>Oven</strong> (Baked Rice Pudding, Crispy Stuffed Eggplant, Seaside Skewers, Seared Seafood Platter) and <strong>Blender</strong> (Cloud-Froth Wheat Milk, Vibrant Veggie Juice).</p>
+      <h2>Cooking Pot vs Oven vs Blender (How to Unlock Appliances)</h2>
+      <p class="pp-prose">Matching the exact appliance is mandatory—even the right ingredients fail if placed into the wrong kitchen station. You start with the <strong>Cooking Pot</strong> during your introductory dinner quest; reaching <strong>Cooking Skill Lv. 2</strong> triggers Mobai's <em>More New Kitchen Appliances</em> Life quest to unlock the <strong>Blender</strong> (for drinks like <strong>Berry Bloom Milk</strong>, <strong>Prime Veggie Wheat Blend</strong>, and <strong>Cloud-Froth Wheat Milk</strong>), and reaching <strong>Cooking Skill Lv. 4</strong> after raising dish proficiencies unlocks the <strong>Oven</strong> (for baked dishes like <strong>Seafood Clay Pot Rice</strong>, <strong>Fish Baked Clay Pot Rice</strong>, <strong>Fruit-Crusted Baked Fish</strong>, <strong>Steamed Rice Cake</strong>, and <strong>Fruit Fiesta Donut</strong>).</p>
       <div class="media-grid">
         {fig('/assets/petit-planet/frames/recipes-cooking-ui.webp', 'Petit Planet in-game cooking screen showing Simple recipe slots, Mushroom Soup Proficiency Level 1, and Cooking Skill badge', 'Track recipe Proficiency Level in the kitchen menu—mastered dishes sell for more Dough and fill StarDash requests.', eager=True)}
         {fig('/assets/petit-planet/frames/recipes-appliances.webp', 'Petit Planet kitchen counter displaying the Cooking Pot, Oven, and Blender side by side', 'Always confirm whether a recipe requires the Cooking Pot, Oven, or Blender before committing rare Purple-tier ingredients.')}
@@ -1767,27 +1771,27 @@ def build_recipes() -> tuple[str, list[tuple[str, str]], list[str]]:
     <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
 
     <section id="chef-levels">
-      <h2>Chef Level Unlocks &amp; Purple/Plump Ingredients</h2>
+      <h2>Chef Level 1–7 Unlocks &amp; Purple/Plump Ingredients</h2>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Chef Level</th><th>Unlock Condition</th><th>What Opens Up</th></tr></thead>
           <tbody>
             <tr><td><strong>Chef Lv. 1</strong></td><td>Starter kitchen setup</td><td>Basic 2-ingredient teas, soups, and salads in the Cooking Pot.</td></tr>
-            <tr><td><strong>Chef Lv. 2</strong></td><td>Cook 5 total dishes</td><td>Seafood soups, Grain Porridge (Mighty Strike I), Steamed Seafood, and Sea Urchin Lobster Bisque.</td></tr>
+            <tr><td><strong>Chef Lv. 2</strong></td><td>Cook 5 total dishes</td><td>Unlocks the <strong>Blender</strong> via Mobai's appliance quest, plus Seafood soups, Grain Porridge (Mighty Strike I), Tomato Lobster Bisque, and Sea Urchin Lobster Bisque.</td></tr>
             <tr><td><strong>Chef Lv. 3</strong></td><td>Learn 7 total recipes</td><td>Spring Noodle Soup (2× Wheat) plus first Purple-tier seafood and fish broths.</td></tr>
-            <tr><td><strong>Chef Lv. 4</strong></td><td>200 EXP + 3 Proficient dishes</td><td>Oven &amp; Blender recipes, Four Seasons Soup, Pineapple Risotto, Chilled Fruit Noodles, and Baked Rice Pudding.</td></tr>
-            <tr><td><strong>Chef Lv. 5–6</strong></td><td>25+ learned recipes</td><td>3-ingredient Signature dishes (Crystal Fish Rice, Shrimp &amp; Fish Tempura, Golden Jade Salad, Hearty Mixed Stew).</td></tr>
+            <tr><td><strong>Chef Lv. 4</strong></td><td>200 EXP + 3 Proficient dishes</td><td>Unlocks the <strong>Oven</strong> plus Seafood Clay Pot Rice (Lightfoot I), Fish Baked Clay Pot Rice, Fruit-Crusted Baked Fish, Four Seasons Soup, Pineapple Risotto, and Baked Rice Pudding.</td></tr>
+            <tr><td><strong>Chef Lv. 5–7</strong></td><td>25+ learned recipes &amp; mastery</td><td>3-ingredient Signature dishes: Hearty Fish and Veggie Ramen (Lv. 5), Prime Veggie Wheat Blend (Lv. 5), Crystal Fish Rice (Lv. 5), Berry Bloom Milk (Lv. 6 Blender), Spicy Smashatouille Rice (Lv. 6 Pot), and Pitaya Berry Bowl (Lv. 7 Pot).</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="pp-prose">Generic ingredient slots (<em>Fruit</em>, <em>Vegetable</em>, <em>Grain</em>, <em>Fish</em>) accept any item in that category. Whenever a recipe lists a <strong>Purple / Plump / Rare</strong> ingredient—such as Purple Wheat, Purple Pineapple, Purple Corn, or Purple Shellfish—you must supply a higher-rarity harvest or catch to prevent a failed dish.</p>
+      <p class="pp-prose">Generic ingredient slots (<em>Fruit</em>, <em>Vegetable</em>, <em>Grain</em>, <em>Fish</em>) accept any item in that category. Whenever a recipe lists a <strong>Purple / Plump / Rare</strong> ingredient—such as Purple Strawberry (Berry Bloom Milk), Purple Eggplant (Spicy Smashatouille Rice), Purple Seafood (Seafood Clay Pot Rice), or Purple Wheat—you must supply a higher-rarity harvest or catch to prevent a failed dish. Farm <strong>Dragon Fruit</strong> and <strong>Blueberry</strong> seeds on adjacent irrigated plots to stock up for <strong>Pitaya Berry Bowl</strong>.</p>
     </section>
 
     <section id="dough-tip">
       <h2>Best Recipes for Dough, Stamina Buffs &amp; Gifting</h2>
       <ul>
-        <li><strong>Fast farming &amp; gathering buffs:</strong> Cook <strong>Carrot and Meat Stew</strong> (<em>Mighty Strike I</em>, 1× Purple/Plump Carrot + 1× Meat) for single-strike tree and ore gathering, or <strong>Four Seasons Soup</strong> / <strong>Pineapple Risotto</strong> for <em>Quick Tilling I</em> before planting large beds.</li>
-        <li><strong>Fishing sessions:</strong> Cook <strong>Crystal Fish Rice</strong> (+90 Strength, <em>Angler's Strength II</em>), <strong>Simmered Fish and Bamboo Soup</strong> (+80 Strength, <em>Angler's Strength I</em>), or <strong>Shrimp &amp; Fish Tempura</strong> before hunting rare fish.</li>
+        <li><strong>Fast farming &amp; gathering buffs:</strong> Cook <strong>Hearty Fish and Veggie Ramen</strong> (+90 Strength, <em>Quick Tilling II</em>) or <strong>Four Seasons Soup</strong> / <strong>Pineapple Risotto</strong> (<em>Quick Tilling I</em>) before planting large crop grids, <strong>Carrot and Meat Stew</strong> (<em>Mighty Strike I</em>) for single-strike tree and ore gathering, and <strong>Seafood Clay Pot Rice</strong> (+70 Strength, <em>Lightfoot I</em>) for faster island travel.</li>
+        <li><strong>Fishing &amp; co-op sharing buffs:</strong> Cook <strong>Crystal Fish Rice</strong> (+90 Strength, <em>Angler's Strength II</em>) or <strong>Simmered Fish and Bamboo Soup</strong> / <strong>Fruit-Crusted Baked Fish</strong> (+70–80 Strength, <em>Angler's Strength I</em>) before hunting rare fish; share <strong>Berry Bloom Milk</strong> (+60 Strength) or <strong>Pitaya Berry Bowl</strong> (+50 Strength) for <em>Spreading Joy I</em>.</li>
         <li><strong>Neighbor loved gifts &amp; Dough:</strong> Donate your first catch to Mors first, then cook signature loved dishes like <strong>Fruit Fiesta Donut</strong> (<a href="/petit-planet/tika/">Tika</a>), <strong>Di San Xian</strong> (Heyu), <strong>Cloudlet Cookies</strong> (Medowlyn), <strong>BBQ Meatshrooms</strong> (Rebella), and <strong>Bamboo Apple Slushie</strong> (Yunguo) for Bond growth (<a href="/petit-planet/neighbors/">Neighbors gift table</a>) or sell proficient dishes via <a href="/petit-planet/dough-farming/">StarDash &amp; Glenn's Goods</a>.</li>
       </ul>
     </section>

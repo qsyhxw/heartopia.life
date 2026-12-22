@@ -3,7 +3,7 @@
   "name": "Petit Planet",
   "subtitle": "LAUNCH & GAME GUIDES",
   "hub_url": "/petit-planet/",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "version": "Version 1.0 (Season of Snowfall)",
   "release_date": "December 4, 2026",
   "release_short": "Dec 4, 2026",
@@ -92,7 +92,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "og_image": "/assets/petit-planet/planet.webp"
     },
     {
@@ -185,7 +185,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-22",
       "og_image": "/assets/petit-planet/frames/beginner-planetmaker.webp",
       "related": [
         "starsea-voyage",
@@ -385,7 +385,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "og_image": "/assets/petit-planet/frames/recipes-cooking-ui.webp",
       "related": [
         "dough-farming",
@@ -466,7 +466,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-20",
+      "updated": "2026-12-22",
       "og_image": "/assets/petit-planet/frames/starsea-map-ui.webp",
       "related": [
         "neighbors",
@@ -1055,6 +1055,88 @@
   ],
   "recipes": [
     {
+      "name": "Pitaya Berry Bowl",
+      "level": 7,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Dragon Fruit (Pitaya), 1× Blueberry, 1× Milk",
+      "strength": 50,
+      "effect": "Spreading Joy I",
+      "tier": "Signature",
+      "hot": true,
+      "aliases": "Pitaya Berry Bowl Dragon Fruit Blueberry Milk"
+    },
+    {
+      "name": "Berry Bloom Milk",
+      "level": 6,
+      "cookware": "Blender",
+      "cookware_key": "blender",
+      "ingredients": "1× Purple/Rare Strawberry (Plump or Strange), 1× Flower, 1× Milk",
+      "strength": 60,
+      "effect": "Spreading Joy I",
+      "tier": "Signature",
+      "hot": true,
+      "aliases": "Berry Bloom Milk Rare Strawberry Flower Milk Blender"
+    },
+    {
+      "name": "Spicy Smashatouille Rice",
+      "level": 6,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Purple/Rare Eggplant (Plump or Strange), 1× Pepper or Chili, 1× Rice",
+      "strength": 70,
+      "effect": "Power Spread I",
+      "tier": "Signature",
+      "hot": true,
+      "aliases": "Spicy Smash Ratatouille Rice Spicy Smash-atouille Rice Ratatouille"
+    },
+    {
+      "name": "Seafood Clay Pot Rice",
+      "level": 4,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Purple/Rare Seafood (e.g., Lobster or Crab), 1× Grain",
+      "strength": 70,
+      "effect": "Lightfoot I",
+      "tier": "Specialty",
+      "hot": true,
+      "aliases": "Seafood Claypot Rice Claypot"
+    },
+    {
+      "name": "Fish Baked Clay Pot Rice",
+      "level": 4,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Fish, 1× Grain",
+      "strength": 45,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": true,
+      "aliases": "Fish Baked Claypot Rice Claypot"
+    },
+    {
+      "name": "Hearty Fish and Veggie Ramen",
+      "level": 5,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Fish, 1× Vegetable, 1× Purple/Plump Wheat",
+      "strength": 90,
+      "effect": "Quick Tilling II",
+      "tier": "Signature",
+      "hot": true
+    },
+    {
+      "name": "Prime Veggie Wheat Blend",
+      "level": 5,
+      "cookware": "Blender",
+      "cookware_key": "blender",
+      "ingredients": "2× Wheat, 1× Purple/Rare Vegetable",
+      "strength": 70,
+      "effect": "Power Spread I",
+      "tier": "Signature",
+      "hot": true
+    },
+    {
       "name": "Fruit Fiesta Donut",
       "level": 4,
       "cookware": "Oven",
@@ -1512,6 +1594,39 @@
       "cookware_key": "oven",
       "ingredients": "1× Purple/Rare Saltwater Fish, 1× Shrimp, 1× Shellfish",
       "strength": 80,
+      "effect": "None",
+      "tier": "Signature",
+      "hot": false
+    },
+    {
+      "name": "Tomato Lobster Bisque",
+      "level": 2,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Tomato, 1× Lobster",
+      "strength": 40,
+      "effect": "Power Spread I",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Fruit-Crusted Baked Fish",
+      "level": 4,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Fruit, 1× Purple/Rare Fish",
+      "strength": 70,
+      "effect": "Angler's Strength I",
+      "tier": "Specialty",
+      "hot": false
+    },
+    {
+      "name": "Steamed Rice Cake",
+      "level": 5,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Grain, 1× Rice, 1× Milk",
+      "strength": 50,
       "effect": "None",
       "tier": "Signature",
       "hot": false
