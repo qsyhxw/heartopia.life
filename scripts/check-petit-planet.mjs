@@ -37,6 +37,22 @@ for (const page of data.pages) {
     if (!html.includes('hub-live-preview')) throw new Error('Hub missing first-screen live data preview');
     if ((html.match(/class="task-card"/g) || []).length < 6) throw new Error('Hub missing >=6 task cards');
   }
+  if (page.slug === 'updates') {
+    const expectedMilestones = (data.countdown_milestones || []).length;
+    if (!expectedMilestones) throw new Error('data/petit-planet-pages.json missing countdown_milestones');
+    if (!html.includes('id="pp-countdown-app"')) throw new Error('Updates page missing #pp-countdown-app container');
+    const serverBtnCount = (html.match(/data-server-btn="/g) || []).length;
+    if (serverBtnCount !== (data.servers || []).length) {
+      throw new Error(`Updates page server switcher count mismatch: got ${serverBtnCount}, expected ${(data.servers || []).length}`);
+    }
+    const rowCount = (html.match(/data-milestone-row="/g) || []).length;
+    if (rowCount !== expectedMilestones) {
+      throw new Error(`Updates page milestone row count mismatch: got ${rowCount}, expected ${expectedMilestones}`);
+    }
+    if (!/src="\/assets\/petit-planet\/updates-countdown\.js\?v=[a-f0-9]{10}"/.test(html)) {
+      throw new Error('Updates page missing versioned updates-countdown.js script');
+    }
+  }
 
   // Integration check: plain trust pages must have zero Nitro ads; regular pages match regularRef (plus optional reviewed local script)
   const inv = inventory(html);
@@ -46,7 +62,7 @@ for (const page of data.pages) {
   } else {
     const filteredInv = {
       ...inv,
-      scripts: inv.scripts.filter(s => !/src="\/assets\/petit-planet\/(codes-copy|neighbors-filter|recipes-filter)\.js\?v=[a-f0-9]{10}"/.test(s.attributes)),
+      scripts: inv.scripts.filter(s => !/src="\/assets\/petit-planet\/(codes-copy|neighbors-filter|recipes-filter|updates-countdown)\.js\?v=[a-f0-9]{10}"/.test(s.attributes)),
     };
     if (JSON.stringify(filteredInv) !== JSON.stringify(regularRef)) {
       throw new Error(`Inherited integrations mismatch: ${file}`);

@@ -11,26 +11,34 @@
   "contact_email": "contact@heartopia.life",
   "servers": [
     {
+      "id": "america",
       "name": "America",
       "timezone": "UTC-5",
+      "utc_offset_hours": -5,
       "reset": "06:00 AM EST / 03:00 AM PST",
       "note": "Independent save data; no server transfers."
     },
     {
+      "id": "europe",
       "name": "Europe",
       "timezone": "UTC+1",
+      "utc_offset_hours": 1,
       "reset": "06:00 AM CET / 05:00 AM GMT (UK)",
       "note": "Independent save data; no server transfers."
     },
     {
+      "id": "asia",
       "name": "Asia",
       "timezone": "UTC+8",
+      "utc_offset_hours": 8,
       "reset": "06:00 AM UTC+8",
       "note": "Separate from TW,HK,MO despite sharing UTC+8 reset."
     },
     {
+      "id": "tw-hk-mo",
       "name": "TW,HK,MO",
       "timezone": "UTC+8",
+      "utc_offset_hours": 8,
       "reset": "06:00 AM UTC+8",
       "note": "Separate from Asia despite sharing UTC+8 reset."
     }
@@ -345,7 +353,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-22",
       "og_image": "/assets/petit-planet/frames/snowfall-rewards.webp",
       "related": [
         "snowberry-islet",
@@ -1762,6 +1770,104 @@
       "jp_va": "Chikahiro Kobayashi",
       "status": "JP Verified · EN TBA",
       "known_for": "Saichi Sugimoto (Golden Kamuy), Legoshi (Beastars JP)"
+    }
+  ],
+  "countdown_milestones": [
+    {
+      "id": "starry-stocking",
+      "title": "Starry Surprise Stocking Unbox",
+      "category": "Holiday Event",
+      "clock_mode": "server",
+      "target_local": "2026-12-25T06:00:00",
+      "target_iso": null,
+      "official_label": "Dec 25, 2026 · 06:00 Server Time",
+      "ended_label": "Open Now",
+      "action": "Check your glowing Starry Surprise Stocking indoors and speak with Mobai for return gifts and holiday recipes.",
+      "href": "#starry-surprise"
+    },
+    {
+      "id": "starry-surprise-end",
+      "title": "Jingle! It's Starry Surprise Day! Ends",
+      "category": "Holiday Event",
+      "clock_mode": "server",
+      "target_local": "2026-12-28T05:59:59",
+      "target_iso": null,
+      "official_label": "Dec 28, 2026 · 05:59:59 Server Time",
+      "ended_label": "Ended",
+      "action": "Pop 3 daily star balloons and spend Footprints on the Starlight Parade outfit at Loomix Mart before reset.",
+      "href": "#starry-surprise"
+    },
+    {
+      "id": "code-ptpl1204",
+      "title": "Code PTPL1204 Expires (10× Curio Sea Whistle)",
+      "category": "Promo Code",
+      "clock_mode": "fixed_utc8",
+      "target_local": null,
+      "target_iso": "2027-01-03T10:00:00+08:00",
+      "official_label": "Jan 3, 2027 · 10:00 UTC+8",
+      "ended_label": "Expired",
+      "action": "Redeem PTPL1204 in-game or via the official HoYoverse web portal before it closes.",
+      "href": "/petit-planet/codes/"
+    },
+    {
+      "id": "banner-seasonal-picks",
+      "title": "Seasonal Picks Starsea Call Ends",
+      "category": "Banner",
+      "clock_mode": "server",
+      "target_local": "2027-01-05T05:59:59",
+      "target_iso": null,
+      "official_label": "Jan 5, 2027 · 05:59:59 Server Time",
+      "ended_label": "Ended",
+      "action": "Cloud Waltz & Unfallen Rain outfits (Yarn) plus Sprouting Star furniture (Blocks) close on rotation.",
+      "href": "/petit-planet/monetization/"
+    },
+    {
+      "id": "banner-dreamseeker",
+      "title": "New Curios Outfits Ends (Dreamseeker)",
+      "category": "Banner",
+      "clock_mode": "server",
+      "target_local": "2027-01-13T05:59:59",
+      "target_iso": null,
+      "official_label": "Jan 13, 2027 · 05:59:59 Server Time",
+      "ended_label": "Ended",
+      "action": "Galactic & Astral Dreamseeker outfit sets close; leftover Curio Cloth carries over.",
+      "href": "/petit-planet/monetization/"
+    },
+    {
+      "id": "snowfall-pass-buy",
+      "title": "Season of Snowfall Travel Pass Sales Close",
+      "category": "Season Pass",
+      "clock_mode": "fixed_utc8",
+      "target_local": null,
+      "target_iso": "2027-02-22T02:59:59+08:00",
+      "official_label": "Feb 22, 2027 · 02:59:59 UTC+8",
+      "ended_label": "Sales Closed",
+      "action": "Travel Pass and Wonder Travel Pass purchases close 3 hours before Season of Snowfall ends.",
+      "href": "/petit-planet/monetization/"
+    },
+    {
+      "id": "snowfall-end",
+      "title": "Season of Snowfall Ends (Next Season Window)",
+      "category": "Major Season",
+      "clock_mode": "fixed_utc8",
+      "target_local": null,
+      "target_iso": "2027-02-22T05:59:59+08:00",
+      "official_label": "Feb 22, 2027 · 05:59:59 UTC+8",
+      "ended_label": "Season Ended",
+      "action": "Final deadline to recruit Rebella, Medowlyn, and Heyu in Hexia H84 and finish Snowberry Islet Keepsakes.",
+      "href": "/petit-planet/snowberry-islet/"
+    },
+    {
+      "id": "banner-floradise",
+      "title": "New Curios Furniture Ends (Floradise) & Launch Codes",
+      "category": "Banner",
+      "clock_mode": "fixed_utc8",
+      "target_local": null,
+      "target_iso": "2027-02-24T05:29:59+08:00",
+      "official_label": "Feb 24, 2027 · 05:29:59 UTC+8",
+      "ended_label": "Ended",
+      "action": "Floradise furniture banner ends at 05:29:59 UTC+8; launch codes EB6BZW2FK4YV & CUPTPL1204 expire 23:59:59 UTC+8.",
+      "href": "/petit-planet/codes/"
     }
   ]
 }

@@ -13356,6 +13356,10 @@
         {
           "attributes": "",
           "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        },
+        {
+          "attributes": "defer src=\"/assets/petit-planet/updates-countdown.js?v=a046f222f5\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         }
       ],
       "containers": [

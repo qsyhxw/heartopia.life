@@ -88,6 +88,8 @@ RECIPES = DATA.get("recipes", [])
 RECIPES_COUNT = len(RECIPES)
 VOICE_ACTORS = DATA.get("voice_actors", [])
 VA_COUNT = len(VOICE_ACTORS)
+COUNTDOWN_MILESTONES = DATA.get("countdown_milestones", [])
+MILESTONES_COUNT = len(COUNTDOWN_MILESTONES)
 
 
 def refresh_code_metrics(as_of: datetime) -> None:
@@ -148,6 +150,7 @@ HUB_CSS = f"/assets/petit-planet/hub.css?v={asset_ver('assets/petit-planet/hub.c
 COPY_JS = f"/assets/petit-planet/codes-copy.js?v={asset_ver('assets/petit-planet/codes-copy.js')}"
 FILTER_JS = f"/assets/petit-planet/neighbors-filter.js?v={asset_ver('assets/petit-planet/neighbors-filter.js')}"
 RECIPES_JS = f"/assets/petit-planet/recipes-filter.js?v={asset_ver('assets/petit-planet/recipes-filter.js')}"
+COUNTDOWN_JS = f"/assets/petit-planet/updates-countdown.js?v={asset_ver('assets/petit-planet/updates-countdown.js')}"
 
 PAGE_MAP = {p["slug"]: p for p in DATA["pages"]}
 
@@ -436,7 +439,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
             <li><a href="/petit-planet/starsea-voyage/">Starsea Voyage: Unlock, Encounter Islets &amp; Companions</a></li>
             <li><a href="/petit-planet/incline/">Incline &amp; Ramp Unlock (Luca Arbor Lv. 13)</a></li>
             <li><a href="/petit-planet/snowberry-islet/">Snowberry Islet &amp; Blueberry Puzzle</a></li>
-            <li><a href="/petit-planet/updates/">Updates, Patch Notes &amp; Starry Surprise Day</a></li>
+            <li><a href="/petit-planet/updates/">Updates, Live Countdown &amp; Patch Notes</a></li>
             <li><a href="/petit-planet/codes/">Active Codes &amp; Web Redeem ({CODES_COUNT})</a></li>
           </ul>
         </div>
@@ -474,7 +477,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section class="hub-section">
       <h2>Latest Version 1.0 Updates</h2>
       <ul class="updates-list">
-        <li><span class="updates-date">2026-12-22</span><span>Expanded our searchable <a href="/petit-planet/recipes/">Cooking Recipes database to {RECIPES_COUNT} verified dishes</a>—adding <a href="/petit-planet/recipes/#pitaya-berry-bowl">Pitaya Berry Bowl</a> (Chef Lv. 7 Pot), <a href="/petit-planet/recipes/#berry-bloom-milk">Berry Bloom Milk</a> (Chef Lv. 6 Blender), <a href="/petit-planet/recipes/#spicy-smashatouille-rice">Spicy Smashatouille Rice</a> (Chef Lv. 6 Pot), <a href="/petit-planet/recipes/#seafood-clay-pot-rice">Seafood Clay Pot Rice</a> (Chef Lv. 4 Oven), and 6 additional high-demand dishes, plus Blender/Oven unlock steps and Chef Lv. 5–7 progression.</span></li>
+        <li><span class="updates-date">2026-12-22</span><span>Added a live 4-server <a href="/petit-planet/updates/#countdown">Update &amp; Reset Countdown tracker</a> (America, Europe, Asia, TW/HK/MO) covering all {MILESTONES_COUNT} official deadlines, clarified <strong>Version 1.1 &amp; update cycle status</strong>, and logged the <strong>Dec 21 Neighbor hangout hotfix</strong>; expanded our searchable <a href="/petit-planet/recipes/">Cooking Recipes database to {RECIPES_COUNT} verified dishes</a>—adding <a href="/petit-planet/recipes/#pitaya-berry-bowl">Pitaya Berry Bowl</a> (Chef Lv. 7 Pot), <a href="/petit-planet/recipes/#berry-bloom-milk">Berry Bloom Milk</a> (Chef Lv. 6 Blender), <a href="/petit-planet/recipes/#spicy-smashatouille-rice">Spicy Smashatouille Rice</a> (Chef Lv. 6 Pot), <a href="/petit-planet/recipes/#seafood-clay-pot-rice">Seafood Clay Pot Rice</a> (Chef Lv. 4 Oven), and 6 additional high-demand dishes.</span></li>
         <li><span class="updates-date">2026-12-21</span><span>Published the dedicated <a href="/petit-planet/tika/">Tika Neighbor guide</a> (Taffeh Zone T31 Fruit-Laden Islet unlock, <em>Search for the Missing Shears!</em> beach location, furniture quest, Bond Lv. 4 weeding skill, and JP VA) and <a href="/petit-planet/mac/">Petit Planet on Mac guide</a> (native macOS/App Store status, Apple Silicon vs Intel comparison, PlayCover crash notes, and Fair Play account rules); added <strong>Fruit Fiesta Donut</strong> to our <a href="/petit-planet/recipes/">Cooking Recipes database (42 dishes)</a> and updated <a href="/petit-planet/platforms/#mac">Platforms</a> with macOS status.</span></li>
         <li><span class="updates-date">2026-12-20</span><span>Published the full <a href="/petit-planet/starsea-voyage/">Starsea Voyage &amp; Encounter Islets guide</a> (Heyu, Medowlyn, and Rebella seasonal islets, 2-companion perks, and depletion) and a dedicated <a href="/petit-planet/ja/" lang="ja">日本語攻略まとめ（プチプラネット）</a>; expanded <a href="/petit-planet/recipes/">Cooking Recipes to 41 dishes</a> (adding Simmered Fish and Bamboo Soup and Carrot and Meat Stew) and added <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbor Outfit gifting steps</a> plus corrected Likes/Dislikes across all {NEIGHBORS_COUNT} Neighbors.</span></li>
         <li><span class="updates-date">2026-12-18</span><span>Launched our <a href="/petit-planet/updates/">Updates &amp; Patch Notes hub</a> tracking <strong>Jingle! It's Starry Surprise Day!</strong> (Dec 16–28) and Dec 14–17 hotfixes (including Planetmaker <em>Repair Damaged Terrain</em>); expanded <a href="/petit-planet/beginner-guide/#gameplay-loop">core gameplay &amp; Lv. 23 terraforming</a>, <a href="/petit-planet/neighbors/#bazaar-characters">Galactic Bazaar characters</a>, <a href="/petit-planet/multiplayer/#best-friend">Best Friend Ceremony</a>, and <a href="/petit-planet/materials/#frostpine-wood">Frostpine Wood &amp; Dreamcrown crops</a>.</span></li>
@@ -1971,36 +1974,125 @@ def build_voice_actors() -> tuple[str, list[tuple[str, str]], list[str]]:
 
 def build_updates() -> tuple[str, list[tuple[str, str]], list[str]]:
     toc = render_toc([
-        ("active-events", "Active Events & Deadlines"),
+        ("countdown", f"Live Countdown ({MILESTONES_COUNT} Official Timers)"),
+        ("update-cycle", "Version 1.1 & Update Cycle"),
         ("starry-surprise", "Jingle! It's Starry Surprise Day! (Dec 16–28)"),
-        ("patch-notes", "Dec 4–17 Patch Notes & Hotfixes"),
-        ("schedule", "Update Cadence & Official Notices"),
+        ("patch-notes", "Dec 4–21 Patch Notes & Hotfixes"),
+        ("schedule", "Daily Reset & Official Channels"),
     ])
+    server_btns = "".join(
+        f'<button type="button" class="pp-server-btn{" is-active" if idx == 0 else ""}" '
+        f'data-server-btn="{esc(s["id"])}" aria-pressed="{"true" if idx == 0 else "false"}">'
+        f'{esc(s["name"])} ({esc(s["timezone"])})</button>'
+        for idx, s in enumerate(SERVERS)
+    )
+    milestone_rows = []
+    for m in COUNTDOWN_MILESTONES:
+        attrs = [
+            f'data-milestone-row="{esc(m["id"])}"',
+            f'data-clock-mode="{esc(m["clock_mode"])}"',
+            f'data-title="{esc(m["title"])}"',
+            f'data-ended-label="{esc(m["ended_label"])}"',
+        ]
+        if m.get("target_local"):
+            attrs.append(f'data-target-local="{esc(m["target_local"])}"')
+        if m.get("target_iso"):
+            attrs.append(f'data-target-iso="{esc(m["target_iso"])}"')
+        title_cell = (
+            f'<a href="{esc(m["href"])}"><strong>{esc(m["title"])}</strong></a>'
+            if m.get("href")
+            else f'<strong>{esc(m["title"])}</strong>'
+        )
+        milestone_rows.append(
+            f'<tr {" ".join(attrs)}>'
+            f'<td>{title_cell}<br><span class="cd-cat">{esc(m["category"])}</span></td>'
+            f'<td><span class="cd-pill cd-live" data-row-timer>{esc(m["official_label"])}</span>'
+            f'<span class="cd-local-note" data-row-local>{esc(m["official_label"])}</span></td>'
+            f'<td><strong>{esc(m["official_label"])}</strong></td>'
+            f'<td>{esc(m["action"])}</td>'
+            f'</tr>'
+        )
+    milestone_tbody = "\n          ".join(milestone_rows)
+
+    server_rows = "\n          ".join(
+        f'<tr><td><strong>{esc(s["name"])}</strong></td><td><code>{esc(s["timezone"])}</code></td>'
+        f'<td><strong>{esc(s["reset"])}</strong></td><td>{esc(s["note"])}</td></tr>'
+        for s in SERVERS
+    )
+
     faqs = [
-        ("Is there a Petit Planet update or maintenance today?", "Petit Planet is running Version 1.0 (launched December 4, 2026) with rolling server-side hotfixes through December 14–17 and two active holiday/winter events: Jingle! It's Starry Surprise Day! (Dec 16–28) and Season of Snowfall (Dec 11–Feb 22). No scheduled server downtime is announced for December 18."),
-        ("When does Jingle! It's Starry Surprise Day! end and when do Stockings open?", "Jingle! It's Starry Surprise Day! runs from December 16 (06:00 server time) to December 28, 2026 (05:59:59 server time). Talk to Mobai starting December 20 to claim and hang your Starry Surprise Stocking, then open your glowing stocking on December 25 for return player gifts."),
-        ("How do you fix the Planetmaker damaged terrain bug after landscaping?", "Following the mid-December hotfix, open Planet Maker on your in-game phone, tap the [...] menu in the corner, and select Repair Damaged Terrain to restore glitched tiles."),
+        (
+            "Is there a Petit Planet update countdown or Version 1.1 release date?",
+            "As of December 22, 2026, HoYoverse has not announced a Version 1.1 client patch date or scheduled maintenance countdown. Petit Planet runs on Version 1.0 (Season of Snowfall) through February 22, 2027 (05:59:59 UTC+8) with rolling hotfixes (latest December 21), while the next official milestones are Starry Surprise Stocking unboxing on December 25, Starry Surprise Day ending December 28, code PTPL1204 expiring January 3, and Seasonal Picks ending January 5.",
+        ),
+        (
+            "What is the Petit Planet update cycle and daily reset time?",
+            f"Daily quests, event phases, Balloon Pop spawns, and shop inventories reset every day at 06:00 server time ({SERVER_RESET_FAQ_TEXT}). Unlike fixed 6-week patch schedules, Version 1.0 uses a 10.5-week seasonal arc (Season of Snowfall, Dec 11 to Feb 22) paired with staggered Starsea Call rotations and seamless server-side hotfixes.",
+        ),
+        (
+            "When does Jingle! It's Starry Surprise Day! end and when do Stockings open?",
+            "Jingle! It's Starry Surprise Day! runs from December 16 (06:00 server time) to December 28, 2026 (05:59:59 server time). Talk to Mobai starting December 20 to claim and hang your Starry Surprise Stocking, then open your glowing stocking on December 25 for return player gifts.",
+        ),
+        (
+            "How do you fix the Planetmaker damaged terrain bug after landscaping?",
+            "Following the mid-December hotfix, open Planet Maker on your in-game phone, tap the [...] menu in the corner, and select Repair Damaged Terrain to restore glitched tiles.",
+        ),
     ]
     body = f"""
     <div class="answer-box">
-      <strong>Version 1.0 is live</strong> (checked {esc(DATA['updated'])}): two holiday/winter events are active right now—<strong>Jingle! It's Starry Surprise Day!</strong> (Dec 16–28) and <strong>Season of Snowfall</strong> (Dec 11–Feb 22)—alongside <strong>Dec 14–17 hotfixes</strong> adding <em>Repair Damaged Terrain</em> in Planet Maker and <a href="/petit-planet/codes/">{CODES_COUNT} active codes</a>.
+      <strong>No Version 1.1 maintenance countdown is announced yet</strong>: <strong>Version 1.0 (Season of Snowfall)</strong> is live through <strong>Feb 22, 2027 (UTC+8)</strong> with rolling server-side hotfixes (latest <strong>Dec 21</strong> Neighbor hangout fix). Pick your server below to track the live <strong>06:00 daily reset</strong> and all <strong>{MILESTONES_COUNT} official event, banner, and code deadlines</strong> (<a href="/petit-planet/codes/">{CODES_COUNT} active codes</a>).
     </div>
 
-    <div class="table-wrap" id="active-events">
-      <table>
-        <thead><tr><th>Live Event / Banner</th><th>Active Window</th><th>Key Rewards &amp; Action</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Jingle! It's Starry Surprise Day!</strong></td><td><strong>Dec 16 (06:00) – Dec 28, 2026 (05:59:59 Server Time)</strong></td><td>Pop 3 daily star balloons with Starry Surprise Bells, shop Loomix Mart (Starlight Parade outfit), hang Stocking from Dec 20, unbox Dec 25.</td></tr>
-          <tr><td><strong>Season of Snowfall</strong></td><td><strong>Dec 11, 2026 – Feb 22, 2027 (05:59:59 UTC+8)</strong></td><td>Recruit 3 limited Neighbors (<a href="/petit-planet/neighbors/">Rebella, Medowlyn, Heyu</a>), solve <a href="/petit-planet/snowberry-islet/">Snowberry Islet</a>, level Keepsakes.</td></tr>
-          <tr><td><strong>Seasonal Picks Starsea Call</strong></td><td>Ends <strong>Jan 5, 2027 (05:59:59 Server Time)</strong></td><td>Cloud Waltz &amp; Unfallen Rain outfits (Yarn) + Sprouting Star furniture (Blocks); see <a href="/petit-planet/monetization/">official odds</a>.</td></tr>
-          <tr><td><strong>New Curios Outfits (Dreamseeker)</strong></td><td>Ends <strong>Jan 13, 2027 (05:59:59 Server Time)</strong></td><td>Galactic &amp; Astral Dreamseeker outfits using Curio Sea Whistles (Curio Cloth carries over).</td></tr>
-          <tr><td><strong>New Curios Furniture (Floradise)</strong></td><td>Ends <strong>Feb 24, 2027 (05:29:59 UTC+8)</strong></td><td>Floradise furniture set using Curio Sea Whistles (Curio Blocks carry over).</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <section id="countdown" class="pp-countdown-panel" aria-label="Petit Planet Live Update and Reset Countdown">
+      <div id="pp-countdown-app" data-milestone-count="{MILESTONES_COUNT}">
+        <div class="pp-countdown-head">
+          <h2>Live Update, Event &amp; Daily Reset Countdown</h2>
+          <span class="pp-server-clock" id="pp-cd-server-clock">Server time · 06:00 daily reset</span>
+        </div>
+        <div class="pp-server-switch" role="group" aria-label="Select Petit Planet regional server">
+          {server_btns}
+        </div>
+        <div class="pp-countdown-cards">
+          <div class="pp-cd-card">
+            <span class="pp-cd-kicker">Next Daily Reset (06:00 Server Time)</span>
+            <span class="pp-cd-value" id="pp-cd-reset-value">06:00 Server Time</span>
+            <span class="pp-cd-sub" id="pp-cd-reset-sub">Select your regional server above to convert to local time.</span>
+          </div>
+          <div class="pp-cd-card pp-cd-card-alt">
+            <span class="pp-cd-kicker" id="pp-cd-next-title">Next Official Milestone</span>
+            <span class="pp-cd-value" id="pp-cd-next-value">Dec 25 · 06:00</span>
+            <span class="pp-cd-sub" id="pp-cd-next-sub">Starry Surprise Stocking unboxing &amp; Dec 28 event end.</span>
+          </div>
+        </div>
+        <div class="table-wrap" id="active-events">
+          <table>
+            <thead><tr><th>Official Milestone / Banner</th><th>Countdown &amp; Local Time</th><th>Official Schedule</th><th>Key Rewards &amp; Action</th></tr></thead>
+            <tbody>
+              {milestone_tbody}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
     {toc}
     <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section id="update-cycle">
+      <h2>Version 1.1 Status, Update Cycle &amp; Maintenance Schedule</h2>
+      <p class="pp-prose">HoYoverse has not published a fixed multi-week Version 1.1 client patch date or downtime calendar for Petit Planet. Instead, Version 1.0 follows a seasonal calendar backed by seamless hotfixes and staggered Starsea Call end dates:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Update Layer</th><th>Current Official Pattern</th><th>Next Confirmed Window</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Version 1.1 / Major Client Patch</strong></td><td><strong>Not officially announced</strong>. Do not treat a 6-week HoYoverse RPG cadence as confirmed for Petit Planet.</td><td>Current <strong>Season of Snowfall</strong> runs 10.5 weeks through <strong>Feb 22, 2027 (05:59:59 UTC+8)</strong>.</td></tr>
+            <tr><td><strong>Hotfixes &amp; Optimizations</strong></td><td>Rolling server-side and small client patches posted via HoYoLAB Known Issues logs without long weekly maintenance windows.</td><td>Deployed Dec 5–6, Dec 14–17, and <strong>Dec 21, 2026</strong> as issues are resolved.</td></tr>
+            <tr><td><strong>Starsea Call Banner Rotations</strong></td><td>Staggered closing dates across Seasonal Picks, New Curios Outfits, and New Curios Furniture.</td><td><strong>Jan 5</strong> (Server Time) → <strong>Jan 13</strong> (Server Time) → <strong>Feb 24</strong> (05:29:59 UTC+8).</td></tr>
+            <tr><td><strong>Daily Reset &amp; Event Rollover</strong></td><td>Every day at <strong>06:00 server time</strong> across all 4 independent regional servers.</td><td>Resets Daily Footprints, Balloon Pop spawns, Glenn's Goods Hot Picks, and Loomix Mart stock.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <section id="starry-surprise">
       <h2>Jingle! It's Starry Surprise Day! (Dec 16–28, 2026)</h2>
@@ -2012,7 +2104,7 @@ def build_updates() -> tuple[str, list[tuple[str, str]], list[str]]:
             <tr><td><strong>1. Balloon Pop &amp; Bells</strong><br>Dec 16 – Dec 27</td><td>Pick up <strong>Starry Surprise Bells</strong> on the ground, hold the action button to aim the arc, and throw at the <strong>3 daily star balloons</strong> drifting overhead.</td><td><strong>Starry Balloon Boxes</strong> containing crafting materials, holiday recipes, titles, reactions, a toggleable fireplace, and a Starry Surprise Candle Stand.</td></tr>
             <tr><td><strong>2. Loomix Mart Holiday Stock</strong><br>Dec 16 – Dec 28</td><td>Visit Loomix Mart and spend in-game <strong>Footprints</strong> on rotating holiday items before Dec 28 reset.</td><td>Winter home decor and the festive <strong>Starlight Parade</strong> outfit set.</td></tr>
             <tr><td><strong>3. Gift Planet &amp; Stocking</strong><br>Starts Dec 20</td><td>Talk to <strong>Mobai</strong> for the <em>Surprise from the Stars</em> quest, stargaze to spot the passing Gift Planet, write a wish, wrap a gift to send across the Starsea, and hang your <strong>Starry Surprise Stocking</strong> indoors.</td><td>Prepares your return Surprise Box and unlocks the Christmas Day exchange.</td></tr>
-            <tr><td><strong>4. Starry Surprise Eve &amp; Day</strong><br>Dec 24 – Dec 25</td><td>Check your glowing <strong>Starry Surprise Stocking</strong> on December 25 and speak with Mobai.</td><td>Return Surprise Boxes gifted by other players plus special holiday recipes from Mobai.</td></tr>
+            <tr><td><strong>4. Starry Surprise Eve &amp; Day</strong><br>Dec 24 – Dec 25</td><td>Check your glowing <strong>Starry Surprise Stocking</strong> on December 25 (from 06:00 server time) and speak with Mobai.</td><td>Return Surprise Boxes gifted by other players plus special holiday recipes from Mobai.</td></tr>
           </tbody>
         </table>
       </div>
@@ -2028,8 +2120,9 @@ def build_updates() -> tuple[str, list[tuple[str, str]], list[str]]:
         <table>
           <thead><tr><th>Date</th><th>Update / Notice</th><th>Key Fixes &amp; Player Impact</th></tr></thead>
           <tbody>
-            <tr><td><strong>2026-12-16</strong></td><td>Account Penalty Notice (CMS 168410) &amp; Holiday Kickoff</td><td>Published fair-play enforcement notice against unauthorized third-party tools and opened <strong>Jingle! It's Starry Surprise Day!</strong> at 06:00 server time.</td></tr>
-            <tr><td><strong>2026-12-14 – 12-17</strong></td><td>Mid-December Optimization Hotfixes</td><td>Fixed damaged terrain failing to repair after landscaping (manual fix: <strong>Planet Maker → <code>[...]</code> → Repair Damaged Terrain</strong>); patched an exploit moving immovable facilities; temporarily disabled canceling <strong>Msafiri's Co-Op Expedition</strong> while fixing a tracking bug (full rewards still grant on completion); fixed Cooking Counter malfunctions, Greenmarket abnormal price spikes, Neighbor arrival/Heyu dialogue glitches, and removed rich-text color tags in MiniCorner.</td></tr>
+            <tr><td><strong>2026-12-21</strong></td><td>Neighbor Hangout Hotfix</td><td>Fixed an issue causing abnormal Neighbor behavior during hangouts.</td></tr>
+            <tr><td><strong>2026-12-16 – 12-17</strong></td><td>Account Penalty Notice (CMS 168410) &amp; Holiday Event Fixes</td><td>Published fair-play enforcement notice (460 accounts penalized Dec 4–15) and launched <strong>Jingle! It's Starry Surprise Day!</strong>; fixed Heyu Neighbor Memo tasks failing to complete, <em>Surprise from the Stars</em> completion glitches, Cooking Counter failures, mobile Life Guide control prompts, and localization typos; temporarily disabled canceling <strong>Msafiri's Co-Op Expedition</strong> while fixing progression tracking (full rewards still grant on completion).</td></tr>
+            <tr><td><strong>2026-12-14 – 12-15</strong></td><td>Landscaping &amp; Economy Hotfixes</td><td>Fixed damaged terrain failing to repair after landscaping (manual fix: <strong>Planet Maker → <code>[...]</code> → Repair Damaged Terrain</strong>); patched an exploit moving immovable facilities, fixed Today's Greenmarket abnormal crop price spikes, improved mobile gathering/expression UI, and removed rich-text color tags in MiniCorner.</td></tr>
             <tr><td><strong>2026-12-11</strong></td><td>Season of Snowfall Launch &amp; Fan Creations Guide v1.0</td><td>Opened Season of Snowfall (Hexia Zone H84, <a href="/petit-planet/snowberry-islet/">Snowberry Islet</a>, 3 limited Neighbors, Solo/Duo Travel Pass) and released official Fan Creations guidelines.</td></tr>
             <tr><td><strong>2026-12-05 – 12-06</strong></td><td>Launch Week Hotfixes</td><td>Fixed Omnidex search failures, Today's Greenmarket price-change icon display, stuck Memo objectives, photo-capture errors, furniture rendering glitches, and Neighbor dialogue loops.</td></tr>
             <tr><td><strong>2026-12-04</strong></td><td>Version 1.0 Global Launch</td><td>Servers opened across America, Europe, Asia, and TW,HK,MO on PC (HoYoPlay, Epic, Google Play Games PC), iOS, and Android.</td></tr>
@@ -2040,15 +2133,23 @@ def build_updates() -> tuple[str, list[tuple[str, str]], list[str]]:
     </section>
 
     <section id="schedule">
-      <h2>Update Cadence, Daily Reset &amp; Official Channels</h2>
+      <h2>Server Daily Reset Times &amp; Official Channels</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Regional Server</th><th>Server Timezone</th><th>Daily Reset (06:00 Server)</th><th>Transfer Rule</th></tr></thead>
+          <tbody>
+            {server_rows}
+          </tbody>
+        </table>
+      </div>
       <ul>
-        <li><strong>Daily content &amp; event rollover:</strong> All event phases, Balloon Pop spawns, Glenn's Goods Hot Picks, and daily check-ins reset at <strong>06:00 server time</strong> (<a href="/petit-planet/beginner-guide/#daily-reset">all 4 server timezones</a>).</li>
-        <li><strong>Next major seasonal milestone:</strong> Season of Snowfall stays live through <strong>February 22, 2027 (05:59:59 UTC+8)</strong>, with Travel Pass sales closing three hours earlier at 02:59:59 UTC+8.</li>
+        <li><strong>Check server time in-game:</strong> View your live server clock in the upper-left corner of your in-game phone or check the daily rollover timer in the lower-left corner of the Loomix Mart terminal (<a href="/petit-planet/beginner-guide/#daily-reset">full daily checklist</a>).</li>
+        <li><strong>Season of Snowfall cutoffs:</strong> Travel Pass purchases close at <strong>02:59:59 UTC+8 on Feb 22, 2027</strong>—three hours before Season of Snowfall ends at <strong>05:59:59 UTC+8</strong>.</li>
         <li><strong>Official announcements:</strong> Check full probability disclosures, fair-play notices, and major version announcements directly on the <a href="https://planet.hoyoverse.com/en-us/home" rel="noopener noreferrer" target="_blank">official Petit Planet website</a>, and bookmark our <a href="/petit-planet/codes/">Petit Planet Codes page</a> for newly dropped promotional codes.</li>
       </ul>
     </section>
     """
-    return body, faqs, []
+    return body, faqs, [COUNTDOWN_JS]
 
 
 def build_starsea_voyage() -> tuple[str, list[tuple[str, str]], list[str]]:
