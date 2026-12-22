@@ -255,6 +255,21 @@ function renderSecretLoftianTable() {
   return `<div class="table-wrap"><table><thead><tr><th>Step</th><th>Quest Giver</th><th>Gift &amp; Dialogue Clue</th><th>Secret Loftian</th><th>Fastest Route Location</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+function renderRoadmapTable() {
+  const items = catalog.futureRoadmap || [];
+  const rows = items.map(item => {
+    const cls = item.badge && item.badge !== 'default' ? ` ${esc(item.badge)}` : '';
+    return `<tr><td><strong>${esc(item.feature)}</strong></td><td><span class="lf-badge${cls}">${esc(item.status)}</span></td><td>${esc(item.details)}</td><td>${esc(item.takeaway)}</td></tr>`;
+  }).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Upcoming Update / Topic</th><th>Status (Dec 2026)</th><th>Official Scope</th><th>Player Takeaway</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderPatchHistoryTable() {
+  const items = catalog.patchHistory || [];
+  const rows = items.map(item => `<tr><td><strong>${esc(item.date)}</strong></td><td><strong>${esc(item.release)}</strong></td><td>${esc(item.highlights)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Release Date</th><th>Update / Patch</th><th>Key Additions &amp; Fixes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 const estellaItems = catalog.estellaHolidayShop || [];
 const estellaCountStr = String(estellaItems.length);
 const estellaTotalDewStr = `${estellaItems.reduce((sum, item) => sum + assertFiniteNum(item.priceDew, `${item.name}.priceDew`), 0).toLocaleString('en-US')} Dew`;
@@ -282,7 +297,9 @@ function expandTokens(html) {
     .replaceAll('{{REFERRAL_REWARDS_TABLE}}', renderReferralRewardsTable)
     .replaceAll('{{DATAPADS_TABLE}}', renderDatapadsTable)
     .replaceAll('{{ESTELLA_SHOP_TABLE}}', renderEstellaShopTable)
-    .replaceAll('{{SECRET_LOFTIAN_TABLE}}', renderSecretLoftianTable);
+    .replaceAll('{{SECRET_LOFTIAN_TABLE}}', renderSecretLoftianTable)
+    .replaceAll('{{ROADMAP_TABLE}}', renderRoadmapTable)
+    .replaceAll('{{PATCH_HISTORY_TABLE}}', renderPatchHistoryTable);
 }
 
 const pageBySlug = new Map(pages.map(p => [p.slug, p]));

@@ -1582,6 +1582,10 @@
     [
       "How do you unlock the Bubble Wand in The Secret Loftian quest?",
       "Finish Too Many Spores Spoil the Soup (#28) and Pebblethon: The Bounce Challenge, then speak to Pebble in Loftia City to start The Secret Loftian. Deliver all 11 clues in order (Pebble -> Milo -> Cliff -> Mita -> Dr. Marie -> Joanna -> Hazel -> Estella -> Linda -> Leela -> Kun -> Pebble) to receive the Bubble Wand social toy."
+    ],
+    [
+      "What future updates and 2027 roadmap features are planned for Loftia?",
+      "Qloud Games has not published a dated 2027 roadmap calendar yet, but its official Steam Early Access listing confirms the Study Cafe, Clubs, NPC Friendships, new islands and regions, extra questlines and NPCs, and a 2027 Nintendo Switch port during an estimated one-year Early Access period. All future content updates are free with no planned paid expansions, though the base price ($29.99 regular; $23.99 on Steam through January 4, 2027) may increase closer to 1.0."
     ]
   ],
   "datapads": [
@@ -2137,6 +2141,101 @@
       "recipient": "Pebble",
       "district": "Loftia City",
       "routeTip": "Turn in to Pebble at the original Loftia City spot to complete the quest and unlock the Bubble Wand."
+    }
+  ],
+  "futureRoadmap": [
+    {
+      "feature": "Public 2027 Roadmap Calendar",
+      "status": "No dated schedule yet",
+      "badge": "uncommon",
+      "details": "Official loftia.gg/roadmap and /updates pages return 404 as of Dec 22, 2026; Qloud Games is gathering future-update priorities through official Discord feedback threads.",
+      "takeaway": "Do not expect fixed month-by-month dates yet—watch official Steam News for the first dated 2027 milestone drop."
+    },
+    {
+      "feature": "Study Cafe, Clubs & NPC Friendships",
+      "status": "Confirmed for EA to 1.0",
+      "badge": "default",
+      "details": "Explicitly named in Qloud Games' Steam Early Access box and launch announcement as upcoming social and gameplay systems.",
+      "takeaway": "Not live in the Frosted Skies build—wait for later 2027 content updates if social clubs or villager friendship progression are your main draw."
+    },
+    {
+      "feature": "New Islands, Regions, Questlines & NPCs",
+      "status": "Confirmed for EA to 1.0",
+      "badge": "default",
+      "details": "Expands beyond the three current Early Access districts (Loftia City, The Hanging Gardens, and Gridfall) and four launch story chapters.",
+      "takeaway": "Finish the 33 current main quests and tool tiers (Hammer Lv.3, Pruners Lv.2, Rail Boots) so you are ready when new zones open."
+    },
+    {
+      "feature": "Nintendo Switch Release",
+      "status": "Planned for 2027",
+      "badge": "default",
+      "details": "Confirmed console port following PC, Mac, and Steam Deck Early Access; multiplayer requires a Nintendo Switch Online membership.",
+      "takeaway": "No exact 2027 launch date yet; Switch 2, PS5, Xbox, and mobile versions remain unannounced."
+    },
+    {
+      "feature": "Full 1.0 Launch & Post-1.0 Updates",
+      "status": "Target: ~1 year EA",
+      "badge": "default",
+      "details": "Qloud Games estimates roughly one year of Early Access from Nov 3, 2026 (no fixed 1.0 calendar date) and commits to continuous updates after 1.0.",
+      "takeaway": "Expect ongoing seasonal drops and patches throughout 2027 rather than a short Early Access window."
+    },
+    {
+      "feature": "Update & DLC Pricing Model",
+      "status": "Free updates (no paid DLC)",
+      "badge": "default",
+      "details": "Official loftia.gg FAQ states Qloud Games has no plans for paid expansions—all new content updates are free for everyone who owns the game.",
+      "takeaway": "One base purchase covers every future district and system update; the Backer Boutique remains optional cosmetics only ($2-$8)."
+    },
+    {
+      "feature": "Base Game Price Before 1.0",
+      "status": "May rise closer to 1.0",
+      "badge": "rare",
+      "details": "Regular price is $29.99 USD ($23.99 USD on 20% Steam Winter Sale through Jan 4, 2027 at 1:00 PM EST); Steam EA notes a possible price increase as content grows.",
+      "takeaway": "If you already plan to play on PC, Mac, or Steam Deck, buying during the Winter Sale locks in the lowest confirmed price before any 1.0 increase."
+    },
+    {
+      "feature": "Additional Platforms & Physical Copy",
+      "status": "Evaluating (no dates)",
+      "badge": "uncommon",
+      "details": "Official FAQ notes plans to aim for extra platforms after initial launch and mentions a physical release as a future possibility.",
+      "takeaway": "Digital PC, macOS, and Steam Deck builds are the only playable options today."
+    }
+  ],
+  "patchHistory": [
+    {
+      "date": "Dec 17, 2026",
+      "release": "Frosted Skies (Content Update #1)",
+      "highlights": "First major free content update: Kindwood Tree World Project, Snowy Player Island, Player Trading, Photo Mode & Album, Pet Penguin, Joanna's 7 Pet Styles, Kassim's Wishing Well, Estella's 23-item Holiday Shop, Holiday Chests (through Jan 26, 2027), plus Traditional Chinese and Polish."
+    },
+    {
+      "date": "Dec 9, 2026",
+      "release": "Early Access Patch #5",
+      "highlights": "Wind Turbine World Project, Hot Air Balloon fast travel across visited districts, world-map event timers, Golden Chest fragment drop improvements, and controller station shortcuts."
+    },
+    {
+      "date": "Nov 25, 2026",
+      "release": "Early Access Patch #4",
+      "highlights": "Progression and permit unlock adjustments, station recycling and decorating fixes, plus an open Discord feedback call for future updates."
+    },
+    {
+      "date": "Nov 19, 2026",
+      "release": "Early Access Patch #3",
+      "highlights": "Community Farming, multiplayer sync, and district quest stability fixes."
+    },
+    {
+      "date": "Nov 10, 2026",
+      "release": "Early Access Patch #2",
+      "highlights": "First post-launch weekend fixes, progression balance tuning, and client stability updates."
+    },
+    {
+      "date": "Nov 6, 2026",
+      "release": "Early Access Patch #1",
+      "highlights": "Launch-week bug fixes and initial Early Access performance stabilization."
+    },
+    {
+      "date": "Nov 3, 2026",
+      "release": "Early Access Launch",
+      "highlights": "PC and macOS (Steam & Epic) plus Steam Deck debut with 3 districts (Loftia City, The Hanging Gardens, Gridfall), 4 main story chapters, and 14 launch languages."
     }
   ]
 }

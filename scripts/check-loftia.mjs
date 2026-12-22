@@ -111,6 +111,22 @@ for (let i = 0; i < catalog.secretLoftianSteps.length; i++) {
 if (catalog.secretLoftianSteps[0].giver !== 'Pebble' || catalog.secretLoftianSteps[10].recipient !== 'Pebble') {
   throw new Error('Secret Loftian chain must start and end with Pebble');
 }
+if (!Array.isArray(catalog.futureRoadmap) || catalog.futureRoadmap.length < 6) {
+  throw new Error(`catalog.json expected >=6 futureRoadmap entries, got ${catalog.futureRoadmap?.length}`);
+}
+for (const item of catalog.futureRoadmap) {
+  if (!item.feature || !item.status || !item.details || !item.takeaway) {
+    throw new Error(`Incomplete futureRoadmap entry: ${JSON.stringify(item)}`);
+  }
+}
+if (!Array.isArray(catalog.patchHistory) || catalog.patchHistory.length < 6) {
+  throw new Error(`catalog.json expected >=6 patchHistory entries, got ${catalog.patchHistory?.length}`);
+}
+for (const item of catalog.patchHistory) {
+  if (!item.date || !item.release || !item.highlights) {
+    throw new Error(`Incomplete patchHistory entry: ${JSON.stringify(item)}`);
+  }
+}
 const actualIcons = fs.readdirSync('assets/loftia/icons').filter(f => f.endsWith('.webp')).length;
 const iconSource = mediaSources.assets.find(a => a.file === 'assets/loftia/icons/*.webp');
 if (!iconSource || iconSource.count !== actualIcons) {
@@ -275,8 +291,13 @@ for (const entry of allEntries) {
   if (slug === 'map') {
     if (!html.includes(estellaTotalText)) throw new Error(`${file} missing dynamic Estella total (${estellaTotalText})`);
   }
-  if (html.includes('{{ESTELLA_')) {
-    throw new Error(`Unexpanded dynamic Estella token in ${file}`);
+  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{PATCH_HISTORY_TABLE}}')) {
+    throw new Error(`Unexpanded dynamic token in ${file}`);
+  }
+  if (slug === 'platforms') {
+    if (!html.includes('Study Cafe, Clubs &amp; NPC Friendships') || !html.includes('Frosted Skies (Content Update #1)')) {
+      throw new Error(`${file} missing expanded futureRoadmap or patchHistory content`);
+    }
   }
   if (slug === 'ja') {
     if (!html.includes('<html lang="ja">')) throw new Error('JA page missing lang="ja"');
