@@ -85,7 +85,7 @@
   "areas": [
     { "patterns": ["旧海度假区", "舊海度假區"], "value": "Old Sea Resort Area" },
     { "patterns": ["旧海", "舊海"], "value": "Old Sea" },
-    { "patterns": ["妙想度假村", "奇想度假村"], "value": "Whimsy Resort" },
+    { "patterns": ["妙想度假村", "奇想度假村", "度假村"], "value": "Whimsy Resort" },
     { "patterns": ["温泉山", "溫泉山"], "value": "Onsen Mountain" },
     { "patterns": ["渔村", "漁村"], "value": "Fishing Village" },
     { "patterns": ["花田"], "value": "Flower Field" },
@@ -120,6 +120,7 @@
     { "patterns": ["路灯", "路燈"], "value": "streetlamp" },
     { "patterns": ["大树", "大樹", "树下", "樹下", "树", "樹"], "value": "tree" },
     { "patterns": ["花坛", "花壇", "草丛", "草叢", "灌木"], "value": "flowerbed / bush" },
+    { "patterns": ["围栏", "圍欄", "栏杆", "欄杆"], "value": "fence" },
     { "patterns": ["绿植", "綠植"], "value": "greenery" },
     { "patterns": ["休息区", "休息區"], "value": "rest area" },
     { "patterns": ["入江", "海湾", "海灣"], "value": "inlet" },
@@ -131,7 +132,7 @@
     { "patterns": ["出口处", "出口處", "出口"], "value": "exit" }
   ],
   "positions": [
-    { "patterns": ["来回飘动", "來回飄動", "来回漂浮", "來回漂浮"], "value": "floating back and forth" },
+    { "patterns": ["来回飘动", "來回飄動", "来回漂浮", "來回漂浮", "飘动", "飄動", "漂浮"], "value": "floating back and forth" },
     { "patterns": ["左后方", "左後方"], "value": "behind and left" },
     { "patterns": ["右后方", "右後方"], "value": "behind and right" },
     { "patterns": ["后上方", "後上方"], "value": "above and behind" },
