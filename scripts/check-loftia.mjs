@@ -282,6 +282,9 @@ for (const entry of allEntries) {
     if (!html.includes('<html lang="ja">')) throw new Error('JA page missing lang="ja"');
     if (!html.includes('hreflang="en" href="https://heartopia.life/loftia/"')) throw new Error('JA page missing en hreflang');
     if (!html.includes('hreflang="ja" href="https://heartopia.life/loftia/ja/"')) throw new Error('JA page missing ja hreflang');
+    if (!html.includes(estellaTotalText)) throw new Error(`JA page missing dynamic Estella total (${estellaTotalText})`);
+    if (!html.includes('"@type":"FAQPage"')) throw new Error('JA page missing FAQPage JSON-LD');
+    if (!html.includes('<section id="faq"')) throw new Error('JA page missing visible #faq section');
   }
   if (slug && !plain) {
     if (!html.includes('"@type":"BreadcrumbList"')) throw new Error(`Inner page missing BreadcrumbList: ${file}`);

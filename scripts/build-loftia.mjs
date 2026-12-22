@@ -338,12 +338,14 @@ function renderPage(page) {
     }
   }
 
+  const pageLang = page.lang || 'en';
+  const faqHeading = pageLang === 'ja' ? 'よくある質問（FAQ）' : 'Frequently asked questions';
   const hasFaq = !isTrust && Array.isArray(page.faq) && page.faq.length > 0;
   const tocItems = page.sections.map(([title, , id], index) => {
     const secId = assertSafeSlug(id || `step-${index}`, `section id in ${page.slug}`);
     return `<a href="#${secId}">${esc(title)}</a>`;
   });
-  if (hasFaq) tocItems.push('<a href="#faq">Frequently asked questions</a>');
+  if (hasFaq) tocItems.push(`<a href="#faq">${esc(faqHeading)}</a>`);
   const tocHtml = !isTrust && page.sections.length >= 4
     ? `<div class="toc" aria-label="On this page">${tocItems.join('')}</div>`
     : '';
@@ -358,7 +360,7 @@ function renderPage(page) {
     const extraHero = deferHeroToFirstSection && index === 0 ? heroHtml : '';
     return `<section id="${secId}"><h2>${esc(title)}</h2>${extraHero}${expandTokens(body)}</section>${adSlot}`;
   }).join('') + (hasFaq
-    ? `<section id="faq" class="lf-faq-inline"><h2>Frequently asked questions</h2><div class="lf-faq-list">${page.faq.map(([q, a]) => `<details><summary>${esc(expandDynamicText(q))}</summary><p>${esc(expandDynamicText(a))}</p></details>`).join('')}</div></section>`
+    ? `<section id="faq" class="lf-faq-inline"><h2>${esc(faqHeading)}</h2><div class="lf-faq-list">${page.faq.map(([q, a]) => `<details><summary>${esc(expandDynamicText(q))}</summary><p>${esc(expandDynamicText(a))}</p></details>`).join('')}</div></section>`
     : '');
 
   const relatedSlugs = mEntry.related || page.related || ['fishing', 'materials', 'tools-upgrades', 'beginner-guide'];
@@ -387,7 +389,6 @@ function renderPage(page) {
     ? `<p class="lf-meta">Loftia Section · Updated ${esc(page.updated || catalog.updatedLabel)}</p>`
     : `<p class="lf-meta">Updated ${esc(page.updated || `${catalog.updatedLabel} · ${catalog.patch}`)}</p>`;
 
-  const pageLang = page.lang || 'en';
   const hreflangTags = page.slug === 'ja'
     ? `\n  <link rel="alternate" hreflang="en" href="https://heartopia.life/loftia/">\n  <link rel="alternate" hreflang="ja" href="https://heartopia.life/loftia/ja/">\n  <link rel="alternate" hreflang="x-default" href="https://heartopia.life/loftia/">`
     : '';
