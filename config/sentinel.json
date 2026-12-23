@@ -215,6 +215,7 @@
       "type": "steam_news",
       "appid": 5215890,
       "count": 10,
+      "rev_window": 10,
       "note": "监控 Run Man: Wash the Dish 官方 Steam 补丁与开发日志（含左手自动技能、盘子花纹特效、新工具/技能平衡、结局调整与成就更新），不自动改写页面。",
       "affected": [
         "/run-man-wash-the-dish/ (专区首页状态栏、Dec 22 补丁动态与 FAQ)",

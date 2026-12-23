@@ -27,6 +27,15 @@
   emptyRow.appendChild(emptyCell);
   tbody.appendChild(emptyRow);
 
+  function hasOptionValue(selectEl, val) {
+    if (!selectEl || !val) return false;
+    var opts = selectEl.options || selectEl.querySelectorAll("option");
+    for (var i = 0; i < opts.length; i++) {
+      if (opts[i].value === val) return true;
+    }
+    return false;
+  }
+
   function rowText(row) {
     var cells = row.querySelectorAll("td");
     var parts = [];
@@ -71,7 +80,8 @@
       var slug = row.getAttribute("data-slug") || "";
       var rowCat = row.getAttribute("data-category") || "";
       var isHidden = row.getAttribute("data-hidden") === "true";
-      var isDemoLocked = row.getAttribute("data-demo-locked") === "true";
+      var isFullOnly = row.getAttribute("data-full-only") === "true";
+      var isEarlyDemoNote = row.getAttribute("data-early-demo-note") === "true";
       var pct = parseFloat(row.getAttribute("data-pct") || "0");
 
       var ok = true;
@@ -83,8 +93,10 @@
           ok = isHidden;
         } else if (kind === "rare") {
           ok = pct < 10.0;
-        } else if (kind === "demo-locked") {
-          ok = isDemoLocked;
+        } else if (kind === "full-only") {
+          ok = isFullOnly;
+        } else if (kind === "early-demo-note") {
+          ok = isEarlyDemoNote;
         }
       }
 
@@ -94,7 +106,8 @@
 
     emptyRow.hidden = shown > 0;
     if (countEl) {
-      countEl.textContent = "Showing " + shown + " of " + totalCount + " Steam achievements (" + hiddenTotal + " hidden endings)";
+      var suffix = activeSlug ? " · filtered by deep link: " + activeSlug : "";
+      countEl.textContent = "Showing " + shown + " of " + totalCount + " Steam achievements (" + hiddenTotal + " hidden endings)" + suffix;
     }
   }
 
@@ -123,21 +136,31 @@
       applyFilters();
     });
   }
-  if (catSelect) catSelect.addEventListener("change", applyFilters);
-  if (typeSelect) typeSelect.addEventListener("change", applyFilters);
+  if (catSelect) {
+    catSelect.addEventListener("change", function () {
+      activeSlug = "";
+      applyFilters();
+    });
+  }
+  if (typeSelect) {
+    typeSelect.addEventListener("change", function () {
+      activeSlug = "";
+      applyFilters();
+    });
+  }
   if (sortSelect) sortSelect.addEventListener("change", applyFilters);
   if (resetBtn) resetBtn.addEventListener("click", resetAll);
 
-  // URL query parameter pre-selection (?category=, ?type=, ?achievement=)
+  // Safe per-parameter validation (immune to quotes/CSS selector injection)
   try {
     var params = new URLSearchParams(window.location.search);
     var pCat = params.get("category");
     var pType = params.get("type");
     var pSlug = params.get("achievement");
-    if (pCat && catSelect && catSelect.querySelector('option[value="' + pCat + '"]')) {
+    if (hasOptionValue(catSelect, pCat)) {
       catSelect.value = pCat;
     }
-    if (pType && typeSelect && typeSelect.querySelector('option[value="' + pType + '"]')) {
+    if (hasOptionValue(typeSelect, pType)) {
       typeSelect.value = pType;
     }
     if (pSlug) {

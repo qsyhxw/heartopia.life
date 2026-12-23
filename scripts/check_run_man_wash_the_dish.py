@@ -203,7 +203,8 @@ def main() -> None:
     ach_total = len(achs)
     hidden_total = sum(1 for a in achs if a["hidden"])
     rare_total = sum(1 for a in achs if a["steam_pct"] < 10.0)
-    demo_locked_total = sum(1 for a in achs if a["demo_locked"])
+    full_only_total = sum(1 for a in achs if a.get("full_only"))
+    early_demo_total = sum(1 for a in achs if a.get("early_demo_note"))
 
     seen_titles: set[str] = set()
     seen_descs: set[str] = set()
@@ -352,7 +353,8 @@ def main() -> None:
             tr_rows = dom.find_all(lambda n: n.tag == "tr" and n.get("data-slug"))
             require(len(tr_rows) == ach_total, f"achievements table rows {len(tr_rows)} != {ach_total}")
             require(sum(1 for r in tr_rows if r.get("data-hidden") == "true") == hidden_total, "hidden rows mismatch")
-            require(sum(1 for r in tr_rows if r.get("data-demo-locked") == "true") == demo_locked_total, "demo-locked rows mismatch")
+            require(sum(1 for r in tr_rows if r.get("data-full-only") == "true") == full_only_total, "full-only rows mismatch")
+            require(sum(1 for r in tr_rows if r.get("data-early-demo-note") == "true") == early_demo_total, "early-demo-note rows mismatch")
             require(sum(1 for r in tr_rows if float(r.get("data-pct", "100")) < 10.0) == rare_total, "rare rows mismatch")
 
         # Footer check (15-25 links, More games + Privacy anchor)

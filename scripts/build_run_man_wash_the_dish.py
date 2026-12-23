@@ -89,16 +89,23 @@ def compute_stats(data: dict) -> dict:
     achs = data["achievements"]
     hidden = [a for a in achs if a["hidden"]]
     rare = [a for a in achs if a["steam_pct"] < 10.0]
-    demo_locked = [a for a in achs if a["demo_locked"]]
+    full_only = [a for a in achs if a.get("full_only")]
+    early_demo = [a for a in achs if a.get("early_demo_note")]
     rarest = min(achs, key=lambda a: a["steam_pct"])
-    return {
+    ending_min = min(hidden, key=lambda a: a["steam_pct"])["steam_pct"] if hidden else 0.0
+    ending_max = max(hidden, key=lambda a: a["steam_pct"])["steam_pct"] if hidden else 0.0
+
+    st: dict = {
         "ach_total": len(achs),
         "regular_ach_total": len(achs) - len(hidden),
         "hidden_total": len(hidden),
         "rare_total": len(rare),
-        "demo_locked_total": len(demo_locked),
+        "full_only_total": len(full_only),
+        "early_demo_note_total": len(early_demo),
         "rarest_name": rarest["name"],
         "rarest_pct": f"{rarest['steam_pct']:.1f}",
+        "ending_pct_min": f"{ending_min:.1f}",
+        "ending_pct_max": f"{ending_max:.1f}",
         "tool_total": len(data["cleaning_tools"]),
         "skill_total": len(data["active_skills"]),
         "showcase_dish_total": len(data["showcase_dishes"]),
@@ -117,6 +124,9 @@ def compute_stats(data: dict) -> dict:
         "reviews_pct": data["steam_reviews_positive_pct"],
         "guide_count": sum(1 for p in data["pages"] if p["slug"] and not p.get("plain")),
     }
+    for a in achs:
+        st[f"pct_{a['api_name']}"] = f"{a['steam_pct']:.1f}"
+    return st
 
 
 def fmt(text: str, st: dict) -> str:
@@ -174,7 +184,7 @@ def render_footer(data: dict, st: dict) -> str:
         '<div class="footer-grid">'
         '<div class="footer-brand">'
         "<strong>Run Man: Wash the Dish Guides</strong>"
-        f"<p>Search all {st['ach_total']} Steam achievements and {st['hidden_total']} hidden endings, check all {st['tool_total']} tools and {st['skill_total']} skills from the Dec 22 update, and compare Demo vs Full on Windows and Linux.</p>"
+        f"<p>Search all {st['ach_total']} Steam achievements and {st['hidden_total']} hidden endings, check all {st['tool_total']} tools and {st['skill_total']} skill slots from the Dec 22 update, and compare Demo vs Full on Windows and Linux.</p>"
         f"<p>Unofficial fan section published by Heartopia.Life. Not affiliated with {esc(data['developer'])} or Valve.</p>"
         "</div>"
         f'<div class="footer-col"><h2>Core Guides</h2><ul>{guide_links}</ul></div>'
@@ -426,7 +436,7 @@ def build_hub(data: dict, st: dict, page: dict) -> str:
           <span class="rm-hero-status">Steam PC &amp; Linux · <strong>{esc(data['steam_price_us_sale'])}</strong> (-{st['intro_discount_pct']}% until {esc(data['intro_discount_ends'])}) · Patch {esc(data['latest_patch_date'])} · Updated {esc(data['updated'])}</span>
         </div>
         <h1>{esc(page['h1'])}</h1>
-        <p class="rm-hero-lead">Track all {st['ach_total']} Steam achievements and {st['hidden_total']} hidden endings, master the {st['tool_total']} tools and {st['skill_total']} active skills refreshed in the Dec 22 patch, and compare the free demo against the {st['full_cabinet_total']}-plate full game.</p>
+        <p class="rm-hero-lead">Track all {st['ach_total']} Steam achievements and {st['hidden_total']} hidden endings, master the {st['tool_total']} tools and {st['skill_total']} active skill slots refreshed in the Dec 22 patch, and compare the free demo against the {st['full_cabinet_total']}-plate full game.</p>
         <div class="rm-hero-cta">
           <a class="rm-btn-primary" href="/run-man-wash-the-dish/achievements/">All {st['ach_total']} Achievements</a>
           <a class="rm-btn-secondary" href="/run-man-wash-the-dish/tools-skills-guide/">Tools, Skills &amp; Tips</a>
@@ -495,7 +505,7 @@ def build_hub(data: dict, st: dict, page: dict) -> str:
     <section class="rm-section">
       <h2>About Run Man: Wash the Dish</h2>
       <div class="rm-prose-col">
-        <p><strong>Run Man: Wash the Dish</strong> (known in Chinese as <em>{esc(data['zh_name'])}</em>) is a hand-drawn first-person dishwashing incremental and life-simulation game created by solo developer <strong>{esc(data['developer'])}</strong>. Starting in a tent with a sponge, a 90-cent debt slip, and a relentless restaurant dinner rush, you scrub grease off patterned plates to earn cents (¢), invest in {st['tool_total']} cleaning tools, {st['skill_total']} active skills, and a radial Talents tree, post daily drafts on the in-game social feed <strong>Y</strong> for run buffs, and save toward a used car, a private apartment, or a ticket home.</p>
+        <p><strong>Run Man: Wash the Dish</strong> (known in Chinese as <em>{esc(data['zh_name'])}</em>) is a hand-drawn first-person dishwashing incremental and life-simulation game created by solo developer <strong>{esc(data['developer'])}</strong>. Starting in a tent with a sponge, a 90-cent debt slip, and a relentless restaurant dinner rush, you scrub grease off patterned plates to earn cents (¢), invest in {st['tool_total']} cleaning tools, {st['skill_total']} active skill slots, and a radial Talents tree, post daily drafts on the in-game social feed <strong>Y</strong> for run buffs, and save toward a used car, a private apartment, or a ticket home.</p>
         <p>You can try the first {st['demo_dishes_cap']} dish types and {st['demo_bills_cap']} bills on the <a href="{esc(data['demo_url'])}" rel="noopener noreferrer" target="_blank">official Steam Demo page</a> or purchase the full {st['full_cabinet_total']}-plate release on the <a href="{esc(data['steam_url'])}" rel="noopener noreferrer" target="_blank">official Steam Store page</a>.</p>
       </div>
     </section>
@@ -529,22 +539,27 @@ def build_achievements(data: dict, st: dict, page: dict) -> str:
         ic = img_tag(a["icon"], "", loading="lazy", cls="rm-ach-icon")
         cat_cls = f"rm-tag rm-tag-{a['category']}"
         pct_cls = "rm-pct rm-pct-rare" if a["steam_pct"] < 10.0 else "rm-pct"
-        demo_badge = '<br><span class="rm-tag rm-tag-demo-lock">Full game only</span>' if a["demo_locked"] else ""
+        extra_badge = ""
+        if a.get("early_demo_note"):
+            extra_badge = '<br><span class="rm-tag rm-tag-demo-lock">Full game · Oct 4 demo note</span>'
+        elif a.get("full_only"):
+            extra_badge = '<br><span class="rm-tag rm-tag-demo-lock">Full game only</span>'
         hidden_note = " · Hidden" if a["hidden"] else ""
         rows_html.append(
             f'<tr id="ach-{esc(a["slug"])}" data-slug="{esc(a["slug"])}" data-api="{esc(a["api_name"])}" '
             f'data-name="{esc(a["name"])}" data-category="{esc(a["category"])}" '
             f'data-hidden="{"true" if a["hidden"] else "false"}" '
-            f'data-demo-locked="{"true" if a["demo_locked"] else "false"}" '
+            f'data-full-only="{"true" if a.get("full_only") else "false"}" '
+            f'data-early-demo-note="{"true" if a.get("early_demo_note") else "false"}" '
             f'data-pct="{a["steam_pct"]:.1f}">'
             f'<td><div class="rm-ach-cell">{ic}<div>'
             f'<span class="rm-ach-name">{esc(a["name"])}</span>'
             f'<span class="rm-ach-desc">{esc(a["desc"])}{hidden_note}</span>'
             f"</div></div></td>"
-            f'<td><span class="{cat_cls}">{esc(cat_labels[a["category"]])}</span>{demo_badge}</td>'
+            f'<td><span class="{cat_cls}">{esc(cat_labels[a["category"]])}</span>{extra_badge}</td>'
             f'<td class="{pct_cls}">{a["steam_pct"]:.1f}%</td>'
             f'<td>{a["max_progress"]}</td>'
-            f'<td>{esc(a["how_to"])}</td>'
+            f'<td>{esc(fmt(a["how_to"], st))}</td>'
             "</tr>"
         )
 
@@ -554,16 +569,16 @@ def build_achievements(data: dict, st: dict, page: dict) -> str:
             "a": "There are {ach_total} Steam achievements in total: {regular_ach_total} visible progression, dishwashing, and collection milestones plus {hidden_total} hidden ending achievements.",
         },
         {
-            "q": "Why can't I unlock Own 4 types of cleaning tools or Reach chapter two in the demo?",
-            "a": "Developer SunDay confirmed on Steam Discussions that both Own 4 types of cleaning tools and Reach chapter two (previously shown as Reach the second story run) require the full game because the demo omits the fourth tool and Chapter Two.",
+            "q": "Which achievements require the full game instead of the free demo?",
+            "a": "{full_only_total} milestones belong to the full game only, including 20-plate and {full_cabinet_total}-plate collections, Move into a private apartment, and all {hidden_total} hidden endings. In addition, SunDay confirmed on Oct 4, 2026 that Own 4 types of cleaning tools ({pct_ALL_TOOL_TYPES}%) and Reach chapter two ({pct_SECOND_RUN}%) were mistakenly left visible in early demo builds and belong to the full release.",
         },
         {
             "q": "What are the rarest achievements in Run Man: Wash the Dish?",
-            "a": "As of 2026-12-24, two hidden endings tie as the rarest achievements at {rarest_pct}% global completion: One Stop From Home (NIGHT_PLATFORM) and What I Didn't Send (STARVED), followed by Tomorrow on credit at 1.4%.",
+            "a": "As of 2026-12-24, two hidden endings tie as the rarest achievements at {rarest_pct}% global completion: One Stop From Home ({pct_NIGHT_PLATFORM}%) and What I Didn't Send ({pct_STARVED}%), followed by Tomorrow on credit at {pct_CLEAR_STAY}%.",
         },
         {
             "q": "How many plates do I need for the collection achievements?",
-            "a": "There are three cabinet tiers: Unlock 10 dish types (53.4%), Unlock 20 dish types (29.4%), and Unlock all {full_cabinet_total} plate types (9.0%), plus Reach mastery level 3 with any dish type (46.5%).",
+            "a": "There are three cabinet tiers: Unlock 10 dish types ({pct_DISH_TYPES_10}%), Unlock 20 dish types ({pct_ALL_DISHES}%), and Unlock all {full_cabinet_total} plate types ({pct_FULL_CABINET}%), plus Reach mastery level 3 with any dish type ({pct_MASTERY_3}%).",
         },
     ]
 
@@ -599,13 +614,13 @@ def build_achievements(data: dict, st: dict, page: dict) -> str:
 
   <div class="rm-answer">
     <p class="rm-answer-kicker">Quick Answer</p>
-    <p><strong>Run Man: Wash the Dish</strong> includes <strong>{st['ach_total']} Steam achievements</strong> ({st['regular_ach_total']} standard milestones + <strong>{st['hidden_total']} hidden endings</strong>; {st['rare_total']} achievements currently sit below 10% global unlock). If you are testing the free demo, skip <strong>Own 4 types of cleaning tools</strong> and <strong>Reach chapter two</strong> — both are confirmed full-game exclusives.</p>
+    <p><strong>Run Man: Wash the Dish</strong> includes <strong>{st['ach_total']} Steam achievements</strong> ({st['regular_ach_total']} standard milestones + <strong>{st['hidden_total']} hidden endings</strong>; {st['rare_total']} achievements sit below 10% global unlock). <strong>{st['full_only_total']} milestones</strong> require the full release — including {st['early_demo_note_total']} early-demo achievements (<strong>Own 4 types of cleaning tools</strong> and <strong>Reach chapter two</strong>) that SunDay confirmed on Oct 4, 2026 as full-game exclusives.</p>
   </div>
 
   <nav class="rm-toc" aria-label="On this page">
     <span class="rm-toc-label">Jump to:</span>
     <a href="#achievements-table">All {st['ach_total']} Achievements</a>
-    <a href="#demo-locked-warning">Demo-Locked ({st['demo_locked_total']})</a>
+    <a href="#demo-exclusive-scope">Full-Game Scope ({st['full_only_total']})</a>
     <a href="#rare-milestones">Rare &amp; Ending Breakdown</a>
     <a href="#faq">FAQ</a>
   </nav>
@@ -633,7 +648,8 @@ def build_achievements(data: dict, st: dict, page: dict) -> str:
           <option value="all">All achievements</option>
           <option value="hidden">Hidden endings only ({st['hidden_total']})</option>
           <option value="rare">Rare under 10% ({st['rare_total']})</option>
-          <option value="demo-locked">Full-game only / demo-locked ({st['demo_locked_total']})</option>
+          <option value="full-only">Full-game exclusive ({st['full_only_total']})</option>
+          <option value="early-demo-note">Early demo mismatch note ({st['early_demo_note_total']})</option>
         </select>
       </div>
       <div class="rm-filter-field">
@@ -665,20 +681,21 @@ def build_achievements(data: dict, st: dict, page: dict) -> str:
         </tbody>
       </table>
     </div>
-    <p style="font-size:0.86rem;color:#3f5c64;margin:8px 0 0;">Data: Steam Community global achievement schema for AppID {data['steam_appid']} (checked {esc(data['updated'])}).</p>
+    <p style="font-size:0.86rem;color:#3f5c64;margin:8px 0 0;">Data: Steam Community global achievement schema for AppID {data['steam_appid']} (checked {esc(data['updated'])}). Binary milestones without a numeric Steam progress bar display Goal 1.</p>
   </section>
 
   <div class="rm-ad-slot"><div id="heartopia_in_content"></div></div>
 
-  <section id="demo-locked-warning" class="rm-section">
-    <h2>{st['demo_locked_total']} Achievements You Cannot Unlock in the Free Demo</h2>
+  <section id="demo-exclusive-scope" class="rm-section">
+    <h2>Full-Game Exclusive Achievements ({st['full_only_total']}) &amp; Early Demo Clarification</h2>
     <div class="rm-prose-col">
       <div class="rm-callout">
-        <strong>Do not grind the demo for these two:</strong> Developer {esc(data['developer'])} confirmed on the Steam forum that both <strong><a href="#ach-all-tool-types">Own 4 types of cleaning tools</a></strong> and <strong><a href="#ach-second-run">Reach chapter two</a></strong> (earlier labeled <em>"Reach the second story run"</em>) are full-game exclusives that were left visible in early demo builds by mistake.
+        <strong>Two distinct boundaries to know before grinding the demo:</strong> First, <strong>{st['full_only_total']} milestones</strong> belong strictly to the full game because the free demo caps collection at {st['demo_dishes_cap']} dish types and {st['demo_bills_cap']} bills (excluding the 20-dish and {st['full_cabinet_total']}-dish cabinets, Private Apartment, Chapter Two, and all {st['hidden_total']} hidden endings). Second, in the Oct 4, 2026 demo launch build, <strong><a href="#ach-all-tool-types">Own 4 types of cleaning tools</a></strong> ({st['pct_ALL_TOOL_TYPES']}%) and <strong><a href="#ach-second-run">Reach chapter two</a></strong> ({st['pct_SECOND_RUN']}%, previously shown as <em>"Reach the second story run"</em>) appeared in the demo achievement list by mistake; developer {esc(data['developer'])} confirmed in Steam Discussions that both require the full game and announced removing them from the demo.
       </div>
       <ul>
-        <li><strong>Own 4 types of cleaning tools (64.0%):</strong> The Shop in the full game stocks all {st['tool_total']} tools (Sponge, Cloth, Brush, and Scrubbing Ball). The free demo omits the fourth tool slot.</li>
-        <li><strong>Reach chapter two (37.8%):</strong> The demo ends after {st['demo_bills_cap']} bills and transitions into endless mode rather than Chapter Two's story arc.</li>
+        <li><strong>Own 4 types of cleaning tools ({st['pct_ALL_TOOL_TYPES']}%):</strong> Although the Steam demo store copy mentions buying "four additional tools," {esc(data['developer'])} confirmed on Oct 4, 2026 that the 4-tool achievement only unlocks in the full release (Sponge, Cloth, Brush, and Scrubbing Ball).</li>
+        <li><strong>Reach chapter two ({st['pct_SECOND_RUN']}%):</strong> The demo transitions into endless mode after {st['demo_bills_cap']} bills instead of starting Chapter Two.</li>
+        <li><strong>Full-game collection &amp; story milestones:</strong> <a href="#ach-all-dishes">Unlock 20 dish types</a> ({st['pct_ALL_DISHES']}%), <a href="#ach-full-cabinet">Unlock all {st['full_cabinet_total']} plate types</a> ({st['pct_FULL_CABINET']}%), <a href="#ach-private-room">Move into a private apartment</a> ({st['pct_PRIVATE_ROOM']}%), and all {st['hidden_total']} hidden endings require the full release.</li>
       </ul>
     </div>
     <figure class="rm-figure">
@@ -692,8 +709,8 @@ def build_achievements(data: dict, st: dict, page: dict) -> str:
   <section id="rare-milestones" class="rm-section">
     <h2>Rare Achievements &amp; {st['hidden_total']} Hidden Endings Breakdown</h2>
     <div class="rm-prose-col">
-      <p>Every achievement below 10% completion falls into two buckets: late-run stamina/collection milestones (<strong>Work overtime for the first time</strong> at 9.0% and <strong>Unlock all {st['full_cabinet_total']} plate types</strong> at 9.0%) and the <strong>{st['hidden_total']} hidden story endings</strong>.</p>
-      <p>For the fastest route through cumulative and single-shift milestones (<strong>Wash 50 plates in one shift</strong> and <strong>Wash 1000 plates in total</strong>), combine both Helpers with the Dec 22 left-hand auto-skill update covered in our <a href="/run-man-wash-the-dish/tools-skills-guide/">Tools, Skills &amp; Survival Guide</a>. For housing milestones like <strong>Move into a private apartment</strong> (10.9%) and the {st['full_cabinet_total']}-dish cabinet, read the <a href="/run-man-wash-the-dish/dishes-endings-guide/">Dishes, Housing &amp; Endings Guide</a>.</p>
+      <p>Every achievement below 10% completion falls into two buckets: late-run stamina/collection milestones (<strong>Work overtime for the first time</strong> at {st['pct_FIRST_OVERTIME']}% and <strong>Unlock all {st['full_cabinet_total']} plate types</strong> at {st['pct_FULL_CABINET']}%) and the <strong>{st['hidden_total']} hidden story endings</strong> ({st['ending_pct_min']}%–{st['ending_pct_max']}%).</p>
+      <p>For the fastest route through cumulative and single-shift milestones (<strong>Wash 50 plates in one shift</strong> and <strong>Wash 1000 plates in total</strong>), combine both Helpers with the Dec 22 left-hand auto-skill update covered in our <a href="/run-man-wash-the-dish/tools-skills-guide/">Tools, Skills &amp; Survival Guide</a>. For housing milestones like <strong>Move into a private apartment</strong> ({st['pct_PRIVATE_ROOM']}%) and the {st['full_cabinet_total']}-dish cabinet, read the <a href="/run-man-wash-the-dish/dishes-endings-guide/">Dishes, Housing &amp; Endings Guide</a>.</p>
       <p>Track official patch notes on the <a href="{esc(data['patch_news_url'])}" rel="noopener noreferrer" target="_blank">Steam News feed</a> whenever SunDay adjusts ending balance or achievement triggers.</p>
     </div>
   </section>
@@ -719,7 +736,7 @@ def build_tools_skills(data: dict, st: dict, page: dict) -> str:
     url = SITE + route_for("tools-skills-guide")
     tools_rows = "".join(
         f"<tr><td><strong>Key {esc(t['key'])}</strong></td><td><strong>{esc(t['name'])}</strong></td>"
-        f"<td>{esc(t['availability'])}</td><td>{esc(t['best_for'])}</td><td>{esc(t['notes'])}</td></tr>"
+        f"<td>{esc(t['availability'])}</td><td>{esc(t['best_for'])}</td><td>{esc(fmt(t['notes'], st))}</td></tr>"
         for t in data["cleaning_tools"]
     )
     skills_rows = "".join(
@@ -760,7 +777,7 @@ def build_tools_skills(data: dict, st: dict, page: dict) -> str:
         },
         {
             "q": "Why are Days 1 to 5 so tight on cash, and can I lower the difficulty?",
-            "a": "The opening five days intentionally squeeze bill deadlines against early upgrades, so prioritize affordable Sponge reach/power upgrades while keeping enough cents for the 90c due-day slip. Steam also lists Adjustable Difficulty after SunDay added a reduced-difficulty option for players stuck in the first five days.",
+            "a": "The opening five days intentionally squeeze bill deadlines against early upgrades, so prioritize affordable Sponge reach/power upgrades while keeping enough cents for the 90¢ due-day slip. Steam also lists Adjustable Difficulty after SunDay added a reduced-difficulty option for players stuck in the first five days.",
         },
         {
             "q": "How does Sponge Slingshot (E) work at max rank?",
@@ -793,21 +810,20 @@ def build_tools_skills(data: dict, st: dict, page: dict) -> str:
   </div>
 
   <div class="rm-answer">
-    <h2 class="rm-answer-heading">First 30 Minutes: 6-Step Day 1–5 Survival Order</h2>
+    <p class="rm-answer-kicker">First 30 Minutes: 5-Step Survival Order</p>
     <ol>
-      <li><strong>Reserve bill cash first:</strong> Keep the due-day amount on your top-left Debt slip (starting at <strong>90¢</strong>) covered before spending leftovers in the Shop.</li>
-      <li><strong>Post on Y every day:</strong> Open your social drafts between shifts even outside mandatory story beats to stack free buffs (+10% shift length, -2.5% countdown speed, or +3% crit chance).</li>
-      <li><strong>Upgrade early Sponge reach &amp; power:</strong> Take cheap central nodes on the radial Talents board (30¢–180¢) first so circular wipes finish plates in fewer passes.</li>
-      <li><strong>Match tool to stain via Stain guide:</strong> Sweep loose rice with the <strong>Cloth (2)</strong>, then switch to <strong>Brush (3)</strong> or <strong>Scrubbing Ball (4)</strong> for stubborn caked spots.</li>
-      <li><strong>Unlock chain reactions &amp; left-hand skills:</strong> Pair <strong>Water Link</strong>, <strong>Bubble Burst (Q)</strong>, and <strong>Sponge Slingshot (E)</strong> so the Dec 22 left-hand auto-trigger clears multiple dishes at once.</li>
-      <li><strong>Hire both Helpers before chasing 50-plate shifts:</strong> Delivery and Pickup helpers remove sink downtime and unlock the <a href="/run-man-wash-the-dish/achievements/#ach-both-helpers">Both Helpers achievement</a>.</li>
+      <li><strong>Hold 90¢ bill cash</strong> before spending on early upgrades.</li>
+      <li><strong>Post on Y daily</strong> for free shift-length, timer, and crit buffs.</li>
+      <li><strong>Buy 30¢–180¢ Talents</strong> for Sponge reach and power first.</li>
+      <li><strong>Match tools:</strong> Cloth (2) for rice, Brush (3)/Scrubbing Ball (4) for heavy spots.</li>
+      <li><strong>Chain skills &amp; hire <a href="/run-man-wash-the-dish/achievements/#ach-both-helpers">Helpers</a></strong> with Water Link, Bubble Burst (Q), and Slingshot (E).</li>
     </ol>
   </div>
 
   <nav class="rm-toc" aria-label="On this page">
     <span class="rm-toc-label">Jump to:</span>
     <a href="#cleaning-tools">All {st['tool_total']} Cleaning Tools</a>
-    <a href="#active-skills">All {st['skill_total']} Active Skills</a>
+    <a href="#active-skills">All {st['skill_total']} Active Skill Slots</a>
     <a href="#dec22-patch-combos">Dec 22 Patch Combos</a>
     <a href="#talents-and-y">Talents Tree &amp; Daily Y Buffs</a>
     <a href="#faq">FAQ</a>
@@ -836,23 +852,23 @@ def build_tools_skills(data: dict, st: dict, page: dict) -> str:
     </div>
     <figure class="rm-figure">
       {img_shop}
-      <figcaption>Full Shop layout: 4 Cleaning tools, 3 Sink facilities, 5 Active skills (Q–T) showing maxed Sponge Slingshot, 2 Helpers, and 3 Home upgrades.</figcaption>
+      <figcaption>Full Shop layout: 4 Cleaning tools, 3 Sink facilities, 5 Active skill slots (Q–T) showing maxed Sponge Slingshot, 2 Helpers, and 3 Home upgrades.</figcaption>
     </figure>
   </section>
 
   <div class="rm-ad-slot"><div id="heartopia_in_content"></div></div>
 
   <section id="active-skills" class="rm-section">
-    <h2>All {st['skill_total']} Active Skills (Hotkeys Q–T) &amp; Helpers</h2>
+    <h2>All {st['skill_total']} Active Skill Slots (Hotkeys Q–T) &amp; Helpers</h2>
     <div class="rm-prose-col">
-      <p>Active skills unlock through the radial Talents tree (nodes marked <strong>Shop</strong>) and upgrade inside the middle Shop row. Because shifts are time-limited, manual clicking on low-level skills can feel slower than waving an upgraded sponge — the biggest leap comes once you combine <strong>Sponge Slingshot (E)</strong>, <strong>Bubble Burst (Q)</strong> evolutions, and the Dec 22 left-hand auto-triggers.</p>
+      <p>Active skills unlock through the radial Talents tree (nodes marked <strong>Shop</strong>) and upgrade inside the middle Shop row. Published patch notes and tooltips explicitly name <strong>Bubble Burst (Q)</strong>, <strong>Sponge Slingshot (E)</strong>, and <strong>Plate Spinning (R)</strong>; slots <strong>W</strong> and <strong>T</strong> are documented below by their verified Shop icons and slots until official English tooltips are published.</p>
     </div>
     <div class="rm-table-wrap">
       <table class="rm-table">
         <thead>
           <tr>
             <th>Hotkey</th>
-            <th>Skill</th>
+            <th>Skill / Slot</th>
             <th>Verified Mechanics &amp; Stats</th>
             <th>When to Use</th>
           </tr>
@@ -869,7 +885,7 @@ def build_tools_skills(data: dict, st: dict, page: dict) -> str:
       </div>
       <div class="rm-mini-card">
         <h3>Delivery &amp; Pickup Helpers (2 Slots)</h3>
-        <p>Located bottom-left in the Shop. Hiring both speeds plate turnover so your sink never sits empty during rush streaks and unlocks <a href="/run-man-wash-the-dish/achievements/#ach-both-helpers">Hire both the delivery and pickup helpers</a> (45.4% global rate).</p>
+        <p>Located bottom-left in the Shop. Hiring both speeds plate turnover so your sink never sits empty during rush streaks and unlocks <a href="/run-man-wash-the-dish/achievements/#ach-both-helpers">Hire both the delivery and pickup helpers</a> ({st['pct_BOTH_HELPERS']}% global rate).</p>
       </div>
     </div>
   </section>
@@ -931,7 +947,7 @@ def build_dishes_endings(data: dict, st: dict, page: dict) -> str:
     )
 
     housing_rows = "".join(
-        f"<tr><td><strong>{esc(h['stage'])}</strong></td><td>{esc(h['unlock'])}</td><td>{esc(h['details'])}</td></tr>"
+        f"<tr><td><strong>{esc(h['stage'])}</strong></td><td>{esc(h['unlock'])}</td><td>{esc(fmt(h['details'], st))}</td></tr>"
         for h in data["housing_stages"]
     )
 
@@ -945,7 +961,7 @@ def build_dishes_endings(data: dict, st: dict, page: dict) -> str:
             f"</div></div></td>"
             f'<td><code>{esc(a["api_name"])}</code></td>'
             f'<td class="rm-pct rm-pct-rare">{a["steam_pct"]:.1f}%</td>'
-            f'<td>{esc(a["how_to"])}</td></tr>'
+            f'<td>{esc(fmt(a["how_to"], st))}</td></tr>'
         )
 
     img_cabinet = img_tag(
@@ -967,15 +983,15 @@ def build_dishes_endings(data: dict, st: dict, page: dict) -> str:
     faqs = [
         {
             "q": "How many total dish types can you collect in Run Man: Wash the Dish?",
-            "a": "The full game contains {full_cabinet_total} unlockable plate types tracked by the Unlock all {full_cabinet_total} plate types (FULL_CABINET) achievement. The free demo caps collection at {demo_dishes_cap} dish types.",
+            "a": "The full game contains {full_cabinet_total} unlockable plate types tracked by the Unlock all {full_cabinet_total} plate types (FULL_CABINET) achievement ({pct_FULL_CABINET}%). The free demo caps collection at {demo_dishes_cap} dish types.",
         },
         {
             "q": "What are all {hidden_total} endings in Run Man: Wash the Dish?",
-            "a": "Steam's official achievement schema confirms {hidden_total} hidden endings: Back Home (5.4%), Behind Bars (3.2%), Street Lecturer (1.4%), One Stop From Home (0.3%), and What I Didn't Send (0.3%).",
+            "a": "Steam's official achievement schema confirms {hidden_total} hidden endings: Back Home ({pct_HOME}%), Behind Bars ({pct_PRISON}%), Street Lecturer ({pct_CLEAR_STAY}%), One Stop From Home ({pct_NIGHT_PLATFORM}%), and What I Didn't Send ({pct_STARVED}%).",
         },
         {
             "q": "How do you move out of the tent into a private apartment?",
-            "a": "Open the Shop's bottom-right Home & journey section to buy housing tiers in sequence — moving from the starting tent to a used car, then to the Private Apartment (which unlocks Move into a private apartment), and finally an own house tier.",
+            "a": "Open the Shop's bottom-right Home & journey section to buy housing tiers in sequence — moving from the starting tent to a used car, then to the Private Apartment (which unlocks Move into a private apartment at {pct_PRIVATE_ROOM}%), and finally an own house tier.",
         },
         {
             "q": "Does the full game include Endless Mode like the demo?",
@@ -1027,17 +1043,17 @@ def build_dishes_endings(data: dict, st: dict, page: dict) -> str:
           <td><strong>Dish Cabinet</strong></td>
           <td><strong>{st['full_cabinet_total']} plate types</strong> ({st['showcase_dish_total']} showcase names below)</td>
           <td>{st['demo_dishes_cap']} dish types</td>
-          <td><a href="/run-man-wash-the-dish/achievements/#ach-full-cabinet">Unlock all {st['full_cabinet_total']} plate types</a> (9.0%)</td>
+          <td><a href="/run-man-wash-the-dish/achievements/#ach-full-cabinet">Unlock all {st['full_cabinet_total']} plate types</a> ({st['pct_FULL_CABINET']}%)</td>
         </tr>
         <tr>
           <td><strong>Housing &amp; Journey</strong></td>
           <td>{st['housing_total']} tiers: Tent &rarr; Car &rarr; Private Apartment &rarr; Own House</td>
           <td>Tent / menu progression</td>
-          <td><a href="/run-man-wash-the-dish/achievements/#ach-private-room">Move into a private apartment</a> (10.9%)</td>
+          <td><a href="/run-man-wash-the-dish/achievements/#ach-private-room">Move into a private apartment</a> ({st['pct_PRIVATE_ROOM']}%)</td>
         </tr>
         <tr>
           <td><strong>Story Endings</strong></td>
-          <td><strong>{st['hidden_total']} hidden endings</strong> (0.3%–5.4% global rates)</td>
+          <td><strong>{st['hidden_total']} hidden endings</strong> ({st['ending_pct_min']}%–{st['ending_pct_max']}% global rates)</td>
           <td>{st['demo_bills_cap']} bills &rarr; Endless Mode</td>
           <td><a href="/run-man-wash-the-dish/achievements/?type=hidden#achievements-table">All {st['hidden_total']} hidden ending achievements</a></td>
         </tr>
@@ -1056,7 +1072,7 @@ def build_dishes_endings(data: dict, st: dict, page: dict) -> str:
   <section id="dish-cabinet" class="rm-section">
     <h2>Dish Collection Milestones &amp; {st['showcase_dish_total']} Named Showcase Designs</h2>
     <div class="rm-prose-col">
-      <p>Scrubbing grease off a new plate reveals its hand-drawn pattern underneath and adds it to your between-shift cabinet. Progress hits four achievement checkpoints: <a href="/run-man-wash-the-dish/achievements/#ach-dish-types-10">Unlock 10 dish types</a> (53.4%), <a href="/run-man-wash-the-dish/achievements/#ach-all-dishes">Unlock 20 dish types</a> (29.4%), <a href="/run-man-wash-the-dish/achievements/#ach-mastery-3">Reach mastery level 3 with any dish type</a> (46.5%), and <a href="/run-man-wash-the-dish/achievements/#ach-full-cabinet">Unlock all {st['full_cabinet_total']} plate types</a> (9.0%).</p>
+      <p>Scrubbing grease off a new plate reveals its hand-drawn pattern underneath and adds it to your between-shift cabinet. Progress hits four achievement checkpoints: <a href="/run-man-wash-the-dish/achievements/#ach-dish-types-10">Unlock 10 dish types</a> ({st['pct_DISH_TYPES_10']}%), <a href="/run-man-wash-the-dish/achievements/#ach-all-dishes">Unlock 20 dish types</a> ({st['pct_ALL_DISHES']}%), <a href="/run-man-wash-the-dish/achievements/#ach-mastery-3">Reach mastery level 3 with any dish type</a> ({st['pct_MASTERY_3']}%), and <a href="/run-man-wash-the-dish/achievements/#ach-full-cabinet">Unlock all {st['full_cabinet_total']} plate types</a> ({st['pct_FULL_CABINET']}%).</p>
       <p>The official showcase cabinet below displays <strong>{st['showcase_dish_total']} named dishware designs</strong> from the earlier showcase build; the full release expands the shelf lineup to {st['full_cabinet_total']} total patterns, including special-effect Gold, Bomb, and Double Water-Drop patterns added in the Dec 22 patch.</p>
     </div>
     <figure class="rm-figure">
@@ -1073,7 +1089,7 @@ def build_dishes_endings(data: dict, st: dict, page: dict) -> str:
   <section id="housing-path" class="rm-section">
     <h2>Housing Upgrade Path: Tent to Private Apartment &amp; House</h2>
     <div class="rm-prose-col">
-      <p>Between shifts you return to your living space to check bills, open the Shop booklet, and post drafts on <strong>Y</strong>. Upgrading your shelter under <strong>Shop &rarr; Home &amp; journey</strong> changes your physical room and unlocks the <a href="/run-man-wash-the-dish/achievements/#ach-private-room">Move into a private apartment</a> achievement (10.9% global completion).</p>
+      <p>Between shifts you return to your living space to check bills, open the Shop booklet, and post drafts on <strong>Y</strong>. Upgrading your shelter under <strong>Shop &rarr; Home &amp; journey</strong> changes your physical room and unlocks the <a href="/run-man-wash-the-dish/achievements/#ach-private-room">Move into a private apartment</a> achievement ({st['pct_PRIVATE_ROOM']}% global completion).</p>
     </div>
     <div class="rm-table-wrap">
       <table class="rm-table">
@@ -1106,7 +1122,7 @@ def build_dishes_endings(data: dict, st: dict, page: dict) -> str:
   <section id="five-endings" class="rm-section">
     <h2>All {st['hidden_total']} Confirmed Hidden Endings</h2>
     <div class="rm-prose-col">
-      <p>The Steam achievement schema confirms exactly <strong>{st['hidden_total']} hidden endings</strong> in Run Man: Wash the Dish, driven by how you balance debt payments, living costs, and story choices (including the key post-debt choice between staying abroad or buying a ticket home). Because the game launched on {esc(data['release_date'])}, exact hidden-variable thresholds for the rarest branches are still being verified by the community — the table below separates confirmed official Steam facts from unverified trigger details.</p>
+      <p>The Steam achievement schema confirms exactly <strong>{st['hidden_total']} hidden endings</strong> in Run Man: Wash the Dish, driven by how you balance debt payments, living costs, and story choices (including the key post-debt choice between staying abroad or buying a ticket home). Because exact trigger formulas for the rarest routes are not yet published by the developer, the table below lists only confirmed Steam ending titles, API keys, and global rates.</p>
     </div>
     <div class="rm-table-wrap">
       <table class="rm-table">
@@ -1115,7 +1131,7 @@ def build_dishes_endings(data: dict, st: dict, page: dict) -> str:
             <th>Achievement &amp; Ending Name</th>
             <th>Steam API Key</th>
             <th>Global %</th>
-            <th>Confirmed Scope &amp; Route Notes</th>
+            <th>Confirmed Official Scope &amp; Boundary</th>
           </tr>
         </thead>
         <tbody>
@@ -1160,15 +1176,15 @@ def build_platforms_demo(data: dict, st: dict, page: dict) -> str:
         },
         {
             "q": "Does Run Man: Wash the Dish work on Steam Deck?",
-            "a": "Yes for Linux/SteamOS compatibility: the full game and free demo both ship native Linux builds on Steam, and the store page lists Mouse Only Option, Touch Only Option, Playable without Timed Input, and Save Anytime.",
+            "a": "Both the full game and free demo ship native Linux builds on Steam alongside Mouse Only Option, Touch Only Option, Playable without Timed Input, and Save Anytime. Steam does not display an official Steam Deck Verified badge yet.",
         },
         {
             "q": "What is the difference between the Free Demo and the Full Game?",
-            "a": "The free demo (AppID 5262830) covers {demo_dishes_cap} dish types, {demo_bills_cap} bills, endless mode, and omits the 4th cleaning tool and Chapter Two. The full game (AppID 5215890) features hand-drawn cartoon art, {full_cabinet_total} plate types, all {tool_total} cleaning tools, interactive shelter rooms, Chapter Two, and {hidden_total} hidden endings.",
+            "a": "The free demo (AppID 5262830) covers {demo_dishes_cap} dish types, {demo_bills_cap} bills, and endless mode, while the full game (AppID 5215890) expands to {full_cabinet_total} plate types, interactive shelter rooms, Chapter Two, all {hidden_total} hidden endings, and all {ach_total} Steam achievements ({full_only_total} full-game exclusives).",
         },
         {
             "q": "How do I fix Run Man: Wash the Dish failing to launch on Windows?",
-            "a": "If nothing happens when clicking Play on Steam, check whether 360 Security / antivirus software is blocking the executable (confirmed directly by developer SunDay on the Steam forum), whitelist the game folder, and verify game files in Steam.",
+            "a": "If nothing happens when clicking Play on Steam, check whether 360 Security / antivirus software is blocking the executable (flagged directly by developer SunDay on the Steam forum), whitelist the game folder, and verify game files in Steam.",
         },
     ]
 
@@ -1220,9 +1236,9 @@ def build_platforms_demo(data: dict, st: dict, page: dict) -> str:
         </tr>
         <tr>
           <td><strong>Linux / Steam Deck (SteamOS)</strong></td>
-          <td>Native Linux build</td>
+          <td>Native Linux build (Deck badge unlisted)</td>
           <td>Steam · {esc(data['steam_price_us_base'])} ({esc(data['steam_price_us_sale'])} sale)</td>
-          <td>Native Linux support; Touch Only Option &amp; Adjustable Difficulty fit handheld play</td>
+          <td>Native Linux support; Touch Only Option &amp; Adjustable Difficulty suit handheld controls</td>
         </tr>
         <tr>
           <td><strong>macOS (Mac)</strong></td>
@@ -1271,8 +1287,8 @@ def build_platforms_demo(data: dict, st: dict, page: dict) -> str:
           </tr>
           <tr>
             <td><strong>Cleaning Tools</strong></td>
-            <td>Omits the 4th tool (cannot pop 4-tool achievement)</td>
-            <td>All {st['tool_total']} tools: Sponge, Cloth, Brush, Scrubbing Ball</td>
+            <td>Demo copy mentions "four additional tools," but SunDay confirmed on Oct 4, 2026 that the 4-tool achievement is full-game only</td>
+            <td>All {st['tool_total']} tools: Sponge, Cloth, Brush, Scrubbing Ball ({st['pct_ALL_TOOL_TYPES']}% achievement)</td>
           </tr>
           <tr>
             <td><strong>Story &amp; Endings</strong></td>
@@ -1281,7 +1297,7 @@ def build_platforms_demo(data: dict, st: dict, page: dict) -> str:
           </tr>
           <tr>
             <td><strong>Achievements</strong></td>
-            <td>{st['demo_locked_total']} achievements locked out of demo</td>
+            <td>Excludes {st['full_only_total']} full-game-only milestones (2 early-demo bugs removed after Oct 4)</td>
             <td>All <strong>{st['ach_total']} Steam achievements</strong> unlockable</td>
           </tr>
           <tr>
@@ -1340,9 +1356,9 @@ def build_platforms_demo(data: dict, st: dict, page: dict) -> str:
         <p>Single-player, Steam Cloud, Family Sharing, Steam Stats, Adjustable Difficulty, Mouse Only Option, Touch Only Option, Playable without Timed Input, Save Anytime, Camera Comfort, and Custom Volume Controls.</p>
       </div>
     </div>
-    <h3>Official AI Generated Content Disclosure</h3>
+    <h3>Official Steam AI Generated Content Disclosure (Verbatim)</h3>
     <div class="rm-prose-col">
-      <p>{esc(data['ai_disclosure'])}</p>
+      <blockquote class="rm-callout" style="margin:10px 0;">"{esc(data['ai_disclosure_verbatim'])}"</blockquote>
     </div>
     <h3>All {st['lang_total']} Supported Languages</h3>
     <ul class="rm-lang-list">
@@ -1412,9 +1428,9 @@ def build_about(data: dict, st: dict, page: dict) -> str:
     <h2>How Facts and Numbers Are Verified</h2>
     <div class="rm-prose-col">
       <ul>
-        <li><strong>Official Steam metadata &amp; schemas:</strong> All {st['ach_total']} achievements, {st['hidden_total']} hidden ending titles, global unlock rates, {st['region_total']}-region prices, {st['lang_total']} languages, system specs, and AI disclosures come directly from Steam Store APIs, Steam News patch notes, and Steam Community achievement schemas.</li>
-        <li><strong>In-game UI inspection:</strong> Tool hotkeys (1–4), active skill ranks (such as Sponge Slingshot Rank 3/3), Water Link stats, Y social run buffs, and the {st['showcase_dish_total']}-dish showcase names are transcribed directly from official gameplay screenshots.</li>
-        <li><strong>Clear evidence boundaries:</strong> Where late-game hidden ending triggers or community performance tips are not yet published in official notes, we label that boundary plainly rather than guessing unverified formulas.</li>
+        <li><strong>Official Steam metadata &amp; schemas:</strong> All {st['ach_total']} achievements, {st['hidden_total']} hidden ending titles, global unlock rates, {st['region_total']}-region prices, {st['lang_total']} languages, system specs, and verbatim AI disclosures come directly from Steam Store APIs, Steam News patch notes, and Steam Community achievement schemas.</li>
+        <li><strong>In-game UI inspection:</strong> Tool hotkeys (1–4), active skill slots (Q–T, including Sponge Slingshot Rank 3/3), Water Link stats, Y social run buffs, and the {st['showcase_dish_total']}-dish showcase names are transcribed directly from official gameplay screenshots.</li>
+        <li><strong>Clear evidence boundaries:</strong> Where late-game hidden ending triggers or unnamed skill slots are not yet published in official notes, we label that boundary plainly rather than guessing unverified names or formulas.</li>
       </ul>
       <p>Need to report a patch change or new ending trigger? Visit the <a href="/run-man-wash-the-dish/contact/">Contact page</a> or review our <a href="/privacy/#run-man-wash-the-dish">section Privacy Notice</a>.</p>
     </div>
@@ -1570,11 +1586,13 @@ def build_all(data: dict) -> dict[str, str]:
 
 
 def run_self_test() -> None:
-    """In-memory mutation test proving dynamic counts propagate across pages, metadata, FAQs, footer, and JS."""
+    """In-memory mutation tests proving counts AND achievement percentages propagate from a single source of truth."""
     base_pages = build_all(DATA)
-    mutated = copy.deepcopy(DATA)
-    mutated["achievements"] = [a for a in mutated["achievements"] if a["slug"] != "first-dish"]
-    mut_pages = build_all(mutated)
+
+    # Mutation 1: Remove 1 achievement (28 -> 27)
+    mut_count = copy.deepcopy(DATA)
+    mut_count["achievements"] = [a for a in mut_count["achievements"] if a["slug"] != "first-dish"]
+    mc_pages = build_all(mut_count)
 
     checks = [
         ("achievements", "Showing 28 of 28 Steam achievements (5 hidden endings)", "Showing 27 of 27 Steam achievements (5 hidden endings)"),
@@ -1590,15 +1608,39 @@ def run_self_test() -> None:
     for slug, base_tok, mut_tok in checks:
         if base_tok not in base_pages[slug]:
             raise RuntimeError(f"Self-test failed: base token missing on '{slug}': {base_tok}")
-        if mut_tok not in mut_pages[slug]:
+        if mut_tok not in mc_pages[slug]:
             raise RuntimeError(f"Self-test failed: mutated token missing on '{slug}': {mut_tok}")
-    if "28 Steam achievements" in mut_pages["achievements"]:
+    if "28 Steam achievements" in mc_pages["achievements"]:
         raise RuntimeError("Self-test failed: stale 28 count leaked into mutated achievements page")
 
+    # Mutation 2: Mutate ALL_TOOL_TYPES.steam_pct (64.0 -> 62.0) — zero stale 64.0% anywhere
+    mut_tools = copy.deepcopy(DATA)
+    for a in mut_tools["achievements"]:
+        if a["api_name"] == "ALL_TOOL_TYPES":
+            a["steam_pct"] = 62.0
+    mt_pages = build_all(mut_tools)
+    for slug in ["achievements", "tools-skills-guide", "platforms-demo-faq"]:
+        if not re.search(r"(?<![0-9.])62\.0%", mt_pages[slug]):
+            raise RuntimeError(f"Self-test failed: 62.0% missing on '{slug}' after ALL_TOOL_TYPES mutation")
+        if re.search(r"(?<![0-9.])64\.0%", mt_pages[slug]):
+            raise RuntimeError(f"Self-test failed: stale 64.0% leaked on '{slug}' after ALL_TOOL_TYPES mutation")
+
+    # Mutation 3: Mutate HOME.steam_pct (5.4 -> 4.8) — zero stale standalone 5.4% anywhere
+    mut_home = copy.deepcopy(DATA)
+    for a in mut_home["achievements"]:
+        if a["api_name"] == "HOME":
+            a["steam_pct"] = 4.8
+    mh_pages = build_all(mut_home)
+    for slug in ["", "achievements", "dishes-endings-guide"]:
+        if not re.search(r"(?<![0-9.])4\.8%", mh_pages[slug]):
+            raise RuntimeError(f"Self-test failed: 4.8% missing on '{slug}' after HOME mutation")
+        if re.search(r"(?<![0-9.])5\.4%", mh_pages[slug]):
+            raise RuntimeError(f"Self-test failed: stale 5.4% leaked on '{slug}' after HOME mutation")
+
     filter_src = (ROOT / "assets/run-man-wash-the-dish/achievements-filter.js").read_text(encoding="utf-8")
-    if "(5 hidden endings)" in filter_src or "hiddenTotal" not in filter_src:
-        raise RuntimeError("Self-test failed: achievements-filter.js must compute hiddenTotal dynamically")
-    print("PASS build_run_man_wash_the_dish --self-test (9 HTML mutation assertions + JS dynamic count verified)")
+    if "(5 hidden endings)" in filter_src or "hiddenTotal" not in filter_src or "hasOptionValue" not in filter_src:
+        raise RuntimeError("Self-test failed: achievements-filter.js missing dynamic hiddenTotal or safe hasOptionValue check")
+    print("PASS build_run_man_wash_the_dish --self-test (count + ALL_TOOL_TYPES pct + HOME pct mutations + JS verified)")
 
 
 def main() -> None:
@@ -1618,7 +1660,8 @@ def main() -> None:
     update_sitemap(DATA)
     print(
         f"Built {len(outputs)} Run Man: Wash the Dish pages "
-        f"({st['ach_total']} achievements / {st['hidden_total']} hidden endings / {st['rare_total']} rare, "
+        f"({st['ach_total']} achievements / {st['hidden_total']} hidden endings / {st['rare_total']} rare / "
+        f"{st['full_only_total']} full-only / {st['early_demo_note_total']} early-demo notes, "
         f"{st['tool_total']} tools, {st['skill_total']} skills, {st['showcase_dish_total']}/{st['full_cabinet_total']} dishes, "
         f"{st['region_total']} regions, {st['lang_total']} languages) "
         "and synced More games + Privacy + sitemap."
