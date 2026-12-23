@@ -1,0 +1,779 @@
+{
+  "game": "Run Man: Wash the Dish",
+  "slug": "run-man-wash-the-dish",
+  "zh_name": "润物语：润碟",
+  "developer": "SunDay",
+  "publisher": "SunDay",
+  "steam_appid": 5215890,
+  "demo_appid": 5262830,
+  "steam_url": "https://store.steampowered.com/app/5215890/Run_Man_Wash_the_Dish/",
+  "demo_url": "https://store.steampowered.com/app/5262830/Run_Man_Wash_The_Dish_Demo/",
+  "patch_news_url": "https://steamcommunity.com/app/5215890/allnews/",
+  "release_date": "Dec 18, 2026",
+  "demo_release_date": "Oct 4, 2026",
+  "latest_patch_date": "Dec 22, 2026",
+  "latest_patch_title": "Your left hand joins in, and plate patterns come to life!",
+  "updated": "2026-12-24",
+  "contact_email": "contact@heartopia.life",
+  "steam_reviews_total": 18,
+  "steam_reviews_positive_pct": 94,
+  "full_cabinet_total": 42,
+  "demo_dishes_cap": 10,
+  "demo_bills_cap": 10,
+  "talent_nodes_shown": 27,
+  "intro_discount_pct": 25,
+  "intro_discount_ends": "Jan 1, 2027",
+  "steam_price_us_base": "$2.99",
+  "steam_price_us_sale": "$2.24",
+  "platforms_summary": "Windows (64-bit) & Linux / SteamOS (no native macOS)",
+  "ai_disclosure": "SunDay developed the game solo and discloses using generative AI tools to assist with parts of the artwork, promotional art, story text, and localization, plus synthesized voiceovers in some trailers. No generative AI runs during live gameplay.",
+  "official_links": [
+    {
+      "label": "Steam Store (Full Game)",
+      "url": "https://store.steampowered.com/app/5215890/Run_Man_Wash_the_Dish/"
+    },
+    {
+      "label": "Steam Store (Free Demo)",
+      "url": "https://store.steampowered.com/app/5262830/Run_Man_Wash_The_Dish_Demo/"
+    },
+    {
+      "label": "Steam News & Patch Notes",
+      "url": "https://steamcommunity.com/app/5215890/allnews/"
+    }
+  ],
+  "nav": [
+    {
+      "slug": "",
+      "label": "Overview",
+      "href": "/run-man-wash-the-dish/"
+    },
+    {
+      "slug": "achievements",
+      "label": "Achievements ({ach_total})",
+      "href": "/run-man-wash-the-dish/achievements/"
+    },
+    {
+      "slug": "tools-skills-guide",
+      "label": "Tools & Skills",
+      "href": "/run-man-wash-the-dish/tools-skills-guide/"
+    },
+    {
+      "slug": "dishes-endings-guide",
+      "label": "Dishes & Endings",
+      "href": "/run-man-wash-the-dish/dishes-endings-guide/"
+    },
+    {
+      "slug": "platforms-demo-faq",
+      "label": "Platforms & Demo",
+      "href": "/run-man-wash-the-dish/platforms-demo-faq/"
+    }
+  ],
+  "hub_cards": [
+    {
+      "slug": "achievements",
+      "href": "/run-man-wash-the-dish/achievements/",
+      "title": "All {ach_total} Achievements & {hidden_total} Hidden Endings",
+      "summary": "Searchable tracker with real Steam icons, global unlock rates ({rarest_pct}% rarest), and the {demo_locked_total} achievements locked out of the demo.",
+      "badge": "Interactive Database",
+      "icon": "/assets/run-man-wash-the-dish/icons/full-cabinet.webp",
+      "featured": true
+    },
+    {
+      "slug": "tools-skills-guide",
+      "href": "/run-man-wash-the-dish/tools-skills-guide/",
+      "title": "Tools, Active Skills & Day 1–5 Guide",
+      "summary": "All {tool_total} tools (1–4), {skill_total} skills (Q–T), Dec 22 left-hand auto-skills, Gold + Bomb combos, and daily Y post buffs.",
+      "badge": "Core Gameplay",
+      "icon": "/assets/run-man-wash-the-dish/icons/all-tool-types.webp",
+      "featured": false
+    },
+    {
+      "slug": "dishes-endings-guide",
+      "href": "/run-man-wash-the-dish/dishes-endings-guide/",
+      "title": "{full_cabinet_total} Dishes, Housing & {hidden_total} Endings",
+      "summary": "{showcase_dish_total} named showcase dishes, cupboard milestones (10 / 20 / {full_cabinet_total}), tent-to-apartment upgrades, and ending overview.",
+      "badge": "Collection & Story",
+      "icon": "/assets/run-man-wash-the-dish/icons/private-room.webp",
+      "featured": false
+    },
+    {
+      "slug": "platforms-demo-faq",
+      "href": "/run-man-wash-the-dish/platforms-demo-faq/",
+      "title": "Platforms, Demo vs Full & Fixes",
+      "summary": "Windows & Linux native vs no Mac, {region_total}-region Steam prices, {lang_total} languages, AI disclosure, and startup/lag fixes.",
+      "badge": "Buying & Tech",
+      "icon": "/assets/run-man-wash-the-dish/icons/first-rent.webp",
+      "featured": false
+    },
+    {
+      "slug": "achievements",
+      "href": "/run-man-wash-the-dish/achievements/?type=hidden#achievements-table",
+      "title": "Filter {hidden_total} Hidden Ending Achievements",
+      "summary": "Jump straight to Back Home (5.4%), Behind Bars (3.2%), Street Lecturer (1.4%), One Stop From Home (0.3%), and What I Didn't Send (0.3%).",
+      "badge": "Quick Filter",
+      "icon": "/assets/run-man-wash-the-dish/icons/home.webp",
+      "featured": false
+    },
+    {
+      "slug": "tools-skills-guide",
+      "href": "/run-man-wash-the-dish/tools-skills-guide/#dec22-patch-combos",
+      "title": "Dec 22 Patch: Left Hand & Plate Combos",
+      "summary": "How right-click plate spinning, Bubble Burst evolution, double water-drop ripples, and Gold-then-Bomb payouts work.",
+      "badge": "Latest Patch",
+      "icon": "/assets/run-man-wash-the-dish/icons/first-skill.webp",
+      "featured": false
+    }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "title": "Run Man: Wash the Dish Guide, {ach_total} Achievements & Tips",
+      "h1": "Run Man: Wash the Dish Guide & Wiki",
+      "description": "Complete Run Man: Wash the Dish guide: searchable {ach_total} achievements, {hidden_total} hidden endings, {tool_total} tools, {skill_total} skills, Dec 22 combos, and Demo vs Full.",
+      "format": "hub",
+      "updated": "2026-12-24",
+      "footer": false,
+      "plain": false,
+      "og_image": "/assets/run-man-wash-the-dish/promo/hero-diner.webp",
+      "related": [
+        "achievements",
+        "tools-skills-guide",
+        "dishes-endings-guide",
+        "platforms-demo-faq"
+      ]
+    },
+    {
+      "slug": "achievements",
+      "title": "Run Man: Wash the Dish {ach_total} Achievements & {hidden_total} Endings",
+      "h1": "Run Man: Wash the Dish Achievements & Hidden Endings ({ach_total})",
+      "description": "Filter all {ach_total} Steam achievements in Run Man: Wash the Dish with real icons, {hidden_total} hidden endings, global unlock rates, and {demo_locked_total} demo-locked warnings.",
+      "format": "database",
+      "updated": "2026-12-24",
+      "footer": true,
+      "plain": false,
+      "og_image": "/assets/run-man-wash-the-dish/frames/sink-rush-hud.webp",
+      "related": [
+        "tools-skills-guide",
+        "dishes-endings-guide",
+        "platforms-demo-faq",
+        ""
+      ]
+    },
+    {
+      "slug": "tools-skills-guide",
+      "title": "Run Man: Wash the Dish Tools, Skills & Beginner Guide",
+      "h1": "Tools, Active Skills & Beginner Survival Guide",
+      "description": "Master all {tool_total} cleaning tools (1–4), {skill_total} skills (Q–T), Dec 22 left-hand auto-skills, Gold + Bomb combos, daily Y post buffs, and Day 1–5 survival.",
+      "format": "beginner",
+      "updated": "2026-12-24",
+      "footer": true,
+      "plain": false,
+      "og_image": "/assets/run-man-wash-the-dish/frames/shop-skills-tools.webp",
+      "related": [
+        "achievements",
+        "dishes-endings-guide",
+        "platforms-demo-faq",
+        ""
+      ]
+    },
+    {
+      "slug": "dishes-endings-guide",
+      "title": "Run Man: Wash the Dish {full_cabinet_total} Dishes, Housing & Endings",
+      "h1": "All {full_cabinet_total} Dishes, Housing Upgrades & {hidden_total} Endings",
+      "description": "Inspect {showcase_dish_total} named dishes, {full_cabinet_total}-plate cabinet milestones, tent-to-apartment upgrades, and all {hidden_total} Steam hidden endings in Run Man: Wash the Dish.",
+      "format": "entry",
+      "updated": "2026-12-24",
+      "footer": true,
+      "plain": false,
+      "og_image": "/assets/run-man-wash-the-dish/frames/demo-dishes-cabinet.webp",
+      "related": [
+        "achievements",
+        "tools-skills-guide",
+        "platforms-demo-faq",
+        ""
+      ]
+    },
+    {
+      "slug": "platforms-demo-faq",
+      "title": "Run Man: Wash the Dish Platforms, Demo vs Full & Price",
+      "h1": "Platforms, Steam Deck, Demo vs Full & Crash Fixes",
+      "description": "Check Run Man: Wash the Dish Windows and Linux native support, no-Mac status, {region_total}-region Steam prices, Demo vs Full differences, and startup fixes.",
+      "format": "platform",
+      "updated": "2026-12-24",
+      "footer": true,
+      "plain": false,
+      "og_image": "/assets/run-man-wash-the-dish/frames/private-apartment-day38.webp",
+      "related": [
+        "tools-skills-guide",
+        "achievements",
+        "dishes-endings-guide",
+        ""
+      ]
+    },
+    {
+      "slug": "about",
+      "title": "About the Run Man: Wash the Dish Section",
+      "h1": "About This Run Man: Wash the Dish Guide Section",
+      "description": "Editorial scope, Steam data verification standards, and non-affiliation notice for the Run Man: Wash the Dish section on Heartopia.Life.",
+      "format": "other",
+      "updated": "2026-12-24",
+      "footer": false,
+      "plain": true,
+      "og_image": "/assets/run-man-wash-the-dish/promo/hero-diner.webp",
+      "related": []
+    },
+    {
+      "slug": "contact",
+      "title": "Contact the Run Man: Wash the Dish Editorial Team",
+      "h1": "Contact & Corrections for Run Man: Wash the Dish",
+      "description": "Report patch changes, achievement discoveries, ending triggers, or broken links in the Run Man: Wash the Dish guide section on Heartopia.Life.",
+      "format": "other",
+      "updated": "2026-12-24",
+      "footer": false,
+      "plain": true,
+      "og_image": "/assets/run-man-wash-the-dish/promo/hero-diner.webp",
+      "related": []
+    }
+  ],
+  "latest_updates": [
+    {
+      "date": "2026-12-24",
+      "slug": "achievements",
+      "note": "Indexed all {ach_total} Steam achievements, {hidden_total} hidden endings, real icons, and the {demo_locked_total} demo-locked achievements."
+    },
+    {
+      "date": "2026-12-24",
+      "slug": "tools-skills-guide",
+      "note": "Added Dec 22 patch mechanics: left-hand auto-skills, right-click plate spinning, Bubble Burst evolution, and Gold + Bomb plate combos."
+    },
+    {
+      "date": "2026-12-24",
+      "slug": "platforms-demo-faq",
+      "note": "Verified {region_total}-region intro sale prices (ends {intro_discount_ends}), Windows/Linux vs no-Mac status, and 360 antivirus launch fix."
+    }
+  ],
+  "achievements": [
+    {
+      "api_name": "FIRST_DISH",
+      "slug": "first-dish",
+      "name": "Wash your first plate",
+      "desc": "Change begins with the task at hand.",
+      "category": "dishwashing",
+      "hidden": false,
+      "steam_pct": 96.0,
+      "max_progress": 1,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/first-dish.webp",
+      "how_to": "Complete your very first plate in Shift 1 by scrubbing every speck of grease off with the starter Sponge."
+    },
+    {
+      "api_name": "SHIFT_10",
+      "slug": "shift-10",
+      "name": "Wash 10 plates in one shift",
+      "desc": "Two hands, ten plates.",
+      "category": "dishwashing",
+      "hidden": false,
+      "steam_pct": 94.1,
+      "max_progress": 10,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/shift-10.webp",
+      "how_to": "Clear 10 plates before the shift timer ends; unlocks naturally once you pick up your first Sponge reach or power upgrade."
+    },
+    {
+      "api_name": "FIRST_UPGRADE",
+      "slug": "first-upgrade",
+      "name": "Purchase your first upgrade",
+      "desc": "Investing in yourself is investing in tomorrow.",
+      "category": "progression",
+      "hidden": false,
+      "steam_pct": 93.4,
+      "max_progress": 1,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/first-upgrade.webp",
+      "how_to": "Buy any tool upgrade or talent node between shifts using earned cents (c)."
+    },
+    {
+      "api_name": "FIRST_DONUT",
+      "slug": "first-donut",
+      "name": "Receive your first donut",
+      "desc": "Effort deserves reward; life deserves sweetness.",
+      "category": "progression",
+      "hidden": false,
+      "steam_pct": 92.3,
+      "max_progress": 1,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/first-donut.webp",
+      "how_to": "Progress through early shifts and story/social beats to receive your first donut milestone reward."
+    },
+    {
+      "api_name": "DISHES_25",
+      "slug": "dishes-25",
+      "name": "Wash 25 plates in total",
+      "desc": "Quiet persistence can shine.",
+      "category": "dishwashing",
+      "hidden": false,
+      "steam_pct": 92.3,
+      "max_progress": 25,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/dishes-25.webp",
+      "how_to": "Cumulative across shifts; finishes during the opening few days."
+    },
+    {
+      "api_name": "FIRST_RENT",
+      "slug": "first-rent",
+      "name": "Pay your first bill",
+      "desc": "Responsibility carried today lightens tomorrow.",
+      "category": "progression",
+      "hidden": false,
+      "steam_pct": 86.9,
+      "max_progress": 1,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/first-rent.webp",
+      "how_to": "Keep enough cents on hand before the bill due day (shown on the top-left Debt slip) and settle your first installment."
+    },
+    {
+      "api_name": "FIRST_SKILL",
+      "slug": "first-skill",
+      "name": "Get your first passive skill",
+      "desc": "True skill needs no fanfare.",
+      "category": "progression",
+      "hidden": false,
+      "steam_pct": 86.9,
+      "max_progress": 1,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/first-skill.webp",
+      "how_to": "Unlock your first passive node on the radial Talents board (such as Cleaning Power or Water Link)."
+    },
+    {
+      "api_name": "SHIFT_30",
+      "slug": "shift-30",
+      "name": "Wash 30 plates in one shift",
+      "desc": "Focus gives time its value.",
+      "category": "dishwashing",
+      "hidden": false,
+      "steam_pct": 84.0,
+      "max_progress": 30,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/shift-30.webp",
+      "how_to": "Combine shift-duration talents, daily Y post buffs (+10% shift length or -2.5% countdown speed), and multi-plate skills."
+    },
+    {
+      "api_name": "DISHES_100",
+      "slug": "dishes-100",
+      "name": "Wash 100 plates in total",
+      "desc": "Small efforts add up.",
+      "category": "dishwashing",
+      "hidden": false,
+      "steam_pct": 81.8,
+      "max_progress": 100,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/dishes-100.webp",
+      "how_to": "Cumulative across shifts; unlocks naturally on the path to paying early bills."
+    },
+    {
+      "api_name": "SHIFT_50",
+      "slug": "shift-50",
+      "name": "Wash 50 plates in one shift",
+      "desc": "Practice turns effort into ease.",
+      "category": "dishwashing",
+      "hidden": false,
+      "steam_pct": 71.6,
+      "max_progress": 50,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/shift-50.webp",
+      "how_to": "Hire both helpers, expand sink capacity, and let Dec 22 left-hand auto-skills plus Bomb/Water-Drop plate chains clear batches simultaneously."
+    },
+    {
+      "api_name": "FIRST_REPLY",
+      "slug": "first-reply",
+      "name": "Reply to a direct message for the first time",
+      "desc": "This time I didn't leave it on read.",
+      "category": "progression",
+      "hidden": false,
+      "steam_pct": 71.2,
+      "max_progress": 1,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/first-reply.webp",
+      "how_to": "Open the in-game tablet/social feed between shifts and respond to your first direct message."
+    },
+    {
+      "api_name": "DISHES_250",
+      "slug": "dishes-250",
+      "name": "Wash 250 plates in total",
+      "desc": "Understanding grows through care.",
+      "category": "dishwashing",
+      "hidden": false,
+      "steam_pct": 70.5,
+      "max_progress": 250,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/dishes-250.webp",
+      "how_to": "Cumulative total across shifts; speeds up sharply once Bubble Burst and Water Link are active."
+    },
+    {
+      "api_name": "ALL_TOOL_TYPES",
+      "slug": "all-tool-types",
+      "name": "Own 4 types of cleaning tools",
+      "desc": "Different strengths serve a shared purpose.",
+      "category": "collection",
+      "hidden": false,
+      "steam_pct": 64.0,
+      "max_progress": 4,
+      "demo_locked": true,
+      "icon": "/assets/run-man-wash-the-dish/icons/all-tool-types.webp",
+      "how_to": "Full game only (confirmed by SunDay: the demo omits the 4th tool). Unlock and buy all four Cleaning tools in the Shop: Sponge (1), Cloth (2), Brush (3), and Scrubbing Ball (4)."
+    },
+    {
+      "api_name": "DISHES_500",
+      "slug": "dishes-500",
+      "name": "Wash 500 plates in total",
+      "desc": "Greatness hides in ordinary repetition.",
+      "category": "dishwashing",
+      "hidden": false,
+      "steam_pct": 54.9,
+      "max_progress": 500,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/dishes-500.webp",
+      "how_to": "Cumulative total across runs; reached comfortably during a mid-to-late story run."
+    },
+    {
+      "api_name": "DISH_TYPES_10",
+      "slug": "dish-types-10",
+      "name": "Unlock 10 dish types",
+      "desc": "Broader experience brings deeper understanding.",
+      "category": "collection",
+      "hidden": false,
+      "steam_pct": 53.4,
+      "max_progress": 10,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/dish-types-10.webp",
+      "how_to": "Scrub clean and register 10 unique dish patterns in your Dishes cabinet (matches the demo's 10-dish cap)."
+    },
+    {
+      "api_name": "MASTERY_3",
+      "slug": "mastery-3",
+      "name": "Reach mastery level 3 with any dish type",
+      "desc": "Skill is the mark of patience.",
+      "category": "collection",
+      "hidden": false,
+      "steam_pct": 46.5,
+      "max_progress": 3,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/mastery-3.webp",
+      "how_to": "Keep washing recurring early plates (such as basic porcelain) until any single dish reaches Mastery Level 3."
+    },
+    {
+      "api_name": "BOTH_HELPERS",
+      "slug": "both-helpers",
+      "name": "Hire both the delivery and pickup helpers",
+      "desc": "One brings them in, one takes them away.",
+      "category": "progression",
+      "hidden": false,
+      "steam_pct": 45.4,
+      "max_progress": 1,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/both-helpers.webp",
+      "how_to": "Unlock the helper nodes on the Talents tree, then purchase both Helpers in the Shop's bottom-left section."
+    },
+    {
+      "api_name": "DISHES_1000",
+      "slug": "dishes-1000",
+      "name": "Wash 1000 plates in total",
+      "desc": "Remember the first plate?",
+      "category": "dishwashing",
+      "hidden": false,
+      "steam_pct": 40.0,
+      "max_progress": 1000,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/dishes-1000.webp",
+      "how_to": "Cumulative across shifts and chapters; late-game 50+ plate shifts close this out quickly."
+    },
+    {
+      "api_name": "SECOND_RUN",
+      "slug": "second-run",
+      "name": "Reach chapter two",
+      "desc": "Every journey prepares the next.",
+      "category": "progression",
+      "hidden": false,
+      "steam_pct": 37.8,
+      "max_progress": 1,
+      "demo_locked": true,
+      "icon": "/assets/run-man-wash-the-dish/icons/second-run.webp",
+      "how_to": "Full game only (previously displayed as 'Reach the second story run'; confirmed by SunDay as full-game exclusive). Clear Chapter One's bill progression to advance into Chapter Two."
+    },
+    {
+      "api_name": "ALL_DISHES",
+      "slug": "all-dishes",
+      "name": "Unlock 20 dish types",
+      "desc": "There's still room in the cupboard.",
+      "category": "collection",
+      "hidden": false,
+      "steam_pct": 29.4,
+      "max_progress": 20,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/all-dishes.webp",
+      "how_to": "Unlock 20 distinct plate designs in the full game (halfway toward the 42-plate Full Cabinet milestone)."
+    },
+    {
+      "api_name": "PRIVATE_ROOM",
+      "slug": "private-room",
+      "name": "Move into a private apartment",
+      "desc": "A key of my own at last.",
+      "category": "progression",
+      "hidden": false,
+      "steam_pct": 10.9,
+      "max_progress": 1,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/private-room.webp",
+      "how_to": "Save wages past the tent and used-car stage, then buy the apartment tier under Shop -> Home & journey."
+    },
+    {
+      "api_name": "FIRST_OVERTIME",
+      "slug": "first-overtime",
+      "name": "Work overtime for the first time",
+      "desc": "The bell rang. The water was still warm.",
+      "category": "progression",
+      "hidden": false,
+      "steam_pct": 9.0,
+      "max_progress": 1,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/first-overtime.webp",
+      "how_to": "Trigger and complete an overtime shift once late-game rush prompts or overtime options become available."
+    },
+    {
+      "api_name": "FULL_CABINET",
+      "slug": "full-cabinet",
+      "name": "Unlock all 42 plate types",
+      "desc": "Every shelf is full.",
+      "category": "collection",
+      "hidden": false,
+      "steam_pct": 9.0,
+      "max_progress": 42,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/full-cabinet.webp",
+      "how_to": "Full game milestone: keep progressing shifts, dish tiers, and late-run/endless rotations until all 42 cabinet slots are filled."
+    },
+    {
+      "api_name": "HOME",
+      "slug": "home",
+      "name": "A date for the return",
+      "desc": "Reach the \"Back Home\" ending.",
+      "category": "ending",
+      "hidden": true,
+      "steam_pct": 5.4,
+      "max_progress": 1,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/home.webp",
+      "how_to": "Hidden ending (full game). Tied to clearing debt and choosing the return-home narrative path (official store overview highlights choosing whether to buy a ticket home after clearing debt)."
+    },
+    {
+      "api_name": "PRISON",
+      "slug": "prison",
+      "name": "Behind Bars",
+      "desc": "Reach the \"Behind Bars\" ending.",
+      "category": "ending",
+      "hidden": true,
+      "steam_pct": 3.2,
+      "max_progress": 1,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/prison.webp",
+      "how_to": "Hidden ending (full game). Official Steam achievement name and API key (PRISON) confirm a custodial/arrest branch; exact step-by-step trigger flags are still being documented by the community."
+    },
+    {
+      "api_name": "CLEAR_STAY",
+      "slug": "clear-stay",
+      "name": "Tomorrow on credit",
+      "desc": "Reach the \"Street Lecturer\" ending.",
+      "category": "ending",
+      "hidden": true,
+      "steam_pct": 1.4,
+      "max_progress": 1,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/clear-stay.webp",
+      "how_to": "Hidden ending (full game). Official API key (CLEAR_STAY) and title ('Tomorrow on credit' / 'Street Lecturer') align with staying overseas after clearing obligations; exact dialogue/social-choice flags remain community-tracked."
+    },
+    {
+      "api_name": "STARVED",
+      "slug": "starved",
+      "name": "What I Didn't Send",
+      "desc": "Reach the \"What I Didn't Send\" ending.",
+      "category": "ending",
+      "hidden": true,
+      "steam_pct": 0.3,
+      "max_progress": 1,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/starved.webp",
+      "how_to": "Hidden ending (full game, tied rarest at 0.3%). Official API key (STARVED) indicates a survival/deprivation branch; exact failure/choice conditions are not yet officially published."
+    },
+    {
+      "api_name": "NIGHT_PLATFORM",
+      "slug": "night-platform",
+      "name": "One Stop From Home",
+      "desc": "Reach the \"One Stop From Home\" ending.",
+      "category": "ending",
+      "hidden": true,
+      "steam_pct": 0.3,
+      "max_progress": 1,
+      "demo_locked": false,
+      "icon": "/assets/run-man-wash-the-dish/icons/night-platform.webp",
+      "how_to": "Hidden ending (full game, tied rarest at 0.3%). Official API key (NIGHT_PLATFORM) indicates a late-night transit/departure branch; exact trigger thresholds are still being mapped."
+    }
+  ],
+  "cleaning_tools": [
+    {
+      "key": "1",
+      "name": "Sponge",
+      "availability": "Starter (Demo + Full)",
+      "best_for": "General grease, wide circular passes, and early combo building",
+      "notes": "Default tool from Shift 1; scales heavily via Cleaning reach, Cleaning power, and Sponge Slingshot."
+    },
+    {
+      "key": "2",
+      "name": "Cloth",
+      "availability": "Shop unlock (Demo + Full)",
+      "best_for": "Sweeping loose grains of rice and light surface particles",
+      "notes": "Official store guide recommends starting messy plates by sweeping loose rice before switching to heavier scrubbers."
+    },
+    {
+      "key": "3",
+      "name": "Brush",
+      "availability": "Shop unlock (Demo + Full)",
+      "best_for": "Stubborn stuck-on food and tougher liquid/solid stains",
+      "notes": "Rotary/brush variants scale both Solids and Liquids cleaning power on the right-hand stats panel."
+    },
+    {
+      "key": "4",
+      "name": "Scrubbing Ball",
+      "availability": "Full game Shop unlock (4th tool)",
+      "best_for": "Heavy caked-on spots and late-shift high-durability dishes",
+      "notes": "Required alongside the first three tools to pop Own 4 types of cleaning tools (64.0% unlock rate)."
+    }
+  ],
+  "active_skills": [
+    {
+      "key": "Q",
+      "name": "Bubble Burst",
+      "verified_detail": "Confirmed in the Dec 22, 2026 patch notes: offers an evolution choice between hitting the entire sink at once or setting off three extra blasts in smaller areas.",
+      "use_case": "Primary sink-wide clearing skill during crowded dinner rushes."
+    },
+    {
+      "key": "W",
+      "name": "Sponge Squeeze / Soap Drip",
+      "verified_detail": "Visible in the Shop Active skills row slot W (upgradeable into late-game M-cent tiers).",
+      "use_case": "Douses plates in suds/liquid to accelerate softening and multi-dish scrubbing."
+    },
+    {
+      "key": "E",
+      "name": "Sponge Slingshot",
+      "verified_detail": "Verified in Shop screenshot (Current rank 3 / 3 maxed): hold Right Mouse Button, pull back away from the target, and release to bounce across up to 5 different dishes with a 0.8-second cooldown.",
+      "use_case": "Fast multi-plate bouncing across expanded sinks without excessive wrist movement."
+    },
+    {
+      "key": "R",
+      "name": "Plate Spinning",
+      "verified_detail": "Confirmed in the Dec 22, 2026 patch notes: once spinning is unlocked, hold Right Mouse Button to spin a plate rapidly while scrubbing.",
+      "use_case": "Clears ringed or stubborn grime around the whole rim quickly."
+    },
+    {
+      "key": "T",
+      "name": "Glove / Rapid Scrub Skill",
+      "verified_detail": "Fifth Active skill slot on the Shop bar (initial unlock shown at 10c in the official Shop screen).",
+      "use_case": "Pairs with left-hand auto-triggers from the Dec 22 patch for burst cleaning."
+    }
+  ],
+  "showcase_dishes": [
+    {"id": 1, "name": "White Porcelain Plate", "style": "Classic everyday porcelain"},
+    {"id": 2, "name": "Plain Celadon", "style": "Pale jade-green glaze"},
+    {"id": 3, "name": "Red Flowers on Black", "style": "Dark center with crimson floral rim"},
+    {"id": 4, "name": "Orange Persimmon", "style": "Warm orange glaze with persimmon trim"},
+    {"id": 5, "name": "Brown Fish", "style": "Deep stoneware brown with swimming fish motifs"},
+    {"id": 6, "name": "Black Ginkgo", "style": "Charcoal glaze with gold ginkgo leaves"},
+    {"id": 7, "name": "Bamboo Grove Steamer", "style": "Woven bamboo dim sum steamer lid"},
+    {"id": 8, "name": "Purple Magnolia", "style": "Plum glaze with white magnolia blossoms"},
+    {"id": 9, "name": "Pink Peonies", "style": "White plate with pink peony border"},
+    {"id": 10, "name": "Gray Bamboo", "style": "Muted gray porcelain with ink bamboo sprays"},
+    {"id": 11, "name": "Black-and-White Fret", "style": "Traditional geometric key-fret rim"},
+    {"id": 12, "name": "Three-Color Glaze", "style": "Green, amber, and terracotta tricolor border"},
+    {"id": 13, "name": "Yellow Blossoms", "style": "Bright imperial yellow with flowering branch"},
+    {"id": 14, "name": "Lotus Blossom Tureen", "style": "Handled celadon soup tureen with lotus center"},
+    {"id": 15, "name": "Coin Plate", "style": "Gold coin-rimmed prosperity dish"},
+    {"id": 16, "name": "Floral Garland", "style": "Scalloped rim with multicolor blossom wreath"},
+    {"id": 17, "name": "Twin Dragons and Pearl", "style": "Blue-and-white classic twin dragon motif"},
+    {"id": 18, "name": "Phoenix and Peonies", "style": "Red-and-gold festive phoenix rim"},
+    {"id": 19, "name": "Rooster", "style": "Traditional painted rooster dishware"},
+    {"id": 20, "name": "Moon Rabbit Teacup", "style": "Indigo teacup featuring a white moon rabbit"}
+  ],
+  "housing_stages": [
+    {
+      "stage": "1. Tent (Starting Shelter)",
+      "unlock": "Default at Shift 1",
+      "details": "Start here with your cracked phone, 90c debt slip pinned to the canvas, cleaning kit, and Y social draft tablet."
+    },
+    {
+      "stage": "2. Used Car",
+      "unlock": "Shop -> Home & journey (Tier 1)",
+      "details": "First milestone upgrade letting you pack up the tent while continuing to pay down debt installments."
+    },
+    {
+      "stage": "3. Private Apartment",
+      "unlock": "Shop -> Home & journey (Tier 2)",
+      "details": "Unlocks the Move into a private apartment achievement (10.9% global rate) and upgrades your between-shift room with a full kitchen sink, desk, and bed."
+    },
+    {
+      "stage": "4. Own House",
+      "unlock": "Shop -> Home & journey (Tier 3, shown at 100Mc in official Shop screen)",
+      "details": "Endgame long-term home milestone for maxed-out late shifts and high-multiplier runs."
+    }
+  ],
+  "regional_prices": [
+    {"region": "United States (USD)", "base": "$2.99", "sale": "$2.24", "discount": "-25%"},
+    {"region": "United Kingdom (GBP)", "base": "£2.39", "sale": "£1.79", "discount": "-25%"},
+    {"region": "European Union (EUR)", "base": "2,89€", "sale": "2,16€", "discount": "-25%"},
+    {"region": "Japan (JPY)", "base": "¥420", "sale": "¥315", "discount": "-25%"},
+    {"region": "China (CNY)", "base": "¥13.00", "sale": "¥9.75", "discount": "-25%"}
+  ],
+  "supported_languages": [
+    "English", "Simplified Chinese", "Traditional Chinese", "French", "Italian", "German",
+    "Spanish - Spain", "Spanish - Latin America", "Japanese", "Korean", "Russian", "Ukrainian",
+    "Portuguese - Brazil", "Portuguese - Portugal", "Polish", "Turkish", "Thai", "Vietnamese",
+    "Indonesian", "Malay", "Arabic", "Dutch", "Swedish", "Danish", "Norwegian", "Finnish",
+    "Czech", "Hungarian", "Romanian", "Bulgarian", "Greek"
+  ],
+  "hub_faqs": [
+    {
+      "q": "How many achievements and endings are in Run Man: Wash the Dish?",
+      "a": "Run Man: Wash the Dish has {ach_total} Steam achievements in total, including {hidden_total} hidden ending achievements: Back Home (5.4%), Behind Bars (3.2%), Street Lecturer (1.4%), One Stop From Home (0.3%), and What I Didn't Send (0.3%).",
+      "link_href": "/run-man-wash-the-dish/achievements/",
+      "link_label": "Open the searchable {ach_total}-achievement tracker"
+    },
+    {
+      "q": "What changed in the December 22, 2026 patch?",
+      "a": "The Dec 22 update lets your left hand trigger skills automatically while scrubbing, adds right-click plate spinning once unlocked, introduces skill evolutions such as Bubble Burst (full sink vs three smaller blasts), and adds plate pattern effects for double water drops plus Gold-then-Bomb plate combos.",
+      "link_href": "/run-man-wash-the-dish/tools-skills-guide/#dec22-patch-combos",
+      "link_label": "Read the full Dec 22 combo breakdown"
+    },
+    {
+      "q": "Why won't Own 4 types of cleaning tools or Reach chapter two unlock in the demo?",
+      "a": "Developer SunDay confirmed on Steam Discussions that both achievements belong to the full game only because the free demo omits the fourth cleaning tool and stops before Chapter Two.",
+      "link_href": "/run-man-wash-the-dish/platforms-demo-faq/#demo-vs-full",
+      "link_label": "Compare Demo vs Full Game differences"
+    },
+    {
+      "q": "Does Run Man: Wash the Dish work on Steam Deck, Linux, or Mac?",
+      "a": "Steam lists native Windows (64-bit) and native Linux support, making it well-suited for Steam Deck / SteamOS with mouse-only and touch-only accessibility modes. Native macOS is not supported (Steam platforms.mac is false).",
+      "link_href": "/run-man-wash-the-dish/platforms-demo-faq/",
+      "link_label": "See full platform & hardware specs"
+    },
+    {
+      "q": "How many dish types are in the full game vs the demo?",
+      "a": "The free demo caps progression at {demo_dishes_cap} dish types and {demo_bills_cap} bills plus endless mode, while the full game expands the collection cabinet to {full_cabinet_total} plate types tracked by the Unlock all {full_cabinet_total} plate types achievement.",
+      "link_href": "/run-man-wash-the-dish/dishes-endings-guide/",
+      "link_label": "Browse the dish showcase & cabinet guide"
+    },
+    {
+      "q": "How much does Run Man: Wash the Dish cost on Steam?",
+      "a": "The base price is {steam_price_us_base} USD (£2.39 / 2,89€ / ¥420 / ¥13.00), discounted {intro_discount_pct}% to {steam_price_us_sale} USD during the launch sale ending {intro_discount_ends}.",
+      "link_href": "/run-man-wash-the-dish/platforms-demo-faq/#regional-pricing",
+      "link_label": "Check all {region_total} regional Steam prices"
+    }
+  ]
+}
