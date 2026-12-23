@@ -1,0 +1,845 @@
+{
+  "game": "Cozy Game Restoration",
+  "section_slug": "cozy-game-restoration",
+  "subtitle": "Restoration, Shelf & Dex Guides",
+  "developer": "Parasol Corp",
+  "release_date": "November 4, 2026",
+  "release_short": "Nov 4, 2026",
+  "steam_appid": 3581230,
+  "soundtrack_appid": 5338940,
+  "updated": "2026-12-23",
+  "patch_version": "Patch 1.07",
+  "patch_short": "Patch 1.07 (Dec 23, 2026)",
+  "steam_reviews_total": 671,
+  "steam_reviews_positive_pct": 79,
+  "steam_reviews_recent": 280,
+  "steam_reviews_recent_pct": 85,
+  "catalog_titles": 108,
+  "catalog_variants": 216,
+  "quest_count_label": "300+",
+  "contact_email": "contact@heartopia.life",
+  "official_links": [
+    {
+      "label": "Cozy Game Restoration on Steam",
+      "url": "https://store.steampowered.com/app/3581230/Cozy_Game_Restoration/"
+    },
+    {
+      "label": "Official Website",
+      "url": "https://cozygamerestoration.com/"
+    },
+    {
+      "label": "Official Discord",
+      "url": "https://discord.com/invite/rupSUd7eYA"
+    }
+  ],
+  "nav": [
+    {
+      "slug": "",
+      "label": "Overview",
+      "href": "/cozy-game-restoration/"
+    },
+    {
+      "slug": "tools-cleaning",
+      "label": "Tools & Disassembly",
+      "href": "/cozy-game-restoration/tools-cleaning/"
+    },
+    {
+      "slug": "shelves-rarity-money",
+      "label": "Shelves & Rarity",
+      "href": "/cozy-game-restoration/shelves-rarity-money/"
+    },
+    {
+      "slug": "achievements",
+      "label": "Achievements",
+      "href": "/cozy-game-restoration/achievements/"
+    },
+    {
+      "slug": "consoles-collection",
+      "label": "Consoles & Dex",
+      "href": "/cozy-game-restoration/consoles-collection/"
+    },
+    {
+      "slug": "platforms-faq",
+      "label": "Platforms & FAQ",
+      "href": "/cozy-game-restoration/platforms-faq/"
+    }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "title": "Cozy Game Restoration Guide: Tools, Shelves & 100% Wiki",
+      "description": "Cozy Game Restoration wiki for Patch 1.07: all 9 cleaning tools, scratch & disassembly fixes, shelf rarity boosts, 20 achievements, and Steam Deck info.",
+      "h1": "Cozy Game Restoration Guide & Wiki",
+      "format": "hub",
+      "updated": "2026-12-23",
+      "og_image": "/assets/cozy-game-restoration/promo/hero-workbench.webp",
+      "footer": true,
+      "plain": false,
+      "related": [
+        "tools-cleaning",
+        "shelves-rarity-money",
+        "achievements",
+        "consoles-collection",
+        "platforms-faq"
+      ]
+    },
+    {
+      "slug": "tools-cleaning",
+      "title": "Cozy Game Restoration Tools, Scratches & Disassembly Guide",
+      "description": "Cozy Game Restoration tools guide: fix scratches with polish, use the screwdriver (hotkey 9), unlock Tools Store upgrades, and handle Patch 1.07.",
+      "h1": "Cozy Game Restoration Tools, Scratches & Disassembly Guide",
+      "format": "entry",
+      "updated": "2026-12-23",
+      "og_image": "/assets/cozy-game-restoration/frames/tools-store-deep-clean.webp",
+      "footer": true,
+      "plain": false,
+      "related": [
+        "shelves-rarity-money",
+        "consoles-collection",
+        "achievements",
+        "platforms-faq"
+      ]
+    },
+    {
+      "slug": "shelves-rarity-money",
+      "title": "Cozy Game Restoration Rarity, Shelves, Money & Room Guide",
+      "description": "How to get rare and legendary games in Cozy Game Restoration: 5 rarity tiers, 11 shelf stats, money tips, wallpaper icon, and how to end the day.",
+      "h1": "Cozy Game Restoration Rarity, Shelves, Money & Room Guide",
+      "format": "location",
+      "updated": "2026-12-23",
+      "og_image": "/assets/cozy-game-restoration/frames/shelf-bonuses-rarity-room.webp",
+      "footer": true,
+      "plain": false,
+      "related": [
+        "tools-cleaning",
+        "achievements",
+        "consoles-collection",
+        "platforms-faq"
+      ]
+    },
+    {
+      "slug": "achievements",
+      "title": "Cozy Game Restoration Achievements Guide (All 20 & 100%)",
+      "description": "Filterable guide to all 20 Cozy Game Restoration achievements with live unlock rates, Bio Degradable peanuts tips, Om nom bin tricks, and Ultra S-ranks.",
+      "h1": "Cozy Game Restoration Achievements & 100% Guide",
+      "format": "database",
+      "updated": "2026-12-23",
+      "og_image": "/assets/cozy-game-restoration/frames/achievements-v102-banner.webp",
+      "footer": true,
+      "plain": false,
+      "related": [
+        "tools-cleaning",
+        "shelves-rarity-money",
+        "consoles-collection",
+        "platforms-faq"
+      ]
+    },
+    {
+      "slug": "consoles-collection",
+      "title": "Cozy Game Restoration Consoles, 108 Games & References",
+      "description": "All 6 retro consoles in Cozy Game Restoration (Super16, Silicon64, Galaxis16, GreyBox1, GameFriend, Nebula), 108 titles / 216 variants, and references.",
+      "h1": "Cozy Game Restoration Consoles, 108 Titles & References Guide",
+      "format": "entry",
+      "updated": "2026-12-23",
+      "og_image": "/assets/cozy-game-restoration/frames/gamefriend-cauldron-creatures.webp",
+      "footer": true,
+      "plain": false,
+      "related": [
+        "shelves-rarity-money",
+        "tools-cleaning",
+        "achievements",
+        "platforms-faq"
+      ]
+    },
+    {
+      "slug": "platforms-faq",
+      "title": "Cozy Game Restoration Platforms, Steam Deck, AI & ReStory",
+      "description": "Cozy Game Restoration platforms (PC, Mac, Steam Deck Playable, Switch), why the demo ended, 4-region pricing, zero-AI statement, and vs ReStory.",
+      "h1": "Cozy Game Restoration Platforms, Steam Deck, Demo & vs ReStory",
+      "format": "platform",
+      "updated": "2026-12-23",
+      "og_image": "/assets/cozy-game-restoration/store-ui/steam-store-features-en.webp",
+      "footer": true,
+      "plain": false,
+      "related": [
+        "tools-cleaning",
+        "shelves-rarity-money",
+        "achievements",
+        "consoles-collection"
+      ]
+    },
+    {
+      "slug": "about",
+      "title": "About This Cozy Game Restoration Guide Section",
+      "description": "How Heartopia.Life compiles and updates Cozy Game Restoration guides from Steam patch notes, official store metadata, and live gameplay screenshots.",
+      "h1": "About the Cozy Game Restoration Guide Section",
+      "format": "other",
+      "updated": "2026-12-23",
+      "og_image": "/assets/cozy-game-restoration/promo/hero-workbench.webp",
+      "footer": false,
+      "plain": true,
+      "related": [
+        "tools-cleaning",
+        "shelves-rarity-money",
+        "achievements"
+      ]
+    },
+    {
+      "slug": "contact",
+      "title": "Contact the Cozy Game Restoration Guide Team",
+      "description": "Report patch changes, tool stat updates, Steam Deck notes, or achievement corrections for the Cozy Game Restoration section on Heartopia.Life.",
+      "h1": "Contact Cozy Game Restoration Guide Editors",
+      "format": "other",
+      "updated": "2026-12-23",
+      "og_image": "/assets/cozy-game-restoration/promo/hero-workbench.webp",
+      "footer": false,
+      "plain": true,
+      "related": [
+        "tools-cleaning",
+        "platforms-faq",
+        "achievements"
+      ]
+    }
+  ],
+  "latest_updates": [
+    {
+      "slug": "tools-cleaning",
+      "href": "/cozy-game-restoration/tools-cleaning/",
+      "title": "Tools, Scratches & Patch 1.07 Disassembly",
+      "date": "2026-12-23",
+      "summary": "Added Patch 1.07 screwdriver hotkey (9), corrosion/leak solvents, UV Lamp reveal, and upcoming Beta branch rollback details."
+    },
+    {
+      "slug": "shelves-rarity-money",
+      "href": "/cozy-game-restoration/shelves-rarity-money/",
+      "title": "Shelves, 5 Rarity Tiers & Room Controls",
+      "date": "2026-12-23",
+      "summary": "Documented all 11 shelf stats, Regular-to-Legendary rarity progression, paintbrush wallpaper button, and door End Day flow."
+    },
+    {
+      "slug": "achievements",
+      "href": "/cozy-game-restoration/achievements/",
+      "title": "All 20 Steam Achievements Database",
+      "date": "2026-12-23",
+      "summary": "Published filterable 20-achievement table with live Steam global unlock rates, official icons, and Bio Degradable / Ultra tips."
+    }
+  ],
+  "hub_entries": [
+    {
+      "kicker": "Start Here · Patch 1.07",
+      "title": "Tools, Scratches & Cartridge Disassembly",
+      "summary": "All {tools_count} workbench tools, how to buff scratches with Polish, Tools Store upgrades, screwdriver hotkey 9, and the Dec 23 internals rollback plan.",
+      "href": "/cozy-game-restoration/tools-cleaning/",
+      "thumb": "/assets/cozy-game-restoration/frames/tools-store-deep-clean.webp",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0001.webp",
+      "alt": "Tools Store stats showing Cotton Tip Deep Clean power, capacity, and surface area bars",
+      "lead": true
+    },
+    {
+      "kicker": "Progression & Economy",
+      "title": "Shelves, Rare Games & Money",
+      "summary": "Push Tomorrow's Rarity from Regular to Legendary, stack 11 shelf stats, change wallpaper via the paintbrush icon, and end the day.",
+      "href": "/cozy-game-restoration/shelves-rarity-money/",
+      "thumb": "/assets/cozy-game-restoration/frames/shelf-bonuses-rarity-room.webp",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0012.webp",
+      "alt": "Collection room shelf display showing Tomorrow Rarity percentages and 11 active stat bonuses",
+      "lead": false
+    },
+    {
+      "kicker": "Filterable Database",
+      "title": "All {ach_count} Steam Achievements & 100%",
+      "summary": "Searchable achievement checklist with live unlock percentages, Bio Degradable (1,000 peanuts), Om nom (250 bin feeds), and Ultra S-ranks.",
+      "href": "/cozy-game-restoration/achievements/",
+      "thumb": "/assets/cozy-game-restoration/frames/achievements-v102-banner.webp",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0019.webp",
+      "alt": "Official Cozy Game Restoration v1.02 Steam achievements summary artwork",
+      "lead": false
+    },
+    {
+      "kicker": "Catalog & Homages",
+      "title": "{console_count} Retro Consoles & 108-Game Dex",
+      "summary": "Compare Super16, Silicon64, Galaxis16, GreyBox1, GameFriend, and Nebula cleaning quirks plus verified classic cartridge references.",
+      "href": "/cozy-game-restoration/consoles-collection/",
+      "thumb": "/assets/cozy-game-restoration/frames/gamefriend-cauldron-creatures.webp",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0006.webp",
+      "alt": "Red GameFriend Cauldron Creatures Earth Version cartridge surrounded by packing peanuts",
+      "lead": false
+    },
+    {
+      "kicker": "Buying & Compatibility",
+      "title": "Platforms, Steam Deck, AI & vs ReStory",
+      "summary": "Windows/macOS specs, Steam Deck Playable breakdown, why the Steam demo ended, Parasol Corp's zero-AI answer, and ReStory comparison.",
+      "href": "/cozy-game-restoration/platforms-faq/",
+      "thumb": "/assets/cozy-game-restoration/store-ui/steam-store-features-en.webp",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0004.webp",
+      "alt": "English Steam store view showing Cozy Game Restoration price, bundles, 22 languages, and Steam Deck Playable badge",
+      "lead": false
+    },
+    {
+      "kicker": "Dec 21–23 Update Focus",
+      "title": "Cartridge Internals, Corrosion & Beta Rollback",
+      "summary": "Direct jump to PCB disassembly rules: Polish for metal corrosion, Isopropyl for chipset leaks, and avoiding the 50% unassembled penalty.",
+      "href": "/cozy-game-restoration/tools-cleaning/#disassembly",
+      "thumb": "/assets/cozy-game-restoration/frames/disassembly-chipset-internals.webp",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0017.webp",
+      "alt": "Disassembled red Cauldron Creatures cartridge exposing its internal green PCB chipset and back shell",
+      "lead": false
+    }
+  ],
+  "tools": [
+    {
+      "slot": 1,
+      "name": "Hand Tool",
+      "hotkey": "Default / Select",
+      "best_for": "Rotating cartridges, positioning shells, moving disassembled PCB parts",
+      "maintenance": "No sponge cleaning needed; rotation is default when selecting games (v1.02+).",
+      "notes": "Use WASD to pan camera and Shift + W/S (or scroll wheel / + -) to zoom."
+    },
+    {
+      "slot": 2,
+      "name": "Tweezers",
+      "hotkey": "Toolbar Slot 2",
+      "best_for": "Peeling stubborn garage-sale stickers, price tags, and parcel tape corners",
+      "maintenance": "Feed peeled stickers into the green Bin-osaur bin for Om nom progress.",
+      "notes": "Warm thick StickerBomb labels with the Heat Gun first to reduce tearing."
+    },
+    {
+      "slot": 3,
+      "name": "Cotton Tip (Bud)",
+      "hotkey": "Toolbar Slot 3",
+      "best_for": "Flat-surface dust, general grime, wiping dissolved ink, adhesive, and polish",
+      "maintenance": "Wipe on the yellow round sponge whenever the tip turns grey, or it smears dirt back.",
+      "notes": "Balanced starter stats; 4 unlockable Cotton Tip & Brush variants exist in the Booklet Tools tab."
+    },
+    {
+      "slot": 4,
+      "name": "Toothbrush",
+      "hotkey": "Toolbar Slot 4",
+      "best_for": "Shell ridges, cartridge seams, Galaxis16 side fins, and ink/adhesive scrubbing",
+      "maintenance": "The back of the brush flashes when saturated—wipe it on the yellow sponge.",
+      "notes": "Significantly buffed in Patch 4; brushes scale harder for Ink & Adhesive as your shelf grows."
+    },
+    {
+      "slot": 5,
+      "name": "Heat Gun / Hair Dryer",
+      "hotkey": "Toolbar Slot 5",
+      "best_for": "Loosening sticky price tags before peeling, moving loose packing peanuts, and extra dirt force",
+      "maintenance": "No sponge required; re-buffed in the Nov 30 update.",
+      "notes": "Essential for StickerBomb decals and sweeping packing peanuts off the workbench."
+    },
+    {
+      "slot": 6,
+      "name": "UV Torch",
+      "hotkey": "Toolbar Slot 6",
+      "best_for": "Revealing invisible ink smudges, clear sticker glue, and hairline scratches",
+      "maintenance": "Glow trail starts around 10 seconds and extends with shelf Power bonuses.",
+      "notes": "Pair with the unlockable UV Lamp upgrade (Dec 21) to permanently highlight one dirt layer."
+    },
+    {
+      "slot": 7,
+      "name": "Polish (Scratch Paste)",
+      "hotkey": "Toolbar Slot 7",
+      "best_for": "Buffing out plastic/disc scratches and cleaning metal corrosion on internal chipsets",
+      "maintenance": "Work in polish with Cotton Tip or Toothbrush, then wipe away leftover residue.",
+      "notes": "Mandatory for disc scratches (GreyBox1 / Nebula) and metal PCB corrosion."
+    },
+    {
+      "slot": 8,
+      "name": "Isopropyl (Solvent)",
+      "hotkey": "Toolbar Slot 8",
+      "best_for": "Dissolving marker ink, leftover sticker adhesive, and internal chipset liquid leaks",
+      "maintenance": "Apply to ink/glue or PCB leaks, then absorb with a clean Cotton Tip or Brush.",
+      "notes": "Rare carts spawn thicker leaks and corrosion that dirty your tools rapidly."
+    },
+    {
+      "slot": 9,
+      "name": "Screwdriver",
+      "hotkey": "Key 9 (Patch 1.07)",
+      "best_for": "Removing rear cartridge screws to open shells and clean internal boards",
+      "maintenance": "Always re-assemble screws before saving or shelving to avoid the 50% value debuff.",
+      "notes": "Added Dec 21, 2026; developer announced on Dec 23 plans to move internals to a Beta branch over the holidays."
+    }
+  ],
+  "rarities": [
+    {
+      "tier": "REGULAR",
+      "css": "cgr-rarity-regular",
+      "unlock_note": "Default starting parcel pool on Day 1.",
+      "cleaning_profile": "Lighter dust and fewer overlapping sticker layers; CDs received thicker base dirt in Nov 26 rebalance."
+    },
+    {
+      "tier": "UNCOMMON",
+      "css": "cgr-rarity-uncommon",
+      "unlock_note": "Appears early as you fill initial shelf slots with cleaned Regular titles.",
+      "cleaning_profile": "Adds heavier marker scribbles and tighter adhesive patches; strong stepping stone to push Rare odds."
+    },
+    {
+      "tier": "RARE",
+      "css": "cgr-rarity-rare",
+      "unlock_note": "Unlocks by filling expanded shelf slots with Uncommon+ games; Patch v1.02 eased the threshold so 3 full shelves are no longer required.",
+      "cleaning_profile": "Introduces noticeable scratches and denser residue; good time to unlock the UV Lamp."
+    },
+    {
+      "tier": "EPIC",
+      "css": "cgr-rarity-epic",
+      "unlock_note": "Rolls after stacking Rare-tier games and Rarity shelf multipliers.",
+      "cleaning_profile": "Multi-layer grime across edges, labels, and internals; requires high-capacity or specialized tools."
+    },
+    {
+      "tier": "LEGENDARY",
+      "css": "cgr-rarity-legendary",
+      "unlock_note": "Top tier featuring special metallic/gold shaders; needed for the Legendary and Ultra (50 S-rank) achievements.",
+      "cleaning_profile": "Heaviest combined grime, scratches, and internal corrosion/leaks; Patch 4 toned down shader glare for visibility."
+    }
+  ],
+  "shelf_stats": [
+    {
+      "stat": "Capacity",
+      "group": "Tool Multiplier",
+      "effect": "Raises how much dirt Cotton Tips and Brushes absorb before needing a sponge wipe (shown as green bar in Tools tab)."
+    },
+    {
+      "stat": "Cleaning Power",
+      "group": "Tool Multiplier",
+      "effect": "Scales Dirt, Ink & Adhesive, and Scratch removal strength and extends UV Torch glow duration."
+    },
+    {
+      "stat": "Surface Area",
+      "group": "Tool Multiplier",
+      "effect": "Multiplies physical brush/swab coverage; stacks strongly on wide sponge tools."
+    },
+    {
+      "stat": "SUPER16 $",
+      "group": "Console Value Bonus",
+      "effect": "Increases sale value for restored Super16 cartridges."
+    },
+    {
+      "stat": "GAMEFRIEND $",
+      "group": "Console Value Bonus",
+      "effect": "Increases sale value for restored GameFriend handheld cartridges."
+    },
+    {
+      "stat": "GALAXIS16 $",
+      "group": "Console Value Bonus",
+      "effect": "Increases sale value for restored Galaxis16 cartridges."
+    },
+    {
+      "stat": "SILICON64 $",
+      "group": "Console Value Bonus",
+      "effect": "Increases sale value for restored Silicon64 cartridges."
+    },
+    {
+      "stat": "NEBULA $",
+      "group": "Console Value Bonus",
+      "effect": "Increases sale value for restored Nebula discs."
+    },
+    {
+      "stat": "GREYBOX1 $",
+      "group": "Console Value Bonus",
+      "effect": "Increases sale value for restored GreyBox1 discs."
+    },
+    {
+      "stat": "RARITY",
+      "group": "Drop Progression",
+      "effect": "Boosts Tomorrow's Rarity percentages for rolling Uncommon, Rare, Epic, and Legendary parcels."
+    },
+    {
+      "stat": "Discount",
+      "group": "Economy",
+      "effect": "Reduces incoming mystery parcel costs so daily flips yield higher net profit."
+    }
+  ],
+  "consoles": [
+    {
+      "name": "Super16",
+      "homage": "Super Nintendo (SNES / Super Famicom)",
+      "media": "Cartridge",
+      "achievement": "Super 16 set get! (1.40%)",
+      "cleaning_quirk": "Wide front ridges and recessed grip slots trap dust; UV glow fade bug fixed in Final Demo.",
+      "verified_examples": "Story Of Hats: Hourglass (gold shell, 1991 Spagetto), Super Good Boys, Terry Armwrap's Punch Fest!"
+    },
+    {
+      "name": "Silicon64",
+      "homage": "Nintendo 64 (N64)",
+      "media": "Cartridge",
+      "achievement": "Silicon64 set get! (0.90%)",
+      "cleaning_quirk": "Rounded top edges hide thin grime strips; phantom off-cart sticker bug was patched early.",
+      "verified_examples": "Full 64-bit cartridge lineup tracked in Dex across PAL and NTSC regional shells."
+    },
+    {
+      "name": "Galaxis16",
+      "homage": "Sega Mega Drive / Genesis",
+      "media": "Cartridge",
+      "achievement": "Galaxis16 set get! (0.80%)",
+      "cleaning_quirk": "Notched side fins are hard for wide cotton tips—switch to the Patch 4-buffed Toothbrush.",
+      "verified_examples": "Dark 16-bit SEGUL cartridges with side molding grooves and regional artwork."
+    },
+    {
+      "name": "GreyBox1",
+      "homage": "PlayStation 1 (PS1)",
+      "media": "Optical Disc",
+      "achievement": "Greybox1 set get! (0.90%)",
+      "cleaning_quirk": "Reflective disc scratches and sticker adhesive layers require Polish + Isopropyl; Legendary shader dirt visibility fixed Nov 10.",
+      "verified_examples": "Classic 32-bit era disc homages spanning RPG, racing, and action genres."
+    },
+    {
+      "name": "GameFriend",
+      "homage": "Game Boy / Game Boy Color",
+      "media": "Handheld Cartridge",
+      "achievement": "Gamefriend set get! (0.80%)",
+      "cleaning_quirk": "Compact shell historically hid tiny corner scratches; Nov 26 update enlarged GameFriend scratches to reduce missed spots.",
+      "verified_examples": "Cauldron Creatures: Earth Version (red shell, \"LINK TO SPIRIT VERSION TO BIND ALL 150\")."
+    },
+    {
+      "name": "Nebula",
+      "homage": "Sega Saturn",
+      "media": "Optical Disc",
+      "achievement": "Nebula set get! (0.90%)",
+      "cleaning_quirk": "Optical disc surface with heavy scratch scoring; check inner ring and artwork edge under UV light.",
+      "verified_examples": "Fireball Spam + AirJumping III (1998 PAL Fighting, SEGUL disc homage)."
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "Windows PC (Steam)",
+      "status": "Available",
+      "css": "cgr-status-yes",
+      "details": "Windows 10/11 64-bit, 8 GB RAM, Intel Graphics 4400+ (GTX 1050 / RX 570 rec.), 6 GB storage, 2-button + scroll wheel mouse."
+    },
+    {
+      "platform": "macOS (Steam)",
+      "status": "Available",
+      "css": "cgr-status-yes",
+      "details": "Native Mac build on Steam: Intel Core M (High Sierra 10.13+) or Apple Silicon M1+ (Big Sur 11.0+), 8 GB RAM, 6 GB storage."
+    },
+    {
+      "platform": "Steam Deck",
+      "status": "Playable",
+      "css": "cgr-status-playable",
+      "details": "Official Valve rating: Playable (not Verified). Default controller config and performance pass; small UI text and non-Deck glyph prompts trigger warnings. Valve pushed an OLED 2-finger touchscreen fix to SteamOS Beta (confirmed Nov 30)."
+    },
+    {
+      "platform": "Linux (SteamOS / Proton)",
+      "status": "Via Proton",
+      "css": "cgr-status-playable",
+      "details": "No native Linux build is listed on Steam; runs via Proton on SteamOS and Linux desktops."
+    },
+    {
+      "platform": "Nintendo Switch / Switch 2",
+      "status": "Not Released",
+      "css": "cgr-status-no",
+      "details": "No Switch or Switch 2 release date or eShop listing announced as of December 23, 2026."
+    },
+    {
+      "platform": "PlayStation 5 / Xbox",
+      "status": "Not Released",
+      "css": "cgr-status-no",
+      "details": "No PS5 or Xbox console ports announced. DualShock and DualSense controllers are supported on PC via Steam."
+    },
+    {
+      "platform": "iOS / Android / Mobile",
+      "status": "Not Released",
+      "css": "cgr-status-no",
+      "details": "No official mobile app or APK exists; avoid third-party APK download claims."
+    }
+  ],
+  "prices": [
+    {
+      "region": "United States (USD)",
+      "base": "$14.99",
+      "sale": "$11.99",
+      "discount": "-20% (until Jan 4, 2027)"
+    },
+    {
+      "region": "United Kingdom (GBP)",
+      "base": "£12.99",
+      "sale": "£10.39",
+      "discount": "-20% (until Jan 4, 2027)"
+    },
+    {
+      "region": "Eurozone (EUR)",
+      "base": "14,99€",
+      "sale": "11,99€",
+      "discount": "-20% (until Jan 4, 2027)"
+    },
+    {
+      "region": "Japan (JPY)",
+      "base": "¥1,900",
+      "sale": "¥1,520",
+      "discount": "-20% (until Jan 4, 2027)"
+    }
+  ],
+  "languages": [
+    "English (Full Audio)",
+    "French",
+    "German",
+    "Spanish - Spain",
+    "Spanish - Latin America",
+    "Japanese",
+    "Korean",
+    "Simplified Chinese",
+    "Traditional Chinese",
+    "Polish",
+    "Italian",
+    "Czech",
+    "Swedish",
+    "Dutch",
+    "Portuguese - Brazil",
+    "Russian",
+    "Ukrainian",
+    "Belarusian",
+    "Bulgarian",
+    "Hungarian",
+    "Norwegian",
+    "Catalan"
+  ],
+  "patch_timeline": [
+    {
+      "date": "2026-12-23",
+      "title": "Patch 1.07 + Internals Rollback Notice",
+      "note": "Added screwdriver hotkey (9), eased internal clean %, fixed Dex rarity & duplicate cache, and announced plans to move disassembly to a Steam Beta branch over the holidays."
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Full Cartridge Disassembly & UV Lamp",
+      "note": "Introduced Screwdriver, game-specific PCB chipsets with Corrosion (Polish) and Leaks (Isopropyl), 50% unassembled save penalty, and the early-game UV Lamp."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Steam Cloud Saves & Deck OLED Fix",
+      "note": "Launched Steam Cloud sync across PC/Mac/Deck, confirmed Valve's SteamOS Beta fix for OLED touchscreen lockups, and re-buffed the Heat Gun."
+    },
+    {
+      "date": "2026-11-26",
+      "title": "Tools Store Update",
+      "note": "Added 4 unlockable Cotton Tip & Brush variants in the Booklet Tools tab with visible Power/Capacity/Surface Area bars and green shelf-bonus indicators."
+    },
+    {
+      "date": "2026-11-09",
+      "title": "v1.02 Achievements & Shelf Rebalance",
+      "note": "Added all 20 Steam achievements, made Rare shelf tiers easier to reach without 3 full shelves, and added live shelf stat connection previews."
+    }
+  ],
+  "achievements": [
+    {
+      "order": 1,
+      "api_name": "cgr_cheevo_0001",
+      "slug": "scrub-scrub",
+      "name": "Scrub scrub",
+      "description": "Clean 1 game",
+      "global_percent": 74.9,
+      "category": "cleaning",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0001.webp",
+      "tip": "Finish your first cartridge or disc clean and confirm restoration."
+    },
+    {
+      "order": 2,
+      "api_name": "cgr_cheevo_0002",
+      "slug": "seasoned-restorer",
+      "name": "Seasoned restorer",
+      "description": "Clean 10 games",
+      "global_percent": 31.5,
+      "category": "cleaning",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0002.webp",
+      "tip": "Complete 10 full restorations across daily parcels; pairs naturally with early shelf unlocks."
+    },
+    {
+      "order": 3,
+      "api_name": "cgr_cheevo_0003",
+      "slug": "advanced-restorer",
+      "name": "Advanced restorer",
+      "description": "Clean 50 games",
+      "global_percent": 6.4,
+      "category": "cleaning",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0003.webp",
+      "tip": "Clean 50 total games; upgrade to wider brushes in the Booklet Tools tab to speed up surface passes."
+    },
+    {
+      "order": 4,
+      "api_name": "cgr_cheevo_0004",
+      "slug": "goodbye",
+      "name": "Goodbye",
+      "description": "Sell 1 game",
+      "global_percent": 38.9,
+      "category": "economy",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0004.webp",
+      "tip": "Sell any single restored game from your inventory to unlock your first sale milestone."
+    },
+    {
+      "order": 5,
+      "api_name": "cgr_cheevo_0005",
+      "slug": "off-to-a-good-home",
+      "name": "Off to a good home",
+      "description": "Sell 20 games",
+      "global_percent": 6.8,
+      "category": "economy",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0005.webp",
+      "tip": "Sell 20 restored games; use the Duplicates filter in your Booklet inventory to sell spares safely."
+    },
+    {
+      "order": 6,
+      "api_name": "cgr_cheevo_0006",
+      "slug": "super-16-set-get",
+      "name": "Super 16 set get!",
+      "description": "Collect full set of Super16 games",
+      "global_percent": 1.4,
+      "category": "console-sets",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0006.webp",
+      "tip": "Collect every Super16 cartridge title in the Dex (the SNES-inspired cartridge family)."
+    },
+    {
+      "order": 7,
+      "api_name": "cgr_cheevo_0007",
+      "slug": "silicon64-set-get",
+      "name": "Silicon64 set get!",
+      "description": "Collect full set of Silicon64 games",
+      "global_percent": 0.9,
+      "category": "console-sets",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0007.webp",
+      "tip": "Collect every Silicon64 cartridge title in the Dex; watch for corner grime along curved shells."
+    },
+    {
+      "order": 8,
+      "api_name": "cgr_cheevo_0008",
+      "slug": "nebula-set-get",
+      "name": "Nebula set get!",
+      "description": "Collect full set of Nebula games",
+      "global_percent": 0.9,
+      "category": "console-sets",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0008.webp",
+      "tip": "Collect every Nebula disc title in the Dex; use polish on disc scratches and check reflective edges under UV."
+    },
+    {
+      "order": 9,
+      "api_name": "cgr_cheevo_0009",
+      "slug": "gamefriend-set-get",
+      "name": "Gamefriend set get!",
+      "description": "Collect full set of GameFriend games",
+      "global_percent": 0.8,
+      "category": "console-sets",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0009.webp",
+      "tip": "Collect every GameFriend handheld cartridge title; check top ridges and label edges for fine scratches."
+    },
+    {
+      "order": 10,
+      "api_name": "cgr_cheevo_0010",
+      "slug": "greybox1-set-get",
+      "name": "Greybox1 set get!",
+      "description": "Collect full set of GreyBox1 games",
+      "global_percent": 0.9,
+      "category": "console-sets",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0010.webp",
+      "tip": "Collect every GreyBox1 disc title; inspect dark disc surfaces carefully after removing sticker adhesive."
+    },
+    {
+      "order": 11,
+      "api_name": "cgr_cheevo_0011",
+      "slug": "galaxis16-set-get",
+      "name": "Galaxis16 set get!",
+      "description": "Collect full set of Galaxis16 games",
+      "global_percent": 0.8,
+      "category": "console-sets",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0011.webp",
+      "tip": "Collect every Galaxis16 cartridge title; rely on the Toothbrush to clear side fins cleanly."
+    },
+    {
+      "order": 12,
+      "api_name": "cgr_cheevo_0012",
+      "slug": "legendary",
+      "name": "Legendary",
+      "description": "Collect your first legendary game",
+      "global_percent": 2.1,
+      "category": "endgame",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0012.webp",
+      "tip": "Stack high-rarity games on your shelves to boost Tomorrow's Rarity until your first Legendary cartridge rolls."
+    },
+    {
+      "order": 13,
+      "api_name": "cgr_cheevo_0013",
+      "slug": "echoes-from-the-past-1-1",
+      "name": "Echoes from the past 1.1",
+      "description": "Assemble 1 story from found notes",
+      "global_percent": 12.8,
+      "category": "lore",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0013.webp",
+      "tip": "Open parcels carefully and collect loose story notes until you assemble your first complete note set."
+    },
+    {
+      "order": 14,
+      "api_name": "cgr_cheevo_0014",
+      "slug": "echoes-from-the-past-2-1",
+      "name": "Echoes from the past 2.1",
+      "description": "Assemble 2 stories from found notes",
+      "global_percent": 6.3,
+      "category": "lore",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0014.webp",
+      "tip": "Continue unboxing mystery parcels to piece together 2 complete note stories."
+    },
+    {
+      "order": 15,
+      "api_name": "cgr_cheevo_0015",
+      "slug": "echoes-from-the-past-3-1",
+      "name": "Echoes from the past 3.1",
+      "description": "Assemble 3 stories from found notes",
+      "global_percent": 3.5,
+      "category": "lore",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0015.webp",
+      "tip": "Keep inspecting every opened parcel for tucked-in notes to complete 3 full stories."
+    },
+    {
+      "order": 16,
+      "api_name": "cgr_cheevo_0016",
+      "slug": "echoes-from-the-past-4-1",
+      "name": "Echoes from the past 4.1",
+      "description": "Assemble 4 stories from found notes",
+      "global_percent": 2.2,
+      "category": "lore",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0016.webp",
+      "tip": "Finish 4 complete note stories across your restoration run to complete the Echoes chain."
+    },
+    {
+      "order": 17,
+      "api_name": "cgr_cheevo_0017",
+      "slug": "bio-degradable",
+      "name": "Bio Degradable",
+      "description": "Destroy 1000 peanuts",
+      "global_percent": 12.8,
+      "category": "grinding",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0017.webp",
+      "tip": "Destroy 1,000 packing peanuts from mystery parcels; use the Heat Gun or clear peanuts during every unboxing session rather than leaving them behind."
+    },
+    {
+      "order": 18,
+      "api_name": "cgr_cheevo_0018",
+      "slug": "om-nom",
+      "name": "Om nom",
+      "description": "Feed 250 items to the bin",
+      "global_percent": 13.0,
+      "category": "grinding",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0018.webp",
+      "tip": "Feed 250 trash items (peeled stickers, tape, wrapping debris, and loose peanuts) into the green Bin-osaur bin in the upper-right workspace."
+    },
+    {
+      "order": 19,
+      "api_name": "cgr_cheevo_0019",
+      "slug": "prestige",
+      "name": "Prestige",
+      "description": "Finish the game with 108 games",
+      "global_percent": 0.8,
+      "category": "endgame",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0019.webp",
+      "tip": "Register all 108 unique game titles in the Dex to finish the core catalog."
+    },
+    {
+      "order": 20,
+      "api_name": "cgr_cheevo_0020",
+      "slug": "ultra",
+      "name": "Ultra",
+      "description": "collect 50 legendary games with S rank clean",
+      "global_percent": 0.3,
+      "category": "endgame",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0020.webp",
+      "tip": "Earn S-rank clean ratings on 50 Legendary-tier games; combine UV Lamp scratch reveals, upgraded tools, and shelf multipliers for consistent S-ranks."
+    }
+  ]
+}

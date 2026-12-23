@@ -1,0 +1,478 @@
+/* Edge-to-Edge Workbench Hero & Asymmetric Hub Layout for Cozy Game Restoration */
+.cgr-hero-band {
+  background-color: #261810;
+  background-image:
+    radial-gradient(circle at 82% 24%, rgba(235, 168, 52, 0.28), transparent 48%),
+    linear-gradient(135deg, #22140d 0%, #3a2316 55%, #2a1810 100%);
+  color: #fbf6ec;
+  border-bottom: 4px solid #c27b14;
+  padding: 28px 20px 30px;
+}
+
+.cgr-hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 26px;
+  align-items: center;
+}
+
+.cgr-hero-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: #f3dcba;
+}
+
+.cgr-hero-tag {
+  background: #a31b39;
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+.cgr-hero-status {
+  overflow-wrap: anywhere;
+}
+
+.cgr-hero-band h1 {
+  font-family: "CGR Display", system-ui, sans-serif;
+  font-size: clamp(1.85rem, 3.3vw, 2.65rem);
+  line-height: 1.12;
+  color: #fffaf0;
+  margin: 0 0 12px;
+}
+
+.cgr-hero-lead {
+  color: #eedfcb;
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 0 0 16px;
+  max-width: 58ch;
+}
+
+.cgr-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.cgr-btn-primary,
+.cgr-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+}
+
+.cgr-btn-primary {
+  background: #a31b39;
+  color: #fff;
+  border: 2px solid #f4c668;
+}
+
+.cgr-btn-primary:hover {
+  background: #82132c;
+  color: #fff;
+}
+
+.cgr-btn-secondary {
+  background: #331f14;
+  color: #fffaf0;
+  border: 2px solid #e6cfa8;
+}
+
+.cgr-btn-secondary:hover {
+  background: #4a2d1d;
+  color: #fff;
+}
+
+.cgr-stat-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cgr-stat-tile {
+  background: rgba(20, 11, 7, 0.56);
+  border: 1px solid rgba(244, 198, 104, 0.42);
+  border-radius: 6px;
+  padding: 9px 10px;
+  min-width: 0;
+}
+
+.cgr-stat-tile strong {
+  display: block;
+  font-family: "CGR Display", system-ui, sans-serif;
+  font-size: 1.06rem;
+  color: #ffd88a;
+  line-height: 1.2;
+}
+
+.cgr-stat-tile span {
+  display: block;
+  font-size: 0.76rem;
+  color: #e6d5bc;
+  margin-top: 2px;
+}
+
+.cgr-hero-frame {
+  background: #170e09;
+  border: 3px solid #f4c668;
+  border-radius: 10px;
+  padding: 8px;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
+}
+
+.cgr-hero-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+.cgr-hero-rarity-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  justify-content: space-between;
+}
+
+.cgr-hero-rarity-strip span {
+  flex: 1 1 auto;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+
+/* Hub Content Shell */
+.cgr-hub-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 0;
+}
+
+.cgr-hub-shell h2 {
+  font-family: "CGR Display", system-ui, sans-serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  color: #261810;
+  margin: 28px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #a31b39;
+}
+
+/* Workbench Bento Task Entries (Asymmetric: 1 wide lead + 5 compact entries = 6 entries) */
+.cgr-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 26px;
+}
+
+.cgr-entry-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fffdf8;
+  border: 2px solid #d8c8b0;
+  border-top: 5px solid #a31b39;
+  border-radius: 9px;
+  padding: 14px;
+  text-decoration: none;
+  color: #22160f;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.cgr-entry-card:hover {
+  border-color: #a31b39;
+  transform: translateY(-2px);
+}
+
+.cgr-entry-lead {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 16px;
+  align-items: center;
+  background: #fff9ee;
+  border-color: #6b5746;
+  border-top-color: #c27b14;
+}
+
+.cgr-entry-thumb {
+  width: 100%;
+  height: 148px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #d8c8b0;
+  display: block;
+}
+
+.cgr-entry-lead .cgr-entry-thumb {
+  height: 196px;
+}
+
+.cgr-entry-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cgr-entry-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 6px;
+  border: 1px solid #573624;
+  object-fit: cover;
+}
+
+.cgr-entry-kicker {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #a31b39;
+}
+
+.cgr-entry-title {
+  font-family: "CGR Display", system-ui, sans-serif;
+  font-size: 1.06rem;
+  line-height: 1.24;
+  color: #261810;
+  margin: 2px 0 0;
+}
+
+.cgr-entry-desc {
+  font-size: 0.9rem;
+  color: #58483a;
+  line-height: 1.48;
+  margin: 0;
+}
+
+.cgr-entry-cta {
+  margin-top: auto;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0e5c6e;
+}
+
+/* Live Patch & Data Preview Split */
+.cgr-preview-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 18px;
+  margin: 10px 0 26px;
+}
+
+.cgr-preview-panel {
+  background: #fffdf8;
+  border: 1px solid #d8c8b0;
+  border-radius: 9px;
+  padding: 18px;
+  min-width: 0;
+}
+
+.cgr-preview-panel h3 {
+  font-family: "CGR Display", system-ui, sans-serif;
+  font-size: 1.12rem;
+  margin: 0 0 10px;
+  color: #261810;
+}
+
+.cgr-patch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cgr-patch-list li {
+  border-left: 4px solid #a31b39;
+  padding-left: 11px;
+  font-size: 0.92rem;
+}
+
+.cgr-patch-date {
+  font-weight: 800;
+  color: #a31b39;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+
+.cgr-console-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.cgr-console-pill {
+  background: #f5ecdc;
+  border: 1px solid #d8c8b0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  text-decoration: none;
+  color: #22160f;
+  min-width: 0;
+}
+
+.cgr-console-pill strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #261810;
+}
+
+.cgr-console-pill span {
+  display: block;
+  font-size: 0.78rem;
+  color: #58483a;
+}
+
+.cgr-console-pill:hover {
+  border-color: #a31b39;
+  background: #fff9ee;
+}
+
+/* Latest Updates Strip */
+.cgr-updates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 12px 0 26px;
+}
+
+.cgr-update-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #f5ecdc;
+  border: 1px solid #d8c8b0;
+  border-radius: 8px;
+  padding: 14px;
+  text-decoration: none;
+  color: #22160f;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cgr-update-card strong {
+  color: #261810;
+  font-size: 0.98rem;
+}
+
+.cgr-update-card small {
+  color: #a31b39;
+  font-weight: 700;
+}
+
+.cgr-update-card span {
+  font-size: 0.86rem;
+  color: #58483a;
+}
+
+.cgr-update-card:hover {
+  border-color: #a31b39;
+  background: #fffdf8;
+}
+
+@media (max-width: 960px) {
+  .cgr-hero-inner,
+  .cgr-preview-split {
+    grid-template-columns: 1fr;
+  }
+  .cgr-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cgr-entry-lead {
+    grid-column: span 2;
+  }
+  .cgr-updates-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .cgr-hero-band {
+    padding: 14px 14px 16px;
+  }
+  .cgr-hero-inner {
+    gap: 12px;
+  }
+  .cgr-hero-band h1 {
+    font-size: 1.55rem;
+    margin-bottom: 8px;
+  }
+  .cgr-hero-lead {
+    font-size: 0.9rem;
+    line-height: 1.42;
+    margin-bottom: 10px;
+  }
+  .cgr-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 10px;
+  }
+  .cgr-btn-primary,
+  .cgr-btn-secondary {
+    padding: 8px 10px;
+    font-size: 0.86rem;
+  }
+  .cgr-stat-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .cgr-stat-tile {
+    padding: 6px 8px;
+  }
+  .cgr-stat-tile strong {
+    font-size: 0.92rem;
+  }
+  .cgr-hero-frame {
+    padding: 6px;
+  }
+  .cgr-hero-frame img {
+    max-height: 148px;
+  }
+  .cgr-hub-shell {
+    padding: 12px 14px 0;
+  }
+  .cgr-hub-shell h2 {
+    margin: 14px 0 10px;
+  }
+  .cgr-bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .cgr-entry-lead {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
+  }
+  .cgr-entry-lead .cgr-entry-thumb,
+  .cgr-entry-thumb {
+    height: 156px;
+  }
+}
