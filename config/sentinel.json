@@ -208,6 +208,41 @@
         "/cozy-game-restoration/platforms-faq/ (平台状态、4 区售价促销与 Demo 现状)",
         "/cozy-game-restoration/ (专区首页状态栏与价格)"
       ]
+    },
+    {
+      "id": "rmwtd-steam-news",
+      "name": "Run Man: Wash the Dish Steam 官方公告与补丁 (AppID 5215890)",
+      "type": "steam_news",
+      "appid": 5215890,
+      "count": 10,
+      "note": "监控 Run Man: Wash the Dish 官方 Steam 补丁与开发日志（含左手自动技能、盘子花纹特效、新工具/技能平衡、结局调整与成就更新），不自动改写页面。",
+      "affected": [
+        "/run-man-wash-the-dish/ (专区首页状态栏、Dec 22 补丁动态与 FAQ)",
+        "/run-man-wash-the-dish/achievements/ (28 项成就、5 隐藏结局与 Demo 锁定说明)",
+        "/run-man-wash-the-dish/tools-skills-guide/ (4 工具、5 主动技能、27 天赋与盘子花纹连击)",
+        "/run-man-wash-the-dish/dishes-endings-guide/ (42 种盘子图鉴、住房升级与 5 大结局)",
+        "/run-man-wash-the-dish/platforms-demo-faq/ (平台支持、Demo 差异、售价与启动/掉帧修复)"
+      ]
+    },
+    {
+      "id": "rmwtd-steam-store",
+      "name": "Run Man: Wash the Dish Steam 商店定价/平台/Demo 元数据 (AppID 5215890)",
+      "type": "json",
+      "url": "https://store.steampowered.com/api/appdetails?appids=5215890&cc=us&l=english",
+      "fields": [
+        "5215890.data.price_overview.final_formatted",
+        "5215890.data.price_overview.discount_percent",
+        "5215890.data.platforms",
+        "5215890.data.release_date.date"
+      ],
+      "optional_fields": [
+        "5215890.data.demos"
+      ],
+      "note": "监测美区美元售价、首发 -25% 折扣（Jan 1 截止后变动）、Windows/Mac/Linux 平台、发售日与 Demo 元数据，不自动改写页面。",
+      "affected": [
+        "/run-man-wash-the-dish/platforms-demo-faq/ (5 区售价、促销状态与无 Mac 核对)",
+        "/run-man-wash-the-dish/ (专区首页价格与折扣截止提示)"
+      ]
     }
   ]
 }
