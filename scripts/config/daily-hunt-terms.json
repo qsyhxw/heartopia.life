@@ -121,6 +121,7 @@
     { "patterns": ["大树", "大樹", "树下", "樹下", "树", "樹"], "value": "tree" },
     { "patterns": ["花坛", "花壇", "草丛", "草叢", "灌木"], "value": "flowerbed / bush" },
     { "patterns": ["围栏", "圍欄", "栏杆", "欄杆"], "value": "fence" },
+    { "patterns": ["绿植柱", "綠植柱", "绿柱", "綠柱", "树雕", "樹雕"], "value": "green topiary pillar" },
     { "patterns": ["绿植", "綠植"], "value": "greenery" },
     { "patterns": ["休息区", "休息區"], "value": "rest area" },
     { "patterns": ["入江", "海湾", "海灣"], "value": "inlet" },
