@@ -399,6 +399,7 @@ body.witchbrook-theme {
   flex-direction: column;
   gap: 5px;
   flex: 1 1 200px;
+  min-width: 0;
 }
 .wb-filter-field label {
   font-size: 13px;
@@ -410,6 +411,8 @@ body.witchbrook-theme {
   font: 15px/1.3 system-ui, -apple-system, sans-serif;
   padding: 9px 12px;
   min-height: 44px;
+  width: 100%;
+  min-width: 0;
   max-width: 100%;
   border: 1px solid #6b6356;
   border-radius: 9px;
@@ -433,6 +436,72 @@ body.witchbrook-theme {
   color: var(--muted);
   margin: 0 0 10px;
 }
+
+/* Quick filter chips & compact game rows (F4 similar games database) */
+.wb-chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.wb-chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #6b6356;
+  background: var(--surface);
+  color: var(--emerald);
+  font: 600 13.5px/1.2 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.wb-chip:hover {
+  background: var(--pale);
+  border-color: var(--emerald);
+}
+.wb-chip.is-active,
+.wb-chip[aria-pressed="true"] {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #fffdf8;
+}
+.wb-game-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 220px;
+}
+.wb-game-thumb {
+  width: 115px;
+  height: 54px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--pale);
+  object-fit: cover;
+  flex: 0 0 115px;
+}
+.wb-game-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.wb-game-meta strong {
+  color: var(--emerald);
+  font-size: 15px;
+  line-height: 1.3;
+}
+.wb-game-meta small {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.wb-sub-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+.wb-tag-upcoming { background: #e8e6f8; color: #34346e; }
 
 /* Info cards grid */
 .wb-card-grid {

@@ -40,6 +40,14 @@ def main() -> None:
     steam_only_count = sum(1 for b in dev_updates if b.get("channel") == "Steam Announcement")
     oracle_count = len(DATA["oracle_issues"])
     lang_count = len(DATA["languages"])
+    similar_games = DATA["similar_games"]
+    similar_total = len(similar_games)
+    similar_upcoming = sum(1 for g in similar_games if g["status"] == "upcoming")
+    similar_playable = sum(1 for g in similar_games if g["status"] == "playable")
+    similar_coop = sum(1 for g in similar_games if g["coop"])
+    similar_switch = sum(1 for g in similar_games if g["on_switch"])
+    similar_demo = sum(1 for g in similar_games if g["has_demo"])
+    require(similar_total == similar_upcoming + similar_playable and similar_total >= 12, f"invalid similar_games split: {similar_total}/{similar_upcoming}/{similar_playable}")
 
     # A04 / B01 channel count assertions
     require(official_blog_count == 11, f"expected 11 Official Dev Blog entries, got {official_blog_count}")
@@ -187,10 +195,40 @@ def main() -> None:
             rows = soup.select("#districts tbody tr")
             require(len(rows) == area_count, f"{rel}: district rows {len(rows)} != {area_count}")
             require("all 11 confirmed" not in raw.lower() and "all 9 confirmed districts" not in raw.lower(), f"{rel}: ambiguous district count wording")
+        elif slug == "games-like-witchbrook":
+            sim_rows = soup.select("#wb-sim-tbody tr")
+            require(len(sim_rows) == similar_total, f"{rel}: similar game rows {len(sim_rows)} != {similar_total}")
+            row_up = sum(1 for tr in sim_rows if tr.get("data-status") == "upcoming")
+            row_pl = sum(1 for tr in sim_rows if tr.get("data-status") == "playable")
+            row_coop = sum(1 for tr in sim_rows if tr.get("data-coop") == "yes")
+            row_sw = sum(1 for tr in sim_rows if tr.get("data-switch") == "yes")
+            row_demo = sum(1 for tr in sim_rows if tr.get("data-demo") == "yes")
+            require(row_up == similar_upcoming and row_pl == similar_playable, f"{rel}: status counts {row_up}/{row_pl} != {similar_upcoming}/{similar_playable}")
+            require(row_coop == similar_coop and row_sw == similar_switch and row_demo == similar_demo, f"{rel}: feature counts mismatch")
+            thumbs = soup.select("#wb-sim-tbody img.wb-game-thumb")
+            require(len(thumbs) == similar_total, f"{rel}: every similar game row must have a thumbnail")
+            require("/assets/witchbrook/similar-filter.js?v=" in raw, f"{rel}: missing similar-filter.js")
+            meta_desc = (soup.select_one('meta[name="description"]') or {}).get("content", "")
+            require(str(similar_total) in meta_desc, f"{rel}: meta description missing dynamic total {similar_total}")
+            ans_text = (soup.select_one(".wb-answer-box") or soup).get_text(" ", strip=True)
+            require(f"{similar_upcoming} upcoming games" in ans_text, f"{rel}: answer box missing dynamic upcoming count")
+            chip_text = (soup.select_one(".wb-chip-bar") or soup).get_text(" ", strip=True)
+            for label in (
+                f"All ({similar_total})",
+                f"Upcoming 2027+ ({similar_upcoming})",
+                f"Playable Now ({similar_playable})",
+                f"Online Co-Op ({similar_coop})",
+                f"Nintendo Switch / 2 ({similar_switch})",
+                f"Free Demo ({similar_demo})",
+            ):
+                require(label in chip_text, f"{rel}: missing chip label {label}")
+            faq_text = (soup.select_one("#faq") or soup).get_text(" ", strip=True)
+            require(f"{similar_upcoming} unreleased titles" in faq_text and f"{similar_coop} support multiplayer" in faq_text, f"{rel}: FAQ missing dynamic counts")
         elif slug == "":
             require("all 11 confirmed" not in raw.lower(), f"{rel}: hub still contains conflicting 11-area claim")
             require(f"{revealed_count} of {len(covenmates)}" in raw, f"{rel}: hub revealed count mismatch")
             require("/witchbrook/dev-updates/" in raw, f"{rel}: hub missing /witchbrook/dev-updates/ entry")
+            require("/witchbrook/games-like-witchbrook/" in raw, f"{rel}: hub missing /witchbrook/games-like-witchbrook/ entry")
 
     # 9. Root More games card (entire card internal only)
     root_home = BeautifulSoup((ROOT / "index.html").read_text(encoding="utf-8"), "html.parser")

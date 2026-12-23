@@ -54,6 +54,15 @@ ORACLE_COUNT = len(ORACLE_ISSUES)
 LANGUAGES = DATA["languages"]
 LANG_COUNT = len(LANGUAGES)
 LATEST_BLOG = DEV_BLOGS[0]
+SIMILAR_GAMES = DATA["similar_games"]
+SIMILAR_TOTAL = len(SIMILAR_GAMES)
+SIMILAR_UPCOMING = [g for g in SIMILAR_GAMES if g["status"] == "upcoming"]
+SIMILAR_PLAYABLE = [g for g in SIMILAR_GAMES if g["status"] == "playable"]
+SIMILAR_UPCOMING_COUNT = len(SIMILAR_UPCOMING)
+SIMILAR_PLAYABLE_COUNT = len(SIMILAR_PLAYABLE)
+SIMILAR_COOP_COUNT = sum(1 for g in SIMILAR_GAMES if g["coop"])
+SIMILAR_SWITCH_COUNT = sum(1 for g in SIMILAR_GAMES if g["on_switch"])
+SIMILAR_DEMO_COUNT = sum(1 for g in SIMILAR_GAMES if g["has_demo"])
 
 
 def esc(value: str) -> str:
@@ -107,6 +116,7 @@ THEME_CSS = f"/assets/witchbrook/theme.css?v={asset_ver('assets/witchbrook/theme
 HUB_CSS = f"/assets/witchbrook/hub.css?v={asset_ver('assets/witchbrook/hub.css')}"
 FILTER_JS = f"/assets/witchbrook/characters-filter.js?v={asset_ver('assets/witchbrook/characters-filter.js')}"
 UPDATES_JS = f"/assets/witchbrook/updates-filter.js?v={asset_ver('assets/witchbrook/updates-filter.js')}"
+SIMILAR_JS = f"/assets/witchbrook/similar-filter.js?v={asset_ver('assets/witchbrook/similar-filter.js')}"
 
 
 def page_map() -> dict[str, dict]:
@@ -129,6 +139,9 @@ def fmt_text(template: str) -> str:
         steam_only=STEAM_ONLY_COUNT,
         oracle=ORACLE_COUNT,
         langs=LANG_COUNT,
+        similar_total=SIMILAR_TOTAL,
+        similar_upcoming=SIMILAR_UPCOMING_COUNT,
+        similar_playable=SIMILAR_PLAYABLE_COUNT,
     )
 
 
@@ -369,6 +382,10 @@ def hub_faqs() -> list[dict[str, str]]:
             "q": "Will Witchbrook run on Mac, Linux, or Steam Deck?",
             "a_html": 'Native Mac and Linux builds are not planned; Steam lists Windows 10+ (64-bit), a quad-core CPU, 8 GB RAM, and a 4 GB VRAM DX11 GPU as minimum specs. The developers stated the game runs well through Proton on Steam Deck, while formal Valve Steam Deck verification status remains pending. See <a href="/witchbrook/co-op-multiplayer/#pc-specs">PC &amp; Steam Deck specs</a>.',
         },
+        {
+            "q": "What upcoming games like Witchbrook launch in 2027, and what can I play now?",
+            "a_html": f'Confirmed 2027 releases include Monsterest (Feb 15, 2027 EA), Petal Runner (Mar 8, 2027), Grave Seasons (Mar 9, 2027, Game Pass), Neverway (2027), and co-op RPG My Time at Evershine (2027), with Wylde Society, Kitori Academy, and Haunted Chocolatier still TBA. Meanwhile, Songs of Glimmerwick, Moonlight Peaks, and Fields of Mistria 1.0 are already playable. Filter all {SIMILAR_TOTAL} titles in our <a href="/witchbrook/games-like-witchbrook/">Games Like Witchbrook Database</a>.',
+        },
     ]
 
 
@@ -398,7 +415,7 @@ def build_hub(page: dict) -> str:
   <div class="wb-stage-in">
     <div class="wb-stage-copy">
       <p class="wb-stage-kicker">
-        <span class="wb-crest-tag">Gone Gold · Pre-Release</span>
+        <span class="wb-crest-tag">Gone Gold · Pre-Release Information</span>
         <span>Updated {esc(DATA['updated'])} · Mossport Enrollment</span>
       </p>
       <h1>{esc(page['h1'])}</h1>
@@ -457,6 +474,7 @@ def build_hub(page: dict) -> str:
 <section id="latest-updates">
   <h2>Latest Pre-Launch Updates</h2>
   <ul class="wb-updates-list">
+    <li><span class="wb-update-date">2026-12-23</span><span>Published the <a href="/witchbrook/games-like-witchbrook/">Upcoming &amp; Playable Games Like Witchbrook Database</a> comparing {SIMILAR_TOTAL} verified titles ({SIMILAR_UPCOMING_COUNT} upcoming 2027+ releases and {SIMILAR_PLAYABLE_COUNT} playable now) with Switch, co-op, price, and free demo filters.</span></li>
     <li><span class="wb-update-date">2026-12-21</span><span>Published the <a href="/witchbrook/dev-updates/">Witchbrook Dev Updates &amp; Oracle Tracker</a> covering the Dec 16 Gone Gold announcement, all {UPDATES_COUNT} official developer updates ({OFFICIAL_BLOG_COUNT} dev blogs on witchbrook.com + {STEAM_ONLY_COUNT} Steam First Look), {ORACLE_COUNT} Witchbrook Oracle issues, and {LANG_COUNT} launch languages.</span></li>
     <li><span class="wb-update-date">2026-12-21</span><span>Expanded the <a href="/witchbrook/co-op-multiplayer/">Co-Op &amp; Crossplay Guide</a> with Dec 16 official multiplayer rules: Sunroom, Overlook, and Waterwheel cottages, solo building permits, telekinesis decorating, character vs host-world progression, and offline host behavior.</span></li>
     <li><span class="wb-update-date">2026-12-21</span><span>Updated the <a href="/witchbrook/characters-romance/">Characters &amp; Romance Database</a> with Dec 16 co-op Going Steady exclusivity rules plus expanded Vivi Barcenas and Klaus Landry profiles.</span></li>
@@ -515,6 +533,7 @@ def build_hub(page: dict) -> str:
       </tbody>
     </table>
   </div>
+  <p>Looking for more options while waiting for January 28? Filter all {SIMILAR_TOTAL} verified 2027 releases and playable magic life sims in our <a href="/witchbrook/games-like-witchbrook/">Upcoming &amp; Playable Games Like Witchbrook Database</a>.</p>
 </section>
 
 <section id="launch-plan">
@@ -723,6 +742,7 @@ def build_dev_updates(page: dict) -> str:
     {img_tag('/assets/witchbrook/winter-broom-coop.webp', 'Three Witchbrook co-op players named Rafe, Rory, and Niamh flying brooms down a snowy evening street in Chester Farm while business requests appear at top left', loading='lazy')}
     <figcaption>Winter evening broom flight in online co-op near Chester Farm showing active witch business delivery objectives at top left.</figcaption>
   </figure>
+  <p>Wait until {esc(DATA['release_date'])} or want something to play right now? Browse {SIMILAR_TOTAL} verified 2027 upcoming releases and playable alternatives in our <a href="/witchbrook/games-like-witchbrook/">Games Like Witchbrook Database</a>.</p>
 </section>
 
 {render_faq_block(faqs, 'Witchbrook Dev Updates FAQ')}
@@ -981,6 +1001,7 @@ def build_coop(page: dict) -> str:
     {img_tag('/assets/witchbrook/coop-festival.webp', 'Online co-op players including Josh, Millie, and Ethan gathering at a Mossport market with stalls and the Dough Bros truck', loading='lazy')}
     <figcaption>Online co-op players with visible nameplates exploring a seasonal Mossport market together.</figcaption>
   </figure>
+  <p>Need local split-screen or an active co-op magic life sim before {esc(DATA['release_short'])}? Filter all {SIMILAR_COOP_COUNT} verified co-op titles in our <a href="/witchbrook/games-like-witchbrook/">Games Like Witchbrook Database</a>.</p>
 </section>
 
 <section id="yew-lane">
@@ -1214,6 +1235,7 @@ def build_about(page: dict) -> str:
     <li><a href="/witchbrook/characters-romance/">Characters &amp; Romance Database</a> — searchable roster of {TOTAL_COVENMATES} covenmate slots ({REVEALED_COUNT} revealed) with portraits, birthdays, addresses, and co-op Going Steady rules.</li>
     <li><a href="/witchbrook/co-op-multiplayer/">Co-Op &amp; Crossplay Guide</a> — 1–4 player online co-op, Sunroom/Overlook/Waterwheel cottages, character vs host progression, Switch 1/2 crossplay, and Steam specs.</li>
     <li><a href="/witchbrook/mossport-map/">Mossport Map &amp; Travel Guide</a> — illustrated official map overview, {AREA_COUNT} grouped areas, and confirmed travel modes.</li>
+    <li><a href="/witchbrook/games-like-witchbrook/">Upcoming &amp; Playable Games Like Witchbrook</a> — searchable comparison database of {SIMILAR_TOTAL} verified titles ({SIMILAR_UPCOMING_COUNT} upcoming 2027+ releases and {SIMILAR_PLAYABLE_COUNT} playable now) filtered by Switch support, co-op, pricing, and free demos.</li>
   </ul>
 </section>
 <section>
@@ -1313,9 +1335,222 @@ def update_sitemap() -> None:
     path.write_text(text.replace("\n", nl), encoding="utf-8", newline="")
 
 
+def build_similar_games(page: dict) -> str:
+    rows = []
+    for idx, g in enumerate(SIMILAR_GAMES):
+        status_cls = "wb-tag-upcoming" if g["status"] == "upcoming" else "wb-tag-yes"
+        coop_cls = "wb-tag-yes" if g["coop"] else "wb-tag-tbd"
+        demo_badge = '<span class="wb-tag wb-tag-yes">Free Demo</span>' if g["has_demo"] else '<span class="wb-tag wb-tag-tbd">No Demo</span>'
+        rows.append(
+            f'<tr id="game-{esc(g["slug"])}" data-order="{idx}" data-name="{esc(g["name"])}" '
+            f'data-status="{esc(g["status"])}" data-coop="{"yes" if g["coop"] else "no"}" '
+            f'data-switch="{"yes" if g["on_switch"] else "no"}" data-demo="{"yes" if g["has_demo"] else "no"}" '
+            f'data-date-sort="{esc(g["date_sort"])}" data-price-sort="{g["price_sort"]}" '
+            f'data-tags="{esc(g["tags"])}">'
+            f'<td><div class="wb-game-cell">'
+            f'{img_tag(g["thumb"], g["alt"], loading="eager" if idx < 4 else "lazy", cls="wb-game-thumb")}'
+            f'<div class="wb-game-meta"><strong>{esc(g["name"])}</strong><small>{esc(g["developer"])}</small></div>'
+            f'</div></td>'
+            f'<td><span class="wb-tag {status_cls}">{esc(g["status_label"])}</span><br><small>{esc(g["release_date"])}</small></td>'
+            f'<td>{esc(g["platforms"])}</td>'
+            f'<td><span class="wb-tag {coop_cls}">{esc(g["coop_label"])}</span><div class="wb-sub-tags">{demo_badge}</div></td>'
+            f'<td><strong>{esc(g["price"])}</strong></td>'
+            f'<td>{esc(g["pillar"])}</td>'
+            "</tr>"
+        )
+
+    upcoming_cards = "".join(
+        '<article class="wb-card">'
+        f'<h3><a href="#game-{esc(g["slug"])}">{esc(g["name"])}</a> — {esc(g["release_date"])}</h3>'
+        f'<p><strong>{esc(g["platforms"])}</strong> · {esc(g["coop_label"])}{" · Free Steam Demo" if g["has_demo"] else ""}</p>'
+        f'<p>{esc(g["blurb"])}</p>'
+        "</article>"
+        for g in SIMILAR_UPCOMING
+    )
+
+    playable_2026 = [g for g in SIMILAR_PLAYABLE if g["date_sort"] >= "2025-09-01"]
+    playable_classic = [g for g in SIMILAR_PLAYABLE if g["date_sort"] < "2025-09-01"]
+
+    recent_cards = "".join(
+        '<article class="wb-card">'
+        f'<h3><a href="#game-{esc(g["slug"])}">{esc(g["name"])}</a> ({esc(g["release_date"])} · {esc(g["price"])})</h3>'
+        f'<p><strong>{esc(g["platforms"])}</strong> · {esc(g["coop_label"])}{" · Free Demo" if g["has_demo"] else ""}</p>'
+        f'<p>{esc(g["blurb"])}</p>'
+        "</article>"
+        for g in playable_2026
+    )
+
+    classic_cards = "".join(
+        '<article class="wb-card">'
+        f'<h3><a href="#game-{esc(g["slug"])}">{esc(g["name"])}</a> ({esc(g["price"])})</h3>'
+        f'<p><strong>{esc(g["platforms"])}</strong> · {esc(g["coop_label"])}{" · Free Demo" if g["has_demo"] else ""}</p>'
+        f'<p>{esc(g["blurb"])}</p>'
+        "</article>"
+        for g in playable_classic
+    )
+
+    faqs = [
+        {
+            "q": "What are the best upcoming games like Witchbrook launching in 2027?",
+            "a_html": f'Among {SIMILAR_UPCOMING_COUNT} unreleased titles tracked here, five have confirmed 2027 dates or windows: Monsterest (Feb 15, 2027 Steam EA), Petal Runner (Mar 8, 2027), Grave Seasons (Mar 9, 2027, Day One Xbox Game Pass), Neverway (2027), and online co-op RPG My Time at Evershine (2027). Wylde Society, Kitori Academy, and Haunted Chocolatier remain TBA without locked release dates.',
+        },
+        {
+            "q": "Are Moonlight Peaks and Songs of Glimmerwick still upcoming?",
+            "a_html": "No. Older roundups still list them as coming soon, but both already launched in 2026: Moonlight Peaks released on July 6, 2026 on Steam (followed by Nintendo Switch, Switch 2, PS5, and Android) with a free demo, and Songs of Glimmerwick launched on Steam on September 30, 2026 with a free demo.",
+        },
+        {
+            "q": "What are the best games like Witchbrook on Nintendo Switch right now?",
+            "a_html": "For playable Nintendo Switch witch and magic life sims today, pick Wylde Flowers (story-led modern coven and broom flight), Moonlight Peaks (supernatural farming and potions, also on Switch 2), Little Witch in the Woods (pixel-art apprentice witch, released on Switch in Sep 2026), or Fae Farm and Sun Haven if you want fantasy farming.",
+        },
+        {
+            "q": "Which games like Witchbrook support online or couch co-op?",
+            "a_html": f'Out of {SIMILAR_TOTAL} tracked titles, {SIMILAR_COOP_COUNT} support multiplayer: Fae Farm (1–4 online), Sun Haven (up to 8 online on PC), Witchspire (PC Early Access co-op), Stardew Valley (online plus local split-screen, which Witchbrook lacks), and upcoming 2027 RPG My Time at Evershine (online and LAN co-op). Check our <a href="/witchbrook/co-op-multiplayer/">Witchbrook Co-Op Guide</a> for Mossport\'s exact 1–4 player rules.',
+        },
+    ]
+
+    main_html = f"""
+<nav class="wb-breadcrumb" aria-label="Breadcrumb">
+  <a href="/witchbrook/">Witchbrook</a><span class="sep">&rsaquo;</span>
+  <span>Games Like Witchbrook</span>
+</nav>
+<p class="wb-meta-line">
+  <span class="wb-pill wb-pill-emerald">Pre-Release Information</span>
+  <span>Heartopia.Life · Updated {esc(page['updated'])} · {SIMILAR_TOTAL} verified games ({SIMILAR_UPCOMING_COUNT} upcoming 2027+ · {SIMILAR_PLAYABLE_COUNT} playable now)</span>
+</p>
+<h1>{esc(page['h1'])}</h1>
+<div class="wb-answer-box">
+  <p><strong>With Witchbrook gone gold for {esc(DATA['release_date'])} ({esc(DATA['price_usd'])} / Game Pass), {SIMILAR_UPCOMING_COUNT} upcoming games share its cozy pixel-art, magic-school, or supernatural town DNA</strong>—led in 2027 by <strong>Grave Seasons</strong> (Mar 9, Game Pass), <strong>Petal Runner</strong> (Mar 8), <strong>Monsterest</strong> (Feb 15 EA), <strong>Neverway</strong> (2027), and co-op RPG <strong>My Time at Evershine</strong> (2027), plus TBA picks <strong>Kitori Academy</strong>, <strong>Wylde Society</strong>, and <strong>Haunted Chocolatier</strong>.</p>
+  <p>If you want something to play tonight while waiting, <strong>Songs of Glimmerwick</strong>, <strong>Moonlight Peaks</strong>, <strong>Fields of Mistria 1.0</strong>, and <strong>REKA 1.0</strong> all launched in 2026 despite older lists still calling them upcoming.</p>
+</div>
+
+<div class="wb-filter-bar filter-bar" role="region" aria-label="Search and sort games like Witchbrook">
+  <div class="wb-filter-field">
+    <label for="wb-sim-search">Search game, platform, or vibe</label>
+    <input id="wb-sim-search" type="search" placeholder="e.g. Switch, Game Pass, Demo, co-op, magic school, pixel...">
+  </div>
+  <div class="wb-filter-field">
+    <label for="wb-sim-sort">Sort order</label>
+    <select id="wb-sim-sort">
+      <option value="timeline">Recommended (Upcoming → Playable)</option>
+      <option value="newest">Release date (Newest first)</option>
+      <option value="price-asc">Steam price (Lowest first)</option>
+      <option value="name">Title (A–Z)</option>
+    </select>
+  </div>
+  <button id="wb-sim-reset" type="button" class="wb-filter-reset">Clear filter</button>
+</div>
+
+<div class="wb-chip-bar" role="group" aria-label="Quick filters for games like Witchbrook">
+  <button type="button" class="wb-chip is-active" data-sim-filter="all" aria-pressed="true">All ({SIMILAR_TOTAL})</button>
+  <button type="button" class="wb-chip" data-sim-filter="upcoming" aria-pressed="false">Upcoming 2027+ ({SIMILAR_UPCOMING_COUNT})</button>
+  <button type="button" class="wb-chip" data-sim-filter="playable" aria-pressed="false">Playable Now ({SIMILAR_PLAYABLE_COUNT})</button>
+  <button type="button" class="wb-chip" data-sim-filter="coop" aria-pressed="false">Online Co-Op ({SIMILAR_COOP_COUNT})</button>
+  <button type="button" class="wb-chip" data-sim-filter="switch" aria-pressed="false">Nintendo Switch / 2 ({SIMILAR_SWITCH_COUNT})</button>
+  <button type="button" class="wb-chip" data-sim-filter="demo" aria-pressed="false">Free Demo ({SIMILAR_DEMO_COUNT})</button>
+</div>
+
+<p id="wb-sim-count" class="wb-filter-status" role="status" aria-live="polite">Showing {SIMILAR_TOTAL} of {SIMILAR_TOTAL} verified games like Witchbrook.</p>
+<div id="wb-sim-empty" class="wb-empty-state" hidden>
+  <span>No games match your search and filter combination.</span>
+  <button id="wb-sim-empty-reset" type="button" class="wb-filter-reset">Show all {SIMILAR_TOTAL}</button>
+</div>
+
+<p class="wb-scroll-hint">Swipe table horizontally to compare release dates, Switch support, co-op, Steam prices, and demos.</p>
+<div class="wb-table-wrap">
+  <table id="games-database">
+    <thead>
+      <tr><th>Game &amp; Developer</th><th>Status &amp; Date</th><th>Confirmed Platforms</th><th>Co-Op &amp; Demo</th><th>Steam Price</th><th>Closest Witchbrook Pillar</th></tr>
+    </thead>
+    <tbody id="wb-sim-tbody">{"".join(rows)}</tbody>
+  </table>
+</div>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#best-picks">Best Pick by Mood</a>
+  <a href="#upcoming-2027">{SIMILAR_UPCOMING_COUNT} Upcoming 2027+ Releases</a>
+  <a href="#playable-now">{SIMILAR_PLAYABLE_COUNT} Playable Now</a>
+  <a href="#key-comparisons">Witchbrook vs Moonlight Peaks &amp; Haunted Chocolatier</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+<section id="best-picks">
+  <h2>Which Game Should You Pick First?</h2>
+  <p>Witchbrook combines four distinct hooks—magic college classes, isometric pixel art, online co-op, and town romance—so no single game replaces all four. Pick based on what you want most before Witchbrook opens on the <a href="https://store.steampowered.com/app/1846700/Witchbrook/" rel="noopener noreferrer" target="_blank">official Steam store page</a>:</p>
+  <div class="wb-table-wrap">
+    <table>
+      <thead>
+        <tr><th>What You Want Most</th><th>Play Right Now</th><th>Wishlist for 2027+</th><th>Why It Fits</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Magic school classes &amp; campus life</strong></td><td><a href="#game-songs-of-glimmerwick">Songs of Glimmerwick</a> ($24.99, Demo)</td><td><a href="#game-kitori-academy">Kitori Academy</a> (TBA)</td><td>Both center on being an apprentice student taking classes and tending campus gardens rather than pure farming.</td></tr>
+        <tr><td><strong>Cozy pixel-art witch &amp; town romance</strong></td><td><a href="#game-fields-of-mistria">Fields of Mistria</a> ($13.99) or <a href="#game-little-witch-in-the-woods">Little Witch in the Woods</a> ($19.99)</td><td><a href="#game-grave-seasons">Grave Seasons</a> (Mar 9, 2027)</td><td>Fields of Mistria wins on pixel romance depth; Little Witch in the Woods nails the apprentice-witch potion routine.</td></tr>
+        <tr><td><strong>Online co-op with friends</strong></td><td><a href="#game-sun-haven">Sun Haven</a> (PC up to 8) or <a href="#game-fae-farm">Fae Farm</a> (1–4)</td><td><a href="#game-my-time-at-evershine">My Time at Evershine</a> (2027)</td><td>Active magical co-op today; if you need couch split-screen instead, pick <a href="#game-stardew-valley">Stardew Valley</a>.</td></tr>
+        <tr><td><strong>Nintendo Switch / Switch 2 handheld play</strong></td><td><a href="#game-wylde-flowers">Wylde Flowers</a> or <a href="#game-moonlight-peaks">Moonlight Peaks</a></td><td><a href="#game-grave-seasons">Grave Seasons</a> / <a href="#game-neverway">Neverway</a></td><td>Wylde Flowers gives full voice-acted coven witchcraft on Switch; Moonlight Peaks adds native Switch 2 support and a free Switch demo.</td></tr>
+        <tr><td><strong>Zero-cost test tonight (Free Demo)</strong></td><td><a href="#game-moonlight-peaks">Moonlight Peaks</a> / <a href="#game-songs-of-glimmerwick">Songs of Glimmerwick</a> / <a href="#game-reka">REKA</a></td><td><a href="#game-petal-runner">Petal Runner</a> / <a href="#game-neverway">Neverway</a> / <a href="#game-monsterest">Monsterest</a></td><td>All six offer live free demos on Steam right now—useful while Witchbrook has no public demo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="upcoming-2027">
+  <h2>{SIMILAR_UPCOMING_COUNT} Upcoming Games Like Witchbrook (2027 &amp; TBA Watchlist)</h2>
+  <p>Every title below is verified unreleased ahead of the 2027 launch calendar. Five carry confirmed 2027 release dates or windows, while three high-demand magic and supernatural sims remain TBA. Check our <a href="/witchbrook/dev-updates/">Witchbrook Dev Updates tracker</a> if you are comparing launch timelines against January 28, 2027.</p>
+  <div class="wb-card-grid">{upcoming_cards}</div>
+</section>
+
+<div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+<section id="playable-now">
+  <h2>{SIMILAR_PLAYABLE_COUNT} Playable Games Like Witchbrook Right Now</h2>
+  <h3>6 Recent 2025–2026 Releases (Often Mislabeled as Upcoming)</h3>
+  <p>Many search results still list these titles as "coming soon," but Steam and console store checks confirm all six are already live to play today:</p>
+  <div class="wb-card-grid">{recent_cards}</div>
+
+  <h3>4 Proven Switch &amp; Co-Op Classics</h3>
+  <p>If you want a finished multiplayer or Nintendo Switch backup while waiting for <a href="/witchbrook/characters-romance/">Mossport's 11 covenmates</a> and <a href="/witchbrook/mossport-map/">seaside map</a>, these four hold up best:</p>
+  <div class="wb-card-grid">{classic_cards}</div>
+</section>
+
+<section id="key-comparisons">
+  <h2>Witchbrook vs Moonlight Peaks vs Haunted Chocolatier</h2>
+  <p>Two of the most searched head-to-head matchups around Witchbrook are <strong>Moonlight Peaks</strong> (now playable) and ConcernedApe's <strong>Haunted Chocolatier</strong> (confirmed still undated on the <a href="https://www.hauntedchocolatier.net/faq/" rel="noopener noreferrer" target="_blank">official Haunted Chocolatier FAQ</a>). For Stardew Valley differences, see the <a href="/witchbrook/#stardew-comparison">Witchbrook vs Stardew Valley table</a> on our hub.</p>
+  <div class="wb-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Feature</th><th>Witchbrook</th><th>Moonlight Peaks</th><th>Haunted Chocolatier</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Release Status</strong></td><td>Jan 28, 2027 (Gone Gold)</td><td>Out Now (Jul 6, 2026 Steam; Switch/2 &amp; PS5)</td><td>TBA (No release date or Steam page)</td></tr>
+        <tr><td><strong>Core Fantasy</strong></td><td>Magic college classes, witch errands &amp; seaside town life</td><td>Vampire farming by moonlight, potions &amp; supernatural town</td><td>Running a haunted castle chocolate shop with action-RPG combat</td></tr>
+        <tr><td><strong>Visual Style</strong></td><td>Detailed isometric 2.5D pixel art</td><td>Stylized 3D gothic cozy art</td><td>Top-down 2D pixel art</td></tr>
+        <tr><td><strong>Multiplayer</strong></td><td>1–4 online co-op (no split-screen)</td><td>Single-player only</td><td>Single-player focus</td></tr>
+        <tr><td><strong>Playable Demo</strong></td><td>No Steam demo</td><td>Free demo on Steam &amp; Switch</td><td>No demo</td></tr>
+        <tr><td><strong>Steam Price</strong></td><td>{esc(DATA['price_usd'])} (Day One Game Pass)</td><td>$34.99</td><td>TBD</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{render_faq_block(faqs, 'Games Like Witchbrook FAQ')}
+{render_related(page['related'])}
+<div id="heartopia_in_content_3" class="heartopia-ad-slot"></div>
+"""
+    return render_shell(
+        page,
+        main_html,
+        schemas=[breadcrumb_schema(page), faq_schema(SITE + route_for(page["slug"]), faqs)],
+        extra_css=["/assets/guide-article-layout.css"],
+        extra_scripts=[f'<script src="{SIMILAR_JS}" defer></script>'],
+        include_ads=True,
+    )
+
+
 def main() -> None:
     builders = {
         "": build_hub,
+        "games-like-witchbrook": build_similar_games,
         "dev-updates": build_dev_updates,
         "characters-romance": build_characters,
         "co-op-multiplayer": build_coop,
