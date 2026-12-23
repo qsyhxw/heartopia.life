@@ -89,16 +89,16 @@ body.witchbrook-theme {
 .wb-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   flex-wrap: nowrap;
   white-space: nowrap;
 }
 .wb-nav a {
   color: #f4ece0;
   text-decoration: none;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
-  padding: 8px 12px;
+  padding: 8px 10px;
   border-radius: 8px;
   min-height: 44px;
   display: inline-flex;

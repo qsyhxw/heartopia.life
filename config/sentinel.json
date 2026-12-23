@@ -140,9 +140,11 @@
       "note": "监控 Witchbrook 官方 Dev Blog、发售前预载/解锁时间、第 11 位 Covenmate 公布、跨平台 FAQ 与发售后补丁及旧公告正文修订，不自动改写页面。",
       "affected": [
         "/witchbrook/ (Witchbrook 专区首页、发售状态、10 语言与 FAQ)",
+        "/witchbrook/preorder-editions/ (5 大商店预购状态、$24.99 定价、Game Pass、Switch 1/2 与实体版)",
+        "/witchbrook/gameplay-classes/ (40–50h 学年循环、魔法课程、驱魔与 Thorn Woods、11 层捏脸与小屋)",
         "/witchbrook/dev-updates/ (官方开发者更新归档、Oracle 与里程碑追踪)",
-        "/witchbrook/co-op-multiplayer/ (4 人线上联机、三座小屋、跨平台矩阵与 Steam Deck 状态)",
-        "/witchbrook/characters-romance/ (11 槽位角色名录、第 11 位公布与恋爱机制)",
+        "/witchbrook/co-op-multiplayer/ (4 人线上联机、三座小屋、Xbox Play Anywhere 跨存档与 Steam Deck)",
+        "/witchbrook/characters-romance/ (11 槽位角色名录、第 11 位公布、教授 NPC 与恋爱机制)",
         "/witchbrook/mossport-map/ (Mossport 区域地图与交通方式)",
         "/witchbrook/games-like-witchbrook/ (18 款即将发售与现玩同类游戏对比库)"
       ]
@@ -165,6 +167,7 @@
       "note": "强校验发售状态、日期与 PC/Mac/Linux 平台字段；可选监测预购/首发美元定价、折扣与公开 Demo 上线变动（未发售阶段缺失记 null，一旦上线即触发提醒），不自动改写页面。",
       "affected": [
         "/witchbrook/ (专区首页发售状态、价格与无 Demo 核对)",
+        "/witchbrook/preorder-editions/ (Steam 预购开放、美元售价、折扣与 Demo 状态核对)",
         "/witchbrook/dev-updates/ (发售里程碑、价格与 Demo 状态表)",
         "/witchbrook/co-op-multiplayer/ (PC 定价、平台支持与系统要求)",
         "/witchbrook/games-like-witchbrook/ (Witchbrook 发售日/定价/Demo 对比基准)"
