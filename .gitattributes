@@ -1,2 +1,24 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Enforce LF on generated game hubs, scripts, data, config, workflows, and hashed static assets
+# so Windows worktree checkouts never flip LF to CRLF and break LF-only / SHA-256 gates.
+.gitattributes text eol=lf
+_worker.js text eol=lf
+assets/**/*.js text eol=lf
+assets/**/*.css text eol=lf
+config/*.json text eol=lf
+data/*.json text eol=lf
+scripts/*.py text eol=lf
+scripts/*.mjs text eol=lf
+scripts/*.json text eol=lf
+tests/*.py text eol=lf
+tests/*.mjs text eol=lf
+tests/*.json text eol=lf
+.github/workflows/*.yml text eol=lf
+cozy-farm-life-simulator/**/*.html text eol=lf
+cozy-game-restoration/**/*.html text eol=lf
+dreadmoor/**/*.html text eol=lf
+loftia/**/*.html text eol=lf
+petit-planet/**/*.html text eol=lf
+witchbrook/**/*.html text eol=lf

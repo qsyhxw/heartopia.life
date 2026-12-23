@@ -322,14 +322,14 @@ def check(path, root, domain, allow):
     # A video's "Watch on YouTube" caption link is creator credit, not an outbound step (08 video rules).
     no_video = re.sub(r'(?is)<figure class="yt-embed">.*?</figure>', "", main)
     for href in re.findall(r'(?i)<a\b[^>]*href="(https?://[^"]+)"', no_video):
-        host = urlparse(href).netloc.lower().removeprefix("www.")
-        if domain and host.endswith(domain):
+        host = (urlparse(href).hostname or "").lower().removeprefix("www.")
+        if domain and (host == domain or host.endswith("." + domain)):
             continue
         ext.append(href)
     limits = FORMATS.get(fmt or "other") or FORMATS["other"]
     max_ext = allow.get(url, {}).get("max_external", limits[0])
     if len(ext) > max_ext:
-        findings.append(("BLOCK", f"external links {len(ext)} > {max_ext} ({len(set(urlparse(e).netloc for e in ext))} domains)"))
+        findings.append(("BLOCK", f"external links {len(ext)} > {max_ext} ({len(set((urlparse(e).hostname or '').lower() for e in ext))} domains)"))
 
     # Video thumbnails are the creator's artwork, not page media (08 video rules, v3.21).
     # Official promo / store / background art does not count as task screenshots on inner pages (08, v3.36).
@@ -665,7 +665,54 @@ def self_test():
             if has_blk != expect_block:
                 raise RuntimeError(f"Asset ?v= check ({label}={ver_tok}) expected block={expect_block}, got {f}")
 
-    print("content_gate.py self-test PASS (4 valid FAQ layouts + 8 strict mutations blocked + 5 ?v= date/hash checks).")
+        # v3.83: verify explicit trust-page image exemption (without skipping banned-phrase checks)
+        # and strict same-domain matching against suffix-collision hosts (e.g. notexample.com).
+        def _mk_page(rel_path, main_html, title="Sample Guide Page Title For Self Test Check"):
+            p = troot / rel_path
+            p.parent.mkdir(parents=True, exist_ok=True)
+            desc = "Concise self-test description covering key details for regression verification of page checks."
+            p.write_text(
+                f'<!doctype html><html lang="en"><head><title>{title}</title>'
+                f'<meta name="description" content="{desc}"></head>'
+                f'<body data-format="other"><main><h1>{title}</h1>{main_html}</main></body></html>\n',
+                encoding="utf-8",
+            )
+            return p
+
+        for trust_rel in ("game-hub/about/index.html", "game-hub/contact/index.html"):
+            tp = _mk_page(trust_rel, "<p>Independent fan guide with verified facts and clear contact details.</p>")
+            _, _, tf = check(tp, troot, "example.com", {})
+            if any(lvl == "BLOCK" for lvl, _ in tf):
+                raise RuntimeError(f"Trust page {trust_rel} with 0 images should not BLOCK, got {tf}")
+
+        tp_bad = _mk_page("game-hub/about/index.html", "<p>Note: we have not personally tested these builds.</p>")
+        _, _, tf_bad = check(tp_bad, troot, "example.com", {})
+        if not any(lvl == "BLOCK" and "banned phrase" in msg for lvl, msg in tf_bad):
+            raise RuntimeError(f"Trust page with banned phrase must still BLOCK, got {tf_bad}")
+
+        non_trust = _mk_page("game-hub/guide/index.html", "<p>Plain guide page without any gameplay images.</p>")
+        _, _, nf = check(non_trust, troot, "example.com", {})
+        if not any(lvl == "BLOCK" and "images 0 < 1" in msg for lvl, msg in nf):
+            raise RuntimeError(f"Non-trust page with 0 images must BLOCK, got {nf}")
+
+        spoof_links = "".join(f'<a href="https://notexample.com/p{i}">Link {i}</a>' for i in range(4))
+        spoof_page = _mk_page("game-hub/about/index.html", f"<p>{spoof_links}</p>")
+        _, _, sf = check(spoof_page, troot, "example.com", {})
+        if not any(lvl == "BLOCK" and "external links 4 > 3" in msg for lvl, msg in sf):
+            raise RuntimeError(f"Suffix-collision host notexample.com must count as external, got {sf}")
+
+        same_links = (
+            '<a href="https://example.com/a">A</a>'
+            '<a href="https://www.example.com/b">B</a>'
+            '<a href="https://sub.example.com/c">C</a>'
+            '<a href="https://docs.example.com/d">D</a>'
+        )
+        same_page = _mk_page("game-hub/about/index.html", f"<p>{same_links}</p>")
+        _, _, smf = check(same_page, troot, "example.com", {})
+        if any(lvl == "BLOCK" and "external links" in msg for lvl, msg in smf):
+            raise RuntimeError(f"Legitimate same-domain/subdomain links should not count as external, got {smf}")
+
+    print("content_gate.py self-test PASS (4 valid FAQ layouts + 8 strict mutations blocked + 5 ?v= checks + 6 trust/domain checks).")
     return 0
 
 
