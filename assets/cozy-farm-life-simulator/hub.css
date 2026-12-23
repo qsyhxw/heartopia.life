@@ -1,0 +1,581 @@
+/* Cozy Farm Life Simulator hub layout — edge-to-edge harvest barn hero + trophy pulse strip + editorial split */
+body.cfls-hub main.cf-hub-main {
+  width: 100%;
+  margin: 0;
+  padding: 0 0 40px;
+}
+
+/* Full-bleed autumn barn hero */
+.cf-hero-band {
+  width: 100%;
+  background:
+    radial-gradient(circle at 82% 24%, rgba(244, 198, 104, 0.28), transparent 46%),
+    linear-gradient(135deg, #3c1911 0%, #7d281a 52%, #24482c 100%);
+  color: #fffdf7;
+  padding: 26px 20px 44px;
+  border-bottom: 4px solid #c98624;
+}
+
+.cf-hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 26px;
+  align-items: center;
+}
+
+.cf-hero-copy {
+  min-width: 0;
+}
+
+.cf-hero-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: rgba(27, 14, 10, 0.72);
+  border: 1px solid rgba(246, 213, 145, 0.52);
+  color: #ffe7b3;
+  font-size: 0.84rem;
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+
+.cf-hero-status .cf-nowrap {
+  white-space: nowrap;
+}
+
+body.cfls-hub .cf-hero-copy h1 {
+  color: #ffffff;
+  font-size: clamp(1.78rem, 3.6vw, 2.55rem);
+  margin: 0 0 10px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.42);
+}
+
+.cf-hero-lead {
+  margin: 0 0 16px;
+  color: #f8eedc;
+  font-size: 1.02rem;
+  max-width: 56ch;
+}
+
+.cf-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cf-btn-primary,
+.cf-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 750;
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cf-btn-primary {
+  background: #f5c049;
+  color: #24180e;
+  border: 2px solid #ffe29a;
+}
+
+.cf-btn-primary:hover {
+  background: #ffd166;
+  color: #1c120a;
+}
+
+.cf-btn-secondary {
+  background: #2b1812;
+  color: #ffe7b3;
+  border: 2px solid #f4c668;
+}
+
+.cf-btn-secondary:hover {
+  background: #422419;
+  color: #ffffff;
+}
+
+.cf-hero-visual {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cf-hero-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 3px solid #f4c668;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+  background: #231610;
+}
+
+.cf-hero-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 290px;
+  object-fit: cover;
+}
+
+.cf-hero-mini-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cf-hero-stat-pill {
+  background: rgba(27, 14, 10, 0.62);
+  border: 1.5px solid rgba(246, 213, 145, 0.45);
+  border-radius: 10px;
+  padding: 9px 12px;
+  min-width: 0;
+}
+
+.cf-hero-stat-pill strong {
+  display: block;
+  color: #ffe09c;
+  font-size: 0.95rem;
+}
+
+.cf-hero-stat-pill span {
+  display: block;
+  color: #efe3cf;
+  font-size: 0.82rem;
+}
+
+/* Overlapping trophy pulse strip */
+.cf-hub-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.cf-pulse-strip {
+  margin-top: -24px;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 6px 18px rgba(43, 24, 18, 0.12);
+}
+
+.cf-pulse-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cf-pulse-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.cf-pulse-head a {
+  color: var(--forest);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.cf-pulse-head a:hover {
+  text-decoration: underline;
+}
+
+.cf-pulse-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cf-pulse-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.cf-pulse-item:hover {
+  border-color: var(--barn);
+  background: #fff8e6;
+}
+
+.cf-pulse-item img {
+  width: 38px;
+  height: 38px;
+  border-radius: 7px;
+  border: 1.5px solid var(--line-strong);
+  background: #231a14;
+  flex-shrink: 0;
+}
+
+.cf-pulse-meta {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cf-pulse-meta strong {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.cf-pulse-meta span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 750;
+  color: var(--barn);
+  margin-top: 2px;
+}
+
+/* Editorial asymmetric task entries (2 featured + 4 compact ledger rows) */
+.cf-hub-section {
+  margin-top: 28px;
+}
+
+.cf-hub-section > h2 {
+  font-size: clamp(1.32rem, 2.4vw, 1.65rem);
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--line);
+}
+
+.cf-featured-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.cf-feature-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-left: 6px solid var(--barn);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.cf-feature-card.cf-accent-forest {
+  border-left-color: var(--forest);
+}
+
+.cf-feature-card:hover {
+  background: #fff9ec;
+  border-color: var(--barn);
+}
+
+.cf-feature-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cf-feature-kicker {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--barn);
+  margin-bottom: 4px;
+}
+
+.cf-feature-card.cf-accent-forest .cf-feature-kicker {
+  color: var(--forest);
+}
+
+.cf-feature-body h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.cf-feature-body p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.cf-feature-thumb {
+  width: 150px;
+  height: 100px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  object-fit: cover;
+  display: block;
+}
+
+.cf-task-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cf-task-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.cf-task-row:hover {
+  border-color: var(--forest);
+  background: #f5f9f2;
+}
+
+.cf-task-row img {
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  border: 1.5px solid var(--line-strong);
+  background: #231a14;
+  flex-shrink: 0;
+}
+
+.cf-task-row-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cf-task-row-text strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.cf-task-row-text span {
+  display: block;
+  font-size: 0.87rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Updates & quick jump bar */
+.cf-updates-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cf-updates-list li {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 15px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.cf-updates-list a {
+  display: block;
+  font-weight: 750;
+  color: var(--forest);
+  text-decoration: none;
+  margin-bottom: 4px;
+}
+
+.cf-updates-list a:hover {
+  text-decoration: underline;
+}
+
+.cf-updates-list small {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+/* System preview showcase */
+.cf-system-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cf-system-card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cf-system-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 2px solid var(--line);
+}
+
+.cf-system-card-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.cf-system-card-body h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.cf-system-card-body p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.cf-system-card-body a {
+  margin-top: auto;
+  color: var(--barn);
+  font-weight: 750;
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.cf-system-card-body a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1020px) {
+  .cf-pulse-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cf-featured-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-system-grid,
+  .cf-updates-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .cf-hero-band {
+    padding: 14px 14px 26px;
+  }
+
+  .cf-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  body.cfls-hub .cf-hero-copy h1 {
+    font-size: 1.52rem;
+    margin-bottom: 8px;
+  }
+
+  .cf-hero-lead {
+    font-size: 0.92rem;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .cf-hero-status {
+    font-size: 0.78rem;
+    padding: 5px 9px;
+    margin-bottom: 8px;
+  }
+
+  .cf-hero-frame img {
+    max-height: 142px;
+  }
+
+  .cf-hero-mini-row {
+    display: none;
+  }
+
+  .cf-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .cf-btn-primary,
+  .cf-btn-secondary {
+    padding: 9px 10px;
+    font-size: 0.88rem;
+  }
+
+  .cf-hub-container {
+    padding: 0 14px;
+  }
+
+  .cf-pulse-strip {
+    margin-top: -16px;
+    padding: 12px;
+  }
+
+  .cf-pulse-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .cf-pulse-item {
+    padding: 8px;
+    gap: 7px;
+  }
+
+  .cf-pulse-item img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .cf-feature-card {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .cf-feature-thumb {
+    width: 100%;
+    height: 140px;
+  }
+
+  .cf-task-ledger,
+  .cf-system-grid,
+  .cf-updates-list {
+    grid-template-columns: 1fr;
+  }
+}

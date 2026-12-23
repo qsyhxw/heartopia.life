@@ -1,0 +1,293 @@
+{
+  "game": "cozy-farm-life-simulator",
+  "name": "Cozy Farm Life Simulator",
+  "short_name": "Cozy Farm Life",
+  "subtitle": "TROPHIES, PLATFORMS & FARMING GUIDES",
+  "hub_url": "/cozy-farm-life-simulator/",
+  "updated": "2026-12-23",
+  "updated_long": "December 23, 2026",
+  "updated_short": "Dec 23, 2026",
+  "developer": "Own It Interactive",
+  "ps5_publisher": "OWN IT SOLUTIONS SA",
+  "steam_appid": 5070270,
+  "steam_release_date": "Dec 10, 2026",
+  "ps5_release_date": "Aug 27, 2026",
+  "steam_price_us": "$5.99",
+  "steam_sale_us": "$4.79",
+  "steam_sale_pct": 20,
+  "steam_sale_ends_utc": "Dec 24, 2026 18:00 UTC",
+  "ps5_price_us": "$9.99",
+  "ps5_rating": "3.58 / 5",
+  "ps5_rating_count": 24,
+  "contact_email": "contact@heartopia.life",
+  "data_version": "Steam AppID 5070270 & US PS Store snapshot (2026-12-23)",
+  "official_links": [
+    {
+      "label": "Steam Store Page (PC & Linux)",
+      "url": "https://store.steampowered.com/app/5070270/Cozy_Farm_Life_Simulator/"
+    },
+    {
+      "label": "PlayStation Store (PS5 US)",
+      "url": "https://store.playstation.com/en-us/product/EB2797-PPSA39250_00-0545245991654234"
+    },
+    {
+      "label": "Steam Global Achievements",
+      "url": "https://steamcommunity.com/achievements/5070270"
+    }
+  ],
+  "nav": [
+    { "slug": "", "label": "Overview", "href": "/cozy-farm-life-simulator/" },
+    { "slug": "trophies-achievements", "label": "Trophies", "href": "/cozy-farm-life-simulator/trophies-achievements/" },
+    { "slug": "ps5-steam-platforms", "label": "PS5 & Steam", "href": "/cozy-farm-life-simulator/ps5-steam-platforms/" },
+    { "slug": "pets-animals-guide", "label": "Pets & Livestock", "href": "/cozy-farm-life-simulator/pets-animals-guide/" },
+    { "slug": "crops-mutations-beginner-guide", "label": "Beginner & Crops", "href": "/cozy-farm-life-simulator/crops-mutations-beginner-guide/" }
+  ],
+  "steam_languages": [
+    "English",
+    "French",
+    "Italian",
+    "German",
+    "Spanish - Spain",
+    "Japanese",
+    "Korean",
+    "Polish",
+    "Portuguese - Brazil",
+    "Russian",
+    "Simplified Chinese",
+    "Turkish",
+    "Ukrainian"
+  ],
+  "ps5_languages": [
+    "Chinese (Simplified)",
+    "English",
+    "French (France)",
+    "German",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Polish",
+    "Portuguese (Brazil)",
+    "Russian",
+    "Spanish",
+    "Spanish (Mexico)",
+    "Turkish",
+    "Ukrainian"
+  ],
+  "regional_steam_prices": [
+    { "region": "United States (USD)", "base": "$5.99", "launch_sale": "$4.79 (-20%)", "notes": "US PS5 Store base price is $9.99 ($4.00 higher)" },
+    { "region": "United Kingdom (GBP)", "base": "£4.59", "launch_sale": "£3.67 (-20%)", "notes": "Includes Windows and Linux / SteamOS 3.0 builds" },
+    { "region": "Germany / Eurozone (EUR)", "base": "5,39€", "launch_sale": "4,31€ (-20%)", "notes": "Steam Cloud and Family Sharing included" },
+    { "region": "Japan (JPY)", "base": "¥950", "launch_sale": "¥760 (-20%)", "notes": "Japanese interface supported on both Steam and PS5" }
+  ],
+  "platforms": [
+    {
+      "platform": "Steam (Windows PC)",
+      "status": "Available (Dec 10, 2026)",
+      "price": "$5.99 USD ($4.79 launch sale)",
+      "mode": "Single-player only",
+      "extras": "{steam_ach_total} achievements, Steam Cloud, Family Sharing, Save Anytime, Partial Controller Support (Xbox & PlayStation)"
+    },
+    {
+      "platform": "Steam (Linux / SteamOS 3.0)",
+      "status": "Available (Dec 10, 2026)",
+      "price": "Included with Steam copy",
+      "mode": "Single-player only",
+      "extras": "Official Ubuntu 22.04 / SteamOS 3.0 specs; Steam Deck compatibility listed as Unknown"
+    },
+    {
+      "platform": "PlayStation 5",
+      "status": "Available (Aug 27, 2026 US)",
+      "price": "$9.99 USD",
+      "mode": "1 player (offline play enabled)",
+      "extras": "{trophy_total} trophies (incl. Platinum), DualSense vibration, PS5 & PS Portal cloud streaming with PS Plus Premium"
+    },
+    {
+      "platform": "macOS / Mac",
+      "status": "Not available",
+      "price": "N/A",
+      "mode": "N/A",
+      "extras": "No native macOS Steam build listed as of Dec 23, 2026"
+    },
+    {
+      "platform": "Nintendo Switch / Xbox / Mobile",
+      "status": "Not available",
+      "price": "N/A",
+      "mode": "N/A",
+      "extras": "No official Own It Interactive release on Switch, Xbox, iOS, or Android"
+    }
+  ],
+  "system_requirements": [
+    { "tier": "Windows Minimum", "os": "Windows 10/11 (64-bit)", "cpu": "AMD R5 1600 or equivalent", "ram": "8 GB RAM", "gpu": "NVIDIA GeForce GTX 1050 or equivalent", "storage": "10 GB (DX11)" },
+    { "tier": "Windows Recommended", "os": "Windows 10/11 (64-bit)", "cpu": "AMD R5 3600X or equivalent", "ram": "16 GB RAM", "gpu": "NVIDIA GeForce RTX 2060 or equivalent", "storage": "10 GB (DX11)" },
+    { "tier": "Linux / SteamOS Minimum", "os": "Ubuntu 22.04 LTS or SteamOS 3.0 (64-bit)", "cpu": "Dual-core 2.0 GHz (x86_64)", "ram": "4 GB RAM", "gpu": "NVIDIA GeForce GTX 670", "storage": "8 GB" },
+    { "tier": "Linux / SteamOS Recommended", "os": "Ubuntu 22.04 LTS or SteamOS 3.0 (64-bit)", "cpu": "Quad-core 3.0 GHz (x86_64)", "ram": "8 GB RAM", "gpu": "NVIDIA GeForce GTX 970", "storage": "10 GB" }
+  ],
+  "trophies": [
+    { "slug": "farm-master", "name": "Farm Master", "desc": "Unlock all other trophies.", "ps5_grade": "platinum", "steam_pct": null, "rare": false, "category": "progression", "stage": "Platinum", "icon": "golden-harvest.webp", "tip": "PS5 exclusive Platinum; unlocks once all base trophies are earned." },
+    { "slug": "first-seed", "name": "First Seed", "desc": "Plant your first seed.", "ps5_grade": "bronze", "steam_pct": 92.4, "rare": false, "category": "farming", "stage": "Early", "icon": "first-seed.webp", "tip": "Buy starter seeds and plant into your initial field bed right away." },
+    { "slug": "first-harvest", "name": "First Harvest", "desc": "Harvest your first crop.", "ps5_grade": "bronze", "steam_pct": 91.1, "rare": false, "category": "farming", "stage": "Early", "icon": "first-harvest.webp", "tip": "Collect your first matured plant by hand from the starting bed." },
+    { "slug": "first-sale", "name": "First Sale", "desc": "Sell your first harvested crop.", "ps5_grade": "bronze", "steam_pct": 90.3, "rare": false, "category": "progression", "stage": "Early", "icon": "first-sale.webp", "tip": "Walk up to the Market stand and sell your initial harvest for seed capital." },
+    { "slug": "carrot-farmer", "name": "Carrot Farmer", "desc": "Harvest 10 carrots.", "ps5_grade": "bronze", "steam_pct": 86.9, "rare": false, "category": "farming", "stage": "Early", "icon": "carrot-farmer.webp", "tip": "Plant full rows of carrots during your first few cycles to clear this quickly." },
+    { "slug": "first-mutation", "name": "First Mutation", "desc": "Harvest your first mutated crop.", "ps5_grade": "bronze", "steam_pct": 85.7, "rare": false, "category": "farming", "stage": "Early", "icon": "first-mutation.webp", "tip": "Keep beds planted across rain, frost, and storm cycles so weather mutations trigger naturally." },
+    { "slug": "new-field", "name": "New Field", "desc": "Buy your first additional field bed.", "ps5_grade": "bronze", "steam_pct": 68.9, "rare": false, "category": "progression", "stage": "Early", "icon": "new-field.webp", "tip": "Reinvest your early Market sales into a third planting bed to multiply harvest speed." },
+    { "slug": "new-horizon", "name": "New Horizon", "desc": "Reach Level 4.", "ps5_grade": "bronze", "steam_pct": 67.6, "rare": false, "category": "progression", "stage": "Early", "icon": "new-horizon.webp", "tip": "Chain fast harvests and Market sales until your farm level hits 4, unlocking mid-tier crops." },
+    { "slug": "first-pet", "name": "First Pet", "desc": "Hatch your first pet from an egg.", "ps5_grade": "bronze", "steam_pct": 63.0, "rare": false, "category": "pets", "stage": "Early", "icon": "first-pet.webp", "tip": "Place a pet egg into an incubator under the heat lamp and collect the pet once hatched." },
+    { "slug": "mutation-collector", "name": "Mutation Collector", "desc": "Harvest 50 mutated crops.", "ps5_grade": "gold", "steam_pct": 58.8, "rare": false, "category": "farming", "stage": "Mid", "icon": "mutation-collector.webp", "tip": "Keep every unlocked bed planted during dynamic weather and stack mutation-boosting tools and pets." },
+    { "slug": "rich-farmer", "name": "Rich Farmer", "desc": "Earn a total of $1,000.", "ps5_grade": "silver", "steam_pct": 54.6, "rare": false, "category": "progression", "stage": "Mid", "icon": "rich-farmer.webp", "tip": "Tracks cumulative income; reinvest into beds, mutated crops, and livestock without hoarding cash." },
+    { "slug": "hungry-friend", "name": "Hungry Friend", "desc": "Feed a pet for the first time.", "ps5_grade": "bronze", "steam_pct": 50.4, "rare": false, "category": "pets", "stage": "Early", "icon": "hungry-friend.webp", "tip": "After hatching your first pet, bring food to it directly to trigger your first feeding tick." },
+    { "slug": "strawberry-farmer", "name": "Strawberry Farmer", "desc": "Harvest 25 strawberries.", "ps5_grade": "bronze", "steam_pct": 44.1, "rare": false, "category": "farming", "stage": "Mid", "icon": "strawberry-farmer.webp", "tip": "Dedicate a full bed once strawberries unlock; multi-fruit harvests finish 25 quickly." },
+    { "slug": "golden-harvest", "name": "Golden Harvest", "desc": "Earn a total of $5,000.", "ps5_grade": "gold", "steam_pct": 32.7, "rare": false, "category": "progression", "stage": "Mid", "icon": "golden-harvest.webp", "tip": "Combine weather-mutated harvests with steady chicken eggs and cow milk sales." },
+    { "slug": "stored-goods", "name": "Stored Goods", "desc": "Store 50 crops in the storage.", "ps5_grade": "bronze", "steam_pct": 31.0, "rare": false, "category": "tools", "stage": "Mid", "icon": "stored-goods.webp", "tip": "Deposit surplus fast-growing harvests into storage rather than selling every batch immediately." },
+    { "slug": "potato-farmer", "name": "Potato Farmer", "desc": "Harvest 25 potatoes.", "ps5_grade": "bronze", "steam_pct": 28.1, "rare": false, "category": "farming", "stage": "Mid", "icon": "potato-farmer.webp", "tip": "Run two back-to-back potato beds while leveling up toward Level 4 and beyond." },
+    { "slug": "pet-caretaker", "name": "Pet Caretaker", "desc": "Feed pets 30 times.", "ps5_grade": "silver", "steam_pct": 23.9, "rare": false, "category": "pets", "stage": "Mid", "icon": "pet-caretaker.webp", "tip": "Hatch multiple pets early so hunger cycles overlap; feed every active pet between crop runs." },
+    { "slug": "fruit-warehouse", "name": "Fruit Warehouse", "desc": "Store 200 crops in the storage.", "ps5_grade": "silver", "steam_pct": 23.5, "rare": false, "category": "tools", "stage": "Mid", "icon": "fruit-warehouse.webp", "tip": "Bank high-yield multi-fruit harvests (berries, tomatoes, tree fruit) into storage while chasing Global Supplier." },
+    { "slug": "tree-farmer", "name": "Tree Farmer", "desc": "Harvest from trees 100 times.", "ps5_grade": "silver", "steam_pct": 21.4, "rare": false, "category": "farming", "stage": "Mid", "icon": "tree-farmer.webp", "tip": "Plant fruit trees as soon as they unlock so you can pick recurring yields alongside field beds." },
+    { "slug": "pumpkin-farmer", "name": "Pumpkin Farmer", "desc": "Harvest 10 pumpkins.", "ps5_grade": "bronze", "steam_pct": 18.4, "rare": false, "category": "farming", "stage": "Mid", "icon": "pumpkin-farmer.webp", "tip": "Reserve one expanded bed for pumpkins; frost weather also turns them into high-value mutated pumpkins." },
+    { "slug": "tool-collector", "name": "Tool Collector", "desc": "Buy 5 different tools.", "ps5_grade": "silver", "steam_pct": 14.7, "rare": false, "category": "tools", "stage": "Mid", "icon": "tool-collector.webp", "tip": "Purchase five distinct handheld or plot tools from the shop rather than five copies of one tool." },
+    { "slug": "everything-grows", "name": "Everything Grows", "desc": "Harvest 30 different crop types.", "ps5_grade": "gold", "steam_pct": 10.9, "rare": false, "category": "farming", "stage": "Late", "icon": "everything-grows.webp", "tip": "Buy at least one seed packet of every newly unlocked variety as you level up and plant it immediately." },
+    { "slug": "egg-business", "name": "Egg Business", "desc": "Sell 50 chicken eggs.", "ps5_grade": "silver", "steam_pct": 10.9, "rare": false, "category": "pets", "stage": "Mid", "icon": "egg-business.webp", "tip": "Stock the chicken pen trough consistently, collect from the Fresh EGGS coop crate, and sell all 50 eggs." },
+    { "slug": "watermelon-farmer", "name": "Watermelon Farmer", "desc": "Harvest 10 watermelons.", "ps5_grade": "bronze", "steam_pct": 10.0, "rare": false, "category": "farming", "stage": "Late", "icon": "watermelon-farmer.webp", "tip": "Grow watermelons once mid-to-late crop tiers unlock; pair with fertilizer to shorten the 10-crop run." },
+    { "slug": "global-supplier", "name": "Global Supplier", "desc": "Complete 5 global storage goals.", "ps5_grade": "gold", "steam_pct": 9.6, "rare": true, "category": "tools", "stage": "Late", "icon": "global-supplier.webp", "tip": "Check active global storage requests before selling harvests and route requested crops into storage first." },
+    { "slug": "tool-master", "name": "Tool Master", "desc": "Install 4 different tools on a plot.", "ps5_grade": "silver", "steam_pct": 7.5, "rare": true, "category": "tools", "stage": "Late", "icon": "tool-master.webp", "tip": "Place four distinct plot-mounted tools on the same land plot simultaneously (Steam raw text: 'Instal 4 diferent tools on a plot')." },
+    { "slug": "fertilizer-expert", "name": "Fertilizer Expert", "desc": "Use fertilizer 30 times.", "ps5_grade": "silver", "steam_pct": 7.1, "rare": true, "category": "tools", "stage": "Late", "icon": "fertilizer-expert.webp", "tip": "Apply fertilizer packets regularly across active planting beds instead of saving them only for late crops." },
+    { "slug": "water-master", "name": "Water Master", "desc": "Use the Watering Can 70 times.", "ps5_grade": "silver", "steam_pct": 6.7, "rare": true, "category": "tools", "stage": "Late", "icon": "water-master.webp", "tip": "Do not abandon the handheld Watering Can completely after buying automated plot tools until you cross 70 uses." },
+    { "slug": "animal-kingdom", "name": "Animal Kingdom", "desc": "Hatch 10 pets from eggs.", "ps5_grade": "gold", "steam_pct": 6.3, "rare": true, "category": "pets", "stage": "Late", "icon": "animal-kingdom.webp", "tip": "Keep both incubator stations loaded back-to-back while farming cash for Full Farm and Milk Business." },
+    { "slug": "full-farm", "name": "Full Farm", "desc": "Unlock all field beds.", "ps5_grade": "gold", "steam_pct": 5.0, "rare": true, "category": "progression", "stage": "Late", "icon": "full-farm.webp", "tip": "Unlock every expandable land plot and purchase every individual planting bed inside each plot." },
+    { "slug": "milk-business", "name": "Milk Business", "desc": "Sell 20,000 ml of milk.", "ps5_grade": "silver", "steam_pct": 2.1, "rare": true, "category": "pets", "stage": "Late", "icon": "milk-business.webp", "tip": "Rarest Steam achievement (2.1%, Steam raw text: 'Sell 20.000 ml of milk'). Buy cows early, keep stalls fed with hay bales, and sell milk steadily." }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "title": "Cozy Farm Life Simulator Guide — Trophies, PS5 & Steam",
+      "h1": "Cozy Farm Life Simulator Guide & Wiki",
+      "description": "Cozy Farm Life Simulator guides for PS5 and Steam: {trophy_total} trophies & {steam_ach_total} achievements tracker, $5.99 vs $9.99 pricing, pet hatching, cows & mutations.",
+      "section": "Hub",
+      "format": "hub",
+      "nav": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-23",
+      "og_image": "/assets/cozy-farm-life-simulator/promo/hero-barn.webp"
+    },
+    {
+      "slug": "trophies-achievements",
+      "title": "Cozy Farm Life Simulator Trophy & Achievement Guide ({trophy_total})",
+      "h1": "Cozy Farm Life Simulator Trophy & Achievement Guide",
+      "description": "Filter all {trophy_total} PS5 trophies and {steam_ach_total} Steam achievements with Dec 23, 2026 Steam unlock rates, Pet Caretaker steps, and Milk Business route.",
+      "section": "Trophies",
+      "format": "database",
+      "nav": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-23",
+      "og_image": "/assets/cozy-farm-life-simulator/frames/mutated-crops-fertilizer.webp",
+      "related": ["pets-animals-guide", "crops-mutations-beginner-guide", "ps5-steam-platforms", ""]
+    },
+    {
+      "slug": "ps5-steam-platforms",
+      "title": "Cozy Farm Life Simulator PS5 vs Steam: Price, Specs & Info",
+      "h1": "Cozy Farm Life Simulator PS5 vs Steam Platforms & Price",
+      "description": "Compare Cozy Farm Life Simulator on Steam ($5.99, Windows/Linux) vs PS5 ($9.99, 3.58/5). Check co-op, demo, Switch/mobile status, and official PC specs.",
+      "section": "Platforms",
+      "format": "platform",
+      "nav": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-23",
+      "og_image": "/assets/cozy-farm-life-simulator/store-ui/steam-store-specs.webp",
+      "related": ["trophies-achievements", "crops-mutations-beginner-guide", "pets-animals-guide", ""]
+    },
+    {
+      "slug": "pets-animals-guide",
+      "title": "Cozy Farm Life Simulator Pets, Chickens & Cows Guide",
+      "h1": "Cozy Farm Life Simulator Pets, Eggs & Milk Guide",
+      "description": "Hatch and evolve pets in incubators, finish Pet Caretaker (30 feeds) and Animal Kingdom (hatch 10 pets), and scale cows for 20,000 ml of milk.",
+      "section": "Pets & Livestock",
+      "format": "beginner",
+      "nav": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-23",
+      "og_image": "/assets/cozy-farm-life-simulator/frames/pet-incubators.webp",
+      "related": ["trophies-achievements", "crops-mutations-beginner-guide", "ps5-steam-platforms", ""]
+    },
+    {
+      "slug": "crops-mutations-beginner-guide",
+      "title": "Cozy Farm Life Simulator Beginner, Crops & Mutations Guide",
+      "h1": "Cozy Farm Life Simulator Beginner, Crops & Mutations",
+      "description": "First-30-minute Cozy Farm Life Simulator loop: priority crops, rain/frost/lightning mutations, plot tools, storage goals, and unlocking all field beds.",
+      "section": "Beginner & Crops",
+      "format": "beginner",
+      "nav": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-23",
+      "og_image": "/assets/cozy-farm-life-simulator/frames/watering-tomatoes.webp",
+      "related": ["trophies-achievements", "pets-animals-guide", "ps5-steam-platforms", ""]
+    },
+    {
+      "slug": "about",
+      "title": "About Cozy Farm Life Simulator Guides on Heartopia.Life",
+      "h1": "About Cozy Farm Life Simulator Guides",
+      "description": "Editorial scope, official store and Steam achievement verification standards, and update policy for the unofficial Cozy Farm Life Simulator section.",
+      "section": "Info",
+      "format": "other",
+      "nav": false,
+      "footer": false,
+      "plain": true,
+      "updated": "2026-12-23",
+      "og_image": "/assets/cozy-farm-life-simulator/promo/hero-barn.webp"
+    },
+    {
+      "slug": "contact",
+      "title": "Contact Cozy Farm Life Simulator Guides Editorial Team",
+      "h1": "Contact Cozy Farm Life Simulator Guides",
+      "description": "Report outdated PS5 or Steam pricing, trophy changes, or farming mechanic updates for the Cozy Farm Life Simulator section on Heartopia.Life.",
+      "section": "Info",
+      "format": "other",
+      "nav": false,
+      "footer": false,
+      "plain": true,
+      "updated": "2026-12-23",
+      "og_image": "/assets/cozy-farm-life-simulator/promo/hero-barn.webp"
+    }
+  ],
+  "hub_faqs": [
+    {
+      "q": "What platforms is Cozy Farm Life Simulator available on?",
+      "a": "Cozy Farm Life Simulator is officially available on PlayStation 5 (US release August 27, 2026) and PC via Steam for Windows 10/11 and Linux / SteamOS 3.0 (released December 10, 2026). There is no official version on Nintendo Switch, Xbox, macOS, iOS, or Android.",
+      "link_href": "/cozy-farm-life-simulator/ps5-steam-platforms/",
+      "link_label": "Compare PS5 vs Steam specs and pricing"
+    },
+    {
+      "q": "Why is Cozy Farm Life Simulator cheaper on Steam than on PS5?",
+      "a": "In the United States, the Steam listing is priced at $5.99 USD (discounted 20% to $4.79 until December 24, 2026 at 18:00 UTC), while the US PlayStation Store lists the PS5 version at $9.99 USD. Both editions contain the same core single-player farming loop.",
+      "link_href": "/cozy-farm-life-simulator/ps5-steam-platforms/#pricing",
+      "link_label": "View regional Steam and PS5 prices"
+    },
+    {
+      "q": "Does Cozy Farm Life Simulator have multiplayer or co-op?",
+      "a": "No. Steam lists Cozy Farm Life Simulator as single-player only, and the US PlayStation Store specifies 1 player with offline play enabled. Neither edition includes online co-op, local split-screen, or crossplay.",
+      "link_href": "/cozy-farm-life-simulator/ps5-steam-platforms/#features",
+      "link_label": "Check controller, cloud save, and platform features"
+    },
+    {
+      "q": "How do you unlock the Pet Caretaker trophy or achievement?",
+      "a": "Pet Caretaker requires feeding hatched pets 30 cumulative times (after hatching a pet egg in an incubator and completing your first feed for Hungry Friend). Running multiple hatched pets at once speeds up the 30-feed total because their hunger timers tick in parallel.",
+      "link_href": "/cozy-farm-life-simulator/trophies-achievements/#pet-caretaker",
+      "link_label": "Read the Pet Caretaker step-by-step route"
+    },
+    {
+      "q": "What is the rarest trophy or achievement in Cozy Farm Life Simulator?",
+      "a": "{rarest_name} ({rarest_desc}) is the rarest achievement on Steam at {rarest_pct}% global unlock rate in the December 23, 2026 snapshot, followed by Full Farm (Unlock all field beds) at 5.0% and Animal Kingdom (Hatch 10 pets from eggs) at 6.3%.",
+      "link_href": "/cozy-farm-life-simulator/trophies-achievements/?filter=rare#trophy-table",
+      "link_label": "Filter all {rare_count} rare achievements under 10%"
+    },
+    {
+      "q": "Is there a free official demo for Cozy Farm Life Simulator?",
+      "a": "As of December 23, 2026, neither the US Steam store page (AppID 5070270) nor the US PlayStation Store listing offers an active official free demo.",
+      "link_href": "/cozy-farm-life-simulator/ps5-steam-platforms/#worth-buying",
+      "link_label": "See who should buy or skip the game"
+    }
+  ]
+}
