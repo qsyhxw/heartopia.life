@@ -7,8 +7,8 @@
   "theme_css": "/assets/loftia/theme.css",
   "hub_css": "/assets/loftia/hub.css",
   "brand_icon": "/assets/loftia/icons/propeller.webp",
-  "updated": "2026-12-22",
-  "updated_label": "December 22, 2026",
+  "updated": "2026-12-23",
+  "updated_label": "December 23, 2026",
   "version": "Frosted Skies Update",
   "contact_email": "contact@heartopia.life",
   "nav": [
@@ -50,6 +50,13 @@
   ],
   "latest_updates": [
     {
+      "slug": "money-making",
+      "title": "Best Ways to Make Money (Dew), Shipping Bin Cap & Hydrofarms",
+      "date": "2026-12-23",
+      "note": "Early-to-endgame Dew loops, 16 top dishes, 23 crops, Vending Machines & Hydrofarm recipes",
+      "icon": "radish-kimchi"
+    },
+    {
       "slug": "updates",
       "title": "Loftia Update Today & All {{EA_PATCH_COUNT}} EA Patch Notes",
       "date": "2026-12-22",
@@ -62,13 +69,6 @@
       "date": "2026-12-22",
       "note": "{{ESTELLA_TOTAL_DEW}} price table, Holiday Chests (3 Purple Keys), Snowballs & Penguin",
       "icon": "estella-fireplace"
-    },
-    {
-      "slug": "secret-loftian",
-      "title": "The Secret Loftian: All 11 Answers & Bubble Wand",
-      "date": "2026-12-21",
-      "note": "Exact Pebble-to-Kun gift order, clues & fast Gridfall routing",
-      "icon": "locator"
     }
   ],
   "hub_groups": [
@@ -93,7 +93,7 @@
         {
           "slug": "money-making",
           "title": "Money-Making & Best Food",
-          "summary": "23 crops ranked by Dew/hr and 16 top-profit dishes like Radish Kimchi.",
+          "summary": "Early-to-endgame Dew loops, 16 dishes (+45 Dew), 23 crops, Shipping Bin cap & Hydrofarms.",
           "icon": "radish-kimchi"
         },
         {
@@ -303,7 +303,7 @@
       "card": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-22"
+      "updated": "2026-12-23"
     },
     {
       "slug": "fishing",
@@ -373,7 +373,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-23",
       "related": [
         "pineapple",
         "beginner-guide",
@@ -392,7 +392,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-23",
       "related": [
         "materials",
         "rail-boots",
