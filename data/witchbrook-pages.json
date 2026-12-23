@@ -4,7 +4,7 @@
   "subtitle": "MAGIC COLLEGE & MOSSPORT GUIDES",
   "hub_url": "/witchbrook/",
   "updated": "2026-12-23",
-  "data_version": "Official witchbrook.com & Steam AppID 1846700 snapshot (2026-12-23, Gone Gold)",
+  "data_version": "Official witchbrook.com, Steam, Nintendo eShop, PS Store & Xbox Store snapshot (2026-12-23, Gone Gold)",
   "milestone_status": "Gone Gold (confirmed Dec 16, 2026)",
   "release_date": "January 28, 2027",
   "release_short": "Jan 28, 2027",
@@ -31,10 +31,12 @@
   ],
   "nav": [
     { "slug": "", "label": "Witchbrook", "href": "/witchbrook/" },
+    { "slug": "preorder-editions", "label": "Pre-Order", "href": "/witchbrook/preorder-editions/" },
+    { "slug": "gameplay-classes", "label": "Gameplay", "href": "/witchbrook/gameplay-classes/" },
     { "slug": "dev-updates", "label": "Dev Updates", "href": "/witchbrook/dev-updates/" },
-    { "slug": "characters-romance", "label": "Characters & Romance", "href": "/witchbrook/characters-romance/" },
-    { "slug": "co-op-multiplayer", "label": "Co-Op & Crossplay", "href": "/witchbrook/co-op-multiplayer/" },
-    { "slug": "mossport-map", "label": "Mossport Map", "href": "/witchbrook/mossport-map/" }
+    { "slug": "characters-romance", "label": "Characters", "href": "/witchbrook/characters-romance/" },
+    { "slug": "co-op-multiplayer", "label": "Co-Op", "href": "/witchbrook/co-op-multiplayer/" },
+    { "slug": "mossport-map", "label": "Map", "href": "/witchbrook/mossport-map/" }
   ],
   "pages": [
     {
@@ -51,6 +53,34 @@
       "og_image": "/assets/witchbrook/college-bridge.webp"
     },
     {
+      "slug": "preorder-editions",
+      "title": "Witchbrook Pre-Order, Price, Physical Editions & Stores",
+      "h1": "Witchbrook Pre-Order Status, Price & Editions Guide",
+      "description": "Witchbrook has no digital pre-orders yet. Check Jan 28, 2027 pricing ($24.99), Switch 1/2 & Xbox Play Anywhere specs, Game Pass, and physical editions.",
+      "section": "Buying",
+      "format": "platform",
+      "nav": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-23",
+      "og_image": "/assets/witchbrook/store-nintendo-switch2.webp",
+      "related": ["co-op-multiplayer", "dev-updates", "gameplay-classes", "games-like-witchbrook", ""]
+    },
+    {
+      "slug": "gameplay-classes",
+      "title": "Witchbrook Gameplay, Magic Classes, Combat & Customization",
+      "h1": "Witchbrook Gameplay, Magic Classes, Combat & Customization",
+      "description": "Explore Witchbrook's gameplay loop: magic classes, exams, witch business, Demon Hunting, 11-layer character creator, and cottage renovation.",
+      "section": "Gameplay",
+      "format": "beginner",
+      "nav": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-23",
+      "og_image": "/assets/witchbrook/alchemy-class.webp",
+      "related": ["preorder-editions", "characters-romance", "mossport-map", "games-like-witchbrook", ""]
+    },
+    {
       "slug": "games-like-witchbrook",
       "title": "18 Upcoming & Playable Games Like Witchbrook (2027 Guide)",
       "h1": "Upcoming & Playable Games Like Witchbrook",
@@ -62,7 +92,7 @@
       "plain": false,
       "updated": "2026-12-23",
       "og_image": "/assets/witchbrook/thumb-stardew.webp",
-      "related": ["dev-updates", "co-op-multiplayer", "characters-romance", "mossport-map", ""]
+      "related": ["preorder-editions", "gameplay-classes", "dev-updates", "co-op-multiplayer", ""]
     },
     {
       "slug": "dev-updates",
@@ -88,9 +118,9 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-21",
+      "updated": "2026-12-23",
       "og_image": "/assets/witchbrook/calico-romance.webp",
-      "related": ["dev-updates", "co-op-multiplayer", "mossport-map", ""]
+      "related": ["gameplay-classes", "co-op-multiplayer", "dev-updates", ""]
     },
     {
       "slug": "co-op-multiplayer",
@@ -149,6 +179,20 @@
   ],
   "hub_cards": [
     {
+      "title": "Pre-Order, Price & Physical Editions",
+      "summary": "Live check across all {stores} official stores: no digital pre-orders yet, $24.99 USD launch price, Switch 2 120 Hz TV output, Xbox Play Anywhere, and physical editions.",
+      "href": "/witchbrook/preorder-editions/",
+      "thumb": "/assets/witchbrook/thumb-platforms.webp",
+      "alt": "Mossport downtown street showing a local town bus, moped rider, and outdoor cafe seating"
+    },
+    {
+      "title": "Gameplay, Magic Classes & Customization",
+      "summary": "Official 40–50 hour Year 1 loop, {subjects} magic disciplines, Arcane Arts Demon Hunting, 11-layer gender-free character creator, and cottage renovation.",
+      "href": "/witchbrook/gameplay-classes/",
+      "thumb": "/assets/witchbrook/thumb-classes.webp",
+      "alt": "Professor Wixx leading a practical alchemy demonstration inside a Witchbrook classroom"
+    },
+    {
       "title": "Dev Updates, Gone Gold & Oracle",
       "summary": "Gone Gold milestone, all {updates} official developer updates ({official_blogs} dev blogs + Steam First Look), {oracle} Oracle issues, and {langs} languages.",
       "href": "/witchbrook/dev-updates/",
@@ -157,14 +201,14 @@
     },
     {
       "title": "Characters & Romance Roster",
-      "summary": "{revealed} of {total} covenmates revealed with birthdays, addresses, portraits, and Going Steady co-op rules.",
+      "summary": "{revealed} of {total} covenmates revealed with birthdays, addresses, portraits, faculty NPCs, and Going Steady co-op rules.",
       "href": "/witchbrook/characters-romance/",
       "thumb": "/assets/witchbrook/thumb-characters.webp",
       "alt": "Apartment above Calico in Mossport showing a heart icon above a pink-haired classmate"
     },
     {
       "title": "Co-Op, Cottages & Crossplay",
-      "summary": "1–4 player online co-op, Sunroom/Overlook/Waterwheel cottages, progression rules, and Switch 1/2 crossplay.",
+      "summary": "1–4 player online co-op, Sunroom/Overlook/Waterwheel cottages, Xbox Play Anywhere cloud saves, and Switch 1/2 crossplay.",
       "href": "/witchbrook/co-op-multiplayer/",
       "thumb": "/assets/witchbrook/thumb-coop.webp",
       "alt": "Online co-op players with visible nameplates visiting stalls and the Dough Bros truck at a Mossport market"
@@ -177,25 +221,100 @@
       "alt": "Illustrated Map of Mossport overview from Witchbrook College in the north to the southern coast"
     },
     {
-      "title": "Release Date, Price & Languages",
-      "summary": "Jan 28, 2027 digital launch at $24.99, Day One Xbox Game Pass, {langs} languages, and Steam PC specs.",
-      "href": "/witchbrook/#release-platforms",
-      "thumb": "/assets/witchbrook/thumb-platforms.webp",
-      "alt": "Mossport downtown street showing a local town bus, moped rider, and outdoor cafe seating"
-    },
-    {
-      "title": "Magic Classes & Progression",
-      "summary": "Alchemy, Astrology, Tarot, and Rituals exams plus earning College Merits and Stardew Valley comparison.",
-      "href": "/witchbrook/#magic-classes",
-      "thumb": "/assets/witchbrook/thumb-classes.webp",
-      "alt": "Professor Wixx leading a practical alchemy demonstration inside a Witchbrook classroom"
-    },
-    {
       "title": "Upcoming & Playable Games Like Witchbrook",
       "summary": "Filter {similar_total} verified titles ({similar_upcoming} upcoming 2027+ releases & {similar_playable} playable now) by Switch, co-op, price, and free demo.",
       "href": "/witchbrook/games-like-witchbrook/",
       "thumb": "/assets/witchbrook/thumb-stardew.webp",
       "alt": "Student witch watering a flower garden beside a glass greenhouse with a magic rain cloud in Witchbrook"
+    }
+  ],
+  "storefronts": [
+    {
+      "platform": "PC (Steam)",
+      "preorder_status": "Wishlist only (No Pre-Purchase)",
+      "price_display": "$24.99 USD announced (not yet priced on Steam)",
+      "file_size": "2 GB storage required",
+      "highlights": "Steam listing: Windows 10+ 64-bit, Steam Cloud, Family Sharing, Steam Achievements, full Xbox/PS controller support, no extra online fee; no Mac/Linux."
+    },
+    {
+      "platform": "Nintendo Switch 2 (US eShop)",
+      "preorder_status": "Releases 1/28/27 button disabled (Wishlist only)",
+      "price_display": "$24.99 listed on US eShop",
+      "file_size": "1.2 GB (estimated)",
+      "highlights": "US eShop: native Switch 2 Digital listing with 120 Hz output on compatible TVs, NSO Online Play & Save Data Cloud, family-group lending. Developers separately confirmed Day 1 Switch 1/2 crossplay."
+    },
+    {
+      "platform": "Nintendo Switch (US eShop)",
+      "preorder_status": "Releases 1/28/27 button disabled (Wishlist only)",
+      "price_display": "$24.99 listed on US eShop",
+      "file_size": "1.2 GB (estimated)",
+      "highlights": "US eShop: Nintendo Switch 2 backward compatibility listed as Supported; TV/Tabletop/Handheld modes, NSO Online Play & Save Data Cloud, family-group lending."
+    },
+    {
+      "platform": "PlayStation 5 (US PS Store)",
+      "preorder_status": "Announced — Add to Wishlist only",
+      "price_display": "$24.99 USD announced (not yet priced on PS Store)",
+      "file_size": "Not listed on PS Store",
+      "highlights": "US PS Store: PS5 only (no PS4); Remote Play supported; PS Plus required for 1–4 online co-op; displays 1/28/2027 07:00 AM EST (12:00 PM UTC) on that storefront."
+    },
+    {
+      "platform": "Xbox & Windows PC (Microsoft Store)",
+      "preorder_status": "Coming to Game Pass — Add to Wishlist only",
+      "price_display": "$24.99 USD announced / Game Pass (PC only & Ultimate)",
+      "file_size": "Not listed on Xbox Store",
+      "highlights": "Xbox Store: Xbox Play Anywhere (PC, Xbox One, Series X|S, Handheld), Smart Delivery, Optimized for Series X|S, 4K Ultra HD, 120 fps, VRR, Xbox cloud saves & cross-gen multiplayer; Coming to Game Pass (subscriptions listed: PC only & Ultimate)."
+    }
+  ],
+  "magic_subjects": [
+    {
+      "subject": "Alchemy & Potions",
+      "location": "Alchemy Laboratory (Campus)",
+      "unlock_stage": "Starter (Year 1)",
+      "skills": "Forage local Mossport flora and fauna to brew herbal teas, incense, topical salves, and advanced curative potions for townsfolk orders."
+    },
+    {
+      "subject": "Tarot & Divination",
+      "location": "College Observatory (Daytime)",
+      "unlock_stage": "Starter (Year 1)",
+      "skills": "Perform tarot readings to advise Mossport residents on love, travel, and finances as part of consultations and witch business requests."
+    },
+    {
+      "subject": "Astrology",
+      "location": "College Observatory (Nighttime)",
+      "unlock_stage": "Year 1 Progression",
+      "skills": "Nighttime telescope sessions tracking constellations and celestial alignments to expand your Knowledge Collection and divination mastery."
+    },
+    {
+      "subject": "Arcane Arts (Rituals & Demon Hunting)",
+      "location": "Arcane Arts Classroom",
+      "unlock_stage": "After passing Semester 1 & 2 exams",
+      "skills": "Higher-tier studies covering rituals and demons, plus Demon Hunting spells for Journeyman-ranked witches entering dangerous areas such as the Thorn Woods."
+    }
+  ],
+  "non_romance_npcs": [
+    {
+      "name": "Professor Carlyle",
+      "role": "Coven Leader & Spell Instructor",
+      "where": "Witchbrook College",
+      "details": "Benevolent coven head who guides enrolled students and provides one-on-one spellcasting tuition after each completed exam."
+    },
+    {
+      "name": "Professor Wixx",
+      "role": "College Faculty (Practical Alchemy)",
+      "where": "Witchbrook College Alchemy Laboratory",
+      "details": "Leads hands-on classroom demonstrations inside the Witchbrook College Alchemy Laboratory."
+    },
+    {
+      "name": "Fable",
+      "role": "Cottage Familiar",
+      "where": "Shadbrook Cottage",
+      "details": "Your late aunt's greedy cottage familiar who nudges you to launch your witch business so you can pay for college tuition."
+    },
+    {
+      "name": "Justin & Violet",
+      "role": "Harbour Home Furniture Shopkeepers",
+      "where": "Docklands (Harbour Home)",
+      "details": "Dad-and-daughter duo running Mossport's furniture store with rotating sets, multiple colourways, wallpapers, flooring, and lighting."
     }
   ],
   "dev_blogs": [

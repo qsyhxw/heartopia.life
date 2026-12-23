@@ -53,6 +53,11 @@ ORACLE_ISSUES = DATA["oracle_issues"]
 ORACLE_COUNT = len(ORACLE_ISSUES)
 LANGUAGES = DATA["languages"]
 LANG_COUNT = len(LANGUAGES)
+STOREFRONTS = DATA["storefronts"]
+STORE_COUNT = len(STOREFRONTS)
+MAGIC_SUBJECTS = DATA["magic_subjects"]
+SUBJECT_COUNT = len(MAGIC_SUBJECTS)
+NON_ROMANCE_NPCS = DATA["non_romance_npcs"]
 LATEST_BLOG = DEV_BLOGS[0]
 SIMILAR_GAMES = DATA["similar_games"]
 SIMILAR_TOTAL = len(SIMILAR_GAMES)
@@ -142,6 +147,8 @@ def fmt_text(template: str) -> str:
         similar_total=SIMILAR_TOTAL,
         similar_upcoming=SIMILAR_UPCOMING_COUNT,
         similar_playable=SIMILAR_PLAYABLE_COUNT,
+        stores=STORE_COUNT,
+        subjects=SUBJECT_COUNT,
     )
 
 
@@ -315,6 +322,7 @@ def render_shell(
     if include_ads:
         tail_scripts += AD_UNITS
 
+    lifecycle_attr = '' if page.get("plain") else ' data-lifecycle="pre-release"'
     raw = (
         "<!doctype html>\n"
         '<html lang="en">\n'
@@ -339,7 +347,7 @@ def render_shell(
         + "\n"
         + schema_tags
         + "\n</head>\n"
-        f'<body class="{" ".join(body_classes)}" data-format="{esc(page["format"])}" data-lifecycle="pre-release">\n'
+        f'<body class="{" ".join(body_classes)}" data-format="{esc(page["format"])}"{lifecycle_attr}>\n'
         '<a class="wb-skip" href="#main">Skip to content</a>\n'
         '<header class="wb-header"><div class="wb-header-inner">'
         f'<a class="wb-brand" href="/witchbrook/">Witchbrook<small>{esc(DATA["subtitle"])}</small></a>'
@@ -359,28 +367,32 @@ def hub_faqs() -> list[dict[str, str]]:
     names = ", ".join(c["name"] for c in REVEALED_COVENMATES)
     return [
         {
+            "q": "Can you pre-order Witchbrook digitally or physically right now?",
+            "a_html": 'No. As of December 23, 2026, digital pre-orders are not live on Steam, Nintendo eShop (Switch or Switch 2), PlayStation Store, or Xbox Store—only Wishlist buttons are active. Physical Standard and Collector\'s Editions arrive after the January 28, 2027 digital launch, with platforms and pre-order dates still unannounced. See the <a href="/witchbrook/preorder-editions/">Witchbrook Pre-Order, Price &amp; Editions Guide</a>.',
+        },
+        {
             "q": "When is the Witchbrook release date and has it gone gold?",
             "a_html": f"On December 16, 2026, Chucklefish confirmed that Witchbrook had passed console certification and <strong>gone gold</strong>, locking its simultaneous digital launch for <strong>{esc(DATA['release_date'])}</strong> across PC (Steam), Nintendo Switch, Nintendo Switch 2, PlayStation 5, Xbox One, and Xbox Series X|S. Read the full timeline in the <a href=\"/witchbrook/dev-updates/\">Witchbrook Dev Updates tracker</a>.",
         },
         {
-            "q": "How much does Witchbrook cost and is it on Xbox Game Pass?",
-            "a_html": f"Digital launch pricing is <strong>{esc(DATA['price_usd'])}</strong> across all platforms, and the game launches Day One on Xbox Game Pass for PC and Xbox consoles. See the <a href=\"/witchbrook/co-op-multiplayer/\">platforms and co-op matrix</a> for subscription details.",
+            "q": "How much does Witchbrook cost and which Xbox Game Pass tiers list it?",
+            "a_html": f"Chucklefish announced a <strong>{esc(DATA['price_usd'])}</strong> digital launch price (already displayed on both the Switch 1 and Switch 2 US eShop pages, with other regional prices to be shared closer to launch). On Microsoft platforms, Xbox Store lists Xbox Play Anywhere and Coming to Game Pass for <strong>PC Game Pass</strong> (PC only) and <strong>Xbox Game Pass Ultimate</strong>. See the <a href=\"/witchbrook/preorder-editions/\">5-store buying guide</a>.",
         },
         {
             "q": "Does Witchbrook have local couch co-op or split-screen?",
-            "a_html": 'No. Witchbrook supports 1–4 player online co-op only and does not include local same-screen split-screen. Read the <a href="/witchbrook/co-op-multiplayer/">Witchbrook Co-Op &amp; Crossplay Guide</a> for cottage unlocks, progression rules, and Switch 1/Switch 2 crossplay.',
+            "a_html": 'No. Witchbrook supports 1–4 player online co-op only and does not include local same-screen split-screen. Read the <a href="/witchbrook/co-op-multiplayer/">Witchbrook Co-Op &amp; Crossplay Guide</a> for cottage unlocks, progression rules, Xbox Play Anywhere saves, and Switch 1/Switch 2 crossplay.',
         },
         {
-            "q": "Is there a Witchbrook demo on Steam right now?",
-            "a_html": "No public playable demo is listed on Steam (AppID 1846700) as of December 21, 2026. All pages in this section track official pre-launch information.",
+            "q": "Is there a Witchbrook demo or Early Access listing right now?",
+            "a_html": "No public playable demo and no Early Access listing appear on Steam (AppID 1846700) or console storefronts as of December 23, 2026. All pages in this section track official pre-launch information.",
         },
         {
             "q": "How many romanceable characters are in Witchbrook?",
             "a_html": f'Witchbrook lists {TOTAL_COVENMATES} romanceable covenmate slots with no gender restrictions, and romance is optional. {REVEALED_COUNT} characters are introduced so far ({esc(names)}), with {UNREVEALED_COUNT} slot still marked Coming soon. Browse birthdays, homes, and portraits in the <a href="/witchbrook/characters-romance/">Characters &amp; Romance Guide</a>.',
         },
         {
-            "q": "Will Witchbrook run on Mac, Linux, or Steam Deck?",
-            "a_html": 'Native Mac and Linux builds are not planned; Steam lists Windows 10+ (64-bit), a quad-core CPU, 8 GB RAM, and a 4 GB VRAM DX11 GPU as minimum specs. The developers stated the game runs well through Proton on Steam Deck, while formal Valve Steam Deck verification status remains pending. See <a href="/witchbrook/co-op-multiplayer/#pc-specs">PC &amp; Steam Deck specs</a>.',
+            "q": "Will Witchbrook run on Mac, Linux, Mobile, or Steam Deck?",
+            "a_html": 'No Mac, Linux, PS4, iOS, or Android builds are announced; Steam lists Windows 10+ (64-bit), a quad-core CPU, 8 GB RAM, and a 4 GB VRAM DX11 GPU as minimum specs. The developers stated the game runs well through Proton on Steam Deck, while formal Valve Steam Deck verification status remains pending. See <a href="/witchbrook/co-op-multiplayer/#pc-specs">PC &amp; Steam Deck specs</a>.',
         },
         {
             "q": "What upcoming games like Witchbrook launch in 2027, and what can I play now?",
@@ -427,8 +439,8 @@ def build_hub(page: dict) -> str:
         <div><span>Co-Op</span><strong>1–4 Online (No Split)</strong></div>
       </div>
       <div class="wb-hero-actions">
-        <a class="wb-stage-btn-primary" href="/witchbrook/dev-updates/">Dev Updates &amp; Gone Gold</a>
-        <a class="wb-stage-btn-secondary" href="/witchbrook/characters-romance/">{REVEALED_COUNT} Revealed Covenmates</a>
+        <a class="wb-stage-btn-primary" href="/witchbrook/preorder-editions/">Pre-Order, Price &amp; Stores</a>
+        <a class="wb-stage-btn-secondary" href="/witchbrook/gameplay-classes/">Gameplay &amp; Magic Classes</a>
       </div>
     </div>
     <figure class="wb-stage-frame">
@@ -457,10 +469,10 @@ def build_hub(page: dict) -> str:
     <a class="wb-lead-scroll" href="{esc(lead_card['href'])}">
       <div class="wb-lead-media">{img_tag(lead_card['thumb'], lead_card['alt'], loading='eager')}</div>
       <div class="wb-lead-copy">
-        <span class="wb-lead-tag">01 · Featured Pre-Launch Tracker</span>
+        <span class="wb-lead-tag">01 · Buying &amp; Store Status</span>
         <strong>{esc(lead_card['title'])}</strong>
         <p>{esc(fmt_text(lead_card['summary']))}</p>
-        <span class="wb-lead-cta">Open tracker &rarr;</span>
+        <span class="wb-lead-cta">Check all {STORE_COUNT} stores &rarr;</span>
       </div>
     </a>
     <div class="wb-index-list">
@@ -474,16 +486,16 @@ def build_hub(page: dict) -> str:
 <section id="latest-updates">
   <h2>Latest Pre-Launch Updates</h2>
   <ul class="wb-updates-list">
+    <li><span class="wb-update-date">2026-12-23</span><span>Published the <a href="/witchbrook/preorder-editions/">Pre-Order, Price &amp; Editions Guide</a> auditing all {STORE_COUNT} official storefronts (no digital pre-orders yet, $24.99 Switch 1/2 US eShop listings, Switch 2 120 Hz TV output, Xbox Play Anywhere, and physical editions) plus the <a href="/witchbrook/gameplay-classes/">Gameplay &amp; Magic Classes Guide</a>.</span></li>
     <li><span class="wb-update-date">2026-12-23</span><span>Published the <a href="/witchbrook/games-like-witchbrook/">Upcoming &amp; Playable Games Like Witchbrook Database</a> comparing {SIMILAR_TOTAL} verified titles ({SIMILAR_UPCOMING_COUNT} upcoming 2027+ releases and {SIMILAR_PLAYABLE_COUNT} playable now) with Switch, co-op, price, and free demo filters.</span></li>
+    <li><span class="wb-update-date">2026-12-23</span><span>Updated <a href="/witchbrook/co-op-multiplayer/">Co-Op &amp; Crossplay</a> with Xbox Play Anywhere cloud saves and Nintendo family-group lending, and expanded <a href="/witchbrook/characters-romance/">Characters &amp; Romance</a> with confirmed faculty NPCs and marriage status.</span></li>
     <li><span class="wb-update-date">2026-12-21</span><span>Published the <a href="/witchbrook/dev-updates/">Witchbrook Dev Updates &amp; Oracle Tracker</a> covering the Dec 16 Gone Gold announcement, all {UPDATES_COUNT} official developer updates ({OFFICIAL_BLOG_COUNT} dev blogs on witchbrook.com + {STEAM_ONLY_COUNT} Steam First Look), {ORACLE_COUNT} Witchbrook Oracle issues, and {LANG_COUNT} launch languages.</span></li>
-    <li><span class="wb-update-date">2026-12-21</span><span>Expanded the <a href="/witchbrook/co-op-multiplayer/">Co-Op &amp; Crossplay Guide</a> with Dec 16 official multiplayer rules: Sunroom, Overlook, and Waterwheel cottages, solo building permits, telekinesis decorating, character vs host-world progression, and offline host behavior.</span></li>
-    <li><span class="wb-update-date">2026-12-21</span><span>Updated the <a href="/witchbrook/characters-romance/">Characters &amp; Romance Database</a> with Dec 16 co-op Going Steady exclusivity rules plus expanded Vivi Barcenas and Klaus Landry profiles.</span></li>
   </ul>
 </section>
 
 <section id="release-platforms">
   <h2>Release Date, Price, Languages &amp; Platform Summary</h2>
-  <p>On December 16, 2026, Chucklefish confirmed that Witchbrook had passed console certification and gone gold ahead of its <strong>{esc(DATA['release_date'])}</strong> launch at {esc(DATA['price_usd'])} with Day One Xbox Game Pass access. Physical Standard and Collector's editions follow post-launch (specific physical platforms to be announced later). Visit the <a href="https://store.steampowered.com/app/1846700/Witchbrook/" rel="noopener noreferrer" target="_blank">Witchbrook Steam Store page</a> to wishlist or follow launch updates.</p>
+  <p>On December 16, 2026, Chucklefish confirmed that Witchbrook had passed console certification and gone gold ahead of its <strong>{esc(DATA['release_date'])}</strong> launch at {esc(DATA['price_usd'])} (regional pricing to be shared closer to launch), with Xbox Store listing Coming to Game Pass (PC only &amp; Ultimate) and Xbox Play Anywhere. Digital pre-orders are not open on any store as of December 23, 2026, and physical Standard and Collector's editions arrive after digital launch. See the <a href="/witchbrook/preorder-editions/">full 5-store Pre-Order &amp; Editions breakdown</a> or visit the <a href="https://store.steampowered.com/app/1846700/Witchbrook/" rel="noopener noreferrer" target="_blank">Witchbrook Steam Store page</a> to wishlist.</p>
   <div class="wb-table-wrap">
     <table>
       <thead>
@@ -506,7 +518,7 @@ def build_hub(page: dict) -> str:
 
 <section id="magic-classes">
   <h2>Magic Classes, Merits &amp; Daily Loop</h2>
-  <p>Daily life in Mossport balances Witchbrook College lessons, practical assignments, cottage upkeep, and running a witch delivery business. Attending classes earns <strong>College Merits</strong> used to sit semester exams, unlock spells, and advance academic rank from Apprentice toward Journeyman.</p>
+  <p>Daily life in Mossport balances Witchbrook College lessons, practical assignments, cottage upkeep, and running a witch delivery business (with Year 1 taking roughly 40–50 hours in studio playtests). Read the <a href="/witchbrook/gameplay-classes/">full Gameplay, Classes &amp; Customization Guide</a> for exam unlocks, Arcane Arts Demon Hunting, and the 11-layer character creator.</p>
   <div class="wb-card-grid">
     <div class="wb-card"><h3>Alchemy</h3><p>Forage Mossport flora and fauna to brew herbal teas, topical salves, and advanced potions.</p></div>
     <div class="wb-card"><h3>Astrology</h3><p>Nighttime Observatory sessions centered on constellation tracking and mana-based telescope exercises.</p></div>
@@ -759,6 +771,325 @@ def build_dev_updates(page: dict) -> str:
     )
 
 
+def build_preorder_editions(page: dict) -> str:
+    store_rows = "".join(
+        "<tr>"
+        f"<td><strong>{esc(s['platform'])}</strong></td>"
+        f"<td>{esc(s['preorder_status'])}</td>"
+        f"<td>{esc(s['price_display'])}</td>"
+        f"<td>{esc(s['file_size'])}</td>"
+        f"<td>{esc(s['highlights'])}</td>"
+        "</tr>"
+        for s in STOREFRONTS
+    )
+    faqs = [
+        {
+            "q": "Can you pre-order Witchbrook on Steam, Switch, PS5, or Xbox?",
+            "a_html": "No. As of December 23, 2026, none of the five official digital storefronts (Steam, Nintendo Switch eShop, Nintendo Switch 2 eShop, PlayStation Store, or Xbox Store) list active digital pre-orders or pre-order bonuses. All five currently offer Wishlist or coming-soon tracking ahead of the January 28, 2027 digital launch.",
+        },
+        {
+            "q": "How much does Witchbrook cost and are regional prices confirmed?",
+            "a_html": "Chucklefish announced a digital launch price of $24.99 USD, and both the Nintendo Switch and Nintendo Switch 2 US eShop pages already display $24.99. Other regional prices (such as GBP, EUR, and JPY) have not been published yet and will be shared closer to launch.",
+        },
+        {
+            "q": "When can you pre-order the Witchbrook physical Standard or Collector's Edition?",
+            "a_html": "Physical Standard and Collector's Editions are confirmed in development to arrive after the January 28, 2027 digital launch so they do not impact the release schedule. As of December 23, 2026, Chucklefish has not announced physical pre-order dates, retail partners, prices, or target platforms.",
+        },
+        {
+            "q": "Which Xbox Game Pass tiers list Witchbrook, and does it support Xbox Play Anywhere?",
+            "a_html": "Witchbrook is confirmed for Day One on Xbox Game Pass, and the official Microsoft Store listing specifies Coming to Game Pass under PC only (PC Game Pass) and Ultimate (Xbox Game Pass Ultimate)—not Essential or Premium. The same store listing confirms Xbox Play Anywhere, Smart Delivery, and Xbox cloud saves across PC, Xbox One, Xbox Series X|S, and supported handhelds.",
+        },
+    ]
+    main_html = f"""
+<nav class="wb-breadcrumb" aria-label="Breadcrumb">
+  <a href="/witchbrook/">Witchbrook</a><span class="sep">&rsaquo;</span>
+  <span>Pre-Order, Price &amp; Editions</span>
+</nav>
+<p class="wb-meta-line">
+  <span class="wb-pill wb-pill-emerald">Gone Gold · Pre-Release</span>
+  <span>Heartopia.Life · Updated {esc(page['updated'])} · All {STORE_COUNT} official stores · Pre-release information</span>
+</p>
+<h1>{esc(page['h1'])}</h1>
+<div class="wb-answer-box">
+  <p><strong>As of December 23, 2026, no digital or physical pre-orders are open for Witchbrook.</strong> All {STORE_COUNT} official stores offer <strong>Wishlist</strong> tracking only ahead of the <strong>{esc(DATA['release_date'])}</strong> digital launch (<strong>{esc(DATA['price_usd'])}</strong> announced; no pre-order bonuses, Early Access listing, or public Steam demo currently listed). Physical Standard and Collector's Editions launch post-release with platforms and dates TBD.</p>
+</div>
+
+<p class="wb-scroll-hint">Swipe table horizontally to compare live status, pricing, file size, and features across all {STORE_COUNT} stores.</p>
+<div class="wb-table-wrap">
+  <table>
+    <thead>
+      <tr><th>Storefront / Platform</th><th>Live Status (Dec 23)</th><th>Price / Access</th><th>File Size</th><th>Verified Storefront &amp; Official Notes</th></tr>
+    </thead>
+    <tbody>{store_rows}</tbody>
+  </table>
+</div>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#which-version">Which Version to Buy</a>
+  <a href="#storefront-proof">Storefront Status Checks</a>
+  <a href="#physical-editions">Physical &amp; Collector's Editions</a>
+  <a href="#regional-pricing">Regional Prices &amp; Release Time</a>
+  <a href="#unsupported-platforms">Not Listed &amp; Pitfalls</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<figure class="wb-figure">
+  {img_tag('/assets/witchbrook/store-nintendo-switch2.webp', 'Official Nintendo US eShop page for Witchbrook on Nintendo Switch 2 showing Digital edition, $24.99 price, heart wishlist icon, and disabled Releases 1/28/27 button', loading='eager')}
+  <figcaption>Nintendo Switch 2 US eShop listing showing $24.99 Digital pricing (matching Switch 1) and the inactive Releases 1/28/27 button.</figcaption>
+</figure>
+
+<div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+<section id="which-version">
+  <h2>Which Platform Version Should You Buy?</h2>
+  <p>Chucklefish announced a <strong>{esc(DATA['price_usd'])}</strong> digital launch price (with regional prices to be shared closer to launch), so the best edition depends on whether you want Game Pass access, shared PC+Xbox ownership, Steam Deck portability, or Switch 2 120 Hz TV output:</p>
+  <div class="wb-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Your Setup</th><th>Recommended Version</th><th>Why It Wins</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>PC + Xbox / Game Pass Ultimate</strong></td><td><strong>Xbox / Microsoft Store</strong></td><td>Confirmed for Day One on Xbox Game Pass, with the Microsoft Store subscriptions box listing <strong>PC Game Pass</strong> (<em>PC only</em>) and <strong>Xbox Game Pass Ultimate</strong>. Buying digitally unlocks <strong>Xbox Play Anywhere</strong> (Xbox One, Series X|S, Windows PC, and supported handhelds) with shared Xbox cloud saves and Smart Delivery.</td></tr>
+        <tr><td><strong>PC / Steam Deck / Family Sharing</strong></td><td><strong>PC (Steam)</strong></td><td>No extra online subscription for <a href="/witchbrook/co-op-multiplayer/">1–4 player co-op</a>, supports Steam Cloud and Steam Family Sharing, and developers report smooth Proton performance on Steam Deck (official Valve verification pending).</td></tr>
+        <tr><td><strong>Nintendo Switch 2 Owner</strong></td><td><strong>Nintendo Switch 2 eShop</strong></td><td>Lists the same <strong>$24.99</strong> US eShop price and <strong>1.2 GB</strong> estimated footprint as Switch 1, adds native <strong>120 Hz TV output</strong> on compatible displays, supports Nintendo Account family-group lending, and pairs with developer-confirmed Day One Switch 1 crossplay.</td></tr>
+        <tr><td><strong>Nintendo Switch 1 / Switch Lite</strong></td><td><strong>Nintendo Switch eShop</strong></td><td>$24.99 US eShop digital price, 1.2 GB estimated size, and listed on Nintendo eShop as <strong>Supported on Nintendo Switch 2</strong> for backward compatibility. Note: Switch 1 and Switch 2 are separate eShop listings and no upgrade-pack policy has been announced.</td></tr>
+        <tr><td><strong>PlayStation 5 / Remote Play</strong></td><td><strong>PlayStation Store (PS5)</strong></td><td>PS5 digital launch with Remote Play support; requires PS Plus for online co-op (optional if playing solo). No PS4 version has been announced.</td></tr>
+        <tr><td><strong>Cartridge / Boxed Collector</strong></td><td><strong>Wait for Physical Announcement</strong></td><td>Hold off until Chucklefish reveals physical Standard &amp; Collector's Edition platforms, contents, and retail partners—or play digitally via Game Pass at launch while waiting.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="storefront-proof">
+  <h2>Official Storefront Checks: Wishlist &amp; Subscription Rules</h2>
+  <ul>
+    <li><strong>PC (Steam):</strong> Open the <a href="https://store.steampowered.com/app/1846700/Witchbrook/" rel="noopener noreferrer" target="_blank">official Steam Store page</a> to click <em>Add to your wishlist</em>. Steam currently shows <em>Planned Release Date: Jan 28, 2027</em> with no Pre-Purchase button and no demo listed.</li>
+    <li><strong>Nintendo Switch 1 &amp; Switch 2:</strong> Both US listings on the <a href="https://www.nintendo.com/us/store/products/witchbrook-switch-2/" rel="noopener noreferrer" target="_blank">Nintendo US eShop</a> (separate entries for Switch 1 and Switch 2) display <strong>$24.99</strong>, a <strong>1.2 GB</strong> estimated file size, Nintendo Account family-group lending, and NSO Save Data Cloud, with the release button inactive until January 28, 2027.</li>
+    <li><strong>Xbox &amp; Windows PC:</strong> Visit the <a href="https://www.xbox.com/en-US/games/store/witchbrook/9P54Q8W3TF4W" rel="noopener noreferrer" target="_blank">Xbox Store listing</a> to wishlist or verify your tier. Alongside official Day One Xbox Game Pass confirmation, the store's <em>Coming to these subscriptions</em> section explicitly lists <strong>PC only</strong> (PC Game Pass) and <strong>Ultimate</strong> (Xbox Game Pass Ultimate)—not Essential or Premium.</li>
+    <li><strong>PlayStation 5:</strong> Search <em>Witchbrook</em> on the PlayStation Store (US concept ID <code>10016633</code>) to add it to your Wishlist. The US PlayStation Store lists Remote Play support and PS Plus for online co-op.</li>
+  </ul>
+  <figure class="wb-figure">
+    {img_tag('/assets/witchbrook/store-xbox-gamepass.webp', 'Official Xbox US Store page for Witchbrook displaying Coming to Game Pass, Optimized for Xbox Series X|S, Smart Delivery, Xbox Play Anywhere, Get Game Pass Coming to Ultimate, and Add to Wishlist buttons', loading='lazy')}
+    <figcaption>Xbox Store header showing Coming to Game Pass, Optimized for Xbox Series X|S, Smart Delivery, Xbox Play Anywhere, Get Game Pass (Coming to Ultimate), and Add to Wishlist.</figcaption>
+  </figure>
+  <figure class="wb-figure">
+    {img_tag('/assets/witchbrook/store-ps5-wishlist.webp', 'Official US PlayStation Store page for Witchbrook showing Announced status, Add to Wishlist button, Releases on 1/28/2027 07:00 AM EST timestamp, PS Plus online requirement, and Remote Play support', loading='lazy')}
+    <figcaption>US PlayStation Store listing showing Announced / Add to Wishlist status and a 1/28/2027 07:00 AM EST (12:00 PM UTC) timestamp on that storefront.</figcaption>
+  </figure>
+  <figure class="wb-figure wb-figure-compact">
+    {img_tag('/assets/witchbrook/store-steam-wishlist.webp', 'Official Steam store coming-soon notice for Witchbrook reading Planned Release Date Jan 28, 2027 and Add to your wishlist', loading='lazy')}
+    <figcaption>Steam coming-soon panel showing wishlist-only status with no Pre-Purchase option.</figcaption>
+  </figure>
+</section>
+
+<div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+<section id="physical-editions">
+  <h2>Physical Standard &amp; Collector's Editions: What Is Confirmed</h2>
+  <p>In the October 28, 2026 release date announcement (<a href="/witchbrook/dev-updates/">tracked in our Dev Updates archive</a>), Chucklefish confirmed both a <strong>Physical Standard Edition</strong> and a <strong>Physical Collector's Edition</strong>:</p>
+  <ul>
+    <li><strong>Post-launch timing:</strong> Chucklefish stated physical editions will arrive a little while <em>after</em> the initial digital release to avoid impacting the release schedule and ensure they feel special for physical media collectors.</li>
+    <li><strong>Platforms still TBD:</strong> Chucklefish has not announced which platforms will receive physical copies—or how Nintendo Switch 2 physical media will be packaged.</li>
+    <li><strong>Contents &amp; pricing still TBD:</strong> As of December 23, 2026, no boxed MSRP, collector's contents, retail partner, or physical pre-order window has been announced. Avoid paying early on unofficial key resellers or placeholder pre-order pages.</li>
+  </ul>
+</section>
+
+<section id="regional-pricing">
+  <h2>Regional Pricing, Pre-Load &amp; Release Time Boundaries</h2>
+  <ul>
+    <li><strong>Regional pricing (UK, EU, Japan, PH &amp; more):</strong> Only the <strong>$24.99 USD</strong> digital baseline is confirmed. Chucklefish stated that regional store prices will be shared closer to launch, so wait for official storefront listings rather than currency-converted guesses.</li>
+    <li><strong>Unlock time note:</strong> As of December 23, 2026, only the <strong>US PlayStation Store</strong> page displays an exact timestamp (<strong>January 28, 2027 at 07:00 AM EST / 12:00 PM UTC</strong> on the US PlayStation Store only). Steam, Nintendo eShop, and Xbox have not yet published a global unlock schedule—do not assume the US PS Store hour applies to every storefront until Chucklefish publishes a launch-time map.</li>
+    <li><strong>Pre-load &amp; download size:</strong> No digital pre-load window has been announced as of December 23, 2026. Expect a compact download: Nintendo US eShop lists <strong>1.2 GB</strong> (estimated) on both Switch 1 and Switch 2, and Steam requires <strong>2 GB</strong> of free storage.</li>
+  </ul>
+</section>
+
+<section id="unsupported-platforms">
+  <h2>Not Listed at Launch &amp; Common Buying Pitfalls</h2>
+  <div class="wb-card-grid">
+    <div class="wb-card">
+      <h3>No Mobile (iOS / Android)</h3>
+      <p>No Android, iOS, or iPad version of Witchbrook has been announced. Any site offering a "Witchbrook APK" or "free mobile download" is unofficial and unsafe.</p>
+    </div>
+    <div class="wb-card">
+      <h3>No PS4, Native Mac, Linux, or Epic</h3>
+      <p>PlayStation lists PS5 only (no PS4). PC storefronts announced so far are Steam and Microsoft Store (Windows 10+ 64-bit), with no native macOS, Linux, or Epic Games Store build announced.</p>
+    </div>
+    <div class="wb-card">
+      <h3>Gone Gold Launch Status (No EA / DLC Listed)</h3>
+      <p>On December 16, 2026, Chucklefish confirmed Witchbrook passed console certification and went gold for its January 28, 2027 digital launch; no Early Access listing, public demo, or paid DLC is listed as of December 23, 2026.</p>
+    </div>
+  </div>
+</section>
+
+{render_faq_block(faqs, 'Witchbrook Pre-Order & Editions FAQ')}
+{render_related(page['related'])}
+<div id="heartopia_in_content_3" class="heartopia-ad-slot"></div>
+"""
+    return render_shell(
+        page,
+        main_html,
+        schemas=[breadcrumb_schema(page), faq_schema(SITE + route_for(page["slug"]), faqs)],
+        extra_css=["/assets/guide-article-layout.css"],
+        include_ads=True,
+    )
+
+
+def build_gameplay_classes(page: dict) -> str:
+    subject_rows = "".join(
+        "<tr>"
+        f"<td><strong>{esc(m['subject'])}</strong></td>"
+        f"<td>{esc(m['location'])}</td>"
+        f"<td>{esc(m['unlock_stage'])}</td>"
+        f"<td>{esc(m['skills'])}</td>"
+        "</tr>"
+        for m in MAGIC_SUBJECTS
+    )
+    faqs = [
+        {
+            "q": "Does Witchbrook have combat or Demon Hunting?",
+            "a_html": "Official Steam descriptions and dev blogs confirm that Witchbrook's Arcane Arts classes cover rituals and Demon Hunting, co-op players on-screen together share Knowledge Collection discoveries when banishing a demon, and the Thorn Woods are reserved for Journeyman-ranked witches. Detailed encounter mechanics have not been demonstrated ahead of the January 28, 2027 launch.",
+        },
+        {
+            "q": "Can you play as a male character in Witchbrook?",
+            "a_html": "Yes. In the Express Yourself! dev blog, Senior Artist Jade Evans confirmed there are no gender restrictions on character creation or fashion: every hairstyle, fringe, facial hair option, and piece of clothing can be mixed freely regardless of gender.",
+        },
+        {
+            "q": "How long is Witchbrook to beat?",
+            "a_html": "In the Life at Witchbrook dev blog, the developers noted that playing through the first in-game year took around 40 to 50 hours in internal playtests depending on playstyle. After graduation, players can continue as postgrads to finish the Knowledge Collection, improve exam grades, and expand their witch business.",
+        },
+        {
+            "q": "Are there pets in Witchbrook?",
+            "a_html": "You start with Fable, your late aunt's greedy cottage familiar who helps kick off your witch business, and you can pet dogs around Mossport for Wellbeing bonuses. Wild animals also visit your garden with gifts and later attract magical critters, though a separate equippable pet-taming system has not been formally detailed pre-launch.",
+        },
+    ]
+    main_html = f"""
+<nav class="wb-breadcrumb" aria-label="Breadcrumb">
+  <a href="/witchbrook/">Witchbrook</a><span class="sep">&rsaquo;</span>
+  <span>Gameplay, Classes &amp; Customization</span>
+</nav>
+<p class="wb-meta-line">
+  <span class="wb-pill wb-pill-emerald">Gone Gold · Pre-Release</span>
+  <span>Heartopia.Life · Updated {esc(page['updated'])} · Official dev blog mechanics · Pre-release information</span>
+</p>
+<h1>{esc(page['h1'])}</h1>
+<div class="wb-answer-box">
+  <p><strong>Witchbrook pairs Witchbrook College classes and exams with running your own witch delivery business in Mossport.</strong> Studio playtests put Year 1 at roughly <strong>40–50 hours</strong> with open postgrad play, and character creation is <strong>100% gender-free</strong> across 11 clothing layers.</p>
+</div>
+
+<section id="year-1-loop">
+  <h2>Your Year 1 Gameplay Loop (6 Core Steps)</h2>
+  <ol>
+    <li><strong>Move into Shadbrook Cottage &amp; enroll:</strong> Inherit your late aunt's two-story cottage, meet her greedy familiar <strong>Fable</strong>, and join <strong>Professor Carlyle's</strong> coven at Witchbrook College.</li>
+    <li><strong>Run your Witch Business to fund tuition:</strong> Take requests from Mossport residents, craft teas, salves, or potions, deliver orders by moped (or broom after earning your license), and run a stall at the <strong>Sunday Market</strong>.</li>
+    <li><strong>Pay for classes &amp; finish weekly assignments:</strong> Use business earnings to attend Alchemy, Tarot, Astrology, and later Arcane Arts lessons; consult townsfolk and borrow school library books (return them on time) to earn <strong>College Merits</strong> for the college shop and exam entry.</li>
+    <li><strong>Build your Knowledge Collection &amp; sit exams:</strong> Track discovered herbs, growth times, and recipes in your Knowledge Collection, practice in coven mock-exam study groups, and use your earned Merits to enter semester exams—where your marks depend on accumulated knowledge.</li>
+    <li><strong>Learn new spells &amp; unlock dangerous zones:</strong> Each completed exam entitles you to one-on-one spell tuition from Professor Carlyle—expanding beyond your starter <strong>Telekinesis</strong> wand spell to ingredient guidance, broom flight, and Journeyman access to the <strong>Thorn Woods</strong>.</li>
+    <li><strong>Protect your Wellbeing &amp; renovate home:</strong> Pet dogs, walk in nature, hang out with <a href="/witchbrook/characters-romance/">covenmates</a>, and decorate your cottage and herb garden for daily income, deal, relationship, and exam bonuses.</li>
+  </ol>
+</section>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#year-1-loop">Year 1 Loop</a>
+  <a href="#magic-curriculum">{SUBJECT_COUNT} Magic Disciplines</a>
+  <a href="#combat-demon-hunting">Demon Hunting &amp; Thorn Woods</a>
+  <a href="#character-creation">11-Layer Character Creator</a>
+  <a href="#cottage-garden">Cottage, Garden &amp; Fable</a>
+  <a href="#game-length">Playtime &amp; Postgrad</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<figure class="wb-figure">
+  {img_tag('/assets/witchbrook/alchemy-class.webp', 'Professor Wixx addressing students inside the Witchbrook College Alchemy Laboratory beside a golden cauldron, herb shelves, and wooden workbenches', loading='eager')}
+  <figcaption>Professor Wixx leading a practical demonstration inside the Witchbrook College Alchemy Laboratory.</figcaption>
+</figure>
+
+<div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+<section id="magic-curriculum">
+  <h2>{SUBJECT_COUNT} Confirmed Magic Disciplines, Exams &amp; Spells</h2>
+  <p>Magic in Mossport is taught as a practical vocation rather than an innate bloodline. Passing exams in earlier semesters unlocks advanced classes, higher academic ranks (from Apprentice toward Journeyman), and private spell lessons with Professor Carlyle:</p>
+  <p class="wb-scroll-hint">Swipe table horizontally to compare classroom locations, unlock timing, and skills.</p>
+  <div class="wb-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Discipline</th><th>Campus Location</th><th>Unlock Stage</th><th>Confirmed Gameplay &amp; Uses</th></tr>
+      </thead>
+      <tbody>{subject_rows}</tbody>
+    </table>
+  </div>
+  <ul>
+    <li><strong>Starter wand spell (Telekinesis):</strong> Immediately available once you get your wand—used to lift and rearrange heavy cottage furniture in solo or <a href="/witchbrook/co-op-multiplayer/">online co-op</a>.</li>
+    <li><strong>Exam-unlocked spells:</strong> Confirmed examples include ingredient-tracking guidance spells, licensed broomstick flight across <a href="/witchbrook/mossport-map/">Mossport</a>, and higher-rank ritual and demon-banishing studies.</li>
+    <li><strong>Wellbeing bonuses:</strong> Tallied at the end of every in-game day. Staying out too late or upsetting friends lowers Wellbeing, while petting dogs, nature walks, and socializing grant higher income, better shop deals, extra gifts, and stronger exam performance.</li>
+  </ul>
+</section>
+
+<section id="combat-demon-hunting">
+  <h2>Combat, Demon Hunting &amp; Thorn Woods: What Is Confirmed</h2>
+  <p>Witchbrook centers on magic-college life simulation, crafting, and social RPG progression, alongside two supernatural danger systems confirmed in official Steam descriptions and dev blogs:</p>
+  <ul>
+    <li><strong>Arcane Arts &amp; Demon Hunting:</strong> Passing Semester 1 and 2 exams opens Arcane Arts classes—described in the <em>Back to School</em> dev blog as "the realm of rituals and demons." The December 16 co-op blog also confirms that co-op players on-screen together share Knowledge Collection discoveries when banishing a demon.</li>
+    <li><strong>Thorn Woods (Journeyman-only danger zone):</strong> Steam's official overview warns that the Thorn Woods beyond Mossport Trails are strictly for Journeyman-ranked witches with nerves of steel.</li>
+    <li><strong>Pre-launch boundary:</strong> Chucklefish has not yet released an uncut Demon Hunting gameplay walkthrough ahead of the {esc(DATA['release_short'])} release, so exact encounter controls and difficulty rules remain to be documented at launch.</li>
+  </ul>
+  <figure class="wb-figure">
+    {img_tag('/assets/witchbrook/ritual-circle.webp', 'Two witches standing inside a glowing green pentagram ritual circle in the Arcane Arts classroom beside a green-flame fireplace and broom racks', loading='lazy')}
+    <figcaption>An Arcane Arts ritual circle session inside Witchbrook College, unlocked after passing Semester 1 and 2 exams.</figcaption>
+  </figure>
+</section>
+
+<div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+<section id="character-creation">
+  <h2>Character Creation: Play as Male, 11 Clothing Layers &amp; Calico Fashion</h2>
+  <p>Detailed in the November 2025 <em>Express Yourself!</em> dev blog by Senior Artist Jade Evans, Witchbrook's character creator is completely <strong>gender-unrestricted</strong>:</p>
+  <ul>
+    <li><strong>Can you play as male?</strong> Yes. Any player can freely combine hairstyles, separate fringes (bangs), facial hair, skin tones, and all clothing silhouettes with zero gender locks.</li>
+    <li><strong>11 simultaneous clothing layers:</strong> Wear up to 11 clothing and accessory layers at once (not counting hair, fringes, and facial hair), animated across <strong>1,300+ hand-drawn 2D frames</strong> in 8 isometric directions.</li>
+    <li><strong>60+ base garments with RGB recoloring:</strong> Five dynamic clothing masks ("dress" top, shirt, trousers, long skirt, short skirt) project 60+ base designs—from vests and corsets to biker jackets—with custom RGB palette swapping.</li>
+    <li><strong>Mossport Salon &amp; Calico boutique:</strong> Change hair, hair color, or facial hair anytime at Mossport's salon, and browse curated clothing brands (such as the gothic line <strong>Labyrinthe</strong>) at <strong>Calico</strong>, where covenmate Hana Satō works part-time.</li>
+  </ul>
+</section>
+
+<section id="cottage-garden">
+  <h2>Shadbrook Cottage Renovation, Gardens, Outbuildings &amp; Critters</h2>
+  <p>Your late aunt's two-story fixer-upper along Yew Lane doubles as your craft workshop, botanical garden, and social hub:</p>
+  <ul>
+    <li><strong>Harbour Home furniture shop:</strong> Run by dad-and-daughter shopkeepers <strong>Justin and Violet</strong> in the Docklands, stocking daily rotating furniture sets in multiple colourways, wallpapers (per wall), flooring (per room), rugs, pillars, and individually toggleable floor and desk lamps.</li>
+    <li><strong>Grid clutter &amp; Telekinesis decorating:</strong> Stack books and trinkets on shelves using a placement grid, hang posters and seasonal wreaths on walls, and move pieces effortlessly with your Telekinesis spell.</li>
+    <li><strong>Wild Flower garden shop &amp; beekeeping:</strong> Buy planters, seeds, tileable paths, fences, and decor (from cozy homesteads to gothic cemeteries) at Wild Flower. Letting wildflowers expand naturally keeps beehives happy and makes the resulting honey even sweeter.</li>
+    <li><strong>Greenhouse &amp; placeable huts:</strong> Unlock a <strong>Greenhouse</strong> outbuilding to grow seasonal herbs out of season year-round, plus additional huts that bring College tools onto your own land.</li>
+    <li><strong>Familiar &amp; wildlife (pets note):</strong> Your greedy cottage familiar <strong>Fable</strong> anchors the opening storyline, town dogs can be petted for Wellbeing, wild animals visit your garden with friendship gifts, and later on magical critters may make your garden home.</li>
+  </ul>
+  <figure class="wb-figure">
+    {img_tag('/assets/witchbrook/cottage-garden.webp', 'Student witch in a straw hat casting a raincloud spell over raised flower beds next to a wooden glass greenhouse in the Shadbrook Cottage garden', loading='lazy')}
+    <figcaption>Tending raised herb planters beside the unlockable Greenhouse outbuilding at Shadbrook Cottage.</figcaption>
+  </figure>
+  <figure class="wb-figure">
+    {img_tag('/assets/witchbrook/cottage-interior.webp', 'Two-story Shadbrook Cottage interior showing a kitchen at left and a student casting a wand telekinesis spell with a hand cursor to arrange living-room armchairs', loading='lazy')}
+    <figcaption>Rearranging living-room furniture inside the two-story Shadbrook Cottage using the Telekinesis wand spell.</figcaption>
+  </figure>
+</section>
+
+<section id="game-length">
+  <h2>How Long to Beat Witchbrook, Free Time &amp; Postgrad Mode</h2>
+  <p>According to Chucklefish's June 2026 development update, internal playtests of the <strong>first in-game year alone took around 40–50 hours</strong> depending on how deeply you engage with clubs, festivals, birdwatching, bug-catching, fishing, cooking contests, and covenmate visual-novel storylines.</p>
+  <p>Graduation does not end your save: you can stay on as a <strong>postgrad witch</strong> to complete every entry in the Knowledge Collection, retake exams for higher marks, and keep growing your Mossport witch business. Ready to check pricing and storefront availability? Head to our <a href="/witchbrook/preorder-editions/">Pre-Order, Price &amp; Editions Guide</a>, compare alternatives in our <a href="/witchbrook/games-like-witchbrook/">Games Like Witchbrook Database</a>, or visit the <a href="https://www.witchbrook.com/" rel="noopener noreferrer" target="_blank">official Witchbrook website</a>.</p>
+</section>
+
+{render_faq_block(faqs, 'Witchbrook Gameplay & Classes FAQ')}
+{render_related(page['related'])}
+<div id="heartopia_in_content_3" class="heartopia-ad-slot"></div>
+"""
+    return render_shell(
+        page,
+        main_html,
+        schemas=[breadcrumb_schema(page), faq_schema(SITE + route_for(page["slug"]), faqs)],
+        extra_css=["/assets/guide-article-layout.css"],
+        include_ads=True,
+    )
+
+
 def build_characters(page: dict) -> str:
     rows = []
     for idx, c in enumerate(COVENMATES):
@@ -779,6 +1110,15 @@ def build_characters(page: dict) -> str:
             f"<td>{esc(c['details'])}</td>"
             "</tr>"
         )
+    npc_rows = "".join(
+        "<tr>"
+        f"<td><strong>{esc(n['name'])}</strong></td>"
+        f"<td>{esc(n['role'])}</td>"
+        f"<td>{esc(n['where'])}</td>"
+        f"<td>{esc(n['details'])}</td>"
+        "</tr>"
+        for n in NON_ROMANCE_NPCS
+    )
     faqs = [
         {
             "q": "How many romanceable characters are in Witchbrook?",
@@ -786,7 +1126,11 @@ def build_characters(page: dict) -> str:
         },
         {
             "q": "Are romance options gender-locked in Witchbrook?",
-            "a_html": "No. You can date any of the 11 covenmates regardless of gender, or stay platonic friends without blocking main story progression.",
+            "a_html": 'No. You can date any of the 11 covenmates regardless of gender, and player character creation itself has zero gender locks across hair, facial hair, and clothing. See our <a href="/witchbrook/gameplay-classes/#character-creation">11-layer character creator breakdown</a>.',
+        },
+        {
+            "q": "Is marriage confirmed in Witchbrook?",
+            "a_html": "Not yet. Official dev blogs confirm dates, confessions, Going Steady exclusive relationships, and breakups via Post Office stationery cards, while a formal marriage system has not been officially confirmed ahead of the January 28, 2027 launch.",
         },
         {
             "q": "Can two co-op players date the same character?",
@@ -852,6 +1196,7 @@ def build_characters(page: dict) -> str:
   <a href="#romance-mechanics">How Romance Works</a>
   <a href="#date-cards">Post Office Date Cards</a>
   <a href="#coop-dating">Co-Op Dating Rules</a>
+  <a href="#npc-faculty-customization">Faculty, NPCs &amp; Marriage</a>
   <a href="#faq">FAQ</a>
 </nav>
 
@@ -895,6 +1240,23 @@ def build_characters(page: dict) -> str:
     <li><strong>First to Go Steady locks the covenmate:</strong> Multiple friends can ask the same covenmate out on dates, but once one player begins <strong>Going Steady</strong> with them, that covenmate becomes locked off from other players in that host world.</li>
     <li><strong>No player-to-player Going Steady:</strong> You can only Go Steady with covenmates, not other multiplayer friends—though friends can live in the same cottage and share a bed.</li>
     <li><strong>Guest relationships across worlds:</strong> Relationship points travel with your character when joining a friend's world, while your Going Steady status stays tied to the world where you first entered it. If your favored covenmate is single in the host's world and your relationship points qualify, you can ask them to Go Steady there right away.</li>
+  </ul>
+</section>
+
+<section id="npc-faculty-customization">
+  <h2>Confirmed Non-Romance NPCs, Marriage Status &amp; Player Gender Freedom</h2>
+  <p>Beyond the {TOTAL_COVENMATES} romanceable covenmates, official pages and dev blogs have introduced key college faculty, shopkeepers, and your cottage familiar (with 4 more College characters and 10 more Mossport residents still marked <em>coming soon</em> on witchbrook.com):</p>
+  <div class="wb-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Character</th><th>Role</th><th>Location</th><th>Confirmed Details</th></tr>
+      </thead>
+      <tbody>{npc_rows}</tbody>
+    </table>
+  </div>
+  <ul>
+    <li><strong>Marriage status:</strong> Official pre-launch announcements confirm dating, confessions, <strong>Going Steady</strong>, and breakups; a post-graduation marriage system has not been officially announced as of December 23, 2026.</li>
+    <li><strong>Play as any gender:</strong> You can freely create male, female, or gender-nonconforming witches with unrestricted hairstyles, facial hair, and 11 clothing layers—see the <a href="/witchbrook/gameplay-classes/#character-creation">Gameplay &amp; Customization Guide</a>.</li>
   </ul>
 </section>
 
@@ -953,11 +1315,11 @@ def build_coop(page: dict) -> str:
     </thead>
     <tbody>
       <tr><td><strong>PC (Steam)</strong></td><td>{esc(DATA['price_usd'])} (separate from PC Game Pass)</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · No extra sub</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-tbd">Cross-vendor matrix TBD</span></td></tr>
-      <tr><td><strong>PC (Xbox Game Pass)</strong></td><td>Day One on PC Game Pass / Game Pass Ultimate</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · Active PC Game Pass / Ultimate</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-tbd">Xbox ecosystem / cross-vendor TBD</span></td></tr>
-      <tr><td><strong>Nintendo Switch 2</strong></td><td>{esc(DATA['price_usd'])} digital</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · Requires NSO</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-yes">Switch 1 Confirmed (Day 1)</span></td></tr>
-      <tr><td><strong>Nintendo Switch</strong></td><td>{esc(DATA['price_usd'])} digital</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · Requires NSO</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-yes">Switch 2 Confirmed (Day 1)</span></td></tr>
-      <tr><td><strong>Xbox Series X|S &amp; One</strong></td><td>{esc(DATA['price_usd'])} digital · Day One on Game Pass Ultimate</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · Owned copy requires Xbox Game Pass Essential, Premium, or Ultimate for console online play</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-tbd">Cross-vendor matrix TBD</span></td></tr>
-      <tr><td><strong>PlayStation 5</strong></td><td>{esc(DATA['price_usd'])} digital</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · Requires PS Plus</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-tbd">Cross-vendor matrix TBD</span></td></tr>
+      <tr><td><strong>PC (Xbox Game Pass)</strong></td><td>Day One Game Pass (Xbox Store lists PC only &amp; Ultimate · Play Anywhere)</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · Active PC Game Pass / Ultimate</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-yes">Xbox Play Anywhere &amp; Cross-Gen</span> · Cross-vendor TBD</td></tr>
+      <tr><td><strong>Nintendo Switch 2</strong></td><td>{esc(DATA['price_usd'])} digital (1.2 GB · 120 Hz TV)</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · Requires NSO</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-yes">Switch 1 Confirmed (Day 1)</span></td></tr>
+      <tr><td><strong>Nintendo Switch</strong></td><td>{esc(DATA['price_usd'])} digital (1.2 GB)</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · Requires NSO</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-yes">Switch 2 Confirmed (Day 1)</span></td></tr>
+      <tr><td><strong>Xbox Series X|S &amp; One</strong></td><td>{esc(DATA['price_usd'])} digital · Day One Game Pass Ultimate (Smart Delivery)</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · Owned copy requires Xbox Game Pass Essential, Premium, or Ultimate for console online play</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-yes">Xbox Play Anywhere &amp; Cross-Gen</span> · Cross-vendor TBD</td></tr>
+      <tr><td><strong>PlayStation 5</strong></td><td>{esc(DATA['price_usd'])} digital (Remote Play supported)</td><td><span class="wb-tag wb-tag-yes">1–4 Online</span> · Requires PS Plus</td><td><span class="wb-tag wb-tag-no">No</span></td><td><span class="wb-tag wb-tag-tbd">Cross-vendor matrix TBD</span></td></tr>
     </tbody>
   </table>
 </div>
@@ -968,6 +1330,7 @@ def build_coop(page: dict) -> str:
   <a href="#yew-lane">3 Co-Op Cottages</a>
   <a href="#progression-rules">Character vs Host Saves</a>
   <a href="#coop-dating-rules">Co-Op Dating &amp; Offline Host</a>
+  <a href="#cross-save">Cross-Save &amp; Play Anywhere</a>
   <a href="#switch-crossplay">Switch 1/2 Setup</a>
   <a href="#pc-specs">PC &amp; Steam Deck</a>
   <a href="#faq">FAQ</a>
@@ -1057,6 +1420,16 @@ def build_coop(page: dict) -> str:
     <li><strong>Guest Going Steady behavior:</strong> Your relationship points carry into a friend's world, while Going Steady status only applies in the host world where you first entered it. If that covenmate is still single in your friend's world, adequate points let you ask them to Go Steady immediately.</li>
     <li><strong>Friends cannot Go Steady with each other:</strong> Going Steady is limited to NPC covenmates, though multiplayer friends can share a cottage and even the same bed.</li>
     <li><strong>Multiple save slots &amp; offline hosts:</strong> Witchbrook supports multiple characters on separate save slots. If a friend hosting your shared world is offline, you cannot enter their world without them—but you can load that same character directly into single-player mode on your own solo calendar date.</li>
+  </ul>
+</section>
+
+<section id="cross-save">
+  <h2>Cross-Save, Xbox Play Anywhere &amp; Cloud Sync Status</h2>
+  <p>Verified storefront listings on December 23, 2026 confirm ecosystem-level cloud saves, while full cross-vendor cross-save (such as moving a Steam save onto PS5 or Nintendo Switch) has not been announced:</p>
+  <ul>
+    <li><strong>Xbox Play Anywhere (Xbox + Windows PC):</strong> Official Microsoft Store specs confirm <strong>Xbox Play Anywhere</strong>, <strong>Smart Delivery</strong>, <strong>Xbox cloud saves</strong>, and <strong>Xbox cross-platform / cross-gen multiplayer</strong> across Xbox One, Xbox Series X|S, Windows PC, and supported Windows handhelds.</li>
+    <li><strong>Nintendo Switch &amp; Switch 2:</strong> Both US eShop pages confirm <strong>Nintendo Switch Online Save Data Cloud</strong> and <strong>Nintendo Account family-group lending</strong>; Switch 1 builds are officially listed as supported on Switch 2.</li>
+    <li><strong>Steam &amp; PlayStation 5:</strong> Steam supports <strong>Steam Cloud</strong> and <strong>Family Sharing</strong>, while PS5 supports <strong>Remote Play</strong>. Need help choosing a storefront or checking pre-order status? Read our <a href="/witchbrook/preorder-editions/">Pre-Order, Price &amp; Editions Guide</a>.</li>
   </ul>
 </section>
 
@@ -1231,9 +1604,11 @@ def build_about(page: dict) -> str:
   <h2>Current Coverage</h2>
   <ul>
     <li><a href="/witchbrook/">Witchbrook Guide &amp; Wiki Hub</a> — Gone Gold status, launch schedule, pricing, languages, classes, and Stardew Valley comparison.</li>
+    <li><a href="/witchbrook/preorder-editions/">Pre-Order Status, Price &amp; Editions Guide</a> — live check of all {STORE_COUNT} official storefronts, $24.99 USD pricing, Switch 1/2 eShop specs, Xbox Play Anywhere &amp; Game Pass tiers, and physical editions.</li>
+    <li><a href="/witchbrook/gameplay-classes/">Gameplay, Magic Classes, Combat &amp; Customization Guide</a> — official 40–50 hour Year 1 loop, {SUBJECT_COUNT} magic disciplines, Arcane Arts Demon Hunting, 11-layer gender-free character creator, and cottage renovation.</li>
     <li><a href="/witchbrook/dev-updates/">Dev Updates, Dev Blogs &amp; Oracle Tracker</a> — filterable archive of all {UPDATES_COUNT} official developer updates ({OFFICIAL_BLOG_COUNT} dev blogs + {STEAM_ONLY_COUNT} Steam First Look), {ORACLE_COUNT} Witchbrook Oracle issues, and studio milestones.</li>
-    <li><a href="/witchbrook/characters-romance/">Characters &amp; Romance Database</a> — searchable roster of {TOTAL_COVENMATES} covenmate slots ({REVEALED_COUNT} revealed) with portraits, birthdays, addresses, and co-op Going Steady rules.</li>
-    <li><a href="/witchbrook/co-op-multiplayer/">Co-Op &amp; Crossplay Guide</a> — 1–4 player online co-op, Sunroom/Overlook/Waterwheel cottages, character vs host progression, Switch 1/2 crossplay, and Steam specs.</li>
+    <li><a href="/witchbrook/characters-romance/">Characters &amp; Romance Database</a> — searchable roster of {TOTAL_COVENMATES} covenmate slots ({REVEALED_COUNT} revealed) with portraits, birthdays, addresses, faculty NPCs, and co-op Going Steady rules.</li>
+    <li><a href="/witchbrook/co-op-multiplayer/">Co-Op &amp; Crossplay Guide</a> — 1–4 player online co-op, Sunroom/Overlook/Waterwheel cottages, Xbox Play Anywhere cross-save, Switch 1/2 crossplay, and Steam specs.</li>
     <li><a href="/witchbrook/mossport-map/">Mossport Map &amp; Travel Guide</a> — illustrated official map overview, {AREA_COUNT} grouped areas, and confirmed travel modes.</li>
     <li><a href="/witchbrook/games-like-witchbrook/">Upcoming &amp; Playable Games Like Witchbrook</a> — searchable comparison database of {SIMILAR_TOTAL} verified titles ({SIMILAR_UPCOMING_COUNT} upcoming 2027+ releases and {SIMILAR_PLAYABLE_COUNT} playable now) filtered by Switch support, co-op, pricing, and free demos.</li>
   </ul>
@@ -1307,7 +1682,7 @@ def update_root_more_games() -> None:
             new_text, count = re.subn(r'(<section id="more-games"[\s\S]*?)(</section>)', lambda m: m.group(1) + card + m.group(2), text, count=1)
     if count != 1:
         raise RuntimeError(f"Expected 1 More games injection on root index.html, got {count}")
-    path.write_text(new_text.replace("\n", nl), encoding="utf-8", newline="")
+    path.write_bytes(new_text.replace("\n", nl).encode("utf-8"))
 
 
 def update_sitemap() -> None:
@@ -1315,9 +1690,10 @@ def update_sitemap() -> None:
     raw_bytes = path.read_bytes()
     nl = "\r\n" if b"\r\n" in raw_bytes else "\n"
     text = raw_bytes.decode("utf-8").replace("\r\n", "\n")
-    # Clean only /witchbrook/ entries and reinsert exact set, preserving all other sections untouched.
+    # In-place order-preserving rewrite of /witchbrook/ entries (00 §0.2 #9).
     wb_re = re.compile(r"[ \t]*<url>\s*<loc>https://heartopia\.life/witchbrook/[^<]*</loc>[\s\S]*?</url>\s*", re.M)
-    text = wb_re.sub("", text)
+    first_match = wb_re.search(text)
+    insert_at = first_match.start() if first_match else text.rfind("</urlset>")
     entries = []
     for p in DATA["pages"]:
         url = SITE + route_for(p["slug"])
@@ -1330,9 +1706,16 @@ def update_sitemap() -> None:
             f"        <priority>{priority}</priority>\n"
             "    </url>\n"
         )
-    text = text.replace("</urlset>", "".join(entries) + "</urlset>")
+    block = "".join(entries)
+    if first_match:
+        placeholder = "__WB_SITEMAP_SLOT__"
+        text = wb_re.sub(placeholder, text, count=1)
+        text = wb_re.sub("", text)
+        text = text.replace(placeholder, block, 1)
+    else:
+        text = text[:insert_at] + block + text[insert_at:]
     ET.fromstring(text)
-    path.write_text(text.replace("\n", nl), encoding="utf-8", newline="")
+    path.write_bytes(text.replace("\n", nl).encode("utf-8"))
 
 
 def build_similar_games(page: dict) -> str:
@@ -1550,6 +1933,8 @@ def build_similar_games(page: dict) -> str:
 def main() -> None:
     builders = {
         "": build_hub,
+        "preorder-editions": build_preorder_editions,
+        "gameplay-classes": build_gameplay_classes,
         "games-like-witchbrook": build_similar_games,
         "dev-updates": build_dev_updates,
         "characters-romance": build_characters,
@@ -1563,12 +1948,13 @@ def main() -> None:
         out_html = builders[slug](page)
         target = ROOT / "witchbrook" / (f"{slug}/index.html" if slug else "index.html")
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(out_html, encoding="utf-8", newline="\n")
+        target.write_bytes(out_html.encode("utf-8"))
     update_root_more_games()
     update_sitemap()
     print(
         f"Built {len(DATA['pages'])} Witchbrook pages "
-        f"({UPDATES_COUNT} official updates = {OFFICIAL_BLOG_COUNT} dev blogs + {STEAM_ONLY_COUNT} Steam First Look, "
+        f"({STORE_COUNT} storefronts, {SUBJECT_COUNT} magic subjects, {SIMILAR_TOTAL} similar games, "
+        f"{UPDATES_COUNT} official updates = {OFFICIAL_BLOG_COUNT} dev blogs + {STEAM_ONLY_COUNT} Steam First Look, "
         f"{ORACLE_COUNT} Oracle issues, {REVEALED_COUNT}/{TOTAL_COVENMATES} covenmates, {AREA_COUNT} area groups/{MAP_MARKERS_COUNT} markers) "
         "and synced More games + sitemap."
     )
