@@ -37,7 +37,8 @@
         "<div class='table-wrap'><table><thead><tr><th>Bundle</th><th>Research Station</th><th>Required Catches / Focus</th><th>Major Reward</th></tr></thead><tbody><tr><td><strong>Anadromous Odyssey</strong></td><td>Central Lake</td><td>Allis Shad, Atlantic Salmon, Atlantic Sturgeon, Rainbow Trout</td><td>Project Station Lv.2 recipe</td></tr><tr><td><strong>Heavy-Weight Titans</strong></td><td>Central Lake</td><td>Giant Sea Bass, Atlantic Sturgeon, large Deep Lake fish</td><td>Hammer Lv.2 unlock path</td></tr><tr><td><strong>Murky Waters</strong></td><td>Central Lake (Page 2)</td><td>Spring Pygmy Sunfish, Dalhousie Catfish, Moapa Dace, Red Handfish (Overgrowth)</td><td>Pruners Lv.2 unlock</td></tr><tr><td><strong>Sightless Seekers</strong></td><td>Cave / Secret Lake</td><td>Haditha Cavefish, Blind Cave Eel, Texas Blind Salamander, Blind Cave Brotula</td><td>Underground &amp; Secret Lake completion</td></tr></tbody></table></div><p>For reaching Secret Lake early without the Glider Propeller, follow the <a href='/loftia/secret-lake/'>Secret Lake climb route</a>.</p>",
         "bundles"
       ]
-    ]
+    ],
+    "updated": "December 22, 2026 · Frosted Skies Update"
   },
   {
     "slug": "materials",
@@ -160,7 +161,8 @@
         "<p>Earnable in-game pets reach a maximum of <strong>Friendship Level 5</strong> (paid Backer Boutique cosmetic pets do not use the friendship XP track). Buying or claiming a pet outfit does not unlock the pet itself—adopt the companion first, then equip unlocked styles and accessories.</p><p><strong>Frosted Skies Pet Styles (<em>All Paws on Deck</em>):</strong> After finishing <em>Too Many Spores Spoil the Soup (#28)</em> and <em>Fur-ther Investigation (#26)</em>, visit Joanna in the Hanging Gardens to start <strong>All Paws on Deck</strong>. Inspiring Joanna unlocks <strong>7 Pet Style bundles</strong> across Dogs, Cats, Alpacas, Tortoises, Ducks, and Penguins (you must have adopted the matching pet first to unlock each bundle).</p>{{PET_LEVELS_TABLE}}",
         "friendship-level"
       ]
-    ]
+    ],
+    "updated": "December 22, 2026 · Frosted Skies Update"
   },
   {
     "slug": "scrambled-coordinates",
@@ -193,7 +195,8 @@
         "<p>Checking the Daily Goodies Chest before finishing Ryder's introductory adventure will not give coordinates—both <strong>Scrambled Coordinates</strong> and <strong>Blooms</strong> unlock in the chest only after you complete <em>Adventure Awaits!</em></p><div class='table-wrap'><table><thead><tr><th>Activity / Source</th><th>Coordinate Cost or Yield</th><th>Key Rule (Frosted Skies)</th></tr></thead><tbody><tr><td><strong>Intro Quest (Adventure Awaits!)</strong></td><td>Gather 3 -> Reward 15</td><td>Must be active before gathering in Loftia City</td></tr><tr><td><strong>Standard Cloud Adventure</strong></td><td>Costs 3 per run</td><td>Counts coordinates in both inventory and storage; Bloom Boost I &amp; II and Community XP bugs fixed in Frosted Skies</td></tr><tr><td><strong>Daily Goodies Chest</strong></td><td>Daily Coordinates &amp; Blooms</td><td>Unlocks after completing Ryder's intro adventure</td></tr></tbody></table></div><p><strong>New Frosted Skies Adventure Gauntlets:</strong> Finishing the <strong>Kindwood Tree</strong> World Project unlocks new Adventure Islands and <strong>three new Gauntlets</strong>—<em>Bonk, Bonk, Bonk</em> (team Hammer switches), <em>Echo</em> (light-pattern memory), and <em>Pretty Fly</em> (riding wind currents). Leaving Urbex early now asks for confirmation, and Treasure Hunt sign-up alerts display the exact district, area, and countdown.</p><figure><img src=\"/assets/loftia/frames/bounce-shoes-quest-hud.webp\" alt=\"Loftia island scene showing the travel hot air balloon and quest tracker at night\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Hot Air Balloons fast-travel between visited districts alongside Ryder's Airship runs.</figcaption></figure><p>Save your <strong>Blooms</strong> from Cloud Adventures and the Daily Goodies Chest for Tier 3–4 island <a href='/loftia/beginner-guide/#permits'>Permits</a> and alternative island layouts like the Autumn Island from Milo's shop.</p>",
         "adventures-blooms"
       ]
-    ]
+    ],
+    "updated": "December 22, 2026 · Frosted Skies Update"
   },
   {
     "slug": "steam-deck",
@@ -227,7 +230,8 @@
         "<p>Loftia includes native Xbox, DualShock, and DualSense controller layouts alongside keyboard and mouse. You can toggle the built-in FPS and ping readout in the top-right corner to verify whether a slowdown is local GPU load or regional server ping. Frosted Skies also added a configurable <strong>Compass</strong> under Gameplay Settings (everything, quests and NPCs, quests only, or off) and fixed the controller highlight on Hair Fuzz plus audio staying loud after switching windows.</p><figure><img src=\"/assets/loftia/frames/coop-home-fps-hud.webp\" alt=\"Loftia multiplayer scene displaying the top-right FPS and PING performance overlay\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>The top-right FPS and PING overlay helps separate hardware frame pacing from server latency.</figcaption></figure><p>For full Windows and macOS minimum/recommended specs and Switch 2027 details, see the <a href='/loftia/platforms/'>Loftia platforms &amp; specs guide</a>.</p>",
         "controller-hud"
       ]
-    ]
+    ],
+    "updated": "December 22, 2026 · Frosted Skies Update"
   },
   {
     "slug": "secret-lake",
@@ -344,7 +348,8 @@
         "<p>Loftia's core loop is deliberately methodical: unlocking higher-tier zones and mobility gear (Bounce Shoes, Locator, Rail Boots) requires completing fishing and material research bundles. Because <strong>no public free demo is active</strong> after the October 2026 Steam Next Fest window ended (see our <a href='/loftia/platforms/#demo-status'>demo status check</a>), review our <a href='/loftia/materials/'>materials chain</a> and <a href='/loftia/tools-upgrades/'>tools upgrade guide</a> first to confirm that step-by-step crafting fits your taste. If you were waiting for a discount, the Steam Winter Sale cuts the $29.99 USD regular price by <strong>20% to $23.99 USD</strong> from December 17, 2026 (1:00 PM EST) to January 4, 2027 (1:00 PM EST).</p><p>Still deciding between cozy MMOs? Compare pricing, platforms, and progression side by side in <a href='/loftia/vs-heartopia-palia/'>Loftia vs Heartopia vs Palia</a>, or inspect system requirements on the <a href='/loftia/platforms/'>platforms page</a>. Check current regional pricing directly on the <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>Loftia Steam Store page ↗</a>.</p>",
         "trade-offs"
       ]
-    ]
+    ],
+    "updated": "December 22, 2026 · Frosted Skies Update"
   },
   {
     "slug": "money-making",
@@ -354,8 +359,8 @@
     "title": "Loftia Money-Making Guide: Best Food & Crops for Dew",
     "fullTitle": "Loftia Money-Making Guide: Best Food & Crops for Dew",
     "description": "Earn Dew fast in Loftia: compare 16 top-profit dishes (Radish Kimchi, Oyster Mushroom Gyoza) and all 23 crops by Dew/hour, plus Kun's Recipe Shop unlocks.",
-    "cardHint": "Top-profit cooked dishes (+45 Dew), all 23 crops ranked by Dew/hr, and Hydrofarms.",
-    "answer": "Cooking adds +25 to +45 Dew per dish above selling the raw ingredients directly (Sell Price minus Raw Value). The top two bonuses are Radish Kimchi (185 Dew sell, 140 raw value, +45 Dew bonus) and Oyster Mushroom Gyoza (180 Dew sell, 135 raw value, +45 Dew bonus), both unlocked at Kun's Recipe Shop after Mending What's Broken (#25). For raw crop rate, Blue Cap Mushroom leads all 23 crops at 66 Dew/hr.",
+    "cardHint": "Best early-to-endgame Dew loops, 16 top dishes (+45 Dew), 23 crops, Shipping Bin cap & Hydrofarms.",
+    "answer": "The fastest way to make money (Dew) in Loftia is to cook harvested crops instead of selling them raw: run 15-minute Tomato Soup and zero-cost foraged Mushroom Soup early, add Kassim's Wishing Well daily fish requests in mid-game, then scale endgame income with Hydrofarm Blue Cap Mushrooms (66 Dew/hr) and Cooking Lv.3 Radish Kimchi (185 Dew, +45 bonus) or Oyster Mushroom Gyoza (180 Dew, +45 bonus) unlocked at Kun's Shop after Mending What's Broken (#25). Sell produce and dishes at your island Shipping Bin (mind the pre-sale Dew cap warning), and list duplicate clothes or furniture in Neighborhood Vending Machines.",
     "image": "frames/coop-home-fps-hud.webp",
     "imageWidth": 960,
     "imageHeight": 540,
@@ -370,26 +375,63 @@
     ],
     "sections": [
       [
+        "Best ways to make money (Dew) by game stage",
+        "<p>Every progression tier in Loftia has a clear Dew winner. Start with zero-investment foraging and fast 15-minute crops, add daily Wishing Well turn-ins once you unlock the Bamboo Forest, then transition into automated Hydrofarms and Cooking Lv.3 batches.</p>{{MONEY_METHODS_TABLE}}<p><strong>Quick profit rule:</strong> Never sell raw farmable ingredients if you own a +25 to +45 Dew recipe for them. Buy Kun's high-tier recipes when Global Village Effort status is <strong>Good</strong> (closer to 400 Dew instead of 600 Dew) to keep early overhead low.</p>",
+        "best-money-loops"
+      ],
+      [
         "All 23 crops ranked by Dew per hour",
-        "<p>Choose fast 60+ Dew/hr crops (Blue Cap Mushroom, Tomato, Spinach, Basil, Cauliflower) when actively checking your island, or Grapes on Trellises for low-maintenance multi-harvest schedules. While raw fish still cannot be sold directly at regular shops, the Frosted Skies update added <strong>Kassim's Wishing Well</strong> in the Bamboo Forest (8 daily fish requests that award Dews), alongside <a href='/loftia/fishing/'>Research Stations</a>.</p>{{CROPS_TABLE}}",
+        "<p>Choose fast 60+ Dew/hr crops (Blue Cap Mushroom, Tomato, Spinach, Basil, Cauliflower) when actively checking your island, or multi-harvest Grapes on Trellises when playing in shorter sessions. Plant 2-hour crops like Pineapple right before logging off or entering Gridfall Adventures.</p>{{CROPS_TABLE}}<figure><img src=\"/assets/loftia/crops.webp\" alt=\"Close-up of cauliflower, chili peppers, wheat, and eggplant growing inside Loftia island Garden Beds\" width=\"1920\" height=\"1080\" loading=\"lazy\"><figcaption>Island Garden Beds growing high-yield crops including Cauliflower (60 Dew/hr), Chili Pepper (55 Dew/hr), and Eggplant (40 Dew/hr).</figcaption></figure>",
         "crops-dew-hour"
       ],
       [
+        "Where to sell items, Vending Machines & Dew cap",
+        "<p>NPC merchants like Hazel and Kun only sell goods—they do not buy items back. Use the table below to match each item type to the right selling or trade channel without losing Dews to the carry limit:</p>{{SELLING_CHANNELS_TABLE}}<p class=\"lf-notice\"><strong>Dew cap warning (do not lose overflow):</strong> Loftia enforces a maximum Dew wallet limit (raised from 25,000 to 30,000 Dew in community-tracked Early Access builds). Since Patch #3, the <strong>Shipping Bin displays your current Dew count and warns before any sale that exceeds the cap</strong>—buy Permits, seeds, or seasonal decor before shipping huge batches so excess Dews are never lost.</p><p>If you are sitting on extra fish, remember they cannot enter the Shipping Bin—turn them into Dews via <strong>Kassim's Wishing Well</strong> (8 daily requests in Bamboo Forest) or finish tool-unlocking bundles in our <a href='/loftia/fishing/'>all fish locations guide</a>.</p>",
+        "selling-and-dew-cap"
+      ],
+      [
         "How to unlock Kun's best recipes (Cooking Lv.3)",
-        "<p>Kun's Recipe Shop expands with main story progress. Complete <strong>Mending What's Broken (#25)</strong> to unlock the highest-paying recipes—<strong>Radish Kimchi</strong>, <strong>Oyster Mushroom Gyoza</strong>, and <strong>Tomato Basil Soup</strong>. Recipes cost <strong>400 to 600 Dew</strong> depending on Global Village effort status (buy when status is \"Good\" for the lowest price).</p><ul><li><strong>Early-game Dew loop (Cooking Lv.1-2):</strong> Grow 15-minute Tomatoes (15 Dew/seed) for Tomato Soup and forage free wild berries and mushrooms for Fruit/Power Smoothies and Mushroom Soup—0-Dew foraged ingredients turn every craft into pure profit.</li><li><strong>Mid-to-late Dew loop (Cooking Lv.3):</strong> Dedicate Hydrofarms to Blue Cap Mushrooms, Spinach, Garlic, and Radish, then batch-cook Radish Kimchi and Oyster Mushroom Gyoza.</li></ul>",
+        "<p>Kun's Recipe Shop expands with main story progress. Complete <strong>Mending What's Broken (#25)</strong> to unlock the highest-paying recipes—<strong>Radish Kimchi</strong>, <strong>Oyster Mushroom Gyoza</strong>, and <strong>Tomato Basil Soup</strong>—and pair them with a <strong>Cooking Station Lv.3</strong> (blueprint from the <em>Urban Eats</em> bundle at Gridfall's Museum Research Station, crafted with <strong>4 Bricks and 10 Screws</strong>).</p><ul><li><strong>Early-game Dew loop (Cooking Lv.1-2):</strong> Grow 15-minute Tomatoes (15 Dew/seed) for Tomato Soup (65 Dew sell) and forage free wild berries and mushrooms for Fruit Smoothies (20 Dew) and Mushroom Soup (25 Dew pure profit).</li><li><strong>Mid-to-late Dew loop (Cooking Lv.3):</strong> Dedicate Hydrofarms and Garden Beds to Blue Cap Mushrooms, Spinach, Garlic, and Radish, then batch-cook Radish Kimchi (+45 Dew bonus) and Oyster Mushroom Gyoza (+45 Dew bonus).</li><li><strong>Cooking &amp; carry perks (Patch #5):</strong> Equip <strong>Ingredient Saver</strong> and <strong>Zero Waste</strong> perks before bulk cooking—both correctly refund one of the recipe's first ingredients, while upgraded Seed and Crop Carry Limit perks now add <strong>+15/+25/+30</strong> inventory slots.</li></ul>",
         "kun-shop"
       ],
       [
-        "Scaling profits with Hydrofarms and Permits",
-        "<p>Once you unlock <strong>Hydrofarms</strong>, place them with their refill tanks facing open walkways so you can keep nutrient solution topped up without rearranging plots. Spend your early Dew profits on <strong>Garden Beds</strong> (Tier 1 is only 25 Dew) and <strong>Processing Stations</strong> (Tier 1 is 300 Dew) via Amani's Permits before buying cosmetics—see all 11 upgrade tracks in the <a href='/loftia/beginner-guide/#permits'>Permits table</a>. Frosted Skies also added a dedicated <strong>Seeds and Tools tab</strong> in Personal Storage, direct transfers from Personal Storage into Share Boxes, and hold-to-adjust <code>+</code>/<code>-</code> pricing in Neighborhood Vending Machines.</p>",
+        "Scaling profits with Hydrofarms, Seed Maker & Permits",
+        "<p>Endgame Dew generation shifts from manual watering to automated <strong>Hydrofarms</strong>, upgraded kitchen stations, and higher island Permit caps:</p>{{MONEY_STATIONS_TABLE}}<p>Place Hydrofarms with their refill tanks facing open walkways so you can top up <strong>Nutrient Solution</strong> (sold at Hazel's Seed Shop) without rearranging plots. Patch #4 also enabled recycling for Hydrofarms, Cooking Stations, Refining Stations, and Share Boxes, and ensured picking up a Hydrofarm with a full inventory keeps its level and tank intact. Spend early Dew on <strong>Garden Beds</strong> (Tier 1 is 25 Dew) and <strong>Processing Stations</strong> (Tier 1 is 300 Dew) via Amani's Permits before cosmetics—see all 11 upgrade tracks in the <a href='/loftia/beginner-guide/#permits'>Permits table</a> and station prerequisites in the <a href='/loftia/tools-upgrades/'>tools upgrade path</a>.</p>",
         "hydrofarms"
+      ]
+    ],
+    "updated": "December 23, 2026 · Frosted Skies Update",
+    "faq": [
+      [
+        "What is the fastest way to make money (Dew) in Loftia?",
+        "For beginners, turn free foraged mushrooms and wild berries into Mushroom Soup (+25 Dew) or Fruit Smoothies and cycle 15-minute Tomatoes into Tomato Soup (65 Dew). At endgame, combine Hydrofarms growing Blue Cap Mushrooms (66 Dew/hr) with Cooking Lv.3 batches of Radish Kimchi (185 Dew, +45 bonus) and Oyster Mushroom Gyoza (180 Dew, +45 bonus), plus 8 daily fish requests at Kassim's Wishing Well."
+      ],
+      [
+        "Where do you sell food, crops, furniture, and clothes in Loftia?",
+        "Sell crops, cooked dishes, and eligible raw materials at the Shipping Bin on your island—NPC shops like Hazel and Kun only sell items and do not buy them back. To sell duplicate clothes, furniture, item fragments, or extra materials to other players, list them in a Neighborhood Vending Machine or use Direct Player Trading (up to 4 items plus Dews in the same world)."
+      ],
+      [
+        "Is there a Dew cap in Loftia, and what happens if you hit it?",
+        "Yes. Early Access builds enforce a wallet carry cap (community tracking puts the raised cap at 30,000 Dew, up from 25,000 Dew). Any Dew earned above the cap is lost, so always check the Shipping Bin's live Dew counter and pre-sale overflow warning added in Patch #3, and spend down on Permits, seeds, or decor before shipping huge batches."
+      ],
+      [
+        "How do you unlock Hydrofarms (Hydroponics) and Cooking Station Lv.3?",
+        "Hydrofarms unlock through the late Early Access mushroom story arc (Too Many Spores Spoil the Soup #28 / Never Too Mush #32) and craft at Project Station Lv.3 using 3 Carbon Fiber, 3 Circuit Boards, and 2 Glass. Cooking Station Lv.3 unlocks from the Urban Eats bundle at the Gridfall Museum Research Station and requires 4 Bricks and 10 Screws."
+      ],
+      [
+        "Can you sell fish for Dew in Loftia?",
+        "You cannot put raw fish into the Shipping Bin or sell them at regular shops. Instead, since the Frosted Skies update, visit Kassim's Wishing Well in the Bamboo Forest to complete up to 8 daily fish requests for Dews and varying rewards, or donate fish to Research Stations and Floating Village Contribution Bins."
+      ],
+      [
+        "Do Ingredient Saver and Zero Waste perks work for cooking profit?",
+        "Yes. Early Access Patch #5 fixed both Ingredient Saver and Zero Waste so they reliably refund one of the recipe's first ingredients during cooking, which directly boosts net Dew margins on high-value Lv.3 batches like Radish Kimchi and Oyster Mushroom Gyoza."
       ]
     ]
   },
   {
     "slug": "tools-upgrades",
     "shortTitle": "Tools & Stations",
-    "updated": "December 16, 2026 · Early Access Patch #5",
+    "updated": "December 23, 2026 · Frosted Skies Update",
     "format": "database",
     "filterJs": true,
     "title": "Loftia Tools & Stations Upgrade Guide (Hammer to Boots)",
@@ -417,7 +459,7 @@
       ],
       [
         "Why a tool recipe is missing from your Project Station",
-        "<p>If you cannot see Hammer Lv.2, Pruners Lv.2, Bounce Shoes, or Rail Boots at your Project Station, check two gates:</p><ul><li><strong>Unclaimed Research Station reward:</strong> Finishing a bundle does not auto-teach the recipe—visit Central Lake Research Station or Gridfall's Museum Research Station and manually claim the bundle or full-page reward.</li><li><strong>Station tier too low:</strong> Bounce Shoes, Hammer Lv.2, and Pruners Lv.2 require <strong>Project Station Lv.2</strong>; Rail Boots require <strong>Project Station Lv.3</strong>.</li></ul><p>Check exact drop spots for Rattan, Resin, Bauxite Ore, Magnets, and Carbon Fiber in our <a href='/loftia/materials/'>materials database</a>.</p>",
+        "<p>If you cannot see Hammer Lv.2, Pruners Lv.2, Bounce Shoes, or Rail Boots at your Project Station, check two gates:</p><ul><li><strong>Unclaimed Research Station reward:</strong> Finishing a bundle does not auto-teach the recipe—visit Central Lake Research Station or Gridfall's Museum Research Station and manually claim the bundle or full-page reward.</li><li><strong>Station tier too low:</strong> Bounce Shoes, Hammer Lv.2, and Pruners Lv.2 require <strong>Project Station Lv.2</strong>; Rail Boots require <strong>Project Station Lv.3</strong>.</li></ul><p>Check exact drop spots for Rattan, Resin, Bauxite Ore, Magnets, and Carbon Fiber in our <a href='/loftia/materials/'>materials database</a>. Looking for late-game economy stations—<strong>Hydrofarm</strong> (Project Station Lv.3: 3 Carbon Fiber, 3 Circuit Boards, 2 Glass), <strong>Seed Maker</strong> (moved to Project Station Lv.3 in Patch #2), or <strong>Cooking Station Lv.3</strong> (Museum <em>Urban Eats</em> bundle)—see the <a href='/loftia/money-making/#hydrofarms'>Hydrofarm &amp; kitchen station unlock table</a>.</p>",
         "missing-recipes"
       ]
     ]
@@ -459,7 +501,8 @@
         "<ul><li><strong>Discarding extra fish or expecting a shop sell button:</strong> Raw fish cannot be sold at regular shops—donate species to Research Stations and Contribution Bins first, then turn extra catches into Dews via <strong>Kassim's Wishing Well</strong> (8 daily fish requests in Bamboo Forest, added in Frosted Skies).</li><li><strong>Checking the Daily Goodies Chest too early:</strong> It only grants Coordinates and Blooms after completing Ryder's <em>Adventure Awaits!</em></li><li><strong>Spending Carbon Fiber without a budget:</strong> Save 2 for the Locator and 3 for <a href='/loftia/rail-boots/'>Rail Boots</a>.</li><li><strong>Planting Pineapple in Trellises:</strong> Pineapple needs a Garden Bed; save Trellises for vertical crops like Grapes.</li><li><strong>Leaving the new Compass off when hunting NPCs:</strong> Turn on the Frosted Skies <strong>Compass</strong> under Gameplay Settings to track quests, NPCs, points of interest, and friends; also check Global Village Effort status before buying Kun's Lv.3 recipes to save up to 200 Dew per recipe.</li></ul>",
         "mistakes"
       ]
-    ]
+    ],
+    "updated": "December 22, 2026 · Frosted Skies Update"
   },
   {
     "slug": "platforms",
@@ -587,7 +630,8 @@
         "<ul><li><strong>Loftia vs. Palia:</strong> Palia is free to play and already live on consoles with villager romance and bow hunting; Loftia has zero combat or hunting, focuses on eco-friendly recycling and World Projects, and locks progression behind Research Station bundles rather than gold-only tool shops.</li><li><strong>Loftia vs. Animal Crossing:</strong> Animal Crossing works offline on Switch with real-time clocks; Loftia is an always-online PC/Mac MMO with shared neighborhoods and scheduled group events like instanced Community Farming and Treasure Hunts.</li><li><strong>Loftia vs. Petit Planet:</strong> Loftia is a buy-to-play Steam/Epic Early Access MMO, while Petit Planet is live in Version 1.0 as a free-to-play HoYoverse planet life sim across PC, iOS, and Android—compare its launch details in our <a href='/petit-planet/'>Petit Planet hub</a>.</li></ul><figure><img src=\"/assets/loftia/frames/hanging-gardens-cliff-view.webp\" alt=\"Floating islands, windmills, and waterfalls in Loftia Hanging Gardens\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Loftia's vertical floating-island exploration sets its world apart from flat-map life sims.</figcaption></figure>",
         "vs-others"
       ]
-    ]
+    ],
+    "updated": "December 22, 2026 · Frosted Skies Update"
   },
   {
     "slug": "map",
@@ -772,7 +816,8 @@
         "Can I still get the Steam Hat, Early Loftian Shirt, Demo Banner, or Pebble Couch?",
         "If you already pre-registered or unlocked those items during the October 2026 Next Fest demo, link the exact same loftia.gg email in-game to claim them. New accounts created after Early Access launched cannot retroactively enter those closed pre-launch campaigns unless Qloud Games announces a rerun."
       ]
-    ]
+    ],
+    "updated": "December 22, 2026 · Frosted Skies Update"
   },
   {
     "slug": "about",

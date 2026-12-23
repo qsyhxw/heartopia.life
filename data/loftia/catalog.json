@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-22",
-  "updatedLabel": "December 22, 2026",
+  "updated": "2026-12-23",
+  "updatedLabel": "December 23, 2026",
   "patch": "Frosted Skies Update",
   "priceUsd": "$29.99",
   "saleStatusLabel": "$23.99 (20% off; reg. $29.99)",
@@ -1586,6 +1586,10 @@
     [
       "Is there a Loftia update today, and what is on the 2027 roadmap?",
       "No new Loftia patch or server maintenance is scheduled for December 22, 2026; the latest live build is the free Frosted Skies update (December 17, 2026), with Holiday Chests active until January 26, 2027. For 2027, Qloud Games has not published a dated roadmap calendar yet, but official Steam listings confirm Study Cafe, Clubs, NPC Friendships, new islands and regions, extra questlines, and a 2027 Nintendo Switch port as free content updates."
+    ],
+    [
+      "What is the best way to make money (Dew) in Loftia?",
+      "Early on, cook free foraged mushrooms and berries into Mushroom Soup (+25 Dew) or Fruit Smoothies and cycle 15-minute Tomatoes into Tomato Soup. In mid-game, combine multi-harvest Grapes, Cooking Lv.2 dishes, and Kassim's Wishing Well (8 daily fish requests for Dews in Bamboo Forest). At endgame, run Hydrofarms with Blue Cap Mushrooms (66 Dew/hr) and batch-cook Radish Kimchi or Oyster Mushroom Gyoza (+45 Dew bonus each) after Mending What's Broken (#25)—watch the Shipping Bin warning before huge sales so you stay under the Dew carry cap."
     ]
   ],
   "datapads": [
@@ -2505,6 +2509,123 @@
       "window": "Tue, Nov 3 · 1:04 PM EST / 6:04 PM UTC",
       "downtime": "Launch opening",
       "status": "Completed"
+    }
+  ],
+  "moneyMethods": [
+    {
+      "stage": "Early Game (Zero Cost)",
+      "method": "Foraged Mushroom Soup & Fruit Smoothies",
+      "icon": "mushroom-soup",
+      "rate": "+25 Dew / +15 Dew per craft",
+      "setup": "Cooking Station Lv.1 + wild mushrooms or wild berries + 5-Dew Sugar",
+      "notes": "Zero seed cost makes Mushroom Soup (4 wild mushrooms -> 25 Dew) and Fruit Smoothies (wild berries + Sugar -> 20 Dew) pure early profit."
+    },
+    {
+      "stage": "Early Game (Active)",
+      "method": "15-Minute Tomato Soup Loop",
+      "icon": "tomato-soup",
+      "rate": "65 Dew sell (+35 over seeds)",
+      "setup": "Garden Beds + Tomato Seeds (15 Dew each, 15-min cycle) + Cooking Lv.1",
+      "notes": "Fastest starter farming loop: cook 2 Tomatoes into Tomato Soup (65 Dew) instead of selling raw produce."
+    },
+    {
+      "stage": "Mid Game (Flexible)",
+      "method": "Multi-Harvest Grapes & Cooking Lv.2",
+      "icon": "grape",
+      "rate": "+30 to +35 Dew cooking bonus",
+      "setup": "Trellises + Cooking Station Lv.2 + Hanging Gardens crops",
+      "notes": "Grape seeds yield multiple harvests per planting; pair Garden Bed runs with Miso Soup, Ful Medames, Ratatouille, or Pineapple Fried Rice."
+    },
+    {
+      "stage": "Daily Passive (Fishing)",
+      "method": "Kassim's Wishing Well Requests",
+      "icon": "european-mudminnow",
+      "rate": "8 daily Dew requests",
+      "setup": "Bamboo Forest Wishing Well (added in Frosted Skies) + Collector Rod",
+      "notes": "Donate up to 8 requested fish per day (one at a time) for Dews and varying rewards; unfinished requests keep progress across resets."
+    },
+    {
+      "stage": "Endgame (Passive Farm)",
+      "method": "Hydrofarm Blue Cap Mushrooms",
+      "icon": "blue-cap-mushroom",
+      "rate": "66 Dew/hr (top crop rate)",
+      "setup": "Hydrofarms (up to 5 via Permits) + Nutrient Solution + 40-min cycle",
+      "notes": "Zero manual watering once Nutrient Solution is stocked; sells at 100 Dew per mushroom and scales across maxed Hydrofarm Permits."
+    },
+    {
+      "stage": "Endgame (Top Kitchen)",
+      "method": "Radish Kimchi & Oyster Mushroom Gyoza",
+      "icon": "radish-kimchi",
+      "rate": "+45 Dew over raw (185 / 180 sell)",
+      "setup": "Cooking Station Lv.3 + Kun's Shop after Mending What's Broken (#25)",
+      "notes": "Tied #1 cooking profit in Early Access; combine with Patch #5 Ingredient Saver & Zero Waste perks to refund the first ingredient."
+    }
+  ],
+  "sellingChannels": [
+    {
+      "channel": "Shipping Bin (Your Island)",
+      "icon": "scrambled-coordinates",
+      "accepts": "Harvested crops, cooked dishes, eligible materials",
+      "payout": "Instant Dews (shows live balance & pre-sale cap warning)",
+      "notes": "Primary way to earn Dews. Since Patch #3, the Shipping Bin displays your Dew count and warns before any sale exceeds the carry limit—spend down before large shipments so overflow is not lost."
+    },
+    {
+      "channel": "Neighborhood Vending Machines",
+      "icon": "estella-cozy-couch",
+      "accepts": "Duplicate clothes, furniture, item fragments, flowers & surplus materials",
+      "payout": "Player-set Dews from neighbors",
+      "notes": "Set price and quantity in steps of 1, 5, or 10 (Z/C or LT/RT) or hold +/- since Frosted Skies. Item Fragments have a dedicated tab, Flowers sit under Crops, and Shiny items display sparkles."
+    },
+    {
+      "channel": "Direct Player Trading",
+      "icon": "propeller",
+      "accepts": "Up to 4 eligible items + Dews per player",
+      "payout": "Direct swap with nearby Loftians",
+      "notes": "Added in Frosted Skies: interact with a nearby player in the same world and choose Trade to review offers and chat before accepting. Unavailable during Adventures."
+    },
+    {
+      "channel": "Kassim's Wishing Well & Bins",
+      "icon": "collector-rod",
+      "accepts": "Caught aquatic species (cannot be put in Shipping Bin)",
+      "payout": "Dews (Wishing Well), Sols & station/tool blueprints",
+      "notes": "Raw fish cannot be sold in the Shipping Bin or NPC shops—donate them to Kassim in Bamboo Forest (8 daily Dew requests), Floating Village Contribution Bins, or Research Stations."
+    },
+    {
+      "channel": "NPC Shops (Hazel, Kun, Estella)",
+      "icon": "pineapple",
+      "accepts": "Buy-only (no sell-back option)",
+      "payout": "Spend Dews here",
+      "notes": "NPC vendors never buy items back. Kun sells top recipes for 400-600 Dew depending on Global Village Effort status—buy when Effort is \"Good\" for the lowest price."
+    }
+  ],
+  "moneyStations": [
+    {
+      "station": "Cooking Station Lv.3",
+      "icon": "oyster-mushroom-gyoza",
+      "unlock": "Complete the Urban Eats bundle at the Gridfall Museum Research Station",
+      "materials": "4 Bricks, 10 Screws (10 Battery per craft)",
+      "impact": "Unlocks highest-margin Lv.3 dishes including Radish Kimchi (+45 Dew), Oyster Mushroom Gyoza (+45 Dew), Baba Ganoush (+35 Dew), and Tomato Basil Soup (+30 Dew)."
+    },
+    {
+      "station": "Hydrofarm (Hydroponics)",
+      "icon": "blue-cap-mushroom",
+      "unlock": "Late-EA mushroom storyline (Too Many Spores Spoil the Soup #28 / Never Too Mush #32)",
+      "materials": "Project Station Lv.3: 3 Carbon Fiber, 3 Circuit Boards, 2 Glass (Lv.3 upgrade: 10 Carbon Fiber, 10 Power Cable, 5 Glass)",
+      "impact": "Automates soil-free crop growth with Nutrient Solution from Hazel; Patch #4 made Hydrofarms recyclable and preserves station level and tank fill if picked up with a full bag."
+    },
+    {
+      "station": "Seed Maker",
+      "icon": "power-cable",
+      "unlock": "Moved to Project Station Lv.3 in Early Access Patch #2",
+      "materials": "4 Eco Plank, 3 Power Cable, 10 Wild Greens",
+      "impact": "Extracts fresh seeds from harvested crops to cut recurring seed costs on longer farming runs."
+    },
+    {
+      "station": "Amani's Farm & Hydrofarm Permits",
+      "icon": "copper-scraps",
+      "unlock": "Available via Amani in Loftia City after The First Sprout (#3)",
+      "materials": "Garden Beds T1: 25 Dew (max 6); Processing Stations T1: 300 Dew (max 8); Hydrofarms: 1 free, T1 2,500 Dew -> T4 20,000 Dew + 50 Bloom (max 5)",
+      "impact": "Scaling plot and Hydrofarm caps early compounds every harvest cycle far faster than buying cosmetics first."
     }
   ]
 }

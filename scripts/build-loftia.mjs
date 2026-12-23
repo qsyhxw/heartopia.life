@@ -296,6 +296,24 @@ function renderPatchChangesTable() {
   <div class="table-wrap"><table id="lf-updates-table"><thead><tr><th>Change / Feature</th><th>Patch &amp; Date</th><th>Category</th><th>Gameplay Impact &amp; Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+function renderMoneyMethodsTable() {
+  const items = catalog.moneyMethods || [];
+  const rows = items.map(item => `<tr><td><strong>${esc(item.stage)}</strong></td><td>${iconHtml(item.icon, item.method)}</td><td><strong>${esc(item.rate)}</strong></td><td>${esc(item.setup)}</td><td>${esc(item.notes)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Stage</th><th>Best Dew Method</th><th>Expected Return</th><th>Setup &amp; Unlock</th><th>Key Strategy Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderSellingChannelsTable() {
+  const items = catalog.sellingChannels || [];
+  const rows = items.map(item => `<tr><td>${iconHtml(item.icon, item.channel)}</td><td>${esc(item.accepts)}</td><td><strong>${esc(item.payout)}</strong></td><td>${esc(item.notes)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Channel</th><th>What You Can Sell / Trade</th><th>Payout &amp; Limits</th><th>Rules &amp; Tips</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderMoneyStationsTable() {
+  const items = catalog.moneyStations || [];
+  const rows = items.map(item => `<tr><td>${iconHtml(item.icon, item.station)}</td><td>${esc(item.unlock)}</td><td>${esc(item.materials)}</td><td>${esc(item.impact)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Station / Permit</th><th>Unlock Path</th><th>Required Materials / Cost</th><th>Dew-Making Impact</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 function renderMaintenanceTable() {
   const items = catalog.maintenanceWindows || [];
   const rows = items.map(item => `<tr><td><strong>${esc(item.date)}</strong></td><td><strong>${esc(item.release)}</strong></td><td>${esc(item.window)}</td><td>${esc(item.downtime)}</td><td>${esc(item.status)}</td></tr>`).join('');
@@ -337,7 +355,10 @@ function expandTokens(html) {
     .replaceAll('{{ROADMAP_TABLE}}', renderRoadmapTable)
     .replaceAll('{{PATCH_HISTORY_TABLE}}', renderPatchHistoryTable)
     .replaceAll('{{PATCH_CHANGES_TABLE}}', renderPatchChangesTable)
-    .replaceAll('{{MAINTENANCE_TABLE}}', renderMaintenanceTable);
+    .replaceAll('{{MAINTENANCE_TABLE}}', renderMaintenanceTable)
+    .replaceAll('{{MONEY_METHODS_TABLE}}', renderMoneyMethodsTable)
+    .replaceAll('{{SELLING_CHANNELS_TABLE}}', renderSellingChannelsTable)
+    .replaceAll('{{MONEY_STATIONS_TABLE}}', renderMoneyStationsTable);
 }
 
 const pageBySlug = new Map(pages.map(p => [p.slug, p]));

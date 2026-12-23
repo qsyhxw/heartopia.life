@@ -151,6 +151,39 @@ for (const m of catalog.maintenanceWindows) {
     throw new Error(`Incomplete maintenanceWindows entry: ${JSON.stringify(m)}`);
   }
 }
+if (!Array.isArray(catalog.moneyMethods) || catalog.moneyMethods.length < 5) {
+  throw new Error(`catalog.json expected >=5 moneyMethods entries, got ${catalog.moneyMethods?.length}`);
+}
+for (const m of catalog.moneyMethods) {
+  if (!m.stage || !m.method || !m.icon || !m.rate || !m.setup || !m.notes) {
+    throw new Error(`Incomplete moneyMethods entry: ${JSON.stringify(m)}`);
+  }
+  if (!fs.existsSync(`assets/loftia/icons/${m.icon}.webp`)) {
+    throw new Error(`Missing moneyMethods icon file: assets/loftia/icons/${m.icon}.webp`);
+  }
+}
+if (!Array.isArray(catalog.sellingChannels) || catalog.sellingChannels.length < 4) {
+  throw new Error(`catalog.json expected >=4 sellingChannels entries, got ${catalog.sellingChannels?.length}`);
+}
+for (const s of catalog.sellingChannels) {
+  if (!s.channel || !s.icon || !s.accepts || !s.payout || !s.notes) {
+    throw new Error(`Incomplete sellingChannels entry: ${JSON.stringify(s)}`);
+  }
+  if (!fs.existsSync(`assets/loftia/icons/${s.icon}.webp`)) {
+    throw new Error(`Missing sellingChannels icon file: assets/loftia/icons/${s.icon}.webp`);
+  }
+}
+if (!Array.isArray(catalog.moneyStations) || catalog.moneyStations.length < 3) {
+  throw new Error(`catalog.json expected >=3 moneyStations entries, got ${catalog.moneyStations?.length}`);
+}
+for (const st of catalog.moneyStations) {
+  if (!st.station || !st.icon || !st.unlock || !st.materials || !st.impact) {
+    throw new Error(`Incomplete moneyStations entry: ${JSON.stringify(st)}`);
+  }
+  if (!fs.existsSync(`assets/loftia/icons/${st.icon}.webp`)) {
+    throw new Error(`Missing moneyStations icon file: assets/loftia/icons/${st.icon}.webp`);
+  }
+}
 const patchChangesCountStr = String(catalog.patchChanges.length);
 const eaPatchCountStr = String(catalog.maintenanceWindows.filter(m => !/launch/i.test(m.release)).length);
 const actualIcons = fs.readdirSync('assets/loftia/icons').filter(f => f.endsWith('.webp')).length;
@@ -317,7 +350,7 @@ for (const entry of allEntries) {
   if (slug === 'map') {
     if (!html.includes(estellaTotalText)) throw new Error(`${file} missing dynamic Estella total (${estellaTotalText})`);
   }
-  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{PATCH_HISTORY_TABLE}}') || html.includes('{{PATCH_CHANGES_') || html.includes('{{MAINTENANCE_TABLE}}') || html.includes('{{EA_PATCH_COUNT}}')) {
+  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{PATCH_HISTORY_TABLE}}') || html.includes('{{PATCH_CHANGES_') || html.includes('{{MAINTENANCE_TABLE}}') || html.includes('{{EA_PATCH_COUNT}}') || html.includes('{{MONEY_METHODS_TABLE}}') || html.includes('{{SELLING_CHANNELS_TABLE}}') || html.includes('{{MONEY_STATIONS_TABLE}}')) {
     throw new Error(`Unexpanded dynamic token in ${file}`);
   }
   if (slug === 'updates') {
@@ -338,6 +371,20 @@ for (const entry of allEntries) {
     }
     if (html.includes('support@loftia.gg')) {
       throw new Error(`${file} must not expose raw support@loftia.gg email (triggers CF email obfuscation)`);
+    }
+  }
+  if (slug === 'money-making') {
+    for (const secId of ['best-money-loops', 'crops-dew-hour', 'selling-and-dew-cap', 'kun-shop', 'hydrofarms', 'faq']) {
+      if (!html.includes(`id="${secId}"`)) {
+        throw new Error(`${file} missing required section #${secId}`);
+      }
+    }
+    if (!html.includes('"@type":"FAQPage"')) throw new Error(`${file} missing FAQPage JSON-LD`);
+    if (!html.includes(`All (${catalog.recipes.length})`) || !html.includes(`All (${catalog.crops.length})`)) {
+      throw new Error(`${file} missing dynamic recipes/crops filter counts`);
+    }
+    if (!html.includes('Shipping Bin') || !html.includes('30,000 Dew') || !html.includes('3 Carbon Fiber, 3 Circuit Boards, 2 Glass')) {
+      throw new Error(`${file} missing verified money-making / Shipping Bin / Hydrofarm facts`);
     }
   }
   if (slug === 'platforms') {
