@@ -519,7 +519,7 @@ def build_tools(data: dict, counts: dict[str, int], page: dict) -> str:
         },
         {
             "q": "Can you upgrade tools in Cozy Game Restoration?",
-            "a": "Yes. The November 26 Tools Store update added 4 unlockable Cotton Tip and Brush variants inside the Booklet's Tools tab (for example, Cotton Tip Deep Clean and wide sponge brushes, starting around $50.00 for LVL2). Each tool trades off Cleaning Power, Capacity, and Surface Area, and shelf bonuses multiply those base bars in green.",
+            "a": "Yes. The November 26 Tools Store update added 4 unlockable Cotton Tip and Brush variants inside the Booklet's Tools tab (for example, the official Tools tab preview shows Cotton Tip Deep Clean at LVL2: $50.00). Each tool trades off Cleaning Power, Capacity, and Surface Area, and shelf bonuses multiply those base bars in green.",
         },
         {
             "q": "What is the hotkey for the Screwdriver, and how do you clean internal chipsets?",
@@ -630,7 +630,7 @@ def build_tools(data: dict, counts: dict[str, int], page: dict) -> str:
 <section id="disassembly" class="cgr-prose">
   <h2>Full Cartridge Disassembly, Screwdriver (Key 9) &amp; Patch 1.07 Rollback</h2>
   <div class="cgr-callout">
-    <strong>Patch 1.07 Branch Notice (December 23, 2026):</strong> Developer Adam confirmed in the <a href="https://store.steampowered.com/app/3581230/Cozy_Game_Restoration/" rel="noopener noreferrer" target="_blank">official Steam Patch 1.07 post</a> that Cartridge Disassembly will move to a <strong>Steam Beta branch</strong> while the main branch temporarily reverts to pre-internals until after the holiday break, with cross-compatible saves planned. Check your active Steam branch if you do not see the Screwdriver slot.
+    <strong>Patch 1.07 Branch Notice (December 23, 2026):</strong> In the <a href="https://store.steampowered.com/app/3581230/Cozy_Game_Restoration/" rel="noopener noreferrer" target="_blank">official Steam Patch 1.07 post</a>, developer Adam announced plans to move Cartridge Disassembly to a <strong>Steam Beta branch</strong> and temporarily revert the main branch to pre-internals until after the holiday break, aiming to keep saves cross-compatible between branches. Check your active Steam branch if you do not see the Screwdriver slot.
   </div>
   <p>When Cartridge Disassembly is active, the <strong>Screwdriver (slot 9, hotkey 9)</strong> is unlocked immediately with no extra purchase:</p>
   <ol>
@@ -730,8 +730,8 @@ def build_shelves(data: dict, counts: dict[str, int], page: dict) -> str:
 </div>
 
 <figure class="cgr-figure cgr-lead-figure">
-  {img_tag('/assets/cozy-game-restoration/frames/shelf-bonuses-rarity-room.webp', 'Collection room shelf display showing Tomorrow Rarity five tiers on the right, 11 shelf stat bonuses, weather modifiers top-left, small paintbrush icon below the shelf, and door exit icon top-right', loading='eager')}
-  <figcaption>In-game collection room example showing Tomorrow's Rarity (5 tiers), all 11 active shelf multipliers, weather price modifiers (top-left), wallpaper paintbrush (below shelf, right), and End Day door icon (top-right). Patch v1.02 later removed the cosmetic Collection Value readout at bottom-right.</figcaption>
+  {img_tag('/assets/cozy-game-restoration/frames/shelf-bonuses-rarity-room.webp', 'Collection room shelf display with Tomorrow Rarity five tiers and 11 active shelf multipliers on the right, weather modifiers top-left, and top-right HUD icons', loading='eager')}
+  <figcaption>In-game collection room example showing Tomorrow's Rarity (5 tiers), all 11 active shelf multipliers, weather price modifiers (top-left), and HUD icons (paintbrush below the right shelf edge; door exit top-right). Patch v1.02 later removed the cosmetic Collection Value readout at bottom-right.</figcaption>
 </figure>
 
 <section id="rarity-tiers" class="cgr-prose">
@@ -775,7 +775,7 @@ def build_shelves(data: dict, counts: dict[str, int], page: dict) -> str:
 <section id="money-weather" class="cgr-prose">
   <h2>How to Make Money Faster (Grades, Weather &amp; Duplicates)</h2>
   <ol>
-    <li><strong>Avoid low grades on pricey parcels:</strong> An unfinished clean can sell below your purchase cost (for example, a D-grade Nebula disc bought for $22.32 can appraise down to $20.09). Pushing every layer to 99%+ S-rank maximizes profit margin.</li>
+    <li><strong>Avoid low grades on pricey parcels:</strong> An unfinished clean can sell below your purchase cost (in the official Nebula disc example below, a Grade D copy bought for $22.32 appraises at $20.09—a $2.23 loss). Pushing all four layers to 99%+ triggers Demo Patch 6 Autocomplete and maximizes your clean rating and profit margin.</li>
     <li><strong>Check the top-left weather forecast each day:</strong> Daily weather shifts genre purchase/sale modifiers (such as <code>+ADVENTURE GENRE PURCHASE PRICE</code> / <code>-FIGHTING GENRE PURCHASE PRICE</code>). Buy discounted genres when cheap and sell matching duplicates when market conditions favor them.</li>
     <li><strong>Stack Discount &amp; Console $ shelf bonuses:</strong> Reducing parcel cost via <em>Discount</em> while boosting <em>SUPER16 $ / GREYBOX1 $ / NEBULA $</em> compounds profit on every daily batch.</li>
     <li><strong>Sell duplicates safely with inventory filters:</strong> Open the Booklet inventory screen and filter by <strong>Duplicates</strong> + <strong>On Shelf Status</strong> + <strong>Cleaning Rank</strong> so you only sell lower-grade spares while keeping your highest-rarity copy for shelf bonuses and Dex progress. Note that Patch 3 fixed the Dex so sold games stay registered permanently.</li>
@@ -786,8 +786,8 @@ def build_shelves(data: dict, counts: dict[str, int], page: dict) -> str:
       <figcaption>Restoration summary example: incomplete cleaning (Grade D) drops market value below the parcel's purchase price.</figcaption>
     </figure>
     <figure class="cgr-figure">
-      {img_tag('/assets/cozy-game-restoration/frames/mystery-parcel-unboxing.webp', 'Sealed cardboard mystery parcel with blue Rare tag and genre sticker on the sunny desk during tape peeling', loading='lazy')}
-      <figcaption>Mystery parcels display rarity and genre tags on the outside tape/labels before you unbox them.</figcaption>
+      {img_tag('/assets/cozy-game-restoration/frames/mystery-parcel-unboxing.webp', 'Sealed cardboard mystery parcel with blue Rare sticker and boxing-glove icon label on the sunny desk during tape peeling', loading='lazy')}
+      <figcaption>Mystery parcels show exterior rarity tags (such as the blue Rare sticker) and icon decals before unboxing.</figcaption>
     </figure>
   </div>
 </section>
@@ -881,7 +881,7 @@ def build_achievements(data: dict, counts: dict[str, int], page: dict) -> str:
 </nav>
 <p class="cgr-meta-line">
   <span class="cgr-pill cgr-pill-red">All {counts['ach_count']} Steam Achievements</span>
-  <span>Heartopia.Life · Updated {esc(page['updated'])} · Live Steam global unlock rates (Dec 23, 2026)</span>
+  <span>Heartopia.Life · Updated {esc(page['updated'])} · Steam global unlock snapshot (Dec 23, 2026)</span>
 </p>
 <h1>{esc(page['h1'])}</h1>
 
@@ -953,7 +953,7 @@ def build_achievements(data: dict, counts: dict[str, int], page: dict) -> str:
   </ul>
   <figure class="cgr-figure">
     {img_tag('/assets/cozy-game-restoration/frames/achievements-v102-banner.webp', 'Official Cozy Game Restoration Steam post-game summary banner displaying Scrub scrub, Seasoned restorer, Goodbye, Advanced restorer, Legendary, and Off to a good home achievements', loading='lazy')}
-    <figcaption>Official v1.02 Steam achievement showcase (data source: Steam Web API global achievement stats, Dec 23, 2026).</figcaption>
+    <figcaption>Official v1.02 Steam achievement showcase (static snapshot captured from Steam Web API on Dec 23, 2026).</figcaption>
   </figure>
 </section>
 
@@ -1138,11 +1138,11 @@ def build_platforms(data: dict, counts: dict[str, int], page: dict) -> str:
         },
         {
             "q": "How long does it take to beat Cozy Game Restoration?",
-            "a": "Community playtime estimates average roughly 4 to 6 hours to experience the main cleaning, shelf, and decoration loop, and 6 to 12+ hours if you aim for all 108 Dex titles, 6 console sets, and endgame Legendary S-rank achievements.",
+            "a": "Rough community playtime estimates suggest 4 to 6 hours to experience the main cleaning, shelf, and decoration loop, and 6 to 12+ hours if you aim for all 108 Dex titles, 6 console sets, and endgame Legendary S-rank achievements.",
         },
         {
             "q": "Should you buy Cozy Game Restoration or ReStory first?",
-            "a": "Choose Cozy Game Restoration ($14.99 base, PC & Mac, zero AI artwork) if you want pure, no-timer retro cartridge/disc cleaning plus shelf-stat progression and room decorating. Choose ReStory if you want broader 2000s electronics repair narratives (note that ReStory faced community backlash over outsourced Steam background art using generative AI); both are even offered together in an official Steam bundle.",
+            "a": "Choose Cozy Game Restoration ($14.99 base, PC & Mac, Steam Deck Playable, zero AI artwork) if you want no-timer retro cartridge/disc cleaning plus shelf-stat progression and room decorating. Choose ReStory (Windows PC, Apple Silicon macOS, Steam Deck Verified, plus iOS & Android launched Dec 21, 2026) if you prefer 2000s electronics repair stories—note that ReStory's studio stated no generative AI was used in the game itself and replaced outsourced Steam community background art that sparked controversy; both games also share an official Steam bundle.",
         },
     ]
 
@@ -1205,7 +1205,7 @@ def build_platforms(data: dict, counts: dict[str, int], page: dict) -> str:
   <ul>
     <li><strong>Passing checks:</strong> Default controller configuration is fully functional, and default graphics settings run performantly on Deck hardware.</li>
     <li><strong>Two Playable warnings:</strong> Some on-screen button prompts do not match native Steam Deck glyphs, and certain small UI labels can be difficult to read on the handheld screen.</li>
-    <li><strong>Steam Deck OLED touchscreen fix (Nov 30 update):</strong> If your OLED Deck stops responding to touch inputs after two fingers touch the screen (which effectively glued the left mouse button down), switch to the Valve SteamOS branch containing Valve's touchscreen bugfix—developer Adam confirmed this resolved the issue on OLED hardware.</li>
+    <li><strong>Steam Deck OLED touchscreen fix (Nov 30 update):</strong> If your OLED Deck stops responding to touch inputs after two fingers touch the screen (which effectively glued the left mouse button down), Valve pushed a touchscreen fix to the <strong>SteamOS Beta branch</strong>—developer Adam confirmed on November 30 that this fixed the issue in his OLED testing.</li>
     <li><strong>Sleep/resume safety tip:</strong> Use Save &amp; Exit after finishing a restoration before putting your Deck into long sleep, and rely on Steam Cloud (live since Nov 30) to sync progress between PC, Mac, and Deck.</li>
   </ul>
 </section>
@@ -1219,7 +1219,7 @@ def build_platforms(data: dict, counts: dict[str, int], page: dict) -> str:
 
 <section id="ai-vs-restory" class="cgr-prose">
   <h2>Does Cozy Game Restoration Use AI? &amp; Cozy Game Restoration vs. ReStory</h2>
-  <p>Much of the search curiosity around AI usage stems from genre overlap with <strong>ReStory: Chill Electronics Repairs</strong> (Mandragora / tinyBuild), which drew player scrutiny after admitting outsourced Steam community backgrounds used generative AI. By contrast, <strong>Cozy Game Restoration</strong> lists no Steam AI disclosure, and Parasol Corp explicitly confirmed on Steam Discussions that <strong>no AI was used</strong>—artwork consists of CC0 assets, commissioned illustrations, and out-of-copyright public domain pieces (such as 1920s comics).</p>
+  <p>Much of the search curiosity around AI usage stems from genre overlap with <strong>ReStory: Chill Electronics Repairs</strong> (Mandragora / tinyBuild). ReStory's studio later explained that generative AI appeared in outsourced Steam community background assets—stating the game itself did not use generative AI and replacing those backgrounds. By contrast, <strong>Cozy Game Restoration</strong> lists no Steam AI disclosure, and developer ParasolAdam explicitly confirmed on Steam Discussions that <strong>no AI was used</strong>—artwork consists of CC0 assets, commissioned illustrations, and out-of-copyright public domain pieces (such as 1920s comics).</p>
   <div class="cgr-table-wrap">
     <table>
       <thead>
@@ -1229,9 +1229,9 @@ def build_platforms(data: dict, counts: dict[str, int], page: dict) -> str:
         <tr><td><strong>Developer / Publisher</strong></td><td>Parasol Corp (solo indie studio, Melbourne)</td><td>Mandragora / tinyBuild</td></tr>
         <tr><td><strong>Core Focus</strong></td><td>Tactile unboxing, cleaning &amp; disassembling 108 retro game cartridges/discs + shelf stats &amp; room decorating</td><td>Chill retro electronics repair shop focused on diagnosing/fixing vintage gadgets &amp; narrative orders</td></tr>
         <tr><td><strong>Pressure / Fail State</strong></td><td>Zero timers, zero fail states, short-session friendly</td><td>Repair-shop order loop with diagnostic steps</td></tr>
-        <tr><td><strong>Platforms</strong></td><td>Windows PC &amp; macOS (Steam Deck Playable)</td><td>Windows PC via Steam</td></tr>
-        <tr><td><strong>AI Artwork Status</strong></td><td>Developer confirmed <strong>no AI used</strong> (CC0, commissioned &amp; public domain art)</td><td>Studio acknowledged generative AI appeared in outsourced Steam background assets</td></tr>
-        <tr><td><strong>Best For</strong></td><td>Players who love cartridge nostalgia, shelf-synergy optimization &amp; ASMR cleaning</td><td>Players who want broader vintage electronics tinkering and shop-story orders</td></tr>
+        <tr><td><strong>Platforms (as of Dec 23, 2026)</strong></td><td>Windows PC &amp; macOS (Intel/Apple Silicon) on Steam; <strong>Steam Deck Playable</strong></td><td>Windows PC &amp; Apple Silicon macOS on Steam (<strong>Steam Deck Verified</strong>), plus <strong>iOS &amp; Android</strong> (launched Dec 21, 2026)</td></tr>
+        <tr><td><strong>AI Artwork Status</strong></td><td>Developer confirmed <strong>no AI used</strong> (CC0, commissioned &amp; public domain art)</td><td>Studio stated no generative AI in the game itself; acknowledged generative AI in outsourced Steam community backgrounds and replaced them</td></tr>
+        <tr><td><strong>Best For</strong></td><td>Players who love cartridge nostalgia, shelf-synergy optimization &amp; ASMR cleaning</td><td>Players who want broader vintage electronics tinkering, mobile/Deck Verified play &amp; shop-story orders</td></tr>
       </tbody>
     </table>
   </div>
@@ -1269,7 +1269,7 @@ def build_about(data: dict, counts: dict[str, int], page: dict) -> str:
   <h2>How Facts Are Verified</h2>
   <ul>
     <li><strong>Official store &amp; patch records:</strong> Pricing across four regions, language lists ({counts['lang_count']} languages), Steam Cloud status, Valve's Steam Deck Playable breakdown, and patch mechanics come directly from Steam Web API endpoints and official Steam Community announcements by Parasol Corp.</li>
-    <li><strong>Live achievement telemetry:</strong> All {counts['ach_count']} achievement names, requirements, official icons, and global unlock percentages are synced directly from Steam's public achievement statistics.</li>
+    <li><strong>Steam achievement snapshot:</strong> All {counts['ach_count']} achievement names, requirements, official icons, and global unlock percentages are captured as a static snapshot from Steam's public achievement statistics on December 23, 2026 (rather than live-polled per page load).</li>
     <li><strong>Direct gameplay UI inspection:</strong> Shelf multipliers, rarity tier names (Regular through Legendary), Tools Store stat bars, and cartridge homages are verified directly from official gameplay captures rather than third-party summaries.</li>
   </ul>
 

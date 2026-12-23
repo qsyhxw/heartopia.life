@@ -120,7 +120,7 @@
     {
       "slug": "achievements",
       "title": "Cozy Game Restoration Achievements Guide (All 20 & 100%)",
-      "description": "Filterable guide to all 20 Cozy Game Restoration achievements with live unlock rates, Bio Degradable peanuts tips, Om nom bin tricks, and Ultra S-ranks.",
+      "description": "Filterable guide to all 20 Cozy Game Restoration achievements with Dec 23 Steam unlock snapshot, Bio Degradable peanuts tips, and Ultra S-ranks.",
       "h1": "Cozy Game Restoration Achievements & 100% Guide",
       "format": "database",
       "updated": "2026-12-23",
@@ -221,7 +221,7 @@
       "href": "/cozy-game-restoration/achievements/",
       "title": "All 20 Steam Achievements Database",
       "date": "2026-12-23",
-      "summary": "Published filterable 20-achievement table with live Steam global unlock rates, official icons, and Bio Degradable / Ultra tips."
+      "summary": "Added filterable 20-achievement table with Dec 23, 2026 Steam unlock snapshot, official icons, and Bio Degradable / Ultra tips."
     }
   ],
   "hub_entries": [
@@ -248,7 +248,7 @@
     {
       "kicker": "Filterable Database",
       "title": "All {ach_count} Steam Achievements & 100%",
-      "summary": "Searchable achievement checklist with live unlock percentages, Bio Degradable (1,000 peanuts), Om nom (250 bin feeds), and Ultra S-ranks.",
+      "summary": "Searchable achievement checklist with Dec 23 Steam unlock snapshot, Bio Degradable (1,000 peanuts), Om nom (250 bin feeds), and Ultra S-ranks.",
       "href": "/cozy-game-restoration/achievements/",
       "thumb": "/assets/cozy-game-restoration/frames/achievements-v102-banner.webp",
       "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0019.webp",
@@ -504,13 +504,13 @@
       "platform": "Windows PC (Steam)",
       "status": "Available",
       "css": "cgr-status-yes",
-      "details": "Windows 10/11 64-bit, 8 GB RAM, Intel Graphics 4400+ (GTX 1050 / RX 570 rec.), 6 GB storage, 2-button + scroll wheel mouse."
+      "details": "Windows 10/11 64-bit, 8 GB RAM, DirectX 10, Intel Graphics 4400+ (GTX 1050 / RX 570 rec.), 6 GB storage, 2-button + scroll wheel mouse."
     },
     {
       "platform": "macOS (Steam)",
       "status": "Available",
       "css": "cgr-status-yes",
-      "details": "Native Mac build on Steam: Intel Core M (High Sierra 10.13+) or Apple Silicon M1+ (Big Sur 11.0+), 8 GB RAM, 6 GB storage."
+      "details": "Native Mac build on Steam: Intel Core M (High Sierra 10.13+) or Apple Silicon M1+ (Big Sur 11.0+), 8 GB RAM, 6 GB storage, 2-button + scroll wheel mouse."
     },
     {
       "platform": "Steam Deck",

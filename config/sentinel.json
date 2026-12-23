@@ -203,7 +203,7 @@
       "optional_fields": [
         "3581230.data.demos"
       ],
-      "note": "监测美元售价、促销折扣（如冬促 -20% 截止变动）、Windows/Mac/Linux 平台变化及公开 Demo 是否回归，不自动改写页面。",
+      "note": "监测美区美元现价、折扣比例、Windows/Mac/Linux 平台、发售日及公开 Demo 是否回归（其余三区售价与促销截止日由公告或人工复核），不自动改写页面。",
       "affected": [
         "/cozy-game-restoration/platforms-faq/ (平台状态、4 区售价促销与 Demo 现状)",
         "/cozy-game-restoration/ (专区首页状态栏与价格)"
