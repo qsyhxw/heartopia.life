@@ -172,6 +172,42 @@
         "/witchbrook/co-op-multiplayer/ (PC 定价、平台支持与系统要求)",
         "/witchbrook/games-like-witchbrook/ (Witchbrook 发售日/定价/Demo 对比基准)"
       ]
+    },
+    {
+      "id": "cgr-steam-news",
+      "name": "Cozy Game Restoration Steam 官方公告与补丁 (AppID 3581230)",
+      "type": "steam_news",
+      "appid": 3581230,
+      "count": 10,
+      "note": "监控 Cozy Game Restoration 官方 Steam 补丁与开发日志（含 1.07 拆机移入 Beta 分支回滚、新工具、Steam Deck OLED 修复、新卡带与成就更新），不自动改写页面。",
+      "affected": [
+        "/cozy-game-restoration/ (专区首页 Patch 状态、更新动态与 FAQ)",
+        "/cozy-game-restoration/tools-cleaning/ (9 大工具、Tools Store、拆机 Beta 分支与划痕平衡)",
+        "/cozy-game-restoration/shelves-rarity-money/ (书架稀有度曲线、11 项加成与日常交互改动)",
+        "/cozy-game-restoration/achievements/ (20 项成就或新增成就追踪)",
+        "/cozy-game-restoration/consoles-collection/ (6 大主机家族、108 款图鉴与新卡带)",
+        "/cozy-game-restoration/platforms-faq/ (Steam Deck OLED 修复、Demo 与平台状态)"
+      ]
+    },
+    {
+      "id": "cgr-steam-store",
+      "name": "Cozy Game Restoration Steam 商店定价/平台/Demo 元数据 (AppID 3581230)",
+      "type": "json",
+      "url": "https://store.steampowered.com/api/appdetails?appids=3581230&cc=us&l=english",
+      "fields": [
+        "3581230.data.price_overview.final_formatted",
+        "3581230.data.price_overview.discount_percent",
+        "3581230.data.platforms",
+        "3581230.data.release_date.date"
+      ],
+      "optional_fields": [
+        "3581230.data.demos"
+      ],
+      "note": "监测美元售价、促销折扣（如冬促 -20% 截止变动）、Windows/Mac/Linux 平台变化及公开 Demo 是否回归，不自动改写页面。",
+      "affected": [
+        "/cozy-game-restoration/platforms-faq/ (平台状态、4 区售价促销与 Demo 现状)",
+        "/cozy-game-restoration/ (专区首页状态栏与价格)"
+      ]
     }
   ]
 }

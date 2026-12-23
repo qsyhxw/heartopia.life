@@ -8,5 +8,7 @@ execFileSync('python',['scripts/build_dreadmoor.py'],{stdio:'inherit'});
 execFileSync('python',['scripts/check_dreadmoor.py'],{stdio:'inherit'});
 execFileSync('python',['scripts/build_witchbrook.py'],{stdio:'inherit'});
 execFileSync('python',['scripts/check_witchbrook.py'],{stdio:'inherit'});
+execFileSync('python',['scripts/build_cozy_game_restoration.py'],{stdio:'inherit'});
+execFileSync('python',['scripts/check_cozy_game_restoration.py'],{stdio:'inherit'});
 execFileSync('python',['scripts/check_guide_layout.py'],{stdio:'inherit'});
 execFileSync(process.execPath,['scripts/audit-monthly-integrations.mjs'],{stdio:'inherit'});
