@@ -53,6 +53,36 @@ for (const page of data.pages) {
       throw new Error('Updates page missing versioned updates-countdown.js script');
     }
   }
+  if (page.slug === 'loomix-mart') {
+    const picks = data.loomix_starry_picks || [];
+    if (!picks.length) throw new Error('data/petit-planet-pages.json missing loomix_starry_picks');
+    const hat = picks.find(i => i.slug === 'starlight-parade-hat');
+    if (!hat) throw new Error('loomix_starry_picks missing starlight-parade-hat');
+    const outfitTotal = picks.filter(i => i.category === 'outfit').reduce((s, i) => s + Number(i.footprints), 0);
+    const coreTotal = picks.filter(i => i.category === 'outfit' && i.core_outfit).reduce((s, i) => s + Number(i.footprints), 0);
+    const decorTotal = picks.filter(i => i.category === 'decor').reduce((s, i) => s + Number(i.footprints), 0);
+    const grandTotal = picks.reduce((s, i) => s + Number(i.footprints), 0);
+    if (outfitTotal + decorTotal !== grandTotal) {
+      throw new Error(`Starry Surprise Picks arithmetic mismatch: ${outfitTotal}+${decorTotal} != ${grandTotal}`);
+    }
+    const fmtNum = n => Number(n).toLocaleString('en-US');
+    const metaDesc = html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || '';
+    const answerBox = html.match(/<div class="answer-box">([\s\S]*?)<\/div>/i)?.[1] || '';
+    const tableSec = html.match(/<section id="starlight-parade">([\s\S]*?)<\/section>/i)?.[1] || '';
+    const faqSec = html.match(/<section id="faq">([\s\S]*?)<\/section>/i)?.[1] || '';
+    for (const [label, block, tokens] of [
+      ['meta description', metaDesc, [fmtNum(hat.footprints), String(picks.length), fmtNum(grandTotal)]],
+      ['answer-box', answerBox, ['Starlight Parade Hat', fmtNum(hat.footprints), fmtNum(outfitTotal), fmtNum(grandTotal)]],
+      ['starlight-parade section', tableSec, [fmtNum(coreTotal), fmtNum(outfitTotal), fmtNum(decorTotal), fmtNum(grandTotal)]],
+      ['faq section', faqSec, [fmtNum(hat.footprints), fmtNum(outfitTotal), fmtNum(grandTotal)]],
+    ]) {
+      for (const tok of tokens) {
+        if (!block.includes(tok)) {
+          throw new Error(`loomix-mart ${label} missing expected dynamic value "${tok}"`);
+        }
+      }
+    }
+  }
 
   // Integration check: plain trust pages must have zero Nitro ads; regular pages match regularRef (plus optional reviewed local script)
   const inv = inventory(html);

@@ -3,7 +3,7 @@
   "name": "Petit Planet",
   "subtitle": "LAUNCH & GAME GUIDES",
   "hub_url": "/petit-planet/",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "version": "Version 1.0 (Season of Snowfall)",
   "release_date": "December 4, 2026",
   "release_short": "Dec 4, 2026",
@@ -100,7 +100,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-22",
+      "updated": "2026-12-23",
       "og_image": "/assets/petit-planet/planet.webp"
     },
     {
@@ -133,7 +133,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-21",
+      "updated": "2026-12-23",
       "og_image": "/assets/petit-planet/frames/neighbors-voyage.webp",
       "related": [
         "tika",
@@ -193,7 +193,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-22",
+      "updated": "2026-12-23",
       "og_image": "/assets/petit-planet/frames/beginner-planetmaker.webp",
       "related": [
         "starsea-voyage",
@@ -353,13 +353,13 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-22",
+      "updated": "2026-12-23",
       "og_image": "/assets/petit-planet/frames/snowfall-rewards.webp",
       "related": [
+        "loomix-mart",
         "snowberry-islet",
         "codes",
         "beginner-guide",
-        "neighbors",
         ""
       ]
     },
@@ -522,6 +522,26 @@
         "multiplayer",
         "beginner-guide",
         "vs-heartopia",
+        ""
+      ]
+    },
+    {
+      "slug": "loomix-mart",
+      "title": "Petit Planet Loomix Mart & Starlight Parade Hat Guide",
+      "h1": "Petit Planet Loomix Mart & Starlight Parade Hat Guide",
+      "description": "Buy the Starlight Parade Hat ({starlight_hat_price:,} Footprints) and all {starry_picks_count} holiday items ({starry_picks_total:,}) at Petit Planet's Loomix Mart, plus Star Anchors.",
+      "section": "Systems",
+      "format": "other",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-23",
+      "og_image": "/assets/petit-planet/frames/loomix-starry-picks.webp",
+      "related": [
+        "updates",
+        "neighbors",
+        "starsea-voyage",
+        "beginner-guide",
         ""
       ]
     },
@@ -1794,8 +1814,8 @@
       "target_iso": null,
       "official_label": "Dec 28, 2026 · 05:59:59 Server Time",
       "ended_label": "Ended",
-      "action": "Pop 3 daily star balloons and spend Footprints on the Starlight Parade outfit at Loomix Mart before reset.",
-      "href": "#starry-surprise"
+      "action": "Pop 3 daily star balloons and buy fixed Starry Surprise Picks (Starlight Parade Hat 1,000 Footprints; full 8-item set 8,600) at Loomix Mart before reset.",
+      "href": "/petit-planet/loomix-mart/"
     },
     {
       "id": "code-ptpl1204",
@@ -1869,5 +1889,95 @@
       "action": "Floradise furniture banner ends at 05:29:59 UTC+8; launch codes EB6BZW2FK4YV & CUPTPL1204 expire 23:59:59 UTC+8.",
       "href": "/petit-planet/codes/"
     }
-  ]
+  ],
+  "loomix_starry_picks": [
+    {
+      "slug": "starlight-parade-hat",
+      "name": "Starlight Parade Hat",
+      "category": "outfit",
+      "slot": "Headwear",
+      "rarity": "Purple",
+      "footprints": 1000,
+      "core_outfit": true,
+      "appearance": "Pointed red holiday hat with cream trim and hanging bells (top-left slot in Starry Surprise Picks)."
+    },
+    {
+      "slug": "starlight-parade-top",
+      "name": "Starlight Parade Top",
+      "category": "outfit",
+      "slot": "Top",
+      "rarity": "Purple",
+      "footprints": 1800,
+      "core_outfit": true,
+      "appearance": "Cream puffed-sleeve tunic with red festive apron front, star pin, and ribbon tie."
+    },
+    {
+      "slug": "starlight-parade-pants",
+      "name": "Starlight Parade Pants",
+      "category": "outfit",
+      "slot": "Bottoms",
+      "rarity": "Purple",
+      "footprints": 1200,
+      "core_outfit": true,
+      "appearance": "Red and green puffed holiday shorts with gold drawstring accent."
+    },
+    {
+      "slug": "starlight-parade-shoes",
+      "name": "Starlight Parade Shoes",
+      "category": "outfit",
+      "slot": "Footwear",
+      "rarity": "Purple",
+      "footprints": 1000,
+      "core_outfit": true,
+      "appearance": "Red elf-style ankle shoes with cream scalloped cuffs and gold trim."
+    },
+    {
+      "slug": "starlight-parade-cane",
+      "name": "Starlight Parade Cane",
+      "category": "outfit",
+      "slot": "Handheld Accessory",
+      "rarity": "Purple",
+      "footprints": 1200,
+      "core_outfit": false,
+      "appearance": "Red-and-green striped candy cane topped with a festive ribbon bow."
+    },
+    {
+      "slug": "starlight-parade-cream-mustache",
+      "name": "Starlight Parade Cream Mustache",
+      "category": "outfit",
+      "slot": "Face Accessory",
+      "rarity": "Purple",
+      "footprints": 1200,
+      "core_outfit": false,
+      "appearance": "Curled cream-white holiday mustache wearable with any headwear."
+    },
+    {
+      "slug": "starry-surprise-night-wallpaper",
+      "name": "Starry Surprise Night Wallpaper",
+      "category": "decor",
+      "slot": "Wallpaper",
+      "rarity": "Purple",
+      "footprints": 600,
+      "core_outfit": false,
+      "appearance": "Night-sky winter wall covering matching the 12-piece Starry Surprise Night set."
+    },
+    {
+      "slug": "starry-surprise-night-flooring",
+      "name": "Starry Surprise Night Flooring",
+      "category": "decor",
+      "slot": "Flooring",
+      "rarity": "Purple",
+      "footprints": 600,
+      "core_outfit": false,
+      "appearance": "Snow-dusted starlight interior flooring matching the Starry Surprise Night wallpaper."
+    }
+  ],
+  "star_anchor_tiers": {
+    "daily_prices": [
+      100,
+      200,
+      200
+    ],
+    "backpack_cap": 10
+  }
 }

@@ -90,6 +90,25 @@ VOICE_ACTORS = DATA.get("voice_actors", [])
 VA_COUNT = len(VOICE_ACTORS)
 COUNTDOWN_MILESTONES = DATA.get("countdown_milestones", [])
 MILESTONES_COUNT = len(COUNTDOWN_MILESTONES)
+STARRY_PICKS = DATA.get("loomix_starry_picks", [])
+STARRY_PICKS_COUNT = len(STARRY_PICKS)
+STARLIGHT_OUTFIT = [item for item in STARRY_PICKS if item["category"] == "outfit"]
+STARLIGHT_OUTFIT_COUNT = len(STARLIGHT_OUTFIT)
+STARLIGHT_OUTFIT_TOTAL = sum(int(item["footprints"]) for item in STARLIGHT_OUTFIT)
+STARLIGHT_CORE = [item for item in STARLIGHT_OUTFIT if item.get("core_outfit")]
+STARLIGHT_CORE_COUNT = len(STARLIGHT_CORE)
+STARLIGHT_CORE_TOTAL = sum(int(item["footprints"]) for item in STARLIGHT_CORE)
+STARRY_DECOR = [item for item in STARRY_PICKS if item["category"] == "decor"]
+STARRY_DECOR_COUNT = len(STARRY_DECOR)
+STARRY_DECOR_TOTAL = sum(int(item["footprints"]) for item in STARRY_DECOR)
+STARRY_PICKS_TOTAL = sum(int(item["footprints"]) for item in STARRY_PICKS)
+STARLIGHT_HAT = next(item for item in STARRY_PICKS if item["slug"] == "starlight-parade-hat")
+STARLIGHT_HAT_PRICE = int(STARLIGHT_HAT["footprints"])
+STAR_ANCHOR_CONF = DATA.get("star_anchor_tiers", {"daily_prices": [100, 200, 200], "backpack_cap": 10})
+STAR_ANCHOR_PRICES = [int(x) for x in STAR_ANCHOR_CONF["daily_prices"]]
+STAR_ANCHOR_DAILY_CAP = len(STAR_ANCHOR_PRICES)
+STAR_ANCHOR_DAILY_TOTAL = sum(STAR_ANCHOR_PRICES)
+STAR_ANCHOR_BAG_CAP = int(STAR_ANCHOR_CONF["backpack_cap"])
 
 
 def refresh_code_metrics(as_of: datetime) -> None:
@@ -122,6 +141,9 @@ def fmt(text: str) -> str:
         staff_count=STAFF_COUNT,
         recipes_count=RECIPES_COUNT,
         va_count=VA_COUNT,
+        starlight_hat_price=STARLIGHT_HAT_PRICE,
+        starry_picks_count=STARRY_PICKS_COUNT,
+        starry_picks_total=STARRY_PICKS_TOTAL,
     )
 
 
@@ -194,7 +216,7 @@ def render_header(current_slug: str) -> str:
 
 def render_footer() -> str:
     col1_slugs = ["", "codes", "updates", "neighbors", "tika", "starsea-voyage", "recipes", "materials", "incline", "snowberry-islet", "galactic-bazaar"]
-    col2_slugs = ["beginner-guide", "dough-farming", "flower-breeding", "monetization", "multiplayer", "platforms", "mac", "hexia-vs-taffeh", "voice-actors", "vs-heartopia", "ja"]
+    col2_slugs = ["beginner-guide", "loomix-mart", "dough-farming", "flower-breeding", "monetization", "multiplayer", "platforms", "mac", "hexia-vs-taffeh", "voice-actors", "vs-heartopia", "ja"]
 
     def ul_links(slugs: list[str]) -> str:
         items = []
@@ -452,6 +474,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
             <li><a href="/petit-planet/voice-actors/">English &amp; Japanese Voice Actors ({VA_COUNT} Cast)</a></li>
             <li><a href="/petit-planet/recipes/">Cooking Recipes &amp; Cookware ({RECIPES_COUNT} Dishes)</a></li>
             <li><a href="/petit-planet/materials/">Rare Materials (Wood, Sap &amp; Meteorite Ore)</a></li>
+            <li><a href="/petit-planet/loomix-mart/">Loomix Mart, Starlight Parade Hat &amp; Footprints</a></li>
             <li><a href="/petit-planet/dough-farming/">Dough Farming &amp; Glenn's Goods Hot Picks</a></li>
             <li><a href="/petit-planet/flower-breeding/">Flower Breeding &amp; Rare Hybrid Layouts</a></li>
           </ul>
@@ -477,7 +500,8 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section class="hub-section">
       <h2>Latest Version 1.0 Updates</h2>
       <ul class="updates-list">
-        <li><span class="updates-date">2026-12-22</span><span>Added a live 4-server <a href="/petit-planet/updates/#countdown">Update &amp; Reset Countdown tracker</a> (America, Europe, Asia, TW/HK/MO) covering all {MILESTONES_COUNT} official deadlines, clarified <strong>Version 1.1 &amp; update cycle status</strong>, and logged the <strong>Dec 21 Neighbor hangout hotfix</strong>; expanded our searchable <a href="/petit-planet/recipes/">Cooking Recipes database to {RECIPES_COUNT} verified dishes</a>—adding <a href="/petit-planet/recipes/#pitaya-berry-bowl">Pitaya Berry Bowl</a> (Chef Lv. 7 Pot), <a href="/petit-planet/recipes/#berry-bloom-milk">Berry Bloom Milk</a> (Chef Lv. 6 Blender), <a href="/petit-planet/recipes/#spicy-smashatouille-rice">Spicy Smashatouille Rice</a> (Chef Lv. 6 Pot), <a href="/petit-planet/recipes/#seafood-clay-pot-rice">Seafood Clay Pot Rice</a> (Chef Lv. 4 Oven), and 6 additional high-demand dishes.</span></li>
+        <li><span class="updates-date">2026-12-23</span><span>Published our <a href="/petit-planet/loomix-mart/">Loomix Mart &amp; Starlight Parade Hat guide</a> with the full {STARRY_PICKS_COUNT}-item <strong>Starry Surprise Picks</strong> Footprints price table (<strong>Starlight Parade Hat {STARLIGHT_HAT_PRICE:,}</strong>, {STARLIGHT_OUTFIT_COUNT}-piece outfit {STARLIGHT_OUTFIT_TOTAL:,}, full buyout {STARRY_PICKS_TOTAL:,} until Dec 28), <strong>Star Anchor</strong> daily limits ({STAR_ANCHOR_PRICES[0]}/{STAR_ANCHOR_PRICES[1]}/{STAR_ANCHOR_PRICES[2]} = {STAR_ANCHOR_DAILY_TOTAL}), and Footprints farming tips; corrected fixed holiday stock notes on <a href="/petit-planet/updates/#starry-surprise">Updates</a> and added Sold Out neighbor outfit warnings on <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbors</a>.</span></li>
+        <li><span class="updates-date">2026-12-22</span><span>Added a live 4-server <a href="/petit-planet/updates/#countdown">Update &amp; Reset Countdown tracker</a> (America, Europe, Asia, TW/HK/MO) covering all 8 official deadlines, clarified <strong>Version 1.1 &amp; update cycle status</strong>, and logged the <strong>Dec 21 Neighbor hangout hotfix</strong>; expanded our searchable <a href="/petit-planet/recipes/">Cooking Recipes database to 52 verified dishes</a>—adding <a href="/petit-planet/recipes/#pitaya-berry-bowl">Pitaya Berry Bowl</a> (Chef Lv. 7 Pot), <a href="/petit-planet/recipes/#berry-bloom-milk">Berry Bloom Milk</a> (Chef Lv. 6 Blender), <a href="/petit-planet/recipes/#spicy-smashatouille-rice">Spicy Smashatouille Rice</a> (Chef Lv. 6 Pot), <a href="/petit-planet/recipes/#seafood-clay-pot-rice">Seafood Clay Pot Rice</a> (Chef Lv. 4 Oven), and 6 additional high-demand dishes.</span></li>
         <li><span class="updates-date">2026-12-21</span><span>Published the dedicated <a href="/petit-planet/tika/">Tika Neighbor guide</a> (Taffeh Zone T31 Fruit-Laden Islet unlock, <em>Search for the Missing Shears!</em> beach location, furniture quest, Bond Lv. 4 weeding skill, and JP VA) and <a href="/petit-planet/mac/">Petit Planet on Mac guide</a> (native macOS/App Store status, Apple Silicon vs Intel comparison, PlayCover crash notes, and Fair Play account rules); added <strong>Fruit Fiesta Donut</strong> to our <a href="/petit-planet/recipes/">Cooking Recipes database (42 dishes)</a> and updated <a href="/petit-planet/platforms/#mac">Platforms</a> with macOS status.</span></li>
         <li><span class="updates-date">2026-12-20</span><span>Published the full <a href="/petit-planet/starsea-voyage/">Starsea Voyage &amp; Encounter Islets guide</a> (Heyu, Medowlyn, and Rebella seasonal islets, 2-companion perks, and depletion) and a dedicated <a href="/petit-planet/ja/" lang="ja">日本語攻略まとめ（プチプラネット）</a>; expanded <a href="/petit-planet/recipes/">Cooking Recipes to 41 dishes</a> (adding Simmered Fish and Bamboo Soup and Carrot and Meat Stew) and added <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbor Outfit gifting steps</a> plus corrected Likes/Dislikes across all {NEIGHBORS_COUNT} Neighbors.</span></li>
         <li><span class="updates-date">2026-12-18</span><span>Launched our <a href="/petit-planet/updates/">Updates &amp; Patch Notes hub</a> tracking <strong>Jingle! It's Starry Surprise Day!</strong> (Dec 16–28) and Dec 14–17 hotfixes (including Planetmaker <em>Repair Damaged Terrain</em>); expanded <a href="/petit-planet/beginner-guide/#gameplay-loop">core gameplay &amp; Lv. 23 terraforming</a>, <a href="/petit-planet/neighbors/#bazaar-characters">Galactic Bazaar characters</a>, <a href="/petit-planet/multiplayer/#best-friend">Best Friend Ceremony</a>, and <a href="/petit-planet/materials/#frostpine-wood">Frostpine Wood &amp; Dreamcrown crops</a>.</span></li>
@@ -694,7 +718,7 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section id="unlock">
       <h2>How to Unlock and Invite Neighbors</h2>
       <ol class="quick-steps">
-        <li>Buy <strong>Star Anchors</strong> from Loomix Mart and depart from Elsasani Pier on <a href="/petit-planet/starsea-voyage/">Starsea Voyages</a> to outer islets.</li>
+        <li>Buy <strong>Star Anchors</strong> from <a href="/petit-planet/loomix-mart/#star-anchors">Loomix Mart</a> and depart from Elsasani Pier on <a href="/petit-planet/starsea-voyage/">Starsea Voyages</a> to outer islets.</li>
         <li>Land on <strong>Encounter Islets</strong> to introduce yourself—during Season of Snowfall in Hexia Zone H84, look for <strong>Home of Yesteryear</strong> (Heyu), <strong>Cloudslumber Islet</strong> (Medowlyn), and <strong>Mineral Maze Islet</strong> (Rebella).</li>
         <li>Track the same Neighbor down a <strong>second time</strong> on the Starsea to exchange contact details, then chat and deliver loved gifts daily until you reach <strong>Bond Lv. 3</strong> (permanent Neighbors) or <strong>Bond Lv. 2</strong> (Season of Snowfall Neighbors).</li>
         <li>Select <strong>Invite to Move In</strong> once you have an open housing slot on your planet, then complete their welcome quest.</li>
@@ -713,7 +737,7 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
       <p class="pp-prose">You cannot hand your own personal outfit directly to a Neighbor. Changing a Neighbor's clothes—and clearing the <strong>Neighbor Clothing</strong> life quest—uses the dedicated kiosk inside <strong>Glenn's Goods</strong> once you hit <strong>Bond Lv. 5</strong>:</p>
       <ol class="quick-steps">
         <li><strong>Reach Bond Lv. 5:</strong> Raise your target Neighbor (Yunguo is usually fastest) to Bond Level 5 and clear their Bond story step to unlock outfit gifting and outfit recommendations.</li>
-        <li><strong>Own the personal item first:</strong> The kiosk only lets you buy neighbor-compatible versions of clothing pieces you already own in your own wardrobe (bought from Glenn's Goods or Loomix Mart).</li>
+        <li><strong>Own the personal item first:</strong> The kiosk only lets you buy neighbor-compatible versions of clothing pieces you already own in your own wardrobe (bought from Glenn's Goods or <a href="/petit-planet/loomix-mart/">Loomix Mart</a>). Single-purchase event pieces like the <a href="/petit-planet/loomix-mart/#starlight-parade">Starlight Parade Hat</a> mark <strong>Sold Out</strong> once bought—keep them in your own wardrobe and order the neighbor-sized copy through the green kiosk instead of trying to gift your only copy.</li>
         <li><strong>Use the green Neighbor Wardrobe kiosk in Glenn's Goods:</strong> Walk to the back of Glenn's shop, open the green terminal, select <strong>Trade In</strong> to recycle spare or duplicate personal clothes into <strong>Neighbor Outfit Tokens</strong>, and buy a neighbor-sized outfit.</li>
         <li><strong>Gift the outfit:</strong> Talk to your Bond Lv. 5+ Neighbor, choose <strong>Got a sec?</strong> → <strong>Please accept this gift!</strong>, switch to the <strong>Clothing</strong> tab, and hand over the kiosk outfit. They put it on immediately.</li>
         <li><strong>Fix the empty "Suggest Outfit" quest menu:</strong> Because a newly gifted piece equips right away, their recommendation wardrobe can look blank. Open <strong>Suggest Outfit</strong>, unequip the piece they are currently wearing so it returns to the list, then select <strong>Put On</strong> to complete the quest objective.</li>
@@ -1041,7 +1065,7 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="starsea-donate">
       <h2>Starsea Voyages, Omnigallery Donations &amp; Autosave</h2>
-      <p class="pp-prose">Buy <strong>Star Anchors</strong> from Loomix Mart and depart from Elsasani Pier to visit outer islets for opposite-galaxy materials and new Neighbors (meet any Neighbor twice to invite them—see our <a href="/petit-planet/neighbors/">full Neighbors roster</a>). Always donate first-time catches to Mors at the Omnigallery. Your progress autosaves continuously to HoYoverse's cloud servers, so there is no manual save button to worry about.</p>
+      <p class="pp-prose">Buy <strong>Star Anchors</strong> from <a href="/petit-planet/loomix-mart/#star-anchors">Loomix Mart</a> and depart from Elsasani Pier to visit outer islets for opposite-galaxy materials and new Neighbors (meet any Neighbor twice to invite them—see our <a href="/petit-planet/neighbors/">full Neighbors roster</a>). Always donate first-time catches to Mors at the Omnigallery. Your progress autosaves continuously to HoYoverse's cloud servers, so there is no manual save button to worry about.</p>
       {fig('/assets/petit-planet/frames/beginner-terraform.webp', 'Petit Planet gameplay scene showing the player fishing in a pond with a bobber and fish', 'Donate your first catch of every fish and creature to Mors at the Omnigallery before cooking or selling duplicates.')}
     </section>
 
@@ -2023,7 +2047,7 @@ def build_updates() -> tuple[str, list[tuple[str, str]], list[str]]:
     faqs = [
         (
             "Is there a Petit Planet update countdown or Version 1.1 release date?",
-            "As of December 22, 2026, HoYoverse has not announced a Version 1.1 client patch date or scheduled maintenance countdown. Petit Planet runs on Version 1.0 (Season of Snowfall) through February 22, 2027 (05:59:59 UTC+8) with rolling hotfixes (latest December 21), while the next official milestones are Starry Surprise Stocking unboxing on December 25, Starry Surprise Day ending December 28, code PTPL1204 expiring January 3, and Seasonal Picks ending January 5.",
+            "As of December 23, 2026, HoYoverse has not announced a Version 1.1 client patch date or scheduled maintenance countdown. Petit Planet runs on Version 1.0 (Season of Snowfall) through February 22, 2027 (05:59:59 UTC+8) with rolling hotfixes (latest December 21), while the next official milestones are Starry Surprise Stocking unboxing on December 25, Starry Surprise Day ending December 28, code PTPL1204 expiring January 3, and Seasonal Picks ending January 5.",
         ),
         (
             "What is the Petit Planet update cycle and daily reset time?",
@@ -2102,7 +2126,7 @@ def build_updates() -> tuple[str, list[tuple[str, str]], list[str]]:
           <thead><tr><th>Phase &amp; Dates</th><th>How to Participate</th><th>Event Rewards</th></tr></thead>
           <tbody>
             <tr><td><strong>1. Balloon Pop &amp; Bells</strong><br>Dec 16 – Dec 27</td><td>Pick up <strong>Starry Surprise Bells</strong> on the ground, hold the action button to aim the arc, and throw at the <strong>3 daily star balloons</strong> drifting overhead.</td><td><strong>Starry Balloon Boxes</strong> containing crafting materials, holiday recipes, titles, reactions, a toggleable fireplace, and a Starry Surprise Candle Stand.</td></tr>
-            <tr><td><strong>2. Loomix Mart Holiday Stock</strong><br>Dec 16 – Dec 28</td><td>Visit Loomix Mart and spend in-game <strong>Footprints</strong> on rotating holiday items before Dec 28 reset.</td><td>Winter home decor and the festive <strong>Starlight Parade</strong> outfit set.</td></tr>
+            <tr><td><strong>2. Loomix Mart Holiday Stock</strong><br>Dec 16 – Dec 28</td><td>Open <a href="/petit-planet/loomix-mart/">Loomix Mart</a> (via Mobai's plaza terminal or the Event menu's <strong>Loomix Store</strong> button) and spend <strong>Footprints</strong> on the fixed <strong>Starry Surprise Picks</strong> shelf before Dec 28 reset (not daily RNG).</td><td><strong>Starlight Parade Hat</strong> ({STARLIGHT_HAT_PRICE:,} Footprints), full {STARLIGHT_OUTFIT_COUNT}-piece <strong>Starlight Parade</strong> outfit ({STARLIGHT_OUTFIT_TOTAL:,}), plus Night Wallpaper &amp; Flooring ({STARRY_DECOR_TOTAL:,} — {STARRY_PICKS_TOTAL:,} total for all {STARRY_PICKS_COUNT} items).</td></tr>
             <tr><td><strong>3. Gift Planet &amp; Stocking</strong><br>Starts Dec 20</td><td>Talk to <strong>Mobai</strong> for the <em>Surprise from the Stars</em> quest, stargaze to spot the passing Gift Planet, write a wish, wrap a gift to send across the Starsea, and hang your <strong>Starry Surprise Stocking</strong> indoors.</td><td>Prepares your return Surprise Box and unlocks the Christmas Day exchange.</td></tr>
             <tr><td><strong>4. Starry Surprise Eve &amp; Day</strong><br>Dec 24 – Dec 25</td><td>Check your glowing <strong>Starry Surprise Stocking</strong> on December 25 (from 06:00 server time) and speak with Mobai.</td><td>Return Surprise Boxes gifted by other players plus special holiday recipes from Mobai.</td></tr>
           </tbody>
@@ -2626,6 +2650,131 @@ def build_mac() -> tuple[str, list[tuple[str, str]], list[str]]:
     return body, faqs, []
 
 
+def build_loomix_mart() -> tuple[str, list[tuple[str, str]], list[str]]:
+    toc = render_toc([
+        ("starlight-parade", f"Starlight Parade Hat & All {STARRY_PICKS_COUNT} Prices"),
+        ("how-to-open", "How to Open Loomix Mart & Tabs"),
+        ("star-anchors", "Daily Star Anchors & Limits"),
+        ("footprints-farming", "Fast Footprints Farming"),
+        ("neighbor-warning", "Sold Out & Neighbor Outfits"),
+    ])
+    pick_rows = "\n          ".join(
+        f'<tr id="{esc(item["slug"])}">'
+        f'<td><strong>{esc(item["name"])}</strong></td>'
+        f'<td>{esc(item["slot"])} · {"Core 4-pc" if item.get("core_outfit") else ("Accessory" if item["category"] == "outfit" else "Decor")}</td>'
+        f'<td><strong>{int(item["footprints"]):,}</strong></td>'
+        f'<td>{esc(item["appearance"])}</td>'
+        f'</tr>'
+        for item in STARRY_PICKS
+    )
+    anchor_rows = "\n          ".join(
+        f'<tr><td><strong>Star Anchor #{idx}</strong></td><td><strong>{price:,} Footprints</strong></td>'
+        f'<td>{"Best daily value; always buy first." if idx == 1 else ("Buy when hunting Encounter Islets or rare wood." if idx == 2 else "Optional third daily voyage; total daily buyout is " + f"{STAR_ANCHOR_DAILY_TOTAL:,}" + " Footprints.")}</td></tr>'
+        for idx, price in enumerate(STAR_ANCHOR_PRICES, start=1)
+    )
+    faqs = [
+        (
+            "How do you get the Starlight Parade Hat in Petit Planet?",
+            f"Buy the Starlight Parade Hat directly from Loomix Mart under the 24h (Daily New) tab -> Starry Surprise Picks for {STARLIGHT_HAT_PRICE:,} Footprints. It is fixed event stock from December 16 to December 28, 2026 (05:59:59 server time), so you do not need to wait for random daily shop rotation.",
+        ),
+        (
+            "How many Footprints do you need for the full Starlight Parade set?",
+            f"All {STARLIGHT_OUTFIT_COUNT} Starlight Parade clothing and accessory pieces total {STARLIGHT_OUTFIT_TOTAL:,} Footprints (Hat {STARLIGHT_HAT_PRICE:,}, Top 1,800, Pants 1,200, Shoes 1,000, Cane 1,200, Cream Mustache 1,200). Skipping the Cane and Mustache drops the core {STARLIGHT_CORE_COUNT}-piece outfit to {STARLIGHT_CORE_TOTAL:,} Footprints, while adding Starry Surprise Night Wallpaper and Flooring ({STARRY_DECOR_TOTAL:,}) brings the full {STARRY_PICKS_COUNT}-item buyout to {STARRY_PICKS_TOTAL:,} Footprints.",
+        ),
+        (
+            "Why does the Starlight Parade Hat say Sold Out, and can I gift it to a Neighbor?",
+            "Each Starry Surprise Picks item is limited to 1 purchase per account and turns Sold Out immediately after buying. Do not try to hand your personal hat directly to a Neighbor—keep it in your wardrobe, reach Bond Lv. 5, and buy a neighbor-sized copy from the green Neighbor Wardrobe kiosk inside Glenn's Goods.",
+        ),
+        (
+            "How many Star Anchors can you buy from Loomix Mart each day?",
+            f"You can buy up to {STAR_ANCHOR_DAILY_CAP} Star Anchors per day ({STAR_ANCHOR_PRICES[0]} Footprints for the first, {STAR_ANCHOR_PRICES[1]} for the second, and {STAR_ANCHOR_PRICES[2]} for the third, totaling {STAR_ANCHOR_DAILY_TOTAL:,} Footprints), and your backpack holds up to {STAR_ANCHOR_BAG_CAP} Star Anchors at a time.",
+        ),
+    ]
+    body = f"""
+    <div class="answer-box">
+      <strong>Starlight Parade Hat:</strong> Buy at <strong>Loomix Mart → 24h → Starry Surprise Picks</strong> for <strong>{STARLIGHT_HAT_PRICE:,} Footprints</strong> (fixed stock through <strong>Dec 28, 05:59:59 server time</strong>; {STARLIGHT_OUTFIT_COUNT}-piece outfit <strong>{STARLIGHT_OUTFIT_TOTAL:,}</strong>, all <strong>{STARRY_PICKS_COUNT} items {STARRY_PICKS_TOTAL:,}</strong>).
+    </div>
+
+    <section id="starlight-parade">
+      <h2>Starlight Parade Hat &amp; All {STARRY_PICKS_COUNT} Starry Surprise Picks Prices</h2>
+      <p class="pp-prose">Unlike standard <strong>Daily Styles</strong> clothing at the bottom of Loomix Mart, the <strong>Starry Surprise Picks</strong> shelf does <strong>not</strong> rotate randomly each day. All {STARRY_PICKS_COUNT} items stay available for every player until <strong>Jingle! It's Starry Surprise Day!</strong> closes on <strong>December 28, 2026 at 05:59:59 server time</strong> (check your server's exact rollover on our <a href="/petit-planet/updates/#countdown">live countdown tracker</a>):</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Exact In-Game Item</th><th>Slot &amp; Tier</th><th>Footprints</th><th>Visual &amp; Set Notes</th></tr></thead>
+          <tbody>
+            {pick_rows}
+          </tbody>
+          <tfoot>
+            <tr><td colspan="2"><strong>Core {STARLIGHT_CORE_COUNT}-Piece Outfit Subtotal (Hat + Top + Pants + Shoes)</strong></td><td><strong>{STARLIGHT_CORE_TOTAL:,}</strong></td><td>Complete wearable look without optional accessories.</td></tr>
+            <tr><td colspan="2"><strong>Full {STARLIGHT_OUTFIT_COUNT}-Piece Starlight Parade Outfit Total</strong></td><td><strong>{STARLIGHT_OUTFIT_TOTAL:,}</strong></td><td>All {STARLIGHT_OUTFIT_COUNT} purple wearable items (incl. Cane &amp; Mustache).</td></tr>
+            <tr><td colspan="2"><strong>Starry Surprise Night Decor Subtotal ({STARRY_DECOR_COUNT} Items)</strong></td><td><strong>{STARRY_DECOR_TOTAL:,}</strong></td><td>Pairs with free holiday furniture from daily balloons.</td></tr>
+            <tr><td colspan="2"><strong>Full {STARRY_PICKS_COUNT}-Item Starry Surprise Picks Buyout</strong></td><td><strong>{STARRY_PICKS_TOTAL:,}</strong></td><td>Exact total ({STARLIGHT_OUTFIT_TOTAL:,} + {STARRY_DECOR_TOTAL:,}) before Dec 28.</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      {fig('/assets/petit-planet/frames/loomix-starry-picks.webp', 'Petit Planet Loomix Mart 24h Daily New tab showing Travel Supplies Star Anchor at 100 Footprints above the Starry Surprise Picks grid with Starlight Parade Hat (1,000), Top (1,800), Pants (1,200), Shoes (1,000), Cane (1,200), and Cream Mustache (1,200)', 'Loomix Mart 24h tab: Starlight Parade Hat sits in the top-left slot of Starry Surprise Picks for 1,000 Footprints, directly below Travel Supplies.', eager=True)}
+      <div class="callout">
+        <strong>Footprints Budget Priority:</strong> Short on Footprints before Dec 28? Grab the <strong>Starlight Parade Hat ({STARLIGHT_HAT_PRICE:,})</strong> and <strong>Starlight Parade Top (1,800)</strong> first for <strong>2,800 Footprints</strong>, then finish the <strong>{STARLIGHT_CORE_COUNT}-piece core outfit ({STARLIGHT_CORE_TOTAL:,})</strong> before adding the Cane, Cream Mustache, or interior walls. Keep at least <strong>{STAR_ANCHOR_PRICES[0]} Footprints/day</strong> in reserve for your first discounted Star Anchor.
+      </div>
+    </section>
+
+    {toc}
+    <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section id="how-to-open">
+      <h2>How to Open Loomix Mart &amp; Navigate Shop Tabs</h2>
+      <p class="pp-prose">Loomix Mart unlocks early in your home planet progression when Mobai introduces the <em>Decorate the Planet</em> memo. Once unlocked, you have two fast ways to open the shop:</p>
+      <ol class="quick-steps">
+        <li><strong>Fastest shortcut during events:</strong> Open the <strong>Events Hub (F2 on PC)</strong>, select <strong>Jingle! It's Starry Surprise Day!</strong>, and click the <strong>Loomix Store</strong> button ("Limited-Time Items Now Available!") in the bottom-left corner.</li>
+        <li><strong>Home planet plaza terminal:</strong> Walk to the central plaza beside <strong>Mobai</strong>, interact with the Loomix Mart vending terminal, and select <strong>Loomix Mart</strong>.</li>
+        <li><strong>Pick the right tab:</strong> Stay on the top <strong>24h (Daily New)</strong> tab for <em>Travel Supplies</em> (Star Anchors), <em>Starry Surprise Picks</em> (fixed event items), and <em>Daily Styles</em> (player-specific rotating clothes and furniture). Save rare rotating clothes to the <strong>6-slot Heart Wishlist</strong> tab so you can track them across daily 06:00 resets.</li>
+      </ol>
+      {fig('/assets/petit-planet/frames/loomix-event-shortcut.webp', 'Petit Planet Jingle! Its Starry Surprise Day! event menu highlighting the bottom-left Loomix Store shortcut button with red hat icon and Event Rewards previews', 'During Starry Surprise Day (Dec 16–28), tap Loomix Store in the bottom-left corner of the event screen to jump straight to the Starlight Parade shelf.')}
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="star-anchors">
+      <h2>Daily Star Anchors: Escalating Prices &amp; Backpack Cap</h2>
+      <p class="pp-prose">Outside seasonal outfits, your most important recurring Loomix Mart purchase is the <strong>Star Anchor</strong> under <em>Travel Supplies</em>—required to land on outer islets during <a href="/petit-planet/starsea-voyage/">Starsea Voyages</a>. Prices reset every day at <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server time</a>, and your backpack holds at most <strong>{STAR_ANCHOR_BAG_CAP} Star Anchors</strong>:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Daily Purchase</th><th>Footprints Cost</th><th>Recommended Strategy</th></tr></thead>
+          <tbody>
+            {anchor_rows}
+          </tbody>
+        </table>
+      </div>
+      {fig('/assets/petit-planet/frames/loomix-star-anchor.webp', 'Petit Planet Loomix Mart Star Anchor purchase confirmation dialog showing Available Today 3, Quantity 3, and Total 500 Footprints', 'Buying all 3 daily Star Anchors costs 500 Footprints total (100 + 200 + 200). Your backpack caps at 10 Star Anchors.')}
+    </section>
+
+    <section id="footprints-farming">
+      <h2>How to Farm Footprints Fast (Reach {STARRY_PICKS_TOTAL:,} Before Dec 28)</h2>
+      <p class="pp-prose">Loomix Mart runs exclusively on <strong>Footprints</strong> rather than <a href="/petit-planet/dough-farming/">Dough</a>. If you need to build up {STARLIGHT_OUTFIT_TOTAL:,}–{STARRY_PICKS_TOTAL:,} Footprints quickly before the event closes, stack these four sources in order:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Footprints Source</th><th>Where to Find It</th><th>Fastest Way to Clear</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Daily Footprints Rings</strong></td><td>Phone / Loomix Footprints → <strong>Daily</strong> tab</td><td>Complete your first full daily ring across Life Activities (fishing, cooking, farming), Neighbor chats/gifts, Social, and Planet Building before the 06:00 reset.</td></tr>
+            <tr><td><strong>2. Tier-1 Ongoing Achievements</strong></td><td>Loomix Footprints → <strong>Ongoing</strong> tab (16 categories)</td><td>Target fast first-tier milestones—such as <em>Flotsam Salvager</em> (shoreline drifting stars), <em>Shooting Star Catcher</em> (bug net), and early <em>Insect Collector</em> tiers—then open the journal to press <strong>Claim</strong> manually.</td></tr>
+            <tr><td><strong>3. Daily Vitality &amp; Archiboos</strong></td><td>Home planet &amp; Starsea islets</td><td>Shake trees, chop wood, fish, beachcomb, and catch <strong>Archiboos</strong> spawned by planet vitality to compound Footprints and Neighbor keepsakes.</td></tr>
+            <tr><td><strong>4. Co-Op Vitality Bonus</strong></td><td>Visiting friends (<a href="/petit-planet/multiplayer/">Multiplayer guide</a>)</td><td>Gather, fish, and shake trees alongside friends on the same regional server to accelerate Footprint generation from routine chores.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="neighbor-warning">
+      <h2>Sold Out Purchase Limit &amp; Neighbor Outfit Warning</h2>
+      <div class="callout warn">
+        <strong>1-Per-Account Limit (Sold Out):</strong> Every Starlight Parade piece and Starry Surprise Night wall/floor item can only be bought <strong>once</strong> from Loomix Mart before displaying <strong>Sold Out</strong>. Do not try to give away your personal Starlight Parade Hat directly.
+      </div>
+      <p class="pp-prose">If you want a Neighbor to wear matching Starlight Parade gear, keep your purchased piece registered in your personal wardrobe, raise that Neighbor to <strong>Bond Lv. 5</strong>, and use the green <strong>Neighbor Wardrobe kiosk</strong> at the back of Glenn's Goods to buy a neighbor-sized copy with Neighbor Outfit Tokens (full steps and the <em>Suggest Outfit</em> blank-menu fix are in our <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbor Outfits guide</a>). For everyday Dough outfits and Starsea Call cosmetic banners, compare all free vs paid wardrobe routes on our <a href="/petit-planet/monetization/">Gacha &amp; Costs page</a>.</p>
+    </section>
+    """
+    return body, faqs, []
+
+
 BUILDERS = {
     "": build_hub,
     "codes": build_codes,
@@ -2636,6 +2785,7 @@ BUILDERS = {
     "monetization": build_monetization,
     "hexia-vs-taffeh": build_hexia_taffeh,
     "beginner-guide": build_beginner,
+    "loomix-mart": build_loomix_mart,
     "dough-farming": build_dough,
     "multiplayer": build_multiplayer,
     "platforms": build_platforms,
