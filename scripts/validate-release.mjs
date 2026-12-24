@@ -19,6 +19,9 @@ execFileSync('python',['scripts/check_run_man_wash_the_dish.py'],{stdio:'inherit
 execFileSync('python',['scripts/build_guide_spreadsheet.py','--self-test'],{stdio:'inherit'});
 execFileSync('python',['scripts/build_guide_spreadsheet.py'],{stdio:'inherit'});
 execFileSync('python',['scripts/check_guide_spreadsheet.py'],{stdio:'inherit'});
+execFileSync('python',['scripts/build_auto_paint.py','--self-test'],{stdio:'inherit'});
+execFileSync('python',['scripts/build_auto_paint.py'],{stdio:'inherit'});
+execFileSync('python',['scripts/check_auto_paint.py'],{stdio:'inherit'});
 execFileSync(process.execPath,['--input-type=module','-e',"import w from './_worker.js';const env={ASSETS:{async fetch(){return new Response('OK',{status:200});}}};for(const p of ['/_private/x.json','/scripts/x.py','/config/integrations.json']){const r=await w.fetch(new Request('https://heartopia.life'+p),env);if(r.status!==404)throw new Error('Worker isolation failed for '+p);}"],{stdio:'inherit'});
 execFileSync('python',['scripts/check_guide_layout.py'],{stdio:'inherit'});
 execFileSync(process.execPath,['scripts/audit-monthly-integrations.mjs'],{stdio:'inherit'});

@@ -71,6 +71,17 @@ function expectedInventory(file, html) {
     });
     return {...page, scripts};
   }
+  if (file === 'guides/auto-paint/index.html') {
+    const scripts = page.scripts.map(script => {
+      const match = /^src="\/assets\/js\/(auto-paint-planner)\.js\?v=[a-f0-9]{12}"$/.exec(script.attributes);
+      if (!match) return script;
+      const asset = 'assets/js/' + match[1] + '.js';
+      const source = fs.readFileSync(asset, 'utf8').replaceAll('\r\n', '\n');
+      const version = createHash('sha256').update(source).digest('hex').slice(0, 12);
+      return {...script, attributes: 'src="/' + asset + '?v=' + version + '"'};
+    });
+    return {...page, scripts};
+  }
   if (file === 'tools/my-progress/index.html') {
     const scripts = page.scripts.map(script => {
       const match = /^src="\/assets\/js\/(progress-catalog|my-progress-assistant)\.js\?v=[a-f0-9]{12}"$/.exec(script.attributes);
