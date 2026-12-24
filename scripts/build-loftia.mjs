@@ -522,11 +522,11 @@ console.log(`Built ${pages.length + 1} Loftia pages (filterJsHash=${filterJsHash
 // Preserve all existing More games sibling cards safely
 const homePath = 'index.html';
 let home = fs.readFileSync(homePath, 'utf8');
-const recommendation = '<section id="more-games" class="max-w-6xl mx-auto px-4 py-8"><h2 class="font-display text-2xl font-bold mb-4">More games</h2><a href="/loftia/" class="flex items-center gap-4 rounded-xl bg-white p-4" style="max-width:560px"><img src="/assets/loftia/world.jpg" width="120" height="68" alt="Loftia waterfall landscape" style="width:120px;height:68px;object-fit:cover;border-radius:8px"><span><strong>Loftia</strong><br>Fishing, materials, Dew recipes, tools, pets, and progression guides</span></a></section>';
+const recommendation = '<section id="more-games" class="py-12 md:py-16 bg-cozy-cream"><div class="max-w-6xl mx-auto px-4"><h2 class="font-display text-2xl md:text-3xl font-bold mb-6">More games</h2><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><a href="/loftia/" class="card-hover flex items-center gap-4 rounded-xl bg-white p-4 border border-cozy-peach/30"><img src="/assets/loftia/world.jpg" width="120" height="68" alt="Loftia waterfall landscape" loading="lazy" class="shrink-0" style="width:120px;height:68px;object-fit:cover;border-radius:8px"><span class="min-w-0"><strong class="block text-cozy-bark">Loftia</strong><span class="block text-sm text-cozy-wood mt-1">Fishing, materials, Dew recipes, tools, pets, and progression guides</span></span></a></div></div></section>';
 const marker = /<!-- LOFTIA RECOMMENDATION -->[\s\S]*?<!-- END LOFTIA RECOMMENDATION -->/;
 const existingBlock = home.match(marker)?.[0] || '';
 const extraCards = (existingBlock.match(/<!-- ([A-Z0-9 -]+ CARD) -->[\s\S]*?<!-- END \1 -->/g) || []).join('');
-const block = `<!-- LOFTIA RECOMMENDATION -->${recommendation.replace('</section>', `${extraCards}</section>`)}<!-- END LOFTIA RECOMMENDATION -->`;
+const block = `<!-- LOFTIA RECOMMENDATION -->${recommendation.replace('</div></div></section>', `${extraCards}</div></div></section>`)}<!-- END LOFTIA RECOMMENDATION -->`;
 if (marker.test(home)) home = home.replace(marker, () => block);
-else home = home.replace('</main>', () => `${block}\n</main>`);
+else home = home.replace('<!-- ===================== -->\n        <!-- 10. DISCLAIMER / COMPLIANCE -->', () => `${block}\n\n        <!-- ===================== -->\n        <!-- 10. DISCLAIMER / COMPLIANCE -->`);
 fs.writeFileSync(homePath, home);

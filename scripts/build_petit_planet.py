@@ -2916,9 +2916,9 @@ def update_root_card() -> None:
         raise RuntimeError("Missing existing More games section in index.html")
     card = (
         '<!-- PETIT PLANET CARD -->'
-        '<a href="/petit-planet/" class="flex items-center gap-4 rounded-xl bg-white p-4 mt-4" style="max-width:560px">'
-        '<img src="/assets/petit-planet/planet.webp" width="120" height="68" alt="Petit Planet garden and bridge" style="width:120px;height:68px;object-fit:cover;border-radius:8px" loading="lazy">'
-        f'<span><strong>Petit Planet</strong><br>Version 1.0 guides: {CODES_COUNT} codes, {NEIGHBORS_COUNT} Neighbors, gacha rates &amp; tips</span>'
+        '<a href="/petit-planet/" class="card-hover flex items-center gap-4 rounded-xl bg-white p-4 border border-cozy-peach/30">'
+        '<img src="/assets/petit-planet/planet.webp" width="120" height="68" alt="Petit Planet garden and bridge" loading="lazy" class="shrink-0" style="width:120px;height:68px;object-fit:cover;border-radius:8px">'
+        f'<span class="min-w-0"><strong class="block text-cozy-bark">Petit Planet</strong><span class="block text-sm text-cozy-wood mt-1">Version 1.0 guides: {CODES_COUNT} codes, {NEIGHBORS_COUNT} Neighbors, gacha rates &amp; tips</span></span>'
         '</a>'
         '<!-- END PETIT PLANET CARD -->'
     )
@@ -2926,7 +2926,7 @@ def update_root_card() -> None:
     if card_re.search(home):
         updated = card_re.sub(lambda _: card, home)
     else:
-        updated = re.sub(r'(<section id="more-games"[\s\S]*?)(</section>)', rf"\1{card}\2", home, count=1)
+        updated = re.sub(r'(<section id="more-games"[\s\S]*?)(</div></div></section>|</section>)', rf"\1{card}\2", home, count=1)
     if updated != home:
         if eol == "\r\n":
             updated = updated.replace("\r\n", "\n").replace("\n", "\r\n")

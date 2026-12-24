@@ -1661,9 +1661,9 @@ def build_contact(page: dict) -> str:
 def update_root_more_games() -> None:
     card = (
         '<!-- WITCHBROOK CARD -->'
-        '<a href="/witchbrook/" class="flex items-center gap-4 rounded-xl bg-white p-4 mt-4" style="max-width:560px">'
-        '<img src="/assets/witchbrook/thumb-characters.webp" alt="Witchbrook apartment above Calico in Mossport" width="120" height="68" loading="lazy" style="width:120px;height:68px;object-fit:cover;border-radius:8px">'
-        f'<span><strong>Witchbrook</strong><br>{esc(DATA["release_short"])} launch (Gone Gold), {UPDATES_COUNT} official dev updates, {REVEALED_COUNT} romance options &amp; online co-op</span>'
+        '<a href="/witchbrook/" class="card-hover flex items-center gap-4 rounded-xl bg-white p-4 border border-cozy-peach/30">'
+        '<img src="/assets/witchbrook/thumb-characters.webp" alt="Witchbrook apartment above Calico in Mossport" width="120" height="68" loading="lazy" class="shrink-0" style="width:120px;height:68px;object-fit:cover;border-radius:8px">'
+        f'<span class="min-w-0"><strong class="block text-cozy-bark">Witchbrook</strong><span class="block text-sm text-cozy-wood mt-1">{esc(DATA["release_short"])} launch (Gone Gold), {UPDATES_COUNT} official dev updates, {REVEALED_COUNT} romance options &amp; online co-op</span></span>'
         '</a>'
         '<!-- END WITCHBROOK CARD -->'
     )
@@ -1677,9 +1677,9 @@ def update_root_more_games() -> None:
     else:
         marker = "<!-- END LOFTIA RECOMMENDATION -->"
         if marker in text:
-            new_text, count = re.subn(r"(</section>)(<!-- END LOFTIA RECOMMENDATION -->)", lambda m: card + m.group(1) + m.group(2), text, count=1)
+            new_text, count = re.subn(r"((?:</div></div>)?</section>)(<!-- END LOFTIA RECOMMENDATION -->)", lambda m: card + m.group(1) + m.group(2), text, count=1)
         else:
-            new_text, count = re.subn(r'(<section id="more-games"[\s\S]*?)(</section>)', lambda m: m.group(1) + card + m.group(2), text, count=1)
+            new_text, count = re.subn(r'(<section id="more-games"[\s\S]*?)((?:</div></div>)?</section>)', lambda m: m.group(1) + card + m.group(2), text, count=1)
     if count != 1:
         raise RuntimeError(f"Expected 1 More games injection on root index.html, got {count}")
     path.write_bytes(new_text.replace("\n", nl).encode("utf-8"))

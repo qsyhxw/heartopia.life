@@ -105,7 +105,7 @@ def build():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding='utf-8', newline='\n')
     (ROOT / 'dreadmoor/index.html').write_text(render_home(home_source), encoding='utf-8', newline='\n')
-    card = '<!-- DREADMOOR CARD --><a href="/dreadmoor/" class="flex items-center gap-4 rounded-xl bg-white p-4 mt-4" style="max-width:560px"><img src="/assets/dreadmoor/fishing.webp" alt="DREADMOOR first-person fishing" width="120" height="68" loading="lazy" style="width:120px;height:68px;object-fit:cover;border-radius:8px"><span><strong>DREADMOOR</strong><br>Bloodgill fishing, map help and PC controller choices</span></a><!-- END DREADMOOR CARD -->'
+    card = '<!-- DREADMOOR CARD --><a href="/dreadmoor/" class="card-hover flex items-center gap-4 rounded-xl bg-white p-4 border border-cozy-peach/30"><img src="/assets/dreadmoor/fishing.webp" alt="DREADMOOR first-person fishing" width="120" height="68" loading="lazy" class="shrink-0" style="width:120px;height:68px;object-fit:cover;border-radius:8px"><span class="min-w-0"><strong class="block text-cozy-bark">DREADMOOR</strong><span class="block text-sm text-cozy-wood mt-1">Bloodgill fishing, map help and PC controller choices</span></span></a><!-- END DREADMOOR CARD -->'
     path = ROOT / 'index.html'
     raw_home = path.read_bytes()
     home_nl = '\r\n' if b'\r\n' in raw_home else '\n'
@@ -116,7 +116,7 @@ def build():
     if card_re.search(home):
         home = card_re.sub(lambda _: card, home, count=1)
     else:
-        home = re.sub(r'(<section id="more-games"[\s\S]*?)(</section>)', lambda m: m[1] + card + m[2], home, count=1)
+        home = re.sub(r'(<section id="more-games"[\s\S]*?)(</div></div></section>|</section>)', lambda m: m[1] + card + m[2], home, count=1)
     path.write_bytes(home.replace('\n', home_nl).encode('utf-8'))
     path = ROOT / 'sitemap.xml'
     raw_sitemap = path.read_bytes()
