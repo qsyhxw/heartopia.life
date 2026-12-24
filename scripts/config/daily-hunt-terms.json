@@ -40,6 +40,9 @@
     "幻彩": "Iridescent",
     "彩虹": "Rainbow",
     "米白": "Ivory",
+    "米色": "Beige",
+    "浅棕": "Beige",
+    "淺棕": "Beige",
     "白色": "White",
     "黑色": "Black",
     "灰色": "Gray",
@@ -79,7 +82,7 @@
   "enColors": [
     "Classic", "Golden", "Gold", "Silver", "Light Green", "Deep Green", "Yellow-Green",
     "Sky Blue", "Light Blue", "Deep Blue", "Blue-Purple", "Light Purple", "Deep Purple",
-    "Peach-Green", "Iridescent", "Rainbow", "Ivory", "White", "Black", "Gray", "Grey",
+    "Peach-Green", "Iridescent", "Rainbow", "Ivory", "Beige", "White", "Black", "Gray", "Grey",
     "Red", "Orange", "Yellow", "Green", "Cyan", "Teal", "Blue", "Purple", "Pink", "Brown"
   ],
   "areas": [
@@ -101,7 +104,7 @@
   "landmarks": [
     { "patterns": ["旧海公车站牌", "舊海公車站牌", "公车站牌", "公車站牌", "巴士站牌", "公交站牌"], "value": "bus stop sign" },
     { "patterns": ["音乐店", "音樂店", "乐器店", "樂器店"], "value": "Annie's Music Store" },
-    { "patterns": ["园艺店", "園藝店"], "value": "Blanc's Gardening Store" },
+    { "patterns": ["园艺店", "園藝店", "布兰克花店", "布蘭克花店", "布兰克的店", "布蘭克的店", "花店"], "value": "Blanc's Gardening Store" },
     { "patterns": ["烹饪店", "烹飪店", "料理店"], "value": "Massimo's Cooking Store" },
     { "patterns": ["杂货店", "雜貨店"], "value": "Ka Ching's General Store" },
     { "patterns": ["松鼠雕像", "松鼠像"], "value": "Squirrel Statue" },
@@ -111,6 +114,9 @@
     { "patterns": ["风车", "風車"], "value": "windmill" },
     { "patterns": ["泳池", "游泳池"], "value": "swimming pool" },
     { "patterns": ["接待台", "前台"], "value": "reception desk" },
+    { "patterns": ["收银台", "收銀台"], "value": "register counter" },
+    { "patterns": ["楼梯", "樓梯"], "value": "stairs" },
+    { "patterns": ["棕榈树", "棕櫚樹"], "value": "palm tree" },
     { "patterns": ["亭子", "凉亭", "涼亭"], "value": "pavilion" },
     { "patterns": ["石柱"], "value": "stone pillar" },
     { "patterns": ["石门", "石門"], "value": "stone gate" },
