@@ -147,6 +147,8 @@ export function renderHuntPage(hunt, localeKey, todayIso) {
 <script>tailwind.config={theme:{extend:{colors:{cozy:{cream:'#FFF8F0',peach:'#FFE5D9',coral:'#FF9B85',sage:'#A8C686',wood:'#8B7355',bark:'#5D4E37'}},fontFamily:{display:['Georgia','serif'],body:['system-ui','-apple-system','sans-serif']}}}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FRJ91G3VRR');</script>
+<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script>
+<script data-cfasync="false" async src="https://s.nitropay.com/ads-2368.js"></script>
 <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
 <style>html{scroll-behavior:smooth}.card{background:#fff;border:1px solid #e7d5c8;border-radius:.75rem}.hunt-btn.is-done{background:#d1fae5;border-color:#059669;color:#065f46}.filter-pill.is-active{background:#5D4E37;color:#fff;border-color:#5D4E37}</style>
 </head>
@@ -226,6 +228,7 @@ ${cards}
 </section>
 
 <script>(function(){const key=${JSON.stringify(`heartopia-hunt-${hunt.id}-${localeKey}`)};const cards=[...document.querySelectorAll('[data-hunt-card]')];const btns=[...document.querySelectorAll('[data-hunt-check]')];const pills=[...document.querySelectorAll('[data-filter]')];const search=document.getElementById('hunt-search');const countEl=document.getElementById('hunt-progress-count');const labelDone=${JSON.stringify(t.markedDone)};const labelTodo=${JSON.stringify(t.markDone)};let saved=[];let mode='all';try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch{}function render(){btns.forEach(b=>{const ok=saved.includes(b.dataset.huntCheck);b.classList.toggle('is-done',ok);b.textContent=ok?labelDone:labelTodo});countEl.textContent=saved.length;const q=(search.value||'').trim().toLowerCase();cards.forEach(c=>{const id=c.id;const ok=saved.includes(id);const st=c.dataset.status;const hitQ=!q||c.dataset.search.includes(q);const hitM=mode==='all'||(mode==='verified'&&st==='verified')||(mode==='remaining'&&!ok);c.style.display=(hitQ&&hitM)?'':'none'})}btns.forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.huntCheck;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];try{localStorage.setItem(key,JSON.stringify(saved))}catch{}render()}));pills.forEach(p=>p.addEventListener('click',()=>{mode=p.dataset.filter;pills.forEach(x=>x.classList.toggle('is-active',x===p));render()}));search.addEventListener('input',render);render()})();</script>
+<div id="heartopia_in_content" class="mx-auto my-8 max-w-6xl px-5"></div>
 </main>
 <footer class="mt-12 bg-cozy-bark py-8 text-white">
 <div class="mx-auto max-w-6xl px-4 text-sm">
@@ -233,6 +236,7 @@ ${cards}
 <p class="mt-2 text-white/70">${esc(meta.footer)}</p>
 </div>
 </footer>
+<script>(function(){function a(){if(window.__heartopiaEventAds||!window.nitroAds)return;window.__heartopiaEventAds=true;window.nitroAds.createAd('heartopia_anchor',{format:'anchor-v2',anchor:'bottom',anchorBgColor:'rgb(0 0 0 / 80%)',anchorClose:true,mediaQuery:'(max-width: 1024px)'});window.nitroAds.createAd('heartopia_side_rail',{format:'rail',rail:'right',railStickyTop:70,mediaQuery:'(min-width: 1025px)'});window.nitroAds.createAd('heartopia_floating_video',{format:'floating',floating:{position:'left'},mediaQuery:'(min-width: 1025px)'});for(const id of ['heartopia_in_content','heartopia_in_content_2'])if(document.getElementById(id))window.nitroAds.createAd(id,{format:'display',sizes:[[300,250],[336,280],[728,90]],collapseEmpty:true})}if(window.nitroAds&&window.nitroAds.loaded)a();else document.addEventListener('nitroAds.loaded',a,{once:true})})();</script>
 </body>
 </html>
 `;

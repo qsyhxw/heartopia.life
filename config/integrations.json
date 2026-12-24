@@ -1,14 +1,69 @@
 {
   "site": "heartopia.life",
   "reviewed": true,
-  "authorization": "SITE_PROFILE 2026-10-26 Nitro; existing GA4 G-FRJ91G3VRR, Tailwind, Ko-fi and local functional scripts retained. 00 §2.1 trust-page ad exclusion.; Umami inherited from user commit 6192025, exact script-only delta verified. 2026-12-24 GA4-SITEWIDE: added GA4 G-FRJ91G3VRR to 404.html and site-wide GA4 assertion.",
+  "authorization": "SITE_PROFILE 2026-10-26 Nitro; existing GA4 G-FRJ91G3VRR, Tailwind, Ko-fi and local functional scripts retained. 00 §2.1 trust-page ad exclusion.; Umami inherited from user commit 6192025, exact script-only delta verified. 2026-12-24 GA4-SITEWIDE: added GA4 G-FRJ91G3VRR to 404.html and site-wide GA4 assertion. 2026-12-24 NITRO-BACKFILL: backfilled NitroPay Site 2368 across all 55 missing indexable content pages (events/whimsy-business-wave/roly-poly-acorn-locations + id/ja/pt-br/zh-tw localized pages) and enforced site-wide NitroPay audit guard.",
   "allowedChanges": [
     "about/index.html",
     "contact/index.html",
     "privacy/index.html",
     "witchbrook/preorder-editions/index.html",
     "witchbrook/gameplay-classes/index.html",
-    "404.html"
+    "404.html",
+    "events/whimsy-business-wave/roly-poly-acorn-locations/index.html",
+    "id/codes/index.html",
+    "id/download/index.html",
+    "id/events/autumn-moon-treasury/index.html",
+    "id/events/burger-bliss/index.html",
+    "id/events/call-of-whales/index.html",
+    "id/events/dave-the-diver/index.html",
+    "id/events/echo-of-ancients/index.html",
+    "id/events/index.html",
+    "id/events/party-festival-september-2026/index.html",
+    "id/events/qixi-fair/index.html",
+    "id/events/sanrio-characters-collaboration/index.html",
+    "id/events/september-23-update-preview/index.html",
+    "id/events/whimsy-business-wave/index.html",
+    "id/events/whimsy-business-wave/roly-poly-acorn-locations/index.html",
+    "id/faq/safety/index.html",
+    "id/guides/gacha/index.html",
+    "ja/events/autumn-moon-treasury/index.html",
+    "ja/events/burger-bliss/index.html",
+    "ja/events/dave-the-diver/index.html",
+    "ja/events/echo-of-ancients/index.html",
+    "ja/events/index.html",
+    "ja/events/party-festival-september-2026/index.html",
+    "ja/events/qixi-fair/index.html",
+    "ja/events/sanrio-characters-collaboration/index.html",
+    "ja/events/september-23-update-preview/index.html",
+    "ja/events/whimsy-business-wave/index.html",
+    "ja/events/whimsy-business-wave/roly-poly-acorn-locations/index.html",
+    "pt-br/codes/index.html",
+    "pt-br/download/index.html",
+    "pt-br/events/autumn-moon-treasury/index.html",
+    "pt-br/events/burger-bliss/index.html",
+    "pt-br/events/call-of-whales/index.html",
+    "pt-br/events/dave-the-diver/index.html",
+    "pt-br/events/echo-of-ancients/index.html",
+    "pt-br/events/index.html",
+    "pt-br/events/party-festival-september-2026/index.html",
+    "pt-br/events/qixi-fair/index.html",
+    "pt-br/events/sanrio-characters-collaboration/index.html",
+    "pt-br/events/september-23-update-preview/index.html",
+    "pt-br/events/whimsy-business-wave/index.html",
+    "pt-br/events/whimsy-business-wave/roly-poly-acorn-locations/index.html",
+    "pt-br/faq/safety/index.html",
+    "pt-br/guides/gacha/index.html",
+    "zh-tw/events/autumn-moon-treasury/index.html",
+    "zh-tw/events/burger-bliss/index.html",
+    "zh-tw/events/dave-the-diver/index.html",
+    "zh-tw/events/echo-of-ancients/index.html",
+    "zh-tw/events/index.html",
+    "zh-tw/events/party-festival-september-2026/index.html",
+    "zh-tw/events/qixi-fair/index.html",
+    "zh-tw/events/sanrio-characters-collaboration/index.html",
+    "zh-tw/events/september-23-update-preview/index.html",
+    "zh-tw/events/whimsy-business-wave/index.html",
+    "zh-tw/events/whimsy-business-wave/roly-poly-acorn-locations/index.html"
   ],
   "dataException": "Recipe array is content data; ad/functional executable code remains fingerprinted.",
   "pages": {
@@ -5818,11 +5873,25 @@
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
         },
         {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
           "attributes": "",
           "sha256": "12b69f90167dd58463c4058e87b7ef07006c5696bf0d446283bb3a9b1ed68a5e"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "events/whimsy-business-wave/whimsy-business-wave-exclusive-concert/index.html": {
       "scripts": [
@@ -9669,11 +9738,25 @@
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
         },
         {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
+        },
+        {
           "attributes": "",
           "sha256": "e9c0900ac8ea02120bcd78bc47b35980356be96752adf6108693f5477bdc36f5"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "id/download/index.html": {
       "scripts": [
@@ -9696,9 +9779,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "id/events/autumn-moon-treasury/index.html": {
       "scripts": [
@@ -9721,9 +9818,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "id/events/burger-bliss/index.html": {
       "scripts": [
@@ -9746,9 +9857,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "id/events/call-of-whales/index.html": {
       "scripts": [
@@ -9773,11 +9898,25 @@
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
         },
         {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
           "attributes": "",
           "sha256": "906162cb915e7c688866f0e1a1e1257158b277e0af065f67c43ec76c01435ac4"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "id/events/dave-the-diver/index.html": {
       "scripts": [
@@ -9800,9 +9939,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "id/events/echo-of-ancients/index.html": {
       "scripts": [
@@ -9825,9 +9978,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "id/events/index.html": {
       "scripts": [
@@ -9850,9 +10017,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "id/events/party-festival-september-2026/index.html": {
       "scripts": [
@@ -9875,9 +10056,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "id/events/qixi-fair/index.html": {
       "scripts": [
@@ -9900,9 +10095,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "id/events/sanrio-characters-collaboration/index.html": {
       "scripts": [
@@ -9925,9 +10134,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "id/events/september-23-update-preview/index.html": {
       "scripts": [
@@ -9950,9 +10173,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "id/events/whimsy-business-wave/index.html": {
       "scripts": [
@@ -9975,9 +10212,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "id/events/whimsy-business-wave/roly-poly-acorn-locations/index.html": {
       "scripts": [
@@ -10002,11 +10253,25 @@
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
         },
         {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
           "attributes": "",
           "sha256": "ec180052eb026a677ad26f091c60e3dafa75c72bc9609d8f14687fff85153b81"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "id/faq/safety/index.html": {
       "scripts": [
@@ -10029,9 +10294,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "id/guides/gacha/index.html": {
       "scripts": [
@@ -10056,15 +10335,29 @@
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
         },
         {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
           "attributes": "src=\"/assets/js/affiliate-tracking.js?v=994a5fa6738c\" defer",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         },
         {
           "attributes": "",
           "sha256": "d066e8d25ac0a33c8e04af580dc24cbb00fef493b15270b6193861161e1f0d09"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "id/guides/top-up/index.html": {
       "scripts": [
@@ -10343,9 +10636,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "ja/events/burger-bliss/index.html": {
       "scripts": [
@@ -10368,9 +10675,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "ja/events/call-of-whales/index.html": {
       "scripts": [
@@ -10437,9 +10758,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "ja/events/echo-of-ancients/index.html": {
       "scripts": [
@@ -10462,9 +10797,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "ja/events/index.html": {
       "scripts": [
@@ -10487,9 +10836,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "ja/events/party-festival-september-2026/index.html": {
       "scripts": [
@@ -10512,9 +10875,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "ja/events/qixi-fair/index.html": {
       "scripts": [
@@ -10537,9 +10914,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "ja/events/sanrio-characters-collaboration/index.html": {
       "scripts": [
@@ -10562,9 +10953,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "ja/events/september-23-update-preview/index.html": {
       "scripts": [
@@ -10587,9 +10992,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "ja/events/whimsy-business-wave/index.html": {
       "scripts": [
@@ -10612,9 +11031,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "ja/events/whimsy-business-wave/roly-poly-acorn-locations/index.html": {
       "scripts": [
@@ -10639,11 +11072,25 @@
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
         },
         {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
           "attributes": "",
           "sha256": "50aab4232165f5a68dd852b540f2710a9ace4a3f922b6ba7eeb4a4caeb3bbdd1"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "ja/faq/safety/index.html": {
       "scripts": [
@@ -13620,11 +14067,25 @@
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
         },
         {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
+        },
+        {
           "attributes": "",
           "sha256": "87caac9f28fc0aee94e8581c55bba0689f7702eba4967d9792f76541c8584d70"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "pt-br/download/index.html": {
       "scripts": [
@@ -13647,9 +14108,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "pt-br/events/autumn-moon-treasury/index.html": {
       "scripts": [
@@ -13672,9 +14147,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "pt-br/events/burger-bliss/index.html": {
       "scripts": [
@@ -13697,9 +14186,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "pt-br/events/call-of-whales/index.html": {
       "scripts": [
@@ -13724,11 +14227,25 @@
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
         },
         {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
           "attributes": "",
           "sha256": "5e743959c6247ffb672e892c0d42b44681bb8d6a97f6bc1e1f6dde62b664aadb"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "pt-br/events/dave-the-diver/index.html": {
       "scripts": [
@@ -13751,9 +14268,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "pt-br/events/echo-of-ancients/index.html": {
       "scripts": [
@@ -13776,9 +14307,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "pt-br/events/index.html": {
       "scripts": [
@@ -13801,9 +14346,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "pt-br/events/party-festival-september-2026/index.html": {
       "scripts": [
@@ -13826,9 +14385,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "pt-br/events/qixi-fair/index.html": {
       "scripts": [
@@ -13851,9 +14424,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "pt-br/events/sanrio-characters-collaboration/index.html": {
       "scripts": [
@@ -13876,9 +14463,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "pt-br/events/september-23-update-preview/index.html": {
       "scripts": [
@@ -13901,9 +14502,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "pt-br/events/whimsy-business-wave/index.html": {
       "scripts": [
@@ -13926,9 +14541,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "pt-br/events/whimsy-business-wave/roly-poly-acorn-locations/index.html": {
       "scripts": [
@@ -13953,11 +14582,25 @@
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
         },
         {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
           "attributes": "",
           "sha256": "73aa99bf00f790f02226ca0a0ce876dd687329e1e9bebca8278fdfbbdbef2da1"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "pt-br/faq/safety/index.html": {
       "scripts": [
@@ -13980,9 +14623,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "pt-br/guides/gacha/index.html": {
       "scripts": [
@@ -14007,15 +14664,29 @@
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
         },
         {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
           "attributes": "src=\"/assets/js/affiliate-tracking.js?v=994a5fa6738c\" defer",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         },
         {
           "attributes": "",
           "sha256": "1a00108377ad9e09c995dda86e67f03cd8b997ee2c210bf62b2764a45e1ac307"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "pt-br/guides/top-up/index.html": {
       "scripts": [
@@ -15007,9 +15678,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "zh-tw/events/burger-bliss/index.html": {
       "scripts": [
@@ -15032,9 +15717,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "zh-tw/events/call-of-whales/index.html": {
       "scripts": [
@@ -15101,9 +15800,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "zh-tw/events/echo-of-ancients/index.html": {
       "scripts": [
@@ -15126,9 +15839,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "zh-tw/events/index.html": {
       "scripts": [
@@ -15151,9 +15878,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "zh-tw/events/my-little-pony-collaboration/index.html": {
       "scripts": [
@@ -15216,9 +15957,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "zh-tw/events/qixi-fair/index.html": {
       "scripts": [
@@ -15241,9 +15996,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "zh-tw/events/sanrio-characters-collaboration/index.html": {
       "scripts": [
@@ -15266,9 +16035,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "zh-tw/events/september-23-update-preview/index.html": {
       "scripts": [
@@ -15291,9 +16074,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "zh-tw/events/whimsy-business-wave/index.html": {
       "scripts": [
@@ -15316,9 +16113,23 @@
         {
           "attributes": "",
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "zh-tw/events/whimsy-business-wave/roly-poly-acorn-locations/index.html": {
       "scripts": [
@@ -15343,11 +16154,25 @@
           "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
         },
         {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
           "attributes": "",
           "sha256": "dac31d25823d60d3275fdcac37f24a2d18679232f9cdf27c3bc6b5d4e582444e"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content"
+      ]
     },
     "zh-tw/guides/insects/index.html": {
       "scripts": [

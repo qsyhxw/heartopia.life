@@ -26,6 +26,8 @@
 <script>tailwind.config={theme:{extend:{colors:{cozy:{cream:'#FFF8F0',peach:'#FFE5D9',coral:'#FF9B85',sage:'#A8C686',wood:'#8B7355',bark:'#5D4E37'}},fontFamily:{display:['Georgia','serif'],body:['system-ui','-apple-system','sans-serif']}}}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-FRJ91G3VRR');</script>
+<script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script>
+<script data-cfasync="false" async src="https://s.nitropay.com/ads-2368.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is the Roly-Poly Acorn or reward bubble not spawning for me?","acceptedAnswer":{"@type":"Answer","text":"Make sure you are D.G. Member Level 7, have finished 'The Answer Lies Within', and have talked to Naughty to start the Treasure Hunt quest. If it still does not appear, re-log or switch maps to refresh the area."}},{"@type":"Question","name":"Can I catch up on missed Roly-Poly Acorn days later?","acceptedAnswer":{"@type":"Answer","text":"Yes. Targets unlock one per day from December 19 through January 3, and you can collect unlocked Roly-Poly Acorns through January 30, 2027 at 5:59 AM (Server Time)."}},{"@type":"Question","name":"Do I get the decoration immediately after taking the photo?","acceptedAnswer":{"@type":"Answer","text":"No—taking the photo spawns a separate reward bubble nearby. Walk up and pop or collect that bubble to add the Roly-Poly Acorn decoration to your inventory."}}]}</script>
 <style>html{scroll-behavior:smooth}.card{background:#fff;border:1px solid #e7d5c8;border-radius:.75rem}.hunt-btn.is-done{background:#d1fae5;border-color:#059669;color:#065f46}.filter-pill.is-active{background:#5D4E37;color:#fff;border-color:#5D4E37}</style>
 </head>
@@ -45,7 +47,7 @@
 </nav>
 <div class="flex flex-wrap gap-2">
 <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900">16-Day Treasure Hunt Tracker</span>
-<span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">5/16 Confirmed · 5/16 Unlocked</span>
+<span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">5/16 Confirmed · 6/16 Unlocked</span>
 <span class="rounded-full bg-stone-100 px-3 py-1 text-xs font-bold text-stone-700">Updated 2026-12-23</span>
 </div>
 <h1 class="mt-4 font-display text-3xl font-bold leading-tight md:text-4xl">Heartopia Roly-Poly Acorn Locations (Days 1–16)</h1>
@@ -194,22 +196,22 @@
       </div>
       <button type="button" data-hunt-check="day-5-roly-poly-acorn" class="hunt-btn mt-5 w-full rounded-lg border border-[#d9c8bb] bg-[#fffaf6] px-3 py-2 text-xs font-bold text-cozy-bark transition hover:border-cozy-coral">Mark collected</button>
     </article>
-<article id="day-6-roly-poly-acorn" data-hunt-card data-status="scheduled" data-search="6 day 6 roly-poly acorn unlocks dec 24 unlocks at 6:00 am server time on the listed date. spawns after photographing that day's target color." class="card scroll-mt-24 flex flex-col justify-between p-5">
+<article id="day-6-roly-poly-acorn" data-hunt-card data-status="unlocked_pending" data-search="6 day 6 roly-poly acorn unlocks dec 24 unlocked in game — exact landmark is being verified before publishing. spawns near the acorn right after snapping a valid camera photo." class="card scroll-mt-24 flex flex-col justify-between p-5">
       <div>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="rounded-full bg-cozy-peach px-2.5 py-1 text-xs font-bold text-cozy-bark">Day 6</span>
-          <span class="rounded-full px-2.5 py-1 text-xs font-bold bg-stone-100 text-stone-700">Scheduled</span>
+          <span class="rounded-full px-2.5 py-1 text-xs font-bold bg-amber-100 text-amber-900">Unlocked · Verifying</span>
         </div>
         <h3 class="mt-3 text-lg font-bold text-cozy-bark">Day 6 Roly-Poly Acorn</h3>
         <p class="mt-1 text-xs font-semibold text-[#8b7355]">Unlocks: 2026-12-24 · Unlocks Dec 24</p>
         <dl class="mt-4 space-y-2.5 text-sm">
           <div>
             <dt class="text-xs font-black uppercase text-[#bd506b]">Acorn Location</dt>
-            <dd class="mt-1 leading-6 text-[#6b5847]">Unlocks at 6:00 AM Server Time on the listed date.</dd>
+            <dd class="mt-1 leading-6 text-[#6b5847]">Unlocked in game — exact landmark is being verified before publishing.</dd>
           </div>
           <div>
             <dt class="text-xs font-black uppercase text-[#8b7355]">Reward Bubble</dt>
-            <dd class="mt-1 leading-6 text-[#6b5847]">Spawns after photographing that day's target color.</dd>
+            <dd class="mt-1 leading-6 text-[#6b5847]">Spawns near the acorn right after snapping a valid camera photo.</dd>
           </div>
         </dl>
       </div>
@@ -440,6 +442,7 @@
 </section>
 
 <script>(function(){const key="heartopia-hunt-whimsy-business-wave-roly-poly-acorns-en";const cards=[...document.querySelectorAll('[data-hunt-card]')];const btns=[...document.querySelectorAll('[data-hunt-check]')];const pills=[...document.querySelectorAll('[data-filter]')];const search=document.getElementById('hunt-search');const countEl=document.getElementById('hunt-progress-count');const labelDone="Collected ✓";const labelTodo="Mark collected";let saved=[];let mode='all';try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch{}function render(){btns.forEach(b=>{const ok=saved.includes(b.dataset.huntCheck);b.classList.toggle('is-done',ok);b.textContent=ok?labelDone:labelTodo});countEl.textContent=saved.length;const q=(search.value||'').trim().toLowerCase();cards.forEach(c=>{const id=c.id;const ok=saved.includes(id);const st=c.dataset.status;const hitQ=!q||c.dataset.search.includes(q);const hitM=mode==='all'||(mode==='verified'&&st==='verified')||(mode==='remaining'&&!ok);c.style.display=(hitQ&&hitM)?'':'none'})}btns.forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.huntCheck;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];try{localStorage.setItem(key,JSON.stringify(saved))}catch{}render()}));pills.forEach(p=>p.addEventListener('click',()=>{mode=p.dataset.filter;pills.forEach(x=>x.classList.toggle('is-active',x===p));render()}));search.addEventListener('input',render);render()})();</script>
+<div id="heartopia_in_content" class="mx-auto my-8 max-w-6xl px-5"></div>
 </main>
 <footer class="mt-12 bg-cozy-bark py-8 text-white">
 <div class="mx-auto max-w-6xl px-4 text-sm">
@@ -447,5 +450,6 @@
 <p class="mt-2 text-white/70">Unofficial fan guide. Confirm daily unlocks and server reset times in the live in-game event panel.</p>
 </div>
 </footer>
+<script>(function(){function a(){if(window.__heartopiaEventAds||!window.nitroAds)return;window.__heartopiaEventAds=true;window.nitroAds.createAd('heartopia_anchor',{format:'anchor-v2',anchor:'bottom',anchorBgColor:'rgb(0 0 0 / 80%)',anchorClose:true,mediaQuery:'(max-width: 1024px)'});window.nitroAds.createAd('heartopia_side_rail',{format:'rail',rail:'right',railStickyTop:70,mediaQuery:'(min-width: 1025px)'});window.nitroAds.createAd('heartopia_floating_video',{format:'floating',floating:{position:'left'},mediaQuery:'(min-width: 1025px)'});for(const id of ['heartopia_in_content','heartopia_in_content_2'])if(document.getElementById(id))window.nitroAds.createAd(id,{format:'display',sizes:[[300,250],[336,280],[728,90]],collapseEmpty:true})}if(window.nitroAds&&window.nitroAds.loaded)a();else document.addEventListener('nitroAds.loaded',a,{once:true})})();</script>
 </body>
 </html>
