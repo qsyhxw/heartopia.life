@@ -570,7 +570,7 @@ def build_achievements(data: dict, st: dict, page: dict) -> str:
         },
         {
             "q": "Which achievements require the full game instead of the free demo?",
-            "a": "{full_only_total} milestones belong to the full game only, including 20-plate and {full_cabinet_total}-plate collections, Move into a private apartment, and all {hidden_total} hidden endings. In addition, SunDay confirmed on Oct 4, 2026 that Own 4 types of cleaning tools ({pct_ALL_TOOL_TYPES}%) and Reach chapter two ({pct_SECOND_RUN}%) were mistakenly left visible in early demo builds and belong to the full release.",
+            "a": "{full_only_total} milestones belong to the full game only, including 20-plate and {full_cabinet_total}-plate collections, Move into a private apartment, and all {hidden_total} hidden endings. Within those {full_only_total} full-game exclusives, {early_demo_note_total} achievements — Own 4 types of cleaning tools ({pct_ALL_TOOL_TYPES}%) and Reach chapter two ({pct_SECOND_RUN}%) — were mistakenly left visible in early demo builds before SunDay confirmed on Oct 4, 2026 that both belong to the full release and removed them from the demo.",
         },
         {
             "q": "What are the rarest achievements in Run Man: Wash the Dish?",

@@ -26,7 +26,7 @@
   "steam_price_us_base": "$2.99",
   "steam_price_us_sale": "$2.24",
   "platforms_summary": "Windows (64-bit) & Linux / SteamOS (no native macOS)",
-  "ai_disclosure_verbatim": "I developed this game on my own. To manage the workload, I used tools including generative AI to help with some of the game's artwork, promotional art, story text, and localization. Some trailers feature synthesized voiceovers. The game does not use generative AI during play.",
+  "ai_disclosure_verbatim": "I developed this game on my own. To manage the workload, I used tools including generative AI to help with some of the game’s artwork, promotional art, story text, and localization. Some trailers feature synthesized voiceovers. The game does not use generative AI during play.",
   "official_links": [
     {
       "label": "Steam Store (Full Game)",
@@ -686,8 +686,8 @@
     {
       "key": "W",
       "name": "Slot W (Unnamed in Store UI — Soap-Drip Icon)",
-      "verified_detail": "Slot W is visible in the official Shop Active skills row with a squeezed-sponge/drip icon and late-game upgrade tier (16M¢ shown); exact English tooltip name is not displayed in published store media.",
-      "use_case": "Secondary active skill slot paired with automated left-hand triggers."
+      "verified_detail": "Slot W is visible in the official Shop Active skills row with a squeezed-sponge/drip icon and late-game upgrade tier (16M¢ shown); exact English tooltip name and effect text are not displayed in published store media.",
+      "use_case": "Effect tooltip not shown in published store media; inspect the in-game Shop panel once unlocked."
     },
     {
       "key": "E",
@@ -704,8 +704,8 @@
     {
       "key": "T",
       "name": "Slot T (Unnamed in Store UI — Glove Icon)",
-      "verified_detail": "Slot T is visible as the fifth Active skill slot in the official Shop screenshot (initial Buy button shown at 10¢ with a gloved-hand icon); exact English tooltip name is not shown in published store media.",
-      "use_case": "Low-cost fifth active skill slot that expands late-shift automation."
+      "verified_detail": "Slot T is visible as the fifth Active skill slot in the official Shop screenshot (initial Buy button shown at 10¢ with a gloved-hand icon); exact English tooltip name and effect text are not shown in published store media.",
+      "use_case": "Effect tooltip not shown in published store media; inspect the in-game Shop panel once unlocked."
     }
   ],
   "showcase_dishes": [
@@ -781,7 +781,7 @@
     },
     {
       "q": "Which achievements require the full game instead of the free demo?",
-      "a": "{full_only_total} milestones require the full release — including the 20-dish and {full_cabinet_total}-dish cabinets, Private Apartment, and all {hidden_total} hidden endings. In addition, developer SunDay confirmed on Oct 4, 2026 that Own 4 types of cleaning tools and Reach chapter two were left visible in early demo builds by mistake and are full-game only.",
+      "a": "{full_only_total} milestones require the full release — including the 20-dish and {full_cabinet_total}-dish cabinets, Private Apartment, and all {hidden_total} hidden endings. Within those {full_only_total} full-game exclusives, {early_demo_note_total} achievements (Own 4 types of cleaning tools at {pct_ALL_TOOL_TYPES}% and Reach chapter two at {pct_SECOND_RUN}%) appeared in early demo builds by mistake before developer SunDay confirmed on Oct 4, 2026 that both are full-game only and removed them from the demo.",
       "link_href": "/run-man-wash-the-dish/platforms-demo-faq/#demo-vs-full",
       "link_label": "Compare Demo vs Full Game differences"
     },
