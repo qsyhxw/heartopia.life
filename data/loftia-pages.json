@@ -7,8 +7,8 @@
   "theme_css": "/assets/loftia/theme.css",
   "hub_css": "/assets/loftia/hub.css",
   "brand_icon": "/assets/loftia/icons/propeller.webp",
-  "updated": "2026-12-23",
-  "updated_label": "December 23, 2026",
+  "updated": "2026-12-24",
+  "updated_label": "December 24, 2026",
   "version": "Frosted Skies Update",
   "contact_email": "contact@heartopia.life",
   "nav": [
@@ -50,25 +50,25 @@
   ],
   "latest_updates": [
     {
+      "slug": "carbon-fiber",
+      "title": "Carbon Fiber (Fibre): Locations, Hammer Lv.3 & All 19 Uses",
+      "date": "2026-12-24",
+      "note": "Lockbox Hammer (20m), Pile of Cars (2m), 3x quest reward & priority budget table",
+      "icon": "carbon-fiber"
+    },
+    {
+      "slug": "materials",
+      "title": "Materials Database ({{MATERIALS_COUNT}} Items), Drill Machine & Refining Lv.3",
+      "date": "2026-12-24",
+      "note": "Added Gears, Rusted Metal, Rust Resistant Alloy, Circuit Boards, Glass & Drill Machine drops",
+      "icon": "gears"
+    },
+    {
       "slug": "money-making",
       "title": "Best Ways to Make Money (Dew), Shipping Bin Cap & Hydrofarms",
       "date": "2026-12-23",
       "note": "Early-to-endgame Dew loops, 16 top dishes, 23 crops, Vending Machines & Hydrofarm recipes",
       "icon": "radish-kimchi"
-    },
-    {
-      "slug": "updates",
-      "title": "Loftia Update Today & All {{EA_PATCH_COUNT}} EA Patch Notes",
-      "date": "2026-12-22",
-      "note": "Live Dec 22 status, searchable {{PATCH_CHANGES_COUNT}}-change patch log, maintenance windows & server fixes",
-      "icon": "memory-tiles"
-    },
-    {
-      "slug": "frosted-skies",
-      "title": "Frosted Skies Guide & Estella's {{ESTELLA_COUNT}}-Item Holiday Shop",
-      "date": "2026-12-22",
-      "note": "{{ESTELLA_TOTAL_DEW}} price table, Holiday Chests (3 Purple Keys), Snowballs & Penguin",
-      "icon": "estella-fireplace"
     }
   ],
   "hub_groups": [
@@ -87,8 +87,14 @@
         {
           "slug": "materials",
           "title": "Materials & Refining",
-          "summary": "18 key gathering and refined resources from Bioluminescent Ivy to Magnets.",
+          "summary": "{{MATERIALS_COUNT}} key resources: Drill Machine Gears, Rusted Metal, Ivy, Lignin & Refining Lv.3.",
           "icon": "bioluminescent-ivy"
+        },
+        {
+          "slug": "carbon-fiber",
+          "title": "Carbon Fiber (Fibre)",
+          "summary": "Lockbox Hammer & Pile of Cars farm loop, Hammer Lv.3 path, 3x quest reward & 19 uses.",
+          "icon": "carbon-fiber"
         },
         {
           "slug": "money-making",
@@ -139,7 +145,7 @@
         {
           "slug": "tools-upgrades",
           "title": "Tools & Stations Path",
-          "summary": "Unlock recipes for Hammer Lv.2-3, Pruners Lv.2, Bounce Shoes, Propeller, and Locator.",
+          "summary": "All {{TOOLS_COUNT}} tool & station recipes: Hammer Lv.2-3, Refining Lv.3, Bounce Shoes & Locator.",
           "icon": "hammer-lv-2"
         },
         {
@@ -240,6 +246,7 @@
         "slugs": [
           "fishing",
           "materials",
+          "carbon-fiber",
           "money-making",
           "pets",
           "pineapple"
@@ -303,7 +310,7 @@
       "card": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-23"
+      "updated": "2026-12-24"
     },
     {
       "slug": "fishing",
@@ -354,12 +361,31 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-24",
       "related": [
+        "carbon-fiber",
         "tools-upgrades",
         "rail-boots",
-        "fishing",
-        "quests"
+        "fishing"
+      ]
+    },
+    {
+      "slug": "carbon-fiber",
+      "title": "Loftia Carbon Fiber (Fibre): Locations, Hammer Lv.3 & Uses",
+      "shortTitle": "Carbon Fiber Guide",
+      "section": "Databases",
+      "format": "entry",
+      "icon": "carbon-fiber",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-24",
+      "related": [
+        "materials",
+        "tools-upgrades",
+        "rail-boots",
+        "money-making"
       ]
     },
     {
@@ -392,12 +418,12 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "related": [
+        "carbon-fiber",
         "materials",
         "rail-boots",
-        "fishing",
-        "secret-lake"
+        "fishing"
       ]
     },
     {
@@ -430,12 +456,12 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-24",
       "related": [
+        "carbon-fiber",
         "materials",
         "tools-upgrades",
-        "quests",
-        "secret-lake"
+        "quests"
       ]
     },
     {

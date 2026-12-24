@@ -1912,7 +1912,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/loftia/</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -1924,10 +1924,16 @@
     </url>
     <url>
         <loc>https://heartopia.life/loftia/materials/</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
+  <url>
+    <loc>https://heartopia.life/loftia/carbon-fiber/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
     <url>
         <loc>https://heartopia.life/loftia/pets/</loc>
         <lastmod>2026-12-23</lastmod>
@@ -1942,7 +1948,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/loftia/rail-boots/</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -2116,7 +2122,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/loftia/tools-upgrades/</loc>
-        <lastmod>2026-12-23</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
