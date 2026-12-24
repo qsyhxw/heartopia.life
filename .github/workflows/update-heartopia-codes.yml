@@ -70,7 +70,7 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EVENT_ALERT_EMAIL: ${{ secrets.EVENT_ALERT_EMAIL }}
         run: |
-          python3 scripts/notify_email.py --subject "[heartopia.life] 兑换码已自动更新" --body "Heartopia 兑换码页已自动更新并发布：https://heartopia.life/codes/ 。兑换码变化：" --body-file "$RUNNER_TEMP/codes.txt" --diff data/heartopia-codes.json codes ja/codes zh-tw/codes id/codes pt-br/codes
+          python3 scripts/notify_email.py --subject "[heartopia.life] 兑换码已自动更新" --body "Heartopia 兑换码页已自动更新并发布：https://heartopia.life/codes/ 。兑换码变化：" --body-file "$RUNNER_TEMP/codes.txt" --diff data/heartopia-codes.json codes ja/codes zh-tw/codes id/codes pt-br/codes th/codes es/codes
 
       - name: Email the failure
         if: ${{ failure() }}

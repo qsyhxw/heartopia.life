@@ -28,7 +28,10 @@ const STOPWORDS = new Set([
   'polygon', 'eurogamer', 'pockettactics', 'features', 'official', 'discord', 'facebook',
   'twitter', 'youtube', 'google', 'privacy', 'contact', 'newsletter', 'comments', 'article',
   'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september',
-  'october', 'november', 'december', 'heartopia0108'
+  'october', 'november', 'december', 'heartopia0108',
+  'explore', 'reviews', 'review', 'international', 'account', 'hardware', 'magazine',
+  'featured', 'discoveries', 'exhibitions', 'hatopedia', 'moonton', 'krafton',
+  'battlegrounds', 'download', 'support', 'business', 'subscribe'
 ]);
 
 function escapeHtml(value = '') {
@@ -325,10 +328,11 @@ async function main() {
   data.pending ||= [];
 
   if (!renderOnly) {
+    // 仅将已确认的 active/expired 码加入 knownCodes；pending 候选不得跳过格式与上下文门禁，
+    // 防止单站误抓的普通英文词在后续抓取中借小写正文凑够双源晋升。
     const knownCodes = new Set([
       ...data.active.map((item) => normalizeCode(item.code)),
-      ...data.expired.map((item) => normalizeCode(item.code)),
-      ...data.pending.map((item) => normalizeCode(item.code))
+      ...data.expired.map((item) => normalizeCode(item.code))
     ]);
     const mergedFindings = new Map();
     const successfulSources = new Set();

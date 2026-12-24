@@ -141,3 +141,39 @@ test('captures all-uppercase alphabetic event codes in active sections while blo
   const hit = mergeSignal(mergeSignal(null, one.get('happyhour')), two.get('happyhour'));
   assert.deepEqual(promotionDecision(hit), { publish: true, reason: 'two_independent_current_sources' });
 });
+
+test('strips page chrome, resets active section on unrelated headings, and blocks non-code noise', () => {
+  const html = `
+    <header><nav>EXPLORE REVIEWS ACCOUNT</nav></header>
+    <main>
+      <h2>Active codes</h2>
+      <table>
+        <tr><td>FULLHOUSE</td><td>Moonlight Crystal x10</td><td>January 31, 2027, 3:59 PM (UTC)</td></tr>
+        <tr><td>q2r6k9n4a8m5</td><td>Gold x50000</td><td>February 5, 2027, at 10:59 AM (UTC-5)</td></tr>
+      </table>
+      <h2>How to redeem Heartopia codes</h2>
+      <p>Open MY ACCOUNT and EXPLORE the menu.</p>
+      <p>Action · GARENA INTERNATIONAL I</p>
+      <p>Action · MOONTON</p>
+      <p>Maono PD200W microphone review</p>
+      <p>Anime Capture Codes [Update6]</p>
+      <p>Copyright © 2026 Example | LINE @stone1126</p>
+    </main>
+    <footer><p>(C) 2026 HATOPEDIA</p></footer>
+  `;
+  const hits = extractCandidateSignals(html, 'https://tracker.example/codes', known, stopwords);
+  assert.equal(hits.has('fullhouse'), true);
+  assert.deepEqual([...hits.get('fullhouse').expiryHints], ['2027-01-31T15:59:00.000Z']);
+  assert.equal(hits.has('q2r6k9n4a8m5'), true);
+  assert.deepEqual([...hits.get('q2r6k9n4a8m5').expiryHints], ['2027-02-05T15:59:00.000Z']);
+  for (const noise of ['explore', 'reviews', 'international', 'account', 'moonton', 'pd200w', 'update6', 'x50000', 'stone1126', 'hatopedia']) {
+    assert.equal(hits.has(noise), false, `Expected ${noise} to be filtered out`);
+  }
+});
+
+test('parses Japanese JST slash deadlines in table rows to UTC', () => {
+  const html = '<h2>配布中のギフトコード</h2><table><tr><td>2027/02/01 00:59</td><td>FULLHOUSE</td><td>月の水晶×10</td></tr></table>';
+  const hits = extractCandidateSignals(html, 'https://jp.example/giftcode/', known, stopwords);
+  assert.equal(hits.has('fullhouse'), true);
+  assert.deepEqual([...hits.get('fullhouse').expiryHints], ['2027-01-31T15:59:00.000Z']);
+});
