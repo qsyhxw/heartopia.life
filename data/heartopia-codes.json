@@ -38,7 +38,7 @@
       "expiresAt": "2027-01-31T15:59:00.000Z",
       "status": "new",
       "firstSeen": "2026-12-21",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "sourceCount": 4,
       "sources": [
         "https://heartopia-plus.com/giftcode/",
@@ -56,7 +56,7 @@
       "expires": "2026-12-31 15:59 UTC",
       "status": "active",
       "firstSeen": "2026-11-19",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "sourceCount": 5,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
@@ -77,7 +77,7 @@
       "expires": "2027-01-03 21:59 UTC",
       "status": "active",
       "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "sourceCount": 6,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
@@ -99,7 +99,7 @@
       "expires": "2027-01-03 21:59 UTC",
       "status": "active",
       "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "sourceCount": 5,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
@@ -122,7 +122,7 @@
       "expiresAt": "2027-01-03T21:59:00.000Z",
       "status": "active",
       "firstSeen": "2026-12-06",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "sourceCount": 5,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
@@ -144,7 +144,7 @@
       "expires": "2027-02-05 15:59 UTC",
       "status": "active",
       "firstSeen": "2026-12-07",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "sourceCount": 6,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
@@ -166,7 +166,7 @@
       "expires": "2027-01-03 21:59 UTC",
       "status": "active",
       "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "sourceCount": 5,
       "sources": [
         "https://genzgamecode.com/games/heartopia/",
@@ -183,34 +183,13 @@
       "needsCheck": false
     },
     {
-      "code": "GRATEFUL11",
-      "firstSeen": "2026-11-26",
-      "sources": [
-        "https://genzgamecode.com/games/heartopia/",
-        "https://build-heartopia.com/news/november-2026-codes-and-community",
-        "https://www.heartopialog.com/p/redeem-codes.html",
-        "https://www.memuplay.com/blog/heartopia-codes.html",
-        "https://heartopia-life.me/wiki/codes",
-        "https://heartopiaguide.com/codes/",
-        "https://heartopia-plus.com/giftcode/"
-      ],
-      "status": "active",
-      "sourceCount": 6,
-      "verification": "Confirmed by independent current lists",
-      "reward": "10 Moonlight Crystals",
-      "expiresAt": "2026-12-24T03:00:00.000Z",
-      "expires": "2026-12-24 03:00 UTC",
-      "lastSeen": "2026-12-23",
-      "needsCheck": false
-    },
-    {
       "code": "n8a5q3m1r7k2",
       "reward": "3 Wishing Stars, 5 Repair Kits, 10 Growth Boosters",
       "expires": "2027-02-05 15:59 UTC",
       "expiresAt": "2027-02-05T15:59:00.000Z",
       "status": "active",
       "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "sourceCount": 6,
       "sources": [
         "https://hatopedia.com/",
@@ -1660,6 +1639,25 @@
       "expires": "2026-12-03 15:59 UTC",
       "note": "Expired at the published deadline.",
       "lastSeen": "2026-12-14"
+    },
+    {
+      "code": "GRATEFUL11",
+      "firstSeen": "2026-11-26",
+      "sources": [
+        "https://genzgamecode.com/games/heartopia/",
+        "https://build-heartopia.com/news/november-2026-codes-and-community",
+        "https://www.heartopialog.com/p/redeem-codes.html",
+        "https://www.memuplay.com/blog/heartopia-codes.html",
+        "https://heartopia-life.me/wiki/codes",
+        "https://heartopiaguide.com/codes/",
+        "https://heartopia-plus.com/giftcode/"
+      ],
+      "sourceCount": 6,
+      "reward": "10 Moonlight Crystals",
+      "expiresAt": "2026-12-24T03:00:00.000Z",
+      "expires": "2026-12-24 03:00 UTC",
+      "lastSeen": "2026-12-24",
+      "note": "Expired at the published deadline."
     }
   ],
   "pending": [
@@ -1675,9 +1673,10 @@
       ],
       "contexts": [
         "a5n7k2q8r4m1",
-        "These codes have expired and can no longer be redeemed for rewards. r6q1m9a3n7k5 a5n7k2q8r4m1 m3r9k6a4q2n7 q8a2n7m5r3k9 n1q6m4r9k8a2 p7k5a3n9r2m8 a4m8r2k7n6q5 k9n3m5q1a7r4 r2q7a4m9k3n6"
+        "These codes have expired and can no longer be redeemed for rewards. r6q1m9a3n7k5 a5n7k2q8r4m1 m3r9k6a4q2n7 q8a2n7m5r3k9 n1q6m4r9k8a2 p7k5a3n9r2m8 a4m8r2k7n6q5 k9n3m5q1a7r4 r2q7a4m9k3n6",
+        "2026年12月4日00:59 a5n7k2q8r4m1 願い星×3"
       ],
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "sourceCount": 1,
       "reason": "conflicting_or_expired_evidence"
     },
@@ -1685,7 +1684,7 @@
       "code": "r6q1m9a3n7k5",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
@@ -1697,7 +1696,8 @@
         "r6q1m9a3n7k5",
         "These codes have expired and can no longer be redeemed for rewards. r6q1m9a3n7k5 a5n7k2q8r4m1 m3r9k6a4q2n7 q8a2n7m5r3k9 n1q6m4r9k8a2 p7k5a3n9r2m8 a4m8r2k7n6q5 k9n3m5q1a7r4 r2q7a4m9k3n6",
         "r6q1m9a3n7k5 Wishing Star ×3, Mermaid Fish Attractor ×3, Fertilizer ×10",
-        "r6q1m9a3n7k5 Wishing Stars ×3, Mermaid Fish Attractor ×3, Fertilizer ×10"
+        "r6q1m9a3n7k5 Wishing Stars ×3, Mermaid Fish Attractor ×3, Fertilizer ×10",
+        "2026年12月4日00:59 r6q1m9a3n7k5 願い星×3"
       ],
       "reason": "conflicting_or_expired_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
@@ -1706,7 +1706,7 @@
       "code": "m3r9k6a4q2n7",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "status": "awaiting_cross_check",
       "sourceCount": 1,
       "sources": [
@@ -1729,7 +1729,7 @@
       "code": "q8a2n7m5r3k9",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
@@ -1741,7 +1741,8 @@
         "q8a2n7m5r3k9",
         "These codes have expired and can no longer be redeemed for rewards. r6q1m9a3n7k5 a5n7k2q8r4m1 m3r9k6a4q2n7 q8a2n7m5r3k9 n1q6m4r9k8a2 p7k5a3n9r2m8 a4m8r2k7n6q5 k9n3m5q1a7r4 r2q7a4m9k3n6",
         "q8a2n7m5r3k9 Wishing Star ×3, Mermaid Fish Attractor ×3, Fertilizer ×10",
-        "q8a2n7m5r3k9 Wishing Stars ×3, Mermaid Fish Attractor ×3, Fertilizer ×10"
+        "q8a2n7m5r3k9 Wishing Stars ×3, Mermaid Fish Attractor ×3, Fertilizer ×10",
+        "2026年12月4日00:59 q8a2n7m5r3k9 願い星×3"
       ],
       "reason": "conflicting_or_expired_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
@@ -1750,7 +1751,7 @@
       "code": "n1q6m4r9k8a2",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
@@ -1762,7 +1763,8 @@
         "n1q6m4r9k8a2",
         "These codes have expired and can no longer be redeemed for rewards. r6q1m9a3n7k5 a5n7k2q8r4m1 m3r9k6a4q2n7 q8a2n7m5r3k9 n1q6m4r9k8a2 p7k5a3n9r2m8 a4m8r2k7n6q5 k9n3m5q1a7r4 r2q7a4m9k3n6",
         "n1q6m4r9k8a2 Wishing Star ×3, Mermaid Fish Attractor ×3, Fertilizer ×10",
-        "n1q6m4r9k8a2 Wishing Stars ×3, Mermaid Fish Attractor ×3, Fertilizer ×10"
+        "n1q6m4r9k8a2 Wishing Stars ×3, Mermaid Fish Attractor ×3, Fertilizer ×10",
+        "2026年12月4日00:59 n1q6m4r9k8a2 願い星×3"
       ],
       "reason": "conflicting_or_expired_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
@@ -1771,7 +1773,7 @@
       "code": "p7k5a3n9r2m8",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
@@ -1783,7 +1785,8 @@
         "p7k5a3n9r2m8",
         "These codes have expired and can no longer be redeemed for rewards. r6q1m9a3n7k5 a5n7k2q8r4m1 m3r9k6a4q2n7 q8a2n7m5r3k9 n1q6m4r9k8a2 p7k5a3n9r2m8 a4m8r2k7n6q5 k9n3m5q1a7r4 r2q7a4m9k3n6",
         "p7k5a3n9r2m8 Wishing Star ×3, Mermaid Fish Attractor ×3, Fertilizer ×10",
-        "p7k5a3n9r2m8 Wishing Stars ×3, Mermaid Fish Attractor ×3, Fertilizer ×10"
+        "p7k5a3n9r2m8 Wishing Stars ×3, Mermaid Fish Attractor ×3, Fertilizer ×10",
+        "2026年12月4日00:59 p7k5a3n9r2m8 願い星×3"
       ],
       "reason": "conflicting_or_expired_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
@@ -1792,7 +1795,7 @@
       "code": "a4m8r2k7n6q5",
       "reward": "Unknown",
       "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-23",
+      "lastSeen": "2026-12-24",
       "status": "awaiting_cross_check",
       "sourceCount": 0,
       "sources": [
@@ -1804,7 +1807,8 @@
         "a4m8r2k7n6q5",
         "These codes have expired and can no longer be redeemed for rewards. r6q1m9a3n7k5 a5n7k2q8r4m1 m3r9k6a4q2n7 q8a2n7m5r3k9 n1q6m4r9k8a2 p7k5a3n9r2m8 a4m8r2k7n6q5 k9n3m5q1a7r4 r2q7a4m9k3n6",
         "a4m8r2k7n6q5 Wishing Star ×3, Mermaid Fish Attractor ×3, Fertilizer ×10",
-        "a4m8r2k7n6q5 Wishing Stars ×3, Mermaid Fish Attractor ×3, Fertilizer ×10"
+        "a4m8r2k7n6q5 Wishing Stars ×3, Mermaid Fish Attractor ×3, Fertilizer ×10",
+        "2026年12月4日00:59 a4m8r2k7n6q5 願い星×3"
       ],
       "reason": "conflicting_or_expired_evidence",
       "note": "Withdrawn from the public list: current evidence no longer meets the two-source gate."
@@ -1913,7 +1917,7 @@
     }
   ],
   "automation": {
-    "lastRun": "2026-12-23T14:54:31.023Z",
+    "lastRun": "2026-12-24T14:51:47.322Z",
     "successfulIndependentSources": 9,
     "policy": "Official announcement, or two independent current-source confirmations; conflicting candidates are withheld."
   }
