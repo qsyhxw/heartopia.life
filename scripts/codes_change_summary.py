@@ -18,17 +18,24 @@ def codes(rev):
     for group in ('active', 'expired'):
         for c in d.get(group, []) or []:
             if isinstance(c, dict) and c.get('code'):
-                out[c['code']] = (group, c.get('reward', ''))
+                out[c['code']] = (group, c.get('reward', ''), c.get('expires', ''))
     return out
 
 
 old, new = codes('HEAD~1'), codes('HEAD')
 lines = []
-for code, (g, reward) in sorted(new.items()):
+for code, (g, reward, expires) in sorted(new.items()):
     if code not in old:
         lines.append(f'+ 新增{"有效" if g == "active" else "过期"}码 {code}（{reward}）')
-    elif old[code][0] != g:
-        lines.append(f'~ {code}：{"有效" if old[code][0] == "active" else "过期"} → {"有效" if g == "active" else "过期"}')
+    else:
+        old_g, old_reward, old_expires = old[code]
+        if old_g != g:
+            lines.append(f'~ {code}：{"有效" if old_g == "active" else "过期"} → {"有效" if g == "active" else "过期"}')
+        elif g == 'active':
+            if old_reward != reward:
+                lines.append(f'~ {code}：奖励更新（{old_reward or "无"} → {reward or "无"}）')
+            if old_expires != expires:
+                lines.append(f'~ {code}：截止时间更新（{old_expires or "无"} → {expires or "无"}）')
 for code in sorted(set(old) - set(new)):
     lines.append(f'- 移除 {code}')
 text = '\n'.join(lines)

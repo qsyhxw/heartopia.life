@@ -210,7 +210,12 @@ def main() -> int:
     ap.add_argument("--recent-days", type=int, default=30)
     ap.add_argument("--push-indexnow", action="store_true")
     ap.add_argument("--push-days", type=int, default=7)
+    ap.add_argument("--push-urls", nargs="*", help="Push explicit URLs to IndexNow without rebuilding feeds")
     args = ap.parse_args()
+
+    if args.push_urls:
+        push_indexnow(args.domain, args.push_urls)
+        return 0
 
     root_dir = Path(__file__).resolve().parent.parent
     recent = build_feeds(root_dir, args.domain, recent_days=args.recent_days)

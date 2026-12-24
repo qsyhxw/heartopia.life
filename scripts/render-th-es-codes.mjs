@@ -5,6 +5,7 @@ const root = process.cwd();
 const dataPath = path.join(root, 'data', 'heartopia-codes.json');
 const sitemapPath = path.join(root, 'sitemap.xml');
 const data = JSON.parse(await fs.readFile(dataPath, 'utf8'));
+const featuredCode = data.active.find((item) => item.status === 'new')?.code || data.active[0]?.code || '';
 
 const esc = (s = '') => String(s)
   .replaceAll('&', '&amp;')
@@ -71,7 +72,7 @@ const LOCALES = {
     expiredArchiveLabel: 'ค้นหาโค้ดหมดอายุทั้งหมด',
     faqTitle: 'คำถามที่พบบ่อยเกี่ยวกับโค้ด Heartopia',
     faqs: [
-      ['โค้ด Heartopia ล่าสุดมีกี่โค้ด?', `ขณะนี้มีโค้ดที่ตรวจสอบแล้ว ${data.active.length} โค้ด โดยรายการล่าสุดรวมถึง HAPPYHOUR และโค้ดแจก Moonlight Crystals ประจำช่วงกิจกรรม`],
+      ['โค้ด Heartopia ล่าสุดมีกี่โค้ด?', `ขณะนี้มีโค้ดที่ตรวจสอบแล้ว ${data.active.length} โค้ด${featuredCode ? ` โดยรายการล่าสุดรวมถึง ${featuredCode} และโค้ดแจก Moonlight Crystals ประจำช่วงกิจกรรม` : ''}`],
       ['โค้ดแลกของฟรีใช้ได้ทุกเซิร์ฟเวอร์ไหม?', 'โค้ดกิจกรรมหลักส่วนใหญ่มักใช้ได้บนเซิร์ฟเวอร์ Global แต่บางโค้ดอาจผูกกับช่วงเวลา UTC หรือภูมิภาคเฉพาะ หากใช้ไม่ได้ให้ตรวจวันหมดอายุในตารางด้านบน'],
       ['รับของรางวัลจากโค้ด Heartopia ได้ที่ไหน?', 'หลังกดยืนยันในหน้า Redeem Code ระบบจะส่งไอเทมไปยัง Mailbox หน้าบ้านของคุณในเกม']
     ],
@@ -137,7 +138,7 @@ const LOCALES = {
     expiredArchiveLabel: 'Buscar todos los códigos vencidos',
     faqTitle: 'Preguntas frecuentes sobre los códigos de Heartopia',
     faqs: [
-      ['¿Cuántos códigos activos hay en Heartopia hoy?', `Actualmente hay ${data.active.length} códigos activos verificados, incluido HAPPYHOUR y varios códigos de Moonlight Crystals.`],
+      ['¿Cuántos códigos activos hay en Heartopia hoy?', `Actualmente hay ${data.active.length} códigos activos verificados${featuredCode ? `, incluido ${featuredCode} y varios códigos de Moonlight Crystals` : ''}.`],
       ['¿Los códigos distinguen mayúsculas o tienen límite de tiempo?', 'Algunas plataformas validan el formato exacto y casi todos los códigos vencen en una fecha UTC específica. Usa el botón Copiar y canjéalos cuanto antes.'],
       ['¿Dónde aparecen las recompensas después de canjear un código?', 'Todas las recompensas de códigos se entregan en el buzón (Mailbox) situado frente a tu casa dentro del juego.']
     ],
@@ -179,7 +180,7 @@ function renderLocalePage(cfg) {
                         </tr>`;
   }).join('\n');
 
-  const expiredRows = data.expired.slice(0, 8).map((item) =>
+  const expiredRows = data.expired.slice(-8).reverse().map((item) =>
     `                    <div class="flex items-center justify-between gap-3 rounded-lg border border-cozy-peach/40 bg-cozy-cream/60 px-3.5 py-2.5"><code class="font-mono text-sm font-bold text-cozy-bark">${esc(item.code)}</code><span class="text-xs font-medium text-cozy-wood">${esc(cfg.expiredTag)}</span></div>`
   ).join('\n');
 

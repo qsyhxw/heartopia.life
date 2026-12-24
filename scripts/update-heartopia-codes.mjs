@@ -200,6 +200,22 @@ function mergeFindings(data, findings, nowDate = new Date()) {
       continue;
     }
 
+    if (pastDeadline || shouldRetire(hit)) {
+      expiredByKey.set(key, {
+        code: hit.code,
+        reward: 'Free rewards',
+        expires: 'No posted expiry',
+        ...deadlineFields,
+        firstSeen: pendingByKey.get(key)?.firstSeen || now,
+        lastSeen: now,
+        sourceCount: Math.max(hit.expiredSources.size, hit.activeSources.size),
+        sources: uniq([...(pendingByKey.get(key)?.sources || []), ...expiredUrls, ...activeUrls]),
+        note: pastDeadline ? 'Expired at the published deadline.' : 'Listed as expired by two independent current sources.'
+      });
+      pendingByKey.delete(key);
+      continue;
+    }
+
     const pending = pendingByKey.get(key) || {
       code: hit.code,
       reward: 'Unknown',
@@ -259,7 +275,7 @@ function renderActiveRows(data) {
 }
 
 function renderExpiredList(data) {
-  const recent = data.expired.slice(0, 8).map((item) => `                    <div class="flex items-center justify-between gap-3">
+  const recent = data.expired.slice(-8).reverse().map((item) => `                    <div class="flex items-center justify-between gap-3">
                         <code class="code-badge bg-gray-500 text-white px-2 py-1 rounded text-xs">${escapeHtml(item.code)}</code>
                         <span class="text-cozy-wood/60 text-right">${escapeHtml(item.note || 'Expired')}</span>
                     </div>`).join('\n');

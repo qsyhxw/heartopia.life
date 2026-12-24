@@ -42,7 +42,7 @@ function renderActiveRows(data) {
 }
 
 function renderExpiredRows(data) {
-  const rows = data.expired.slice(0, 8).map((item) => `                    <div class="flex items-center justify-between gap-3 rounded-md bg-gray-50 p-3">
+  const rows = data.expired.slice(-8).reverse().map((item) => `                    <div class="flex items-center justify-between gap-3 rounded-md bg-gray-50 p-3">
                         <code class="code-value font-bold text-gray-700">${escapeHtml(item.code)}</code>
                         <span class="text-xs text-gray-500">已失效</span>
                     </div>`).join('\n');

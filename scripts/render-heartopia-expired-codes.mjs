@@ -13,8 +13,8 @@ const escapeHtml = (value = '') => String(value)
   .replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;');
 
-const cards = data.expired.map((item) => {
-  const reward = item.rewardVerified && item.reward && item.reward !== 'Free rewards'
+const cards = [...data.expired].reverse().map((item) => {
+  const reward = item.reward && item.reward !== 'Free rewards' && item.reward !== 'Unknown'
     ? item.reward
     : 'Historical reward details not recorded';
   return `                <article class="rounded-xl border border-cozy-peach/40 bg-white p-4" data-expired-code="${escapeHtml(String(item.code).toLowerCase())}">
@@ -60,7 +60,7 @@ ${cards}
 
         <section class="mb-8 rounded-xl border border-cozy-peach bg-white p-5">
             <h2 class="font-display text-2xl font-bold">Archive verification</h2>
-            <p class="mt-2 text-sm leading-6 text-cozy-wood">An old code remains archived unless a current official announcement or at least two independent current lists place it back in the active section. The September 21 review found no archived code that met that restoration rule.</p>
+            <p class="mt-2 text-sm leading-6 text-cozy-wood">An old code remains archived unless a current official announcement or at least two independent current lists place it back in the active section. Archived codes are re-checked automatically on each run and are only restored when current evidence meets that rule.</p>
             <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                 <li><a class="font-bold text-cozy-coral underline" href="https://tryhardguides.com/heartopia-codes/" target="_blank" rel="noopener noreferrer">English current/expired list <span aria-hidden="true">↗</span><span class="sr-only"> (external link)</span></a></li>
                 <li><a class="font-bold text-cozy-coral underline" href="https://heartopia-plus.com/giftcode/" target="_blank" rel="noopener noreferrer">Japanese distribution history <span aria-hidden="true">↗</span><span class="sr-only"> (external link)</span></a></li>
