@@ -1191,6 +1191,7 @@ def build_platforms(data: dict, counts: dict[str, int], page: dict) -> str:
       <tbody>{price_rows}</tbody>
     </table>
   </div>
+  <p>Picking up the official Steam co-bundle with <em>Dressmaker</em>? For deeper mechanics and quick lookup tables in Dressmaker, see the <a href="https://dressmakergame.com/">Dressmaker Guide</a>.</p>
   <figure class="cgr-figure">
     {img_tag('/assets/cozy-game-restoration/store-ui/steam-store-features-en.webp', 'English Steam store page for Cozy Game Restoration showing -20% $11.99 sale price until January 4, Windows and macOS icons, bundles, Steam Cloud, controller support, 22 languages, and Steam Deck Playable badge', loading='eager')}
     <figcaption>English Steam store verification (Dec 23, 2026): -20% Winter Sale pricing through Jan 4, Windows/macOS builds, 22 languages, and Steam Deck Playable badge.</figcaption>
