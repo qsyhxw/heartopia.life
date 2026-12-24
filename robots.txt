@@ -10,3 +10,5 @@ Sitemap: https://heartopia.life/sitemap.xml
 
 # Crawl-delay (optional, be nice to servers)
 Crawl-delay: 1
+Sitemap: https://heartopia.life/sitemap-recent.xml
+Sitemap: https://heartopia.life/feed.xml
