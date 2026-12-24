@@ -88,6 +88,6 @@ function expectedInventory(file, html) {
   return {...page, scripts};
 }
 
-for(let file of files){let html=fs.readFileSync(file,'utf8');if(!eq(inventory(html),expectedInventory(file, html)))errors.push('Integration mismatch '+file);if(!eq(expected.pages[file],baseline.pages[file])&&!expected.allowedChanges.includes(file))errors.push('Unauthorized baseline change '+file);if(/(^|\/)(about|contact|privacy)\//.test(file)&&/ads-2368|\.createAd\(/.test(html))errors.push('Excluded page ad '+file)}
+for(let file of files){let html=fs.readFileSync(file,'utf8');if(!eq(inventory(html),expectedInventory(file, html)))errors.push('Integration mismatch '+file);if(!eq(expected.pages[file],baseline.pages[file])&&!expected.allowedChanges.includes(file))errors.push('Unauthorized baseline change '+file);if(/(^|\/)(about|contact|privacy)\//.test(file)&&/ads-2368|\.createAd\(/.test(html))errors.push('Excluded page ad '+file);if((html.match(/googletagmanager\.com\/gtag\/js\?id=G-FRJ91G3VRR/g)||[]).length!==1)errors.push('Missing or duplicate GA4 '+file)}
 for(let file of Object.keys(expected.pages))if(!files.includes(file))errors.push('Missing page '+file);
 if(!fs.readFileSync('_worker.js','utf8').includes('scripts|tests|config|src|outputs|_private'))errors.push('Missing internal deployment protection');console.log(JSON.stringify({scanned:files.length,baseline:Object.keys(baseline.pages).length,errors},null,2));if(errors.length)process.exitCode=1;

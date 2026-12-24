@@ -1,13 +1,14 @@
 {
   "site": "heartopia.life",
   "reviewed": true,
-  "authorization": "SITE_PROFILE 2026-10-26 Nitro; existing GA4 G-FRJ91G3VRR, Tailwind, Ko-fi and local functional scripts retained. 00 §2.1 trust-page ad exclusion.; Umami inherited from user commit 6192025, exact script-only delta verified.",
+  "authorization": "SITE_PROFILE 2026-10-26 Nitro; existing GA4 G-FRJ91G3VRR, Tailwind, Ko-fi and local functional scripts retained. 00 §2.1 trust-page ad exclusion.; Umami inherited from user commit 6192025, exact script-only delta verified. 2026-12-24 GA4-SITEWIDE: added GA4 G-FRJ91G3VRR to 404.html and site-wide GA4 assertion.",
   "allowedChanges": [
     "about/index.html",
     "contact/index.html",
     "privacy/index.html",
     "witchbrook/preorder-editions/index.html",
-    "witchbrook/gameplay-classes/index.html"
+    "witchbrook/gameplay-classes/index.html",
+    "404.html"
   ],
   "dataException": "Recipe array is content data; ad/functional executable code remains fingerprinted.",
   "pages": {
@@ -16,6 +17,14 @@
         {
           "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
         }
       ],
       "containers": []
