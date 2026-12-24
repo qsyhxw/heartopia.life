@@ -7,9 +7,9 @@
   "release_short": "Nov 4, 2026",
   "steam_appid": 3581230,
   "soundtrack_appid": 5338940,
-  "updated": "2026-12-23",
-  "patch_version": "Patch 1.07",
-  "patch_short": "Patch 1.07 (Dec 23, 2026)",
+  "updated": "2026-12-25",
+  "patch_version": "Dec 24 Rollback · Beta 1.07",
+  "patch_short": "Dec 24, 2026 Rollback & Beta Branch",
   "steam_reviews_total": 671,
   "steam_reviews_positive_pct": 79,
   "steam_reviews_recent": 280,
@@ -71,7 +71,7 @@
       "description": "Cozy Game Restoration wiki for Patch 1.07: all 9 cleaning tools, scratch & disassembly fixes, shelf rarity boosts, 20 achievements, and Steam Deck info.",
       "h1": "Cozy Game Restoration Guide & Wiki",
       "format": "hub",
-      "updated": "2026-12-23",
+      "updated": "2026-12-25",
       "og_image": "/assets/cozy-game-restoration/promo/hero-workbench.webp",
       "footer": true,
       "plain": false,
@@ -89,7 +89,7 @@
       "description": "Cozy Game Restoration tools guide: fix scratches with polish, use the screwdriver (hotkey 9), unlock Tools Store upgrades, and handle Patch 1.07.",
       "h1": "Cozy Game Restoration Tools, Scratches & Disassembly Guide",
       "format": "entry",
-      "updated": "2026-12-23",
+      "updated": "2026-12-25",
       "og_image": "/assets/cozy-game-restoration/frames/tools-store-deep-clean.webp",
       "footer": true,
       "plain": false,
@@ -157,7 +157,7 @@
       "description": "Cozy Game Restoration platforms (PC, Mac, Steam Deck Playable, Switch), why the demo ended, 4-region pricing, zero-AI statement, and vs ReStory.",
       "h1": "Cozy Game Restoration Platforms, Steam Deck, Demo & vs ReStory",
       "format": "platform",
-      "updated": "2026-12-23",
+      "updated": "2026-12-25",
       "og_image": "/assets/cozy-game-restoration/store-ui/steam-store-features-en.webp",
       "footer": true,
       "plain": false,
@@ -174,7 +174,7 @@
       "description": "How Heartopia.Life compiles and updates Cozy Game Restoration guides from Steam patch notes, official store metadata, and live gameplay screenshots.",
       "h1": "About the Cozy Game Restoration Guide Section",
       "format": "other",
-      "updated": "2026-12-23",
+      "updated": "2026-12-25",
       "og_image": "/assets/cozy-game-restoration/promo/hero-workbench.webp",
       "footer": false,
       "plain": true,
@@ -205,9 +205,9 @@
     {
       "slug": "tools-cleaning",
       "href": "/cozy-game-restoration/tools-cleaning/",
-      "title": "Tools, Scratches & Patch 1.07 Disassembly",
-      "date": "2026-12-23",
-      "summary": "Added Patch 1.07 screwdriver hotkey (9), corrosion/leak solvents, UV Lamp reveal, and upcoming Beta branch rollback details."
+      "title": "Tools, Scratches & Beta Disassembly Rollback",
+      "date": "2026-12-25",
+      "summary": "Cartridge Disassembly moved to Steam's public beta branch on Dec 24; added 5-step beta opt-in, save compatibility, and all 9 tools."
     },
     {
       "slug": "shelves-rarity-money",
@@ -226,9 +226,9 @@
   ],
   "hub_entries": [
     {
-      "kicker": "Start Here · Patch 1.07",
+      "kicker": "Start Here · Dec 24 Rollback",
       "title": "Tools, Scratches & Cartridge Disassembly",
-      "summary": "All {tools_count} workbench tools, how to buff scratches with Polish, Tools Store upgrades, screwdriver hotkey 9, and the Dec 23 internals rollback plan.",
+      "summary": "All {tools_count} workbench tools, how to buff scratches with Polish, Tools Store upgrades, and how to opt into the Steam beta branch for Screwdriver disassembly.",
       "href": "/cozy-game-restoration/tools-cleaning/",
       "thumb": "/assets/cozy-game-restoration/frames/tools-store-deep-clean.webp",
       "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0001.webp",
@@ -276,9 +276,9 @@
       "lead": false
     },
     {
-      "kicker": "Dec 21–23 Update Focus",
-      "title": "Cartridge Internals, Corrosion & Beta Rollback",
-      "summary": "Direct jump to PCB disassembly rules: Polish for metal corrosion, Isopropyl for chipset leaks, and avoiding the 50% unassembled penalty.",
+      "kicker": "Dec 24 Beta Branch Live",
+      "title": "Cartridge Internals, Corrosion & Beta Opt-In",
+      "summary": "Direct jump to the Dec 24 rollback, 5-step Steam beta branch setup, save compatibility, Polish for corrosion, and Isopropyl for leaks.",
       "href": "/cozy-game-restoration/tools-cleaning/#disassembly",
       "thumb": "/assets/cozy-game-restoration/frames/disassembly-chipset-internals.webp",
       "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0017.webp",
@@ -354,10 +354,10 @@
     {
       "slot": 9,
       "name": "Screwdriver",
-      "hotkey": "Key 9 (Patch 1.07)",
+      "hotkey": "Key 9 (Beta Branch / 1.07)",
       "best_for": "Removing rear cartridge screws to open shells and clean internal boards",
       "maintenance": "Always re-assemble screws before saving or shelving to avoid the 50% value debuff.",
-      "notes": "Added Dec 21, 2026; developer announced on Dec 23 plans to move internals to a Beta branch over the holidays."
+      "notes": "Added Dec 21, 2026; moved to Steam's public beta branch on Dec 24, 2026 while the default branch runs outside-only cleaning (saves remain compatible)."
     }
   ],
   "rarities": [
@@ -594,6 +594,11 @@
     "Catalan"
   ],
   "patch_timeline": [
+    {
+      "date": "2026-12-24",
+      "title": "Internals Rolled Back & Moved to Beta Branch",
+      "note": "Reverted the default Steam branch to outside-the-cart cleaning only and moved Full Cartridge Disassembly (Patch 1.07) to a public beta branch; saves remain cross-compatible with auto-backup."
+    },
     {
       "date": "2026-12-23",
       "title": "Patch 1.07 + Internals Rollback Notice",

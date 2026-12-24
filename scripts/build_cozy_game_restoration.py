@@ -422,7 +422,7 @@ def build_hub(data: dict, counts: dict[str, int], page: dict) -> str:
         <span class="cgr-hero-status">PC &amp; macOS (Steam) · $14.99 ($11.99 sale) · {esc(data['patch_version'])} · Updated {esc(data['updated'])}</span>
       </p>
       <h1>{esc(page['h1'])}</h1>
-      <p class="cgr-hero-lead">Practical workbench references for Parasol Corp's retro cartridge restoration sim: all {counts['tools_count']} tools and Patch 1.07 disassembly rules, {counts['rarity_count']} rarity tiers and {counts['shelf_stat_count']} shelf bonuses, all {counts['ach_count']} Steam achievements, and verified Steam Deck Playable details.</p>
+      <p class="cgr-hero-lead">Practical workbench references for Parasol Corp's retro cartridge restoration sim: all {counts['tools_count']} tools and Dec 24 Beta disassembly rules, {counts['rarity_count']} rarity tiers and {counts['shelf_stat_count']} shelf bonuses, all {counts['ach_count']} Steam achievements, and verified Steam Deck Playable details.</p>
       <div class="cgr-hero-actions">
         <a class="cgr-btn-primary" href="/{SECTION}/tools-cleaning/">Tools &amp; Disassembly</a>
         <a class="cgr-btn-secondary" href="/{SECTION}/achievements/">All {counts['ach_count']} Achievements</a>
@@ -431,7 +431,7 @@ def build_hub(data: dict, counts: dict[str, int], page: dict) -> str:
         <div class="cgr-stat-tile"><strong>{data['catalog_titles']} / {data['catalog_variants']}</strong><span>Titles &amp; PAL/NTSC carts</span></div>
         <div class="cgr-stat-tile"><strong>{counts['console_count']} Consoles</strong><span>Carts &amp; optical discs</span></div>
         <div class="cgr-stat-tile"><strong>{counts['ach_count']} Steam</strong><span>Verified achievements</span></div>
-        <div class="cgr-stat-tile"><strong>{counts['tools_count']} Tools</strong><span>Incl. Screwdriver (9)</span></div>
+        <div class="cgr-stat-tile"><strong>{counts['tools_count']} Tools</strong><span>Incl. Beta Screwdriver (9)</span></div>
       </div>
     </div>
     <div class="cgr-hero-frame">
@@ -450,12 +450,12 @@ def build_hub(data: dict, counts: dict[str, int], page: dict) -> str:
   <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
 
   <section id="patch-preview" aria-labelledby="patch-preview-heading">
-    <h2 id="patch-preview-heading">Patch 1.07 Snapshot &amp; Retro Console Index</h2>
+    <h2 id="patch-preview-heading">Dec 24 Rollback Snapshot &amp; Retro Console Index</h2>
     <div class="cgr-preview-split">
       <div class="cgr-preview-panel">
         <h3>Latest Official Patch Notes ({esc(data['patch_short'])})</h3>
         <ul class="cgr-patch-list">{patch_items}</ul>
-        <p style="margin:12px 0 0;font-size:0.9rem;">Need the exact screwdriver hotkey, solvent pairings, and 50% unassembled penalty rules? Jump to <a href="/{SECTION}/tools-cleaning/#disassembly">Cartridge Disassembly &amp; 1.07 Rollback</a>.</p>
+        <p style="margin:12px 0 0;font-size:0.9rem;">Need the 5-step Steam beta opt-in, save compatibility rules, screwdriver hotkey, and 50% unassembled penalty? Jump to <a href="/{SECTION}/tools-cleaning/#disassembly">Cartridge Disassembly &amp; Beta Branch Rollback</a>.</p>
       </div>
       <div class="cgr-preview-panel">
         <h3>All {counts['console_count']} Fictional Retro Consoles</h3>
@@ -482,7 +482,7 @@ def build_hub(data: dict, counts: dict[str, int], page: dict) -> str:
         </thead>
         <tbody>
           <tr><td><strong>Pan &amp; Zoom Camera</strong></td><td>WASD to pan; Shift + W/S, scroll wheel, or + / - to zoom</td><td>L1 pan toggle (fixed in Demo Update 2) &amp; sticks</td></tr>
-          <tr><td><strong>Cycle Tools</strong></td><td>Z key to cycle; Key 9 jumps directly to Screwdriver (Patch 1.07)</td><td>D-pad Up / Down to cycle tools</td></tr>
+          <tr><td><strong>Cycle Tools</strong></td><td>Z key to cycle; Key 9 jumps directly to Screwdriver (Steam beta branch, Patch 1.07)</td><td>D-pad Up / Down to cycle tools</td></tr>
           <tr><td><strong>Continuous Clean Toggle</strong></td><td>TAB key (also toggleable in Options / Accessibility)</td><td>Square (PlayStation) / X (Xbox)</td></tr>
           <tr><td><strong>Clean Saturated Tool</strong></td><td>Swipe grey Cotton Tip or flashing Toothbrush on yellow sponge</td><td>Move cursor to upper-right sponge tray</td></tr>
           <tr><td><strong>End Workday / Wallpaper</strong></td><td>Click top-right Door icon to end day; paintbrush under shelf for wallpaper</td><td>Navigate HUD icons with controller cursor</td></tr>
@@ -523,11 +523,11 @@ def build_tools(data: dict, counts: dict[str, int], page: dict) -> str:
         },
         {
             "q": "What is the hotkey for the Screwdriver, and how do you clean internal chipsets?",
-            "a": "Patch 1.07 (December 23, 2026) bound the Screwdriver to key 9. Unscrew the rear casing to reveal the PCB chipset, then use Polish on metal Corrosion and Isopropyl solvent on liquid Leaks. Always re-assemble the shell before saving or shelving to avoid the 50% value penalty.",
+            "a": "On the Steam public beta branch (Patch 1.07), the Screwdriver is bound to key 9. Unscrew the rear casing to reveal the PCB chipset, then use Polish on metal Corrosion and Isopropyl solvent on liquid Leaks. Always re-assemble the shell before saving or shelving to avoid the 50% value penalty.",
         },
         {
-            "q": "Why did the developer announce a rollback for Cartridge Disassembly on December 23?",
-            "a": "In the December 23 Patch 1.07 announcement, developer Adam noted that rotation and onboarding issues with cartridge internals were frustrating some players, so he planned to move the disassembly update to a Steam Beta branch and revert the main branch to pre-internals until after the holiday break while keeping saves compatible.",
+            "q": "Where did Cartridge Disassembly and the Screwdriver go on December 24?",
+            "a": "On December 24, 2026, developer Adam rolled back the default Steam branch to outside-the-cart cleaning only and moved Cartridge Disassembly to a public beta branch so part-movement controls and onboarding can be polished after the holidays. Opt in via Steam Library -> Cog -> Properties -> Game Versions & Betas -> beta; saves remain cross-compatible in both directions.",
         },
     ]
 
@@ -543,7 +543,7 @@ def build_tools(data: dict, counts: dict[str, int], page: dict) -> str:
 <h1>{esc(page['h1'])}</h1>
 
 <div class="cgr-answer-box">
-  <p><strong>Match the tool to the grime layer:</strong> <strong>Heat Gun + Tweezers</strong> for stickers, <strong>Isopropyl</strong> for ink, glue, and PCB leaks, and <strong>Polish</strong> for scratches and metal corrosion. Unlock 4 Tools Store variants in the <strong>Booklet &rarr; Tools tab</strong>, and press <strong>9</strong> for the Screwdriver (Patch 1.07; moving to a Steam Beta branch over the holidays).</p>
+  <p><strong>Match the tool to the grime layer:</strong> <strong>Heat Gun + Tweezers</strong> for stickers, <strong>Isopropyl</strong> for ink, glue, and PCB leaks, and <strong>Polish</strong> for scratches and metal corrosion. Unlock 4 Tools Store variants in the <strong>Booklet &rarr; Tools tab</strong>. As of <strong>December 24, 2026</strong>, the default Steam branch is rolled back to outside-only cleaning while Cartridge Disassembly and the <strong>Screwdriver (key 9)</strong> live on Steam's public <strong><code>beta</code></strong> branch with cross-compatible saves.</p>
 </div>
 
 <div class="cgr-table-wrap">
@@ -628,11 +628,19 @@ def build_tools(data: dict, counts: dict[str, int], page: dict) -> str:
 <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
 
 <section id="disassembly" class="cgr-prose">
-  <h2>Full Cartridge Disassembly, Screwdriver (Key 9) &amp; Patch 1.07 Rollback</h2>
+  <h2>Full Cartridge Disassembly, Screwdriver (Key 9) &amp; Dec 24 Beta Branch Rollback</h2>
   <div class="cgr-callout">
-    <strong>Patch 1.07 Branch Notice (December 23, 2026):</strong> In the <a href="https://store.steampowered.com/app/3581230/Cozy_Game_Restoration/" rel="noopener noreferrer" target="_blank">official Steam Patch 1.07 post</a>, developer Adam announced plans to move Cartridge Disassembly to a <strong>Steam Beta branch</strong> and temporarily revert the main branch to pre-internals until after the holiday break, aiming to keep saves cross-compatible between branches. Check your active Steam branch if you do not see the Screwdriver slot.
+    <strong>Live Branch Split (December 24, 2026):</strong> Per the <a href="https://store.steampowered.com/app/3581230/Cozy_Game_Restoration/" rel="noopener noreferrer" target="_blank">official Steam announcement</a>, the <strong>default branch</strong> now runs pre-internals outside-only cleaning so the build stays stable over the holiday break while disassembly controls and onboarding are reworked. <strong>Full Cartridge Disassembly (Patch 1.07)</strong> is now hosted on the public <strong><code>beta</code></strong> branch. <strong>Save data is compatible between both branches</strong>, so you can switch back and forth freely—and the game creates an automatic backup if a save mismatch occurs.
   </div>
-  <p>When Cartridge Disassembly is active, the <strong>Screwdriver (slot 9, hotkey 9)</strong> is unlocked immediately with no extra purchase:</p>
+  <h3>How to Enable the Cartridge Disassembly Beta Branch on Steam</h3>
+  <ol>
+    <li>Open <strong>Cozy Game Restoration</strong> in your Steam Library and click the <strong>cog (Manage) icon</strong>.</li>
+    <li>Select <strong>Properties</strong> from the menu.</li>
+    <li>Open the <strong>Game Versions &amp; Betas</strong> tab.</li>
+    <li>Select the <strong><code>beta</code></strong> branch from the dropdown. If <code>beta</code> does not appear right away, restart the Steam client on PC/Mac—or put your Steam Deck to sleep and wake it up again to refresh branch metadata.</li>
+    <li>Let Steam download the beta build and launch. You can revert to the default branch at any time without losing your save progress.</li>
+  </ol>
+  <p>Once you opt into the <strong><code>beta</code></strong> branch, the <strong>Screwdriver (slot 9, hotkey 9)</strong> is unlocked immediately with no extra purchase:</p>
   <ol>
     <li><strong>Unscrew the rear casing:</strong> Select Screwdriver (press <strong>9</strong>), remove the back screws, and use the <strong>Hand tool</strong> to separate the front shell, back shell, and internal PCB chipset.</li>
     <li><strong>Match the right chemical to internal damage:</strong> Every game seed generates a region-consistent chipset layout, while dirt, corrosion, and leaks roll per copy. Use <strong>Polish</strong> to remove <em>metal Corrosion</em> and <strong>Isopropyl</strong> to clear <em>liquid Leaks</em>. Rarer cartridges carry thicker internal grime that saturates tools quickly.</li>
@@ -1134,7 +1142,7 @@ def build_platforms(data: dict, counts: dict[str, int], page: dict) -> str:
         },
         {
             "q": "Does Cozy Game Restoration support Steam Cloud saves and controllers?",
-            "a": "Yes. Steam Cloud saves launched on November 30, 2026 across Windows, macOS, and Steam Deck. Full controller support—including DualShock, DualSense, and Xbox controllers—plus Mouse-Only and Playable without Timed Input accessibility options are built in.",
+            "a": "Yes. Steam Cloud saves launched on November 30, 2026 across Windows, macOS, and Steam Deck, and save files remain cross-compatible between the default branch and the December 24 Cartridge Disassembly beta branch (with auto-backup on mismatch). Full controller support—including DualShock, DualSense, and Xbox controllers—plus Mouse-Only and Playable without Timed Input accessibility options are built in.",
         },
         {
             "q": "How long does it take to beat Cozy Game Restoration?",
@@ -1207,7 +1215,7 @@ def build_platforms(data: dict, counts: dict[str, int], page: dict) -> str:
     <li><strong>Passing checks:</strong> Default controller configuration is fully functional, and default graphics settings run performantly on Deck hardware.</li>
     <li><strong>Two Playable warnings:</strong> Some on-screen button prompts do not match native Steam Deck glyphs, and certain small UI labels can be difficult to read on the handheld screen.</li>
     <li><strong>Steam Deck OLED touchscreen fix (Nov 30 update):</strong> If your OLED Deck stops responding to touch inputs after two fingers touch the screen (which effectively glued the left mouse button down), Valve pushed a touchscreen fix to the <strong>SteamOS Beta branch</strong>—developer Adam confirmed on November 30 that this fixed the issue in his OLED testing.</li>
-    <li><strong>Sleep/resume safety tip:</strong> Use Save &amp; Exit after finishing a restoration before putting your Deck into long sleep, and rely on Steam Cloud (live since Nov 30) to sync progress between PC, Mac, and Deck.</li>
+    <li><strong>Sleep/resume &amp; Beta branch refresh tip:</strong> Use Save &amp; Exit after finishing a restoration before putting your Deck into long sleep, and rely on Steam Cloud (live since Nov 30) to sync progress between PC, Mac, and Deck. If you opt into the Dec 24 Cartridge Disassembly <code>beta</code> branch and it does not show up under <em>Properties &rarr; Game Versions &amp; Betas</em>, put your Steam Deck to sleep and wake it up again to refresh Steam branch metadata (see <a href="/{SECTION}/tools-cleaning/#disassembly">full 5-step beta instructions</a>).</li>
   </ul>
 </section>
 
@@ -1265,7 +1273,7 @@ def build_about(data: dict, counts: dict[str, int], page: dict) -> str:
 </div>
 <section class="cgr-prose">
   <h2>What This Section Covers</h2>
-  <p>Our {counts['guide_page_count']} guides track Cozy Game Restoration (Steam AppID {data['steam_appid']}, released {esc(data['release_date'])}) across its active post-launch patches, including all {counts['tools_count']} workbench tools, the November 26 Tools Store update, the December 21–23 Full Cartridge Disassembly and Patch 1.07 updates, all {counts['rarity_count']} rarity tiers and {counts['shelf_stat_count']} shelf bonuses, all {counts['console_count']} fictional retro consoles, all {counts['ach_count']} official Steam achievements, and verified Windows/macOS/Steam Deck compatibility.</p>
+  <p>Our {counts['guide_page_count']} guides track Cozy Game Restoration (Steam AppID {data['steam_appid']}, released {esc(data['release_date'])}) across its active post-launch patches, including all {counts['tools_count']} workbench tools, the November 26 Tools Store update, the December 21–24 Full Cartridge Disassembly update and public Beta branch rollback, all {counts['rarity_count']} rarity tiers and {counts['shelf_stat_count']} shelf bonuses, all {counts['console_count']} fictional retro consoles, all {counts['ach_count']} official Steam achievements, and verified Windows/macOS/Steam Deck compatibility.</p>
 
   <h2>How Facts Are Verified</h2>
   <ul>
@@ -1275,7 +1283,7 @@ def build_about(data: dict, counts: dict[str, int], page: dict) -> str:
   </ul>
 
   <h2>Corrections &amp; Updates</h2>
-  <p>Because Cozy Game Restoration is receiving frequent post-launch updates—such as the upcoming holiday Beta branch shift for Cartridge Disassembly—please reach out via our <a href="/{SECTION}/contact/">section contact page</a> if a patch alters tool behavior, pricing, or platform support.</p>
+  <p>Because Cozy Game Restoration is receiving active post-launch updates—such as moving Cartridge Disassembly to a public Steam Beta branch on December 24 while polishing controls—please reach out via our <a href="/{SECTION}/contact/">section contact page</a> if a patch alters tool behavior, pricing, or platform support.</p>
 </section>
 """
     return render_shell(
