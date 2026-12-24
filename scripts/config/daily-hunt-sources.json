@@ -13,6 +13,17 @@
         "treasure-hunt"
       ],
       "trustedSources": []
+    },
+    "wintertide-wishes-santas-trail": {
+      "zhEntityKeywords": ["爬牆聖誕老人", "爬墙圣诞老人", "聖誕尋蹤", "圣诞寻踪", "聖誕老人"],
+      "enEntityKeywords": ["santa's trail", "santas trail", "climbing santa", "santa location"],
+      "competitorUrlKeywords": [
+        "santas-trail",
+        "santa-trail",
+        "wintertide-wishes",
+        "find-santa"
+      ],
+      "trustedSources": []
     }
   }
 }
