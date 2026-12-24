@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><script defer src="https://stats.megabonk.org/script.js" data-website-id="c26db431-b7f2-41af-8453-25f9017d12ff"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FRJ91G3VRR');
+  </script>
+  <title>Heartopia Guide Spreadsheet: Live Master Sheet and CSV</title>
+  <meta name="description" content="Filter 806 Heartopia recipes, fish, birds, insects, crops, and NPCs across 12 live sheets, track progress, or export CSV and TSV for Google Sheets.">
+  <meta name="author" content="Heartopia.Life">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://heartopia.life/tools/spreadsheet/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Heartopia Guide Spreadsheet: Live Master Sheet and CSV">
+  <meta property="og:description" content="Filter 806 Heartopia recipes, fish, birds, insects, crops, and NPCs across 12 live sheets, track progress, or export CSV and TSV for Google Sheets.">
+  <meta property="og:url" content="https://heartopia.life/tools/spreadsheet/">
+  <meta property="og:site_name" content="Heartopia.Life">
+  <meta property="og:image" content="https://heartopia.life/img/recipes/Afternoon-Tea.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Heartopia Guide Spreadsheet: Live Master Sheet and CSV">
+  <meta name="twitter:description" content="Filter 806 Heartopia recipes, fish, birds, insects, crops, and NPCs across 12 live sheets, track progress, or export CSV and TSV for Google Sheets.">
+  <meta name="twitter:image" content="https://heartopia.life/img/recipes/Afternoon-Tea.webp">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/assets/css/guide-spreadsheet.css?v=f82c9463b38b">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Heartopia Guide Spreadsheet",
+      "url": "https://heartopia.life/tools/spreadsheet/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web browser",
+      "description": "Filter 806 Heartopia recipes, fish, birds, insects, crops, and NPCs across 12 live sheets, track progress, or export CSV and TSV for Google Sheets.",
+      "dateModified": "2026-12-24",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Heartopia.Life",
+        "url": "https://heartopia.life/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://heartopia.life/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://heartopia.life/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guide Spreadsheet",
+          "item": "https://heartopia.life/tools/spreadsheet/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is this Heartopia guide spreadsheet different from community Google Sheets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Community Google Sheets often slow down or hit view limits during active events. This page reads the live Heartopia.Life database (806 rows across 12 sheets), lets you sort and filter instantly on desktop or mobile, and exports clean CSV or TSV files anytime."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I import this data into Google Sheets or Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose any tab and click Copy for Google Sheets (TSV) to paste straight into cell A1 with automatic columns, or click Download Sheet (.csv) or Download Master Workbook (.csv) and use File > Import in Google Sheets or Excel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ticking items in the Done column sync with My Progress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every tab uses the exact same browser localStorage keys as the Heartopia.Life database pages and the My Progress dashboard, so checks stay synchronized without creating an account."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Heartopia categories are included in the master sheet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The workbook covers all 12 structured database tables: Recipes (227), Fish (130), Birds (114), Insects (106), Achievements (70), Collectibles (41), Ingredients (34), Items (23), Crops (21), NPCs (19), Wildlife (11), and Flowers (10)."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script>
+  <script data-cfasync="false" async src="https://s.nitropay.com/ads-2368.js"></script>
+</head>
+<body class="spreadsheet-page" data-format="database">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="nav-bar">
+        <a href="/" class="brand-link">
+          <img src="/favicon-96x96.png" alt="Heartopia.Life" width="28" height="28" class="brand-icon">
+          <span class="brand-name">Heartopia<span class="brand-dot">.Life</span></span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="/guides/map/">Map</a></li>
+          <li><a href="/codes/">Codes</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/events/">Events</a></li>
+          <li><a href="/database/">Database</a></li>
+          <li><a href="/tools/" class="active">Tools</a></li>
+        </ul>
+        <button type="button" id="mobile-menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="mobile-menu" hidden>
+        <ul>
+          <li><a href="/guides/map/">Map</a></li>
+          <li><a href="/codes/">Codes</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/events/">Events</a></li>
+          <li><a href="/database/">Database</a></li>
+          <li><a href="/tools/" class="active">Tools</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/tools/">Tools</a>
+      <span aria-hidden="true">/</span>
+      <span>Guide Spreadsheet</span>
+    </nav>
+
+    <section class="hero-panel">
+      <div class="hero-top">
+        <p class="hero-meta">Heartopia.Life · Updated 2026-12-24 · 12 Sheets · 806 Entries</p>
+      </div>
+      <h1 class="hero-title">Heartopia Guide Spreadsheet</h1>
+      <p class="hero-answer">Switch between all 12 live Heartopia data sheets (806 total entries) to sort sell prices, filter spawn rules, tick collection progress synced with My Progress, or export clean CSV and TSV files straight into Google Sheets and Excel.</p>
+      <div class="hero-stats">
+        <span class="stat-pill">12 Live Sheets</span>
+        <span class="stat-pill">806 Database Rows</span>
+        <span class="stat-pill" id="hero-collected-count">0 / 806 tracked</span>
+        <span class="stat-pill">CSV &amp; Google Sheets TSV Export</span>
+      </div>
+    </section>
+
+    <section class="sheet-workbench" aria-label="Interactive Heartopia Master Spreadsheet">
+      <div class="sheet-tabs-wrap">
+        <div id="sheet-tabs" class="sheet-tabs" role="tablist" aria-label="Spreadsheet categories">
+          <button type="button" role="tab" id="sheet-recipes" data-sheet-id="recipes" aria-selected="true" class="sheet-tab is-active"><img src="/img/recipes/Afternoon-Tea.webp" alt="" width="22" height="22" class="sheet-tab-icon"><span>Recipes</span><span class="sheet-tab-count">227</span></button>
+          <button type="button" role="tab" id="sheet-fish" data-sheet-id="fish" aria-selected="false" class="sheet-tab"><img src="/img/fish/Anglerfish.webp" alt="" width="22" height="22" class="sheet-tab-icon"><span>Fish</span><span class="sheet-tab-count">130</span></button>
+          <button type="button" role="tab" id="sheet-birds" data-sheet-id="birds" aria-selected="false" class="sheet-tab"><img src="/img/birds/African-Olive-Pigeon.webp" alt="" width="22" height="22" class="sheet-tab-icon"><span>Birds</span><span class="sheet-tab-count">114</span></button>
+          <button type="button" role="tab" id="sheet-insects" data-sheet-id="insects" aria-selected="false" class="sheet-tab"><img src="/img/insects/Abeja-Azul.webp" alt="" width="22" height="22" class="sheet-tab-icon"><span>Insects</span><span class="sheet-tab-count">106</span></button>
+          <button type="button" role="tab" id="sheet-achievements" data-sheet-id="achievements" aria-selected="false" class="sheet-tab"><img src="/img/achievements/Collector.webp" alt="" width="22" height="22" class="sheet-tab-icon"><span>Achievements</span><span class="sheet-tab-count">70</span></button>
+          <button type="button" role="tab" id="sheet-collectibles" data-sheet-id="collectibles" aria-selected="false" class="sheet-tab"><img src="/img/collectibles/Apple.webp" alt="" width="22" height="22" class="sheet-tab-icon"><span>Collectibles</span><span class="sheet-tab-count">41</span></button>
+          <button type="button" role="tab" id="sheet-ingredients" data-sheet-id="ingredients" aria-selected="false" class="sheet-tab"><img src="/img/ingredients/Butter.webp" alt="" width="22" height="22" class="sheet-tab-icon"><span>Ingredients</span><span class="sheet-tab-count">34</span></button>
+          <button type="button" role="tab" id="sheet-items" data-sheet-id="items" aria-selected="false" class="sheet-tab"><img src="/img/items/Amazing-Seasoning.webp" alt="" width="22" height="22" class="sheet-tab-icon"><span>Items</span><span class="sheet-tab-count">23</span></button>
+          <button type="button" role="tab" id="sheet-crops" data-sheet-id="crops" aria-selected="false" class="sheet-tab"><img src="/img/crops/Grape.webp" alt="" width="22" height="22" class="sheet-tab-icon"><span>Crops</span><span class="sheet-tab-count">21</span></button>
+          <button type="button" role="tab" id="sheet-npcs" data-sheet-id="npcs" aria-selected="false" class="sheet-tab"><img src="/img/npcs/Bailey-J.webp" alt="" width="22" height="22" class="sheet-tab-icon"><span>NPCs</span><span class="sheet-tab-count">19</span></button>
+          <button type="button" role="tab" id="sheet-wildlife" data-sheet-id="wildlife" aria-selected="false" class="sheet-tab"><img src="/img/wildlife/Capybara.webp" alt="" width="22" height="22" class="sheet-tab-icon"><span>Wildlife</span><span class="sheet-tab-count">11</span></button>
+          <button type="button" role="tab" id="sheet-flowers" data-sheet-id="flowers" aria-selected="false" class="sheet-tab"><img src="/img/flowers/Pink-Flower-2-Star.webp" alt="" width="22" height="22" class="sheet-tab-icon"><span>Flowers</span><span class="sheet-tab-count">10</span></button>
+        </div>
+      </div>
+
+      <div class="sheet-controls">
+        <div class="filter-row">
+          <div class="filter-field">
+            <label for="sheet-search" class="filter-label">Search current sheet</label>
+            <input id="sheet-search" type="search" class="filter-input" autocomplete="off" placeholder="Search name, ingredient, location, weather, or price...">
+          </div>
+          <div class="filter-field">
+            <label for="sheet-filter" id="sheet-filter-label" class="filter-label">Category</label>
+            <select id="sheet-filter" class="filter-select">
+              <option value="all">All category (15)</option><option value="Autumn Moon Treasury">Autumn Moon Treasury</option><option value="Base Game">Base Game</option><option value="Burger Bliss">Burger Bliss</option><option value="Call of Whales">Call of Whales</option><option value="Dave the Diver">Dave the Diver</option><option value="Dreamlight Cinematics">Dreamlight Cinematics</option><option value="Echo of Ancients">Echo of Ancients</option><option value="Maltese">Maltese</option><option value="Midsummer Rhyme">Midsummer Rhyme</option><option value="Modular Streets">Modular Streets</option><option value="Night of Divination">Night of Divination</option><option value="Qixi Fair">Qixi Fair</option><option value="Rainbow Verse">Rainbow Verse</option><option value="SANRIO CHARACTERS">SANRIO CHARACTERS</option><option value="Winter Frost Season">Winter Frost Season</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="sheet-progress" class="filter-label">Collection status</label>
+            <select id="sheet-progress" class="filter-select">
+              <option value="all">All rows</option>
+              <option value="missing">Not collected yet</option>
+              <option value="collected">Collected only</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="sheet-sort" class="filter-label">Sort column</label>
+            <select id="sheet-sort" class="filter-select">
+              <option value="name:asc">Recipe (A-Z / Low-High)</option><option value="name:desc">Recipe (Z-A / High-Low)</option><option value="category:asc">Category (A-Z / Low-High)</option><option value="category:desc">Category (Z-A / High-Low)</option><option value="level:asc">Lv (A-Z / Low-High)</option><option value="level:desc">Lv (Z-A / High-Low)</option><option value="ingredients:asc">Ingredients (A-Z / Low-High)</option><option value="ingredients:desc">Ingredients (Z-A / High-Low)</option><option value="t1:asc">Tier 1 (G) (A-Z / Low-High)</option><option value="t1:desc">Tier 1 (G) (Z-A / High-Low)</option><option value="t2:asc">Tier 2 (G) (A-Z / Low-High)</option><option value="t2:desc">Tier 2 (G) (Z-A / High-Low)</option><option value="t3:asc">Tier 3 (G) (A-Z / Low-High)</option><option value="t3:desc">Tier 3 (G) (Z-A / High-Low)</option><option value="t4:asc">Tier 4 (G) (A-Z / Low-High)</option><option value="t4:desc" selected>Tier 4 (G) (Z-A / High-Low)</option><option value="energy:asc">Energy (A-Z / Low-High)</option><option value="energy:desc">Energy (Z-A / High-Low)</option><option value="availability:asc">Availability (A-Z / Low-High)</option><option value="availability:desc">Availability (Z-A / High-Low)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <div class="export-group">
+            <button type="button" id="export-current-csv" class="btn btn-primary">Download Sheet (.csv)</button>
+            <button type="button" id="copy-sheets-tsv" class="btn btn-secondary">Copy for Google Sheets (TSV)</button>
+            <button type="button" id="export-master-csv" class="btn btn-secondary">Download All 806 Rows (.csv)</button>
+            <button type="button" id="sheet-reset" class="btn btn-ghost">Reset</button>
+          </div>
+        </div>
+
+        <div class="sheet-status-bar">
+          <p id="sheet-status" class="sheet-status-text" aria-live="polite">Showing 25 of 227 matching Recipes (0/227 collected)</p>
+          <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+        </div>
+
+        <div id="manual-copy-box" class="manual-copy-box" hidden>
+          <label for="manual-copy-text" class="filter-label">Press Ctrl+C (Cmd+C on Mac) to copy TSV for Google Sheets:</label>
+          <textarea id="manual-copy-text" readonly></textarea>
+        </div>
+      </div>
+
+      <div class="sheet-table-wrap">
+        <table class="sheet-table" id="spreadsheet-table">
+          <thead id="sheet-thead">
+            <tr><th class="col-check">Done</th><th>Recipe</th><th>Category</th><th class="col-num">Lv</th><th>Ingredients</th><th class="col-num">Tier 1 (G)</th><th class="col-num">Tier 2 (G)</th><th class="col-num">Tier 3 (G)</th><th class="col-num">Tier 4 (G)</th><th>Energy</th><th>Availability</th></tr>
+          </thead>
+          <tbody id="sheet-tbody">
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Large Chocolate Mooncake as collected"></td><td><div class="cell-entity"><img src="/img/recipes/large-chocolate-mooncake.webp" alt="" width="34" height="34" class="cell-icon"><span>Large Chocolate Mooncake</span></div></td><td>Autumn Moon Treasury</td><td class="col-num">1</td><td>Milk x1</td><td class="col-num">3,300</td><td class="col-num">4,950</td><td class="col-num">6,600</td><td class="col-num">13,200</td><td>-</td><td>Finished Event</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Steamed Golden King Crab as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Steamed-Golden-King-Crab.webp" alt="" width="34" height="34" class="cell-icon"><span>Steamed Golden King Crab</span></div></td><td>Base Game</td><td class="col-num">10</td><td>Butter x1, Golden King Crab x1</td><td class="col-num">2,980</td><td class="col-num">4,470</td><td class="col-num">5,960</td><td class="col-num">11,920</td><td>100 / 120 / 140 / 160</td><td>Permanent</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Exquisite Afternoon Tea as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Exquisite-Afternoon-Tea.webp" alt="" width="34" height="34" class="cell-icon"><span>Exquisite Afternoon Tea</span></div></td><td>Base Game</td><td class="col-num">12</td><td>Not listed</td><td class="col-num">2,970</td><td class="col-num">4,455</td><td class="col-num">5,940</td><td class="col-num">11,880</td><td>-</td><td>Permanent</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Large Egg Yolk Mooncake as collected"></td><td><div class="cell-entity"><img src="/img/recipes/large-egg-yolk-mooncake.webp" alt="" width="34" height="34" class="cell-icon"><span>Large Egg Yolk Mooncake</span></div></td><td>Autumn Moon Treasury</td><td class="col-num">1</td><td>Milk x1</td><td class="col-num">2,610</td><td class="col-num">3,915</td><td class="col-num">5,220</td><td class="col-num">10,440</td><td>-</td><td>Finished Event</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Supreme Movie Meal as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Supreme-Movie-Meal.webp" alt="" width="34" height="34" class="cell-icon"><span>Supreme Movie Meal</span></div></td><td>Dreamlight Cinematics</td><td class="col-num">1</td><td>Not listed</td><td class="col-num">2,370</td><td class="col-num">3,555</td><td class="col-num">4,740</td><td class="col-num">9,480</td><td>60 / 72 / 84 / 96</td><td>Finished Event</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Picnic Set as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Picnic-Set.webp" alt="" width="34" height="34" class="cell-icon"><span>Picnic Set</span></div></td><td>Base Game</td><td class="col-num">7</td><td>Not listed</td><td class="col-num">2,260</td><td class="col-num">3,390</td><td class="col-num">4,520</td><td class="col-num">9,040</td><td>100 / 120 / 140 / 160</td><td>Permanent</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Grape Jam as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Grape-Jam.webp" alt="" width="34" height="34" class="cell-icon"><span>Grape Jam</span></div></td><td>Base Game</td><td class="col-num">1</td><td>Grape x1</td><td class="col-num">2,020</td><td class="col-num">3,030</td><td class="col-num">4,040</td><td class="col-num">8,080</td><td>40 / 48 / 56 / 64</td><td>Permanent</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Steamed King Crab as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Steamed-King-Crab.webp" alt="" width="34" height="34" class="cell-icon"><span>Steamed King Crab</span></div></td><td>Base Game</td><td class="col-num">10</td><td>King Crab x1, Butter x1</td><td class="col-num">1,990</td><td class="col-num">2,985</td><td class="col-num">3,980</td><td class="col-num">7,960</td><td>90 / 108 / 126 / 144</td><td>Permanent</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Colorful Movie Combo as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Colorful-Movie-Combo.webp" alt="" width="34" height="34" class="cell-icon"><span>Colorful Movie Combo</span></div></td><td>Dreamlight Cinematics</td><td class="col-num">1</td><td>Not listed</td><td class="col-num">1,960</td><td class="col-num">2,940</td><td class="col-num">3,920</td><td class="col-num">7,840</td><td>60 / 72 / 84 / 96</td><td>Finished Event</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Rose Tea as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Rose-Tea.webp" alt="" width="34" height="34" class="cell-icon"><span>Rose Tea</span></div></td><td>Base Game</td><td class="col-num">12</td><td>Tea Leaf x1</td><td class="col-num">1,930</td><td class="col-num">2,895</td><td class="col-num">3,860</td><td class="col-num">7,720</td><td>-</td><td>Permanent</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Grilled Squid w/ Strawberry Jam as collected"></td><td><div class="cell-entity"><img src="/img/recipes/grilled-squid-w-strawberry-jam.webp" alt="" width="34" height="34" class="cell-icon"><span>Grilled Squid w/ Strawberry Jam</span></div></td><td>Call of Whales</td><td class="col-num">1</td><td>Wakame x1, Japanese Flying Squid x1, Sea Grape x1</td><td class="col-num">1,860</td><td class="col-num">2,790</td><td class="col-num">3,720</td><td class="col-num">7,440</td><td>-</td><td>Finished Event</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Candlelight Dinner as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Candlelight-Dinner.webp" alt="" width="34" height="34" class="cell-icon"><span>Candlelight Dinner</span></div></td><td>Base Game</td><td class="col-num">9</td><td>Not listed</td><td class="col-num">1,760</td><td class="col-num">2,640</td><td class="col-num">3,520</td><td class="col-num">7,040</td><td>75 / 90 / 105 / 120</td><td>Permanent</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Ocean Feast as collected"></td><td><div class="cell-entity"><img src="/img/recipes/ocean-feast.webp" alt="" width="34" height="34" class="cell-icon"><span>Ocean Feast</span></div></td><td>Call of Whales</td><td class="col-num">1</td><td>Not listed</td><td class="col-num">1,700</td><td class="col-num">2,550</td><td class="col-num">3,400</td><td class="col-num">6,800</td><td>-</td><td>Finished Event</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Colorful Egg Feast as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Colorful-Egg-Feast.webp" alt="" width="34" height="34" class="cell-icon"><span>Colorful Egg Feast</span></div></td><td>Base Game</td><td class="col-num">1</td><td>Not listed</td><td class="col-num">1,650</td><td class="col-num">2,475</td><td class="col-num">3,300</td><td class="col-num">6,600</td><td>55 / 66 / 77 / 88</td><td>Permanent</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Aurora Banquet as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Aurora-Banquet.webp" alt="" width="34" height="34" class="cell-icon"><span>Aurora Banquet</span></div></td><td>Winter Frost Season</td><td class="col-num">1</td><td>Not listed</td><td class="col-num">1,630</td><td class="col-num">2,445</td><td class="col-num">3,260</td><td class="col-num">6,520</td><td>40 / 48 / 56 / 64</td><td>Finished Event</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Strawberry Jam as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Strawberry-Jam.webp" alt="" width="34" height="34" class="cell-icon"><span>Strawberry Jam</span></div></td><td>Base Game</td><td class="col-num">1</td><td>Strawberry x1</td><td class="col-num">1,580</td><td class="col-num">2,370</td><td class="col-num">3,160</td><td class="col-num">6,320</td><td>40 / 48 / 56 / 64</td><td>Permanent</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Crayfish Avocado Cup as collected"></td><td><div class="cell-entity"><img src="/img/recipes/crayfish-avocado-cup.webp" alt="" width="34" height="34" class="cell-icon"><span>Crayfish Avocado Cup</span></div></td><td>Base Game</td><td class="col-num">13</td><td>Avocado x1</td><td class="col-num">1,560</td><td class="col-num">2,340</td><td class="col-num">3,120</td><td class="col-num">6,240</td><td>96</td><td>Permanent</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Cheese Crayfish Stuffed Crab Claws as collected"></td><td><div class="cell-entity"><img src="/img/recipes/cheese-crayfish-stuffed-crab-claws.webp" alt="" width="34" height="34" class="cell-icon"><span>Cheese Crayfish Stuffed Crab Claws</span></div></td><td>Base Game</td><td class="col-num">13</td><td>Not listed</td><td class="col-num">1,440</td><td class="col-num">2,160</td><td class="col-num">2,880</td><td class="col-num">5,760</td><td>80</td><td>Permanent</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Chocolate Sauce as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Chocolate-Sauce.webp" alt="" width="34" height="34" class="cell-icon"><span>Chocolate Sauce</span></div></td><td>Base Game</td><td class="col-num">1</td><td>Cacao Bean x1</td><td class="col-num">1,400</td><td class="col-num">2,100</td><td class="col-num">2,800</td><td class="col-num">5,600</td><td>80 / 96 / 112 / 128</td><td>Permanent</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Meat Burger as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Meat-Burger.webp" alt="" width="34" height="34" class="cell-icon"><span>Meat Burger</span></div></td><td>Base Game</td><td class="col-num">8</td><td>Wheat x1, Lettuce x1, Meat x1</td><td class="col-num">1,350</td><td class="col-num">2,025</td><td class="col-num">2,700</td><td class="col-num">5,400</td><td>75 / 90 / 105 / 120</td><td>Permanent</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Corn Soup as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Corn-Soup.webp" alt="" width="34" height="34" class="cell-icon"><span>Corn Soup</span></div></td><td>Base Game</td><td class="col-num">5</td><td>Butter x1, Corn x1, Milk x1</td><td class="col-num">1,340</td><td class="col-num">2,010</td><td class="col-num">2,680</td><td class="col-num">5,360</td><td>80 / 96 / 112 / 128</td><td>Permanent</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Blue European Crayfish Sashimi as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Blue-European-Crayfish-Sashimi.webp" alt="" width="34" height="34" class="cell-icon"><span>Blue European Crayfish Sashimi</span></div></td><td>Base Game</td><td class="col-num">8</td><td>Blue European Crayfish x1, Lettuce x1</td><td class="col-num">1,310</td><td class="col-num">1,965</td><td class="col-num">2,620</td><td class="col-num">5,240</td><td>-</td><td>Permanent</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Grape Milkshake as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Grape-Milkshake.webp" alt="" width="34" height="34" class="cell-icon"><span>Grape Milkshake</span></div></td><td>Base Game</td><td class="col-num">11</td><td>Milk x1, Grape x1</td><td class="col-num">1,300</td><td class="col-num">1,950</td><td class="col-num">2,600</td><td class="col-num">5,200</td><td>-</td><td>Permanent</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Primitive Feast Combo as collected"></td><td><div class="cell-entity"><img src="/img/recipes/primitive-feast-combo.webp" alt="" width="34" height="34" class="cell-icon"><span>Primitive Feast Combo</span></div></td><td>Echo of Ancients</td><td class="col-num">1</td><td>Not listed</td><td class="col-num">1,300</td><td class="col-num">1,950</td><td class="col-num">2,600</td><td class="col-num">5,200</td><td>35 / 42 / 49 / 56</td><td>Finished Event</td></tr>
+            <tr><td class="col-check"><input type="checkbox" class="row-check" aria-label="Mark Baked Eggplant w/ Meat as collected"></td><td><div class="cell-entity"><img src="/img/recipes/Baked-Eggplant-w-Meat.webp" alt="" width="34" height="34" class="cell-icon"><span>Baked Eggplant w/ Meat</span></div></td><td>Base Game</td><td class="col-num">9</td><td>Meat x1, Eggplant x1, Cooking Oil x1</td><td class="col-num">1,230</td><td class="col-num">1,845</td><td class="col-num">2,460</td><td class="col-num">4,920</td><td>75 / 90 / 105 / 120</td><td>Permanent</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sheet-footer-bar">
+        <button type="button" id="sheet-show-all" class="btn btn-ghost">Show all 227 rows</button>
+        <a id="sheet-source-link" href="/database/recipes/" class="sheet-source-link">Open full Recipes page</a>
+      </div>
+    </section>
+
+    <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section class="content-section" id="google-sheets-import">
+      <h2 class="section-title">How to Use or Export to Google Sheets and Excel</h2>
+      <p class="section-lead">Use the live workbench above directly in your browser, or take a personal copy into Google Sheets, Microsoft Excel, or LibreOffice Calc in seconds.</p>
+      <ol class="steps-grid">
+        <li class="step-card">
+          <strong>1. Pick a tab and filter first</strong>
+          <p>Select any of the 12 tabs (such as Recipes, Fish, or Crops), narrow by category or uncollected status, and sort by Tier 4 sell value or hobby level.</p>
+        </li>
+        <li class="step-card">
+          <strong>2. Paste straight into Google Sheets</strong>
+          <p>Click Copy for Google Sheets (TSV), open a blank Google Sheet, select cell A1, and press Ctrl+V (Cmd+V on Mac). Every column aligns automatically without reformatting.</p>
+        </li>
+        <li class="step-card">
+          <strong>3. Or download a full CSV workbook</strong>
+          <p>Use Download Sheet (.csv) for the active tab, or Download All 806 Rows (.csv) for one unified table including your current Collected column.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="content-section" id="workbook-directory">
+      <h2 class="section-title">Workbook Directory (12 Sheets · 806 Entries)</h2>
+      <p class="section-lead">Every count below is generated directly from the live Heartopia.Life JSON datasets on 2026-12-24.</p>
+      <div class="overview-table-wrap">
+        <table class="overview-table">
+          <thead>
+            <tr>
+              <th>Sheet Tab</th>
+              <th class="num-col">Rows</th>
+              <th>Key Columns</th>
+              <th>Dedicated Page</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="#sheet-recipes" class="sheet-source-link">Recipes</a></td><td class="num-col">227</td><td>Recipe, Category, Lv, Ingredients, Tier 1 (G)</td><td><a href="/database/recipes/" class="sheet-source-link">Open database</a></td></tr>
+            <tr><td><a href="#sheet-fish" class="sheet-source-link">Fish</a></td><td class="num-col">130</td><td>Fish, Location, Lv, Shadow, Category</td><td><a href="/database/fish/" class="sheet-source-link">Open database</a></td></tr>
+            <tr><td><a href="#sheet-birds" class="sheet-source-link">Birds</a></td><td class="num-col">114</td><td>Bird, Location, Lv, Weather, Time</td><td><a href="/database/birds/" class="sheet-source-link">Open database</a></td></tr>
+            <tr><td><a href="#sheet-insects" class="sheet-source-link">Insects</a></td><td class="num-col">106</td><td>Insect, Location, Lv, Weather, Time</td><td><a href="/database/insects/" class="sheet-source-link">Open database</a></td></tr>
+            <tr><td><a href="#sheet-achievements" class="sheet-source-link">Achievements</a></td><td class="num-col">70</td><td>Achievement, Group, Objective, Reward</td><td><a href="/guides/achievements/" class="sheet-source-link">Open database</a></td></tr>
+            <tr><td><a href="#sheet-collectibles" class="sheet-source-link">Collectibles</a></td><td class="num-col">41</td><td>Collectible, Location, Category, Sell (G), Energy</td><td><a href="/database/collectibles/" class="sheet-source-link">Open database</a></td></tr>
+            <tr><td><a href="#sheet-ingredients" class="sheet-source-link">Ingredients</a></td><td class="num-col">34</td><td>Ingredient, Category, Buy Price (G), Recipe Uses, Availability</td><td><a href="/database/ingredients/" class="sheet-source-link">Open database</a></td></tr>
+            <tr><td><a href="#sheet-items" class="sheet-source-link">Items</a></td><td class="num-col">23</td><td>Item, Category, Sold By, Price (G)</td><td><a href="/database/items/" class="sheet-source-link">Open database</a></td></tr>
+            <tr><td><a href="#sheet-crops" class="sheet-source-link">Crops</a></td><td class="num-col">21</td><td>Crop, Type, Seed Price (G), Growth Time, Minutes</td><td><a href="/database/crops/" class="sheet-source-link">Open database</a></td></tr>
+            <tr><td><a href="#sheet-npcs" class="sheet-source-link">NPCs</a></td><td class="num-col">19</td><td>NPC, Location, Role, Gifts</td><td><a href="/npcs/" class="sheet-source-link">Open database</a></td></tr>
+            <tr><td><a href="#sheet-wildlife" class="sheet-source-link">Wildlife</a></td><td class="num-col">11</td><td>Wildlife, Location, Weather, Favorite Foods</td><td><a href="/database/wildlife/" class="sheet-source-link">Open database</a></td></tr>
+            <tr><td><a href="#sheet-flowers" class="sheet-source-link">Flowers</a></td><td class="num-col">10</td><td>Flower Form, Color, Stars, Role, Parent Pairs</td><td><a href="/database/flowers/" class="sheet-source-link">Open database</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section" id="faq">
+      <h2 class="section-title">Spreadsheet FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How is this Heartopia guide spreadsheet different from community Google Sheets?</summary>
+          <p>Community Google Sheets often slow down or hit view limits during active events. This page reads the live Heartopia.Life database (806 rows across 12 sheets), lets you sort and filter instantly on desktop or mobile, and exports clean CSV or TSV files anytime.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I import this data into Google Sheets or Excel?</summary>
+          <p>Choose any tab and click Copy for Google Sheets (TSV) to paste straight into cell A1 with automatic columns, or click Download Sheet (.csv) or Download Master Workbook (.csv) and use File &gt; Import in Google Sheets or Excel.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does ticking items in the Done column sync with My Progress?</summary>
+          <p>Yes. Every tab uses the exact same browser localStorage keys as the Heartopia.Life database pages and the My Progress dashboard, so checks stay synchronized without creating an account.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which Heartopia categories are included in the master sheet?</summary>
+          <p>The workbook covers all 12 structured database tables: Recipes (227), Fish (130), Birds (114), Insects (106), Achievements (70), Collectibles (41), Ingredients (34), Items (23), Crops (21), NPCs (19), Wildlife (11), and Flowers (10).</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section" id="related-tools">
+      <h2 class="section-title">Related Heartopia Tools &amp; Databases</h2>
+      <div class="related-grid">
+        <a href="/tools/recipe-calculator/" class="related-card"><img src="/img/recipes/Afternoon-Tea.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Recipe Profit Calculator</h3><p>Enter ingredient costs and compare 4-tier recipe profits.</p></div></a>
+        <a href="/tools/my-progress/" class="related-card"><img src="/img/achievements/Collector.webp" alt="" width="44" height="44" loading="lazy"><div><h3>My Progress Dashboard</h3><p>View overall completion bars and JSON backup across 13 categories.</p></div></a>
+        <a href="/database/recipes/" class="related-card"><img src="/img/recipes/Steamed-Golden-King-Crab.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Recipe Database</h3><p>Browse all 227 cooking recipes with detail cards.</p></div></a>
+        <a href="/database/fish-prices/" class="related-card"><img src="/img/fish/Bluefin-Tuna.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Fish Price List</h3><p>Check top-selling catches across all 130 fish.</p></div></a>
+        <a href="/tools/crop-planner/" class="related-card"><img src="/img/crops/Grape.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Crop Planner</h3><p>Compare seed prices and growth times for all 21 crops.</p></div></a>
+        <a href="/guides/map/" class="related-card"><img src="/img/home/map-locations.webp" alt="" width="44" height="44" loading="lazy"><div><h3>Map &amp; Location Finder</h3><p>Pin resources, animal troughs, fishing spots, and NPCs.</p></div></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <a href="/" class="footer-brand">
+          <img src="/favicon-96x96.png" alt="" width="28" height="28" class="brand-icon">
+          <span>Heartopia<span class="brand-dot">.Life</span></span>
+        </a>
+        <p class="footer-note">Unofficial fan guide and interactive database. Not affiliated with XD Entertainment.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Core Databases</h2>
+        <a href="/database/recipes/">Recipes (227)</a>
+        <a href="/database/fish/">Fish (130)</a>
+        <a href="/database/birds/">Birds (114)</a>
+        <a href="/database/insects/">Insects (106)</a>
+      </div>
+      <div class="footer-col">
+        <h2>Player Tools</h2>
+        <a href="/tools/my-progress/">My Progress</a>
+        <a href="/tools/recipe-calculator/">Recipe Calculator</a>
+        <a href="/tools/crop-planner/">Crop Planner</a>
+        <a href="/guides/map/">Map Finder</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Heartopia.Life</p>
+      <p><a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/guide-spreadsheet-data.js?v=b7c78114248b"></script>
+  <script src="/assets/js/guide-spreadsheet.js?v=de92c9003f2b"></script>
+  <script>
+    if (window['nitroAds']) {
+      window['nitroAds'].createAd('heartopia_anchor', {
+        "format": "anchor-v2",
+        "anchor": "bottom",
+        "anchorBgColor": "rgb(0 0 0 / 80%)",
+        "anchorClose": true,
+        "anchorPersistClose": false,
+        "anchorStickyOffset": 0,
+        "mediaQuery": "(max-width: 1024px)",
+        "report": { "enabled": true, "icon": true, "wording": "Report Ad", "position": "top-right" }
+      });
+      window['nitroAds'].createAd('heartopia_floating_video', {
+        "format": "floating",
+        "floating": { "position": "left" },
+        "mediaQuery": "(min-width: 1025px)",
+        "report": { "enabled": true, "icon": true, "wording": "Report Ad", "position": "top-left" }
+      });
+      window['nitroAds'].createAd('heartopia_side_rail', {
+        "format": "rail",
+        "rail": "right",
+        "railStickyTop": 70,
+        "mediaQuery": "(min-width: 1025px)"
+      });
+      window['nitroAds'].createAd('heartopia_in_content', {
+        "format": "display",
+        "sizes": [[970, 90], [970, 250], [728, 90], [300, 250], [320, 100], [320, 50]],
+        "collapseEmpty": true,
+        "renderVisibleOnly": true,
+        "visibleMargin": 800,
+        "report": { "enabled": true, "icon": true, "wording": "Report Ad", "position": "bottom-right" }
+      });
+    }
+  </script>
+</body>
+</html>
