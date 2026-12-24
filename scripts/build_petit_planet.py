@@ -109,6 +109,27 @@ STAR_ANCHOR_PRICES = [int(x) for x in STAR_ANCHOR_CONF["daily_prices"]]
 STAR_ANCHOR_DAILY_CAP = len(STAR_ANCHOR_PRICES)
 STAR_ANCHOR_DAILY_TOTAL = sum(STAR_ANCHOR_PRICES)
 STAR_ANCHOR_BAG_CAP = int(STAR_ANCHOR_CONF["backpack_cap"])
+MAP_SPECS = DATA.get("map_specs", {})
+MAP_WIDTH = int(MAP_SPECS.get("width", 169))
+MAP_HEIGHT = int(MAP_SPECS.get("height", 140))
+CHUNK_SIZE = int(MAP_SPECS.get("chunk_size", 16))
+CHUNK_COLS = int(MAP_SPECS.get("chunk_cols", 13))
+CHUNK_ROWS = int(MAP_SPECS.get("chunk_rows", 12))
+CHUNK_LOAD_LIMIT = int(MAP_SPECS.get("chunk_load_limit", 10000))
+MAX_CLIFF_LAYERS = int(MAP_SPECS.get("max_cliff_layers", 9))
+MAX_TOTAL_LAYER = int(MAP_SPECS.get("max_total_layer", 10))
+HEXIA_GRASS = int(MAP_SPECS.get("hexia_grass", 16340))
+HEXIA_BEACH = int(MAP_SPECS.get("hexia_beach", 4849))
+TAFFEH_GRASS = int(MAP_SPECS.get("taffeh_grass", 16375))
+TAFFEH_BEACH = int(MAP_SPECS.get("taffeh_beach", 4843))
+FARM_PLOTS_CFG = MAP_SPECS.get("farm_plots", {"base": 35, "step": 5, "step_levels": [3, 6, 8, 11, 16, 18, 21, 22, 26, 27, 29], "max_level": 40})
+FARM_PLOTS_BASE = int(FARM_PLOTS_CFG["base"])
+FARM_PLOTS_STEP = int(FARM_PLOTS_CFG["step"])
+FARM_PLOTS_STEPS = [int(lv) for lv in FARM_PLOTS_CFG["step_levels"]]
+FARM_PLOTS_MAX = FARM_PLOTS_BASE + FARM_PLOTS_STEP * len(FARM_PLOTS_STEPS)
+MAP_LOAD_WEIGHTS = MAP_SPECS.get("load_weights", {"crop": 200, "tree": 385, "fence": 80, "decor": 30})
+MAP_FOOTPRINTS = MAP_SPECS.get("footprints", [])
+MAP_PRESETS = MAP_SPECS.get("presets", [])
 
 
 def refresh_code_metrics(as_of: datetime) -> None:
@@ -144,6 +165,9 @@ def fmt(text: str) -> str:
         starlight_hat_price=STARLIGHT_HAT_PRICE,
         starry_picks_count=STARRY_PICKS_COUNT,
         starry_picks_total=STARRY_PICKS_TOTAL,
+        map_width=MAP_WIDTH,
+        map_height=MAP_HEIGHT,
+        chunk_load_limit=CHUNK_LOAD_LIMIT,
     )
 
 
@@ -173,6 +197,7 @@ COPY_JS = f"/assets/petit-planet/codes-copy.js?v={asset_ver('assets/petit-planet
 FILTER_JS = f"/assets/petit-planet/neighbors-filter.js?v={asset_ver('assets/petit-planet/neighbors-filter.js')}"
 RECIPES_JS = f"/assets/petit-planet/recipes-filter.js?v={asset_ver('assets/petit-planet/recipes-filter.js')}"
 COUNTDOWN_JS = f"/assets/petit-planet/updates-countdown.js?v={asset_ver('assets/petit-planet/updates-countdown.js')}"
+MAP_PLANNER_JS = f"/assets/petit-planet/map-planner.js?v={asset_ver('assets/petit-planet/map-planner.js')}"
 
 PAGE_MAP = {p["slug"]: p for p in DATA["pages"]}
 
@@ -215,7 +240,7 @@ def render_header(current_slug: str) -> str:
 
 
 def render_footer() -> str:
-    col1_slugs = ["", "codes", "updates", "neighbors", "tika", "starsea-voyage", "recipes", "materials", "incline", "snowberry-islet", "galactic-bazaar"]
+    col1_slugs = ["", "codes", "updates", "neighbors", "tika", "starsea-voyage", "recipes", "materials", "map", "incline", "snowberry-islet", "galactic-bazaar"]
     col2_slugs = ["beginner-guide", "loomix-mart", "dough-farming", "flower-breeding", "monetization", "multiplayer", "platforms", "mac", "hexia-vs-taffeh", "voice-actors", "vs-heartopia", "ja"]
 
     def ul_links(slugs: list[str]) -> str:
@@ -459,6 +484,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
             <li><a href="/petit-planet/hexia-vs-taffeh/">Hexia vs Taffeh Starter Galaxy</a></li>
             <li><a href="/petit-planet/beginner-guide/">Beginner Guide, Map &amp; 06:00 Reset</a></li>
             <li><a href="/petit-planet/starsea-voyage/">Starsea Voyage: Unlock, Encounter Islets &amp; Companions</a></li>
+            <li><a href="/petit-planet/map/">Planet Map Size, Area Load Planner &amp; Layout Ideas</a></li>
             <li><a href="/petit-planet/incline/">Incline &amp; Ramp Unlock (Luca Arbor Lv. 13)</a></li>
             <li><a href="/petit-planet/snowberry-islet/">Snowberry Islet &amp; Blueberry Puzzle</a></li>
             <li><a href="/petit-planet/updates/">Updates, Live Countdown &amp; Patch Notes</a></li>
@@ -500,6 +526,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section class="hub-section">
       <h2>Latest Version 1.0 Updates</h2>
       <ul class="updates-list">
+        <li><span class="updates-date">2026-12-25</span><span>Published our <a href="/petit-planet/map/">Petit Planet Map Size, Planner &amp; Layout Ideas guide</a> featuring an interactive <strong>{CHUNK_LOAD_LIMIT:,} Area Load &amp; Farm Grid Planner</strong> (Luca Arbor Lv. 1–40 farm cap {FARM_PLOTS_BASE}–{FARM_PLOTS_MAX} plots), community-measured {MAP_WIDTH}×{MAP_HEIGHT} planet dimensions, all {len(MAP_FOOTPRINTS)} landmark/building footprints, Lv. 23 cliff/waterfall rules, and 4 layout blueprints; updated <a href="/petit-planet/beginner-guide/#planet-maker">Beginner Guide</a> cliff cap notes to Layer {MAX_TOTAL_LAYER} ({MAX_CLIFF_LAYERS} layers above ground) and linked ramp footprints from <a href="/petit-planet/incline/#placement">Incline</a>.</span></li>
         <li><span class="updates-date">2026-12-23</span><span>Published our <a href="/petit-planet/loomix-mart/">Loomix Mart &amp; Starlight Parade Hat guide</a> with the full {STARRY_PICKS_COUNT}-item <strong>Starry Surprise Picks</strong> Footprints price table (<strong>Starlight Parade Hat {STARLIGHT_HAT_PRICE:,}</strong>, {STARLIGHT_OUTFIT_COUNT}-piece outfit {STARLIGHT_OUTFIT_TOTAL:,}, full buyout {STARRY_PICKS_TOTAL:,} until Dec 28), <strong>Star Anchor</strong> daily limits ({STAR_ANCHOR_PRICES[0]}/{STAR_ANCHOR_PRICES[1]}/{STAR_ANCHOR_PRICES[2]} = {STAR_ANCHOR_DAILY_TOTAL}), and Footprints farming tips; corrected fixed holiday stock notes on <a href="/petit-planet/updates/#starry-surprise">Updates</a> and added Sold Out neighbor outfit warnings on <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbors</a>.</span></li>
         <li><span class="updates-date">2026-12-22</span><span>Added a live 4-server <a href="/petit-planet/updates/#countdown">Update &amp; Reset Countdown tracker</a> (America, Europe, Asia, TW/HK/MO) covering all 8 official deadlines, clarified <strong>Version 1.1 &amp; update cycle status</strong>, and logged the <strong>Dec 21 Neighbor hangout hotfix</strong>; expanded our searchable <a href="/petit-planet/recipes/">Cooking Recipes database to 52 verified dishes</a>—adding <a href="/petit-planet/recipes/#pitaya-berry-bowl">Pitaya Berry Bowl</a> (Chef Lv. 7 Pot), <a href="/petit-planet/recipes/#berry-bloom-milk">Berry Bloom Milk</a> (Chef Lv. 6 Blender), <a href="/petit-planet/recipes/#spicy-smashatouille-rice">Spicy Smashatouille Rice</a> (Chef Lv. 6 Pot), <a href="/petit-planet/recipes/#seafood-clay-pot-rice">Seafood Clay Pot Rice</a> (Chef Lv. 4 Oven), and 6 additional high-demand dishes.</span></li>
         <li><span class="updates-date">2026-12-21</span><span>Published the dedicated <a href="/petit-planet/tika/">Tika Neighbor guide</a> (Taffeh Zone T31 Fruit-Laden Islet unlock, <em>Search for the Missing Shears!</em> beach location, furniture quest, Bond Lv. 4 weeding skill, and JP VA) and <a href="/petit-planet/mac/">Petit Planet on Mac guide</a> (native macOS/App Store status, Apple Silicon vs Intel comparison, PlayCover crash notes, and Fair Play account rules); added <strong>Fruit Fiesta Donut</strong> to our <a href="/petit-planet/recipes/">Cooking Recipes database (42 dishes)</a> and updated <a href="/petit-planet/platforms/#mac">Platforms</a> with macOS status.</span></li>
@@ -969,7 +996,7 @@ def build_hexia_taffeh() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="recommendation">
       <h2>Which Starter Galaxy Should You Choose?</h2>
-      <p class="pp-prose">There is no statistical or Dough-earning advantage between Hexia and Taffeh. Pick <strong>Hexia</strong> if you want a classic bright-green cozy village with roses, lilies, and beetle-hunting buddy Isaki right away. Pick <strong>Taffeh</strong> if you love warm autumn/golden-hour palettes, mango orchards, sunflowers, and early adventure buddy Msafiri. Once you land, follow our <a href="/petit-planet/beginner-guide/">Beginner Guide</a> to unlock the Planet Maker App and redeem your <a href="/petit-planet/codes/">launch codes</a>.</p>
+      <p class="pp-prose">There is no statistical, map-size, or Dough-earning advantage between Hexia and Taffeh—both planets share the same community-measured <strong>{MAP_WIDTH}×{MAP_HEIGHT}</strong> grid with virtually identical buildable grass ({HEXIA_GRASS:,} cells on Hexia vs {TAFFEH_GRASS:,} on Taffeh; see our <a href="/petit-planet/map/">Planet Map Size &amp; Layout Planner</a>). Pick <strong>Hexia</strong> if you want a classic bright-green cozy village with roses, lilies, and beetle-hunting buddy Isaki right away. Pick <strong>Taffeh</strong> if you love warm autumn/golden-hour palettes, mango orchards, sunflowers, and early adventure buddy Msafiri. Once you land, follow our <a href="/petit-planet/beginner-guide/">Beginner Guide</a> to unlock the Planet Maker App and redeem your <a href="/petit-planet/codes/">launch codes</a>.</p>
     </section>
     """
     return body, faqs, []
@@ -986,7 +1013,7 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
     ])
     faqs = [
         ("What is Petit Planet gameplay like—does it have combat?", "Petit Planet is a zero-combat cozy cosmic life simulator focused on crop farming, flower crossbreeding, fishing, bug catching, cooking, terraforming your floating planet, recruiting animal Neighbors via Starsea Voyages, and socializing at the Galactic Bazaar."),
-        ("How do you unlock full terraforming (Landscaping) in Petit Planet?", "Unlock the basic Planet Maker App through Mobai's early memos, unlock inclines at Luca Arbor Lv. 13, and unlock full Landscaping (Cliff Mode up to 8 layers and Water Mode) at Luca Arbor Lv. 23 by setting up the Stargazing Campsite for the Meteor Shower and finishing Mobai's Planet Landscaping Galore quest."),
+        ("How do you unlock full terraforming (Landscaping) in Petit Planet?", f"Unlock the basic Planet Maker App through Mobai's early memos, unlock inclines at Luca Arbor Lv. 13, and unlock full Landscaping (Cliff Mode up to {MAX_CLIFF_LAYERS} layers above ground / Layer {MAX_TOTAL_LAYER} max and Water Mode) at Luca Arbor Lv. 23 by setting up the Stargazing Campsite for the Meteor Shower and finishing Mobai's Planet Landscaping Galore quest."),
         ("What time does Petit Planet reset every day?", f"Daily reset happens at 06:00 server time across all {len(SERVERS)} independent servers ({SERVER_RESET_FAQ_TEXT})."),
         ("Should I sell or donate my first fish and bugs?", "Always donate your first catch of every fish, insect, and marine creature to Mors at the Omnigallery / Eco Centre before cooking or selling duplicates for Dough."),
     ]
@@ -1048,7 +1075,7 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
         <li><strong>Bulk resource gathering:</strong> Enter Planet Maker's overhead view, box-select scattered fruit, wood, or flowers, and move them into a single pile for faster pickup.</li>
         <li><strong>Multi-select layouts:</strong> Tap the <strong>three-dot menu</strong> in the upper-right corner of Planet Maker to enable multi-select, letting you shift whole crop grids or <a href="/petit-planet/flower-breeding/">flower breeding beds</a> intact.</li>
         <li><strong>Inclines &amp; upper cliffs (Luca Arbor Lv. 13):</strong> Claim Mobai's <em>Simple Wooden Ramp</em> Inspo Card to connect terraces—see our <a href="/petit-planet/incline/">Incline unlock and crafting guide</a>.</li>
-        <li><strong>Full Terraforming / Landscaping (Luca Arbor Lv. 23):</strong> Reach Lv. 23, build the <em>Stargazing Campsite</em> Vignette for the Meteor Shower milestone, and complete Mobai's <strong>Planet Landscaping Galore</strong> quest to unlock <strong>Cliff Mode</strong> (up to 8 layers high) and <strong>Water Mode</strong> inside Planet Maker.</li>
+        <li><strong>Full Terraforming / Landscaping (Luca Arbor Lv. 23):</strong> Reach Lv. 23, build the <em>Stargazing Campsite</em> Vignette for the Meteor Shower milestone, and complete Mobai's <strong>Planet Landscaping Galore</strong> quest to unlock <strong>Cliff Mode</strong> (up to {MAX_CLIFF_LAYERS} layers above ground, Layer {MAX_TOTAL_LAYER} max) and <strong>Water Mode</strong> inside Planet Maker—plan cliffs, rivers, and {CHUNK_LOAD_LIMIT:,} Area Load chunks on our <a href="/petit-planet/map/">Map Size &amp; Layout Planner</a>.</li>
         <li><strong>Fix broken terrain tiles:</strong> If landscaping leaves glitched or uneditable ground, open <strong>Planet Maker → <code>[...]</code> menu → Repair Damaged Terrain</strong> (added in the <a href="/petit-planet/updates/#patch-notes">Dec 14–17 hotfix</a>).</li>
       </ul>
       <div class="media-grid">
@@ -1059,7 +1086,7 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="world-map">
       <h2>World Map, Starsea Zones &amp; Fast Navigation</h2>
-      <p class="pp-prose">Petit Planet does not use one giant seamless continent—instead, navigation splits across three map layers: your personal <strong>Home Planet</strong> (plaza, coast, and unlocked Highland terraces), the <strong>Starsea Map</strong> (outer Hexia, Taffeh, and Season of Snowfall zones reached from Elsasani Pier with Star Anchors), and the <strong>Galactic Bazaar</strong> social hub. Use the Starsea Map to check first-encounter silhouettes and zone progress before teleporting to islets for <a href="/petit-planet/materials/">Dracaena Wood, Baobab Wood, and rare materials</a> or <a href="/petit-planet/snowberry-islet/">Snowberry Islet puzzles</a>.</p>
+      <p class="pp-prose">Petit Planet does not use one giant seamless continent—instead, navigation splits across three map layers: your personal <strong>Home Planet</strong> (plaza, coast, and unlocked Highland terraces—check dimensions and building footprints in our <a href="/petit-planet/map/">Planet Map &amp; Layout Planner</a>), the <strong>Starsea Map</strong> (outer Hexia, Taffeh, and Season of Snowfall zones reached from Elsasani Pier with Star Anchors), and the <strong>Galactic Bazaar</strong> social hub. Use the Starsea Map to check first-encounter silhouettes and zone progress before teleporting to islets for <a href="/petit-planet/materials/">Dracaena Wood, Baobab Wood, and rare materials</a> or <a href="/petit-planet/snowberry-islet/">Snowberry Islet puzzles</a>.</p>
       {fig('/assets/petit-planet/frames/starsea-map-ui.webp', 'Petit Planet Starsea Map navigation screen showing Taffeh Zone T31 progress, first-encounter silhouettes, and Teleport button', 'The Starsea Map tracks zone progress (0/12), available Neighbor encounters, and direct Teleport points across outer islets.')}
     </section>
 
@@ -1539,6 +1566,7 @@ def build_incline() -> tuple[str, list[tuple[str, str]], list[str]]:
       <ul>
         <li><strong>Flat cliff face required:</strong> Clear trees, flowers, and rocks along the base and top tiles of the cliff edge before snapping the incline into place in Planet Maker.</li>
         <li><strong>Leave a 1-tile landing pad:</strong> Keep at least one unobstructed tile at the top and bottom of every ramp so Neighbors and visitors can walk up smoothly.</li>
+        <li><strong>Check ramp width before terraforming:</strong> A <strong>Simple Wooden Ramp</strong> uses a <strong>1×3</strong> footprint, whereas upgraded stairs and slopes (such as Grassy Ramp, Mossy Stone Slope, and Garden/Park/Fluorite Steps) use <strong>2×3</strong>—verify cliff support and building spacing on our <a href="/petit-planet/map/#footprints">Planet Map &amp; Footprints guide</a>.</li>
         <li><strong>Move whole builds safely:</strong> Use Planet Maker's upper-right three-dot menu for multi-select if you need to shift nearby <a href="/petit-planet/flower-breeding/">flower breeding beds</a> out of the way.</li>
       </ul>
     </section>
@@ -2776,6 +2804,290 @@ def build_loomix_mart() -> tuple[str, list[tuple[str, str]], list[str]]:
     return body, faqs, []
 
 
+def build_map() -> tuple[str, list[tuple[str, str]], list[str]]:
+    toc = render_toc([
+        ("planner-tool", "Interactive Area Load Planner"),
+        ("map-size", f"Map Size ({MAP_WIDTH}×{MAP_HEIGHT}) & Chunks"),
+        ("footprints", f"Building Footprints ({len(MAP_FOOTPRINTS)})"),
+        ("editor-rules", "Planetmaker & Terraforming Rules"),
+        ("layout-ideas", f"{len(MAP_PRESETS)} Layout Ideas & Blueprints"),
+        ("map-planner", "Planetmaker vs Web Map Editors"),
+    ])
+
+    preset_btns = "".join(
+        f'<button type="button" class="pp-planner-btn{" is-active" if idx == 0 else ""}" '
+        f'data-preset-btn="{esc(pr["id"])}" aria-pressed="{"true" if idx == 0 else "false"}">{esc(pr["name"])}</button>'
+        for idx, pr in enumerate(MAP_PRESETS)
+    )
+
+    footprint_rows = "\n          ".join(
+        f'<tr><td><strong>{esc(f["name"])}</strong></td>'
+        f'<td><strong>{esc(f["size"])}</strong></td>'
+        f'<td>{esc(f["status"])}</td>'
+        f'<td>{esc(f["rule"])}</td></tr>'
+        for f in MAP_FOOTPRINTS
+    )
+
+    preset_rows = "\n          ".join(
+        f'<tr id="idea-{esc(pr["id"])}">'
+        f'<td><strong>{esc(pr["name"])}</strong><br><small>{esc(pr["tier"])}</small></td>'
+        f'<td>Lv. {int(pr["recommended_level"])}+ · {int(pr["chunks"])} chunks</td>'
+        f'<td>{esc(pr["best_for"])}</td>'
+        f'<td>{esc(pr["summary"])}</td></tr>'
+        for pr in MAP_PRESETS
+    )
+
+    # Farm plot progression rows derived from FARM_PLOTS_CFG single source of truth
+    milestones_levels = [1, 3, 6, 8, 11, 13, 16, 18, 21, 22, 23, 26, 27, 29]
+    def _plots_at(lv: int) -> int:
+        return FARM_PLOTS_BASE + FARM_PLOTS_STEP * sum(1 for s in FARM_PLOTS_STEPS if s <= lv)
+
+    farm_milestone_rows = "\n          ".join(
+        f'<tr><td><strong>Lv. {lv}{"–40" if lv == 29 else ""}</strong></td>'
+        f'<td><strong>{_plots_at(lv)} plots</strong></td>'
+        f'<td>{(_plots_at(lv) * int(MAP_LOAD_WEIGHTS["crop"])):,} est. crop load</td>'
+        f'<td>{("Starter cap (Item Mode unlocks via early Mobai memos)" if lv == 1 else ("Highland Area + Simple Wooden Ramp (1×3) unlock" if lv == 13 else ("Meteor Shower + Full Terraforming (Cliff Layer 10 & Water Mode)" if lv == 23 else ("Max Version 1.0 farm cap—split across 2–4 chunks to avoid 10,000 cap" if lv == 29 else f"+{FARM_PLOTS_STEP} farm plots"))))}</td></tr>'
+        for lv in milestones_levels if lv in (1, 3, 6, 8, 11, 13, 16, 18, 21, 22, 23, 26, 27, 29)
+    )
+
+    planner_payload = json.dumps(
+        {
+            "chunk_load_limit": CHUNK_LOAD_LIMIT,
+            "farm_plots": FARM_PLOTS_CFG,
+            "load_weights": MAP_LOAD_WEIGHTS,
+            "presets": MAP_PRESETS,
+        },
+        ensure_ascii=False,
+    ).replace("<", "\\u003c")
+
+    default_preset = MAP_PRESETS[0] if MAP_PRESETS else {
+        "name": "Plaza-Centric Village",
+        "summary": "Cluster daily stations near the Neighbor Center Plaza.",
+        "recommended_level": 13,
+        "crops": 35,
+        "trees": 8,
+        "fences": 20,
+        "decor": 18,
+        "chunks": 2,
+    }
+
+    faqs = [
+        (
+            "How big is a Petit Planet map, and can you expand its borders?",
+            f"Community measurements place both built-in planets (Hexia and Taffeh) on a {MAP_WIDTH}x{MAP_HEIGHT} cell grid divided into {CHUNK_SIZE}x{CHUNK_SIZE} chunks (about {HEXIA_GRASS:,} buildable grass cells on Hexia and {TAFFEH_GRASS:,} on Taffeh). You cannot expand the outer coastline beyond those borders; instead, Luca Arbor levels unlock the Highland Area (Lv. 13), raise your farm plot cap from {FARM_PLOTS_BASE} to {FARM_PLOTS_MAX} (Lv. 29), and unlock full vertical terraforming up to Layer {MAX_TOTAL_LAYER} ({MAX_CLIFF_LAYERS} layers above ground) at Lv. 23.",
+        ),
+        (
+            "What is the best Petit Planet map planner or map editor?",
+            "In-game, press K on PC (or open Planetmaker on your phone) to move buildings for free, multi-select layouts, and check your live Area Load meter. HoYoverse has no official web planner, so players planning full-island terraforming in a browser use the free community-made PetitMaker editor (petitmaker.cc), which offers 2D/3D views, building-rule checks, and Hexia/Taffeh templates.",
+        ),
+        (
+            "How does the 10,000 Area Load limit work on your planet?",
+            f"Your planet is partitioned into independent {CHUNK_SIZE}x{CHUNK_SIZE} chunks, each capped at {CHUNK_LOAD_LIMIT:,} Area Load. Adjacent chunks do not share spare load—objects crossing a border split their load across touched chunks. Community measurements place each crop plot around {MAP_LOAD_WEIGHTS['crop']} load (about 50 crops max out one chunk) and large trees around 375–400 load, so center large 90-plot farms over a 4-chunk intersection.",
+        ),
+        (
+            "Can you move the Neighbor Center Plaza or Elsasani Pier Station?",
+            "No. Both the 20x27 Neighbor Center Plaza and the 16x20 Station (Elsasani Pier) are permanently locked landmarks on every planet. Every other major structure—your 5x5 Cozy Villa, all 4x5 Neighbor houses, 7x7 Glenn's Goods, and 4x6 Omni-Gallery—can be relocated for free anytime inside Planetmaker.",
+        ),
+        (
+            "Why won't my cliff, waterfall, or house place in Planetmaker?",
+            "Most placement rejections come from four strict rules: cliffs at 4+ levels above ground require a full 3x3 support base within 3 layers below; waterfall edges must be capped on both sides by same-height cliffs with a flat downstream row; houses require 1.5 flat cells before a drop/coast and 2.5 cells before higher terrain or water in front of the door; and trees or buildings need open clearance around all sides and corners. If a tile glitches permanently, run Planetmaker -> [...] -> Repair Damaged Terrain.",
+        ),
+    ]
+
+    body = f"""
+    <div class="answer-box">
+      <strong>Petit Planet Map Quick Facts:</strong> Hexia and Taffeh share a fixed <strong>{MAP_WIDTH}×{MAP_HEIGHT}</strong> cell grid (<strong>{CHUNK_SIZE}×{CHUNK_SIZE} chunks</strong>, each capped at <strong>{CHUNK_LOAD_LIMIT:,} Area Load</strong>; community-measured) with vertical sculpting up to <strong>Layer {MAX_TOTAL_LAYER}</strong> ({MAX_CLIFF_LAYERS} layers above ground) at <strong>Luca Arbor Lv. 23</strong>. Use the free <strong>Area Load &amp; Farm Grid Planner</strong> below before terraforming, pair in-game <strong>Planetmaker (<code>K</code>)</strong> with the community web editor <strong>PetitMaker</strong>, and design around the two locked landmarks (Plaza &amp; Station).
+    </div>
+
+    <section id="planner-tool" class="pp-planner-panel" aria-label="Petit Planet Area Load and Farm Grid Planner">
+      <div id="pp-map-planner" data-config="{esc(planner_payload)}">
+        <div class="pp-planner-head">
+          <h2>Interactive Area Load &amp; Farm Grid Planner</h2>
+          <span class="pp-planner-badge">{CHUNK_SIZE}×{CHUNK_SIZE} Chunk Cap: {CHUNK_LOAD_LIMIT:,} Load</span>
+        </div>
+        <div class="pp-planner-presets" role="group" aria-label="Layout blueprint presets">
+          {preset_btns}
+        </div>
+        <p id="pp-preset-summary" class="pp-planner-preset-note">{esc(default_preset["name"])}: {esc(default_preset["summary"])}</p>
+
+        <div class="pp-planner-levels" role="group" aria-label="Quick Luca Arbor level presets">
+          <button type="button" class="pp-planner-btn" data-level-btn="1" aria-pressed="false">Lv. 1 (35 plots)</button>
+          <button type="button" class="pp-planner-btn is-active" data-level-btn="13" aria-pressed="true">Lv. 13 (Highland)</button>
+          <button type="button" class="pp-planner-btn" data-level-btn="23" aria-pressed="false">Lv. 23 (Terraforming)</button>
+          <button type="button" class="pp-planner-btn" data-level-btn="29" aria-pressed="false">Lv. 29+ (90 max)</button>
+        </div>
+
+        <div class="pp-planner-controls">
+          <div class="pp-planner-field">
+            <label for="pp-arbor-level">Luca Arbor Level (1–40)</label>
+            <input id="pp-arbor-level" type="number" min="1" max="40" value="13">
+          </div>
+          <div class="pp-planner-field">
+            <label for="pp-plan-crops">Planned Crop Plots (0–90)</label>
+            <input id="pp-plan-crops" type="number" min="0" max="90" value="35">
+          </div>
+          <div class="pp-planner-field">
+            <label for="pp-plan-trees">Fruit / Timber Trees</label>
+            <input id="pp-plan-trees" type="number" min="0" max="60" value="8">
+          </div>
+          <div class="pp-planner-field">
+            <label for="pp-plan-fences">Fences &amp; Bridges</label>
+            <input id="pp-plan-fences" type="number" min="0" max="120" value="20">
+          </div>
+          <div class="pp-planner-field">
+            <label for="pp-plan-decor">Small Decor &amp; Flowers</label>
+            <input id="pp-plan-decor" type="number" min="0" max="150" value="18">
+          </div>
+          <div class="pp-planner-field">
+            <label for="pp-plan-chunks">16×16 Chunks Spanned</label>
+            <select id="pp-plan-chunks">
+              <option value="1">1 chunk (Single 16×16 zone)</option>
+              <option value="2" selected>2 chunks (Border split)</option>
+              <option value="3">3 chunks (L-zone / corridor)</option>
+              <option value="4">4 chunks (4-Chunk Cross)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pp-planner-readouts">
+          <div class="pp-planner-card">
+            <span class="pp-planner-kicker">Planet Unlocks at Selected Level</span>
+            <span id="pp-out-max-plots" class="pp-planner-val" aria-live="polite">55 plots (Lv. 13)</span>
+            <span id="pp-out-tool-tier" class="pp-planner-sub">Highland Area + Inclines (Item Mode)</span>
+            <span id="pp-out-neighbor-slots" class="pp-planner-sub">Starter housing slots (first expansion: Lv. 17)</span>
+          </div>
+          <div class="pp-planner-card pp-planner-card-alt">
+            <span class="pp-planner-kicker">Estimated Per-Chunk Area Load</span>
+            <span id="pp-out-per-chunk" class="pp-planner-val" aria-live="polite">6,110 / 10,000 (61%)</span>
+            <span id="pp-out-total-load" class="pp-planner-sub">12,220 est. load</span>
+            <div class="pp-meter-wrap" aria-hidden="true"><div id="pp-out-meter-bar" class="pp-meter-bar is-safe" style="width:61%"></div></div>
+            <span id="pp-out-status" class="pp-load-pill is-safe" aria-live="polite">Safe Budget (61%)</span>
+          </div>
+        </div>
+
+        <p id="pp-out-advice" class="pp-planner-advice" aria-live="polite">Fits comfortably across 2 chunks with 3,890 load headroom per chunk.</p>
+
+        <div id="pp-chunk-grid" class="pp-chunk-grid" aria-label="2x2 chunk load distribution preview">
+          <div class="pp-chunk-cell is-active is-safe" data-chunk-cell="1"><span class="pp-chunk-name">Chunk A1 (16×16)</span><span class="pp-chunk-load">6,110 / 10,000</span><span class="pp-chunk-tag">61% used</span></div>
+          <div class="pp-chunk-cell is-active is-safe" data-chunk-cell="2"><span class="pp-chunk-name">Chunk A2 (16×16)</span><span class="pp-chunk-load">6,110 / 10,000</span><span class="pp-chunk-tag">61% used</span></div>
+          <div class="pp-chunk-cell is-idle" data-chunk-cell="3"><span class="pp-chunk-name">Chunk B1 (16×16)</span><span class="pp-chunk-load">0 / 10,000</span><span class="pp-chunk-tag">Reserve chunk</span></div>
+          <div class="pp-chunk-cell is-idle" data-chunk-cell="4"><span class="pp-chunk-name">Chunk B2 (16×16)</span><span class="pp-chunk-load">0 / 10,000</span><span class="pp-chunk-tag">Reserve chunk</span></div>
+        </div>
+        <p class="pp-planner-footnote">Community-reported load weights used for planning: ~{MAP_LOAD_WEIGHTS['crop']} per crop plot, ~{MAP_LOAD_WEIGHTS['tree']} per tree (375–400 range), ~{MAP_LOAD_WEIGHTS['fence']} per fence/bridge estimate, ~{MAP_LOAD_WEIGHTS['decor']} per small decor item. Verify exact chunk usage in-game via Planetmaker's <strong>Area Load</strong> gauge.</p>
+      </div>
+    </section>
+
+    {toc}
+    <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section id="map-size">
+      <h2>Petit Planet Map Size, Chunks &amp; Area Load Limit</h2>
+      <p class="pp-prose">Neither <strong>Hexia</strong> nor <strong>Taffeh</strong> lets you extend the outer ocean shoreline, so your buildable land area stays fixed across Version 1.0. Both starter planets share nearly identical surface dimensions (community-measured from in-game chunk grids)—the real expansion comes from unlocking the Highland Area at Lv. 13, stacking up to <strong>{MAX_CLIFF_LAYERS} cliff layers above ground (Layer {MAX_TOTAL_LAYER} max)</strong> at Lv. 23, and managing each <strong>{CHUNK_SIZE}×{CHUNK_SIZE} chunk's {CHUNK_LOAD_LIMIT:,} Area Load cap</strong>:</p>
+      <div class="table-wrap">
+        <table class="pp-wide-table">
+          <thead><tr><th>Map Metric (Community-Measured)</th><th>Hexia Planet</th><th>Taffeh Planet</th><th>Planning Takeaway</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Total Canvas Grid</strong></td><td>{MAP_WIDTH} × {MAP_HEIGHT} cells</td><td>{MAP_WIDTH} × {MAP_HEIGHT} cells</td><td>Identical outer bounds; choose by <a href="/petit-planet/hexia-vs-taffeh/">palette &amp; starter Neighbor</a>.</td></tr>
+            <tr><td><strong>Chunk Grid Layout</strong></td><td>{CHUNK_COLS} cols × {CHUNK_ROWS} rows ({CHUNK_SIZE}×{CHUNK_SIZE})</td><td>{CHUNK_COLS} cols × {CHUNK_ROWS} rows ({CHUNK_SIZE}×{CHUNK_SIZE})</td><td>Toggle <em>Display Area Load</em> on the map to spot chunk lines before placing farms.</td></tr>
+            <tr><td><strong>Buildable Grass Cells</strong></td><td>{HEXIA_GRASS:,} cells</td><td>{TAFFEH_GRASS:,} cells</td><td>Virtually identical (+{TAFFEH_GRASS - HEXIA_GRASS} grass cells on Taffeh).</td></tr>
+            <tr><td><strong>Beach / Sand Cells</strong></td><td>{HEXIA_BEACH:,} cells</td><td>{TAFFEH_BEACH:,} cells</td><td>Houses and eligible build-menu items can sit wholly on sand, never half-grass/half-sand.</td></tr>
+            <tr><td><strong>Per-Chunk Area Load Cap</strong></td><td>{CHUNK_LOAD_LIMIT:,} / chunk</td><td>{CHUNK_LOAD_LIMIT:,} / chunk</td><td>Adjacent chunks never share spare budget; split heavy crops and trees across borders.</td></tr>
+            <tr><td><strong>Max Elevation</strong></td><td>Layer {MAX_TOTAL_LAYER} ({MAX_CLIFF_LAYERS} above ground)</td><td>Layer {MAX_TOTAL_LAYER} ({MAX_CLIFF_LAYERS} above ground)</td><td>Ground is Layer 1; Layer 5+ cliffs require a full 3×3 base within 3 layers below.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      {fig('/assets/petit-planet/frames/map-planetmaker-load.webp', 'Petit Planet Planetmaker overhead grid view showing the top-left Items, Path, and locked Cliff/Water Mode icons alongside the top-right Area Load gauge, three-dot menu, and Layer 3 indicator', 'Planetmaker overhead view: watch the top-right Area Load meter and Layer readout while arranging grids; Cliff and Water icons unlock at Luca Arbor Lv. 23.', eager=True)}
+
+      <h3>Farm Plot Cap &amp; Luca Arbor Expansion Milestones</h3>
+      <p class="pp-prose">Farm plots are capped globally by your planet's <strong>Luca Arbor level</strong> (separate from local Area Load). Because each crop plot consumes roughly <strong>{MAP_LOAD_WEIGHTS['crop']} Area Load</strong>, a single {CHUNK_SIZE}×{CHUNK_SIZE} chunk fills up around 50 plots—meaning endgame <strong>{FARM_PLOTS_MAX}-plot farms</strong> must straddle at least two (and ideally four) chunks:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Luca Arbor Level</th><th>Max Farm Plots</th><th>Est. Full-Farm Load</th><th>Map &amp; Building Milestone</th></tr></thead>
+          <tbody>
+            {farm_milestone_rows}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="footprints">
+      <h2>Building Footprints &amp; Fixed Landmarks ({len(MAP_FOOTPRINTS)} Core Structures)</h2>
+      <p class="pp-prose">Before drawing roads or carving rivers, anchor your design around the two <strong>permanently locked landmarks</strong>—the <strong>Neighbor Center Plaza</strong> and <strong>Station (Elsasani Pier)</strong>. Every other building can be moved for free anytime in Planetmaker's Item Mode (community-measured cell footprints):</p>
+      <div class="table-wrap">
+        <table class="pp-wide-table">
+          <thead><tr><th>Structure / Landmark</th><th>Footprint (Cells)</th><th>Relocation</th><th>Placement &amp; Clearance Rule</th></tr></thead>
+          <tbody>
+            {footprint_rows}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="editor-rules">
+      <h2>Planetmaker App, Terraforming Unlocks &amp; Building Rules</h2>
+      <p class="pp-prose">You do not need to wait until endgame to organize your planet, but you should avoid carving permanent rivers or mountains until Lv. 23 unlocks all sculpting brushes:</p>
+      <ol class="quick-steps">
+        <li><strong>Early Story (Item Mode — Free Relocations):</strong> Finish Mobai's <em>Create a Better Outdoor Space</em> memo to unlock <strong>Planetmaker</strong> (press <code>K</code> on PC). Move your Cozy Villa, Neighbor cottages, Glenn's Goods, and Omni-Gallery for <strong>0 Dough</strong> with instant placement—clear wild grass, trees, and flowers from the footprint first.</li>
+        <li><strong>Luca Arbor Lv. 13 (Highland &amp; Inclines):</strong> Unlock the elevated Highland Area and craft Mobai's <strong>1×3 Simple Wooden Ramp</strong> at your DIY Bench (full materials and mission fix in our <a href="/petit-planet/incline/">Incline Guide</a>).</li>
+        <li><strong>Luca Arbor Lv. 23 (Full Landscaping):</strong> Build the <em>Stargazing Campsite</em> Vignette for the Meteor Shower milestone, then finish Mobai's <strong>Planet Landscaping Galore</strong> quest to unlock <strong>Cliff Mode</strong> (up to Layer {MAX_TOTAL_LAYER}) and <strong>Water Mode</strong>.</li>
+        <li><strong>Use Multi-Select &amp; Terrain Repair:</strong> Open Planetmaker's top-right <code>[...]</code> menu to multi-select entire crop beds or <a href="/petit-planet/flower-breeding/">hybrid flower layouts</a>, or select <strong>Repair Damaged Terrain</strong> if a sculpted tile glitches (<a href="/petit-planet/updates/#patch-notes">Dec 14–17 hotfix</a>).</li>
+      </ol>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>System</th><th>Strict In-Game Placement Rule</th><th>How to Avoid Red Rejections</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Tall Cliffs (Layer 5–10)</strong></td><td>Cliffs 1–3 levels above ground stack vertically; cliffs 4+ levels above ground require a full <strong>3×3 base</strong> reaching within 3 layers below.</td><td>Step outer cliff tiers inward as you build past Layer 4 instead of trying to raise a sheer 9-layer pillar.</td></tr>
+            <tr><td><strong>Waterfalls &amp; Ponds</strong></td><td>Every raised water edge facing lower ground needs a <strong>same-height mountain cap</strong> on both ends (no taller block on top of the cap), and the full downstream row must sit at one flat level.</td><td>Level the landing trench first, keep both side pillar caps flush with the water surface, and never stack extra cliffs directly on waterfall caps.</td></tr>
+            <tr><td><strong>House Doorways</strong></td><td>Houses need <strong>1.5 flat cells</strong> in front of the door before any drop or sea edge, and <strong>2.5 flat cells</strong> before higher terrain or water.</td><td>Leave a 3-tile courtyard pad in front of every Cozy Villa and Neighbor cottage before lining the street with canals or steps.</td></tr>
+            <tr><td><strong>Bridges &amp; Ramps</strong></td><td>Bridges span water or lower ground only between two flat banks of equal height; ramps snap strictly onto a flat cliff matching their climb height.</td><td>Clear corner flowers and stray pavement notches on both banks, and account for <strong>2×3</strong> footprints on upgraded stairs.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      {fig('/assets/petit-planet/frames/incline-ramp-place.webp', 'Petit Planet Planetmaker build view aligning a wooden incline and bridge beside a flat green cliff edge', 'Bridges require two flat banks of equal height, while inclines snap flush against a cleared cliff face.')}
+    </section>
+
+    <section id="layout-ideas">
+      <h2>{len(MAP_PRESETS)} Proven Petit Planet Map Layout Ideas</h2>
+      <p class="pp-prose">Click any preset button in the <a href="#planner-tool">Area Load Planner above</a> to test its chunk budget, then adapt one of these four planet layouts to your current Luca Arbor level:</p>
+      <div class="table-wrap">
+        <table class="pp-wide-table">
+          <thead><tr><th>Layout Theme</th><th>Best Level &amp; Chunks</th><th>Best For</th><th>Zoning Blueprint</th></tr></thead>
+          <tbody>
+            {preset_rows}
+          </tbody>
+        </table>
+      </div>
+      <div class="media-grid">
+        {fig('/assets/petit-planet/frames/map-plaza-chunk-grid.webp', 'Petit Planet Plaza-Centric Village build in Planetmaker showing brick paths, flowering plum trees, visible 16x16 chunk boundary line, Area Load gauge, and Layer 10 indicator', 'Plaza-Centric Village in Planetmaker: note the vertical chunk grid line splitting the paved boulevard and the Layer 10 elevation indicator at top right.')}
+        {fig('/assets/petit-planet/frames/incline-terraces.webp', 'Petit Planet multi-tier mountain terraces linked by crafted wooden and stone inclines leading up to a hilltop residence', 'Multi-Tier Mountain Village: step cliffs upward with 3x3 base support and connect residential tiers using 1x3 ramps or 2x3 stone steps.')}
+      </div>
+      <div class="callout">
+        <strong>Best Tip for Dreamcrown &amp; Profit Farms:</strong> Do not cram all {FARM_PLOTS_MAX} crop plots plus a fruit orchard into one {CHUNK_SIZE}×{CHUNK_SIZE} chunk. Place your farm grid over a <strong>4-chunk cross intersection</strong> (22–23 plots per chunk) and move dense fruit/timber trees into an adjacent woodland chunk so neither zone hits the {CHUNK_LOAD_LIMIT:,} Area Load wall while you farm <a href="/petit-planet/dough-farming/">Dough</a> or <a href="/petit-planet/materials/">rare materials</a>.
+      </div>
+    </section>
+
+    <section id="map-planner">
+      <h2>In-Game Planetmaker vs Community Web Map Planner (PetitMaker)</h2>
+      <p class="pp-prose">HoYoverse does not provide an official browser-based map editor, so players combine two complementary tools depending on whether they are making quick tweaks or redesigning an entire planet:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Feature</th><th>In-Game Planetmaker (Press <code>K</code>)</th><th>PetitMaker Web Editor (Community Tool)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cost &amp; Account</strong></td><td>Built into Petit Planet (free)</td><td>Free, open-source browser app at <a href="https://petitmaker.cc/" rel="noopener noreferrer" target="_blank">petitmaker.cc</a> (no login required; unofficial fan project)</td></tr>
+            <tr><td><strong>Views &amp; Templates</strong></td><td>Overhead build camera on your live save</td><td>Synced 2D grid + 3D preview (Free, Photo, Play &amp; Build cameras) with Hexia &amp; Taffeh starter maps</td></tr>
+            <tr><td><strong>Rule Validation</strong></td><td>Live in-game placement &amp; Area Load meter</td><td>Checks cliffs (Layer 10 / 3×3 base), waterfall caps, door clearance, 10,000 chunk load, and 35–90 farm cap</td></tr>
+            <tr><td><strong>Import / Export</strong></td><td>Saves directly to your live planet; share via Star Codes (<a href="/petit-planet/multiplayer/">Multiplayer</a>)</td><td>Imports your exact coastline from a max-zoom Regional Load screen recording and exports shareable map images</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pp-prose"><strong>Recommended workflow:</strong> Sketch big Lv. 23 cliff/river overhauls in <strong>PetitMaker</strong> (or check chunk splits in our <a href="#planner-tool">Area Load Planner above</a>) before clearing trees in-game, then execute the layout section by section inside <strong>Planetmaker</strong> using multi-select so you never strand Neighbor houses or run out of load halfway through a build.</p>
+    </section>
+    """
+    return body, faqs, [MAP_PLANNER_JS]
+
+
 BUILDERS = {
     "": build_hub,
     "codes": build_codes,
@@ -2787,6 +3099,7 @@ BUILDERS = {
     "hexia-vs-taffeh": build_hexia_taffeh,
     "beginner-guide": build_beginner,
     "loomix-mart": build_loomix_mart,
+    "map": build_map,
     "dough-farming": build_dough,
     "multiplayer": build_multiplayer,
     "platforms": build_platforms,

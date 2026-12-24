@@ -84,6 +84,46 @@ for (const page of data.pages) {
     }
   }
 
+  if (page.slug === 'map') {
+    const ms = data.map_specs || {};
+    if (!ms.width || !ms.height || !ms.chunk_load_limit) throw new Error('data/petit-planet-pages.json missing map_specs');
+    const footprints = ms.footprints || [];
+    const presets = ms.presets || [];
+    if (!footprints.length || !presets.length) throw new Error('map_specs missing footprints or presets');
+    const fmtNum = n => Number(n).toLocaleString('en-US');
+    const dims = `${ms.width}x${ms.height}`;
+    const dimsMul = `${ms.width}×${ms.height}`;
+    const capStr = fmtNum(ms.chunk_load_limit);
+    const metaDesc = html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || '';
+    const answerBox = html.match(/<div class="answer-box">([\s\S]*?)<\/div>/i)?.[1] || '';
+    const plannerSec = html.match(/<section id="planner-tool"[\s\S]*?<\/section>/i)?.[0] || '';
+    const decodeBasic = s => s.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#x27;', "'");
+    const footprintsSec = decodeBasic(html.match(/<section id="footprints">([\s\S]*?)<\/section>/i)?.[1] || '');
+    const ideasSec = decodeBasic(html.match(/<section id="layout-ideas">([\s\S]*?)<\/section>/i)?.[1] || '');
+    const faqSec = decodeBasic(html.match(/<section id="faq">([\s\S]*?)<\/section>/i)?.[1] || '');
+    for (const [label, block, tokens] of [
+      ['meta description', metaDesc, [dims, capStr]],
+      ['answer-box', answerBox, [dimsMul, capStr, `Layer ${ms.max_total_layer}`]],
+      ['planner-tool section', plannerSec, ['id="pp-map-planner"', 'data-config="', capStr]],
+      ['footprints section', footprintsSec, footprints.map(f => f.size)],
+      ['layout-ideas section', ideasSec, presets.map(p => p.name)],
+      ['faq section', faqSec, [dims, capStr, `Layer ${ms.max_total_layer}`]],
+    ]) {
+      for (const tok of tokens) {
+        if (!block.includes(tok)) {
+          throw new Error(`map ${label} missing expected dynamic value "${tok}"`);
+        }
+      }
+    }
+    const presetBtnCount = (plannerSec.match(/data-preset-btn="/g) || []).length;
+    if (presetBtnCount !== presets.length) {
+      throw new Error(`map preset button count mismatch: got ${presetBtnCount}, expected ${presets.length}`);
+    }
+    if (!/src="\/assets\/petit-planet\/map-planner\.js\?v=[a-f0-9]{10}"/.test(html)) {
+      throw new Error('map page missing versioned map-planner.js script');
+    }
+  }
+
   // Integration check: plain trust pages must have zero Nitro ads; regular pages match regularRef (plus optional reviewed local script)
   const inv = inventory(html);
   if (page.plain) {
@@ -92,7 +132,7 @@ for (const page of data.pages) {
   } else {
     const filteredInv = {
       ...inv,
-      scripts: inv.scripts.filter(s => !/src="\/assets\/petit-planet\/(codes-copy|neighbors-filter|recipes-filter|updates-countdown)\.js\?v=[a-f0-9]{10}"/.test(s.attributes)),
+      scripts: inv.scripts.filter(s => !/src="\/assets\/petit-planet\/(codes-copy|neighbors-filter|recipes-filter|updates-countdown|map-planner)\.js\?v=[a-f0-9]{10}"/.test(s.attributes)),
     };
     if (JSON.stringify(filteredInv) !== JSON.stringify(regularRef)) {
       throw new Error(`Inherited integrations mismatch: ${file}`);

@@ -883,3 +883,230 @@ tbody tr:hover td { background: #fbfaf4; }
   .pp-countdown-cards { grid-template-columns: 1fr; }
   .pp-server-btn { flex: 1 1 calc(50% - 8px); text-align: center; padding: 9px 10px; font-size: 13px; }
 }
+
+/* Interactive Map & Area Load Planner (/petit-planet/map/) */
+.pp-planner-panel {
+  background: var(--pp-surface);
+  border: 1px solid var(--pp-sky-line);
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin: 18px 0 24px;
+  box-shadow: 0 4px 16px rgba(20, 33, 77, 0.06);
+}
+.pp-planner-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+.pp-planner-head h2 {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(20px, 2.3vw, 24px);
+}
+.pp-planner-badge {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--pp-navy);
+  background: var(--pp-sky-pale);
+  border: 1px solid var(--pp-sky-line);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.pp-planner-presets,
+.pp-planner-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.pp-planner-btn {
+  appearance: none;
+  border: 1px solid #6b7a90;
+  background: #ffffff;
+  color: var(--pp-navy);
+  font: 700 13px/1.25 var(--pp-font-body);
+  padding: 9px 13px;
+  min-height: 44px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.pp-planner-btn:hover {
+  background: var(--pp-sky-pale);
+  border-color: var(--pp-sky);
+}
+.pp-planner-btn.is-active,
+.pp-planner-btn[aria-pressed="true"] {
+  background: var(--pp-navy);
+  color: #ffffff;
+  border-color: var(--pp-navy);
+}
+.pp-planner-preset-note {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.pp-planner-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.pp-planner-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pp-planner-field label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pp-navy);
+}
+.pp-planner-field input,
+.pp-planner-field select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1.5px solid #6b7a90;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+  font: 600 15px/1.3 var(--pp-font-body);
+}
+.pp-planner-readouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.pp-planner-card {
+  background: linear-gradient(135deg, #14214d 0%, #1d2f6b 100%);
+  color: #f4f7ff;
+  border-radius: 14px;
+  padding: 15px 17px;
+  border: 1px solid #2b428a;
+}
+.pp-planner-card.pp-planner-card-alt {
+  background: #f5f9fc;
+  color: var(--pp-navy);
+  border: 1px solid var(--pp-sky-line);
+}
+.pp-planner-kicker {
+  display: block;
+  font: 700 12px/1.3 var(--pp-font-body);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--pp-gold-bright);
+  margin-bottom: 5px;
+}
+.pp-planner-card-alt .pp-planner-kicker { color: #0b5c7a; }
+.pp-planner-val {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 5px;
+}
+.pp-planner-card-alt .pp-planner-val { color: var(--pp-navy); }
+.pp-planner-sub {
+  display: block;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #d6e2fa;
+}
+.pp-planner-card-alt .pp-planner-sub { color: #4a5568; }
+.pp-meter-wrap {
+  height: 10px;
+  border-radius: 999px;
+  background: #e1e8f2;
+  overflow: hidden;
+  margin: 10px 0 8px;
+}
+.pp-meter-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.2s ease, background-color 0.2s ease;
+  background: #1f7450;
+}
+.pp-meter-bar.is-safe { background: #1f7450; }
+.pp-meter-bar.is-tight { background: #b86c08; }
+.pp-meter-bar.is-over { background: #b42318; }
+.pp-load-pill {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-top: 4px;
+}
+.pp-load-pill.is-safe { background: #e8f5ee; color: #16593c; border: 1px solid #a8dac0; }
+.pp-load-pill.is-tight { background: #fef4dc; color: #7c4704; border: 1px solid #e7c27c; }
+.pp-load-pill.is-over { background: #fdecec; color: #911c13; border: 1px solid #f0b2ae; }
+.pp-planner-advice {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0 0 14px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: var(--pale);
+  border: 1px solid var(--line);
+}
+.pp-chunk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.pp-chunk-cell {
+  border-radius: 12px;
+  padding: 11px 13px;
+  border: 1.5px dashed #b9c7db;
+  background: #f8fafd;
+}
+.pp-chunk-cell.is-active.is-safe { border-style: solid; border-color: #2f855a; background: #edf8f2; }
+.pp-chunk-cell.is-active.is-tight { border-style: solid; border-color: #c27803; background: #fff8e8; }
+.pp-chunk-cell.is-active.is-over { border-style: solid; border-color: #c53030; background: #fef0f0; }
+.pp-chunk-cell.is-idle { opacity: 0.72; }
+.pp-chunk-name {
+  display: block;
+  font-weight: 800;
+  font-size: 13.5px;
+  color: var(--pp-navy);
+}
+.pp-chunk-load {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 2px;
+}
+.pp-chunk-tag {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+.pp-planner-footnote {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+.pp-wide-table { min-width: 560px; }
+@media (max-width: 720px) {
+  .pp-planner-panel { padding: 15px 14px; }
+  .pp-planner-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pp-planner-readouts { grid-template-columns: 1fr; }
+  .pp-planner-btn { flex: 1 1 calc(50% - 8px); text-align: center; padding: 8px 10px; font-size: 12.5px; }
+}
+@media (max-width: 440px) {
+  .pp-planner-controls { grid-template-columns: 1fr; }
+}

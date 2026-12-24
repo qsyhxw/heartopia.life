@@ -1,0 +1,212 @@
+(function () {
+  var root = document.getElementById('pp-map-planner');
+  if (!root) return;
+
+  var cfg;
+  try {
+    cfg = JSON.parse(root.getAttribute('data-config') || '{}');
+  } catch (e) {
+    return;
+  }
+
+  var levelInput = document.getElementById('pp-arbor-level');
+  var cropsInput = document.getElementById('pp-plan-crops');
+  var treesInput = document.getElementById('pp-plan-trees');
+  var fencesInput = document.getElementById('pp-plan-fences');
+  var decorInput = document.getElementById('pp-plan-decor');
+  var chunksSelect = document.getElementById('pp-plan-chunks');
+
+  var outMaxPlots = document.getElementById('pp-out-max-plots');
+  var outToolTier = document.getElementById('pp-out-tool-tier');
+  var outNeighborSlots = document.getElementById('pp-out-neighbor-slots');
+  var outTotalLoad = document.getElementById('pp-out-total-load');
+  var outPerChunk = document.getElementById('pp-out-per-chunk');
+  var outStatus = document.getElementById('pp-out-status');
+  var outAdvice = document.getElementById('pp-out-advice');
+  var outMeterBar = document.getElementById('pp-out-meter-bar');
+  var presetTitle = document.getElementById('pp-preset-summary');
+  var chunkGrid = document.getElementById('pp-chunk-grid');
+
+  var levelBtns = Array.prototype.slice.call(root.querySelectorAll('[data-level-btn]'));
+  var presetBtns = Array.prototype.slice.call(root.querySelectorAll('[data-preset-btn]'));
+
+  var farmCfg = cfg.farm_plots || { base: 35, step: 5, step_levels: [3, 6, 8, 11, 16, 18, 21, 22, 26, 27, 29], max_level: 40 };
+  var chunkCap = Number(cfg.chunk_load_limit || 10000);
+  var weights = cfg.load_weights || { crop: 200, tree: 385, fence: 80, decor: 30 };
+  var presets = cfg.presets || [];
+  var activePresetId = presets.length ? presets[0].id : '';
+
+  function clampInt(val, min, max, fallback) {
+    var n = parseInt(val, 10);
+    if (isNaN(n)) return fallback;
+    return Math.max(min, Math.min(max, n));
+  }
+
+  function farmPlotsAt(level) {
+    var steps = farmCfg.step_levels || [];
+    var extra = 0;
+    for (var i = 0; i < steps.length; i++) {
+      if (steps[i] <= level) extra += Number(farmCfg.step || 5);
+    }
+    return Number(farmCfg.base || 35) + extra;
+  }
+
+  function toolTierFor(level) {
+    if (level >= 23) return 'Full Terraforming (Cliff Layer 10 + Water)';
+    if (level >= 13) return 'Highland Area + Inclines (Item Mode)';
+    return 'Item Mode Only (Move Buildings & Paths)';
+  }
+
+  function neighborTierFor(level) {
+    if (level >= 28) return 'All housing upgrades unlocked (Lv. 17/24/28)';
+    if (level >= 24) return 'Lv. 17 & Lv. 24 unlocked (next: Lv. 28)';
+    if (level >= 17) return 'Lv. 17 unlocked (next: Lv. 24 & Lv. 28)';
+    return 'Starter housing slots (first expansion: Lv. 17)';
+  }
+
+  function fmt(n) {
+    return Number(n).toLocaleString('en-US');
+  }
+
+  function setPressed(btns, attr, activeVal) {
+    for (var i = 0; i < btns.length; i++) {
+      var match = btns[i].getAttribute(attr) === String(activeVal);
+      btns[i].setAttribute('aria-pressed', match ? 'true' : 'false');
+      btns[i].classList.toggle('is-active', match);
+    }
+  }
+
+  function renderChunkGrid(perChunk, spanned) {
+    if (!chunkGrid) return;
+    var cells = Array.prototype.slice.call(chunkGrid.querySelectorAll('[data-chunk-cell]'));
+    var pct = Math.round((perChunk / chunkCap) * 100);
+    var stateCls = perChunk > chunkCap ? 'is-over' : (perChunk >= chunkCap * 0.75 ? 'is-tight' : 'is-safe');
+
+    for (var i = 0; i < cells.length; i++) {
+      var idx = i + 1;
+      var active = idx <= spanned;
+      cells[i].classList.remove('is-active', 'is-safe', 'is-tight', 'is-over', 'is-idle');
+      var loadEl = cells[i].querySelector('.pp-chunk-load');
+      var tagEl = cells[i].querySelector('.pp-chunk-tag');
+      if (active) {
+        cells[i].classList.add('is-active', stateCls);
+        if (loadEl) loadEl.textContent = fmt(perChunk) + ' / ' + fmt(chunkCap);
+        if (tagEl) tagEl.textContent = pct + '% used';
+      } else {
+        cells[i].classList.add('is-idle');
+        if (loadEl) loadEl.textContent = '0 / ' + fmt(chunkCap);
+        if (tagEl) tagEl.textContent = 'Reserve chunk';
+      }
+    }
+  }
+
+  function update() {
+    var level = clampInt(levelInput.value, 1, Number(farmCfg.max_level || 40), 23);
+    var maxPlots = farmPlotsAt(level);
+    var crops = clampInt(cropsInput.value, 0, 90, 0);
+    var trees = clampInt(treesInput.value, 0, 60, 0);
+    var fences = clampInt(fencesInput.value, 0, 120, 0);
+    var decor = clampInt(decorInput.value, 0, 150, 0);
+    var spanned = clampInt(chunksSelect.value, 1, 4, 1);
+
+    var totalLoad = crops * Number(weights.crop) + trees * Number(weights.tree) + fences * Number(weights.fence) + decor * Number(weights.decor);
+    var perChunk = Math.ceil(totalLoad / spanned);
+    var minChunks = Math.max(1, Math.ceil(totalLoad / chunkCap));
+    var pct = Math.round((perChunk / chunkCap) * 100);
+
+    if (outMaxPlots) outMaxPlots.textContent = maxPlots + ' plots (Lv. ' + level + ')';
+    if (outToolTier) outToolTier.textContent = toolTierFor(level);
+    if (outNeighborSlots) outNeighborSlots.textContent = neighborTierFor(level);
+    if (outTotalLoad) outTotalLoad.textContent = fmt(totalLoad) + ' est. load';
+    if (outPerChunk) outPerChunk.textContent = fmt(perChunk) + ' / ' + fmt(chunkCap) + ' (' + pct + '%)';
+
+    if (outMeterBar) {
+      outMeterBar.style.width = Math.min(100, pct) + '%';
+      outMeterBar.classList.remove('is-safe', 'is-tight', 'is-over');
+      outMeterBar.classList.add(perChunk > chunkCap ? 'is-over' : (perChunk >= chunkCap * 0.75 ? 'is-tight' : 'is-safe'));
+    }
+
+    var notes = [];
+    if (crops > maxPlots) {
+      notes.push('Planned crops (' + crops + ') exceed your Lv. ' + level + ' planet limit (' + maxPlots + ' plots)—raise Luca Arbor or trim ' + (crops - maxPlots) + ' plots.');
+    }
+    if (perChunk > chunkCap) {
+      if (outStatus) {
+        outStatus.textContent = 'Over 10,000 Chunk Limit';
+        outStatus.className = 'pp-load-pill is-over';
+      }
+      notes.push('Exceeds 10,000 load per 16x16 chunk. Straddle at least ' + minChunks + ' chunks (e.g., a 4-chunk cross intersection) or spread trees and crops out.');
+    } else if (perChunk >= chunkCap * 0.75) {
+      if (outStatus) {
+        outStatus.textContent = 'Tight Budget (' + pct + '%)';
+        outStatus.className = 'pp-load-pill is-tight';
+      }
+      notes.push('Fits inside ' + spanned + (spanned === 1 ? ' chunk' : ' chunks') + ', leaving ' + fmt(chunkCap - perChunk) + ' load headroom per chunk for paths or extra furniture.');
+    } else {
+      if (outStatus) {
+        outStatus.textContent = 'Safe Budget (' + pct + '%)';
+        outStatus.className = 'pp-load-pill is-safe';
+      }
+      notes.push('Fits comfortably across ' + spanned + (spanned === 1 ? ' chunk' : ' chunks') + ' with ' + fmt(chunkCap - perChunk) + ' load headroom per chunk.');
+    }
+
+    if (outAdvice) outAdvice.textContent = notes.join(' ');
+    setPressed(levelBtns, 'data-level-btn', level);
+    setPressed(presetBtns, 'data-preset-btn', activePresetId);
+    renderChunkGrid(perChunk, spanned);
+  }
+
+  function applyPreset(id) {
+    var found = null;
+    for (var i = 0; i < presets.length; i++) {
+      if (presets[i].id === id) {
+        found = presets[i];
+        break;
+      }
+    }
+    if (!found) return;
+    activePresetId = found.id;
+    levelInput.value = String(found.recommended_level);
+    cropsInput.value = String(found.crops);
+    treesInput.value = String(found.trees);
+    fencesInput.value = String(found.fences);
+    decorInput.value = String(found.decor);
+    chunksSelect.value = String(found.chunks);
+    if (presetTitle) presetTitle.textContent = found.name + ': ' + found.summary;
+    update();
+  }
+
+  levelBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activePresetId = '';
+      levelInput.value = btn.getAttribute('data-level-btn') || '23';
+      update();
+    });
+  });
+
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyPreset(btn.getAttribute('data-preset-btn') || '');
+    });
+  });
+
+  [levelInput, cropsInput, treesInput, fencesInput, decorInput, chunksSelect].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener('input', function () {
+      activePresetId = '';
+      if (presetTitle) presetTitle.textContent = 'Custom layout calculation (using community-reported Area Load estimates).';
+      update();
+    });
+    el.addEventListener('change', function () {
+      activePresetId = '';
+      if (presetTitle) presetTitle.textContent = 'Custom layout calculation (using community-reported Area Load estimates).';
+      update();
+    });
+  });
+
+  if (presets.length) {
+    applyPreset(presets[0].id);
+  } else {
+    update();
+  }
+})();

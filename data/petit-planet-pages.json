@@ -100,7 +100,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-23",
+      "updated": "2026-12-25",
       "og_image": "/assets/petit-planet/planet.webp"
     },
     {
@@ -173,13 +173,13 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-25",
       "og_image": "/assets/petit-planet/frames/hexia-biome.webp",
       "related": [
+        "map",
         "beginner-guide",
         "neighbors",
         "flower-breeding",
-        "codes",
         ""
       ]
     },
@@ -193,13 +193,13 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-23",
+      "updated": "2026-12-25",
       "og_image": "/assets/petit-planet/frames/beginner-planetmaker.webp",
       "related": [
+        "map",
         "starsea-voyage",
         "incline",
         "hexia-vs-taffeh",
-        "neighbors",
         ""
       ]
     },
@@ -313,12 +313,12 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-25",
       "og_image": "/assets/petit-planet/frames/incline-terraces.webp",
       "related": [
+        "map",
         "beginner-guide",
         "materials",
-        "snowberry-islet",
         "flower-breeding",
         ""
       ]
@@ -542,6 +542,26 @@
         "neighbors",
         "starsea-voyage",
         "beginner-guide",
+        ""
+      ]
+    },
+    {
+      "slug": "map",
+      "title": "Petit Planet Map Size, Planner, Editor & Layout Ideas",
+      "h1": "Petit Planet Map Size, Planner & Layout Ideas",
+      "description": "Plan your Petit Planet map ({map_width}x{map_height}): use our {chunk_load_limit:,} Area Load calculator, building footprints, terraforming rules & layout ideas.",
+      "section": "Building",
+      "format": "other",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-25",
+      "og_image": "/assets/petit-planet/frames/map-planetmaker-load.webp",
+      "related": [
+        "incline",
+        "beginner-guide",
+        "hexia-vs-taffeh",
+        "flower-breeding",
         ""
       ]
     },
@@ -1979,5 +1999,135 @@
       200
     ],
     "backpack_cap": 10
+  },
+  "map_specs": {
+    "width": 169,
+    "height": 140,
+    "chunk_size": 16,
+    "chunk_cols": 13,
+    "chunk_rows": 12,
+    "chunk_load_limit": 10000,
+    "max_cliff_layers": 9,
+    "max_total_layer": 10,
+    "hexia_grass": 16340,
+    "hexia_beach": 4849,
+    "taffeh_grass": 16375,
+    "taffeh_beach": 4843,
+    "farm_plots": {
+      "base": 35,
+      "step": 5,
+      "step_levels": [3, 6, 8, 11, 16, 18, 21, 22, 26, 27, 29],
+      "max_level": 40
+    },
+    "load_weights": {
+      "crop": 200,
+      "tree": 385,
+      "fence": 80,
+      "decor": 30
+    },
+    "footprints": [
+      {
+        "name": "Neighbor Center Plaza",
+        "size": "20x27",
+        "status": "Locked landmark",
+        "rule": "Fixed on grass (Layer 1 platform); cannot be moved, rotated, or deleted."
+      },
+      {
+        "name": "Station (Elsasani Pier)",
+        "size": "16x20",
+        "status": "Locked landmark",
+        "rule": "Fixed coastal pier spanning beach into open sea; cannot be moved."
+      },
+      {
+        "name": "Glenn's Goods",
+        "size": "7x7",
+        "status": "Movable (Free)",
+        "rule": "Relocate anytime via Planetmaker Item Mode; keep open tiles around all sides and corners."
+      },
+      {
+        "name": "Player House (Cozy Villa)",
+        "size": "5x5",
+        "status": "Movable (Free)",
+        "rule": "Needs 1.5 flat cells in front of the door before a drop/coast and 2.5 cells before higher cliffs or water."
+      },
+      {
+        "name": "Omni-Gallery",
+        "size": "4x6",
+        "status": "Movable (Free)",
+        "rule": "Requires level ground with open clearance from neighboring buildings and trees."
+      },
+      {
+        "name": "Neighbor House (All 10 Neighbors)",
+        "size": "4x5",
+        "status": "Movable (Free)",
+        "rule": "Same door clearance as Cozy Villa (1.5 cells before drops, 2.5 cells before cliffs/water)."
+      },
+      {
+        "name": "Simple Wooden Ramp / Advanced Steps",
+        "size": "1x3 / 2x3",
+        "status": "Craftable",
+        "rule": "Simple Wooden Ramp is 1x3; Grassy Ramp, Mossy Stone Slope, and Garden/Park/Iron/Fluorite Steps are 2x3."
+      },
+      {
+        "name": "Simple Wooden Bridge / Advanced Bridges",
+        "size": "1-wide / 2-wide",
+        "status": "Craftable",
+        "rule": "Simple Wooden Bridge is 1 cell wide; Petal, Lightwood, Teak, Arch, Iron, and Suspension Bridges are 2 cells wide and need flat banks of equal height."
+      }
+    ],
+    "presets": [
+      {
+        "id": "plaza-village",
+        "name": "Plaza-Centric Village",
+        "tier": "Early Game (Lv. 1–22 · No Terraforming)",
+        "recommended_level": 13,
+        "crops": 35,
+        "trees": 8,
+        "fences": 20,
+        "decor": 18,
+        "chunks": 2,
+        "best_for": "Fast daily chores before Lv. 23 Landscaping unlocks",
+        "summary": "Keep Glenn's Goods, Omni-Gallery, and Neighbor houses clustered around the 20x27 Neighbor Center Plaza, with your 35–55 crop plots tucked behind the Luca Arbor across 2 chunks."
+      },
+      {
+        "id": "four-chunk-farm",
+        "name": "4-Chunk Cross Mega-Farm",
+        "tier": "Endgame Economy (Lv. 29–40 · Max 90 Plots)",
+        "recommended_level": 29,
+        "crops": 90,
+        "trees": 12,
+        "fences": 36,
+        "decor": 12,
+        "chunks": 4,
+        "best_for": "Fitting all 90 max farm plots together without hitting 10,000 Area Load",
+        "summary": "Center your 90 crop plots directly over the intersection where four 16x16 chunks meet (about 22–23 crops per chunk) so every chunk stays comfortably under the 10,000 Area Load cap."
+      },
+      {
+        "id": "river-islets",
+        "name": "River & Waterfall Islets",
+        "tier": "Lv. 23+ Landscaping (Water Mode)",
+        "recommended_level": 23,
+        "crops": 40,
+        "trees": 16,
+        "fences": 24,
+        "decor": 30,
+        "chunks": 3,
+        "best_for": "Scenic archipelago village with 2-wide bridges and waterfalls",
+        "summary": "Carve looping channels and level-2+ waterfall ledges (always capped on both sides by same-height cliffs) to give each Neighbor cottage its own bridged islet across 3+ chunks."
+      },
+      {
+        "id": "mountain-terraces",
+        "name": "Multi-Tier Mountain Village",
+        "tier": "Lv. 23+ Landscaping (Cliff Mode)",
+        "recommended_level": 25,
+        "crops": 30,
+        "trees": 18,
+        "fences": 28,
+        "decor": 24,
+        "chunks": 3,
+        "best_for": "Vertical panoramas, tiered gardens, and hilltop Cozy Villa views",
+        "summary": "Step terraces up from Layer 1 through Layer 6–10 using 3x3 base support on Layer 5+ cliffs, linked by 2x3 stone steps and elevated orchards spread across 3 chunks."
+      }
+    ]
   }
 }
