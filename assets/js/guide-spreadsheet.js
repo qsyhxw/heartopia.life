@@ -26,17 +26,11 @@
   const progressEl = document.getElementById("sheet-progress");
   const sortEl = document.getElementById("sheet-sort");
   const statusEl = document.getElementById("sheet-status");
-  const feedbackEl = document.getElementById("copy-feedback");
-  const manualBoxEl = document.getElementById("manual-copy-box");
-  const manualAreaEl = document.getElementById("manual-copy-text");
   const theadEl = document.getElementById("sheet-thead");
   const tbodyEl = document.getElementById("sheet-tbody");
   const showAllBtn = document.getElementById("sheet-show-all");
   const sourceLinkEl = document.getElementById("sheet-source-link");
   const resetBtn = document.getElementById("sheet-reset");
-  const dlCurrentBtn = document.getElementById("export-current-csv");
-  const copyTsvBtn = document.getElementById("copy-sheets-tsv");
-  const dlMasterBtn = document.getElementById("export-master-csv");
   const totalCollectedEl = document.getElementById("hero-collected-count");
   const menuBtn = document.getElementById("mobile-menu-toggle");
   const mobileMenu = document.getElementById("mobile-menu");
@@ -117,148 +111,6 @@
       }
     }
     return String(value);
-  }
-
-  function safeSpreadsheetCell(val) {
-    const text = val === null || val === undefined ? "" : String(val);
-    if (/^[=+\-@\t\r]/.test(text)) {
-      return "'" + text;
-    }
-    return text;
-  }
-
-  function csvEscape(val) {
-    const text = safeSpreadsheetCell(val);
-    if (/[",\r\n]/.test(text)) {
-      return '"' + text.replace(/"/g, '""') + '"';
-    }
-    return text;
-  }
-
-  function tsvEscape(val) {
-    return safeSpreadsheetCell(val).replace(/[\t\r\n]+/g, " ");
-  }
-
-  function buildSheetCsv(sheet, rows, savedSet) {
-    const headers = ["Collected"].concat(sheet.columns.map(function (c) { return c.label; }));
-    const lines = [headers.map(csvEscape).join(",")];
-    rows.forEach(function (row) {
-      const done = isRowCollected(sheet, row, savedSet) ? "Yes" : "No";
-      const vals = [done].concat(sheet.columns.map(function (c) {
-        const v = row.cells[c.key];
-        return v === null || v === undefined ? "" : v;
-      }));
-      lines.push(vals.map(csvEscape).join(","));
-    });
-    return "\uFEFF" + lines.join("\r\n") + "\r\n";
-  }
-
-  function buildSheetTsv(sheet, rows, savedSet) {
-    const headers = ["Collected"].concat(sheet.columns.map(function (c) { return c.label; }));
-    const lines = [headers.map(tsvEscape).join("\t")];
-    rows.forEach(function (row) {
-      const done = isRowCollected(sheet, row, savedSet) ? "Yes" : "No";
-      const vals = [done].concat(sheet.columns.map(function (c) {
-        const v = row.cells[c.key];
-        return v === null || v === undefined ? "" : v;
-      }));
-      lines.push(vals.map(tsvEscape).join("\t"));
-    });
-    return lines.join("\n");
-  }
-
-  function buildMasterCsv() {
-    const headers = ["Sheet", "Name", "Category / Group", "Location / Source", "Level / Tier", "Price / Value", "Details", "Collected"];
-    const lines = [headers.map(csvEscape).join(",")];
-    payload.sheets.forEach(function (sheet) {
-      const savedSet = getSavedSet(sheet);
-      sheet.rows.forEach(function (row) {
-        const done = isRowCollected(sheet, row, savedSet) ? "Yes" : "No";
-        const vals = [
-          sheet.title,
-          row.master.name,
-          row.master.group,
-          row.master.location,
-          row.master.level,
-          row.master.value,
-          row.master.details,
-          done
-        ];
-        lines.push(vals.map(csvEscape).join(","));
-      });
-    });
-    return "\uFEFF" + lines.join("\r\n") + "\r\n";
-  }
-
-  function triggerDownload(filename, content) {
-    const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-  }
-
-  function setFeedback(msg, isManual, manualContent) {
-    if (feedbackEl) {
-      feedbackEl.textContent = msg || "";
-    }
-    if (manualBoxEl && manualAreaEl) {
-      if (isManual) {
-        manualAreaEl.value = manualContent || "";
-        manualBoxEl.hidden = false;
-        manualAreaEl.focus();
-        manualAreaEl.select();
-      } else {
-        manualBoxEl.hidden = true;
-        manualAreaEl.value = "";
-      }
-    }
-  }
-
-  function copyTextStrict(text, label) {
-    function fallbackCopy() {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.top = "-9999px";
-      document.body.appendChild(ta);
-      ta.select();
-      let ok = false;
-      try {
-        ok = document.execCommand("copy") === true;
-      } catch (e) {
-        ok = false;
-      }
-      document.body.removeChild(ta);
-      if (ok) {
-        setFeedback("Copied " + label + " (paste directly into Google Sheets).", false);
-      } else {
-        setFeedback("Copy manually from the box below.", true, text);
-      }
-    }
-
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      try {
-        const p = navigator.clipboard.writeText(text);
-        if (p && typeof p.then === "function") {
-          p.then(function () {
-            setFeedback("Copied " + label + " (paste directly into Google Sheets).", false);
-          }, function () {
-            fallbackCopy();
-          });
-          return;
-        }
-      } catch (e) {
-        fallbackCopy();
-        return;
-      }
-    }
-    fallbackCopy();
   }
 
   function getActiveSheet() {
@@ -366,7 +218,6 @@
       return acc + (isRowCollected(sheet, r, savedSet) ? 1 : 0);
     }, 0);
 
-    // Header
     if (theadEl) {
       theadEl.textContent = "";
       const tr = document.createElement("tr");
@@ -407,7 +258,6 @@
       theadEl.appendChild(tr);
     }
 
-    // Body
     if (tbodyEl) {
       tbodyEl.textContent = "";
       if (!rows.length) {
@@ -509,7 +359,6 @@
       state.query = "";
       if (searchEl) searchEl.value = "";
     }
-    setFeedback("", false);
     renderTabs();
     populateSheetControls(sheet);
     renderTable();
@@ -578,58 +427,15 @@
       if (filterSelectEl) filterSelectEl.value = "all";
       if (progressEl) progressEl.value = "all";
       if (sortEl) sortEl.value = state.sortKey + ":" + state.sortDir;
-      setFeedback("", false);
       renderTable();
     });
   }
 
-  if (dlCurrentBtn) {
-    dlCurrentBtn.addEventListener("click", function () {
-      const sheet = getActiveSheet();
-      const savedSet = getSavedSet(sheet);
-      const rows = getFilteredSortedRows(sheet, savedSet);
-      const csv = buildSheetCsv(sheet, rows, savedSet);
-      triggerDownload("heartopia-" + sheet.id + "-sheet.csv", csv);
-      setFeedback("Downloaded heartopia-" + sheet.id + "-sheet.csv (" + rows.length + " rows).", false);
-    });
-  }
-
-  if (copyTsvBtn) {
-    copyTsvBtn.addEventListener("click", function () {
-      const sheet = getActiveSheet();
-      const savedSet = getSavedSet(sheet);
-      const rows = getFilteredSortedRows(sheet, savedSet);
-      const tsv = buildSheetTsv(sheet, rows, savedSet);
-      copyTextStrict(tsv, rows.length + " " + sheet.title + " rows");
-    });
-  }
-
-  if (dlMasterBtn) {
-    dlMasterBtn.addEventListener("click", function () {
-      const csv = buildMasterCsv();
-      triggerDownload("heartopia-master-guide-spreadsheet.csv", csv);
-      setFeedback("Downloaded heartopia-master-guide-spreadsheet.csv (" + payload.totalEntries + " rows across " + payload.sheets.length + " sheets).", false);
-    });
-  }
-
-  // Expose pure helpers for automated verification
   window.heartopiaSpreadsheetApi = {
     getState: function () { return Object.assign({}, state); },
-    selectSheet: selectSheet,
-    buildSheetCsv: function () {
-      const sheet = getActiveSheet();
-      const savedSet = getSavedSet(sheet);
-      return buildSheetCsv(sheet, getFilteredSortedRows(sheet, savedSet), savedSet);
-    },
-    buildSheetTsv: function () {
-      const sheet = getActiveSheet();
-      const savedSet = getSavedSet(sheet);
-      return buildSheetTsv(sheet, getFilteredSortedRows(sheet, savedSet), savedSet);
-    },
-    buildMasterCsv: buildMasterCsv
+    selectSheet: selectSheet
   };
 
-  // Init from URL parameters (?sheet=fish&q=shark or #sheet-fish)
   const params = new URLSearchParams(window.location.search);
   const hashSheet = (window.location.hash || "").replace(/^#sheet-/, "");
   const initialSheet = params.get("sheet") || (sheetMap.has(hashSheet) ? hashSheet : payload.sheets[0].id);

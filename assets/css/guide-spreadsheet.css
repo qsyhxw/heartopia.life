@@ -347,6 +347,9 @@ summary:focus-visible {
     width: 100%;
     gap: 0.35rem;
   }
+  .export-group .btn:nth-child(3) {
+    grid-column: 1 / -1;
+  }
   .btn {
     min-height: 36px;
     padding: 0.3rem 0.5rem;
@@ -591,37 +594,6 @@ summary:focus-visible {
 .sheet-status-text {
   margin: 0;
   font-weight: 600;
-}
-
-.copy-feedback {
-  margin: 0;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--sage);
-}
-
-.manual-copy-box {
-  margin-top: 0.5rem;
-  padding: 0.65rem;
-  border-radius: 10px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface-alt);
-}
-
-.manual-copy-box[hidden] {
-  display: none;
-}
-
-.manual-copy-box textarea {
-  width: 100%;
-  min-height: 88px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.8rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  padding: 0.45rem;
-  color: var(--ink);
-  background: #ffffff;
 }
 
 /* Spreadsheet Table */

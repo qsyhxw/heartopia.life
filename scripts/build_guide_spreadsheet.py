@@ -133,14 +133,6 @@ def build_sheets_payload(datasets: dict) -> dict:
             "filterValue": cat,
             "cells": cells,
             "searchText": make_search_text(cells),
-            "master": {
-                "name": cells["name"],
-                "group": cat,
-                "location": avail,
-                "level": f"Lv. {r.get('level')}" if r.get("level") is not None else "",
-                "value": f"T1 {t1} / T4 {t4} G" if t4 is not None else "",
-                "details": f"Ingredients: {ing_str}; Energy: {en_str}",
-            },
         })
     rec_rows.sort(key=lambda x: (-(x["cells"]["t4"] or 0), x["cells"]["name"]))
     sheets.append({
@@ -189,14 +181,6 @@ def build_sheets_payload(datasets: dict) -> dict:
             "filterValue": loc,
             "cells": cells,
             "searchText": make_search_text(cells),
-            "master": {
-                "name": cells["name"],
-                "group": cat,
-                "location": loc,
-                "level": f"Lv. {f.get('level')}" if f.get("level") is not None else "",
-                "value": f"Up to {f.get('maxValue')} G" if f.get("maxValue") is not None else cells["value"],
-                "details": f"Shadow: {cells['shadow']}; {cells['schedule']}",
-            },
         })
     fish_rows.sort(key=lambda x: (-(x["cells"]["maxValue"] or 0), x["cells"]["name"]))
     sheets.append({
@@ -245,14 +229,6 @@ def build_sheets_payload(datasets: dict) -> dict:
             "filterValue": loc,
             "cells": cells,
             "searchText": make_search_text(cells),
-            "master": {
-                "name": disp_name,
-                "group": cat,
-                "location": loc,
-                "level": f"Lv. {b.get('level')}" if b.get("level") is not None else "",
-                "value": "",
-                "details": f"Weather: {cells['weather']}; Time: {cells['time']}",
-            },
         })
     bird_rows.sort(key=lambda x: (x["cells"]["level"] if x["cells"]["level"] is not None else 999, x["cells"]["name"]))
     sheets.append({
@@ -295,14 +271,6 @@ def build_sheets_payload(datasets: dict) -> dict:
             "filterValue": cat,
             "cells": cells,
             "searchText": make_search_text(cells),
-            "master": {
-                "name": cells["name"],
-                "group": cat,
-                "location": loc,
-                "level": f"Lv. {i.get('level')}" if i.get("level") is not None else "",
-                "value": "",
-                "details": f"Weather: {cells['weather']}; Time: {cells['schedule']}",
-            },
         })
     ins_rows.sort(key=lambda x: (x["cells"]["level"] if x["cells"]["level"] is not None else 999, x["cells"]["name"]))
     sheets.append({
@@ -342,14 +310,6 @@ def build_sheets_payload(datasets: dict) -> dict:
             "filterValue": grp,
             "cells": cells,
             "searchText": make_search_text(cells),
-            "master": {
-                "name": cells["name"],
-                "group": grp,
-                "location": "",
-                "level": "",
-                "value": cells["reward"],
-                "details": cells["objective"],
-            },
         })
     ach_rows.sort(key=lambda x: (x["cells"]["group"], x["cells"]["name"]))
     sheets.append({
@@ -390,14 +350,6 @@ def build_sheets_payload(datasets: dict) -> dict:
             "filterValue": cat,
             "cells": cells,
             "searchText": make_search_text(cells),
-            "master": {
-                "name": cells["name"],
-                "group": cat,
-                "location": loc,
-                "level": "",
-                "value": f"{c.get('sellValue')} G" if c.get("sellValue") is not None else "",
-                "details": f"Energy: {c.get('energy') if c.get('energy') is not None else '-'}; {cells['availability']}",
-            },
         })
     col_rows.sort(key=lambda x: (-(x["cells"]["sellValue"] or 0), x["cells"]["name"]))
     sheets.append({
@@ -438,14 +390,6 @@ def build_sheets_payload(datasets: dict) -> dict:
             "filterValue": cat,
             "cells": cells,
             "searchText": make_search_text(cells),
-            "master": {
-                "name": cells["name"],
-                "group": cat,
-                "location": cells["availability"],
-                "level": "",
-                "value": f"{g.get('buyPrice')} G" if g.get("buyPrice") is not None else "",
-                "details": f"Used in {g.get('recipeCount') or 0} recipes",
-            },
         })
     ing_rows.sort(key=lambda x: (-(x["cells"]["recipeCount"] or 0), x["cells"]["name"]))
     sheets.append({
@@ -485,14 +429,6 @@ def build_sheets_payload(datasets: dict) -> dict:
             "filterValue": cat,
             "cells": cells,
             "searchText": make_search_text(cells),
-            "master": {
-                "name": cells["name"],
-                "group": cat,
-                "location": seller,
-                "level": "",
-                "value": f"{it.get('price')} G" if it.get("price") is not None else "",
-                "details": f"Sold by {seller}",
-            },
         })
     itm_rows.sort(key=lambda x: (-(x["cells"]["price"] or 0), x["cells"]["name"]))
     sheets.append({
@@ -532,14 +468,6 @@ def build_sheets_payload(datasets: dict) -> dict:
             "filterValue": ctype,
             "cells": cells,
             "searchText": make_search_text(cells),
-            "master": {
-                "name": cells["name"],
-                "group": ctype,
-                "location": "Garden Plot",
-                "level": "",
-                "value": f"{cp.get('seedPrice')} G seed" if cp.get("seedPrice") is not None else "",
-                "details": f"Growth: {cells['growthTime']}; Recipe uses: {cp.get('recipeCount') or 0}",
-            },
         })
     crop_rows.sort(key=lambda x: (x["cells"]["growthMinutes"] if x["cells"]["growthMinutes"] is not None else 99999, x["cells"]["name"]))
     sheets.append({
@@ -580,14 +508,6 @@ def build_sheets_payload(datasets: dict) -> dict:
             "filterValue": role,
             "cells": cells,
             "searchText": make_search_text(cells),
-            "master": {
-                "name": cells["name"],
-                "group": role,
-                "location": loc,
-                "level": "",
-                "value": "",
-                "details": f"Gifts: {cells['gifts']}",
-            },
         })
     npc_rows.sort(key=lambda x: x["cells"]["name"])
     sheets.append({
@@ -626,14 +546,6 @@ def build_sheets_payload(datasets: dict) -> dict:
             "filterValue": loc,
             "cells": cells,
             "searchText": make_search_text(cells),
-            "master": {
-                "name": cells["name"],
-                "group": compact(w.get("category")) or "Common",
-                "location": loc,
-                "level": "",
-                "value": "",
-                "details": f"Weather: {cells['weather']}; Favorite foods: {favs}",
-            },
         })
     wild_rows.sort(key=lambda x: x["cells"]["name"])
     sheets.append({
@@ -677,14 +589,6 @@ def build_sheets_payload(datasets: dict) -> dict:
             "filterValue": f"{stars}-Star",
             "cells": cells,
             "searchText": make_search_text(cells),
-            "master": {
-                "name": disp,
-                "group": color,
-                "location": "Flower Bed",
-                "level": f"{stars}-Star",
-                "value": "",
-                "details": f"Parents: {pairs}; Results: {results}",
-            },
         })
     flw_rows.sort(key=lambda x: (x["cells"]["stars"] or 0, x["cells"]["name"]))
     sheets.append({
@@ -727,33 +631,33 @@ def render_html(payload: dict, css_v: str, data_v: str, js_v: str) -> str:
     sheets = payload["sheets"]
     default_sheet = sheets[0]
 
-    title = "Heartopia Guide Spreadsheet: Live Master Sheet and CSV"
+    title = "Heartopia Guide Spreadsheet: Live 12-Sheet Master Table"
     description = (
-        f"Filter {total} Heartopia recipes, fish, birds, insects, crops, and NPCs across {sheet_count} live sheets, "
-        "track progress, or export CSV and TSV for Google Sheets."
+        f"Browse and filter {total} Heartopia recipes, fish, birds, insects, crops, and NPCs across {sheet_count} live sheets "
+        "with instant sorting and synced progress."
     )
     if len(description) > 155:
         description = (
-            f"Filter {total} Heartopia recipes, fish, birds, insects, crops, and NPCs across {sheet_count} sheets, "
-            "or export CSV and TSV for Google Sheets."
+            f"Browse {total} Heartopia recipes, fish, birds, insects, crops, and NPCs across {sheet_count} live sheets "
+            "with instant sorting and synced progress."
         )
 
     faqs = [
         (
             "How is this Heartopia guide spreadsheet different from community Google Sheets?",
-            f"Community Google Sheets often slow down or hit view limits during active events. This page reads the live Heartopia.Life database ({total} rows across {sheet_count} sheets), lets you sort and filter instantly on desktop or mobile, and exports clean CSV or TSV files anytime."
+            f"Community Google Sheets often slow down or hit view limits during active events. This page reads the live Heartopia.Life database ({total} rows across {sheet_count} sheets) directly in your browser with instant column sorting, mobile-friendly scrolling, and zero loading delays."
         ),
         (
-            "How do I import this data into Google Sheets or Excel?",
-            "Choose any tab and click Copy for Google Sheets (TSV) to paste straight into cell A1 with automatic columns, or click Download Sheet (.csv) or Download Master Workbook (.csv) and use File > Import in Google Sheets or Excel."
+            "How do I find the highest-paying Heartopia recipes and fish here?",
+            "Stay on the Recipes tab (sorted by Tier 4 sell price by default) or click the Fish tab (sorted by Max Sell). You can click any column header to sort ascending or descending, or filter by category, location, and uncollected status."
         ),
         (
             "Does ticking items in the Done column sync with My Progress?",
-            "Yes. Every tab uses the exact same browser localStorage keys as the Heartopia.Life database pages and the My Progress dashboard, so checks stay synchronized without creating an account."
+            "Yes. Every tab uses the exact same browser localStorage keys as the Heartopia.Life database pages and the My Progress dashboard, so checks stay synchronized without creating an account. You can back up your personal checkboxes anytime on My Progress."
         ),
         (
             "Which Heartopia categories are included in the master sheet?",
-            f"The workbook covers all {sheet_count} structured database tables: Recipes ({len(sheets[0]['rows'])}), Fish ({len(sheets[1]['rows'])}), Birds ({len(sheets[2]['rows'])}), Insects ({len(sheets[3]['rows'])}), Achievements ({len(sheets[4]['rows'])}), Collectibles ({len(sheets[5]['rows'])}), Ingredients ({len(sheets[6]['rows'])}), Items ({len(sheets[7]['rows'])}), Crops ({len(sheets[8]['rows'])}), NPCs ({len(sheets[9]['rows'])}), Wildlife ({len(sheets[10]['rows'])}), and Flowers ({len(sheets[11]['rows'])})."
+            f"The live workbook covers all {sheet_count} structured database tables: Recipes ({len(sheets[0]['rows'])}), Fish ({len(sheets[1]['rows'])}), Birds ({len(sheets[2]['rows'])}), Insects ({len(sheets[3]['rows'])}), Achievements ({len(sheets[4]['rows'])}), Collectibles ({len(sheets[5]['rows'])}), Ingredients ({len(sheets[6]['rows'])}), Items ({len(sheets[7]['rows'])}), Crops ({len(sheets[8]['rows'])}), NPCs ({len(sheets[9]['rows'])}), Wildlife ({len(sheets[10]['rows'])}), and Flowers ({len(sheets[11]['rows'])})."
         ),
     ]
 
@@ -969,12 +873,12 @@ def render_html(payload: dict, css_v: str, data_v: str, js_v: str) -> str:
         <p class="hero-meta">Heartopia.Life · Updated {UPDATED_DATE} · {sheet_count} Sheets · {total} Entries</p>
       </div>
       <h1 class="hero-title">Heartopia Guide Spreadsheet</h1>
-      <p class="hero-answer">Switch between all {sheet_count} live Heartopia data sheets ({total} total entries) to sort sell prices, filter spawn rules, tick collection progress synced with My Progress, or export clean CSV and TSV files straight into Google Sheets and Excel.</p>
+      <p class="hero-answer">Skip throttled Google Sheets: switch between all {sheet_count} live Heartopia data sheets ({total} total entries) right in your browser to sort sell prices, filter spawn rules, and tick collection progress synced automatically with My Progress.</p>
       <div class="hero-stats">
         <span class="stat-pill">{sheet_count} Live Sheets</span>
         <span class="stat-pill">{total} Database Rows</span>
         <span class="stat-pill" id="hero-collected-count">0 / {total} tracked</span>
-        <span class="stat-pill">CSV &amp; Google Sheets TSV Export</span>
+        <span class="stat-pill">Instant Sort &amp; Browser Progress Sync</span>
       </div>
     </section>
 
@@ -1015,21 +919,14 @@ def render_html(payload: dict, css_v: str, data_v: str, js_v: str) -> str:
 
         <div class="toolbar-actions">
           <div class="export-group">
-            <button type="button" id="export-current-csv" class="btn btn-primary">Download Sheet (.csv)</button>
-            <button type="button" id="copy-sheets-tsv" class="btn btn-secondary">Copy for Google Sheets (TSV)</button>
-            <button type="button" id="export-master-csv" class="btn btn-secondary">Download All {total} Rows (.csv)</button>
-            <button type="button" id="sheet-reset" class="btn btn-ghost">Reset</button>
+            <a href="/tools/recipe-calculator/" class="btn btn-primary">Recipe Profit Calculator</a>
+            <a href="/tools/my-progress/" class="btn btn-secondary">Backup My Progress</a>
+            <button type="button" id="sheet-reset" class="btn btn-ghost">Reset Filters</button>
           </div>
         </div>
 
         <div class="sheet-status-bar">
           <p id="sheet-status" class="sheet-status-text" aria-live="polite">Showing {min(INITIAL_STATIC_ROWS, len(default_sheet["rows"]))} of {len(default_sheet["rows"])} matching Recipes (0/{len(default_sheet["rows"])} collected)</p>
-          <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
-        </div>
-
-        <div id="manual-copy-box" class="manual-copy-box" hidden>
-          <label for="manual-copy-text" class="filter-label">Press Ctrl+C (Cmd+C on Mac) to copy TSV for Google Sheets:</label>
-          <textarea id="manual-copy-text" readonly></textarea>
         </div>
       </div>
 
@@ -1052,21 +949,21 @@ def render_html(payload: dict, css_v: str, data_v: str, js_v: str) -> str:
 
     <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
 
-    <section class="content-section" id="google-sheets-import">
-      <h2 class="section-title">How to Use or Export to Google Sheets and Excel</h2>
-      <p class="section-lead">Use the live workbench above directly in your browser, or take a personal copy into Google Sheets, Microsoft Excel, or LibreOffice Calc in seconds.</p>
+    <section class="content-section" id="how-to-use-master-sheet">
+      <h2 class="section-title">How to Use the Live Heartopia Master Sheet</h2>
+      <p class="section-lead">Use the workbench above as your fast, always-updated browser spreadsheet instead of juggling slow community Google Sheets across desktop and mobile.</p>
       <ol class="steps-grid">
         <li class="step-card">
-          <strong>1. Pick a tab and filter first</strong>
-          <p>Select any of the {sheet_count} tabs (such as Recipes, Fish, or Crops), narrow by category or uncollected status, and sort by Tier 4 sell value or hobby level.</p>
+          <strong>1. Pick a tab and sort by value or level</strong>
+          <p>Switch across all {sheet_count} tabs (such as Recipes, Fish, Birds, Insects, or Crops), narrow by category or location, and click any header to sort by Tier 4 sell value or hobby level.</p>
         </li>
         <li class="step-card">
-          <strong>2. Paste straight into Google Sheets</strong>
-          <p>Click Copy for Google Sheets (TSV), open a blank Google Sheet, select cell A1, and press Ctrl+V (Cmd+V on Mac). Every column aligns automatically without reformatting.</p>
+          <strong>2. Tick off your collection in one view</strong>
+          <p>Check the Done box on any row and switch Collection status to Not collected yet to see only missing targets. Marks save automatically to your browser and sync with My Progress.</p>
         </li>
         <li class="step-card">
-          <strong>3. Or download a full CSV workbook</strong>
-          <p>Use Download Sheet (.csv) for the active tab, or Download All {total} Rows (.csv) for one unified table including your current Collected column.</p>
+          <strong>3. Jump straight to calculators and map pins</strong>
+          <p>Pair the live price columns with the Recipe Profit Calculator, Crop Planner, and Map Finder to plan daily routes and save a personal progress backup on My Progress.</p>
         </li>
       </ol>
     </section>

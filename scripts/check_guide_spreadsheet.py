@@ -104,7 +104,11 @@ def main():
         if not faq_m or str(expected_total) not in faq_m.group(1):
             errors.append("#faq section missing exact totalEntries")
 
-    # 3. No decorative emoji, no trailing whitespace, valid NitroPay + GA4 + Umami
+    # 3. No decorative emoji, no trailing whitespace, no bulk CSV/TSV export controls, valid NitroPay + GA4 + Umami
+    logic_src = LOGIC_JS.read_text(encoding="utf-8")
+    for forbidden in ("export-current-csv", "export-master-csv", "copy-sheets-tsv", "Download Sheet (.csv)", "buildMasterCsv"):
+        if forbidden in html or forbidden in logic_src:
+            errors.append(f"Forbidden bulk export control/code still present: {forbidden}")
     if DECOR_EMOJI.search(html):
         errors.append("Decorative emoji detected in tools/spreadsheet/index.html")
     if any(line.endswith((" ", "\t")) for line in html.splitlines()):
