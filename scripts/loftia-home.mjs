@@ -111,7 +111,9 @@ export function renderHome({headScripts, adUnits}) {
     .replaceAll('{{ESTELLA_COUNT}}', estellaCount)
     .replaceAll('{{ESTELLA_TOTAL_DEW}}', estellaTotalDew)
     .replaceAll('{{PATCH_CHANGES_COUNT}}', patchChangesCount)
-    .replaceAll('{{EA_PATCH_COUNT}}', eaPatchCount);
+    .replaceAll('{{EA_PATCH_COUNT}}', eaPatchCount)
+    .replaceAll('{{MATERIALS_COUNT}}', String(matCount))
+    .replaceAll('{{TOOLS_COUNT}}', String(catalog.tools.length));
 
   // Compute economy highlights dynamically from catalog.json (M-02)
   const topCrop = [...catalog.crops].sort((a, b) => b.dewPerHour - a.dewPerHour)[0];

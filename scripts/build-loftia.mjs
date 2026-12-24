@@ -320,18 +320,64 @@ function renderMaintenanceTable() {
   return `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Release</th><th>Official Window (EST / UTC)</th><th>Downtime</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+function renderCarbonSourcesTable() {
+  const items = catalog.carbonFiberSources || [];
+  const rows = items.map(item => `<tr><td>${iconHtml(item.icon, item.source)}</td><td><strong>${esc(item.yield)}</strong></td><td>${esc(item.gate)}</td><td>${esc(item.respawn)}</td><td>${esc(item.location)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Source</th><th>Drop / Yield</th><th>Tool / Quest Gate</th><th>Respawn / Repeat</th><th>Where &amp; Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderCarbonUsesTable() {
+  const items = catalog.carbonFiberUses || [];
+  const totalItems = items.reduce((sum, item) => sum + assertFiniteNum(item.itemCount, `${item.item}.itemCount`), 0);
+  const coreCost = items.filter(item => item.cat === 'core').reduce((sum, item) => sum + assertFiniteNum(item.carbonCost, `${item.item}.carbonCost`), 0);
+  const rows = items.map((item, idx) => {
+    const costLabel = item.carbonLabel || `${assertFiniteNum(item.carbonCost, `${item.item}.carbonCost`)}x Carbon Fiber`;
+    return `<tr data-idx="${idx}" data-cat="${esc(item.cat)}"><td>${iconHtml(item.icon, item.item)}</td><td><strong>${esc(costLabel)}</strong></td><td>${esc(item.station)}</td><td>${esc(item.recipe)}</td><td>${esc(item.priority)}</td></tr>`;
+  }).join('');
+  return `
+  <p class="lf-notice"><strong>Budget summary:</strong> Carbon Fiber is used across <strong>${totalItems} crafting recipes</strong> in Early Access. Reserve your first <strong>${coreCost} Carbon Fiber</strong> for progression tools and farming stations (Locator 2 + Rail Boots 3 + Hydrofarm 3 + Collector Rod Lv.2 5) before spending on cosmetics or furniture.</p>
+  <div class="lf-filter-bar filter-bar" data-table="lf-carbon-uses-table">
+    <input type="search" placeholder="Filter all ${totalItems} Carbon Fiber recipes (e.g., Locator, Rail Boots, Hydrofarm, Gamer, Emo)..." aria-label="Search Carbon Fiber uses">
+    <select data-sort aria-label="Sort Carbon Fiber uses"><option value="default">Sort: Upgrade priority</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <div class="lf-filter-btns">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${items.length} groups / ${totalItems} items)</button>
+      <button type="button" data-filter="core" aria-pressed="false">Core Progression (4)</button>
+      <button type="button" data-filter="decor" aria-pressed="false">Furniture &amp; Decor</button>
+      <button type="button" data-filter="apparel" aria-pressed="false">Outfits &amp; Gear</button>
+    </div>
+    <span class="lf-filter-count" data-count aria-live="polite">${items.length} of ${items.length} entries</span>
+  </div>
+  <div class="table-wrap"><table id="lf-carbon-uses-table"><thead><tr><th>Item / Set</th><th>Carbon Fiber Cost</th><th>Station</th><th>Full Recipe / Unlock</th><th>Priority &amp; Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderSalvageNodesTable() {
+  const items = catalog.salvageNodes || [];
+  const rows = items.map(item => `<tr><td>${iconHtml(item.icon, item.node)}</td><td><strong>${esc(item.tool)}</strong></td><td>${esc(item.respawn)}</td><td>${esc(item.drops)}</td><td>${esc(item.locations)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Salvaging Node</th><th>Tool Required</th><th>Respawn</th><th>Primary Material Drops</th><th>Districts &amp; Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderRefiningLv3Table() {
+  const items = catalog.refiningLv3 || [];
+  const rows = items.map(item => `<tr><td>${iconHtml(item.icon, item.output)}</td><td><strong>${esc(item.input)}</strong></td><td>${esc(item.timeEnergy)}</td><td>${esc(item.uses)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Refined Material</th><th>Input (Refining Lv.3)</th><th>Time &amp; Energy</th><th>Primary Progression Uses</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 const estellaItems = catalog.estellaHolidayShop || [];
 const estellaCountStr = String(estellaItems.length);
 const estellaTotalDewStr = `${estellaItems.reduce((sum, item) => sum + assertFiniteNum(item.priceDew, `${item.name}.priceDew`), 0).toLocaleString('en-US')} Dew`;
 const patchChangesCountStr = String((catalog.patchChanges || []).length);
 const eaPatchCountStr = String((catalog.maintenanceWindows || []).filter(m => !/launch/i.test(m.release)).length);
+const materialsCountStr = String((catalog.materials || []).length);
+const toolsCountStr = String((catalog.tools || []).length);
 
 function expandDynamicText(str) {
   return String(str ?? '')
     .replaceAll('{{ESTELLA_COUNT}}', estellaCountStr)
     .replaceAll('{{ESTELLA_TOTAL_DEW}}', estellaTotalDewStr)
     .replaceAll('{{PATCH_CHANGES_COUNT}}', patchChangesCountStr)
-    .replaceAll('{{EA_PATCH_COUNT}}', eaPatchCountStr);
+    .replaceAll('{{EA_PATCH_COUNT}}', eaPatchCountStr)
+    .replaceAll('{{MATERIALS_COUNT}}', materialsCountStr)
+    .replaceAll('{{TOOLS_COUNT}}', toolsCountStr);
 }
 
 function expandTokens(html) {
@@ -358,7 +404,11 @@ function expandTokens(html) {
     .replaceAll('{{MAINTENANCE_TABLE}}', renderMaintenanceTable)
     .replaceAll('{{MONEY_METHODS_TABLE}}', renderMoneyMethodsTable)
     .replaceAll('{{SELLING_CHANNELS_TABLE}}', renderSellingChannelsTable)
-    .replaceAll('{{MONEY_STATIONS_TABLE}}', renderMoneyStationsTable);
+    .replaceAll('{{MONEY_STATIONS_TABLE}}', renderMoneyStationsTable)
+    .replaceAll('{{CARBON_SOURCES_TABLE}}', renderCarbonSourcesTable)
+    .replaceAll('{{CARBON_USES_TABLE}}', renderCarbonUsesTable)
+    .replaceAll('{{SALVAGE_NODES_TABLE}}', renderSalvageNodesTable)
+    .replaceAll('{{REFINING_LV3_TABLE}}', renderRefiningLv3Table);
 }
 
 const pageBySlug = new Map(pages.map(p => [p.slug, p]));

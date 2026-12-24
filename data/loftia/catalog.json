@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-23",
-  "updatedLabel": "December 23, 2026",
+  "updated": "2026-12-24",
+  "updatedLabel": "December 24, 2026",
   "patch": "Frosted Skies Update",
   "priceUsd": "$29.99",
   "saleStatusLabel": "$23.99 (20% off; reg. $29.99)",
@@ -293,10 +293,10 @@
       "name": "Carbon Fiber",
       "icon": "carbon-fiber",
       "region": "Gridfall",
-      "source": "Lockbox Hammer nodes, Piles of Cars, Residential Artifacts (Concrete Jungle), and The Art of Letting Go reward",
+      "source": "Lockbox Hammer nodes (x1-2, 20m), Pile of Cars (2m), Residential Artifacts (Locator, x1), The Art of Letting Go quest (x3), or Recycler",
       "gate": "Hammer Lv.3 or Locator",
       "cat": "gridfall",
-      "uses": "Budget 2 for Locator and 3 for Rail Boots."
+      "uses": "Cannot be refined. Used in 19 recipes: budget 2 for Locator, 3 for Rail Boots, 3 for Hydrofarm, and 5 for Collector Rod Lv.2 (also searched as Carbon Fibre)."
     },
     {
       "name": "Magnet",
@@ -341,7 +341,7 @@
       "source": "Sand piles, salvage crates, and underground Urbex artifacts in Gridfall",
       "gate": "Gridfall access",
       "cat": "gridfall",
-      "uses": "Refined into Glass and construction recipes."
+      "uses": "Refine 5 Sand into 1 Glass at Refining Station Lv.3 (5m, 3 Energy) for Locator, Hydrofarm, and decor."
     },
     {
       "name": "Power Cable",
@@ -365,7 +365,7 @@
       "name": "Copper Scraps",
       "icon": "copper-scraps",
       "region": "Loftia City / Secret Lake",
-      "source": "City salvage nodes, scrap piles, and Secret Lake fishing bonuses",
+      "source": "Rusty Tools spots (Hammer, x1-2, 3m respawn in Loftia City, Hanging Gardens & Adventure Islands), scrap piles, and Secret Lake fishing bonuses",
       "gate": "Basic Hammer",
       "cat": "city",
       "uses": "3 for Project Station Lv.2 and 10 for Hammer Lv.2."
@@ -377,7 +377,7 @@
       "source": "Salvaged electronics, crates, and Gridfall Urbex offices",
       "gate": "Basic Hammer / Pruners",
       "cat": "city",
-      "uses": "Energy stations, tech tools, and repair kits."
+      "uses": "5 for Project Station Lv.3, 5 for Hammer Lv.3, or refine 5 into 1 Circuit Board at Refining Station Lv.3."
     },
     {
       "name": "Fabric Scraps",
@@ -432,6 +432,51 @@
       "gate": "Gridfall access",
       "cat": "gridfall",
       "uses": "Museum Research Station bundles and lore progression."
+    },
+    {
+      "name": "Gears",
+      "icon": "gears",
+      "region": "Gridfall (Underground / Urbex)",
+      "source": "Drill Machine nodes (Hammer Lv.2, x1-2, 5m respawn across ~18 Gridfall & ~16 Urbex spots), Salvaging Crates (x3-4), and Underground Artifacts (x1)",
+      "gate": "Hammer Lv.2",
+      "cat": "gridfall",
+      "uses": "5 Gears for Refining Station Lv.3, Advanced Mechanics museum bundle, and 13 steampunk furniture & outfit recipes."
+    },
+    {
+      "name": "Rusted Metal",
+      "icon": "rusted-metal",
+      "region": "Gridfall (Historical Quarter)",
+      "source": "Lamp and Leaking Pipe nodes (x1-2), Pile of Cars (x1-3), Salvaging Crates (x3-4), and Underground Artifacts (x1) — not dropped by Rusty Tools spots",
+      "gate": "Gridfall access / Hammer",
+      "cat": "gridfall",
+      "uses": "2 for Project Station Lv.3, Advanced Mechanics bundle, and refine 5 into 1 Rust Resistant Alloy at Refining Station Lv.3."
+    },
+    {
+      "name": "Rust Resistant Alloy",
+      "icon": "rust-resistant-alloy",
+      "region": "Refined (Island) / Gridfall",
+      "source": "Refining Station Lv.3 (5 Rusted Metal -> 1 Alloy, 5m, 3 Energy), Hydroponic Machine repairs (x1-2), or Underground Artifacts (x1)",
+      "gate": "Refining Station Lv.3",
+      "cat": "refined",
+      "uses": "3 required for Hammer Lv.3, Advanced Mechanics museum bundle, Medium energy stations, and 25 late-game crafts."
+    },
+    {
+      "name": "Circuit Boards",
+      "icon": "circuit-boards",
+      "region": "Refined (Island)",
+      "source": "Refining Station Lv.3 (5 Electronic Scraps -> 1 Circuit Board, 5m, 3 Energy)",
+      "gate": "Refining Station Lv.3",
+      "cat": "refined",
+      "uses": "3 for Hydrofarm, 5 for Battery Lv.4, Medium energy stations, and 11 advanced tech crafts."
+    },
+    {
+      "name": "Glass",
+      "icon": "glass",
+      "region": "Refined (Island)",
+      "source": "Refining Station Lv.3 (5 Sand -> 1 Glass, 5m, 3 Energy)",
+      "gate": "Refining Station Lv.3",
+      "cat": "refined",
+      "uses": "2 for Locator, 2 for Hydrofarm, Medium Biofuel Station, and 20 furniture & tech recipes."
     }
   ],
   "crops": [
@@ -835,9 +880,17 @@
       "name": "Project Station Lv.3",
       "icon": "carbon-fiber",
       "category": "station",
-      "unlock": "Gridfall main story progression (Keeping the Lights On / Gridfall infrastructure)",
-      "materials": "Gridfall advanced components",
-      "purpose": "Required to craft Rail Boots and Gridfall repair kits."
+      "unlock": "Gridfall main story progression (Keeping the Lights On)",
+      "materials": "5 Electronic Scraps, 2 Rusted Metal, 10 Scrap Wire (10 Energy)",
+      "purpose": "Required to craft Hammer Lv.3, Rail Boots, Collector Rod Lv.2, Hydrofarm, and Seed Maker."
+    },
+    {
+      "name": "Refining Station Lv.3",
+      "icon": "rust-resistant-alloy",
+      "category": "station",
+      "unlock": "Complete Page 1 (every bundle) at Gridfall Museum Research Station",
+      "materials": "5 Gears, 5 Magnets, 2 Power Cable (10 Energy)",
+      "purpose": "Unlocks Rust Resistant Alloy (5 Rusted Metal), Circuit Boards (5 Electronic Scraps), and Glass (5 Sand) refining."
     },
     {
       "name": "Hammer Lv.2",
@@ -845,15 +898,15 @@
       "category": "gather",
       "unlock": "Complete Heavy-Weight Titans bundle at Central Lake Research Station + Project Station Lv.2",
       "materials": "1 Basic Hammer, 10 Rattan, 10 Copper Scraps, 2 Rubber",
-      "purpose": "Clears boulders into Overgrowth and mines Bauxite Ore."
+      "purpose": "Clears boulders into Overgrowth, mines Bauxite Ore, and breaks Gridfall Drill Machines for Gears."
     },
     {
       "name": "Hammer Lv.3",
       "icon": "hammer-lv-3",
       "category": "gather",
-      "unlock": "Later Gridfall research & Project Station tier",
-      "materials": "Hammer Lv.2 + Gridfall refined parts",
-      "purpose": "Breaks Lockbox Hammer nodes and Piles of Cars for Carbon Fiber."
+      "unlock": "Complete Advanced Mechanics bundle at Gridfall Museum Research Station (Electronic Scraps, Gears, Rusted Metal, Rust Resistant Alloy)",
+      "materials": "1 Hammer Lv.2, 5 Electronic Scraps, 3 Rust Resistant Alloy, 1 Lignin (Project Station Lv.3, 10 Energy)",
+      "purpose": "Breaks Lockbox Hammer nodes and Piles of Cars in Concrete Jungle & Urbex to farm Carbon Fiber."
     },
     {
       "name": "Pruners Lv.2",
@@ -867,9 +920,9 @@
       "name": "Collector Rod & Lv.2",
       "icon": "collector-rod",
       "category": "gather",
-      "unlock": "Base rod from Kassim's Fish Are Friends (Main Quest #12); Lv.2 via fishing research & proficiency milestones",
-      "materials": "Crafted at Project Station",
-      "purpose": "Catches all 28 aquatic species across 8 habitats for research bundles."
+      "unlock": "Base rod from Kassim's Fish Are Friends (#12); Lv.2 unlocked via Fluffy and Squishy bundle at Museum Research Station",
+      "materials": "Lv.2: 1 Collector Rod, 5 Carbon Fiber, 5 Vines, 2 Magnets (Project Station Lv.3, 10 Energy)",
+      "purpose": "Extends reach and pull strength for all 28 aquatic species across 8 habitats."
     },
     {
       "name": "Glider & Propeller",
@@ -2626,6 +2679,203 @@
       "unlock": "Available via Amani in Loftia City after The First Sprout (#3)",
       "materials": "Garden Beds T1: 25 Dew (max 6); Processing Stations T1: 300 Dew (max 8); Hydrofarms: 1 free, T1 2,500 Dew -> T4 20,000 Dew + 50 Bloom (max 5)",
       "impact": "Scaling plot and Hydrofarm caps early compounds every harvest cycle far faster than buying cosmetics first."
+    }
+  ],
+  "carbonFiberSources": [
+    {
+      "source": "Lockbox Hammer Nodes (Best Steady Farm)",
+      "icon": "carbon-fiber",
+      "yield": "1-2 Carbon Fiber",
+      "gate": "Hammer Lv.3",
+      "respawn": "20 minutes",
+      "location": "Chained lockboxes and rooftop safes across Concrete Jungle, Patchwork Plaza, and behind Gridfall Urbex doors (Office, Residential, Underground)."
+    },
+    {
+      "source": "Pile of Cars (Fastest Respawn)",
+      "icon": "hammer-lv-3",
+      "yield": "1-3 Carbon Fiber (shared pool)",
+      "gate": "Hammer Lv.3",
+      "respawn": "2 minutes",
+      "location": "Abandoned car piles in Gridfall; shares loot pool with Rusted Metal, Glass Cullets, Metal Scraps, Screws, and Tires — ideal filler while Lockboxes reset."
+    },
+    {
+      "source": "Residential Artifacts (No Hammer Lv.3 Needed)",
+      "icon": "locator",
+      "yield": "1 Carbon Fiber",
+      "gate": "Locator Tool",
+      "respawn": "Rotating spawns",
+      "location": "Hidden ground spots in Gridfall Residential / Concrete Jungle zones revealed with the Locator."
+    },
+    {
+      "source": "The Art of Letting Go (Main Quest #23)",
+      "icon": "scrambled-coordinates",
+      "yield": "3 Carbon Fiber (guaranteed)",
+      "gate": "Mita quest after Beneath the Surface",
+      "respawn": "One-time",
+      "location": "Craft a Locator (costs 2 Carbon Fiber) and bring both Rubber Ducks back to Mita; pays back 3 Carbon Fiber (+1 net) plus Urban Layered Pants."
+    },
+    {
+      "source": "Recycler Salvage (12 Craftable Items)",
+      "icon": "circuit-boards",
+      "yield": "Partial return",
+      "gate": "Recycler Station",
+      "respawn": "On demand",
+      "location": "Recycles spare Hydrofarms, Articulated Mannequins, Gamer furniture (5 items), or Tech outfits (5 items) back into Carbon Fiber."
+    }
+  ],
+  "carbonFiberUses": [
+    {
+      "item": "Locator Tool",
+      "icon": "locator",
+      "cat": "core",
+      "itemCount": 1,
+      "carbonCost": 2,
+      "carbonLabel": "2x Carbon Fiber",
+      "station": "Project Station",
+      "recipe": "5 Magnets + 2 Carbon Fiber + 2 Glass (unlocked during The Art of Letting Go)",
+      "priority": "Priority 1 — Required for Main Quest #23, which immediately refunds 3x Carbon Fiber (+1 net) and unlocks Residential Artifact hunting."
+    },
+    {
+      "item": "Rail Boots",
+      "icon": "rail-boots",
+      "cat": "core",
+      "itemCount": 1,
+      "carbonCost": 3,
+      "carbonLabel": "3x Carbon Fiber",
+      "station": "Project Station Lv.3 (10 Energy)",
+      "recipe": "5 Magnets + 3 Carbon Fiber (Museum Electric Dreams reward)",
+      "priority": "Priority 2 — Use the exact 3x Carbon Fiber from The Art of Letting Go to unlock Gridfall Air Rails and Slip, Zip, Hooray!."
+    },
+    {
+      "item": "Hydrofarm",
+      "icon": "radish-kimchi",
+      "cat": "core",
+      "itemCount": 1,
+      "carbonCost": 3,
+      "carbonLabel": "3x Carbon Fiber",
+      "station": "Project Station Lv.3 (10 Energy)",
+      "recipe": "3 Carbon Fiber + 3 Circuit Boards + 2 Glass",
+      "priority": "Priority 3 — Soil-free, zero-watering crop station that powers endgame Dew cooking loops."
+    },
+    {
+      "item": "Collector Rod Lv.2",
+      "icon": "collector-rod",
+      "cat": "core",
+      "itemCount": 1,
+      "carbonCost": 5,
+      "carbonLabel": "5x Carbon Fiber",
+      "station": "Project Station Lv.3 (10 Energy)",
+      "recipe": "1 Collector Rod + 5 Carbon Fiber + 5 Vines + 2 Magnets (Museum Fluffy and Squishy)",
+      "priority": "Priority 4 — Longer reach and stronger pull for rare lake, grove, and Secret Lake fish."
+    },
+    {
+      "item": "Articulated Mannequin",
+      "icon": "fabric-scraps",
+      "cat": "decor",
+      "itemCount": 1,
+      "carbonCost": 5,
+      "carbonLabel": "5x Carbon Fiber",
+      "station": "Project Station Lv.3 (10 Energy)",
+      "recipe": "5 Carbon Fiber + 10 Screws + 5 Power Cable",
+      "priority": "Optional utility — Posable outfit display; recyclable if you need Carbon Fiber back."
+    },
+    {
+      "item": "Gamer Furniture Set (5 items)",
+      "icon": "circuit-boards",
+      "cat": "decor",
+      "itemCount": 5,
+      "carbonCost": 2,
+      "carbonLabel": "2x each (set of 5)",
+      "station": "Carpentry Station Lv.3",
+      "recipe": "Gamer Bean Bag, Gamer Chair, Gamer Desktop PC, Gamer Floor Lamp, and Gamer Rug (paired with Recycled Polyester, Rust Resistant Alloy, Magnets, or Power Cables)",
+      "priority": "Decor — Wait until Locator, Rail Boots, and your first Hydrofarms are built."
+    },
+    {
+      "item": "Tech Outfit Set (5 items)",
+      "icon": "carbon-fiber",
+      "cat": "apparel",
+      "itemCount": 5,
+      "carbonCost": 2,
+      "carbonLabel": "Varies (5 pieces)",
+      "station": "Tailoring Station Lv.3",
+      "recipe": "Tech Beanie, Tech Jacket, Tech Short Boots, Tech Shorts, and Tech Tall Boots",
+      "priority": "Cosmetic — All 5 Tech pieces can be recycled back into Carbon Fiber later."
+    },
+    {
+      "item": "Emo Jacket & Streetwear Outfits (4 items)",
+      "icon": "fabric-scraps",
+      "cat": "apparel",
+      "itemCount": 4,
+      "carbonCost": 20,
+      "carbonLabel": "Up to 20x (Emo Jacket)",
+      "station": "Tailoring Station Lv.3",
+      "recipe": "Emo Jacket (20 Carbon Fiber + 50 Magnets + 25 Bloom), Neo-Noir Jacket, Racing Pants, and Streetwear Hat",
+      "priority": "Late-game sink — Emo Jacket alone drains 20 Carbon Fiber and 50 Magnets; craft last."
+    }
+  ],
+  "salvageNodes": [
+    {
+      "node": "Drill Machine",
+      "icon": "gears",
+      "tool": "Hammer Lv.2+",
+      "respawn": "5 minutes",
+      "drops": "Gears (x1-2; ~75% for 1, ~25% for 2) + Scrambled Coordinates / Urbex outfit pieces",
+      "locations": "Gridfall (~18 spots) & Urbex (~16 spots): Underground, Subway Platforms, Patchwork Plaza, Concrete Jungle, and under the Neon Alley stairs."
+    },
+    {
+      "node": "Lockbox Hammer",
+      "icon": "carbon-fiber",
+      "tool": "Hammer Lv.3",
+      "respawn": "20 minutes",
+      "drops": "Carbon Fiber (x1-2) + Scrambled Coordinates / Rare Urbex outfit pieces",
+      "locations": "Gridfall Concrete Jungle, Patchwork Plaza, rooftops, and inside Urbex doors."
+    },
+    {
+      "node": "Lockbox Pruner",
+      "icon": "power-cable",
+      "tool": "Pruners Lv.2",
+      "respawn": "20 minutes",
+      "drops": "Power Cable (x1-2) + Scrambled Coordinates / Rare Urbex outfit pieces",
+      "locations": "Concrete Jungle and Urbex rooms; pair with Lockbox Hammer sweeps."
+    },
+    {
+      "node": "Pile of Cars",
+      "icon": "rusted-metal",
+      "tool": "Hammer Lv.3",
+      "respawn": "2 minutes",
+      "drops": "Carbon Fiber, Rusted Metal, Glass Cullets, Metal Scraps, Screws, Tire (mixed pool)",
+      "locations": "Gridfall urban streets & Concrete Jungle; fastest 2-minute respawn loop."
+    },
+    {
+      "node": "Rusty Tools Spot",
+      "icon": "copper-scraps",
+      "tool": "Basic Hammer+",
+      "respawn": "3 minutes",
+      "drops": "Copper Scraps (x1-2) — NOT Rusted Metal",
+      "locations": "Loftia City, Hanging Gardens (Floating Village), and Adventure Islands; break Lamps, Leaking Pipes, or Car Piles in Gridfall for Rusted Metal instead."
+    }
+  ],
+  "refiningLv3": [
+    {
+      "output": "Rust Resistant Alloy",
+      "icon": "rust-resistant-alloy",
+      "input": "5x Rusted Metal",
+      "timeEnergy": "5 min · 3 Energy",
+      "uses": "3x needed for Hammer Lv.3, Advanced Mechanics bundle, Medium energy stations, and 25 crafts."
+    },
+    {
+      "output": "Circuit Boards",
+      "icon": "circuit-boards",
+      "input": "5x Electronic Scraps",
+      "timeEnergy": "5 min · 3 Energy",
+      "uses": "3x needed for Hydrofarm, 5x for Battery Lv.4, Medium energy stations, and 11 crafts."
+    },
+    {
+      "output": "Glass",
+      "icon": "glass",
+      "input": "5x Sand",
+      "timeEnergy": "5 min · 3 Energy",
+      "uses": "2x needed for Locator, 2x for Hydrofarm, Medium Biofuel Station, and 20 crafts."
     }
   ]
 }

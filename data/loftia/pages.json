@@ -43,14 +43,14 @@
   {
     "slug": "materials",
     "shortTitle": "Materials Database",
-    "updated": "December 16, 2026 · Early Access Patch #5",
+    "updated": "December 24, 2026 · Frosted Skies Update",
     "format": "database",
     "filterJs": true,
     "title": "Loftia materials chain for ivy, lignin and carbon fiber",
     "fullTitle": "Loftia materials chain for ivy, lignin and carbon fiber | Heartopia.Life",
     "description": "Bioluminescent Ivy needs Pruners Lv.2. Refine 5 ivy into Lignin at a Refining Station Lv.2. Carbon Fiber requires a later gathering route, so check your tools before searching.",
-    "cardHint": "18 gathering and refined materials with exact district, tool gate, and recipes.",
-    "answer": "Gather Bioluminescent Ivy in Overgrowth or Bamboo Forest with Pruners Lv.2 and refine 5 ivy into 1 Lignin at Refining Station Lv.2. Farm Carbon Fiber, Magnets, Power Cables, and Sand across Gridfall (Concrete Jungle and Underground), and budget 5 Magnets + 2 Carbon Fiber + 2 Glass for the Locator before spending 5 Magnets + 3 Carbon Fiber on Rail Boots.",
+    "cardHint": "{{MATERIALS_COUNT}} gathering and refined materials with Drill Machine, Gears, Carbon Fiber & Refining Lv.3.",
+    "answer": "Gather Bioluminescent Ivy in Overgrowth or Bamboo Forest with Pruners Lv.2 and refine 5 ivy into 1 Lignin at Refining Station Lv.2. In Gridfall, break Drill Machines with Hammer Lv.2 for Gears (Refining Station Lv.3), smelt Rusted Metal into Rust Resistant Alloy for Hammer Lv.3, then farm Carbon Fiber (Carbon Fibre) from Lockboxes and Piles of Cars.",
     "image": "frames/gridfall-patchwork-plaza.webp",
     "imageWidth": 960,
     "imageHeight": 540,
@@ -58,10 +58,10 @@
     "caption": "Patchwork Plaza in Gridfall showing a chained Lockbox node and the Locator tool on the HUD.",
     "firstScreenHtml": "{{MATERIALS_TABLE}}",
     "related": [
+      "carbon-fiber",
       "tools-upgrades",
       "rail-boots",
-      "fishing",
-      "quests"
+      "fishing"
     ],
     "sections": [
       [
@@ -70,21 +70,103 @@
         "ivy-lignin"
       ],
       [
-        "Carbon Fiber, Magnets, and Concrete Jungle routes",
-        "<p><strong>Concrete Jungle</strong> is Gridfall's dense salvage sub-zone for mid-to-late upgrades:</p><ul><li><strong>Carbon Fiber:</strong> Break Lockbox Hammer nodes and Piles of Cars with <strong>Hammer Lv.3</strong>, or track Residential Artifacts with the <strong>Locator</strong>. Completing main quest <em>The Art of Letting Go (#23)</em> also rewards Carbon Fiber.</li><li><strong>Magnets:</strong> Search old servers behind Gridfall Urbex doors, salvage crates, and Residential or Office artifacts.</li><li><strong>Power Cables &amp; Sand:</strong> Cut Lockboxes with Pruners Lv.2 or loot cable piles in Concrete Jungle for Power Cables; gather Sand from Gridfall Underground sand piles and salvage crates to refine into Glass.</li></ul><figure><img src=\"/assets/loftia/frames/locator-recipe-hud.webp\" alt=\"In-game Locator recipe HUD showing 5 Magnets, 2 Carbon Fiber, and 2 Glass for The Art of Letting Go\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>In-game Locator recipe during The Art of Letting Go: 5 Magnets, 2 Carbon Fiber, and 2 Glass.</figcaption></figure><p>Keep your Gridfall crafting budget separate: the <strong>Locator</strong> requires <strong>5 Magnets, 2 Carbon Fiber, and 2 Glass</strong>, while <a href='/loftia/rail-boots/'>Rail Boots</a> require another <strong>5 Magnets and 3 Carbon Fiber</strong>.</p>",
+        "Carbon Fiber (Fibre), Magnets, and Concrete Jungle routes",
+        "<p><strong>Concrete Jungle</strong> and <strong>Patchwork Plaza</strong> hold Gridfall's rarest upgrade drops. For the full Hammer Lv.3 unlock chain, 2-minute car-pile loop, and all 19 recipe budgets, open our dedicated <a href='/loftia/carbon-fiber/'>Loftia Carbon Fiber (Fibre) farming &amp; budget guide</a>.</p><ul><li><strong>Carbon Fiber (Carbon Fibre):</strong> Cannot be refined. Break Lockbox Hammer nodes (1-2, 20m respawn) and Piles of Cars (2m respawn) with <strong>Hammer Lv.3</strong>, dig Residential Artifacts with the <strong>Locator</strong> (1 each), or claim <strong>3 guaranteed</strong> from <em>The Art of Letting Go (#23)</em>.</li><li><strong>Magnets:</strong> Search old servers behind Gridfall Urbex doors, salvage crates, and Residential or Office artifacts.</li><li><strong>Power Cables &amp; Sand:</strong> Cut Lockbox Pruner nodes (20m respawn) with Pruners Lv.2 or loot cable piles in Concrete Jungle for Power Cables; gather Sand in Gridfall Underground to refine 5 Sand into 1 Glass at Refining Station Lv.3.</li></ul><figure><img src=\"/assets/loftia/frames/locator-recipe-hud.webp\" alt=\"In-game Locator recipe HUD showing 5 Magnets, 2 Carbon Fiber, and 2 Glass for The Art of Letting Go\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>In-game Locator recipe during The Art of Letting Go: 5 Magnets, 2 Carbon Fiber, and 2 Glass.</figcaption></figure><p>Keep your Gridfall crafting budget separate: the <strong>Locator</strong> takes <strong>5 Magnets, 2 Carbon Fiber, and 2 Glass</strong>, <a href='/loftia/rail-boots/'>Rail Boots</a> take <strong>5 Magnets and 3 Carbon Fiber</strong>, and each <a href='/loftia/money-making/#hydrofarms'>Hydrofarm</a> takes <strong>3 Carbon Fiber, 3 Circuit Boards, and 2 Glass</strong>.</p>",
         "gridfall-materials"
+      ],
+      [
+        "Drill Machine, Rusty Tools Spot & Refining Station Lv.3",
+        "<p>A <strong>Drill Machine</strong> is not a craftable island workstation—it is a <strong>Gridfall &amp; Urbex salvaging node</strong> (~18 spots in Gridfall and ~16 in Urbex, including Underground, Subway Platforms, Patchwork Plaza, Concrete Jungle, and below the Neon Alley stairs). Smash it with <strong>Hammer Lv.2 or higher</strong> to collect <strong>1-2 Gears</strong> every 5 minutes (roughly 75% chance for 1 Gear, 25% for 2).</p><p>Do not mix up <strong>Rusty Tools spots</strong> with <strong>Rusted Metal</strong>: Rusty Tools nodes drop <strong>Copper Scraps (1-2)</strong> every 3 minutes, whereas <strong>Rusted Metal</strong> comes from Gridfall Lamps, Leaking Pipes, Piles of Cars, Salvaging Crates, and Underground Artifacts.</p>{{SALVAGE_NODES_TABLE}}<h3>Refining Station Lv.3 recipes (5:1 ratio, 5 min · 3 Energy)</h3><p>Unlock <strong>Refining Station Lv.3</strong> by finishing Page 1 at the Gridfall Museum Research Station, then upgrade with <strong>5 Gears, 5 Magnets, and 2 Power Cable</strong> (see all station gates on our <a href='/loftia/tools-upgrades/'>tools &amp; stations upgrade guide</a>):</p>{{REFINING_LV3_TABLE}}",
+        "drill-machine-gears"
       ],
       [
         "Early materials: Adobe, Rattan, Resin, and Scraps",
         "<p>Before entering Gridfall, stockpile early district resources so upgrades never stall:</p><ul><li><strong>Adobe:</strong> Gather Clay Mounds by hand in Loftia City and refine 5 Clay into 1 Adobe at Refining Station Lv.1 (unlocked during <em>Permission to Glide</em> for 5 Screws and 3 Scrap Wire).</li><li><strong>Rattan &amp; Resin:</strong> Gather Rattan around Central Lake (10 needed for Hammer Lv.2) and Resin from Overgrowth pine trees (10 needed for Bounce Shoes).</li><li><strong>Rubber &amp; Banana Leather:</strong> Refine salvaged Tires into Rubber (Hammer Lv.2) and Hanging Gardens Bananas into Banana Leather at Refining Station Lv.2 (Bounce Shoes).</li></ul>",
         "early-materials"
       ]
+    ],
+    "faq": [
+      [
+        "How do you break a Drill Machine in Loftia and what does it drop?",
+        "Use a Hammer Lv.2 (or Hammer Lv.3) to break Drill Machine salvaging nodes in Gridfall Underground, Subway Platforms, Patchwork Plaza, Concrete Jungle, and Urbex rooms. Each node respawns in 5 minutes and drops 1-2 Gears (plus Scrambled Coordinates and Urbex outfit pieces)."
+      ],
+      [
+        "Where do you get Rusted Metal vs. Rusty Tools spots?",
+        "Rusty Tools spots drop Copper Scraps (1-2 every 3 minutes), not Rusted Metal. To farm Rusted Metal for Project Station Lv.3 and Rust Resistant Alloy, break Lamps, Leaking Pipes, Piles of Cars, Salvaging Crates, or Underground Artifacts in Gridfall."
+      ],
+      [
+        "How do you get Carbon Fiber (Carbon Fibre) in Loftia?",
+        "Carbon Fiber cannot be refined. Smash Lockbox Hammer nodes (1-2, 20m respawn) or Piles of Cars (2m respawn) with Hammer Lv.3, dig Residential Artifacts with the Locator, or complete Mita's The Art of Letting Go quest for 3 guaranteed Carbon Fiber."
+      ],
+      [
+        "How do you craft Glass, Circuit Boards, and Rust Resistant Alloy?",
+        "All three require Refining Station Lv.3 (unlocked by completing Page 1 at the Gridfall Museum Research Station and upgrading with 5 Gears, 5 Magnets, and 2 Power Cable). Each recipe converts 5 raw units (Sand, Electronic Scraps, or Rusted Metal) in 5 minutes for 3 Energy."
+      ]
+    ]
+  },
+  {
+    "slug": "carbon-fiber",
+    "shortTitle": "Carbon Fiber Guide",
+    "updated": "December 24, 2026 · Frosted Skies Update",
+    "format": "entry",
+    "filterJs": true,
+    "title": "Loftia Carbon Fiber (Fibre): Locations, Hammer Lv.3 & Uses",
+    "fullTitle": "Loftia Carbon Fiber (Fibre): Locations, Hammer Lv.3 & Uses",
+    "description": "How to get Carbon Fiber (Carbon Fibre) in Loftia: Lockbox Hammer, Pile of Cars, Residential Artifacts, 3x quest reward, Hammer Lv.3 path & all 19 uses.",
+    "cardHint": "Where to farm Carbon Fiber (Fibre), Hammer Lv.3 unlock chain, and all 19 recipes.",
+    "answer": "Carbon Fiber (also searched as Carbon Fibre) cannot be crafted or refined at a station—it is a Rare Gridfall material gathered from Lockbox Hammer nodes (1-2 per box, 20-minute respawn) and Piles of Cars (2-minute respawn) with Hammer Lv.3, dug from Residential Artifacts with the Locator (1 per spot), or earned as a guaranteed 3x reward from Mita's main quest The Art of Letting Go (#23). Budget your first 13 Carbon Fiber for the Locator (2), Rail Boots (3), Hydrofarm (3), and Collector Rod Lv.2 (5).",
+    "image": "frames/gridfall-patchwork-plaza.webp",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "alt": "Gridfall Patchwork Plaza showing a chained Lockbox Hammer node on the right, an Urbex door on the left, and the Locator equipped",
+    "caption": "Patchwork Plaza in Gridfall: break chained Lockbox Hammer nodes (right) with Hammer Lv.3 or enter Urbex doors (left) for Carbon Fiber.",
+    "firstScreenHtml": "{{CARBON_SOURCES_TABLE}}",
+    "related": [
+      "materials",
+      "tools-upgrades",
+      "rail-boots",
+      "money-making"
+    ],
+    "sections": [
+      [
+        "Unlock order: How to avoid the Carbon Fiber loop",
+        "<p>Players often hit a catch-22 in Gridfall: crafting the <strong>Locator</strong> requires <strong>2 Carbon Fiber</strong>, while farming Lockboxes requires <strong>Hammer Lv.3</strong>. Follow this exact sequence so you never stall:</p><ol><li><strong>Farm Gears from Drill Machines (Hammer Lv.2):</strong> Smash <a href='/loftia/materials/#drill-machine-gears'>Drill Machine nodes</a> across Gridfall Underground and Urbex (5-minute respawn, 1-2 Gears each) until you have at least <strong>5 Gears</strong>, plus <strong>2 Rusted Metal</strong> from Lamps, Leaking Pipes, or Salvaging Crates.</li><li><strong>Upgrade Project Station Lv.3 &amp; Refining Station Lv.3:</strong> Complete <em>Keeping the Lights On</em> to upgrade Project Station Lv.3 (<strong>5 Electronic Scraps, 2 Rusted Metal, 10 Scrap Wire</strong>), then finish Page 1 at the Gridfall Museum Research Station to build <strong>Refining Station Lv.3</strong> (<strong>5 Gears, 5 Magnets, 2 Power Cable</strong>).</li><li><strong>Refine 3 Rust Resistant Alloy &amp; craft Hammer Lv.3:</strong> Donate Electronic Scraps, Gears, Rusted Metal, and Rust Resistant Alloy to the Museum's <strong>Advanced Mechanics</strong> bundle, then craft <strong>Hammer Lv.3</strong> at Project Station Lv.3 using <strong>1 Hammer Lv.2, 5 Electronic Scraps, 3 Rust Resistant Alloy, and 1 Lignin</strong> (10 Energy).</li><li><strong>Grab your first 2 Carbon Fiber, craft Locator, then bank +3:</strong> Open chained Lockboxes or Piles of Cars in Concrete Jungle and Patchwork Plaza for 2 Carbon Fiber, refine 2 Glass (10 Sand), and craft the <strong>Locator</strong> during <em>The Art of Letting Go</em>. Finishing that quest rewards <strong>3 Carbon Fiber</strong> immediately—the exact amount needed for <a href='/loftia/rail-boots/'>Rail Boots</a>.</li></ol><figure><img src=\"/assets/loftia/frames/project-station-lv3-ui.webp\" alt=\"In-game Project Station Lv.3 crafting menu showing Hammer, Hammer Lv.3, Pruners, and Locator tool recipes\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Project Station Lv.3 is required to craft Hammer Lv.3, Rail Boots, Collector Rod Lv.2, and Hydrofarms.</figcaption></figure>",
+        "hammer-lv3-path"
+      ],
+      [
+        "Best Concrete Jungle & Urbex farming loop",
+        "<p>Once Hammer Lv.3 and the Locator are ready, run a repeatable loop through <strong>Concrete Jungle</strong>, <strong>Patchwork Plaza</strong>, and nearby <strong>Urbex doors</strong>:</p><ul><li><strong>Hit chained Lockbox Hammer nodes first (20m respawn):</strong> Check Patchwork Plaza walkways, Concrete Jungle rooftops (reachable even before Propeller or Rail Boots via bounce/building jumps), and inside Office/Residential/Underground Urbex doors. Each Lockbox guarantees <strong>1-2 Carbon Fiber</strong> plus Scrambled Coordinates and Urbex outfit pieces.</li><li><strong>Clear Piles of Cars between Lockboxes (2m respawn):</strong> Car piles reset every 2 minutes and roll Carbon Fiber alongside Rusted Metal, Screws, Metal Scraps, Tires, and Glass Cullets—making them the fastest active filler while waiting out 20-minute Lockbox timers.</li><li><strong>Sweep Residential Artifacts with the Locator:</strong> Equip the Locator in Gridfall Residential zones to dig hidden artifacts that drop <strong>1 Carbon Fiber</strong> per hit without needing Hammer Lv.3 durability or Lockbox spawns.</li><li><strong>Pair with Lockbox Pruner &amp; Sand runs:</strong> Bring <strong>Pruners Lv.2</strong> on the same lap to cut Lockbox Pruner nodes for Power Cables (1-2 per box) and grab Underground Sand for Glass—saving trips when crafting <a href='/loftia/money-making/#hydrofarms'>Hydrofarms</a>.</li></ul><figure><img src=\"/assets/loftia/frames/locator-recipe-hud.webp\" alt=\"In-game quest HUD for The Art of Letting Go tracking Recipe: Locator with 5 Magnets, 2 Carbon Fiber, and 2 Glass\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>The Art of Letting Go tracks the Locator recipe (5 Magnets, 2 Carbon Fiber, 2 Glass) and rewards 3 Carbon Fiber upon completion.</figcaption></figure>",
+        "farming-route"
+      ],
+      [
+        "All 19 Carbon Fiber recipes & spending priority",
+        "<p>Every Carbon Fiber sells for only <strong>15 Dew</strong>—never vendor it. Use the filterable priority table below to plan your first 13 progression units before spending on furniture or Tailoring sets.</p>{{CARBON_USES_TABLE}}",
+        "all-uses-budget"
+      ]
+    ],
+    "faq": [
+      [
+        "Can you craft or refine Carbon Fiber (Carbon Fibre) in Loftia?",
+        "No. Carbon Fiber cannot be crafted at a Project Station or refined at a Refining Station. You must gather it in Gridfall from Lockbox Hammer nodes (Hammer Lv.3), Piles of Cars (Hammer Lv.3), Residential Artifacts (Locator), claim 3 from The Art of Letting Go main quest, or recycle existing Carbon Fiber items."
+      ],
+      [
+        "Is there any difference between Carbon Fiber and Carbon Fibre in Loftia?",
+        "No—they are the exact same Rare Gridfall material. The in-game English client spells it Carbon Fiber, while UK and Commonwealth players often search for Carbon Fibre."
+      ],
+      [
+        "How do you get Carbon Fiber before unlocking Rail Boots or the Glider Propeller?",
+        "Upgrade to Hammer Lv.3 via the Museum's Advanced Mechanics bundle, then loot street-level and bounce-accessible Lockbox Hammer nodes and 2-minute Pile of Cars spawns in Patchwork Plaza and Concrete Jungle. Finishing The Art of Letting Go also awards 3 Carbon Fiber straight to your inventory."
+      ],
+      [
+        "What should you craft first with Carbon Fiber?",
+        "Craft the Locator first (2 Carbon Fiber), finish The Art of Letting Go to earn 3 Carbon Fiber back, then spend those 3 on Rail Boots. After Rail Boots, prioritize Hydrofarms (3 each) and Collector Rod Lv.2 (5) before expensive cosmetics like the Emo Jacket (20 Carbon Fiber)."
+      ]
     ]
   },
   {
     "slug": "rail-boots",
     "shortTitle": "Rail Boots Unlock",
-    "updated": "December 16, 2026 · Early Access Patch #5",
+    "updated": "December 24, 2026 · Frosted Skies Update",
     "format": "location",
     "title": "Loftia Rail Boots recipe and unlock checks",
     "fullTitle": "Loftia Rail Boots recipe and unlock checks | Heartopia.Life",
@@ -97,10 +179,10 @@
     "alt": "Gridfall Historical Quarter skyway area where players unlock Museum research and ride air rails",
     "caption": "Gridfall's Historical Quarter district, near the Museum Research Station and elevated air-rail routes.",
     "related": [
+      "carbon-fiber",
       "materials",
       "tools-upgrades",
-      "quests",
-      "secret-lake"
+      "quests"
     ],
     "sections": [
       [
@@ -110,7 +192,7 @@
       ],
       [
         "Where to farm Magnets and Carbon Fiber without stalling",
-        "<p>Magnets and Carbon Fiber are shared between the <strong>Locator</strong> and <strong>Rail Boots</strong>. Reserve ingredients for both so you do not soft-lock your next craft:</p><div class='table-wrap'><table><thead><tr><th>Item</th><th>Magnets</th><th>Carbon Fiber</th><th>Other Ingredients</th><th>Station</th></tr></thead><tbody><tr><td><strong>Rail Boots</strong></td><td>5</td><td>3</td><td>None</td><td>Project Station Lv.3</td></tr><tr><td><strong>Locator Tool</strong></td><td>5</td><td>2</td><td>2 Glass</td><td>Project Station</td></tr></tbody></table></div><figure><img src=\"/assets/loftia/frames/locator-recipe-hud.webp\" alt=\"In-game Locator crafting requirements showing 5 Magnets, 2 Carbon Fiber, and 2 Glass\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Budget Magnets and Carbon Fiber carefully—the Locator also consumes 5 Magnets and 2 Carbon Fiber.</figcaption></figure><p>For every Lockbox, server, and Underground Sand node, check the <a href='/loftia/materials/'>Loftia materials database</a>. If you are stuck locating Leela's crew after crafting the boots, follow the <a href='/loftia/quests/#slip-zip-hooray'>Slip, Zip, Hooray! walkthrough</a>.</p>",
+        "<p>Magnets and Carbon Fiber are shared between the <strong>Locator</strong> and <strong>Rail Boots</strong>. Reserve ingredients for both so you do not soft-lock your next craft:</p><div class='table-wrap'><table><thead><tr><th>Item</th><th>Magnets</th><th>Carbon Fiber</th><th>Other Ingredients</th><th>Station</th></tr></thead><tbody><tr><td><strong>Rail Boots</strong></td><td>5</td><td>3</td><td>None</td><td>Project Station Lv.3</td></tr><tr><td><strong>Locator Tool</strong></td><td>5</td><td>2</td><td>2 Glass</td><td>Project Station</td></tr></tbody></table></div><figure><img src=\"/assets/loftia/frames/locator-recipe-hud.webp\" alt=\"In-game Locator crafting requirements showing 5 Magnets, 2 Carbon Fiber, and 2 Glass\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Budget Magnets and Carbon Fiber carefully—the Locator also consumes 5 Magnets and 2 Carbon Fiber.</figcaption></figure><p>For every Lockbox, server, and Underground Sand node, check our dedicated <a href='/loftia/carbon-fiber/'>Carbon Fiber (Fibre) farming &amp; budget guide</a> and the <a href='/loftia/materials/'>Loftia materials database</a>. If you are stuck locating Leela's crew after crafting the boots, follow the <a href='/loftia/quests/#slip-zip-hooray'>Slip, Zip, Hooray! walkthrough</a>.</p>",
         "magnets-carbon"
       ],
       [
@@ -431,13 +513,13 @@
   {
     "slug": "tools-upgrades",
     "shortTitle": "Tools & Stations",
-    "updated": "December 23, 2026 · Frosted Skies Update",
+    "updated": "December 24, 2026 · Frosted Skies Update",
     "format": "database",
     "filterJs": true,
     "title": "Loftia Tools & Stations Upgrade Guide (Hammer to Boots)",
     "fullTitle": "Loftia Tools & Stations Upgrade Guide (Hammer to Boots)",
     "description": "Every Loftia tool and station upgrade in order: Project Station Lv.2-3, Hammer Lv.2-3, Pruners Lv.2, Bounce Shoes, Rail Boots, Glider Propeller, and Locator.",
-    "cardHint": "Filterable table of all 11 tool & station unlocks, research bundles, and recipes.",
+    "cardHint": "Filterable table of all {{TOOLS_COUNT}} tool & station unlocks, Hammer Lv.3, Refining Lv.3, and recipes.",
     "answer": "Most Loftia tool recipes unlock through Research Station bundles rather than shops. Start by finishing Anadromous Odyssey (Project Station Lv.2) and Heavy-Weight Titans (Hammer Lv.2) at Central Lake, then clear Murky Waters (Pruners Lv.2) and Page 2 (Bounce Shoes) before moving into Gridfall for Project Station Lv.3, Locator, and Rail Boots.",
     "image": "frames/bounce-shoes-quest-hud.webp",
     "imageWidth": 960,
@@ -446,21 +528,35 @@
     "caption": "In-game quest HUD tracking Bounce Shoes unlock and crafting during Everything Is Connected.",
     "firstScreenHtml": "{{TOOLS_TABLE}}",
     "related": [
+      "carbon-fiber",
       "materials",
       "rail-boots",
-      "fishing",
-      "secret-lake"
+      "fishing"
     ],
     "sections": [
       [
         "Recommended upgrade order (don't waste scarce materials)",
-        "<ol><li><strong>Refining Station Lv.1 &amp; Glider:</strong> Unlocked automatically during <em>Permission to Glide (#5)</em>.</li><li><strong>Collector Rod:</strong> Claim from Kassim in <em>Fish Are Friends (#12)</em>—you need it immediately for Central Lake research bundles.</li><li><strong>Project Station Lv.2 &amp; Refining Station Lv.2:</strong> Finish <em>Anadromous Odyssey</em> and a full Central Lake research page (build with Copper Scraps, Screws, Scrap Wire, Metal Plate, Plank).</li><li><strong>Hammer Lv.2 &amp; Pruners Lv.2:</strong> Clear <em>Heavy-Weight Titans</em> and <em>Murky Waters</em> to open Overgrowth boulders, Bauxite Ore, and Bioluminescent Ivy.</li><li><strong>Bounce Shoes:</strong> Claim the Central Lake Page 2 completion reward and craft with <strong>2 Aluminium Bar, 10 Resin, and 2 Banana Leather</strong>.</li><li><strong>Wrench, Locator &amp; Rail Boots (Gridfall):</strong> Unlock Wrench via Gridfall repairs, craft the <strong>Locator</strong> (5 Magnets, 2 Carbon Fiber, 2 Glass), then craft <a href='/loftia/rail-boots/'>Rail Boots</a> (5 Magnets, 3 Carbon Fiber) at Project Station Lv.3.</li></ol><figure><img src=\"/assets/loftia/frames/locator-recipe-hud.webp\" alt=\"In-game Locator recipe HUD displaying 5 Magnets, 2 Carbon Fiber, and 2 Glass\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Exact Locator craft requirements shown in-game during The Art of Letting Go.</figcaption></figure>",
+        "<ol><li><strong>Refining Station Lv.1 &amp; Glider:</strong> Unlocked automatically during <em>Permission to Glide (#5)</em>.</li><li><strong>Collector Rod:</strong> Claim from Kassim in <em>Fish Are Friends (#12)</em>—you need it immediately for Central Lake research bundles.</li><li><strong>Project Station Lv.2 &amp; Refining Station Lv.2:</strong> Finish <em>Anadromous Odyssey</em> and a full Central Lake research page (build with Copper Scraps, Screws, Scrap Wire, Metal Plate, Plank).</li><li><strong>Hammer Lv.2 &amp; Pruners Lv.2:</strong> Clear <em>Heavy-Weight Titans</em> and <em>Murky Waters</em> to open Overgrowth boulders, Bauxite Ore, Bioluminescent Ivy, and Gridfall <a href='/loftia/materials/#drill-machine-gears'>Drill Machines</a> for Gears.</li><li><strong>Bounce Shoes:</strong> Claim the Central Lake Page 2 completion reward and craft with <strong>2 Aluminium Bar, 10 Resin, and 2 Banana Leather</strong>.</li><li><strong>Project Station Lv.3 &amp; Refining Station Lv.3:</strong> Finish <em>Keeping the Lights On</em> for Project Station Lv.3 (<strong>5 Electronic Scraps, 2 Rusted Metal, 10 Scrap Wire</strong>) and Museum Page 1 for Refining Station Lv.3 (<strong>5 Gears, 5 Magnets, 2 Power Cable</strong>).</li><li><strong>Hammer Lv.3, Locator &amp; Rail Boots:</strong> Clear <em>Advanced Mechanics</em> at the Museum to craft <strong>Hammer Lv.3</strong> (<strong>1 Hammer Lv.2, 5 Electronic Scraps, 3 Rust Resistant Alloy, 1 Lignin</strong>), farm <a href='/loftia/carbon-fiber/'>Carbon Fiber</a> for the <strong>Locator</strong> (5 Magnets, 2 Carbon Fiber, 2 Glass), then spend the 3 quest-reward Carbon Fiber on <a href='/loftia/rail-boots/'>Rail Boots</a> (5 Magnets, 3 Carbon Fiber).</li></ol><figure><img src=\"/assets/loftia/frames/project-station-lv3-ui.webp\" alt=\"In-game Project Station Lv.3 crafting interface displaying Hammer Lv.3 and advanced tool recipes\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Project Station Lv.3 unlocks Hammer Lv.3, Rail Boots, Collector Rod Lv.2, Hydrofarms, and Seed Makers.</figcaption></figure>",
         "upgrade-order"
       ],
       [
         "Why a tool recipe is missing from your Project Station",
-        "<p>If you cannot see Hammer Lv.2, Pruners Lv.2, Bounce Shoes, or Rail Boots at your Project Station, check two gates:</p><ul><li><strong>Unclaimed Research Station reward:</strong> Finishing a bundle does not auto-teach the recipe—visit Central Lake Research Station or Gridfall's Museum Research Station and manually claim the bundle or full-page reward.</li><li><strong>Station tier too low:</strong> Bounce Shoes, Hammer Lv.2, and Pruners Lv.2 require <strong>Project Station Lv.2</strong>; Rail Boots require <strong>Project Station Lv.3</strong>.</li></ul><p>Check exact drop spots for Rattan, Resin, Bauxite Ore, Magnets, and Carbon Fiber in our <a href='/loftia/materials/'>materials database</a>. Looking for late-game economy stations—<strong>Hydrofarm</strong> (Project Station Lv.3: 3 Carbon Fiber, 3 Circuit Boards, 2 Glass), <strong>Seed Maker</strong> (moved to Project Station Lv.3 in Patch #2), or <strong>Cooking Station Lv.3</strong> (Museum <em>Urban Eats</em> bundle)—see the <a href='/loftia/money-making/#hydrofarms'>Hydrofarm &amp; kitchen station unlock table</a>.</p>",
+        "<p>If you cannot see Hammer Lv.2, Hammer Lv.3, Pruners Lv.2, Bounce Shoes, or Rail Boots at your Project Station, check two gates:</p><ul><li><strong>Unclaimed Research Station reward:</strong> Finishing a bundle does not auto-teach the recipe—visit Central Lake Research Station or Gridfall's Museum Research Station and manually claim the bundle or full-page reward (such as <em>Advanced Mechanics</em> for Hammer Lv.3 or <em>Electric Dreams</em> for Rail Boots).</li><li><strong>Station tier too low:</strong> Bounce Shoes, Hammer Lv.2, and Pruners Lv.2 require <strong>Project Station Lv.2</strong>; Hammer Lv.3, Rail Boots, Collector Rod Lv.2, Hydrofarm, and Seed Maker require <strong>Project Station Lv.3</strong>.</li></ul><p>Check exact drop spots for Drill Machines (Gears), Rusted Metal, Magnets, and <a href='/loftia/carbon-fiber/'>Carbon Fiber (Fibre)</a> in our <a href='/loftia/materials/'>materials database</a>. Looking for late-game economy stations—<strong>Hydrofarm</strong> (3 Carbon Fiber, 3 Circuit Boards, 2 Glass), <strong>Seed Maker</strong> (moved to Project Station Lv.3 in Patch #2), or <strong>Cooking Station Lv.3</strong> (Museum <em>Urban Eats</em> bundle)—see the <a href='/loftia/money-making/#hydrofarms'>Hydrofarm &amp; kitchen station unlock table</a>.</p>",
         "missing-recipes"
+      ]
+    ],
+    "faq": [
+      [
+        "How do you unlock and craft Hammer Lv.3 in Loftia?",
+        "Complete the Advanced Mechanics bundle at the Gridfall Museum Research Station (Electronic Scraps, Gears, Rusted Metal, and Rust Resistant Alloy), then craft Hammer Lv.3 at Project Station Lv.3 using 1 Hammer Lv.2, 5 Electronic Scraps, 3 Rust Resistant Alloy, and 1 Lignin (10 Energy)."
+      ],
+      [
+        "How do you unlock Refining Station Lv.3?",
+        "Complete every bundle on Page 1 of the Gridfall Museum Research Station, then upgrade your Refining Station using 5 Gears (from Drill Machines), 5 Magnets, and 2 Power Cable (10 Energy). This unlocks Rust Resistant Alloy, Circuit Boards, and Glass."
+      ],
+      [
+        "What is the Collector Rod Lv.2 recipe in Loftia?",
+        "Unlock Collector Rod Lv.2 via the Fluffy and Squishy bundle at the Museum Research Station, then craft it at Project Station Lv.3 with 1 Collector Rod, 5 Carbon Fiber, 5 Vines, and 2 Magnets (10 Energy)."
       ]
     ]
   },

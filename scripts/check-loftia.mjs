@@ -184,6 +184,65 @@ for (const st of catalog.moneyStations) {
     throw new Error(`Missing moneyStations icon file: assets/loftia/icons/${st.icon}.webp`);
   }
 }
+if (!Array.isArray(catalog.carbonFiberSources) || catalog.carbonFiberSources.length < 5) {
+  throw new Error(`catalog.json expected >=5 carbonFiberSources entries, got ${catalog.carbonFiberSources?.length}`);
+}
+for (const src of catalog.carbonFiberSources) {
+  if (!src.source || !src.icon || !src.yield || !src.gate || !src.respawn || !src.location) {
+    throw new Error(`Incomplete carbonFiberSources entry: ${JSON.stringify(src)}`);
+  }
+  if (!fs.existsSync(`assets/loftia/icons/${src.icon}.webp`)) {
+    throw new Error(`Missing carbonFiberSources icon file: assets/loftia/icons/${src.icon}.webp`);
+  }
+}
+if (!Array.isArray(catalog.carbonFiberUses) || catalog.carbonFiberUses.length < 7) {
+  throw new Error(`catalog.json expected >=7 carbonFiberUses entries, got ${catalog.carbonFiberUses?.length}`);
+}
+let carbonUseItemSum = 0;
+let carbonCoreCostSum = 0;
+for (const u of catalog.carbonFiberUses) {
+  if (!u.item || !u.icon || !u.station || !u.recipe || !u.priority || !u.cat || !Number.isInteger(u.itemCount) || u.itemCount <= 0) {
+    throw new Error(`Invalid carbonFiberUses entry: ${JSON.stringify(u)}`);
+  }
+  if (!fs.existsSync(`assets/loftia/icons/${u.icon}.webp`)) {
+    throw new Error(`Missing carbonFiberUses icon file: assets/loftia/icons/${u.icon}.webp`);
+  }
+  carbonUseItemSum += u.itemCount;
+  if (u.cat === 'core') {
+    if (!Number.isInteger(u.carbonCost) || u.carbonCost <= 0) {
+      throw new Error(`Core carbonFiberUses entry missing positive integer carbonCost: ${JSON.stringify(u)}`);
+    }
+    carbonCoreCostSum += u.carbonCost;
+  }
+}
+if (carbonUseItemSum !== 19) {
+  throw new Error(`carbonFiberUses itemCount sum must equal 19 verified recipes, got ${carbonUseItemSum}`);
+}
+if (carbonCoreCostSum !== 13) {
+  throw new Error(`carbonFiberUses core carbonCost sum must equal 13 (2+3+3+5), got ${carbonCoreCostSum}`);
+}
+if (!Array.isArray(catalog.salvageNodes) || catalog.salvageNodes.length < 5) {
+  throw new Error(`catalog.json expected >=5 salvageNodes entries, got ${catalog.salvageNodes?.length}`);
+}
+for (const n of catalog.salvageNodes) {
+  if (!n.node || !n.icon || !n.tool || !n.respawn || !n.drops || !n.locations) {
+    throw new Error(`Incomplete salvageNodes entry: ${JSON.stringify(n)}`);
+  }
+  if (!fs.existsSync(`assets/loftia/icons/${n.icon}.webp`)) {
+    throw new Error(`Missing salvageNodes icon file: assets/loftia/icons/${n.icon}.webp`);
+  }
+}
+if (!Array.isArray(catalog.refiningLv3) || catalog.refiningLv3.length < 3) {
+  throw new Error(`catalog.json expected >=3 refiningLv3 entries, got ${catalog.refiningLv3?.length}`);
+}
+for (const r3 of catalog.refiningLv3) {
+  if (!r3.output || !r3.icon || !r3.input || !r3.timeEnergy || !r3.uses) {
+    throw new Error(`Incomplete refiningLv3 entry: ${JSON.stringify(r3)}`);
+  }
+  if (!fs.existsSync(`assets/loftia/icons/${r3.icon}.webp`)) {
+    throw new Error(`Missing refiningLv3 icon file: assets/loftia/icons/${r3.icon}.webp`);
+  }
+}
 const patchChangesCountStr = String(catalog.patchChanges.length);
 const eaPatchCountStr = String(catalog.maintenanceWindows.filter(m => !/launch/i.test(m.release)).length);
 const actualIcons = fs.readdirSync('assets/loftia/icons').filter(f => f.endsWith('.webp')).length;
@@ -350,8 +409,41 @@ for (const entry of allEntries) {
   if (slug === 'map') {
     if (!html.includes(estellaTotalText)) throw new Error(`${file} missing dynamic Estella total (${estellaTotalText})`);
   }
-  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{PATCH_HISTORY_TABLE}}') || html.includes('{{PATCH_CHANGES_') || html.includes('{{MAINTENANCE_TABLE}}') || html.includes('{{EA_PATCH_COUNT}}') || html.includes('{{MONEY_METHODS_TABLE}}') || html.includes('{{SELLING_CHANNELS_TABLE}}') || html.includes('{{MONEY_STATIONS_TABLE}}')) {
+  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{PATCH_HISTORY_TABLE}}') || html.includes('{{PATCH_CHANGES_') || html.includes('{{MAINTENANCE_TABLE}}') || html.includes('{{EA_PATCH_COUNT}}') || html.includes('{{MONEY_METHODS_TABLE}}') || html.includes('{{SELLING_CHANNELS_TABLE}}') || html.includes('{{MONEY_STATIONS_TABLE}}') || html.includes('{{CARBON_') || html.includes('{{SALVAGE_NODES_TABLE}}') || html.includes('{{REFINING_LV3_TABLE}}') || html.includes('{{MATERIALS_COUNT}}') || html.includes('{{TOOLS_COUNT}}')) {
     throw new Error(`Unexpanded dynamic token in ${file}`);
+  }
+  if (slug === 'carbon-fiber') {
+    for (const secId of ['hammer-lv3-path', 'farming-route', 'all-uses-budget', 'faq']) {
+      if (!html.includes(`id="${secId}"`)) {
+        throw new Error(`${file} missing required section #${secId}`);
+      }
+    }
+    const answerBlock = html.match(/<p class="answer">([\s\S]*?)<\/p>/i)?.[1] || '';
+    const noticeBlock = html.match(/<p class="lf-notice">([\s\S]*?)<\/p>/i)?.[1] || '';
+    if (!answerBlock.includes('Carbon Fibre') || !answerBlock.includes('The Art of Letting Go')) {
+      throw new Error(`${file} first-screen answer missing Carbon Fibre alias or quest reward`);
+    }
+    if (!noticeBlock.includes('19 crafting recipes') || !noticeBlock.includes('13 Carbon Fiber')) {
+      throw new Error(`${file} dynamic budget notice mismatch`);
+    }
+    if (!html.includes('"@type":"FAQPage"')) throw new Error(`${file} missing FAQPage JSON-LD`);
+  }
+  if (slug === 'materials') {
+    for (const secId of ['ivy-lignin', 'gridfall-materials', 'drill-machine-gears', 'early-materials', 'faq']) {
+      if (!html.includes(`id="${secId}"`)) {
+        throw new Error(`${file} missing required section #${secId}`);
+      }
+    }
+    if (!html.includes(`All (${catalog.materials.length})`) || !html.includes('Drill Machine') || !html.includes('Rusty Tools') || !html.includes('/loftia/carbon-fiber/')) {
+      throw new Error(`${file} missing upgraded materials count, Drill Machine node table, or Carbon Fiber cross-link`);
+    }
+    if (!html.includes('"@type":"FAQPage"')) throw new Error(`${file} missing FAQPage JSON-LD`);
+  }
+  if (slug === 'tools-upgrades') {
+    if (!html.includes(`All (${catalog.tools.length})`) || !html.includes('Refining Station Lv.3') || !html.includes('Advanced Mechanics') || !html.includes('3 Rust Resistant Alloy')) {
+      throw new Error(`${file} missing Refining Station Lv.3 or verified Hammer Lv.3 recipe`);
+    }
+    if (!html.includes('"@type":"FAQPage"')) throw new Error(`${file} missing FAQPage JSON-LD`);
   }
   if (slug === 'updates') {
     const answerBlock = html.match(/<p class="answer">([\s\S]*?)<\/p>/i)?.[1] || '';

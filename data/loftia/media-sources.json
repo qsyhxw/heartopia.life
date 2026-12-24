@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "assets": [
     {
       "file": "assets/loftia/world.jpg",
@@ -157,10 +157,15 @@
       "source": "https://loftia.gg/news?lang=en captured 2026-12-22 (960x543 WebP)"
     },
     {
+      "file": "assets/loftia/frames/project-station-lv3-ui.webp",
+      "role": "In-game Project Station Lv.3 crafting menu showing Hammer, Hammer Lv.3, Pruners, and Locator recipes",
+      "source": "YouTube gameplay frame from Ravynia Gaming (https://www.youtube.com/watch?v=PWeWWk0VOvU @ 0:35, reviewed 2026-12-24, 960x540 WebP)"
+    },
+    {
       "file": "assets/loftia/icons/*.webp",
-      "count": 119,
-      "role": "119 in-game Loftia item, fish, crop, dish, tool, and Estella Holiday Shop icons",
-      "source": "96 icons from images.loftiacodex.com/icons/ (verified 2026-12-16) + 23 Estella Holiday Shop item thumbnails cropped from chillinwithchi gameplay frame (USq_SGrZINo @ 1:15, verified 2026-12-21)"
+      "count": 124,
+      "role": "124 in-game Loftia item, fish, crop, dish, tool, and Estella Holiday Shop icons",
+      "source": "101 icons from images.loftiacodex.com/icons/ (96 verified 2026-12-16 + 5 Gridfall material icons verified 2026-12-24: gears, rusted-metal, rust-resistant-alloy, circuit-boards, glass) + 23 Estella Holiday Shop item thumbnails cropped from chillinwithchi gameplay frame (USq_SGrZINo @ 1:15, verified 2026-12-21)"
     }
   ]
 }
