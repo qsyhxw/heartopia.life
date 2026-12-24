@@ -60,6 +60,17 @@ function expectedInventory(file, html) {
     scripts[slot] = {...scripts[slot], sha256: inventory('<script>' + prefix + tail + '</script>').scripts[0].sha256};
     return {...page, scripts};
   }
+  if (file === 'tools/spreadsheet/index.html') {
+    const scripts = page.scripts.map(script => {
+      const match = /^src="\/assets\/js\/(guide-spreadsheet-data|guide-spreadsheet)\.js\?v=[a-f0-9]{12}"$/.exec(script.attributes);
+      if (!match) return script;
+      const asset = 'assets/js/' + match[1] + '.js';
+      const source = fs.readFileSync(asset, 'utf8').replaceAll('\r\n', '\n');
+      const version = createHash('sha256').update(source).digest('hex').slice(0, 12);
+      return {...script, attributes: 'src="/' + asset + '?v=' + version + '"'};
+    });
+    return {...page, scripts};
+  }
   if (file === 'tools/my-progress/index.html') {
     const scripts = page.scripts.map(script => {
       const match = /^src="\/assets\/js\/(progress-catalog|my-progress-assistant)\.js\?v=[a-f0-9]{12}"$/.exec(script.attributes);

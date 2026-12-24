@@ -44,6 +44,7 @@ function localTarget(url) {
 const pages = [
   ['tools/index.html', '/tools/'],
   ['tools/search/index.html', '/tools/search/'],
+  ['tools/spreadsheet/index.html', '/tools/spreadsheet/'],
   ['tools/my-progress/index.html', '/tools/my-progress/'],
   ['tools/daily-tasks/index.html', '/tools/daily-tasks/'],
   ['tools/recipe-calculator/index.html', '/tools/recipe-calculator/'],

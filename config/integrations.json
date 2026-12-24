@@ -17922,6 +17922,45 @@
         "heartopia_in_content",
         "heartopia_in_content_2"
       ]
+    },
+    "tools/spreadsheet/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "26acf34b6e2cc993ffbf72eeb49460ceabc490944471c401988cf69facbd8072"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/js/guide-spreadsheet-data.js?v=b7c78114248b\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/js/guide-spreadsheet.js?v=de92c9003f2b\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "e77a3f9b54a610cf041303b6f8548ab387dca9132847c5d9558ae5cbc53a3666"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content"
+      ]
     }
   }
 }

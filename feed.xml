@@ -8,6 +8,13 @@
     <lastBuildDate>Thu, 24 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://heartopia.life/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Heartopia Guide Spreadsheet: Live Master Sheet and CSV</title>
+      <link>https://heartopia.life/tools/spreadsheet/</link>
+      <guid isPermaLink="true">https://heartopia.life/tools/spreadsheet/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Filter 806 Heartopia recipes, fish, birds, insects, crops, and NPCs across 12 live sheets, track progress, or export CSV and TSV for Google Sheets.</description>
+    </item>
+    <item>
       <title>心動小鎮 聖誕尋蹤位置（第1–8天）打卡清單</title>
       <link>https://heartopia.life/zh-tw/events/wintertide-wishes/santas-trail/</link>
       <guid isPermaLink="true">https://heartopia.life/zh-tw/events/wintertide-wishes/santas-trail/</guid>
@@ -244,13 +251,6 @@
       <guid isPermaLink="true">https://heartopia.life/zh-tw/events/party-festival-september-2026/</guid>
       <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
       <description>Party Festival: September 19, 2026. 伺服器時間、參加條件、任務與獎勵請以遊戲內活動頁面為準。</description>
-    </item>
-    <item>
-      <title>Burger Bliss — 進行中</title>
-      <link>https://heartopia.life/zh-tw/events/burger-bliss/</link>
-      <guid isPermaLink="true">https://heartopia.life/zh-tw/events/burger-bliss/</guid>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Burger Bliss: September 19, 6:00 AM - October 12, 5:59 AM (Server Time). 伺服器時間、參加條件、任務與獎勵請以遊戲內活動頁面為準。</description>
     </item>
   </channel>
 </rss>

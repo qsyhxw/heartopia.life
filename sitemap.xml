@@ -1114,7 +1114,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/tools/</loc>
-        <lastmod>2026-12-21</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -2522,6 +2522,12 @@
         <loc>https://heartopia.life/zh-tw/events/wintertide-wishes/santas-trail/</loc>
         <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/tools/spreadsheet/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
 </urlset>
