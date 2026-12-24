@@ -238,6 +238,13 @@ function mergeFindings(data, findings, nowDate = new Date()) {
     withdraw(key, item, 'not_seen_in_current_sources');
   }
 
+  // 超过 30 天未被任何来源复现的 pending 候选自动淘汰，防止历史误抓永久堆积。
+  const pendingCutoffMs = nowDate.getTime() - 30 * 24 * 60 * 60 * 1000;
+  for (const [key, item] of [...pendingByKey]) {
+    const seenMs = Date.parse(`${item.lastSeen || item.firstSeen || ''}T00:00:00Z`);
+    if (Number.isFinite(seenMs) && seenMs < pendingCutoffMs) pendingByKey.delete(key);
+  }
+
   data.pending = [...pendingByKey.values()].sort((a, b) => String(b.lastSeen || '').localeCompare(String(a.lastSeen || '')));
   data.active = dedupeByCode([...activeByKey.values()]);
   data.expired = dedupeByCode([...expiredByKey.values()]);
