@@ -1491,31 +1491,42 @@ def update_sitemap(data: dict) -> None:
     eol = "\r\n" if b"\r\n" in raw_bytes else "\n"
     text = raw_bytes.decode("utf-8").replace("\r\n", "\n")
 
-    # Remove existing /cozy-farm-life-simulator/ entries cleanly without touching other URLs
-    cleaned = re.sub(
-        r"\s*<url>\s*<loc>https://heartopia\.life/cozy-farm-life-simulator/[^<]*</loc>[\s\S]*?</url>",
-        "",
-        text,
+    # In-place order-preserving rewrite with monotonic lastmod preservation (00 §0.2 #9).
+    cfls_re = re.compile(
+        r"[ \t]*<url>\s*<loc>(https://heartopia\.life/cozy-farm-life-simulator/[^<]*)</loc>[\s\S]*?</url>[ \t]*\n?",
+        re.M,
     )
+    existing_lastmod: dict[str, str] = {}
+    for m in cfls_re.finditer(text):
+        lm_m = re.search(r"<lastmod>(\d{4}-\d{2}-\d{2})</lastmod>", m.group(0))
+        if lm_m:
+            existing_lastmod[m.group(1)] = lm_m.group(1)
+
     entries = []
     for p in data["pages"]:
         loc = SITE + route_for(p["slug"])
         prio = "0.8" if p["slug"] == "" else ("0.5" if p.get("plain") else "0.7")
         freq = "weekly" if not p.get("plain") else "monthly"
+        lastmod = max(p["updated"], existing_lastmod.get(loc, ""))
         entries.append(
             f"  <url>\n"
             f"    <loc>{loc}</loc>\n"
-            f"    <lastmod>{p['updated']}</lastmod>\n"
+            f"    <lastmod>{lastmod}</lastmod>\n"
             f"    <changefreq>{freq}</changefreq>\n"
             f"    <priority>{prio}</priority>\n"
-            f"  </url>"
+            f"  </url>\n"
         )
-    insert_block = "\n" + "\n".join(entries) + "\n</urlset>"
-    if "</urlset>" not in cleaned:
-        raise RuntimeError("Missing </urlset> in sitemap.xml")
-    new_text = cleaned.replace("</urlset>", insert_block, 1)
-    # Normalize any accidental double blank lines before new entries
-    new_text = re.sub(r"\n{3,}", "\n", new_text)
+    block = "".join(entries)
+    first_match = cfls_re.search(text)
+    if first_match:
+        placeholder = "__CFLS_SITEMAP_SLOT__"
+        new_text = cfls_re.sub(placeholder, text, count=1)
+        new_text = cfls_re.sub("", new_text)
+        new_text = new_text.replace(placeholder, block, 1)
+    else:
+        if "</urlset>" not in text:
+            raise RuntimeError("Missing </urlset> in sitemap.xml")
+        new_text = text.replace("</urlset>", block + "</urlset>", 1)
     if new_text != text:
         sm_path.write_bytes(new_text.replace("\n", eol).encode("utf-8"))
 

@@ -1690,18 +1690,24 @@ def update_sitemap() -> None:
     raw_bytes = path.read_bytes()
     nl = "\r\n" if b"\r\n" in raw_bytes else "\n"
     text = raw_bytes.decode("utf-8").replace("\r\n", "\n")
-    # In-place order-preserving rewrite of /witchbrook/ entries (00 §0.2 #9).
-    wb_re = re.compile(r"[ \t]*<url>\s*<loc>https://heartopia\.life/witchbrook/[^<]*</loc>[\s\S]*?</url>\s*", re.M)
+    # In-place order-preserving rewrite with monotonic lastmod preservation (00 §0.2 #9).
+    wb_re = re.compile(r"[ \t]*<url>\s*<loc>(https://heartopia\.life/witchbrook/[^<]*)</loc>[\s\S]*?</url>[ \t]*\n?", re.M)
+    existing_lastmod: dict[str, str] = {}
+    for m in wb_re.finditer(text):
+        lm_m = re.search(r"<lastmod>(\d{4}-\d{2}-\d{2})</lastmod>", m.group(0))
+        if lm_m:
+            existing_lastmod[m.group(1)] = lm_m.group(1)
     first_match = wb_re.search(text)
     insert_at = first_match.start() if first_match else text.rfind("</urlset>")
     entries = []
     for p in DATA["pages"]:
         url = SITE + route_for(p["slug"])
         priority = "0.8" if p["slug"] == "" else ("0.5" if p.get("plain") else "0.7")
+        lastmod = max(p["updated"], existing_lastmod.get(url, ""))
         entries.append(
             "    <url>\n"
             f"        <loc>{url}</loc>\n"
-            f"        <lastmod>{p['updated']}</lastmod>\n"
+            f"        <lastmod>{lastmod}</lastmod>\n"
             "        <changefreq>weekly</changefreq>\n"
             f"        <priority>{priority}</priority>\n"
             "    </url>\n"
@@ -1709,13 +1715,14 @@ def update_sitemap() -> None:
     block = "".join(entries)
     if first_match:
         placeholder = "__WB_SITEMAP_SLOT__"
-        text = wb_re.sub(placeholder, text, count=1)
-        text = wb_re.sub("", text)
-        text = text.replace(placeholder, block, 1)
+        new_text = wb_re.sub(placeholder, text, count=1)
+        new_text = wb_re.sub("", new_text)
+        new_text = new_text.replace(placeholder, block, 1)
     else:
-        text = text[:insert_at] + block + text[insert_at:]
-    ET.fromstring(text)
-    path.write_bytes(text.replace("\n", nl).encode("utf-8"))
+        new_text = text[:insert_at] + block + text[insert_at:]
+    ET.fromstring(new_text)
+    if new_text != text:
+        path.write_bytes(new_text.replace("\n", nl).encode("utf-8"))
 
 
 def build_similar_games(page: dict) -> str:

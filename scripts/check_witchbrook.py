@@ -191,7 +191,10 @@ def main() -> None:
         canonical = dom.find_one(lambda n: n.tag == "link" and n.get("rel") == "canonical")
         require(bool(canonical and canonical.get("href") == full_url), f"{rel}: bad canonical")
         require(full_url in sm_entries and len(sm_entries[full_url]) == 1, f"{rel}: sitemap must contain {full_url} exactly once")
-        require(sm_entries[full_url][0] == page["updated"], f"{rel}: sitemap lastmod {sm_entries[full_url][0]} != {page['updated']}")
+        require(
+            bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", sm_entries[full_url][0])) and sm_entries[full_url][0] >= page["updated"],
+            f"{rel}: sitemap lastmod {sm_entries[full_url][0]} < {page['updated']}",
+        )
         h1s = dom.find_all(lambda n: n.tag == "h1")
         require(len(h1s) == 1 and "witchbrook" in h1s[0].text().lower(), f"{rel}: bad H1")
 
