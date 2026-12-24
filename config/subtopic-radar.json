@@ -16,7 +16,17 @@
     "new feature",
     "new instrument",
     "snowy & aurora",
-    "soothing bath"
+    "soothing bath",
+    "2-person action on hot air balloon",
+    "report",
+    "online status",
+    "ordering machine update",
+    "updates on hide & seek party",
+    "vertical photo",
+    "appearance preset",
+    "new arrivals at morin's clothing store",
+    "new items in the self-service lab",
+    "television"
   ],
   "high_intent_section_keywords": [
     "resort",
@@ -105,14 +115,73 @@
       "town-moments-scrapbook",
       "winter-stickers"
     ],
+    "santas-trail": [
+      "santas-trail"
+    ],
+    "xmas-warm-gift": [
+      "wintertide-wishes",
+      "xmas-warm-gift"
+    ],
+    "christmas-promise": [
+      "wintertide-wishes",
+      "christmas-promise"
+    ],
+    "sparkling-new-years-eve": [
+      "wintertide-wishes",
+      "sparkling-new-years-eve"
+    ],
+    "winter-stickers": [
+      "wintertide-wishes",
+      "winter-stickers"
+    ],
+    "year-in-review": [
+      "wintertide-wishes",
+      "year-in-review"
+    ],
     "harvest-of-gratitude": [
-      "harvest-of-gratitude",
-      "wintertide-wishes"
+      "wintertide-wishes",
+      "harvest-of-gratitude"
     ],
     "rosa-time": [
       "rosa-time",
-      "gilded-acorn-exhibition-rosa-time",
-      "wintertide-wishes"
+      "gilded-acorn-exhibition-rosa-time"
+    ],
+    "gilded-acorn-exhibition-rosa-time": [
+      "rosa-time",
+      "gilded-acorn-exhibition-rosa-time"
+    ],
+    "town-moments-scrapbook": [
+      "town-moments-scrapbook"
+    ],
+    "terrain-building": [
+      "terrain-building"
+    ],
+    "new-building-materials": [
+      "terrain-building",
+      "new-building-materials"
+    ],
+    "blueprint-recycle-bin": [
+      "terrain-building",
+      "blueprint-recycle-bin"
+    ],
+    "hobby-levels-and-collectibles": [
+      "hobby-levels-and-collectibles"
+    ],
+    "beta-controller-support-on-pc": [
+      "beta-controller-support-on-pc",
+      "controller-support"
+    ],
+    "exhibition-stand": [
+      "curation-guide",
+      "exhibition-stand"
+    ],
+    "new-dream-curation": [
+      "curation-guide",
+      "new-dream-curation"
+    ],
+    "curation-party": [
+      "curation-guide",
+      "curation-party"
     ]
   }
 }

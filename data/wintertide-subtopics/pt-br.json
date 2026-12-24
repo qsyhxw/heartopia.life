@@ -1,0 +1,850 @@
+[
+  {
+    "slug": "rosa-time",
+    "shortTitle": "Exposição Rosa Time",
+    "badge": "Gilded Acorn Exhibition",
+    "title": "Guia Rosa Time Heartopia: 3 Banners e Recompensas",
+    "description": "Guia Rosa Time Heartopia (2–18 jan 2027): banners Romance, Grace e Yard, variantes Ticket Stub, Full Collection Rewards e 60 passes grátis.",
+    "h1": "Guia Gilded Acorn Exhibition: Rosa Time em Heartopia",
+    "lead": "A exposição Gilded Acorn Exhibition: Rosa Time estreia em 2 de janeiro de 2027 (06:00) e termina em 18 de janeiro de 2027 (05:59, horário do servidor), trazendo 3 banners temáticos, variantes de cor na loja de troca e as novas Full Collection Rewards.",
+    "answerLabel": "Resposta Rápida",
+    "answerBox": "Guarde seus até 60 Time-Limited Exhibition Passes grátis de Harvest of Gratitude para 2 de janeiro se quiser focar em Rosa Time (Romance), Rosa Time (Grace) ou Rosa Time (Yard). Os passes temporários são gastos primeiro automaticamente e expiram em 25 de janeiro de 2027 às 05:59.",
+    "imageAlt": "Jardim temático de rosas, balanço de balão floral e trajes de gala em Heartopia",
+    "cardSummary": "Datas 2–18 jan, 3 banners Romance/Grace/Yard, variantes Ticket Stub e Full Collection Rewards.",
+    "stats": [
+      {
+        "label": "Período de Venda",
+        "value": "2 – 18 jan 2027",
+        "sub": "06:00 às 05:59 (Horário do Servidor)"
+      },
+      {
+        "label": "Banners",
+        "value": "3 Exposições",
+        "sub": "Romance, Grace (Trajes) e Yard (Móveis)"
+      },
+      {
+        "label": "Passes Grátis",
+        "value": "Até 60 Passes",
+        "sub": "De Harvest of Gratitude (expira 25/01)"
+      },
+      {
+        "label": "Novo Recurso",
+        "value": "Full Collection",
+        "sub": "Recompensa ao completar uma coleção"
+      }
+    ],
+    "sections": [
+      {
+        "id": "banners",
+        "navLabel": "3 Banners",
+        "heading": "Os 3 Banners de Rosa Time e Variantes de Cor",
+        "table": {
+          "headers": [
+            "Exposição",
+            "Categoria",
+            "Moeda de Sorteio",
+            "Variantes de Cor"
+          ],
+          "rows": [
+            [
+              "Rosa Time (Romance)",
+              "Exposição de Trajes",
+              "Exhibition Passes (Temporários usados primeiro)",
+              "Exhibition Exchange Store via Exhibition Ticket Stubs"
+            ],
+            [
+              "Rosa Time (Grace)",
+              "Exposição de Trajes",
+              "Exhibition Passes (Temporários usados primeiro)",
+              "Exhibition Exchange Store via Exhibition Ticket Stubs"
+            ],
+            [
+              "Rosa Time (Yard)",
+              "Móveis e Materiais de Construção",
+              "Exhibition Passes (Temporários usados primeiro)",
+              "Exhibition Exchange Store via Exhibition Ticket Stubs"
+            ]
+          ]
+        },
+        "callout": {
+          "tone": "safe",
+          "title": "Concentre Seus Passes",
+          "body": "Como as Full Collection Rewards só desbloqueiam ao coletar todos os itens de uma exposição específica, focar em um único banner primeiro evita espalhar passes sem fechar o conjunto."
+        }
+      },
+      {
+        "id": "full-collection",
+        "navLabel": "Full Collection",
+        "heading": "Como Funcionam as Full Collection Rewards",
+        "bullets": [
+          {
+            "label": "Condição de Desbloqueio",
+            "text": "Colete todos os itens da exposição Rosa Time correspondente para liberar a Full Collection Reward na aba Collection."
+          },
+          {
+            "label": "Regra Igual ao Nível Final",
+            "text": "As condições de desbloqueio dessa recompensa são idênticas às da recompensa final da coleção correspondente."
+          },
+          {
+            "label": "Troca por Ticket Stubs",
+            "text": "Use Exhibition Ticket Stubs na Exhibition Exchange Store para obter versões de cores variantes de Romance, Grace e Yard."
+          }
+        ]
+      },
+      {
+        "id": "pass-plan",
+        "navLabel": "Plano dos 60 Passes",
+        "heading": "Calendário de Banners em Janeiro e Validade dos Passes",
+        "table": {
+          "headers": [
+            "Evento / Banner",
+            "Janela (Horário do Servidor)",
+            "Prioridade"
+          ],
+          "rows": [
+            [
+              "Harvest of Gratitude",
+              "24 dez 06:00 – 18 jan 05:59",
+              "Até 60 Time-Limited Exhibition Passes em missões por etapas."
+            ],
+            [
+              "Cream Waltz",
+              "Encerra em 2 jan 2027 05:59",
+              "Fecha exatamente quando Rosa Time abre."
+            ],
+            [
+              "Winter Picking",
+              "3 dez – 14 jan 2027 05:59",
+              "Encerra 4 dias antes de Rosa Time."
+            ],
+            [
+              "Rosa Time",
+              "2 jan 06:00 – 18 jan 05:59",
+              "Alvo principal para os passes válidos até 25 jan 2027 às 05:59."
+            ]
+          ]
+        }
+      }
+    ],
+    "faqHeading": "FAQ da Exposição Rosa Time",
+    "faq": [
+      {
+        "q": "Quando começa e termina a exposição Rosa Time em Heartopia?",
+        "a": "Rosa Time fica disponível de 2 de janeiro de 2027 às 06:00 até 18 de janeiro de 2027 às 05:59 (horário do servidor)."
+      },
+      {
+        "q": "Quais são os 3 banners de Rosa Time?",
+        "a": "Dois banners de trajes — Rosa Time (Romance) e Rosa Time (Grace) — e um banner de móveis e materiais de construção chamado Rosa Time (Yard)."
+      },
+      {
+        "q": "Posso usar os 60 passes grátis de Harvest of Gratitude em Rosa Time?",
+        "a": "Sim. Os Time-Limited Exhibition Passes funcionam nas exposições Gilded Acorn, são consumidos antes dos passes comuns e valem até 25 de janeiro de 2027 às 05:59."
+      },
+      {
+        "q": "Como desbloquear a Full Collection Reward de Rosa Time?",
+        "a": "Colete todos os itens da exposição desejada e resgate a recompensa no menu Collection; o requisito é idêntico ao da recompensa final daquela coleção."
+      }
+    ],
+    "extraLinks": [
+      {
+        "href": "/pt-br/guides/gacha/",
+        "label": "Guia de Gacha em Heartopia"
+      }
+    ]
+  },
+  {
+    "slug": "town-moments-scrapbook",
+    "shortTitle": "Town Moments Scrapbook",
+    "badge": "Evento de Ano Novo",
+    "title": "Town Moments Scrapbook Heartopia: 8 Zonas e Prêmios",
+    "description": "Guia Town Moments Scrapbook (31 dez–18 jan): fotografe 8 zonas em Cloud Isles, ganhe Memory Ornament e Memory Cake e lance o Paper Plane.",
+    "h1": "Guia Town Moments Scrapbook em Heartopia: 8 Zonas e Recompensas",
+    "lead": "Town Moments Scrapbook começa em 31 de dezembro de 2026 (06:00) e vai até 18 de janeiro de 2027 (05:59, horário do servidor). Fotografe 8 Zonas de Exposição em Cloud Isles para conquistar recompensas temáticas e o desejo de Ano Novo na Whale Mountain.",
+    "answerLabel": "Resposta Rápida",
+    "answerBox": "A partir de 31 de dezembro às 06:00, vá para Cloud Isles pelo portal de Wintertide Wishes, fotografe e cole as 8 Zonas de Exposição no Scrapbook para ganhar Memory Ornament e a receita de Memory Cake, e depois suba ao topo da Whale Mountain para lançar seu Paper Plane.",
+    "imageAlt": "Paisagem de inverno oficial de Heartopia com neve, moinho e balanço",
+    "cardSummary": "8 zonas de foto em Cloud Isles, Memory Ornament, receita Memory Cake e Paper Plane na Whale Mountain.",
+    "stats": [
+      {
+        "label": "Duração",
+        "value": "31 dez – 18 jan 2027",
+        "sub": "06:00 às 05:59 (Horário do Servidor)"
+      },
+      {
+        "label": "Locais de Foto",
+        "value": "8 Zonas de Exposição",
+        "sub": "Espalhadas em Cloud Isles"
+      },
+      {
+        "label": "Prêmios por Zona",
+        "value": "Ornament e Receita",
+        "sub": "Memory Ornament + receita Memory Cake"
+      },
+      {
+        "label": "Final Especial",
+        "value": "Whale Mountain",
+        "sub": "Escreva um desejo e lance o Paper Plane"
+      }
+    ],
+    "sections": [
+      {
+        "id": "walkthrough",
+        "navLabel": "Passo a Passo",
+        "heading": "Como Completar o Town Moments Scrapbook em 4 Passos",
+        "steps": [
+          {
+            "title": "Vá até Cloud Isles",
+            "body": "Abra Wintertide Wishes após 31 de dezembro às 06:00 (horário do servidor) e atravesse o portal na cidade para chegar a Cloud Isles."
+          },
+          {
+            "title": "Fotografe todas as 8 Zonas de Exposição",
+            "body": "Tire e envie fotos em cada uma das 8 zonas e cole suas favoritas diretamente no Town Moments Scrapbook na página do evento."
+          },
+          {
+            "title": "Resgate os prêmios de cada zona",
+            "body": "Cada zona concluída entrega recompensas como o Memory Ornament temático e a receita culinária Memory Cake. Prêmios não resgatados chegam pelo correio após o fim do evento."
+          },
+          {
+            "title": "Envie seu Paper Plane na Whale Mountain",
+            "body": "Após registrar fotos das 8 zonas, suba até o topo da Whale Mountain para escrever um desejo de Ano Novo e enviá-lo em um Paper Plane."
+          }
+        ]
+      },
+      {
+        "id": "sync-schedule",
+        "navLabel": "Rota de 31/12",
+        "heading": "Combine com a Festa de Ano Novo (America/Global) e Winter Stickers",
+        "table": {
+          "headers": [
+            "Atividade",
+            "Janela (Horário do Servidor)",
+            "Destaques e Recompensas"
+          ],
+          "rows": [
+            [
+              "Town Moments Scrapbook",
+              "31 dez 06:00 – 18 jan 05:59",
+              "8 Zonas em Cloud Isles -> Memory Ornament, receita Memory Cake e Paper Plane"
+            ],
+            [
+              "Sparkling New Year's Eve",
+              "31 dez – 4 jan 05:59 (Shows 31/12–03/01)",
+              "America / Global / TW-HK-MO: 20:00–21:15 (SEA 19:00–20:15; Asia 21:00–22:15); recompensa única de [Cheer]"
+            ],
+            [
+              "Winter Stickers (3 Coleções)",
+              "31 dez / 6 jan / 12 jan (Até 18 jan)",
+              "Troque com amigos; 15 + 15 Moonlight Crystals por coleção = 90 Moonlight Crystals no total"
+            ],
+            [
+              "Year in Review",
+              "1 jan 06:00 – 12 jan 06:00 (UTC-5)",
+              "Retrospectiva anual na Heartopia Midnight Radio"
+            ]
+          ]
+        }
+      }
+    ],
+    "faqHeading": "FAQ Town Moments Scrapbook",
+    "faq": [
+      {
+        "q": "Quando libera o Town Moments Scrapbook em Heartopia?",
+        "a": "O evento abre em 31 de dezembro de 2026 às 06:00 e termina em 18 de janeiro de 2027 às 05:59 (horário do servidor)."
+      },
+      {
+        "q": "Como desbloquear o Paper Plane na Whale Mountain?",
+        "a": "Basta coletar fotos de todas as 8 Zonas de Exposição em Cloud Isles no Scrapbook e depois subir ao topo da Whale Mountain."
+      },
+      {
+        "q": "Quais recompensas o Scrapbook oferece?",
+        "a": "Recompensas por zona incluindo Memory Ornament temático e a receita de comida Memory Cake."
+      },
+      {
+        "q": "E se eu esquecer de resgatar uma recompensa antes de 18 de janeiro?",
+        "a": "Qualquer recompensa de Zona de Exposição conquistada e não resgatada será enviada automaticamente ao seu correio dentro do jogo."
+      }
+    ]
+  },
+  {
+    "slug": "terrain-building",
+    "shortTitle": "Terrain Building e Materiais",
+    "badge": "Atualização de Construção",
+    "title": "Terrain Building Heartopia: Relevo, 9 Materiais e Bin",
+    "description": "Guia Build Mode 23/12 em Heartopia: Terrain Building, 9 novos materiais e cubos, backup de 30 dias na Lixeira de Blueprints e Undo no Co-Build.",
+    "h1": "Guia Terrain Building, Novos Materiais e Lixeira de Blueprints em Heartopia",
+    "lead": "O patch de 23 de dezembro traz permanentemente o Terrain Building no Modo Construção, 5 novos materiais desbloqueáveis por nível D.G., 4 cubos modulares na loja especial e a Lixeira de Blueprints com backup de 30 dias.",
+    "answerLabel": "Resposta Rápida",
+    "answerBox": "Use Terrain Building Materials no Modo Construção para esculpir colinas, penhascos e vales com tamanho ajustável, posicionar móveis em cima e salvar tudo em Home Blueprints. Ao aplicar um Blueprint, seu layout antigo vai automaticamente para a Lixeira por até 30 dias.",
+    "imageAlt": "Casa em vários níveis de Heartopia com telhado de telha vermelha, piscina e jardim",
+    "cardSummary": "Modelagem de terreno, 9 materiais e cubos novos, Lixeira de Blueprints de 30 dias e desfazer no Co-Build.",
+    "stats": [
+      {
+        "label": "Terrain Building",
+        "value": "No Modo Construção",
+        "sub": "Colinas, penhascos, vales e redimensionamento"
+      },
+      {
+        "label": "Novos Materiais",
+        "value": "5 Peças + 4 Cubos",
+        "sub": "Nível D.G. + Special Home Decor Store"
+      },
+      {
+        "label": "Lixeira Blueprint",
+        "value": "Backup 30 Dias",
+        "sub": "Salva layout anterior ao aplicar Blueprint"
+      },
+      {
+        "label": "Co-Build",
+        "value": "Desfazer Próprio",
+        "sub": "Desfaça colocar, mover, girar e tingir"
+      }
+    ],
+    "sections": [
+      {
+        "id": "terrain-rules",
+        "navLabel": "Regras de Terreno",
+        "heading": "Como Funciona o Terrain Building e o Co-Build",
+        "bullets": [
+          {
+            "label": "Relevo Personalizado",
+            "text": "Escolha entre vários Terrain Building Materials, ajuste o tamanho e construa encostas, penhascos e vales."
+          },
+          {
+            "label": "Móveis e Estruturas Acima",
+            "text": "Depois de moldar o terreno, você pode posicionar outros materiais de construção e móveis diretamente no topo."
+          },
+          {
+            "label": "Compatível com Blueprints",
+            "text": "O terreno é salvo junto com a casa nos Home Blueprints e restaurado automaticamente quando o Blueprint é aplicado."
+          },
+          {
+            "label": "Melhorias de Co-Build",
+            "text": "Em co-construção de Home, Seamount ou Blueprint, cada jogador pode desfazer suas próprias ações de colocar, recolher, mover, girar e tingir."
+          }
+        ]
+      },
+      {
+        "id": "new-materials",
+        "navLabel": "9 Novos Materiais",
+        "heading": "Todos os 9 Novos Materiais de Construção e Cubos",
+        "table": {
+          "headers": [
+            "Nome do Item",
+            "Categoria",
+            "Como Desbloquear / Comprar"
+          ],
+          "rows": [
+            [
+              "Four-Petal Lattice Window",
+              "Material de Construção",
+              "Desbloqueia gradualmente ao subir o D.G. Member Level"
+            ],
+            [
+              "Red Tile Roof",
+              "Material de Construção",
+              "Desbloqueia gradualmente ao subir o D.G. Member Level"
+            ],
+            [
+              "Burglar Bars",
+              "Material de Construção",
+              "Desbloqueia gradualmente ao subir o D.G. Member Level"
+            ],
+            [
+              "Large Mahogany Double Door",
+              "Material de Construção",
+              "Desbloqueia gradualmente ao subir o D.G. Member Level"
+            ],
+            [
+              "Rustic Bamboo Fence",
+              "Material de Construção",
+              "Desbloqueia gradualmente ao subir o D.G. Member Level"
+            ],
+            [
+              "Plastic Cube",
+              "Bloco Modular",
+              "Disponível na Special Home Decor Store"
+            ],
+            [
+              "Wood Cube",
+              "Bloco Modular",
+              "Disponível na Special Home Decor Store"
+            ],
+            [
+              "Metal Cube",
+              "Bloco Modular",
+              "Disponível na Special Home Decor Store"
+            ],
+            [
+              "Rock Cube",
+              "Bloco Modular",
+              "Disponível na Special Home Decor Store"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "recycle-bin",
+        "navLabel": "Lixeira Blueprint",
+        "heading": "Lixeira de Blueprints: Regras de Recuperação de 30 Dias",
+        "steps": [
+          {
+            "title": "Backup automático",
+            "body": "Ao aplicar um Home Blueprint em uma casa que já tinha itens, o layout original vai automaticamente para a Lixeira."
+          },
+          {
+            "title": "Prazo de 30 dias e limite",
+            "body": "Os Blueprints ficam salvos por até 30 dias; se o limite de armazenamento encher, os backups mais antigos podem ser removidos antes."
+          },
+          {
+            "title": "Tenha um slot livre",
+            "body": "Para restaurar um layout da Lixeira, é necessário ter um espaço disponível na lista de Blueprints correspondente."
+          }
+        ]
+      }
+    ],
+    "faqHeading": "FAQ Terrain Building e Blueprints",
+    "faq": [
+      {
+        "q": "O terreno esculpido fica salvo nos Home Blueprints?",
+        "a": "Sim. O terreno é salvo junto com sua casa no Blueprint e restaurado sempre que você aplicá-lo."
+      },
+      {
+        "q": "Onde conseguir Plastic, Wood, Metal e Rock Cube?",
+        "a": "Os quatro cubos são vendidos na Special Home Decor Store."
+      },
+      {
+        "q": "Por quanto tempo layouts antigos ficam na Lixeira de Blueprints?",
+        "a": "Por até 30 dias, podendo ser removidos antes se o limite de capacidade da Lixeira for excedido."
+      },
+      {
+        "q": "Por que não consigo restaurar um layout da Lixeira?",
+        "a": "Você precisa liberar um slot vazio na lista de Blueprints correspondente antes de restaurar."
+      }
+    ]
+  },
+  {
+    "slug": "hobby-levels-and-collectibles",
+    "shortTitle": "Hobbies Lv.15 e Novos Colecionáveis",
+    "badge": "Expansão de Hobbies",
+    "title": "Hobbies Lv.15 Heartopia: 4 Plantas, Receitas e Bichos",
+    "description": "Guia Culinária e Jardinagem Lv.15 em Heartopia: Iris, Lemon, Onion e Cherry no Blanc, 4 receitas novas e 6 criaturas de pesca, insetos e aves.",
+    "h1": "Guia Culinária e Jardinagem Lv.15 e 6 Novos Colecionáveis",
+    "lead": "O patch de 23 de dezembro eleva o nível máximo de Cooking e Gardening para 15, liberando 4 novas plantas na loja do Blanc, 4 pratos inéditos e 6 novas criaturas de coleção na cidade.",
+    "answerLabel": "Resposta Rápida",
+    "answerBox": "Avance sua Proficiência em Cooking e Gardening até o Nível 15 para liberar Iris, Lemon, Onion e Cherry na loja do Blanc, além das receitas Lemon Jam, Beef Wellington, Platter Sashimi Seafood e Rainbow Macaron. Na natureza, chegaram 6 criaturas novas: Sea Urchin, Manta Ray, Stick Insect, Red Rose Stick Insect, Fairy Pitta e Toco Toucan.",
+    "imageAlt": "Personagem de Heartopia capturando borboleta em campo de flores azuis",
+    "cardSummary": "Limite Lv.15 em Culinária/Jardinagem, 4 plantas no Blanc, 4 receitas e 6 criaturas novas.",
+    "stats": [
+      {
+        "label": "Novo Limite",
+        "value": "Nível 15",
+        "sub": "Culinária (Cooking) e Jardinagem"
+      },
+      {
+        "label": "Plantas no Blanc",
+        "value": "4 Espécies",
+        "sub": "Iris, Lemon, Onion e Cherry"
+      },
+      {
+        "label": "Novas Receitas",
+        "value": "4 Pratos",
+        "sub": "Lemon Jam até Rainbow Macaron"
+      },
+      {
+        "label": "Novas Criaturas",
+        "value": "6 Colecionáveis",
+        "sub": "Pesca, Insetos e Observação de Aves"
+      }
+    ],
+    "sections": [
+      {
+        "id": "gardening-crops",
+        "navLabel": "4 Plantas",
+        "heading": "4 Novas Plantas na Loja de Jardinagem do Blanc",
+        "table": {
+          "headers": [
+            "Planta",
+            "Loja",
+            "Requisito"
+          ],
+          "rows": [
+            [
+              "Iris",
+              "Blanc's Gardening Store",
+              "Proficiência e condições de upgrade de Gardening até Lv.15"
+            ],
+            [
+              "Lemon",
+              "Blanc's Gardening Store",
+              "Proficiência e condições de upgrade de Gardening até Lv.15"
+            ],
+            [
+              "Onion",
+              "Blanc's Gardening Store",
+              "Proficiência e condições de upgrade de Gardening até Lv.15"
+            ],
+            [
+              "Cherry",
+              "Blanc's Gardening Store",
+              "Proficiência e condições de upgrade de Gardening até Lv.15"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "cooking-recipes",
+        "navLabel": "4 Receitas",
+        "heading": "4 Novas Receitas de Culinária Nível 15",
+        "table": {
+          "headers": [
+            "Receita",
+            "Tipo",
+            "Desbloqueio"
+          ],
+          "rows": [
+            [
+              "Lemon Jam",
+              "Doce / Geleia",
+              "Progresso de Cooking até o Nível 15"
+            ],
+            [
+              "Beef Wellington",
+              "Prato Principal",
+              "Progresso de Cooking até o Nível 15"
+            ],
+            [
+              "Platter Sashimi Seafood",
+              "Frutos do Mar",
+              "Progresso de Cooking até o Nível 15"
+            ],
+            [
+              "Rainbow Macaron",
+              "Sobremesa",
+              "Progresso de Cooking até o Nível 15"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "new-collectibles",
+        "navLabel": "6 Criaturas",
+        "heading": "6 Novas Criaturas de Coleção (Pesca, Insetos e Aves)",
+        "table": {
+          "headers": [
+            "Criatura",
+            "Hobby",
+            "Origem no Patch 23/12"
+          ],
+          "rows": [
+            [
+              "Sea Urchin",
+              "Fishing (Pesca)",
+              "Adicionado aos colecionáveis da cidade"
+            ],
+            [
+              "Manta Ray",
+              "Fishing (Pesca)",
+              "Adicionado aos colecionáveis da cidade"
+            ],
+            [
+              "Stick Insect",
+              "Insect Catching (Insetos)",
+              "Adicionado aos colecionáveis da cidade"
+            ],
+            [
+              "Red Rose Stick Insect",
+              "Insect Catching (Insetos)",
+              "Adicionado aos colecionáveis da cidade"
+            ],
+            [
+              "Fairy Pitta",
+              "Birdwatching (Aves)",
+              "Adicionado aos colecionáveis da cidade"
+            ],
+            [
+              "Toco Toucan",
+              "Birdwatching (Aves)",
+              "Adicionado aos colecionáveis da cidade"
+            ]
+          ]
+        }
+      }
+    ],
+    "faqHeading": "FAQ Hobbies Lv.15 e Novos Colecionáveis",
+    "faq": [
+      {
+        "q": "Quais hobbies tiveram o limite aumentado para o Nível 15?",
+        "a": "Cooking (Culinária) e Gardening (Jardinagem) subiram para o nível máximo 15 no patch de 23 de dezembro."
+      },
+      {
+        "q": "Onde comprar Iris, Lemon, Onion e Cherry?",
+        "a": "As quatro espécies desbloqueiam gradualmente na Blanc's Gardening Store conforme sua proficiência e upgrades de Jardinagem."
+      },
+      {
+        "q": "Quais são as 4 novas receitas adicionadas?",
+        "a": "Lemon Jam, Beef Wellington, Platter Sashimi Seafood e Rainbow Macaron."
+      },
+      {
+        "q": "Quais são as 6 novas criaturas de coleção?",
+        "a": "Sea Urchin e Manta Ray na Pesca, Stick Insect e Red Rose Stick Insect na Caça de Insetos, e Fairy Pitta e Toco Toucan na Observação de Aves."
+      }
+    ]
+  },
+  {
+    "slug": "beta-controller-support-on-pc",
+    "shortTitle": "Suporte a Controle no PC (Beta)",
+    "badge": "Controles no PC",
+    "title": "Controle no PC Beta Heartopia: Ajustes e Build Mode",
+    "description": "Guia oficial de suporte Beta a controle no PC em Heartopia: modos compatíveis, sensibilidade, cursor, eixo Y invertido e fallback teclado/mouse.",
+    "h1": "Guia de Suporte a Controle no PC (Beta) em Heartopia",
+    "lead": "O suporte nativo oficial a controle no PC estreou em Beta no patch de 23 de dezembro de 2026, permitindo explorar a cidade, fazer atividades diárias e usar controles do Modo Construção com gamepad.",
+    "answerLabel": "Resposta Rápida",
+    "answerBox": "Conecte seu controle ao PC e abra Heartopia para usar o suporte Beta nativo na exploração, tarefas diárias e Modo Construção. Ajuste Controller Camera Sensitivity, Cursor & Crosshair Speed e Invert Y-Axis em Settings; se o controle desconectar, continue na hora com teclado e mouse.",
+    "imageAlt": "Passarela costeira, porto e casas de telhado vermelho em Heartopia no PC",
+    "cardSummary": "Gamepad nativo em Beta no PC, 3 ajustes de sensibilidade e troca instantânea para teclado/mouse.",
+    "stats": [
+      {
+        "label": "Status",
+        "value": "Beta Nativo no PC",
+        "sub": "Ativo desde 23 dez 2026"
+      },
+      {
+        "label": "Modos Cobertos",
+        "value": "Explorar, Diárias e Build",
+        "sub": "Inclui comandos de construção"
+      },
+      {
+        "label": "Ajustes",
+        "value": "3 Opções",
+        "sub": "Câmera, Cursor/Mira e Inverter Eixo Y"
+      },
+      {
+        "label": "Desconexão",
+        "value": "Teclado/Mouse Imediato",
+        "sub": "Sem precisar reiniciar o jogo"
+      }
+    ],
+    "sections": [
+      {
+        "id": "supported-features",
+        "navLabel": "Recursos",
+        "heading": "O Que Funciona no Suporte a Controle Beta no PC",
+        "table": {
+          "headers": [
+            "Área do Jogo",
+            "Status",
+            "Observações"
+          ],
+          "rows": [
+            [
+              "Exploração da Cidade",
+              "Compatível",
+              "Caminhar, girar câmera e passear por Central Square ou Cloud Isles."
+            ],
+            [
+              "Atividades Diárias",
+              "Compatível",
+              "Realizar tarefas cotidianas e hobbies com controle."
+            ],
+            [
+              "Modo Construção",
+              "Compatível",
+              "Controles de construção disponíveis; mouse segue útil para ajustes milimétricos."
+            ],
+            [
+              "Fallback de Desconexão",
+              "Compatível",
+              "Se o controle desconectar, você continua jogando imediatamente com teclado e mouse."
+            ]
+          ]
+        },
+        "callout": {
+          "tone": "warn",
+          "title": "Aviso da Fase Beta",
+          "body": "O suporte a controle ainda está em otimização. Desative mapeadores externos antigos para evitar comandos duplicados."
+        }
+      },
+      {
+        "id": "settings",
+        "navLabel": "Configurações",
+        "heading": "Configurações Recomendadas no Menu Settings",
+        "cards": [
+          {
+            "title": "Controller Camera Sensitivity",
+            "body": "Regule a velocidade de giro para facilitar fotos em Santa's Trail e observação de aves."
+          },
+          {
+            "title": "Cursor & Crosshair Speed",
+            "body": "Ajuste a velocidade do ponteiro virtual nos menus e na seleção de blocos no Build Mode."
+          },
+          {
+            "title": "Invert Y-Axis",
+            "body": "Ative se preferir o eixo vertical invertido no analógico direito."
+          },
+          {
+            "title": "Correção de Atalhos no PC",
+            "body": "O patch de 23/12 também corrigiu o bug que travava atalhos de ferramentas no PC ao surgir aviso de Animal Bond Level."
+          }
+        ]
+      }
+    ],
+    "faqHeading": "FAQ Controle no PC (Beta)",
+    "faq": [
+      {
+        "q": "Heartopia já tem suporte oficial a controle no PC?",
+        "a": "Sim. O patch de 23 de dezembro de 2026 lançou o suporte Beta oficial para controle no PC, cobrindo exploração, atividades diárias e Modo Construção."
+      },
+      {
+        "q": "Quais ajustes de controle existem nas configurações?",
+        "a": "Controller Camera Sensitivity, Cursor & Crosshair Speed e Invert Y-Axis."
+      },
+      {
+        "q": "O que acontece se o controle desconectar durante o jogo?",
+        "a": "Você pode continuar jogando normalmente com mouse e teclado sem perder progresso nem reiniciar o jogo."
+      }
+    ]
+  },
+  {
+    "slug": "curation-guide",
+    "shortTitle": "Guia Curation e Exhibition Stand",
+    "badge": "Novo Sistema Social",
+    "title": "Guia Curation Heartopia: Stand Lv.20 e Party Lv.22",
+    "description": "Guia Curation Heartopia: libere Exhibition Stand e Curation Dream no Lv.20, capacidade Small/Medium, limites públicos e Curation Party Lv.22.",
+    "h1": "Guia Curation em Heartopia: Exhibition Stand, Curation Dream e Curation Party",
+    "lead": "O sistema de Curadoria reúne três novidades integradas do patch de 23 de dezembro: Exhibition Stand (Lv.20), Curation Dream (Lv.20) e Curation Party (Lv.22) para exibir e encomendar Livros, CDs de Música e Notações de Dança.",
+    "answerLabel": "Resposta Rápida",
+    "answerBox": "Chegue ao D.G. Member Nível 20 e conclua a Main Story 'The Answer Lies Within' para receber o Exhibition Stand e liberar o Curation Dream. No Nível 22, você desbloqueia a Curation Party para convidar jogadores à sua casa e receber pedidos de obras públicas.",
+    "imageAlt": "Galeria interna de Heartopia com mesas expositoras e manequins",
+    "cardSummary": "Requisitos Lv.20–22, capacidade dos Stands Small/Medium, limites públicos e regras da Curation Party.",
+    "stats": [
+      {
+        "label": "Stand e Dream",
+        "value": "D.G. Nível 20",
+        "sub": "Concluir 'The Answer Lies Within'"
+      },
+      {
+        "label": "Curation Party",
+        "value": "D.G. Nível 22",
+        "sub": "Exige 1+ obra pública ou Stand válido"
+      },
+      {
+        "label": "Capacidade Stand",
+        "value": "20/3 ou 30/6",
+        "sub": "Small (20 guarda/3 exibe) · Medium (30/6)"
+      },
+      {
+        "label": "Limites Públicos",
+        "value": "1/Jogador · 12/Área",
+        "sub": "1 pedido semanal por obra do mesmo autor"
+      }
+    ],
+    "sections": [
+      {
+        "id": "unlock-ladder",
+        "navLabel": "Desbloqueio",
+        "heading": "Requisitos para Liberar Todos os 3 Recursos de Curation",
+        "table": {
+          "headers": [
+            "Recurso",
+            "D.G. Member Level",
+            "História Principal",
+            "Requisito Extra"
+          ],
+          "rows": [
+            [
+              "Exhibition Stand",
+              "Nível 20",
+              "The Answer Lies Within",
+              "Recebido automaticamente ao cumprir os requisitos"
+            ],
+            [
+              "New Dream: Curation",
+              "Nível 20",
+              "The Answer Lies Within",
+              "Avance navegando obras, montando Stands e recebendo pedidos"
+            ],
+            [
+              "Curation Party",
+              "Nível 22",
+              "The Answer Lies Within",
+              "Casa com pelo menos 1 obra pública exibida ou 1 Stand com obra válida"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "stand-specs",
+        "navLabel": "Exhibition Stands",
+        "heading": "Small vs. Medium Exhibition Stand e Regras de Encomenda",
+        "table": {
+          "headers": [
+            "Regra / Especificação",
+            "Small Exhibition Stand",
+            "Medium Exhibition Stand"
+          ],
+          "rows": [
+            [
+              "Capacidade Total",
+              "20 obras",
+              "30 obras"
+            ],
+            [
+              "Exibição Simultânea",
+              "3 obras",
+              "6 obras"
+            ],
+            [
+              "Prévia Gratuita",
+              "Leitura completa de Livros, prévia de Music CDs e demo de Dance Notations",
+              "Leitura completa de Livros, prévia de Music CDs e demo de Dance Notations"
+            ],
+            [
+              "Áreas Públicas da Cidade",
+              "Máx. 1 Stand por jogador; máx. 12 Stands por área",
+              "Máx. 1 Stand por jogador; máx. 12 Stands por área"
+            ],
+            [
+              "Limite de Pedido",
+              "1 pedido por semana de calendário de cada obra do mesmo jogador",
+              "1 pedido por semana de calendário de cada obra do mesmo jogador"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "curation-party",
+        "navLabel": "Curation Party",
+        "heading": "Regras Essenciais da Curation Party",
+        "bullets": [
+          {
+            "label": "Trava de Construção na Festa",
+            "text": "Da criação até o encerramento da Curation Party, não é possível entrar no Modo Construção nem aplicar Blueprints, mas ainda dá para posicionar obras."
+          },
+          {
+            "label": "Avanço do Curation Dream",
+            "text": "Convidar jogadores e receber pedidos de obras exibidas na casa ou nos Stands avança diretamente o progresso do Curation Dream."
+          },
+          {
+            "label": "Saída por Teleporte",
+            "text": "Se um visitante se teleportar para fora da cidade da festa, ele sai automaticamente da festa e retorna para sua própria casa."
+          }
+        ]
+      }
+    ],
+    "faqHeading": "FAQ Curation e Exhibition Stand",
+    "faq": [
+      {
+        "q": "Como desbloquear o Exhibition Stand e o Curation Dream?",
+        "a": "Alcance o D.G. Member Nível 20 e complete a missão principal 'The Answer Lies Within'."
+      },
+      {
+        "q": "Qual a diferença entre Small e Medium Exhibition Stand?",
+        "a": "O Small guarda 20 obras e exibe 3 ao mesmo tempo; o Medium guarda 30 obras e exibe 6."
+      },
+      {
+        "q": "Por que o Modo Construção fica bloqueado na Curation Party?",
+        "a": "Enquanto uma Curation Party está ativa, o Build Mode e a aplicação de Blueprints ficam desativados, permitindo apenas posicionar obras."
+      }
+    ]
+  }
+]

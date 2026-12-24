@@ -1,0 +1,851 @@
+[
+  {
+    "slug": "rosa-time",
+    "shortTitle": "Pameran Rosa Time",
+    "badge": "Gilded Acorn Exhibition",
+    "title": "Panduan Rosa Time Heartopia: 3 Banner & Hadiah",
+    "description": "Panduan Rosa Time Heartopia (2–18 Jan 2027): banner Romance, Grace & Yard, varian Ticket Stub, Full Collection Rewards, dan 60 pass gratis.",
+    "h1": "Panduan Gilded Acorn Exhibition: Rosa Time Heartopia",
+    "lead": "Gilded Acorn Exhibition: Rosa Time dibuka pada 2 Januari 2027 pukul 06:00 hingga 18 Januari 2027 pukul 05:59 (Waktu Server), menghadirkan 3 banner bertema mawar, varian warna dari Ticket Stub, serta sistem baru Full Collection Rewards.",
+    "answerLabel": "Jawaban Cepat",
+    "answerBox": "Simpan hingga 60 Time-Limited Exhibition Pass gratis dari Harvest of Gratitude untuk 2 Januari jika kamu mengincar Rosa Time (Romance), Rosa Time (Grace), atau Rosa Time (Yard). Pass terbatas dipakai otomatis lebih dulu dan kedaluwarsa 25 Januari 2027 pukul 05:59 (Waktu Server).",
+    "imageAlt": "Taman bertema mawar, ayunan balon bunga, dan setelan pesta Heartopia",
+    "cardSummary": "Jadwal 2–18 Jan, 3 banner Romance/Grace/Yard, varian Ticket Stub, dan Full Collection Rewards.",
+    "stats": [
+      {
+        "label": "Masa Penjualan",
+        "value": "2 – 18 Jan 2027",
+        "sub": "06:00 hingga 05:59 (Waktu Server)"
+      },
+      {
+        "label": "Jumlah Banner",
+        "value": "3 Pameran",
+        "sub": "Romance, Grace (Kostum) & Yard (Furnitur)"
+      },
+      {
+        "label": "Pass Gratis",
+        "value": "Hingga 60 Pass",
+        "sub": "Dari Harvest of Gratitude (hangus 25 Jan)"
+      },
+      {
+        "label": "Sistem Baru",
+        "value": "Full Collection",
+        "sub": "Hadiah penuh di menu Collection"
+      }
+    ],
+    "sections": [
+      {
+        "id": "banners",
+        "navLabel": "3 Banner",
+        "heading": "Daftar 3 Banner Rosa Time & Penukaran Varian Warna",
+        "intro": "Rosa Time membagi kostum dan furnitur ke dalam tiga pameran terpisah agar pemain bisa fokus pada gaya pakaian atau dekorasi rumah.",
+        "table": {
+          "headers": [
+            "Nama Pameran",
+            "Kategori",
+            "Mata Uang Undian",
+            "Akses Varian Warna"
+          ],
+          "rows": [
+            [
+              "Rosa Time (Romance)",
+              "Pameran Kostum",
+              "Exhibition Passes (Pass terbatas dipakai lebih dulu)",
+              "Exhibition Exchange Store memakai Exhibition Ticket Stubs"
+            ],
+            [
+              "Rosa Time (Grace)",
+              "Pameran Kostum",
+              "Exhibition Passes (Pass terbatas dipakai lebih dulu)",
+              "Exhibition Exchange Store memakai Exhibition Ticket Stubs"
+            ],
+            [
+              "Rosa Time (Yard)",
+              "Furnitur & Bahan Bangunan",
+              "Exhibition Passes (Pass terbatas dipakai lebih dulu)",
+              "Exhibition Exchange Store memakai Exhibition Ticket Stubs"
+            ]
+          ]
+        },
+        "callout": {
+          "tone": "safe",
+          "title": "Fokus Satu Banner Dulu",
+          "body": "Karena Full Collection Rewards hanya terbuka setelah kamu mengoleksi seluruh item dalam satu pameran tertentu, pusatkan pass ke satu banner pilihan sebelum berpindah ke banner lain."
+        }
+      },
+      {
+        "id": "full-collection",
+        "navLabel": "Full Collection",
+        "heading": "Cara Kerja Full Collection Rewards di Rosa Time",
+        "bullets": [
+          {
+            "label": "Syarat Utama",
+            "text": "Kumpulkan semua item dalam pameran Rosa Time terkait (Romance, Grace, atau Yard) untuk membuka Full Collection Reward di menu Collection."
+          },
+          {
+            "label": "Kondisi Identik",
+            "text": "Syarat buka Full Collection Reward sama persis dengan syarat hadiah tingkat akhir pada Collection tersebut."
+          },
+          {
+            "label": "Varian Ticket Stub",
+            "text": "Gunakan Exhibition Ticket Stubs di Exhibition Exchange Store untuk menukar varian warna alternatif Romance, Grace, dan Yard."
+          }
+        ]
+      },
+      {
+        "id": "pass-plan",
+        "navLabel": "Rencana 60 Pass",
+        "heading": "Jadwal Tumpang Tindih Banner & Batas Waktu Pass Gratis",
+        "table": {
+          "headers": [
+            "Event / Banner",
+            "Jadwal (Waktu Server)",
+            "Catatan Prioritas"
+          ],
+          "rows": [
+            [
+              "Harvest of Gratitude",
+              "24 Des 06:00 – 18 Jan 05:59",
+              "Dapatkan hingga 60 Time-Limited Exhibition Passes; hadiah belum diklaim dikirim via surat."
+            ],
+            [
+              "Cream Waltz",
+              "Berakhir 2 Jan 2027 05:59",
+              "Tutup tepat saat Rosa Time dibuka—selesaikan gacha Cream Waltz sebelum 2 Jan."
+            ],
+            [
+              "Winter Picking",
+              "3 Des – 14 Jan 2027 05:59",
+              "Tutup 4 hari lebih cepat daripada Rosa Time."
+            ],
+            [
+              "Rosa Time",
+              "2 Jan 06:00 – 18 Jan 05:59",
+              "Target utama untuk 60 pass gratis (hangus 25 Jan 2027 pukul 05:59)."
+            ]
+          ]
+        }
+      }
+    ],
+    "faqHeading": "FAQ Pameran Rosa Time",
+    "faq": [
+      {
+        "q": "Kapan pameran Rosa Time Heartopia dimulai dan berakhir?",
+        "a": "Rosa Time berlangsung dari 2 Januari 2027 pukul 06:00 hingga 18 Januari 2027 pukul 05:59 (Waktu Server)."
+      },
+      {
+        "q": "Apa saja tiga banner dalam Rosa Time?",
+        "a": "Ada dua pameran kostum, yaitu Rosa Time (Romance) dan Rosa Time (Grace), serta satu pameran furnitur dan bahan bangunan yaitu Rosa Time (Yard)."
+      },
+      {
+        "q": "Apakah pass gratis Harvest of Gratitude bisa dipakai di Rosa Time?",
+        "a": "Bisa. Time-Limited Exhibition Passes dipakai otomatis lebih dulu sebelum pass permanen dan berlaku hingga 25 Januari 2027 pukul 05:59 (Waktu Server)."
+      },
+      {
+        "q": "Bagaimana cara membuka Full Collection Reward Rosa Time?",
+        "a": "Kumpulkan seluruh item dalam pameran Rosa Time terkait lalu klaim hadiahnya di menu Collection; syaratnya sama dengan hadiah tingkat akhir Collection tersebut."
+      }
+    ],
+    "extraLinks": [
+      {
+        "href": "/id/guides/gacha/",
+        "label": "Panduan Gacha Heartopia"
+      }
+    ]
+  },
+  {
+    "slug": "town-moments-scrapbook",
+    "shortTitle": "Town Moments Scrapbook",
+    "badge": "Event Tahun Baru",
+    "title": "Town Moments Scrapbook Heartopia: 8 Zona & Hadiah",
+    "description": "Panduan Town Moments Scrapbook (31 Des–18 Jan): foto 8 Zona Cloud Isles, raih Memory Ornament & resep Memory Cake, lalu kirim Paper Plane.",
+    "h1": "Panduan Town Moments Scrapbook Heartopia: 8 Zona & Hadiah",
+    "lead": "Town Moments Scrapbook dibuka 31 Desember 2026 pukul 06:00 hingga 18 Januari 2027 pukul 05:59 (Waktu Server). Jelajahi 8 Zona Pameran di Cloud Isles, tempel foto kenanganmu, dan kirim harapan Tahun Baru di puncak Whale Mountain.",
+    "answerLabel": "Jawaban Cepat",
+    "answerBox": "Masuk ke Cloud Isles lewat portal Wintertide Wishes mulai 31 Desember pukul 06:00, ambil dan unggah foto di semua 8 Zona Pameran untuk meraih Memory Ornament dan resep Memory Cake, lalu naik ke puncak Whale Mountain untuk menerbangkan Paper Plane berisi harapan Tahun Baru.",
+    "imageAlt": "Pemandangan salju musim dingin, kincir angin, dan ayunan resmi Heartopia Wintertide Wishes",
+    "cardSummary": "8 zona foto Cloud Isles, Memory Ornament, resep Memory Cake, dan Paper Plane Whale Mountain.",
+    "stats": [
+      {
+        "label": "Periode Event",
+        "value": "31 Des – 18 Jan 2027",
+        "sub": "06:00 hingga 05:59 (Waktu Server)"
+      },
+      {
+        "label": "Target Foto",
+        "value": "8 Zona Pameran",
+        "sub": "Berlokasi di Cloud Isles"
+      },
+      {
+        "label": "Hadiah Zona",
+        "value": "Ornament & Resep",
+        "sub": "Memory Ornament + resep Memory Cake"
+      },
+      {
+        "label": "Penutup Event",
+        "value": "Whale Mountain",
+        "sub": "Tulis harapan & terbangkan Paper Plane"
+      }
+    ],
+    "sections": [
+      {
+        "id": "walkthrough",
+        "navLabel": "4 Langkah",
+        "heading": "Cara Menyelesaikan Town Moments Scrapbook",
+        "steps": [
+          {
+            "title": "Menuju Cloud Isles",
+            "body": "Buka menu Wintertide Wishes setelah 31 Desember pukul 06:00 (Waktu Server) dan ikuti portal event di kota menuju Cloud Isles."
+          },
+          {
+            "title": "Foto di semua 8 Zona Pameran",
+            "body": "Kunjungi ke-8 Zona Pameran, ambil lalu unggah foto, kemudian tempel foto favorit ke halaman Town Moments Scrapbook."
+          },
+          {
+            "title": "Klaim hadiah tiap zona",
+            "body": "Setiap zona memberikan hadiah termasuk Memory Ornament bertema dan resep makanan Memory Cake. Hadiah yang belum diklaim dikirim ke surat setelah event berakhir."
+          },
+          {
+            "title": "Terbangkan Paper Plane di Whale Mountain",
+            "body": "Setelah seluruh 8 zona selesai difoto, pergilah ke puncak Whale Mountain untuk menulis harapan Tahun Baru dan menerbangkannya dengan Paper Plane."
+          }
+        ]
+      },
+      {
+        "id": "sync-schedule",
+        "navLabel": "Jadwal 31 Des",
+        "heading": "Gabungkan dengan Kembang Api Tahun Baru (SEA) & Winter Stickers",
+        "table": {
+          "headers": [
+            "Aktivitas",
+            "Jadwal (Waktu Server)",
+            "Hadiah & Waktu SEA"
+          ],
+          "rows": [
+            [
+              "Town Moments Scrapbook",
+              "31 Des 06:00 – 18 Jan 05:59",
+              "8 Zona Cloud Isles -> Memory Ornament, resep Memory Cake, Paper Plane"
+            ],
+            [
+              "Sparkling New Year's Eve",
+              "31 Des – 4 Jan 05:59 (Tayang 31 Des–3 Jan)",
+              "Server SEA: 19:00–20:15 (Asia 21:00–22:15); hadiah [Cheer] pertama di alun-alun Cloud Isles"
+            ],
+            [
+              "Winter Stickers (3 Set)",
+              "Buka 31 Des, 6 Jan, 12 Jan (Hingga 18 Jan)",
+              "Tukar stiker dengan teman; 15 + 15 Moonlight Crystals per set = total 90 Moonlight Crystals"
+            ],
+            [
+              "Year in Review",
+              "1 Jan 06:00 – 12 Jan 06:00 (UTC-5)",
+              "Heartopia Midnight Radio rekap perjalanan setahun"
+            ]
+          ]
+        }
+      }
+    ],
+    "faqHeading": "FAQ Town Moments Scrapbook",
+    "faq": [
+      {
+        "q": "Kapan Town Moments Scrapbook dibuka?",
+        "a": "Event ini aktif mulai 31 Desember 2026 pukul 06:00 hingga 18 Januari 2027 pukul 05:59 (Waktu Server)."
+      },
+      {
+        "q": "Bagaimana cara menerbangkan Paper Plane di Whale Mountain?",
+        "a": "Selesaikan pengumpulan foto dari seluruh 8 Zona Pameran di Cloud Isles terlebih dahulu, lalu naik ke puncak Whale Mountain untuk menulis harapan Tahun Baru."
+      },
+      {
+        "q": "Apa hadiah utama Town Moments Scrapbook?",
+        "a": "Hadiah per zona mencakup Memory Ornament bertema dan resep makanan Memory Cake."
+      },
+      {
+        "q": "Bagaimana jika lupa mengklaim hadiah sebelum 18 Januari?",
+        "a": "Semua hadiah Zona Pameran yang sudah diselesaikan tetapi belum diklaim akan otomatis dikirim ke kotak surat dalam game setelah event berakhir."
+      }
+    ]
+  },
+  {
+    "slug": "terrain-building",
+    "shortTitle": "Terrain Building & Material Baru",
+    "badge": "Fitur Bangun Permanen",
+    "title": "Terrain Building Heartopia, 9 Material & Recycle Bin",
+    "description": "Panduan Build Mode 23 Des Heartopia: Terrain Building bukit/tebing, 9 material & Cube baru, Blueprint Recycle Bin 30 hari, dan Undo Co-Build.",
+    "h1": "Panduan Terrain Building, Material Baru & Blueprint Recycle Bin Heartopia",
+    "lead": "Update 23 Desember menghadirkan Terrain Building di Build Mode, 5 bahan bangunan baru berdasarkan level D.G. Member, 4 blok Cube di Special Home Decor Store, serta Blueprint Recycle Bin berdurasi 30 hari.",
+    "answerLabel": "Jawaban Cepat",
+    "answerBox": "Masuk ke Build Mode untuk membentuk bukit, tebing, dan lembah menggunakan Terrain Building Materials yang ukurannya bisa disesuaikan. Furnitur dapat diletakkan di atasnya, tersimpan otomatis ke Blueprint, dan tata letak lama yang tertimpa dicadangkan hingga 30 hari di Recycle Bin.",
+    "imageAlt": "Rumah bertingkat Heartopia dengan atap genteng merah, kolam halaman, dan lanskap bertingkat",
+    "cardSummary": "Bentuk bukit & tebing, 9 bahan bangunan & Cube baru, Blueprint Recycle Bin 30 hari, dan Undo Co-Build.",
+    "stats": [
+      {
+        "label": "Terrain Building",
+        "value": "Aktif di Build Mode",
+        "sub": "Bukit, tebing, lembah & atur ukuran"
+      },
+      {
+        "label": "Material Baru",
+        "value": "5 Bahan + 4 Cube",
+        "sub": "Buka via Level D.G. & Special Decor Store"
+      },
+      {
+        "label": "Recycle Bin",
+        "value": "Cadangan 30 Hari",
+        "sub": "Simpan layout lama saat pasang Blueprint"
+      },
+      {
+        "label": "Co-Build",
+        "value": "Undo Pribadi",
+        "sub": "Batalkan pasang, pindah, putar & warnai"
+      }
+    ],
+    "sections": [
+      {
+        "id": "terrain-rules",
+        "navLabel": "Aturan Terrain",
+        "heading": "Cara Kerja Terrain Building & Co-Build Undo",
+        "bullets": [
+          {
+            "label": "Bentuk Lanskap Bebas",
+            "text": "Gunakan Terrain Building Materials di Build Mode dan ubah ukurannya untuk membuat lereng, tebing, dan lembah."
+          },
+          {
+            "label": "Tumpuk Bangunan & Furnitur",
+            "text": "Bahan bangunan dan furnitur lain bisa langsung ditempatkan di atas permukaan terrain yang sudah jadi."
+          },
+          {
+            "label": "Tersimpan di Blueprint",
+            "text": "Seluruh bentuk terrain ikut tersimpan saat menyimpan Home Blueprint dan pulih kembali saat Blueprint diterapkan."
+          },
+          {
+            "label": "Undo Pribadi Co-Build",
+            "text": "Dalam Co-Build Home, Seamount, atau Blueprint, pemain kini dapat membatalkan aksi pasang, ambil, geser, putar, dan pewarnaan milik sendiri."
+          }
+        ]
+      },
+      {
+        "id": "new-materials",
+        "navLabel": "9 Material Baru",
+        "heading": "Daftar 9 Bahan Bangunan & Cube Baru (Update 23 Des)",
+        "table": {
+          "headers": [
+            "Nama Item",
+            "Jenis",
+            "Cara Mendapatkan"
+          ],
+          "rows": [
+            [
+              "Four-Petal Lattice Window",
+              "Bahan Build Mode",
+              "Terbuka bertahap seiring kenaikan Level D.G. Member"
+            ],
+            [
+              "Red Tile Roof",
+              "Bahan Build Mode",
+              "Terbuka bertahap seiring kenaikan Level D.G. Member"
+            ],
+            [
+              "Burglar Bars",
+              "Bahan Build Mode",
+              "Terbuka bertahap seiring kenaikan Level D.G. Member"
+            ],
+            [
+              "Large Mahogany Double Door",
+              "Bahan Build Mode",
+              "Terbuka bertahap seiring kenaikan Level D.G. Member"
+            ],
+            [
+              "Rustic Bamboo Fence",
+              "Bahan Build Mode",
+              "Terbuka bertahap seiring kenaikan Level D.G. Member"
+            ],
+            [
+              "Plastic Cube",
+              "Blok Dekorasi",
+              "Beli di Special Home Decor Store"
+            ],
+            [
+              "Wood Cube",
+              "Blok Dekorasi",
+              "Beli di Special Home Decor Store"
+            ],
+            [
+              "Metal Cube",
+              "Blok Dekorasi",
+              "Beli di Special Home Decor Store"
+            ],
+            [
+              "Rock Cube",
+              "Blok Dekorasi",
+              "Beli di Special Home Decor Store"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "recycle-bin",
+        "navLabel": "Recycle Bin",
+        "heading": "Aturan Pemulihan Blueprint Recycle Bin (30 Hari)",
+        "steps": [
+          {
+            "title": "Cadangan otomatis",
+            "body": "Jika kamu menerapkan Home Blueprint pada rumah yang sudah berisi item, tata letak sebelumnya otomatis dicadangkan ke Recycle Bin."
+          },
+          {
+            "title": "Batas 30 hari & kapasitas",
+            "body": "Blueprint bertahan hingga 30 hari di Recycle Bin; jika batas penyimpanan penuh, cadangan paling lama dapat terhapus lebih awal."
+          },
+          {
+            "title": "Siapkan slot kosong",
+            "body": "Untuk memulihkan Blueprint dari Recycle Bin, pastikan tersedia slot kosong di daftar Blueprint terkait."
+          }
+        ]
+      }
+    ],
+    "faqHeading": "FAQ Terrain Building & Recycle Bin",
+    "faq": [
+      {
+        "q": "Apakah terrain ikut tersimpan di Home Blueprint?",
+        "a": "Ya, seluruh bentuk terrain tersimpan bersama rumah dalam Home Blueprint dan akan kembali seperti semula saat Blueprint diterapkan."
+      },
+      {
+        "q": "Di mana membeli Plastic, Wood, Metal, dan Rock Cube?",
+        "a": "Keempat blok Cube tersebut tersedia di Special Home Decor Store."
+      },
+      {
+        "q": "Berapa lama layout lama tersimpan di Blueprint Recycle Bin?",
+        "a": "Hingga 30 hari, namun cadangan lama bisa terhapus lebih cepat jika kapasitas penyimpanan Recycle Bin penuh."
+      },
+      {
+        "q": "Kenapa Blueprint dari Recycle Bin gagal dipulihkan?",
+        "a": "Pemulihan memerlukan minimal satu slot kosong pada daftar Blueprint yang sesuai."
+      }
+    ]
+  },
+  {
+    "slug": "hobby-levels-and-collectibles",
+    "shortTitle": "Cooking & Gardening Lv.15 + Koleksi Baru",
+    "badge": "Ekspansi Hobi",
+    "title": "Cooking & Gardening Lv.15 Heartopia: Tanaman & Satwa",
+    "description": "Panduan Lv.15 Cooking & Gardening Heartopia: Iris, Lemon, Onion & Cherry di Blanc, 4 resep baru, dan 6 koleksi ikan, serangga, serta burung.",
+    "h1": "Panduan Cooking & Gardening Lv.15 dan 6 Koleksi Satwa Baru",
+    "lead": "Batas level Cooking dan Gardening naik menjadi 15 pada update 23 Desember, membuka 4 tanaman baru di Blanc's Gardening Store, 4 resep baru, dan 6 satwa koleksi baru untuk Fishing, Insect Catching, serta Birdwatching.",
+    "answerLabel": "Jawaban Cepat",
+    "answerBox": "Naikkan Proficiency Cooking dan Gardening hingga Lv.15 untuk membuka Iris, Lemon, Onion, dan Cherry di toko Blanc serta resep Lemon Jam, Beef Wellington, Platter Sashimi Seafood, dan Rainbow Macaron. Enam satwa baru juga hadir: Sea Urchin, Manta Ray, Stick Insect, Red Rose Stick Insect, Fairy Pitta, dan Toco Toucan.",
+    "imageAlt": "Karakter Heartopia menangkap kupu-kupu di padang bunga biru dengan jembatan kayu",
+    "cardSummary": "Batas Lv.15 Cooking & Gardening, 4 tanaman Blanc, 4 resep baru, dan 6 satwa koleksi baru.",
+    "stats": [
+      {
+        "label": "Batas Level",
+        "value": "Level 15",
+        "sub": "Untuk Cooking & Gardening"
+      },
+      {
+        "label": "Tanaman Baru",
+        "value": "4 Jenis",
+        "sub": "Iris, Lemon, Onion, Cherry (Blanc)"
+      },
+      {
+        "label": "Resep Baru",
+        "value": "4 Menu",
+        "sub": "Lemon Jam hingga Rainbow Macaron"
+      },
+      {
+        "label": "Satwa Baru",
+        "value": "6 Koleksi",
+        "sub": "Ikan, Serangga & Burung"
+      }
+    ],
+    "sections": [
+      {
+        "id": "gardening-crops",
+        "navLabel": "4 Tanaman Baru",
+        "heading": "4 Tanaman & Bunga Baru di Blanc's Gardening Store",
+        "table": {
+          "headers": [
+            "Nama Tanaman",
+            "Sumber Toko",
+            "Syarat Buka"
+          ],
+          "rows": [
+            [
+              "Iris",
+              "Blanc's Gardening Store",
+              "Capai Proficiency & syarat upgrade Gardening hingga Lv.15"
+            ],
+            [
+              "Lemon",
+              "Blanc's Gardening Store",
+              "Capai Proficiency & syarat upgrade Gardening hingga Lv.15"
+            ],
+            [
+              "Onion",
+              "Blanc's Gardening Store",
+              "Capai Proficiency & syarat upgrade Gardening hingga Lv.15"
+            ],
+            [
+              "Cherry",
+              "Blanc's Gardening Store",
+              "Capai Proficiency & syarat upgrade Gardening hingga Lv.15"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "cooking-recipes",
+        "navLabel": "4 Resep Baru",
+        "heading": "4 Resep Baru Cooking Level 15",
+        "table": {
+          "headers": [
+            "Nama Resep",
+            "Kategori",
+            "Jalur Buka"
+          ],
+          "rows": [
+            [
+              "Lemon Jam",
+              "Manisan / Selai",
+              "Progres Proficiency & upgrade Cooking menuju Lv.15"
+            ],
+            [
+              "Beef Wellington",
+              "Hidangan Utama",
+              "Progres Proficiency & upgrade Cooking menuju Lv.15"
+            ],
+            [
+              "Platter Sashimi Seafood",
+              "Hidangan Laut",
+              "Progres Proficiency & upgrade Cooking menuju Lv.15"
+            ],
+            [
+              "Rainbow Macaron",
+              "Dessert",
+              "Progres Proficiency & upgrade Cooking menuju Lv.15"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "new-collectibles",
+        "navLabel": "6 Satwa Baru",
+        "heading": "6 Koleksi Satwa Baru (Fishing, Insects & Birds)",
+        "table": {
+          "headers": [
+            "Nama Satwa",
+            "Hobi",
+            "Catatan Update 23 Des"
+          ],
+          "rows": [
+            [
+              "Sea Urchin",
+              "Fishing",
+              "Koleksi baru di kota pada update 23 Desember"
+            ],
+            [
+              "Manta Ray",
+              "Fishing",
+              "Koleksi baru di kota pada update 23 Desember"
+            ],
+            [
+              "Stick Insect",
+              "Insect Catching",
+              "Koleksi baru di kota pada update 23 Desember"
+            ],
+            [
+              "Red Rose Stick Insect",
+              "Insect Catching",
+              "Koleksi baru di kota pada update 23 Desember"
+            ],
+            [
+              "Fairy Pitta",
+              "Birdwatching",
+              "Koleksi baru di kota pada update 23 Desember"
+            ],
+            [
+              "Toco Toucan",
+              "Birdwatching",
+              "Koleksi baru di kota pada update 23 Desember"
+            ]
+          ]
+        }
+      }
+    ],
+    "faqHeading": "FAQ Cooking & Gardening Lv.15",
+    "faq": [
+      {
+        "q": "Hobi apa saja yang batas levelnya naik ke 15?",
+        "a": "Cooking dan Gardening kini memiliki batas level maksimal 15 sejak update 23 Desember 2026."
+      },
+      {
+        "q": "Di mana membeli Iris, Lemon, Onion, dan Cherry?",
+        "a": "Keempatnya terbuka bertahap di Blanc's Gardening Store sesuai Proficiency dan syarat upgrade Gardening."
+      },
+      {
+        "q": "Apa 4 resep baru yang ditambahkan?",
+        "a": "Lemon Jam, Beef Wellington, Platter Sashimi Seafood, dan Rainbow Macaron."
+      },
+      {
+        "q": "Apa saja 6 satwa baru di update 23 Desember?",
+        "a": "Sea Urchin dan Manta Ray (Fishing), Stick Insect dan Red Rose Stick Insect (Insect Catching), serta Fairy Pitta dan Toco Toucan (Birdwatching)."
+      }
+    ]
+  },
+  {
+    "slug": "beta-controller-support-on-pc",
+    "shortTitle": "PC Controller Support (Beta)",
+    "badge": "Kontrol PC",
+    "title": "PC Controller Support Beta Heartopia: Setting & Tips",
+    "description": "Panduan resmi PC Controller Support Beta Heartopia: mode didukung, Camera Sensitivity, Cursor Speed, Invert Y-Axis, dan fallback keyboard.",
+    "h1": "Panduan PC Controller Support (Beta) di Heartopia",
+    "lead": "Dukungan kontroler resmi versi Beta untuk PC akhirnya dirilis pada update 23 Desember 2026. Sambungkan gamepad ke PC untuk menjelajahi kota, aktivitas harian, hingga kontrol Build Mode secara langsung.",
+    "answerLabel": "Jawaban Cepat",
+    "answerBox": "Hubungkan kontroler ke PC sebelum membuka Heartopia untuk memakai kontrol resmi Beta di eksplorasi kota, aktivitas harian, dan Build Mode. Atur Camera Sensitivity, Cursor & Crosshair Speed, dan Invert Y-Axis di Settings; jika kontroler terputus, kamu bisa langsung lanjut dengan mouse dan keyboard.",
+    "imageAlt": "Dermaga pesisir, jalan papan kayu, dan rumah beratap merah di kota Heartopia versi PC layar lebar",
+    "cardSummary": "Dukungan gamepad resmi PC Beta, 3 pengaturan sensitivitas, dan fallback instan ke keyboard/mouse.",
+    "stats": [
+      {
+        "label": "Status Fitur",
+        "value": "PC Beta Resmi",
+        "sub": "Aktif sejak maintenance 23 Des 2026"
+      },
+      {
+        "label": "Mode Didukung",
+        "value": "Eksplor, Harian, Build",
+        "sub": "Mencakup kontrol bangunan"
+      },
+      {
+        "label": "Opsi Settings",
+        "value": "3 Pengaturan",
+        "sub": "Camera, Cursor/Crosshair, Invert Y-Axis"
+      },
+      {
+        "label": "Saat Terputus",
+        "value": "Lanjut KB/Mouse",
+        "sub": "Tanpa perlu restart game"
+      }
+    ],
+    "sections": [
+      {
+        "id": "supported-features",
+        "navLabel": "Fitur Didukung",
+        "heading": "Apa Saja yang Sudah Didukung di PC Controller Beta",
+        "table": {
+          "headers": [
+            "Area Gameplay",
+            "Status",
+            "Catatan Praktis"
+          ],
+          "rows": [
+            [
+              "Eksplorasi Kota",
+              "Didukung",
+              "Bergerak, memutar kamera, dan menjelajah Central Square atau Cloud Isles."
+            ],
+            [
+              "Aktivitas Harian",
+              "Didukung",
+              "Menjalankan aktivitas hobi dan permintaan harian dengan gamepad."
+            ],
+            [
+              "Kontrol Build Mode",
+              "Didukung",
+              "Mengakses menu dan penempatan di Build Mode; mouse tetap bisa membantu presisi detail."
+            ],
+            [
+              "Peralihan Terputus",
+              "Didukung",
+              "Jika baterai habis atau kabel terlepas, langsung lanjut dengan mouse dan keyboard."
+            ]
+          ]
+        },
+        "callout": {
+          "tone": "warn",
+          "title": "Status Optimasi Beta",
+          "body": "Dukungan kontroler masih terus dioptimalkan oleh pengembang. Matikan aplikasi keymapper pihak ketiga lama agar tombol tidak bentrok dengan input resmi."
+        }
+      },
+      {
+        "id": "settings",
+        "navLabel": "Pengaturan",
+        "heading": "3 Opsi Pengaturan Kontroler yang Wajib Disesuaikan",
+        "cards": [
+          {
+            "title": "Controller Camera Sensitivity",
+            "body": "Atur kecepatan putaran kamera agar nyaman saat memotret Santa's Trail atau mencari burung."
+          },
+          {
+            "title": "Cursor & Crosshair Speed",
+            "body": "Mengatur kecepatan kursor virtual di menu serta pemilihan blok pada Build Mode."
+          },
+          {
+            "title": "Invert Y-Axis",
+            "body": "Aktifkan jika kamu terbiasa dengan arah vertikal kamera terbalik pada stik kanan."
+          },
+          {
+            "title": "Perbaikan Hotkey PC",
+            "body": "Update 23 Desember juga memperbaiki bug tombol pintas alat PC yang terkunci saat notifikasi Animal Bond Level muncul."
+          }
+        ]
+      }
+    ],
+    "faqHeading": "FAQ PC Controller Support Beta",
+    "faq": [
+      {
+        "q": "Apakah Heartopia PC sudah mendukung kontroler secara resmi?",
+        "a": "Ya, update 23 Desember 2026 menambahkan dukungan kontroler resmi versi Beta di PC untuk eksplorasi kota, aktivitas harian, dan Build Mode."
+      },
+      {
+        "q": "Pengaturan kontroler apa saja yang tersedia di Settings?",
+        "a": "Tersedia Controller Camera Sensitivity, Cursor & Crosshair Speed, serta Invert Y-Axis."
+      },
+      {
+        "q": "Apa yang terjadi jika kontroler terputus saat bermain?",
+        "a": "Kamu bisa langsung melanjutkan permainan memakai mouse dan keyboard tanpa menutup game."
+      }
+    ]
+  },
+  {
+    "slug": "curation-guide",
+    "shortTitle": "Panduan Curation & Exhibition Stand",
+    "badge": "Sistem Sosial Baru",
+    "title": "Panduan Curation Heartopia: Stand Lv.20 & Party Lv.22",
+    "description": "Panduan Curation Heartopia: syarat Exhibition Stand & Curation Dream Lv.20, kapasitas Small/Medium, batas publik, dan aturan Curation Party Lv.22.",
+    "h1": "Panduan Curation Heartopia: Exhibition Stand, Curation Dream & Curation Party",
+    "lead": "Sistem Curation di update 23 Desember menghubungkan tiga fitur baru: Exhibition Stand (Lv.20), Curation Dream (Lv.20), dan Curation Party (Lv.22) untuk memamerkan serta menerima pesanan Buku, Music CD, dan Dance Notation.",
+    "answerLabel": "Jawaban Cepat",
+    "answerBox": "Capai D.G. Member Level 20 dan selesaikan Main Story 'The Answer Lies Within' untuk membuka Exhibition Stand dan Curation Dream. Di Level 22, kamu bisa mengadakan Curation Party di rumah agar tamu mencoba dan memesan karya publikmu.",
+    "imageAlt": "Ruang pameran dalam ruangan Heartopia dengan meja pajangan dan manekin",
+    "cardSummary": "Syarat Lv.20–22, kapasitas Stand Small/Medium, batas area publik, dan aturan Curation Party.",
+    "stats": [
+      {
+        "label": "Stand & Dream",
+        "value": "D.G. Level 20",
+        "sub": "Selesaikan 'The Answer Lies Within'"
+      },
+      {
+        "label": "Curation Party",
+        "value": "D.G. Level 22",
+        "sub": "Minimal 1 karya publik / Stand valid"
+      },
+      {
+        "label": "Kapasitas Stand",
+        "value": "20/3 & 30/6",
+        "sub": "Small (20 simpan/3 tampil) · Medium (30/6)"
+      },
+      {
+        "label": "Batas Publik",
+        "value": "1/Pemain · 12/Area",
+        "sub": "Pesan 1x per karya per pembuat/minggu"
+      }
+    ],
+    "sections": [
+      {
+        "id": "unlock-ladder",
+        "navLabel": "Syarat Buka",
+        "heading": "Syarat Buka Exhibition Stand, Curation Dream & Curation Party",
+        "table": {
+          "headers": [
+            "Fitur",
+            "Level D.G. Member",
+            "Main Story",
+            "Syarat Tambahan"
+          ],
+          "rows": [
+            [
+              "Exhibition Stand",
+              "Level 20",
+              "The Answer Lies Within",
+              "Diterima otomatis setelah memenuhi syarat"
+            ],
+            [
+              "New Dream: Curation",
+              "Level 20",
+              "The Answer Lies Within",
+              "Progres naik dari melihat karya, menata Stand, dan pesanan"
+            ],
+            [
+              "Curation Party",
+              "Level 22",
+              "The Answer Lies Within",
+              "Rumah memiliki minimal 1 karya publik atau 1 Stand berisi karya valid"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "stand-specs",
+        "navLabel": "Exhibition Stand",
+        "heading": "Perbandingan Small vs Medium Exhibition Stand & Aturan Publik",
+        "table": {
+          "headers": [
+            "Aturan / Spesifikasi",
+            "Small Exhibition Stand",
+            "Medium Exhibition Stand"
+          ],
+          "rows": [
+            [
+              "Total Karya Tersimpan",
+              "20 karya",
+              "30 karya"
+            ],
+            [
+              "Karya Ditampilkan",
+              "3 karya sekaligus",
+              "6 karya sekaligus"
+            ],
+            [
+              "Pratinjau Pengunjung",
+              "Baca penuh Buku, dengar pratinjau CD, tonton demo Dance Notation",
+              "Baca penuh Buku, dengar pratinjau CD, tonton demo Dance Notation"
+            ],
+            [
+              "Batas Area Publik Kota",
+              "Maks 1 Stand per pemain; maks 12 Stand per area publik",
+              "Maks 1 Stand per pemain; maks 12 Stand per area publik"
+            ],
+            [
+              "Batas Pesanan Mingguan",
+              "1 kali per karya dari pemain yang sama setiap minggu kalender",
+              "1 kali per karya dari pemain yang sama setiap minggu kalender"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "curation-party",
+        "navLabel": "Curation Party",
+        "heading": "Aturan Penting Saat Mengadakan Curation Party",
+        "bullets": [
+          {
+            "label": "Build Mode Terkunci Selama Party",
+            "text": "Sejak Curation Party dibuat hingga selesai, kamu tidak bisa masuk Build Mode atau menerapkan Blueprint, tetapi tetap bisa menempatkan karya."
+          },
+          {
+            "label": "Mendorong Curation Dream",
+            "text": "Membagikan karya lewat Curation Party dan mendapatkan pesanan dari tamu langsung memajukan target Curation Dream untuk hadiah level."
+          },
+          {
+            "label": "Aturan Teleportasi Tamu",
+            "text": "Jika pengunjung berteleportasi keluar dari kota tempat party berlangsung, mereka otomatis keluar dari party dan kembali ke rumah masing-masing."
+          }
+        ]
+      }
+    ],
+    "faqHeading": "FAQ Curation & Exhibition Stand",
+    "faq": [
+      {
+        "q": "Bagaimana cara membuka Exhibition Stand dan Curation Dream?",
+        "a": "Capai D.G. Member Level 20 dan selesaikan quest Main Story 'The Answer Lies Within'."
+      },
+      {
+        "q": "Apa beda Small dan Medium Exhibition Stand?",
+        "a": "Small Exhibition Stand menampung 20 karya dan menampilkan 3 karya, sedangkan Medium menampung 30 karya dan menampilkan 6 karya."
+      },
+      {
+        "q": "Kenapa tidak bisa membuka Build Mode saat Curation Party?",
+        "a": "Selama Curation Party aktif, Build Mode dan penerapan Blueprint dikunci; selesaikan dekorasi rumah sebelum memulai party."
+      }
+    ]
+  }
+]

@@ -1,0 +1,842 @@
+[
+  {
+    "slug": "rosa-time",
+    "shortTitle": "Rosa Time 金橡果展演",
+    "badge": "金橡果展演",
+    "title": "心動小鎮 Rosa Time 攻略：三池與全收集獎勵",
+    "description": "心動小鎮金橡果展演 Rosa Time（1/2–1/18）攻略：Romance/Grace/Yard 三池、票根異色款、全收集獎勵與 60 張限時通票分配。",
+    "h1": "心動小鎮 金橡果展演：Rosa Time 完整攻略",
+    "lead": "全新金橡果展演「Rosa Time」將於 2027 年 1 月 2 日 06:00 至 1 月 18 日 05:59（伺服器時間）限時開放，分為 2 座服裝池與 1 座家具建材池，並首度加入「全收集獎勵（Full Collection Rewards）」。",
+    "answerLabel": "重點速答",
+    "answerBox": "建議將「Harvest of Gratitude」免費領取的最高 60 張限時展演通票留到 1 月 2 日投入 Rosa Time（Romance / Grace / Yard）。限時通票抽池時會自動優先扣除，有效期至 2027 年 1 月 25 日 05:59（伺服器時間）。",
+    "imageAlt": "心動小鎮玫瑰主題庭園、花飾熱氣球鞦韆與禮服穿搭展示畫面",
+    "cardSummary": "1/2–1/18 開放時間、Romance/Grace/Yard 三池、票根異色版與全新全收集獎勵。",
+    "stats": [
+      {
+        "label": "販售期間",
+        "value": "2027/1/2 – 1/18",
+        "sub": "06:00 至 05:59（伺服器時間）"
+      },
+      {
+        "label": "展演池數量",
+        "value": "3 大主題池",
+        "sub": "Romance、Grace（服裝）＆ Yard（家具建材）"
+      },
+      {
+        "label": "免費通票搭配",
+        "value": "最高 60 張",
+        "sub": "Harvest of Gratitude 贈送（1/25 到期）"
+      },
+      {
+        "label": "新增機制",
+        "value": "全收集獎勵",
+        "sub": "收齊單一展演池後於圖鑑解鎖"
+      }
+    ],
+    "sections": [
+      {
+        "id": "banners",
+        "navLabel": "3 大展演池",
+        "heading": "Rosa Time 全 3 座展演池與異色版兌換方式",
+        "table": {
+          "headers": [
+            "展演名稱",
+            "分類",
+            "抽卡消耗",
+            "異色款取得管道"
+          ],
+          "rows": [
+            [
+              "Rosa Time (Romance)",
+              "服裝展演池",
+              "展演通票（自動優先消耗限時通票）",
+              "於展演兌換商店使用展演票根（Exhibition Ticket Stubs）兌換"
+            ],
+            [
+              "Rosa Time (Grace)",
+              "服裝展演池",
+              "展演通票（自動優先消耗限時通票）",
+              "於展演兌換商店使用展演票根（Exhibition Ticket Stubs）兌換"
+            ],
+            [
+              "Rosa Time (Yard)",
+              "家具與建材展演池",
+              "展演通票（自動優先消耗限時通票）",
+              "於展演兌換商店使用展演票根（Exhibition Ticket Stubs）兌換"
+            ]
+          ]
+        },
+        "callout": {
+          "tone": "safe",
+          "title": "集中單池效益最高",
+          "body": "由於全收集獎勵需收齊「對應單一展演池」的所有品項才能解鎖，把 60 張限時通票集中投入最喜歡的一池，會比分散三池更容易拿滿獎勵。"
+        }
+      },
+      {
+        "id": "full-collection",
+        "navLabel": "全收集獎勵",
+        "heading": "Rosa Time「Full Collection Rewards」解鎖規則",
+        "bullets": [
+          {
+            "label": "解鎖方式",
+            "text": "集齊對應 Rosa Time 展演池（Romance、Grace 或 Yard）的全部物品後，即可於 Collection 圖鑑介面解鎖對應的全收集獎勵。"
+          },
+          {
+            "label": "與最終階段條件一致",
+            "text": "全收集獎勵的解鎖條件與該 Collection 最終階段獎勵的解鎖條件完全相同。"
+          },
+          {
+            "label": "票根留到最後再換",
+            "text": "建議先抽完本次預算的展演通票，再將展演票根（Exhibition Ticket Stubs）投入兌換想要的異色版本。"
+          }
+        ]
+      },
+      {
+        "id": "pass-plan",
+        "navLabel": "60 張通票規劃",
+        "heading": "1 月同期展演池截止日與通票使用順序",
+        "table": {
+          "headers": [
+            "活動 / 展演池",
+            "開放時間（伺服器時間）",
+            "規劃提醒"
+          ],
+          "rows": [
+            [
+              "Harvest of Gratitude",
+              "12/24 06:00 – 1/18 05:59",
+              "階段任務共送最高 60 張限時展演通票，未領獎勵結束後自動補發信箱。"
+            ],
+            [
+              "Cream Waltz（即將結束）",
+              "至 2027/1/2 05:59 止",
+              "剛好在 Rosa Time 開池同時下架，想補抽請務必趕在 1/2 前。"
+            ],
+            [
+              "Winter Picking（重疊中）",
+              "12/3 – 2027/1/14 05:59",
+              "比 Rosa Time 提早 4 天結束。"
+            ],
+            [
+              "Rosa Time（全新）",
+              "2027/1/2 06:00 – 1/18 05:59",
+              "60 張免費通票首選目標，務必在 1/25 05:59 過期前用完。"
+            ]
+          ]
+        }
+      }
+    ],
+    "faqHeading": "Rosa Time 展演常見問題",
+    "faq": [
+      {
+        "q": "心動小鎮 Rosa Time 什麼時候開池與結束？",
+        "a": "販售時間為 2027 年 1 月 2 日 06:00 至 2027 年 1 月 18 日 05:59（伺服器時間）。"
+      },
+      {
+        "q": "Rosa Time 包含哪三個池？",
+        "a": "包含兩座服裝池 Rosa Time (Romance) 與 Rosa Time (Grace)，以及一座家具與建材池 Rosa Time (Yard)。"
+      },
+      {
+        "q": "Harvest of Gratitude 送的 60 張限時通票可以抽 Rosa Time 嗎？",
+        "a": "可以。參與金橡果展演時會優先扣除限時展演通票，該批通票有效至 2027 年 1 月 25 日 05:59（伺服器時間）。"
+      },
+      {
+        "q": "如何領取 Rosa Time 全收集獎勵？",
+        "a": "集滿對應展演池的所有物品後至 Collection 介面解鎖，其條件與該圖鑑最終階段獎勵一致。"
+      }
+    ]
+  },
+  {
+    "slug": "town-moments-scrapbook",
+    "shortTitle": "小鎮回憶手冊",
+    "badge": "跨年活動",
+    "title": "心動小鎮 小鎮回憶手冊攻略：8展區與鯨魚山",
+    "description": "小鎮回憶手冊（12/31–1/18）攻略：雲朵群島 8 展區拍照、Memory Ornament 與 Memory Cake 食譜、鯨魚山紙飛機與跨年路線。",
+    "h1": "心動小鎮 小鎮回憶手冊（Town Moments Scrapbook）攻略",
+    "lead": "「小鎮回憶手冊（Town Moments Scrapbook）」將於 2026 年 12 月 31 日 06:00 至 2027 年 1 月 18 日 05:59（伺服器時間）限時登場。走訪雲朵群島 8 大展區拍照貼入手冊，最後登上鯨魚山山頂放飛新年願望紙飛機。",
+    "answerLabel": "重點速答",
+    "answerBox": "12 月 31 日 06:00 後透過冬願嘉年華傳送門前往雲朵群島，拍齊並上傳 8 大展區照片貼入手冊即可領取各區 Memory Ornament 與 Memory Cake 食譜；全 8 區完成後登上 Whale Mountain 山頂寫下新年願望並放飛 Paper Plane。",
+    "imageAlt": "心動小鎮冬願嘉年華雪地山坡、風車與鞦韆官方冬日視覺",
+    "cardSummary": "雲朵群島 8 展區拍照獎勵、Memory Cake 食譜、鯨魚山紙飛機與跨年活動路線。",
+    "stats": [
+      {
+        "label": "活動期間",
+        "value": "12/31 – 1/18",
+        "sub": "06:00 至 05:59（伺服器時間）"
+      },
+      {
+        "label": "拍照目標",
+        "value": "8 大展區",
+        "sub": "皆位於雲朵群島（Cloud Isles）"
+      },
+      {
+        "label": "展區獎勵",
+        "value": "飾品＆新食譜",
+        "sub": "Memory Ornament 與 Memory Cake 食譜"
+      },
+      {
+        "label": "壓軸彩蛋",
+        "value": "Whale Mountain",
+        "sub": "山頂寫新年願望並放飛紙飛機"
+      }
+    ],
+    "sections": [
+      {
+        "id": "walkthrough",
+        "navLabel": "4 步驟流程",
+        "heading": "完成小鎮回憶手冊 4 步驟教學",
+        "steps": [
+          {
+            "title": "傳送至雲朵群島",
+            "body": "12 月 31 日 06:00（伺服器時間）後，從主選單進入冬願嘉年華並依引導穿過小鎮傳送門抵達雲朵群島。"
+          },
+          {
+            "title": "拍齊 8 大展區照片",
+            "body": "逐一造訪雲朵群島上的 8 個展區，在各區內拍照並上傳，把喜歡的照片貼進活動頁的 Town Moments Scrapbook。"
+          },
+          {
+            "title": "領取每區限定獎勵",
+            "body": "完成單一展區拍照任務即可領取該區獎勵（含主題 Memory Ornament 與 Memory Cake 料理食譜）；未領的已達標獎勵將於活動結束後自動寄到信箱。"
+          },
+          {
+            "title": "登鯨魚山山頂放飛紙飛機",
+            "body": "收集完 8 個展區照片後，前往 Whale Mountain 山頂寫下新年願望，裝上 Paper Plane 放飛。"
+          }
+        ]
+      },
+      {
+        "id": "sync-schedule",
+        "navLabel": "12/31 同步路線",
+        "heading": "搭配台港澳跨年煙火與冬日貼紙（90 月光水晶）一起解",
+        "table": {
+          "headers": [
+            "跨年活動",
+            "開放時間（伺服器時間）",
+            "台港澳服重點＆獎勵"
+          ],
+          "rows": [
+            [
+              "小鎮回憶手冊",
+              "12/31 06:00 – 1/18 05:59",
+              "8 大展區 -> Memory Ornament、Memory Cake 食譜、鯨魚山紙飛機"
+            ],
+            [
+              "璀璨跨年夜（煙火晚會）",
+              "12/31 – 1/4 05:59（12/31–1/3 演出）",
+              "台港澳／全球／美服每晚 20:00–21:15（亞服 21:00–22:15；SEA 19:00–20:15），首次 [Cheer] 領引導獎"
+            ],
+            [
+              "冬日貼紙（3 套）",
+              "12/31、1/6、1/12 分批解鎖（至 1/18）",
+              "支援好友交換；每套 4 張／8 張各送 15 月光水晶，共 90 月光水晶"
+            ],
+            [
+              "Year in Review 年度回顧",
+              "2027/1/1 06:00 – 1/12 06:00（UTC-5）",
+              "收聽 Heartopia Midnight Radio 個人年度回憶"
+            ]
+          ]
+        }
+      }
+    ],
+    "faqHeading": "小鎮回憶手冊 常見問題",
+    "faq": [
+      {
+        "q": "小鎮回憶手冊什麼時候開始？",
+        "a": "活動於 2026 年 12 月 31 日 06:00 開跑，持續至 2027 年 1 月 18 日 05:59（伺服器時間）。"
+      },
+      {
+        "q": "鯨魚山（Whale Mountain）的紙飛機要怎麼解鎖？",
+        "a": "只要先在雲朵群島全部 8 個展區完成拍照並收錄至手冊，就能前往 Whale Mountain 山頂寫新年願望並放飛紙飛機。"
+      },
+      {
+        "q": "忘記手動領取展區獎勵會消失嗎？",
+        "a": "不會。只要在活動結束前完成展區拍照任務，未領取的獎勵會在活動結束後自動透過遊戲信箱補發。"
+      }
+    ]
+  },
+  {
+    "slug": "terrain-building",
+    "shortTitle": "地形改造與新建材／回收站",
+    "badge": "常駐建造大改版",
+    "title": "心動小鎮 地形改造、9新建材與藍圖回收站攻略",
+    "description": "心動小鎮 12/23 建造改版攻略：地形改造塑形、9 種新建材與方塊、藍圖回收站 30 天備份還原與共同建造撤銷規則。",
+    "h1": "心動小鎮 地形改造、9 種新建材與藍圖回收站完全指南",
+    "lead": "12 月 23 日改版為建造模式帶來四大常駐升級：自由塑形的地形改造（Terrain Building）、5 種等級解鎖建材與 4 種方塊、30 天自動備份的藍圖回收站，以及共同建造個人撤銷功能。",
+    "answerLabel": "重點速答",
+    "answerBox": "在建造模式中使用地形建材並調整大小即可打造山坡、懸崖與山谷，成品上方可直接放家具與建材，且會隨家園藍圖一併保存。套用新藍圖覆蓋舊家園時，原佈局會自動備份到藍圖回收站保留最多 30 天。",
+    "imageAlt": "心動小鎮紅瓦屋頂別墅、庭園泳池與層次造景家園實景",
+    "cardSummary": "自由造山與懸崖、9 種新建材與幾何方塊、藍圖回收站 30 天備份與共同建造撤銷。",
+    "stats": [
+      {
+        "label": "地形改造",
+        "value": "建造模式常駐",
+        "sub": "山坡、懸崖、山谷自由縮放與疊放"
+      },
+      {
+        "label": "新增建材",
+        "value": "5 建材 ＋ 4 方塊",
+        "sub": "D.G. 等級解鎖與特殊家裝商店"
+      },
+      {
+        "label": "藍圖回收站",
+        "value": "最長保留 30 天",
+        "sub": "套用藍圖時自動備份原家園佈局"
+      },
+      {
+        "label": "共同建造優化",
+        "value": "個人步驟撤銷",
+        "sub": "支援擺放、收回、移動、旋轉與染色"
+      }
+    ],
+    "sections": [
+      {
+        "id": "terrain-rules",
+        "navLabel": "地形規則",
+        "heading": "地形改造（Terrain Building）與共同建造優化重點",
+        "bullets": [
+          {
+            "label": "自由塑形與縮放",
+            "text": "在建造模式選用多種地形建材並調整尺寸，輕鬆做出山坡、懸崖與山谷等高低差景觀。"
+          },
+          {
+            "label": "上方可直接疊放",
+            "text": "地形完成後，可在上方繼續擺放一般建材或家具，打造分層庭院與高地小屋。"
+          },
+          {
+            "label": "完整寫入藍圖",
+            "text": "地形會隨家園一同儲存進藍圖，日後套用藍圖時也會連同地形一併還原。"
+          },
+          {
+            "label": "共同建造撤銷與修雪",
+            "text": "在家園、海山或藍圖共同建造時可撤銷自己的擺放、收回、移動、旋轉與染色動作；同時修復了下雪天重疊地板漏雪進屋內的問題。"
+          }
+        ]
+      },
+      {
+        "id": "new-materials",
+        "navLabel": "9 種新建材",
+        "heading": "12/23 新增 9 種建材與幾何方塊取得方式",
+        "table": {
+          "headers": [
+            "品項名稱",
+            "類別",
+            "取得／解鎖方式"
+          ],
+          "rows": [
+            [
+              "Four-Petal Lattice Window",
+              "建造模式建材",
+              "隨 D.G. Member 等級提升逐步解鎖"
+            ],
+            [
+              "Red Tile Roof",
+              "建造模式建材",
+              "隨 D.G. Member 等級提升逐步解鎖"
+            ],
+            [
+              "Burglar Bars",
+              "建造模式建材",
+              "隨 D.G. Member 等級提升逐步解鎖"
+            ],
+            [
+              "Large Mahogany Double Door",
+              "建造模式建材",
+              "隨 D.G. Member 等級提升逐步解鎖"
+            ],
+            [
+              "Rustic Bamboo Fence",
+              "建造模式建材",
+              "隨 D.G. Member 等級提升逐步解鎖"
+            ],
+            [
+              "Plastic Cube",
+              "幾何裝飾方塊",
+              "於 Special Home Decor Store 購買"
+            ],
+            [
+              "Wood Cube",
+              "幾何裝飾方塊",
+              "於 Special Home Decor Store 購買"
+            ],
+            [
+              "Metal Cube",
+              "幾何裝飾方塊",
+              "於 Special Home Decor Store 購買"
+            ],
+            [
+              "Rock Cube",
+              "幾何裝飾方塊",
+              "於 Special Home Decor Store 購買"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "recycle-bin",
+        "navLabel": "藍圖回收站",
+        "heading": "藍圖回收站（Blueprint Recycle Bin）30 天還原規則",
+        "steps": [
+          {
+            "title": "覆蓋家園自動備份",
+            "body": "若家園原本已有擺放物品，套用新家園藍圖時原佈局會自動備份進回收站。"
+          },
+          {
+            "title": "留意 30 天期限與容量上限",
+            "body": "回收站內藍圖最長保留 30 天；若超過回收站容量上限，較早進入的舊備份也可能提前被清除。"
+          },
+          {
+            "title": "預留藍圖空位再還原",
+            "body": "要將備份從回收站還原，對應的藍圖清單內必須先有可用空槽位。"
+          }
+        ]
+      }
+    ],
+    "faqHeading": "地形改造與藍圖回收站 常見問題",
+    "faq": [
+      {
+        "q": "自訂地形會一起存進家園藍圖嗎？",
+        "a": "會。在建造模式打造的地形會與家園建築、家具一同儲存進藍圖，套用藍圖時自動還原。"
+      },
+      {
+        "q": "Plastic、Wood、Metal、Rock Cube 去哪裡買？",
+        "a": "四種幾何方塊皆上架於 Special Home Decor Store。"
+      },
+      {
+        "q": "藍圖回收站的備份可以保存多久？",
+        "a": "最長保留 30 天，但若超過容量上限，較早存入的舊藍圖可能會被系統提前移除。"
+      }
+    ]
+  },
+  {
+    "slug": "hobby-levels-and-collectibles",
+    "shortTitle": "烹飪園藝 Lv.15 與 6 新生物",
+    "badge": "愛好上限擴充",
+    "title": "心動小鎮 烹飪園藝 Lv.15 與 6 新生物總表",
+    "description": "烹飪與園藝 Lv.15 上限攻略：Blanc 4 種新作物、4 道全新食譜，以及 6 種釣魚、捕蟲與觀鳥新圖鑑生物整理。",
+    "h1": "心動小鎮 烹飪園藝 Lv.15 與 6 種新圖鑑生物攻略",
+    "lead": "12 月 23 日改版將烹飪（Cooking）與園藝（Gardening）上限正式提高至 Lv.15，於 Blanc 園藝店新增 4 種作物花卉、解鎖 4 道全新食譜，並在小鎮野外新增 6 種釣魚、捕蟲與觀鳥圖鑑生物。",
+    "answerLabel": "重點速答",
+    "answerBox": "提升烹飪與園藝熟練度朝 Lv.15 邁進，可在 Blanc's Gardening Store 逐步解鎖 Iris、Lemon、Onion、Cherry，並學會 Lemon Jam、Beef Wellington、Platter Sashimi Seafood 與 Rainbow Macaron。野外同步新增 6 種新生物：Sea Urchin、Manta Ray、Stick Insect、Red Rose Stick Insect、Fairy Pitta 與 Toco Toucan。",
+    "imageAlt": "心動小鎮角色在藍色花田中揮動捕蟲網捕捉蝴蝶的畫面",
+    "cardSummary": "烹飪＆園藝 Lv.15 上限、4 種 Blanc 新作物、4 新食譜與 6 種新圖鑑生物。",
+    "stats": [
+      {
+        "label": "全新等級上限",
+        "value": "Lv.15",
+        "sub": "烹飪（Cooking）與園藝（Gardening）"
+      },
+      {
+        "label": "Blanc 新作物",
+        "value": "4 種植物",
+        "sub": "Iris、Lemon、Onion、Cherry"
+      },
+      {
+        "label": "全新食譜",
+        "value": "4 道料理",
+        "sub": "Lemon Jam 至 Rainbow Macaron"
+      },
+      {
+        "label": "新圖鑑生物",
+        "value": "6 種生物",
+        "sub": "釣魚 2、捕蟲 2、觀鳥 2"
+      }
+    ],
+    "sections": [
+      {
+        "id": "gardening-crops",
+        "navLabel": "4 新作物",
+        "heading": "園藝 Lv.15：Blanc's Gardening Store 4 種新植物",
+        "table": {
+          "headers": [
+            "植物／作物名稱",
+            "商店來源",
+            "解鎖條件"
+          ],
+          "rows": [
+            [
+              "Iris",
+              "Blanc's Gardening Store",
+              "達成園藝熟練度與升階條件後逐步解鎖"
+            ],
+            [
+              "Lemon",
+              "Blanc's Gardening Store",
+              "達成園藝熟練度與升階條件後逐步解鎖"
+            ],
+            [
+              "Onion",
+              "Blanc's Gardening Store",
+              "達成園藝熟練度與升階條件後逐步解鎖"
+            ],
+            [
+              "Cherry",
+              "Blanc's Gardening Store",
+              "達成園藝熟練度與升階條件後逐步解鎖"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "cooking-recipes",
+        "navLabel": "4 新食譜",
+        "heading": "烹飪 Lv.15：4 道全新料理食譜",
+        "table": {
+          "headers": [
+            "食譜名稱",
+            "類型",
+            "說明"
+          ],
+          "rows": [
+            [
+              "Lemon Jam",
+              "果醬／甜點",
+              "搭配新開放的 Lemon 作物，且同步修復部分水果無法替代食材的問題"
+            ],
+            [
+              "Beef Wellington",
+              "主菜",
+              "隨烹飪熟練度與等級提升解鎖"
+            ],
+            [
+              "Platter Sashimi Seafood",
+              "海鮮拼盤",
+              "隨烹飪熟練度與等級提升解鎖"
+            ],
+            [
+              "Rainbow Macaron",
+              "精緻甜點",
+              "隨烹飪熟練度與等級提升解鎖"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "new-collectibles",
+        "navLabel": "6 新生物",
+        "heading": "小鎮新增 6 種圖鑑生物（釣魚／捕蟲／觀鳥）",
+        "table": {
+          "headers": [
+            "生物名稱",
+            "所屬愛好",
+            "12/23 更新內容"
+          ],
+          "rows": [
+            [
+              "Sea Urchin",
+              "釣魚（Fishing）",
+              "新增至小鎮釣魚圖鑑收藏"
+            ],
+            [
+              "Manta Ray",
+              "釣魚（Fishing）",
+              "新增至小鎮釣魚圖鑑收藏"
+            ],
+            [
+              "Stick Insect",
+              "捕蟲（Insect Catching）",
+              "新增至小鎮捕蟲圖鑑收藏"
+            ],
+            [
+              "Red Rose Stick Insect",
+              "捕蟲（Insect Catching）",
+              "新增至小鎮捕蟲圖鑑收藏"
+            ],
+            [
+              "Fairy Pitta",
+              "觀鳥（Birdwatching）",
+              "新增至小鎮觀鳥圖鑑收藏"
+            ],
+            [
+              "Toco Toucan",
+              "觀鳥（Birdwatching）",
+              "新增至小鎮觀鳥圖鑑收藏"
+            ]
+          ]
+        }
+      }
+    ],
+    "faqHeading": "烹飪園藝 Lv.15 常見問題",
+    "faq": [
+      {
+        "q": "這次哪些愛好的等級上限提高到 15？",
+        "a": "烹飪（Cooking）與園藝（Gardening）在 2026 年 12 月 23 日改版中將上限提高至 Lv.15。"
+      },
+      {
+        "q": "Iris、Lemon、Onion、Cherry 要去哪裡買？",
+        "a": "達到對應園藝熟練度與升級條件後，即可於 Blanc's Gardening Store 逐步解鎖購買。"
+      },
+      {
+        "q": "新增的四道食譜是什麼？",
+        "a": "Lemon Jam、Beef Wellington、Platter Sashimi Seafood 與 Rainbow Macaron。"
+      },
+      {
+        "q": "新增的六種圖鑑生物分別屬於哪些愛好？",
+        "a": "釣魚新增 Sea Urchin 與 Manta Ray；捕蟲新增 Stick Insect 與 Red Rose Stick Insect；觀鳥新增 Fairy Pitta 與 Toco Toucan。"
+      }
+    ],
+    "extraLinks": [
+      {
+        "href": "/zh-tw/database/recipes/",
+        "label": "完整食譜資料庫"
+      }
+    ]
+  },
+  {
+    "slug": "beta-controller-support-on-pc",
+    "shortTitle": "PC 手把支援（測試版）",
+    "badge": "PC 操作更新",
+    "title": "心動小鎮 PC 手把支援（Beta）設定與操作指南",
+    "description": "心動小鎮 12/23 官方 PC 手把測試版攻略：探索／日常／建造支援範圍、3 項靈敏度設定、斷線秒切鍵鼠與快捷鍵修復。",
+    "h1": "心動小鎮 PC 手把支援（Beta）設定與操作指南",
+    "lead": "心動小鎮於 2026 年 12 月 23 日更新正式推出 PC 原生手把測試支援（Beta），接上手把即可直接探索小鎮、體驗日常愛好並進行建造操作，不需再依賴第三方按鍵映射工具。",
+    "answerLabel": "重點速答",
+    "answerBox": "在 PC 上連接手把後啟動遊戲即可體驗官方 Beta 支援（涵蓋小鎮探索、日常活動與建造操作）。建議至設定調整鏡頭靈敏度、游標與準星速度及 Y 軸反轉；手把斷線時可直接無縫改用鍵鼠繼續遊玩。",
+    "imageAlt": "心動小鎮海濱木棧道、碼頭小船與紅屋頂小屋寬螢幕 PC 畫面",
+    "cardSummary": "PC 原生手把 Beta 支援範圍、3 項設定調整、斷線秒切鍵鼠與 PC 快捷鍵修復。",
+    "stats": [
+      {
+        "label": "支援狀態",
+        "value": "官方 PC Beta",
+        "sub": "2026/12/23 維護後上線"
+      },
+      {
+        "label": "支援情境",
+        "value": "探索／日常／建造",
+        "sub": "涵蓋建造模式手把控制"
+      },
+      {
+        "label": "專屬設定",
+        "value": "3 項調整",
+        "sub": "鏡頭靈敏度、游標準星速度、Y 軸反轉"
+      },
+      {
+        "label": "斷線保護",
+        "value": "無縫改用鍵鼠",
+        "sub": "不中斷遊玩、免重開遊戲"
+      }
+    ],
+    "sections": [
+      {
+        "id": "supported-features",
+        "navLabel": "支援範圍",
+        "heading": "PC 原生手把 Beta 目前支援哪些功能",
+        "table": {
+          "headers": [
+            "遊玩情境",
+            "Beta 狀態",
+            "實用提醒"
+          ],
+          "rows": [
+            [
+              "探索小鎮",
+              "支援",
+              "順暢行走、轉動鏡頭並漫步於中心廣場或雲朵群島。"
+            ],
+            [
+              "日常活動",
+              "支援",
+              "可用手把完成日常委託與多數生活愛好操作。"
+            ],
+            [
+              "建造模式控制",
+              "支援",
+              "支援手把建造控制；精細擺放地形或大量清單操作也可搭配滑鼠。"
+            ],
+            [
+              "斷線無縫回退",
+              "支援",
+              "手把沒電或拔線時可直接用滑鼠鍵盤繼續遊玩，不會卡死。"
+            ]
+          ]
+        },
+        "callout": {
+          "tone": "warn",
+          "title": "測試版最佳化提醒",
+          "body": "官方標註手把支援仍在持續優化中。若先前在電腦上裝過外部手把映射工具，建議先關閉以免和原生手把訊號衝突。"
+        }
+      },
+      {
+        "id": "settings",
+        "navLabel": "設定建議",
+        "heading": "設定選單（Settings）必調 3 項手把參數",
+        "cards": [
+          {
+            "title": "Controller Camera Sensitivity",
+            "body": "調整右類比搖桿鏡頭轉速，拍照解聖誕尋蹤或觀鳥時微調更順手。"
+          },
+          {
+            "title": "Cursor & Crosshair Speed",
+            "body": "控制選單虛擬游標與建造模式準星移動速度，避免選取小方塊時過快滑過。"
+          },
+          {
+            "title": "Invert Y-Axis",
+            "body": "習慣上下視角反轉的玩家可直接勾選 Y 軸反轉。"
+          },
+          {
+            "title": "PC 工具快捷鍵修復",
+            "body": "12/23 改版同步修復了 PC 端彈出動物羈絆升級通知時，工具快捷鍵偶發失效的問題。"
+          }
+        ]
+      }
+    ],
+    "faqHeading": "PC 手把支援（Beta）常見問題",
+    "faq": [
+      {
+        "q": "心動小鎮 PC 版現在有官方原生手把支援嗎？",
+        "a": "有。2026 年 12 月 23 日改版正式推出 PC 手把支援 Beta，涵蓋小鎮探索、日常活動與建造控制。"
+      },
+      {
+        "q": "遊戲內可以調整哪些手把設定？",
+        "a": "可在設定選單調整 Controller Camera Sensitivity、Cursor & Crosshair Speed 與 Invert Y-Axis。"
+      },
+      {
+        "q": "玩到一半手把斷線怎麼辦？",
+        "a": "手把斷開連線後可以直接用滑鼠與鍵盤繼續遊玩，無須重啟遊戲。"
+      }
+    ]
+  },
+  {
+    "slug": "curation-guide",
+    "shortTitle": "策展夢想、展台與策展派對",
+    "badge": "全新社交系統",
+    "title": "心動小鎮 策展夢想、展台與策展派對全攻略",
+    "description": "心動小鎮策展系統攻略：Lv.20 大小展台容量、Curation Dream 進度、公區擺放與每週限購規則，以及 Lv.22 策展派對教學。",
+    "h1": "心動小鎮 策展指南：展台、策展夢想與策展派對全解析",
+    "lead": "12 月 23 日改版新增完整的創作展示與訂購循環，串聯三大系統：展台（Exhibition Stand，Lv.20）、全新夢想「Curation」（Lv.20）與策展派對（Curation Party，Lv.22），支援公開書籍、音樂 CD 與舞譜展示試閱。",
+    "answerLabel": "重點速答",
+    "answerBox": "達到 D.G. Member Lv.20 並完成主線「The Answer Lies Within」即可獲得展台並解鎖 Curation Dream；升至 Lv.22 後可於家園舉辦 Curation Party，邀請玩家現場試閱與訂購公開作品來推進策展夢想等級獎勵。",
+    "imageAlt": "心動小鎮室內展陳空間、展示桌與穿搭展示台畫面",
+    "cardSummary": "Lv.20–22 解鎖階梯、小型與中型展台容量、公區擺放限制與策展派對規則。",
+    "stats": [
+      {
+        "label": "展台＆夢想",
+        "value": "D.G. Lv.20",
+        "sub": "需完成主線「The Answer Lies Within」"
+      },
+      {
+        "label": "策展派對",
+        "value": "D.G. Lv.22",
+        "sub": "家園須展示 1 件公開作品或有效展台"
+      },
+      {
+        "label": "展台容量",
+        "value": "20/3 或 30/6",
+        "sub": "小型（收20／展3）· 中型（收30／展6）"
+      },
+      {
+        "label": "公區與限購",
+        "value": "每人1座／每區12座",
+        "sub": "同一作者同一作品每自然週限購 1 次"
+      }
+    ],
+    "sections": [
+      {
+        "id": "unlock-ladder",
+        "navLabel": "解鎖階梯",
+        "heading": "策展三大功能解鎖條件一覽",
+        "table": {
+          "headers": [
+            "功能名稱",
+            "D.G. Member 等級",
+            "主線任務",
+            "附加開局條件"
+          ],
+          "rows": [
+            [
+              "展台（Exhibition Stand）",
+              "Lv.20",
+              "The Answer Lies Within",
+              "達成條件後自動獲得展台"
+            ],
+            [
+              "新夢想：Curation",
+              "Lv.20",
+              "The Answer Lies Within",
+              "透過瀏覽作品、擺放整理展台與分享促成訂購推進進度"
+            ],
+            [
+              "策展派對（Curation Party）",
+              "Lv.22",
+              "The Answer Lies Within",
+              "開派對前家園須有至少 1 件公開展示作品，或 1 座含有效作品的展台"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "stand-specs",
+        "navLabel": "展台規格",
+        "heading": "小型 vs. 中型展台規格與公共區域限制",
+        "table": {
+          "headers": [
+            "規則／規格",
+            "Small Exhibition Stand（小型）",
+            "Medium Exhibition Stand（中型）"
+          ],
+          "rows": [
+            [
+              "總收納作品數",
+              "20 件作品",
+              "30 件作品"
+            ],
+            [
+              "同時展示作品數",
+              "3 件作品",
+              "6 件作品"
+            ],
+            [
+              "訪客預覽體驗",
+              "完整試讀書籍、試聽音樂 CD、觀看舞譜演示",
+              "完整試讀書籍、試聽音樂 CD、觀看舞譜演示"
+            ],
+            [
+              "小鎮公共區上限",
+              "每位玩家同時限擺 1 座；單一公區上限 12 座",
+              "每位玩家同時限擺 1 座；單一公區上限 12 座"
+            ],
+            [
+              "每週訂購限制",
+              "每個自然週向同一玩家訂購同一作品限 1 次",
+              "每個自然週向同一玩家訂購同一作品限 1 次"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "curation-party",
+        "navLabel": "策展派對規則",
+        "heading": "舉辦 Curation Party 與衝等必知規則",
+        "bullets": [
+          {
+            "label": "派對期間鎖定建造模式",
+            "text": "自建立 Curation Party 起至結束為止，無法進入建造模式或套用藍圖，但仍可於場內繼續擺放作品。"
+          },
+          {
+            "label": "同步推進 Curation Dream",
+            "text": "透過策展派對分享作品並吸引其他玩家訂購家園或展台上的作品，能直接累積 Curation Dream 目標與等級獎勵。"
+          },
+          {
+            "label": "離鎮自動退出派對",
+            "text": "依 12/23 派對優化規則，訪客若傳送離開派對所在小鎮，將會自動離開派對並返回自家家園。"
+          }
+        ]
+      }
+    ],
+    "faqHeading": "策展夢想與展台 常見問題",
+    "faq": [
+      {
+        "q": "如何解鎖心動小鎮的 Exhibition Stand 與 Curation Dream？",
+        "a": "達到 D.G. Member Lv.20 並完成主線任務「The Answer Lies Within」即可獲得展台並解鎖 Curation Dream。"
+      },
+      {
+        "q": "小型與中型展台的容量差別是什麼？",
+        "a": "小型展台可收納 20 件並同時展示 3 件作品；中型展台可收納 30 件並同時展示 6 件作品。"
+      },
+      {
+        "q": "為什麼開了 Curation Party 後不能進建造模式？",
+        "a": "派對從建立到結束期間會鎖定建造模式與藍圖套用，僅保留擺放作品功能，因此開派對前請先完成家園裝修。"
+      }
+    ]
+  }
+]
