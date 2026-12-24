@@ -216,12 +216,29 @@ const listCards = (items) => items.map(([title, text]) => `<article class="surfa
 const faqCards = (items) => items.map(([q, a]) => `<details class="surface p-5"><summary class="cursor-pointer text-lg font-bold">${esc(q)}</summary><p class="mt-3 text-sm leading-6 text-cozy-wood">${esc(a)}</p></details>`).join('');
 
 function eventIndex(l) {
+  const wintertideSummaries = {
+    id: 'Event Natal & Tahun Baru (24 Des 2026 – 18 Jan 2027): Santa\'s Trail harian, Xmas Gift Bag 200 Moonlight Crystals, Harvest of Gratitude 60 Exhibition Pass, pesta kembang api Tahun Baru, dan Winter Stickers.',
+    'pt-BR': 'Evento de Natal e Ano Novo (24 dez 2026 – 18 jan 2027): Trilha do Papai Noel (Santa\'s Trail), 200 Cristais do Luar na Xmas Gift Bag, 60 Passes em Harvest of Gratitude, fogos de Ano Novo e Winter Stickers.',
+    ja: 'クリスマス＆年末年始イベント「冬の願いカーニバル」（2026/12/24–2027/1/18）：クリスマスの足跡、月光水晶200個のプレゼント袋、実りと感謝（期間限定展示会パス×60）、年越し花火と冬シールを総まとめ。',
+    'zh-Hant': '聖誕與跨年大型活動「冬願嘉年華」（2026/12/24–2027/1/18）：聖誕尋蹤每日找聖誕老人、聖誕禮物袋領 200 月光水晶、實與感謝 60 張限時展演通票、跨年煙火與冬日貼紙完整攻略。',
+  };
+  const whimsySummaries = {
+    id: 'Musim Fashionwave aktif (19 Des 2026 – 30 Jan 2027): pengelolaan Whimsy Resort permanen, resep Holiday Treats, Roly-Poly Acorn 16 hari, Event Kolektor Spesial, dan jadwal konser.',
+    'pt-BR': 'Temporada Fashionwave ativa (19 dez 2026 – 30 jan 2027): Whimsy Resort permanente, receitas Holiday Treats, caça Roly-Poly Acorn de 16 dias, Eventos Especiais de Colecionador e concertos.',
+    ja: '開催中のファッションウェーブ（2026/12/19–2027/1/30）：常設ウィムジーリゾート経営、ホリデーレシピ、16日間の起き上がりこぼしドングリ探し、特別イベント＆コンサート日程。',
+    'zh-Hant': '進行中潮流季「妙想經營季」（2026/12/19–2027/1/30）：常駐妙想度假村經營、節日食譜、16 天不倒翁橡果尋寶、三大特殊收集活動與音樂會時刻表。',
+  };
   const activeCards = current.map((event) => {
-    const eventSummary = route(event) === 'sanrio-characters-collaboration'
-      ? (l.sanrio?.intro || sanrioRegional[l.lang === 'ja' ? 'ja' : 'zh-tw'].intro)
-      : route(event) === 'call-of-whales'
-        ? (l.whale?.intro || l.currentIntro)
-        : (event.summary || l.currentIntro);
+    const r = route(event);
+    const eventSummary = r === 'wintertide-wishes'
+      ? (wintertideSummaries[l.lang] || l.currentIntro)
+      : r === 'whimsy-business-wave'
+        ? (whimsySummaries[l.lang] || l.currentIntro)
+        : r === 'sanrio-characters-collaboration'
+          ? (l.sanrio?.intro || sanrioRegional[l.lang === 'ja' ? 'ja' : 'zh-tw'].intro)
+          : r === 'call-of-whales'
+            ? (l.whale?.intro || l.currentIntro)
+            : (event.summary || l.currentIntro);
     return `<a class="surface event-card group flex h-full flex-col overflow-hidden" href="${l.prefix}/events/${route(event)}/"><div class="aspect-[16/9] overflow-hidden bg-slate-100"><img src="${imageFor(event)}" alt="${esc(event.name)}" class="h-full w-full object-cover transition group-hover:scale-[1.025]" loading="lazy"></div><div class="flex flex-1 flex-col p-5"><div class="flex flex-wrap items-center gap-2"><span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">${l.active}</span><span class="text-xs font-bold uppercase text-cozy-wood">${esc(event.type || 'Event')}</span></div><h3 class="mt-3 text-xl font-bold">${esc(event.name)}</h3><p class="mt-2 text-sm font-semibold text-cozy-wood">${esc(period(event))}</p><p class="mt-3 flex-1 text-sm leading-6 text-cozy-wood">${esc(eventSummary)}</p><span class="mt-5 w-fit rounded bg-cozy-bark px-4 py-2 text-sm font-bold text-white">${l.view} →</span></div></a>`;
   }).join('');
   const archives = archived.map((event) => `<a class="surface event-card overflow-hidden" href="/events/${route(event)}/"><img src="${imageFor(event)}" alt="${esc(event.name)}" class="aspect-[16/9] w-full object-cover" loading="lazy"><div class="p-4"><span class="text-xs font-bold uppercase text-stone-600">${l.past}</span><h3 class="mt-2 text-lg font-bold">${esc(event.name)}</h3><p class="mt-2 text-sm text-cozy-wood">${esc(period(event))}</p></div></a>`).join('');

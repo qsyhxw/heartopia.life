@@ -406,6 +406,462 @@
       ],
       "containers": []
     },
+    "cozy-farm-life-simulator/about/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "src=\"/assets/cozy-farm-life-simulator/nav-toggle.js?v=d1c14196bb\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": []
+    },
+    "cozy-farm-life-simulator/contact/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "src=\"/assets/cozy-farm-life-simulator/nav-toggle.js?v=d1c14196bb\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": []
+    },
+    "cozy-farm-life-simulator/crops-mutations-beginner-guide/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/cozy-farm-life-simulator/nav-toggle.js?v=d1c14196bb\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-farm-life-simulator/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/cozy-farm-life-simulator/nav-toggle.js?v=d1c14196bb\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-farm-life-simulator/pets-animals-guide/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/cozy-farm-life-simulator/nav-toggle.js?v=d1c14196bb\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-farm-life-simulator/ps5-steam-platforms/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/cozy-farm-life-simulator/nav-toggle.js?v=d1c14196bb\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-farm-life-simulator/trophies-achievements/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/cozy-farm-life-simulator/nav-toggle.js?v=d1c14196bb\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/cozy-farm-life-simulator/trophies-filter.js?v=fe30000994\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-game-restoration/about/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        }
+      ],
+      "containers": []
+    },
+    "cozy-game-restoration/achievements/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/cozy-game-restoration/achievements-filter.js?v=cd68aad7dc\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-game-restoration/consoles-collection/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-game-restoration/contact/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        }
+      ],
+      "containers": []
+    },
+    "cozy-game-restoration/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-game-restoration/platforms-faq/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-game-restoration/shelves-rarity-money/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-game-restoration/tools-cleaning/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
     "database/birds/atlantic-puffin/index.html": {
       "scripts": [
         {
@@ -4602,6 +5058,50 @@
         "heartopia_in_content_2"
       ]
     },
+    "es/codes/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "c9b175f025846db169a8739fe9f142d1016d419512b2b8ab69da370bdef5fde5"
+        },
+        {
+          "attributes": "",
+          "sha256": "37629b5bc722a468fd2335a3f12aaceb62845549852f5bad10ecfb969359e797"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8667a714a4a8c9bf50cdfb856ff0c6bcf415850415bda7cbab6e3c8e224af8"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
     "events/autumn-moon-treasury/index.html": {
       "scripts": [
         {
@@ -6011,6 +6511,89 @@
       "containers": [
         "heartopia_in_content",
         "heartopia_in_content_2"
+      ]
+    },
+    "events/wintertide-wishes/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "fec07f9c76fe6f078928cf5bdf6fe65a2962c56775520da8f1ffaf337d0679cf"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "events/wintertide-wishes/santas-trail/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "b9d306ec07e65a3b0dbcb2e4ce75ae9ce57bf71e0e8a47b0c1ec19975acdac23"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "c9b7df5c4a330577540eca89f56f91111f02e3965478d7c57c2a960541a46185"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content"
       ]
     },
     "faq/ai-controversy/index.html": {
@@ -10273,6 +10856,88 @@
         "heartopia_in_content"
       ]
     },
+    "id/events/wintertide-wishes/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "8da00368cc5a770ecf75bbbdae90271b23d3ec50b17a0aee50c3ba659a66a051"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content"
+      ]
+    },
+    "id/events/wintertide-wishes/santas-trail/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "b9d306ec07e65a3b0dbcb2e4ce75ae9ce57bf71e0e8a47b0c1ec19975acdac23"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "c29afecb46f7285abc79923863cfaba1a5b212887e3acf8d4ab84ebafc037b11"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content"
+      ]
+    },
     "id/faq/safety/index.html": {
       "scripts": [
         {
@@ -11082,6 +11747,88 @@
         {
           "attributes": "",
           "sha256": "50aab4232165f5a68dd852b540f2710a9ace4a3f922b6ba7eeb4a4caeb3bbdd1"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content"
+      ]
+    },
+    "ja/events/wintertide-wishes/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "8da00368cc5a770ecf75bbbdae90271b23d3ec50b17a0aee50c3ba659a66a051"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content"
+      ]
+    },
+    "ja/events/wintertide-wishes/santas-trail/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "b9d306ec07e65a3b0dbcb2e4ce75ae9ce57bf71e0e8a47b0c1ec19975acdac23"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "be2ac81c9fdbcd3ea7a9649d683c246122dabc469e2fc0b6cefecd4e6c94e67c"
         },
         {
           "attributes": "",
@@ -12072,7 +12819,79 @@
       ],
       "containers": []
     },
+    "loftia/datapads/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/loftia/table-filter.js?v=5ba902c7fc\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
     "loftia/fishing/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/loftia/table-filter.js?v=5ba902c7fc\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "loftia/frosted-skies/index.html": {
       "scripts": [
         {
           "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
@@ -12440,6 +13259,38 @@
         "heartopia_in_content_2"
       ]
     },
+    "loftia/referral-codes/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
     "loftia/scrambled-coordinates/index.html": {
       "scripts": [
         {
@@ -12504,6 +13355,38 @@
         "heartopia_in_content_2"
       ]
     },
+    "loftia/secret-loftian/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
     "loftia/steam-deck/index.html": {
       "scripts": [
         {
@@ -12537,6 +13420,42 @@
       ]
     },
     "loftia/tools-upgrades/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/loftia/table-filter.js?v=5ba902c7fc\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "loftia/updates/index.html": {
       "scripts": [
         {
           "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
@@ -13532,6 +14451,70 @@
         "heartopia_in_content_2"
       ]
     },
+    "petit-planet/loomix-mart/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "petit-planet/mac/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
     "petit-planet/materials/index.html": {
       "scripts": [
         {
@@ -13765,6 +14748,38 @@
       ]
     },
     "petit-planet/starsea-voyage/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "petit-planet/tika/index.html": {
       "scripts": [
         {
           "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
@@ -14602,6 +15617,88 @@
         "heartopia_in_content"
       ]
     },
+    "pt-br/events/wintertide-wishes/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "8da00368cc5a770ecf75bbbdae90271b23d3ec50b17a0aee50c3ba659a66a051"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content"
+      ]
+    },
+    "pt-br/events/wintertide-wishes/santas-trail/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "b9d306ec07e65a3b0dbcb2e4ce75ae9ce57bf71e0e8a47b0c1ec19975acdac23"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4567cd5f01222ea0700229e89fbff691901d6552c9af95ace30f8aef23106faf"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content"
+      ]
+    },
     "pt-br/faq/safety/index.html": {
       "scripts": [
         {
@@ -14725,6 +15822,276 @@
         {
           "attributes": "",
           "sha256": "cfd427454d4d133ad3481b2408a3da9f8729bf6606aca7f12ef9585d0e5cb202"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "run-man-wash-the-dish/about/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "defer src=\"/assets/run-man-wash-the-dish/nav-toggle.js?v=bac20203c0\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": []
+    },
+    "run-man-wash-the-dish/achievements/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/run-man-wash-the-dish/nav-toggle.js?v=bac20203c0\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/run-man-wash-the-dish/achievements-filter.js?v=05dd4006ae\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "run-man-wash-the-dish/contact/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "defer src=\"/assets/run-man-wash-the-dish/nav-toggle.js?v=bac20203c0\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": []
+    },
+    "run-man-wash-the-dish/dishes-endings-guide/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/run-man-wash-the-dish/nav-toggle.js?v=bac20203c0\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "run-man-wash-the-dish/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/run-man-wash-the-dish/nav-toggle.js?v=bac20203c0\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "run-man-wash-the-dish/platforms-demo-faq/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/run-man-wash-the-dish/nav-toggle.js?v=bac20203c0\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "run-man-wash-the-dish/tools-skills-guide/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/run-man-wash-the-dish/nav-toggle.js?v=bac20203c0\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "th/codes/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "c9b175f025846db169a8739fe9f142d1016d419512b2b8ab69da370bdef5fde5"
+        },
+        {
+          "attributes": "",
+          "sha256": "0fc0326fb3e3f80e0c84efb3269a975c073f9b29d95d8d44851a026c9bdacaa1"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8667a714a4a8c9bf50cdfb856ff0c6bcf415850415bda7cbab6e3c8e224af8"
         }
       ],
       "containers": [
@@ -15513,6 +16880,110 @@
       ],
       "containers": []
     },
+    "witchbrook/dev-updates/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/witchbrook/updates-filter.js?v=6d1a4fa26e\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "witchbrook/gameplay-classes/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "witchbrook/games-like-witchbrook/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/witchbrook/similar-filter.js?v=e9a713d3c6\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
     "witchbrook/index.html": {
       "scripts": [
         {
@@ -15546,6 +17017,38 @@
       ]
     },
     "witchbrook/mossport-map/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "witchbrook/preorder-editions/index.html": {
       "scripts": [
         {
           "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
@@ -16174,6 +17677,88 @@
         "heartopia_in_content"
       ]
     },
+    "zh-tw/events/wintertide-wishes/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "8da00368cc5a770ecf75bbbdae90271b23d3ec50b17a0aee50c3ba659a66a051"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content"
+      ]
+    },
+    "zh-tw/events/wintertide-wishes/santas-trail/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "b9d306ec07e65a3b0dbcb2e4ce75ae9ce57bf71e0e8a47b0c1ec19975acdac23"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "59efee1eedfe5032ece2f8030f8dc83d1bf3a8007a476d3e861b8fecd56afe40"
+        },
+        {
+          "attributes": "",
+          "sha256": "4965280e5f7b8633f92fd216d5b19e5670168a74a4170f7c60c19c54ed6e453b"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content"
+      ]
+    },
     "zh-tw/guides/insects/index.html": {
       "scripts": [
         {
@@ -16337,1180 +17922,6 @@
         "heartopia_in_content",
         "heartopia_in_content_2"
       ]
-    },
-    "petit-planet/tika/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "petit-planet/mac/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "petit-planet/loomix-mart/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "loftia/referral-codes/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "witchbrook/dev-updates/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/witchbrook/updates-filter.js?v=6d1a4fa26e\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "witchbrook/games-like-witchbrook/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/witchbrook/similar-filter.js?v=e9a713d3c6\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "th/codes/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"https://cdn.tailwindcss.com\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "c9b175f025846db169a8739fe9f142d1016d419512b2b8ab69da370bdef5fde5"
-        },
-        {
-          "attributes": "",
-          "sha256": "0fc0326fb3e3f80e0c84efb3269a975c073f9b29d95d8d44851a026c9bdacaa1"
-        },
-        {
-          "attributes": "",
-          "sha256": "cd8667a714a4a8c9bf50cdfb856ff0c6bcf415850415bda7cbab6e3c8e224af8"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "es/codes/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"https://cdn.tailwindcss.com\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "c9b175f025846db169a8739fe9f142d1016d419512b2b8ab69da370bdef5fde5"
-        },
-        {
-          "attributes": "",
-          "sha256": "37629b5bc722a468fd2335a3f12aaceb62845549852f5bad10ecfb969359e797"
-        },
-        {
-          "attributes": "",
-          "sha256": "cd8667a714a4a8c9bf50cdfb856ff0c6bcf415850415bda7cbab6e3c8e224af8"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "loftia/secret-loftian/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "loftia/datapads/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/loftia/table-filter.js?v=5ba902c7fc\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "loftia/frosted-skies/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/loftia/table-filter.js?v=5ba902c7fc\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "loftia/updates/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/loftia/table-filter.js?v=5ba902c7fc\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "witchbrook/preorder-editions/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "witchbrook/gameplay-classes/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-game-restoration/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-game-restoration/tools-cleaning/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-game-restoration/shelves-rarity-money/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-game-restoration/achievements/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/cozy-game-restoration/achievements-filter.js?v=cd68aad7dc\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-game-restoration/consoles-collection/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-game-restoration/platforms-faq/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-game-restoration/about/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        }
-      ],
-      "containers": []
-    },
-    "cozy-game-restoration/contact/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        }
-      ],
-      "containers": []
-    },
-    "cozy-farm-life-simulator/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/cozy-farm-life-simulator/nav-toggle.js?v=d1c14196bb\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-farm-life-simulator/trophies-achievements/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/cozy-farm-life-simulator/nav-toggle.js?v=d1c14196bb\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/cozy-farm-life-simulator/trophies-filter.js?v=fe30000994\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-farm-life-simulator/ps5-steam-platforms/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/cozy-farm-life-simulator/nav-toggle.js?v=d1c14196bb\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-farm-life-simulator/pets-animals-guide/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/cozy-farm-life-simulator/nav-toggle.js?v=d1c14196bb\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-farm-life-simulator/crops-mutations-beginner-guide/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/cozy-farm-life-simulator/nav-toggle.js?v=d1c14196bb\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-farm-life-simulator/about/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "src=\"/assets/cozy-farm-life-simulator/nav-toggle.js?v=d1c14196bb\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "containers": []
-    },
-    "cozy-farm-life-simulator/contact/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "src=\"/assets/cozy-farm-life-simulator/nav-toggle.js?v=d1c14196bb\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "containers": []
-    },
-    "run-man-wash-the-dish/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/run-man-wash-the-dish/nav-toggle.js?v=bac20203c0\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "run-man-wash-the-dish/achievements/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/run-man-wash-the-dish/nav-toggle.js?v=bac20203c0\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/run-man-wash-the-dish/achievements-filter.js?v=05dd4006ae\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "run-man-wash-the-dish/tools-skills-guide/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/run-man-wash-the-dish/nav-toggle.js?v=bac20203c0\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "run-man-wash-the-dish/dishes-endings-guide/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/run-man-wash-the-dish/nav-toggle.js?v=bac20203c0\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "run-man-wash-the-dish/platforms-demo-faq/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/run-man-wash-the-dish/nav-toggle.js?v=bac20203c0\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "run-man-wash-the-dish/about/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "defer src=\"/assets/run-man-wash-the-dish/nav-toggle.js?v=bac20203c0\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "containers": []
-    },
-    "run-man-wash-the-dish/contact/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "defer src=\"/assets/run-man-wash-the-dish/nav-toggle.js?v=bac20203c0\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "containers": []
     }
   }
 }

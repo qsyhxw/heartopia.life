@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "id": "wintertide-wishes-santas-trail",
+  "eventSlug": "wintertide-wishes",
+  "slug": "santas-trail",
+  "eventName": "Wintertide Wishes",
+  "targetEntity": "Santa's Trail",
+  "startDate": "2026-12-24",
+  "endDate": "2027-01-11",
+  "updatedAt": "2026-12-24",
+  "total": 7,
+  "artwork": "/img/events/wintertide-wishes.jpg",
+  "artworkAlt": "Official Heartopia snowy winter landscape artwork for the Wintertide Wishes Santa's Trail daily photo hunt",
+  "unlockRule": "During Santa's Trail (Dec 24, 6:00 AM – Jan 11, 2027, 5:59 AM Server Time), each day you log in unlocks the next photo target in sequence. This tracker covers Week 1 targets as they unlock and are verified; additional targets will be added if more login stages confirm in game.",
+  "prerequisites": [
+    "Update Heartopia after the December 23 maintenance and open Wintertide Wishes from the Main Menu.",
+    "Open the Santa's Trail tab each day to view that day's text and image clue before searching.",
+    "Equip your in-game Camera and look specifically for the Climbing Santa figure (ordinary festive decorations do not count toward the objective)."
+  ],
+  "howItWorks": [
+    "Log in during the event window to unlock the next sequential Santa's Trail photo clue.",
+    "Read the text hint and inspect the image clue on the Santa's Trail event page.",
+    "Travel to the matching landmark in town, locate the hidden Climbing Santa figure, and take a photo with your Camera.",
+    "Return to the Santa's Trail event page to claim that day's surprise gift and advance toward Progress Rewards (Milu Turtleneck Sweater Dress, Xmas Partner Loose Socks, Inflatable Santa Ornament, and Wishing Stars)."
+  ],
+  "redditKeywords": [
+    "santa's trail",
+    "santas trail",
+    "find santa",
+    "climbing santa",
+    "wintertide wishes"
+  ],
+  "locales": {
+    "en": {
+      "title": "Heartopia Santa's Trail Locations & Clues: Wintertide Wishes Daily Photo Hunt",
+      "description": "Track daily Santa's Trail clues, Climbing Santa photo tips, and progress rewards (Milu Turtleneck Sweater Dress, Xmas Partner Loose Socks, Inflatable Santa Ornament) during Heartopia Wintertide Wishes (Dec 24, 2026 – Jan 11, 2027).",
+      "eyebrow": "Wintertide Wishes Photo Hunt",
+      "h1": "Heartopia Santa's Trail: Daily Santa Locations & Photo Checklist",
+      "intro": "Santa's Trail runs from December 24, 2026 (6:00 AM) to January 11, 2027 (5:59 AM Server Time). Each day you log in unlocks the next text and image clue in order—find the Climbing Santa figure in town, snap a photo with your Camera, and return to the event page to claim daily and progress rewards.",
+      "backEvent": "Wintertide Wishes Full Guide",
+      "allEvents": "All Events",
+      "checklistTitle": "Daily Santa Photo Sign-In Checklist",
+      "searchPlaceholder": "Filter by day, area, or reward...",
+      "filterAll": "All Days",
+      "filterVerified": "Confirmed",
+      "filterRemaining": "Unchecked",
+      "markDone": "Mark photographed",
+      "markedDone": "Photographed ✓",
+      "dayLabel": "Day",
+      "unlockLabel": "Target Unlock",
+      "locationLabel": "Location & Clue Notes",
+      "bubbleLabel": "Reward & Claim Step",
+      "statusVerified": "Confirmed",
+      "statusUnlocked": "Unlocked · Community Report",
+      "statusScheduled": "Scheduled",
+      "pendingLocation": "Unlocked in game — check the live Santa's Trail image clue while exact multi-source coordinates are being verified.",
+      "pendingBubble": "Return to the Santa's Trail event page after snapping a valid Camera photo to claim the daily gift.",
+      "scheduledLocation": "Unlocks sequentially on your next login day (starting at 6:00 AM Server Time on the listed date).",
+      "scheduledBubble": "Return to the Santa's Trail page after photographing Santa to claim the daily surprise and progress credit.",
+      "stepsTitle": "How to Complete Each Santa's Trail Photo",
+      "prereqTitle": "Before You Search",
+      "faqTitle": "Santa's Trail FAQ",
+      "faqs": [
+        [
+          "Why did my photo of Santa in town not count for Santa's Trail?",
+          "Early player reports (including Japanese community testing) note that the camera target is specifically the hidden Climbing Santa prop referenced by that day's clue—photographing regular holiday statues or unrelated festive decor will not register. Check the event page's image clue closely and wait for the camera target frame to recognize it."
+        ],
+        [
+          "What rewards do you get from Santa's Trail?",
+          "Each completed daily photo grants a daily surprise gift, and cumulative sign-ins unlock Progress Rewards including the Milu Turtleneck Sweater Dress, Xmas Partner Loose Socks, Inflatable Santa Ornament, and Wishing Stars."
+        ],
+        [
+          "What happens if I forget to claim a Santa's Trail reward before January 11?",
+          "According to the official December 23 maintenance announcement, any earned Santa's Trail rewards you haven't claimed manually will be sent to your in-game mailbox after the event ends on January 11, 2027 at 5:59 AM (Server Time)."
+        ]
+      ]
+    },
+    "zh-tw": {
+      "title": "心動小鎮 聖誕尋蹤（Santa's Trail）聖誕老人位置與拍照打卡清單",
+      "description": "整理心動小鎮（Heartopia）冬願嘉年華「聖誕尋蹤」（2026/12/24–2027/1/11）每日尋找聖誕老人拍照線索、爬牆聖誕老人辨識提醒與累計進度獎勵清單。",
+      "eyebrow": "冬願嘉年華 · 每日拍照尋蹤",
+      "h1": "心動小鎮 聖誕尋蹤（Santa's Trail）每日位置與打卡清單",
+      "intro": "「聖誕尋蹤」自 2026/12/24 06:00 持續至 2027/1/11 05:59（伺服器時間）。活動期間每日登入依序解鎖下一個拍照目標，請先查看活動頁的文字與圖片線索，找到「爬牆聖誕老人」並用相機拍下，再回活動頁領取每日驚喜與累計進度獎勵。",
+      "backEvent": "返回冬願嘉年華總攻略",
+      "allEvents": "所有活動",
+      "checklistTitle": "聖誕尋蹤每日拍照清單",
+      "searchPlaceholder": "搜尋天數、地點或獎勵...",
+      "filterAll": "全部天數",
+      "filterVerified": "已核實位置",
+      "filterRemaining": "尚未打卡",
+      "markDone": "標記已拍照",
+      "markedDone": "已拍照 ✓",
+      "dayLabel": "第",
+      "daySuffix": "天",
+      "unlockLabel": "解鎖日期",
+      "locationLabel": "位置與線索備註",
+      "bubbleLabel": "領獎步驟",
+      "statusVerified": "已核實",
+      "statusUnlocked": "已解鎖 · 社群回報",
+      "statusScheduled": "待解鎖",
+      "pendingLocation": "遊戲內已解鎖，正進行多源座標交叉核實；請先比對活動頁實景線索圖。",
+      "pendingBubble": "拍下有效照片後，務必返回「聖誕尋蹤」活動頁手動領取當日驚喜禮物。",
+      "scheduledLocation": "將於表列日期伺服器時間 06:00 起依登入天數依序解鎖。",
+      "scheduledBubble": "完成拍照後返回活動頁領取當日獎勵並累計進度。",
+      "stepsTitle": "每日完成聖誕尋蹤步驟",
+      "prereqTitle": "出發前必讀提醒",
+      "faqTitle": "聖誕尋蹤常見問題",
+      "faqs": [
+        [
+          "為什麼對著聖誕老人或聖誕裝飾拍照卻沒有計入進度？",
+          "日服與社群首日實測指出，有效拍攝目標為依線索藏在牆面／建築上的「爬牆聖誕老人」；拍攝一般節日擺飾或非目標裝飾不會觸發計次。請對照當日圖片線索並確認相機出現識別提示再按快門。"
+        ],
+        [
+          "聖誕尋蹤累計進度可以拿到哪些獎勵？",
+          "除了每日驚喜禮物外，累計完成指定拍照簽到可領取「麋鹿高領毛衣裙（Milu Turtleneck Sweater Dress）」、「聖誕搭檔堆堆襪（Xmas Partner Loose Socks）」、「充氣聖誕老人擺件（Inflatable Santa Ornament）」與滿願星。"
+        ],
+        [
+          "活動結束前忘記領取已達成的獎勵怎麼辦？",
+          "依官方 12/23 維護公告說明，活動於 2027/1/11 05:59（伺服器時間）結束後，所有已達成但未領取的獎勵將自動補發至遊戲內信箱。"
+        ]
+      ]
+    },
+    "ja": {
+      "title": "ハートピア クリスマスの足跡（サンタ探し）場所・手がかり一覧｜冬の願いカーニバル",
+      "description": "ハートピアスローライフ（Heartopia）「冬の願いカーニバル」内イベント『クリスマスの足跡』（2026/12/24～2027/1/11）の壁登りサンタ撮影場所、注意点、累計報酬を毎日チェック。",
+      "eyebrow": "冬の願いカーニバル・毎日撮影",
+      "h1": "ハートピア クリスマスの足跡（サンタ探し）場所チェックリスト",
+      "intro": "「クリスマスの足跡」は 2026年12月24日 6:00 ～ 2027年1月11日 5:59（サーバー時間）に開催。ログインごとに順番に解放されるヒントをもとに町に隠れた「壁登りサンタ」をカメラで撮影し、イベント画面で日替わり報酬と累計報酬を受け取りましょう。",
+      "backEvent": "冬の願いカーニバル攻略へ戻る",
+      "allEvents": "イベント一覧",
+      "checklistTitle": "日別サンタ撮影チェックリスト",
+      "searchPlaceholder": "日数・場所・報酬で検索...",
+      "filterAll": "すべて表示",
+      "filterVerified": "確定済み",
+      "filterRemaining": "未チェック",
+      "markDone": "撮影済みにする",
+      "markedDone": "撮影済み ✓",
+      "dayLabel": "Day",
+      "unlockLabel": "解放予定日",
+      "locationLabel": "場所・ヒントメモ",
+      "bubbleLabel": "報酬の受け取り",
+      "statusVerified": "確認済み",
+      "statusUnlocked": "解放中・コミュニティ報告",
+      "statusScheduled": "解放待ち",
+      "pendingLocation": "ゲーム内で解放済み。複数ソースでの正確な位置確認を進めています。まずはイベント画面の画像ヒントをご確認ください。",
+      "pendingBubble": "壁登りサンタを撮影したら、イベント画面に戻って当日のサプライズ報酬を受け取ってください。",
+      "scheduledLocation": "記載日のサーバー時間 6:00 以降、ログイン日数に応じて順次解放されます。",
+      "scheduledBubble": "撮影後にイベント画面で当日報酬と累計サインイン進捗を受け取ります。",
+      "stepsTitle": "クリスマスの足跡の進め方",
+      "prereqTitle": "探す前の重要な注意点",
+      "faqTitle": "クリスマスの足跡 よくある質問",
+      "faqs": [
+        [
+          "サンタの写真を撮ったのにカウントされないのはなぜ？",
+          "コミュニティの検証によると、撮影対象は「壁登りサンタ」のみです。通常のクリスマス装飾や別のサンタ飾りを撮影しても達成扱いにならないため、イベント画面の画像ヒントと一致する壁登りサンタを探して撮影してください。"
+        ],
+        [
+          "累計サインイン報酬では何がもらえますか？",
+          "「トナカイのハイネックワンピース（Milu Turtleneck Sweater Dress）」「クリスマスコンビの厚手ソックス（Xmas Partner Loose Socks）」「サンタさんの置物（Inflatable Santa Ornament）」「願い星」などが獲得できます。"
+        ],
+        [
+          "受け取り忘れた報酬は消えてしまいますか？",
+          "公式12月23日メンテナンス案内によると、イベント終了（2027年1月11日 5:59）時点で未受取の達成済み報酬はゲーム内メールに送付されます。"
+        ]
+      ]
+    },
+    "id": {
+      "title": "Lokasi Santa's Trail Heartopia (Hari 1–7): Panduan Foto Santa Wintertide Wishes",
+      "description": "Pantau petunjuk harian Santa's Trail di event Heartopia Wintertide Wishes (24 Des 2026 – 11 Jan 2027), tips foto Climbing Santa, dan daftar hadiah progres.",
+      "eyebrow": "Perburuan Foto Wintertide Wishes",
+      "h1": "Lokasi Santa's Trail Heartopia & Checklist Foto Harian",
+      "intro": "Santa's Trail berlangsung dari 24 Desember 2026 pukul 06:00 hingga 11 Januari 2027 pukul 05:59 (Waktu Server). Setiap hari login membuka petunjuk teks dan gambar berikutnya—temukan Climbing Santa di kota, foto dengan Kamera, lalu klaim hadiahnya di halaman event.",
+      "backEvent": "Kembali ke Panduan Wintertide Wishes",
+      "allEvents": "Semua Event",
+      "checklistTitle": "Checklist Foto Harian Santa's Trail",
+      "searchPlaceholder": "Cari hari, lokasi, atau hadiah...",
+      "filterAll": "Semua Hari",
+      "filterVerified": "Terverifikasi",
+      "filterRemaining": "Belum diceklis",
+      "markDone": "Tandai sudah difoto",
+      "markedDone": "Sudah difoto ✓",
+      "dayLabel": "Hari",
+      "unlockLabel": "Terbuka",
+      "locationLabel": "Lokasi & Petunjuk",
+      "bubbleLabel": "Langkah Klaim Hadiah",
+      "statusVerified": "Terverifikasi",
+      "statusUnlocked": "Terbuka · Laporan Komunitas",
+      "statusScheduled": "Terjadwal",
+      "pendingLocation": "Sudah terbuka di dalam game — koordinat pasti sedang diverifikasi lintas sumber; cek petunjuk gambar di halaman event.",
+      "pendingBubble": "Kembali ke halaman Santa's Trail setelah memotret untuk mengklaim hadiah harian.",
+      "scheduledLocation": "Terbuka berurutan mulai pukul 06:00 Waktu Server pada tanggal tercantum saat Anda login.",
+      "scheduledBubble": "Klaim hadiah harian dan poin progres di halaman event setelah memotret Santa.",
+      "stepsTitle": "Cara Menyelesaikan Foto Harian Santa's Trail",
+      "prereqTitle": "Sebelum Mencari",
+      "faqTitle": "FAQ Santa's Trail",
+      "faqs": [
+        [
+          "Kenapa foto Santa saya tidak terhitung?",
+          "Laporan pemain menunjukkan target foto yang sah adalah figur Climbing Santa (Santa memanjat dinding) sesuai petunjuk harian—dekorasi Natal biasa tidak terhitung."
+        ],
+        [
+          "Apa saja hadiah progres Santa's Trail?",
+          "Milu Turtleneck Sweater Dress, Xmas Partner Loose Socks, Inflatable Santa Ornament, dan Wishing Stars."
+        ],
+        [
+          "Bagaimana jika lupa mengklaim hadiah sebelum 11 Januari?",
+          "Hadiah yang sudah terbuka namun belum diklaim akan dikirim otomatis ke kotak surat dalam game setelah event berakhir pada 11 Januari 2027 pukul 05:59 Waktu Server."
+        ]
+      ]
+    },
+    "pt-br": {
+      "title": "Locais da Santa's Trail em Heartopia (Dias 1–7): Caça de Fotos do Papai Noel",
+      "description": "Acompanhe as pistas diárias de Santa's Trail no evento Wintertide Wishes de Heartopia (24 dez 2026 – 11 jan 2027), dicas do Papai Noel escalador e recompensas de progresso.",
+      "eyebrow": "Caça de Fotos Wintertide Wishes",
+      "h1": "Heartopia Santa's Trail: Locais Diários do Papai Noel e Checklist",
+      "intro": "Santa's Trail acontece de 24 de dezembro de 2026 (06:00) a 11 de janeiro de 2027 (05:59, horário do servidor). Cada dia de login libera a próxima pista de texto e imagem em sequência—encontre o Papai Noel escalador na cidade, tire foto com a Câmera e resgate sua recompensa na página do evento.",
+      "backEvent": "Voltar ao Guia Wintertide Wishes",
+      "allEvents": "Todos os Eventos",
+      "checklistTitle": "Checklist Diário de Fotos do Papai Noel",
+      "searchPlaceholder": "Filtrar por dia, área ou recompensa...",
+      "filterAll": "Todos os Dias",
+      "filterVerified": "Confirmados",
+      "filterRemaining": "Pendentes",
+      "markDone": "Marcar como fotografado",
+      "markedDone": "Fotografado ✓",
+      "dayLabel": "Dia",
+      "unlockLabel": "Liberação",
+      "locationLabel": "Local e Pista",
+      "bubbleLabel": "Resgate da Recompensa",
+      "statusVerified": "Confirmado",
+      "statusUnlocked": "Liberado · Relato da Comunidade",
+      "statusScheduled": "Agendado",
+      "pendingLocation": "Liberado no jogo — verificando coordenadas exatas em múltiplas fontes; confira a imagem de pista na página do evento.",
+      "pendingBubble": "Volte à página de Santa's Trail após tirar uma foto válida para resgatar o presente diário.",
+      "scheduledLocation": "Libera em sequência no próximo dia de login a partir das 06:00 (horário do servidor).",
+      "scheduledBubble": "Volte ao painel de Santa's Trail após fotografar para receber o presente e contar progresso.",
+      "stepsTitle": "Como Completar Cada Foto de Santa's Trail",
+      "prereqTitle": "Antes de Procurar",
+      "faqTitle": "FAQ de Santa's Trail",
+      "faqs": [
+        [
+          "Por que minha foto do Papai Noel não contou na missão?",
+          "Relatos iniciais da comunidade indicam que o alvo válido da câmera é especificamente o boneco de Papai Noel escalando parede/prédio mostrado na pista do dia; decorações natalinas comuns não contam."
+        ],
+        [
+          "Quais são as recompensas de progresso de Santa's Trail?",
+          "Milu Turtleneck Sweater Dress, Xmas Partner Loose Socks, Inflatable Santa Ornament e Wishing Stars."
+        ],
+        [
+          "O que acontece se eu esquecer de resgatar até 11 de janeiro?",
+          "Segundo o anúncio oficial de 23 de dezembro, todas as recompensas conquistadas e não resgatadas serão enviadas ao correio do jogo após o encerramento em 11 de janeiro de 2027 às 05:59 (horário do servidor)."
+        ]
+      ]
+    }
+  },
+  "routes": [
+    {
+      "day": 1,
+      "id": "day-1-santas-trail",
+      "unlockDate": "2026-12-24",
+      "name": "Day 1 Santa Photo Clue",
+      "color": "Central Square (Community Report)",
+      "status": "unlocked_pending",
+      "location": "Community-reported Day 1 area: Central Square / Fountain Plaza. Check the live Santa's Trail image clue for the Climbing Santa figure near the fountain/buildings and snap a Camera photo when the target locks on.",
+      "rewardBubble": "Return to the Santa's Trail page to claim the Day 1 surprise gift and progress toward the Milu Turtleneck Sweater Dress."
+    },
+    {
+      "day": 2,
+      "id": "day-2-santas-trail",
+      "unlockDate": "2026-12-25",
+      "name": "Day 2 Santa Photo Clue",
+      "color": "Sequential Login Unlock",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 3,
+      "id": "day-3-santas-trail",
+      "unlockDate": "2026-12-26",
+      "name": "Day 3 Santa Photo Clue",
+      "color": "Sequential Login Unlock",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 4,
+      "id": "day-4-santas-trail",
+      "unlockDate": "2026-12-27",
+      "name": "Day 4 Santa Photo Clue",
+      "color": "Sequential Login Unlock",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 5,
+      "id": "day-5-santas-trail",
+      "unlockDate": "2026-12-28",
+      "name": "Day 5 Santa Photo Clue",
+      "color": "Sequential Login Unlock",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 6,
+      "id": "day-6-santas-trail",
+      "unlockDate": "2026-12-29",
+      "name": "Day 6 Santa Photo Clue",
+      "color": "Sequential Login Unlock",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    },
+    {
+      "day": 7,
+      "id": "day-7-santas-trail",
+      "unlockDate": "2026-12-30",
+      "name": "Day 7 Santa Photo Clue",
+      "color": "Sequential Login Unlock",
+      "status": "scheduled",
+      "location": "",
+      "rewardBubble": ""
+    }
+  ]
+}

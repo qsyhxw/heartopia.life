@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21",
-  "count": 20,
+  "generatedAt": "2026-12-24",
+  "count": 21,
   "events": [
     {
       "slug": "night-of-divination",
@@ -210,6 +210,19 @@
       "officialUrl": "",
       "officialImageUrl": "",
       "officialVerified": false
+    },
+    {
+      "slug": "wintertide-wishes",
+      "localSlug": "wintertide-wishes",
+      "name": "Wintertide Wishes",
+      "status": "active",
+      "type": "Holiday festival",
+      "startDate": "December 24, 2026",
+      "endDate": "January 18, 2027",
+      "dateLabel": "Dec 24, 2026 – Jan 18, 2027 (Server Time)",
+      "officialUrl": "https://store.steampowered.com/news/app/4025700/view/370021728263342243",
+      "officialImageUrl": "https://img.youtube.com/vi/tq2zcYdxLoA/maxresdefault.jpg",
+      "officialVerified": true
     },
     {
       "slug": "whimsy-business-wave",

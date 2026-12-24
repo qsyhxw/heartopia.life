@@ -11,6 +11,33 @@ const aliases = {
 };
 
 const profiles = {
+  "wintertide-wishes": {
+    "type": "Holiday festival",
+    "period": "Dec 24, 6:00 AM – Jan 18, 2027, 5:59 AM (Server Time)",
+    "summary": "Christmas and New Year celebration featuring Santa's Trail daily photo hunt, Xmas Warm Gift (200 Moonlight Crystals from the Xmas Gift Bag + Spirit's Xmas Bells exchange), Christmas Promise store items, Sparkling New Year's Eve fireworks and live showtimes, Town Moments Scrapbook, and Winter Stickers (+90 Moonlight Crystals).",
+    "officialUrl": "https://store.steampowered.com/news/app/4025700/view/370021728263342243",
+    "imageAlt": "Official Heartopia snowy winter landscape artwork for the Wintertide Wishes holiday festival"
+  },
+  "harvest-of-gratitude": {
+    "hubOnly": true,
+    "type": "Stage quest event",
+    "period": "Dec 24, 6:00 AM – Jan 18, 2027, 5:59 AM (Server Time)",
+    "summary": "Complete staged quests (any unlocked stage can be finished in any order) to earn up to 60 Time-Limited Exhibition Passes valid until January 25, 2027 at 5:59 AM (Server Time).",
+    "internalHref": "/events/wintertide-wishes/#harvest-of-gratitude",
+    "officialUrl": "https://store.steampowered.com/news/app/4025700/view/370021728263342243",
+    "artwork": "wintertide-wishes",
+    "imageAlt": "Heartopia winter artwork for the Harvest of Gratitude stage quest event"
+  },
+  "rosa-time": {
+    "hubOnly": true,
+    "type": "Gilded Acorn Exhibition",
+    "period": "Jan 2, 6:00 AM – Jan 18, 2027, 5:59 AM (Server Time)",
+    "summary": "Upcoming rose-themed Gilded Acorn Exhibition featuring Rosa Time (Romance), Rosa Time (Grace), and Rosa Time (Yard) furniture & building materials, plus variant exchanges and new Full Collection Rewards.",
+    "internalHref": "/events/wintertide-wishes/#rosa-time",
+    "officialUrl": "https://store.steampowered.com/news/app/4025700/view/370021728263342243",
+    "artwork": "wintertide-wishes",
+    "imageAlt": "Heartopia winter artwork for the upcoming Gilded Acorn Exhibition: Rosa Time"
+  },
   "whimsy-business-wave": {
     "type": "Fashionwave",
     "period": "Start: Dec 19, 6:00 AM – Jan 30, 2027, 5:59 AM (Server Time) · Prep ended Dec 19",
@@ -332,6 +359,9 @@ function card(event, compact = false) {
 }
 
 export function decemberMailbox(now = Date.now()) {
+  if (now >= Date.parse('2026-12-23T18:00:00Z') && now < Date.parse('2026-12-26T22:00:00Z')) {
+    return `<section id="december-mail" class="mx-auto max-w-6xl px-5 py-8"><h2 class="text-2xl font-bold">December 23 maintenance compensation</h2><p class="mt-3">All D.G. Members can claim the December 23 maintenance gift from the in-game mailbox. No quest or redemption code is required.</p><ul class="mt-4 space-y-3"><li><strong>Before December 26, 2026 at 17:00 UTC−5</strong> (22:00 UTC) — claim <strong>8,000 Gold, 10 Wishing Stars, and 4 Rainbow Bouquets</strong> (including compensation for the Whimsy Resort Rainbow Day refresh fix).</li></ul><p class="mt-3">Explore the full <a class="underline" href="/events/wintertide-wishes/">Wintertide Wishes &amp; December 23 update guide</a> for holiday rewards, 60 free passes, and new features.</p></section>`;
+  }
   if (now >= Date.parse('2026-12-16T09:30:00Z') && now < Date.parse('2026-12-19T22:00:00Z')) {
     return `<section id="december-mail" class="mx-auto max-w-6xl px-5 py-8"><h2 class="text-2xl font-bold">December 16 flash update rewards</h2><p class="mt-3">All D.G. Members can collect the December 16 flash update gift from the in-game mailbox. No event quest or redemption code is required.</p><ul class="mt-4 space-y-3"><li><strong>Before December 19, 2026 at 17:00</strong> (22:00 UTC) — the December 16 flash update grants 8,000 Gold and 5 Wishing Stars. The update window ran 12:00–14:00 UTC−5 and fixed an issue where the quest guide stayed visible after stopping quest tracking.</li></ul><p class="mt-3">Times use UTC−5. <a class="underline" href="/guides/updates/#december">Check the flash update schedule and mailbox details</a>.</p></section>`;
   }

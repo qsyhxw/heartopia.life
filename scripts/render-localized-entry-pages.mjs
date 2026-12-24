@@ -120,7 +120,7 @@ for (const [key, locale] of Object.entries(locales)) {
   // are owned by scripts/render-localized-content-pages.mjs to avoid overwriting them with thin shells.
   for (const event of current) {
     const route = event.localSlug || event.slug;
-    const isCustomLocalized = (['ja', 'zh-tw'].includes(key) && route === 'call-of-whales') || route === 'whimsy-business-wave';
+    const isCustomLocalized = (['ja', 'zh-tw'].includes(key) && route === 'call-of-whales') || ['whimsy-business-wave', 'wintertide-wishes'].includes(route);
     if (!isCustomLocalized) write(`${key}/events/${route}/index.html`, eventDetail(locale, event));
   }
 }

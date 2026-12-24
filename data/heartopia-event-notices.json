@@ -1,6 +1,32 @@
 {
-  "reviewedAt": "2026-12-06",
+  "reviewedAt": "2026-12-24",
   "events": [
+    {
+      "slug": "harvest-of-gratitude",
+      "localSlug": "harvest-of-gratitude",
+      "name": "Harvest of Gratitude",
+      "status": "active",
+      "type": "Stage quest event",
+      "startDate": "December 24, 2026",
+      "endDate": "January 18, 2027",
+      "dateLabel": "December 24, 6:00 AM – January 18, 2027, 5:59 AM (Server Time)",
+      "officialUrl": "https://store.steampowered.com/news/app/4025700/view/370021728263342243",
+      "officialImageUrl": "",
+      "officialVerified": true
+    },
+    {
+      "slug": "rosa-time",
+      "localSlug": "rosa-time",
+      "name": "Gilded Acorn Exhibition: Rosa Time",
+      "status": "upcoming",
+      "type": "Gilded Acorn Exhibition",
+      "startDate": "January 2, 2027",
+      "endDate": "January 18, 2027",
+      "dateLabel": "January 2, 6:00 AM – January 18, 2027, 5:59 AM (Server Time)",
+      "officialUrl": "https://store.steampowered.com/news/app/4025700/view/370021728263342243",
+      "officialImageUrl": "",
+      "officialVerified": true
+    },
     {
       "slug": "winter-picking",
       "localSlug": "winter-picking",
