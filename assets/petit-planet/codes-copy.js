@@ -44,12 +44,14 @@
   }
 
   function runFallback(btn, code) {
+    const copiedLabel = btn.getAttribute("data-copied-label") || "Copied";
+    const manualLabel = btn.getAttribute("data-manual-label") || "Copy manually";
     const ok = fallbackCopy(code);
     if (ok) {
-      markResult(btn, "Copied", true);
+      markResult(btn, copiedLabel, true);
     } else {
       highlightCodeText(btn);
-      markResult(btn, "Copy manually", false);
+      markResult(btn, manualLabel, false);
     }
   }
 
@@ -58,6 +60,7 @@
     if (!btn) return;
     const code = btn.getAttribute("data-copy-code");
     if (!code) return;
+    const copiedLabel = btn.getAttribute("data-copied-label") || "Copied";
 
     if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
       try {
@@ -65,14 +68,14 @@
         if (res && typeof res.then === "function") {
           res.then(
             function () {
-              markResult(btn, "Copied", true);
+              markResult(btn, copiedLabel, true);
             },
             function () {
               runFallback(btn, code);
             }
           );
         } else {
-          markResult(btn, "Copied", true);
+          markResult(btn, copiedLabel, true);
         }
       } catch (e) {
         runFallback(btn, code);

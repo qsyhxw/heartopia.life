@@ -3,7 +3,7 @@
   "name": "Petit Planet",
   "subtitle": "LAUNCH & GAME GUIDES",
   "hub_url": "/petit-planet/",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "version": "Version 1.0 (Season of Snowfall)",
   "release_date": "December 4, 2026",
   "release_short": "Dec 4, 2026",
@@ -100,7 +100,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-25",
+      "updated": "2026-12-26",
       "og_image": "/assets/petit-planet/planet.webp"
     },
     {
@@ -113,13 +113,13 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-26",
       "og_image": "/assets/petit-planet/store-ui/redeem-portal.webp",
       "related": [
         "updates",
         "monetization",
         "beginner-guide",
-        "neighbors",
+        "ja/codes",
         ""
       ]
     },
@@ -273,13 +273,13 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-26",
       "og_image": "/assets/petit-planet/frames/flower-layout.webp",
       "related": [
         "dough-farming",
         "hexia-vs-taffeh",
-        "beginner-guide",
-        "multiplayer",
+        "map",
+        "zh-tw/flower-breeding",
         ""
       ]
     },
@@ -474,14 +474,36 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-22",
+      "updated": "2026-12-26",
       "og_image": "/assets/petit-planet/frames/starsea-map-ui.webp",
       "related": [
+        "ja/codes",
         "neighbors",
         "starsea-voyage",
         "flower-breeding",
         "multiplayer",
-        "recipes",
+        ""
+      ]
+    },
+    {
+      "slug": "ja/codes",
+      "lang": "ja",
+      "title": "プチプラネット交換コード一覧・入力方法【最新{codes_count}件】",
+      "h1": "プチプラネット交換コード一覧と入力方法",
+      "description": "プチプラネット最新交換コード{codes_count}件をワンタップコピー。スマホ設定・公式Web入力手順、パフポスト受取、星コードとの違いも網羅。",
+      "section": "Japanese",
+      "format": "codes",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-26",
+      "og_image": "/assets/petit-planet/store-ui/redeem-portal.webp",
+      "related": [
+        "ja",
+        "codes",
+        "monetization",
+        "updates",
+        "beginner-guide",
         ""
       ]
     },
@@ -566,6 +588,28 @@
       ]
     },
     {
+      "slug": "zh-tw/flower-breeding",
+      "lang": "zh-Hant",
+      "title": "星布谷地花朵配種與雜交配方表（{flower_families_count}花系全攻略）",
+      "h1": "星布谷地花朵配種與雜交配方表（{flower_families_count}花系）",
+      "description": "星布谷地花朵配種全攻略：收錄{flower_families_count}大花系多代雜交配方（冰凌花、風鈴草、黑絨月季、紫羅蘭）、2×2與棋盤格擺法、每日上限及防退化採摘提醒。",
+      "section": "Traditional Chinese",
+      "format": "location",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-26",
+      "og_image": "/assets/petit-planet/frames/flower-layout.webp",
+      "related": [
+        "flower-breeding",
+        "starsea-voyage",
+        "snowberry-islet",
+        "hexia-vs-taffeh",
+        "map",
+        ""
+      ]
+    },
+    {
       "slug": "about",
       "title": "About the Petit Planet Section on Heartopia.Life",
       "h1": "About This Petit Planet Guide Section",
@@ -604,7 +648,10 @@
       "expires_iso": "2027-01-03",
       "expires_at": "2027-01-03T10:00:00+08:00",
       "status": "active",
-      "note": "Pre-Launch Special Program"
+      "note": "Pre-Launch Special Program",
+      "ja_reward": "キュリオの海笛 ×10",
+      "ja_expiry": "2027年1月3日 10:00 (UTC+8)／11:00 JST",
+      "ja_note": "リリース直前特別番組"
     },
     {
       "code": "PTPLCOZYGIFT",
@@ -617,7 +664,42 @@
       "expires_iso": null,
       "expires_at": null,
       "status": "active",
-      "note": "Launch bonus gift"
+      "note": "Launch bonus gift",
+      "ja_reward": "キュリオの海笛 ×5",
+      "ja_expiry": "未公表（早めの入力推奨）",
+      "ja_note": "リリース記念ギフト"
+    },
+    {
+      "code": "PEPXMAS1225",
+      "reward": "20× Lucasprouts, 2× Green Sparkler",
+      "whistles": 0,
+      "lucasprouts": 20,
+      "dough": 0,
+      "added": "2026-12-25",
+      "expiry": "Dec 31, 2026 (23:59 UTC+8)",
+      "expires_iso": "2026-12-31",
+      "expires_at": "2026-12-31T23:59:59+08:00",
+      "status": "active",
+      "note": "Holiday gift code",
+      "ja_reward": "ルカの芽 ×20、グリーンスパークラー ×2",
+      "ja_expiry": "2026年12月31日 23:59 (UTC+8)／翌0:59 JST",
+      "ja_note": "クリスマス限定ギフト"
+    },
+    {
+      "code": "QB6TGE3Q4R4V",
+      "reward": "40× Lucasprouts",
+      "whistles": 0,
+      "lucasprouts": 40,
+      "dough": 0,
+      "added": "2026-12-24",
+      "expiry": "Dec 31, 2026 (23:59 UTC+8)",
+      "expires_iso": "2026-12-31",
+      "expires_at": "2026-12-31T23:59:59+08:00",
+      "status": "active",
+      "note": "Late-December bonus code",
+      "ja_reward": "ルカの芽 ×40",
+      "ja_expiry": "2026年12月31日 23:59 (UTC+8)／翌0:59 JST",
+      "ja_note": "12月下旬限定コード"
     },
     {
       "code": "EB6BZW2FK4YV",
@@ -630,7 +712,10 @@
       "expires_iso": "2027-02-24",
       "expires_at": "2027-02-24T23:59:59+08:00",
       "status": "active",
-      "note": "Global launch code"
+      "note": "Global launch code",
+      "ja_reward": "海笛 ×1、ルカの芽 ×60",
+      "ja_expiry": "2027年2月24日 23:59 (UTC+8)／翌0:59 JST",
+      "ja_note": "グローバルリリース記念"
     },
     {
       "code": "PTPL1204COZY",
@@ -643,7 +728,10 @@
       "expires_iso": null,
       "expires_at": null,
       "status": "active",
-      "note": "Launch promotion"
+      "note": "Launch promotion",
+      "ja_reward": "ルカの芽 ×60",
+      "ja_expiry": "未公表",
+      "ja_note": "リリース記念プロモ"
     },
     {
       "code": "PTPL1204LIFE3",
@@ -656,7 +744,10 @@
       "expires_iso": null,
       "expires_at": null,
       "status": "active",
-      "note": "Partnered creator code"
+      "note": "Partnered creator code",
+      "ja_reward": "クォーツ ×3",
+      "ja_expiry": "未公表",
+      "ja_note": "クリエイター連携コード"
     },
     {
       "code": "PTPL1204CHIITAN",
@@ -669,7 +760,10 @@
       "expires_iso": null,
       "expires_at": null,
       "status": "active",
-      "note": "Collaboration drop"
+      "note": "Collaboration drop",
+      "ja_reward": "コイン（Dough）×100、クォーツ ×2",
+      "ja_expiry": "未公表",
+      "ja_note": "コラボ記念"
     },
     {
       "code": "CUPTPL1204",
@@ -682,7 +776,10 @@
       "expires_iso": "2027-02-24",
       "expires_at": "2027-02-24T23:59:59+08:00",
       "status": "active",
-      "note": "Launch countdown reward"
+      "note": "Launch countdown reward",
+      "ja_reward": "コイン ×100、砕石 ×10、クォーツ ×1",
+      "ja_expiry": "2027年2月24日 23:59 (UTC+8)／翌0:59 JST",
+      "ja_note": "カウントダウン報酬"
     },
     {
       "code": "PTPL1204GA",
@@ -695,7 +792,10 @@
       "expires_iso": null,
       "expires_at": null,
       "status": "active",
-      "note": "Launch resource pack"
+      "note": "Launch resource pack",
+      "ja_reward": "コイン ×100、割れた木材 ×10、砕石 ×8",
+      "ja_expiry": "未公表",
+      "ja_note": "リリース資源パック"
     },
     {
       "code": "PTPL1204LIFESIM",
@@ -708,7 +808,10 @@
       "expires_iso": null,
       "expires_at": null,
       "status": "active",
-      "note": "Launch resource pack"
+      "note": "Launch resource pack",
+      "ja_reward": "コイン ×100、割れた木材 ×10、砕石 ×8",
+      "ja_expiry": "未公表",
+      "ja_note": "リリース資源パック"
     },
     {
       "code": "PTPL1204SMURFS",
@@ -721,7 +824,10 @@
       "expires_iso": null,
       "expires_at": null,
       "status": "active",
-      "note": "Collaboration drop"
+      "note": "Collaboration drop",
+      "ja_reward": "コイン ×100、フレイムウッド ×10",
+      "ja_expiry": "未公表",
+      "ja_note": "コラボ記念"
     },
     {
       "code": "PTPL1204WINX",
@@ -734,7 +840,10 @@
       "expires_iso": null,
       "expires_at": null,
       "status": "active",
-      "note": "Collaboration drop"
+      "note": "Collaboration drop",
+      "ja_reward": "コイン ×100、原木 ×10",
+      "ja_expiry": "未公表",
+      "ja_note": "コラボ記念"
     },
     {
       "code": "PTPL1204LOOPY",
@@ -747,7 +856,10 @@
       "expires_iso": null,
       "expires_at": null,
       "status": "active",
-      "note": "Collaboration drop"
+      "note": "Collaboration drop",
+      "ja_reward": "コイン ×100、鉄鉱石 ×2",
+      "ja_expiry": "未公表",
+      "ja_note": "コラボ記念"
     },
     {
       "code": "PTPL1204PLANET",
@@ -760,7 +872,10 @@
       "expires_iso": null,
       "expires_at": null,
       "status": "active",
-      "note": "Launch resource pack"
+      "note": "Launch resource pack",
+      "ja_reward": "コイン ×100、貝殻のかけら ×10",
+      "ja_expiry": "未公表",
+      "ja_note": "リリース資源パック"
     },
     {
       "code": "PTPL1204MIRALA",
@@ -773,7 +888,10 @@
       "expires_iso": null,
       "expires_at": null,
       "status": "active",
-      "note": "Creator code"
+      "note": "Creator code",
+      "ja_reward": "コイン ×100、割れた木材 ×10",
+      "ja_expiry": "未公表",
+      "ja_note": "クリエイターコード"
     },
     {
       "code": "PTPL1204MUFFIN",
@@ -786,7 +904,10 @@
       "expires_iso": null,
       "expires_at": null,
       "status": "active",
-      "note": "Creator code"
+      "note": "Creator code",
+      "ja_reward": "コイン ×100、割れた木材 ×10",
+      "ja_expiry": "未公表",
+      "ja_note": "クリエイターコード"
     },
     {
       "code": "8BPTGJZNWM8Z",
@@ -799,7 +920,10 @@
       "expires_iso": "2026-12-17",
       "expires_at": "2026-12-17T23:59:59+08:00",
       "status": "active",
-      "note": "Short-window promo (redeem first)"
+      "note": "Short-window promo (redeem first)",
+      "ja_reward": "コイン（Dough）×50",
+      "ja_expiry": "2026年12月17日 23:59 (UTC+8) 終了",
+      "ja_note": "期間限定コード"
     }
   ],
   "neighbors": [
@@ -2016,7 +2140,19 @@
     "farm_plots": {
       "base": 35,
       "step": 5,
-      "step_levels": [3, 6, 8, 11, 16, 18, 21, 22, 26, 27, 29],
+      "step_levels": [
+        3,
+        6,
+        8,
+        11,
+        16,
+        18,
+        21,
+        22,
+        26,
+        27,
+        29
+      ],
       "max_level": 40
     },
     "load_weights": {
@@ -2129,5 +2265,203 @@
         "summary": "Step terraces up from Layer 1 through Layer 6–10 using 3x3 base support on Layer 5+ cliffs, linked by 2x3 stone steps and elevated orchards spread across 3 chunks."
       }
     ]
-  }
+  },
+  "flower_families": [
+    {
+      "slug": "daisy",
+      "group": "starter",
+      "en_name": "Daisy",
+      "zhtw_name": "雛菊",
+      "en_source": "Hexia / Glenn's Goods (Teal at Luca Arbor Lv. 13)",
+      "zhtw_source": "禾夏星球／格連商店（青色高山種需露卡樹 Lv.13）",
+      "en_target": "Violet",
+      "zhtw_target": "堇紫雛菊",
+      "en_chain": "White × Yellow → Pastel Pink; Teal × Teal → Lime; Pastel Pink × Lime → Violet",
+      "zhtw_chain": "白 × 黃 → 淡粉；青 × 青（自交）→ 青夏；淡粉 × 青夏 → 堇紫",
+      "en_use": "High-tier decor, floral tea & Spellbubbles",
+      "zhtw_use": "高階裝飾、花茶素材與集圖鑑"
+    },
+    {
+      "slug": "mooncycle-rose",
+      "group": "starter",
+      "en_name": "Mooncycle Rose",
+      "zhtw_name": "月季",
+      "en_source": "Hexia / Glenn's Goods (Teal at Luca Arbor Lv. 13)",
+      "zhtw_source": "禾夏星球／格連商店（青色高山種需露卡樹 Lv.13）",
+      "en_target": "Black Velvet",
+      "zhtw_target": "黑絨月季",
+      "en_chain": "Blue × Pink → Mauve; Teal × Teal → Cream; Mauve × Mauve → Black Velvet",
+      "zhtw_chain": "藍 × 粉 → 紫霞；青 × 青（自交）→ 奶黃；紫霞 × 紫霞 → 黑絨",
+      "en_use": "Coveted dark gothic palette & high-tier gifting",
+      "zhtw_use": "人氣暗黑系配色、裝飾與高階花茶"
+    },
+    {
+      "slug": "lily",
+      "group": "starter",
+      "en_name": "Lily",
+      "zhtw_name": "百合",
+      "en_source": "Hexia / Glenn's Goods (Teal at Luca Arbor Lv. 13)",
+      "zhtw_source": "禾夏星球／格連商店（青色高山種需露卡樹 Lv.13）",
+      "en_target": "Black Velvet",
+      "zhtw_target": "黑絨百合",
+      "en_chain": "White × Yellow → Golden Yellow; Teal × Teal → Mauve; Mauve × Mauve → Black Velvet",
+      "zhtw_chain": "白 × 黃 → 燦黃；青 × 青（自交）→ 紫霞；紫霞 × 紫霞 → 黑絨",
+      "en_use": "Pairs with Black Velvet Mooncycle Rose beds",
+      "zhtw_use": "與黑絨月季同色系搭配造景"
+    },
+    {
+      "slug": "sunflower",
+      "group": "starter",
+      "en_name": "Sunflower",
+      "zhtw_name": "向日葵",
+      "en_source": "Taffeh / Glenn's Goods (Green at Luca Arbor Lv. 13)",
+      "zhtw_source": "塔法星球／格連商店（綠色高山種需露卡樹 Lv.13）",
+      "en_target": "Pastel Pink",
+      "zhtw_target": "淡粉向日葵",
+      "en_chain": "Red × Yellow → Tangerine; Green × Green → Cream; Tangerine × Cream → Pastel Pink",
+      "zhtw_chain": "紅 × 黃 → 熾橙；綠 × 綠（自交）→ 奶黃；熾橙 × 奶黃 → 淡粉",
+      "en_use": "Warm pastel garden rows & catalog completion",
+      "zhtw_use": "塔法代表花田配色與圖鑑收集"
+    },
+    {
+      "slug": "king-protea",
+      "group": "starter",
+      "en_name": "King Protea",
+      "zhtw_name": "帝王花",
+      "en_source": "Taffeh / Glenn's Goods",
+      "zhtw_source": "塔法星球／格連商店",
+      "en_target": "Sunset",
+      "zhtw_target": "熾霞帝王花",
+      "en_chain": "White × Purple → Blush; Red × Red → Russet; Russet × Russet → Sunset",
+      "zhtw_chain": "白 × 紫 → 奶桃；紅 × 紅（自交）→ 瑰茶；瑰茶 × 瑰茶 → 熾霞",
+      "en_use": "Gold-tier Stellar flower for Spellbubbles trade",
+      "zhtw_use": "可育出高階稀色，適合圖鑑與交換魔髮泡泡"
+    },
+    {
+      "slug": "amaryllis",
+      "group": "starter",
+      "en_name": "Amaryllis",
+      "zhtw_name": "孤挺花（朱頂紅）",
+      "en_source": "Taffeh / Glenn's Goods",
+      "zhtw_source": "塔法星球／格連商店",
+      "en_target": "Lime",
+      "zhtw_target": "青夏孤挺花",
+      "en_chain": "White × Red → Blush; Orange × Orange → Canary; Canary × Canary → Lime",
+      "zhtw_chain": "白 × 紅 → 奶桃；橘 × 橘（自交）→ 雀黃；雀黃 × 雀黃 → 青夏",
+      "en_use": "Straightforward 2-step self-cross chain",
+      "zhtw_use": "兩段同色自交即可收尾，適合新手練習"
+    },
+    {
+      "slug": "winter-adonis",
+      "group": "seasonal",
+      "en_name": "Winter Adonis",
+      "zhtw_name": "冰凌花",
+      "en_source": "Season of Snowfall / Hexia Zone H84 Islets",
+      "zhtw_source": "沐雪季限定／禾夏 H84 星海島嶼（雪濤嶼、松泉嶼等）",
+      "en_target": "Frostwhite",
+      "zhtw_target": "寒霜冰凌花（金花）",
+      "en_chain": "White × Red → Blush (catalog); White × Orange → Cream; White × Cream → Sky Blue; White × Sky Blue → Frostwhite",
+      "zhtw_chain": "白 × 紅 → 奶桃（開圖鑑）；白 × 橙 → 奶黃；白 × 奶黃 → 淺藍；白 × 淺藍 → 寒霜（金）",
+      "en_use": "Seasonal Gold flower & winter palette priority",
+      "zhtw_use": "沐雪季優先攻略金花，可換魔髮泡泡與季節造景"
+    },
+    {
+      "slug": "bellflower",
+      "group": "starsea",
+      "en_name": "Bellflower",
+      "zhtw_name": "風鈴草",
+      "en_source": "Starsea Voyage Islets",
+      "zhtw_source": "星海旅行特產島嶼（屏水小聚等島挖花苗）",
+      "en_target": "Starlace",
+      "zhtw_target": "星漫風鈴草（金花）",
+      "en_chain": "White × White → Coral; Yellow × Teal → Sky Blue; Coral × Yellow → Rose Pink; Rose Pink × Sky Blue (or Rose Pink × Rose Pink) → Starlace",
+      "zhtw_chain": "白 × 白 → 淺粉；青 × 黃 → 淡藍；淺粉 × 黃 → 緋粉；淡藍 × 緋粉（或 緋粉 × 緋粉）→ 星漫（金）",
+      "en_use": "Sells for 240 Dough & exchanges for Spellbubbles",
+      "zhtw_use": "單朵售價 240 幣且為高價值金花，兼顧賺錢與染髮"
+    },
+    {
+      "slug": "purple-stock",
+      "group": "starsea",
+      "en_name": "Purple Stock",
+      "zhtw_name": "紫羅蘭",
+      "en_source": "Starsea Voyage Islets",
+      "zhtw_source": "星海旅行特產島嶼（海岸小憩之嶼等）",
+      "en_target": "Nightstar",
+      "zhtw_target": "星什紫羅蘭（金花）",
+      "en_chain": "Purple × Pink → Fuchsia; Pink × Teal → Primrose; Fuchsia × Purple → Twilight; Twilight × Twilight → Dusty; Primrose × Twilight → Nightstar",
+      "zhtw_chain": "紫 × 粉 → 嫣紅；粉 × 青 → 鵝黃；紫 × 嫣紅 → 嫣夜；嫣夜 × 嫣夜 → 霧絨；嫣夜 × 鵝黃 → 星什（金）",
+      "en_use": "5-step Starsea Gold flower for Nimue dye trades",
+      "zhtw_use": "五段星海金花路線，適合專攻魔髮泡泡兌換"
+    },
+    {
+      "slug": "canna",
+      "group": "starsea",
+      "en_name": "Canna",
+      "zhtw_name": "美人蕉",
+      "en_source": "Starsea Voyage (Taffeh T31 Islets)",
+      "zhtw_source": "星海旅行（塔法 T31 豐饒／流瀑等島嶼）",
+      "en_target": "Champagne",
+      "zhtw_target": "香檳美人蕉（金花）",
+      "en_chain": "Red × Orange → Blush; Yellow × Yellow → Saffron; Saffron × Saffron → Jade Gold; Blush × Jade Gold → Champagne",
+      "zhtw_chain": "紅 × 橙 → 奶桃；黃 × 黃 → 熾金；熾金 × 熾金 → 玉金；奶桃 × 玉金 → 香檳（金）",
+      "en_use": "Gold-tier Starsea hybrid for dye exchange & decor",
+      "zhtw_use": "星海五大金花之一，可兌換魔髮泡泡"
+    },
+    {
+      "slug": "moss-rose",
+      "group": "starsea",
+      "en_name": "Moss Rose",
+      "zhtw_name": "松葉牡丹（大花馬齒莧）",
+      "en_source": "Starsea Voyage Islets",
+      "zhtw_source": "星海旅行特產島嶼",
+      "en_target": "Alpenglow / Amberglow",
+      "zhtw_target": "綺霞／琥珀光松葉牡丹（金花）",
+      "en_chain": "White × Purple → Fuchsia; Yellow × Purple → Tangerine; White × Fuchsia → Blush; Blush × Blush → Alpenglow; Yellow × Blush → Amberglow",
+      "zhtw_chain": "白 × 紫 → 嫣紅；黃 × 紫 → 熾橙；白 × 嫣紅 → 奶桃；奶桃 × 奶桃 → 綺霞（Alpenglow）；黃 × 奶桃 → 琥珀光（Amberglow）",
+      "en_use": "Dual final hybrids from a single Blush parent bed",
+      "zhtw_use": "共用奶桃母本即可分岔產出兩款最終稀色"
+    },
+    {
+      "slug": "dwarf-dahlia",
+      "group": "starsea",
+      "en_name": "Dwarf Dahlia",
+      "zhtw_name": "矮大麗（小麗花）",
+      "en_source": "Starsea Voyage Islets",
+      "zhtw_source": "星海旅行特產島嶼",
+      "en_target": "Amethyst / Blush",
+      "zhtw_target": "嫣紫／奶桃小麗花",
+      "en_chain": "Yellow × Orange → Pastel Pink; Yellow × Teal → Cream; Pastel Pink × Pastel Pink → Amethyst; Cream × Pastel Pink → Blush",
+      "zhtw_chain": "黃 × 橙 → 淡粉；黃 × 青 → 奶黃；淡粉 × 淡粉 → 嫣紫；奶黃 × 淡粉 → 奶桃",
+      "en_use": "Compact 4-step Starsea color chart",
+      "zhtw_use": "步驟俐落、以淡粉母本為核心分出雙高階色"
+    },
+    {
+      "slug": "agapanthus",
+      "group": "starsea",
+      "en_name": "Agapanthus",
+      "zhtw_name": "百子蓮",
+      "en_source": "Starsea Voyage (Taffeh Islets)",
+      "zhtw_source": "星海旅行（塔法向陽／灰崖等島嶼）",
+      "en_target": "Black Velvet / Baby Blue",
+      "zhtw_target": "黑絨／搖藍百子蓮",
+      "en_chain": "White × Blue → Blue Ice; White × Purple → Blush; Blue Ice × White → Baby Blue; Purple × Blush → Black Velvet",
+      "zhtw_chain": "白 × 藍 → 冰藍；白 × 紫 → 奶桃；冰藍 × 白 → 搖藍（淡藍）；紫 × 奶桃 → 黑絨",
+      "en_use": "Cool blue & Black Velvet accent borders",
+      "zhtw_use": "冷藍系與黑絨系庭園邊框首選"
+    },
+    {
+      "slug": "petunia",
+      "group": "starsea",
+      "en_name": "Petunia",
+      "zhtw_name": "矮牽牛",
+      "en_source": "Shop / Islet base catalog",
+      "zhtw_source": "基礎花種／島嶼採集圖鑑",
+      "en_target": "Base shades (no verified multi-step gold chain yet)",
+      "zhtw_target": "基礎色系（目前社群尚無完整多代稀色鏈）",
+      "en_chain": "Tracked as one of the 14 main flower families; no multi-generation rare chain is confirmed in early Version 1.0 logs.",
+      "zhtw_chain": "列屬 14 大主花系之一；目前 1.0 社群尚無跨來源確認的多代稀色固定配方，建議優先保留每日產出額度給上述 13 種花系。",
+      "en_use": "Catalog & garden fill (border with path tiles while farming Gold hybrids)",
+      "zhtw_use": "補圖鑑與景觀點綴（刷金花期間建議用路磚圍起絕育）"
+    }
+  ]
 }

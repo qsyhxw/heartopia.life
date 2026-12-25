@@ -130,6 +130,10 @@ FARM_PLOTS_MAX = FARM_PLOTS_BASE + FARM_PLOTS_STEP * len(FARM_PLOTS_STEPS)
 MAP_LOAD_WEIGHTS = MAP_SPECS.get("load_weights", {"crop": 200, "tree": 385, "fence": 80, "decor": 30})
 MAP_FOOTPRINTS = MAP_SPECS.get("footprints", [])
 MAP_PRESETS = MAP_SPECS.get("presets", [])
+FLOWER_FAMILIES = DATA.get("flower_families", [])
+FLOWER_FAMILIES_COUNT = len(FLOWER_FAMILIES)
+STARTER_FLOWERS = [f for f in FLOWER_FAMILIES if f.get("group") == "starter"]
+EXPLORE_FLOWERS = [f for f in FLOWER_FAMILIES if f.get("group") != "starter"]
 
 
 def refresh_code_metrics(as_of: datetime) -> None:
@@ -168,6 +172,7 @@ def fmt(text: str) -> str:
         map_width=MAP_WIDTH,
         map_height=MAP_HEIGHT,
         chunk_load_limit=CHUNK_LOAD_LIMIT,
+        flower_families_count=FLOWER_FAMILIES_COUNT,
     )
 
 
@@ -240,8 +245,8 @@ def render_header(current_slug: str) -> str:
 
 
 def render_footer() -> str:
-    col1_slugs = ["", "codes", "updates", "neighbors", "tika", "starsea-voyage", "recipes", "materials", "map", "incline", "snowberry-islet", "galactic-bazaar"]
-    col2_slugs = ["beginner-guide", "loomix-mart", "dough-farming", "flower-breeding", "monetization", "multiplayer", "platforms", "mac", "hexia-vs-taffeh", "voice-actors", "vs-heartopia", "ja"]
+    col1_slugs = ["", "codes", "updates", "neighbors", "tika", "starsea-voyage", "recipes", "materials", "map", "incline", "snowberry-islet", "galactic-bazaar", "beginner-guide"]
+    col2_slugs = ["loomix-mart", "dough-farming", "flower-breeding", "monetization", "multiplayer", "platforms", "mac", "hexia-vs-taffeh", "voice-actors", "vs-heartopia", "ja", "ja/codes", "zh-tw/flower-breeding"]
 
     def ul_links(slugs: list[str]) -> str:
         items = []
@@ -251,8 +256,12 @@ def render_footer() -> str:
                 label = "Petit Planet Hub"
             elif s == "ja":
                 label = "日本語攻略（プチプラネット）"
+            elif s == "ja/codes":
+                label = "日本語：交換コード一覧"
+            elif s == "zh-tw/flower-breeding":
+                label = "繁體中文：花朵配種攻略"
             else:
-                label = p["h1"].replace("Petit Planet ", "")
+                label = fmt(p["h1"]).replace("Petit Planet ", "")
             items.append(f'<li><a href="{route_for(s)}">{esc(label)}</a></li>')
         return "".join(items)
 
@@ -291,11 +300,12 @@ def render_breadcrumb(page: dict) -> tuple[str, dict | None]:
     if page.get("plain") or page["slug"] == "":
         return "", None
     route = route_for(page["slug"])
+    h1_text = fmt(page["h1"])
     crumb_html = (
         '<nav class="breadcrumb" aria-label="Breadcrumb">'
         '<a href="/petit-planet/">Petit Planet</a>'
         '<span aria-hidden="true">›</span>'
-        f'<span>{esc(page["h1"])}</span>'
+        f'<span>{esc(h1_text)}</span>'
         "</nav>"
     )
     crumb_ld = {
@@ -303,7 +313,7 @@ def render_breadcrumb(page: dict) -> tuple[str, dict | None]:
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Petit Planet", "item": f"{SITE}/petit-planet/"},
-            {"@type": "ListItem", "position": 2, "name": page["h1"], "item": f"{SITE}{route}"},
+            {"@type": "ListItem", "position": 2, "name": h1_text, "item": f"{SITE}{route}"},
         ],
     }
     return crumb_html, crumb_ld
@@ -313,7 +323,7 @@ def render_related(slugs: list[str], lang: str = "en") -> str:
     cards = []
     for s in slugs:
         p = PAGE_MAP[s]
-        title = "Petit Planet Hub & All Guides" if s == "" else p["h1"]
+        title = "Petit Planet Hub & All Guides" if s == "" else fmt(p["h1"])
         desc = fmt(p["description"])
         cards.append(
             f'<a class="related-card" href="{route_for(s)}">'
@@ -321,7 +331,12 @@ def render_related(slugs: list[str], lang: str = "en") -> str:
             f"<span>{esc(desc)}</span>"
             "</a>"
         )
-    heading = "関連ガイド（英語・詳細データベース）" if lang == "ja" else "More Petit Planet Guides"
+    if lang == "ja":
+        heading = "関連ガイド（日本語・英語詳細データベース）"
+    elif lang == "zh-Hant":
+        heading = "相關攻略與英語詳細資料庫"
+    else:
+        heading = "More Petit Planet Guides"
     return (
         '<section class="related-box">'
         f"<h2>{esc(heading)}</h2>"
@@ -335,7 +350,12 @@ def render_faq(faqs: list[tuple[str, str]], url: str, lang: str = "en") -> tuple
         f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>"
         for q, a in faqs
     )
-    heading = "よくある質問（FAQ）" if lang == "ja" else "Frequently Asked Questions"
+    if lang == "ja":
+        heading = "よくある質問（FAQ）"
+    elif lang == "zh-Hant":
+        heading = "常見問題（FAQ）"
+    else:
+        heading = "Frequently Asked Questions"
     html = f'<section id="faq"><h2>{esc(heading)}</h2><div class="faq-list">{items}</div></section>'
     ld = {
         "@context": "https://schema.org",
@@ -516,6 +536,8 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
             <li><a href="/petit-planet/mac/">Play on Mac? macOS Status &amp; Workarounds</a></li>
             <li><a href="/petit-planet/vs-heartopia/">Petit Planet vs Heartopia Comparison</a></li>
             <li><a href="/petit-planet/ja/" lang="ja">日本語攻略まとめ（プチプラネット）</a></li>
+            <li><a href="/petit-planet/ja/codes/" lang="ja">日本語：交換コード一覧・入力方法（{CODES_COUNT}件）</a></li>
+            <li><a href="/petit-planet/zh-tw/flower-breeding/" lang="zh-Hant">繁體中文：星布谷地花朵配種與雜交配方表（{FLOWER_FAMILIES_COUNT}花系）</a></li>
           </ul>
         </div>
       </div>
@@ -526,6 +548,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section class="hub-section">
       <h2>Latest Version 1.0 Updates</h2>
       <ul class="updates-list">
+        <li><span class="updates-date">2026-12-26</span><span>Added two new late-December codes (<code>PEPXMAS1225</code> and <code>QB6TGE3Q4R4V</code>, both expiring Dec 31 UTC+8) bringing our <a href="/petit-planet/codes/">Active Codes list to {CODES_COUNT} live codes</a>, and launched a dedicated Japanese <a href="/petit-planet/ja/codes/" lang="ja">プチプラネット交換コード一覧・入力方法</a> page; expanded <a href="/petit-planet/flower-breeding/">Flower Breeding</a> to all {FLOWER_FAMILIES_COUNT} flower families (adding 8 complete Starsea &amp; starter chains, 2×2 layouts, and daily spawn caps) alongside a Traditional Chinese <a href="/petit-planet/zh-tw/flower-breeding/" lang="zh-Hant">星布谷地花朵配種與雜交配方表</a> guide.</span></li>
         <li><span class="updates-date">2026-12-25</span><span>Published our <a href="/petit-planet/map/">Petit Planet Map Size, Planner &amp; Layout Ideas guide</a> featuring an interactive <strong>{CHUNK_LOAD_LIMIT:,} Area Load &amp; Farm Grid Planner</strong> (Luca Arbor Lv. 1–40 farm cap {FARM_PLOTS_BASE}–{FARM_PLOTS_MAX} plots), community-measured {MAP_WIDTH}×{MAP_HEIGHT} planet dimensions, all {len(MAP_FOOTPRINTS)} landmark/building footprints, Lv. 23 cliff/waterfall rules, and 4 layout blueprints; updated <a href="/petit-planet/beginner-guide/#planet-maker">Beginner Guide</a> cliff cap notes to Layer {MAX_TOTAL_LAYER} ({MAX_CLIFF_LAYERS} layers above ground) and linked ramp footprints from <a href="/petit-planet/incline/#placement">Incline</a>.</span></li>
         <li><span class="updates-date">2026-12-23</span><span>Published our <a href="/petit-planet/loomix-mart/">Loomix Mart &amp; Starlight Parade Hat guide</a> with the full {STARRY_PICKS_COUNT}-item <strong>Starry Surprise Picks</strong> Footprints price table (<strong>Starlight Parade Hat {STARLIGHT_HAT_PRICE:,}</strong>, {STARLIGHT_OUTFIT_COUNT}-piece outfit {STARLIGHT_OUTFIT_TOTAL:,}, full buyout {STARRY_PICKS_TOTAL:,} until Dec 28), <strong>Star Anchor</strong> daily limits ({STAR_ANCHOR_PRICES[0]}/{STAR_ANCHOR_PRICES[1]}/{STAR_ANCHOR_PRICES[2]} = {STAR_ANCHOR_DAILY_TOTAL}), and Footprints farming tips; corrected fixed holiday stock notes on <a href="/petit-planet/updates/#starry-surprise">Updates</a> and added Sold Out neighbor outfit warnings on <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbors</a>.</span></li>
         <li><span class="updates-date">2026-12-22</span><span>Added a live 4-server <a href="/petit-planet/updates/#countdown">Update &amp; Reset Countdown tracker</a> (America, Europe, Asia, TW/HK/MO) covering all 8 official deadlines, clarified <strong>Version 1.1 &amp; update cycle status</strong>, and logged the <strong>Dec 21 Neighbor hangout hotfix</strong>; expanded our searchable <a href="/petit-planet/recipes/">Cooking Recipes database to 52 verified dishes</a>—adding <a href="/petit-planet/recipes/#pitaya-berry-bowl">Pitaya Berry Bowl</a> (Chef Lv. 7 Pot), <a href="/petit-planet/recipes/#berry-bloom-milk">Berry Bloom Milk</a> (Chef Lv. 6 Blender), <a href="/petit-planet/recipes/#spicy-smashatouille-rice">Spicy Smashatouille Rice</a> (Chef Lv. 6 Pot), <a href="/petit-planet/recipes/#seafood-clay-pot-rice">Seafood Clay Pot Rice</a> (Chef Lv. 4 Oven), and 6 additional high-demand dishes.</span></li>
@@ -604,7 +627,7 @@ def build_codes() -> tuple[str, list[tuple[str, str]], list[str]]:
     ]
     body = f"""
     <div class="answer-box">
-      <strong>{CODES_COUNT} active codes</strong> · checked {esc(DATA['updated'])} for Version 1.0 (totaling {TOTAL_CURIO_WHISTLES} Curio Sea Whistles, {TOTAL_LUCASPROUTS} Lucasprouts, and {TOTAL_DOUGH:,} Dough).{whistle_summary}{first_exp_inline}.
+      <strong>{CODES_COUNT} active codes</strong> · checked {esc(DATA['updated'])} for Version 1.0 (totaling {TOTAL_CURIO_WHISTLES} Curio Sea Whistles, {TOTAL_LUCASPROUTS} Lucasprouts, and {TOTAL_DOUGH:,} Dough).{whistle_summary}{first_exp_inline}. Looking for Japanese steps? Open <a href="/petit-planet/ja/codes/" lang="ja">プチプラネット交換コード一覧・入力方法</a>.
     </div>
 
     <div class="table-wrap">
@@ -1336,67 +1359,91 @@ def build_platforms() -> tuple[str, list[tuple[str, str]], list[str]]:
 
 def build_flower_breeding() -> tuple[str, list[tuple[str, str]], list[str]]:
     toc = render_toc([
-        ("rules", "5 Core Breeding Rules"),
-        ("layouts", "Best Garden Layouts"),
-        ("recipes", "Community-Reported Hybrid Chains"),
-        ("families", "14 Flower Families & Hair Dye"),
+        ("rules", "Core Rules & Daily Caps"),
+        ("layouts", "2×2 & Dual-Row Layouts"),
+        ("recipes", f"All {FLOWER_FAMILIES_COUNT} Flower Hybrid Chains"),
+        ("families", "Hair Dye & Seasonal Tips"),
     ])
+    starter_rows = "".join(
+        f'<tr id="flower-{esc(f["slug"])}">'
+        f'<td><strong>{esc(f["en_name"])}</strong><br><small>{esc(f["en_source"])}</small></td>'
+        f'<td><strong>{esc(f["en_target"])}</strong></td>'
+        f'<td>{esc(f["en_chain"])}</td>'
+        f'<td>{esc(f["en_use"])}</td>'
+        f"</tr>"
+        for f in STARTER_FLOWERS
+    )
+    explore_rows = "".join(
+        f'<tr id="flower-{esc(f["slug"])}">'
+        f'<td><strong>{esc(f["en_name"])}</strong><br><small>{esc(f["en_source"])}</small></td>'
+        f'<td><strong>{esc(f["en_target"])}</strong></td>'
+        f'<td>{esc(f["en_chain"])}</td>'
+        f'<td>{esc(f["en_use"])}</td>'
+        f"</tr>"
+        for f in EXPLORE_FLOWERS
+    )
     faqs = [
-        ("Why did my rare hybrid flower turn back into a common color?", "Community breeding reports note that rare hybrid plants revert to a common color after repeated harvests (commonly reported around 5 harvests for Gold, 6 for Purple, and 7 for Blue). Keep dedicated breeding parent pairs unharvested."),
+        ("Why did my rare hybrid flower turn back into a common color?", "Community breeding logs note that rare hybrid plants revert to a common color after repeated harvests (commonly observed around 5 harvests for Gold, 6 for Purple, and 7 for Blue). Keep dedicated breeding parent pairs unharvested."),
         ("Can two different flower species crossbreed in Petit Planet?", "No. You must plant two mature flowers of the exact same species next to each other with an empty adjacent soil tile."),
+        ("Is there a daily cap on how many rare hybrid flowers can sprout?", "Community gardening logs note daily quality spawn limits of roughly 10 Blue, 8 Purple, and 6 Gold new hybrid sprouts per reset. Surround common beds you are not breeding with path tiles so they do not consume your daily high-tier cap."),
         ("How do you increase rare flower mutation chances?", "Water both parent flowers every day before the 06:00 server reset, and have visiting friends, Neighbors, or a Friend Star water the same beds."),
     ]
     body = f"""
     <div class="answer-box">
-      Plant two mature flowers of the <strong>same species</strong> beside an empty tile, water daily before 06:00, and leave parent pairs unharvested so rare <strong>Violet, Black Velvet, Starlace, and Frostwhite</strong> hybrids never revert.
+      Plant two mature flowers of the <strong>same species</strong> beside an empty tile, water daily before 06:00, and leave parent pairs unharvested so rare <strong>Violet, Black Velvet, Starlace, Nightstar, Champagne, and Frostwhite</strong> hybrids never revert. Covers all <strong>{FLOWER_FAMILIES_COUNT} flower families</strong> (<a href="/petit-planet/zh-tw/flower-breeding/" lang="zh-Hant">繁體中文配種配方表</a>).
     </div>
 
     <figure class="lead-figure"><img src="/assets/petit-planet/frames/flower-layout.webp" width="960" height="540" alt="Petit Planet central plaza with outdoor tables, balloons, market stalls, and the glowing Luca Arbor" fetchpriority="high"></figure>
 
     <section id="rules">
-      <h2>Five Core Rules of Flower Crossbreeding</h2>
+      <h2>Core Rules, Daily Caps &amp; Highland Unlocks</h2>
       {toc}
       <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
       <ol class="quick-steps">
         <li><strong>Same species only:</strong> Only two mature flowers of the exact same species can crossbreed.</li>
         <li><strong>Leave an adjacent empty tile:</strong> Keep at least one empty soil tile touching both parent plants horizontally or vertically for the new sprout.</li>
-        <li><strong>Water daily before 06:00 reset:</strong> Both parents must be watered each day for the daily reset roll to trigger (<a href="/petit-planet/beginner-guide/#daily-reset">reset times</a>).</li>
+        <li><strong>Water daily before 06:00 reset:</strong> Both parents must be watered each day (rain and snow count automatically) before the <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server reset</a>.</li>
         <li><strong>Stack visitor watering boosts:</strong> Having visiting friends (<a href="/petit-planet/multiplayer/">multiplayer guide</a>), Neighbors, or a Friend Star water your beds boosts rare mutation odds.</li>
-        <li><strong>Prevent color reversion:</strong> Rare hybrids revert to common colors after repeated harvests (roughly 5 harvests for Gold, 6 for Purple, 7 for Blue). Keep dedicated parent plants untouched.</li>
+        <li><strong>Protect your daily spawn cap (Community-Reported):</strong> Garden logs observe daily caps around <strong>10 Blue, 8 Purple, and 6 Gold</strong> new hybrid sprouts. Frame decorative beds you do not want breeding with stone paths so common species never eat your Gold quota.</li>
+        <li><strong>Prevent color reversion &amp; unlock Highland base colors:</strong> Rare hybrids revert after repeated picking (roughly 5 harvests for Gold, 6 for Purple, 7 for Blue). Keep dedicated parent plants untouched, and upgrade your <strong>Luca Arbor to Lv. 13</strong> to unlock Highland base colors (Teal Daisy/Lily/Mooncycle Rose and Green Sunflower).</li>
       </ol>
     </section>
 
     <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
 
     <section id="layouts">
-      <h2>Best Garden Layouts (Paired Grid &amp; Isolated 3×3)</h2>
-      <p class="pp-prose">Use a <strong>Paired Grid</strong> for fast daily watering and isolate different species with a 2-tile gap or stone path so stray pollen never pollutes your 3-generation chains. Move entire blocks cleanly using <a href="/petit-planet/beginner-guide/#planet-maker">Planet Maker multi-select</a>.</p>
-      <pre class="layout-diagram">[Flower A] [Flower A] [ Empty  ]
-[ Empty  ] [Flower B] [Flower B]
---- 2-tile path gap between species ---</pre>
-      {fig('/assets/petit-planet/frames/flower-hybrids.webp', 'Petit Planet garden scene with blooming orange and red flower clusters beside a grassy path', 'Keep dedicated parent flower pairs in isolated beds so stray blooms do not mix your target color lineage.')}
+      <h2>Best Garden Layouts (Dual-Row Paired &amp; 2×2 Self-Cross)</h2>
+      <p class="pp-prose">Use a <strong>Dual-Row Alternating Grid</strong> for two-color recipes (such as White × Yellow) and a <strong>2×2 Square Block</strong> with open dirt around the outside for same-color self-crosses (such as Teal × Teal or Mauve × Mauve). Separate species with a 2-tile gap or stone path and relocate full beds using <a href="/petit-planet/map/">Planetmaker multi-select &amp; Area Load planning</a>.</p>
+      <pre class="layout-diagram">Dual-Row Alternating (A × B)        2×2 Self-Cross Block (A × A)
+[ Empty ] [ Empty ] [ Empty ]       [ Empty ] [ Empty ] [ Empty ] [ Empty ]
+[   A   ] [   B   ] [   A   ]       [ Empty ] [   A   ] [   A   ] [ Empty ]
+[   B   ] [   A   ] [   B   ]       [ Empty ] [   A   ] [   A   ] [ Empty ]
+[ Empty ] [ Empty ] [ Empty ]       [ Empty ] [ Empty ] [ Empty ] [ Empty ]</pre>
+      {fig('/assets/petit-planet/frames/flower-hybrids.webp', 'Petit Planet garden scene with blooming orange and red flower clusters beside a grassy path', 'Keep dedicated parent flower pairs in isolated beds with open soil borders so stray blooms do not mix your target lineage.')}
     </section>
 
     <section id="recipes">
-      <h2>Community-Reported Multi-Generation Rare Hybrid Chains</h2>
-      <p class="pp-prose">HoYoverse has not published an official flower breeding formula chart; the multi-step chains and harvest reversion thresholds below are compiled from early Version 1.0 community breeding logs and may shift with balance updates:</p>
+      <h2>All {FLOWER_FAMILIES_COUNT} Flower Families: Multi-Generation Hybrid Chains</h2>
+      <p class="pp-prose">HoYoverse has not published an official flower breeding formula chart; every multi-step chain and harvest reversion threshold below is labeled <strong>Community-Reported</strong> from Version 1.0 breeding logs and cross-checked across English and Asian player charts.</p>
+      <h3>Starter &amp; Glenn's Goods Flower Families ({len(STARTER_FLOWERS)})</h3>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Flower Species</th><th>Target Rare Color</th><th>Community-Reported Multi-Step Chain</th><th>Highlight Value / Use</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Daisy</strong></td><td>Violet (Top Rare)</td><td>White × Yellow → Pastel Pink; Teal × Teal → Lime; <strong>Pastel Pink × Lime → Violet</strong></td><td>High-tier decor &amp; dye</td></tr>
-            <tr><td><strong>Mooncycle Rose</strong></td><td>Black Velvet</td><td>Breed base shades to Mauve, then <strong>Mauve × Mauve → Black Velvet</strong></td><td>Coveted gothic decor color</td></tr>
-            <tr><td><strong>Lily</strong></td><td>Black Velvet</td><td>Breed base shades to Mauve, then <strong>Mauve × Mauve → Black Velvet</strong></td><td>Matches Mooncycle Rose beds</td></tr>
-            <tr><td><strong>Bellflower</strong></td><td>Starlace (Stellar)</td><td>Progress through Bellflower tiers to Stellar <strong>Starlace</strong></td><td>Sells for <strong>240 Dough</strong></td></tr>
-            <tr><td><strong>Winter Adonis</strong><br>(Zone H84 / Snowfall)</td><td>Frostwhite</td><td>White × Orange → Cream; White × Cream → Sky Blue; <strong>White × Sky Blue → Frostwhite</strong></td><td>Seasonal winter palette</td></tr>
-          </tbody>
+          <thead><tr><th>Flower &amp; Source</th><th>Target Rare Color</th><th>Community-Reported Multi-Step Chain</th><th>Highlight Value / Use</th></tr></thead>
+          <tbody>{starter_rows}</tbody>
+        </table>
+      </div>
+      <h3>Starsea Voyage &amp; Season of Snowfall Flower Families ({len(EXPLORE_FLOWERS)})</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Flower &amp; Source</th><th>Target Rare Color</th><th>Community-Reported Multi-Step Chain</th><th>Highlight Value / Use</th></tr></thead>
+          <tbody>{explore_rows}</tbody>
         </table>
       </div>
     </section>
 
     <section id="families">
-      <h2>All 14 Flower Families &amp; Free Hair Dye Exchange</h2>
-      <p class="pp-prose">Collect starter seeds from Glenn's Goods and wild varieties on Hexia/Taffeh Starsea Voyage islets across all 14 main families: <strong>Daisy, Mooncycle Rose, Lily, Bellflower, Winter Adonis, Sunflower, King Protea, Amaryllis, Dwarf Dahlia, Agapanthus, Moss Rose, Canna, Purple Stock, and Petunia</strong>. Bring surplus <strong>Gold Stellar</strong> flowers to <strong>Nimue at the Galactic Bazaar</strong> to trade for free <strong>Spellbubbles</strong> (highlight hair dye pulls) without spending Starberries (<a href="/petit-planet/monetization/#hair-dye">hair dye odds</a>).</p>
+      <h2>Breezy Flower Bed Uses &amp; Free Hair Dye Exchange</h2>
+      <p class="pp-prose">Collect starter seeds from Glenn's Goods (<a href="/petit-planet/hexia-vs-taffeh/">Hexia vs Taffeh native sets</a>) and dig wild Starsea Voyage seedlings (<a href="/petit-planet/starsea-voyage/">Starsea Voyage islets</a>) to complete all {FLOWER_FAMILIES_COUNT} families. Prioritize the five Starsea &amp; winter Gold-tier targets—<strong>Winter Adonis (Frostwhite), Bellflower (Starlace), Purple Stock (Nightstar), Canna (Champagne), and Moss Rose (Alpenglow/Amberglow)</strong>—and bring surplus Gold Stellar blooms to <strong>Nimue at the Galactic Bazaar</strong> to exchange for free <strong>Spellbubbles</strong> (highlight hair dye pulls) without spending Starberries (<a href="/petit-planet/monetization/#hair-dye">hair dye odds</a>). Excess blooms also craft high-value floral tea recipes or sell for steady <a href="/petit-planet/dough-farming/">Dough</a>.</p>
     </section>
     """
     return body, faqs, []
@@ -2353,7 +2400,7 @@ def build_ja() -> tuple[str, list[tuple[str, str]], list[str]]:
     ]
     body = f"""
     <div class="answer-box">
-      <strong>『プチプラネット（Petit Planet）』Ver.1.0 日本語攻略</strong>（基本無料／PC・iOS・Android・Switch 2は2027年予定）。ご近所さん<strong>{NEIGHBORS_COUNT}名</strong>の好物と嫌いな物、<strong>服の着せ替え</strong>、<strong>メードリン出会い方</strong>、<strong>星の海の旅</strong>、<strong>花の交配</strong>、<strong>フレンド手順</strong>を網羅。最新コード（<strong>{CODES_COUNT}件</strong>）は<a href="/petit-planet/codes/">英語コード一覧</a>へ。
+      <strong>『プチプラネット（Petit Planet）』Ver.1.0 日本語攻略</strong>（基本無料／PC・iOS・Android・Switch 2は2027年予定）。ご近所さん<strong>{NEIGHBORS_COUNT}名</strong>の好物と嫌いな物、<strong>服の着せ替え</strong>、<strong>メードリン出会い方</strong>、<strong>星の海の旅</strong>、<strong>花の交配</strong>、<strong>フレンド手順</strong>を網羅。最新交換コード（<strong>{CODES_COUNT}件</strong>・入力手順つき）は<a href="/petit-planet/ja/codes/">日本語・交換コード一覧ページ</a>へ。
     </div>
 
     {toc}
@@ -2362,7 +2409,7 @@ def build_ja() -> tuple[str, list[tuple[str, str]], list[str]]:
       <h2>ご近所さん全{NEIGHBORS_COUNT}名一覧＆好きなもの・嫌いなもの</h2>
       <p class="pp-prose">ご近所さんの名前・職業・アイコンはHoYoverse公式日本語データに準拠し、好物・嫌いな物タグはコミュニティ検証をもとに整理しています。全{NEIGHBORS_COUNT}名ともガチャ不要で仲間にでき、現在移住済みの住民を追い出す機能はないため、<strong>雪見シーズン限定3名（リベーラ・メードリン・ホーユイ／2027年2月22日 05:59:59 UTC+8まで）</strong>のためにルカの樹（Lv.17／24／28で枠拡張）の空き枠を残しておくのが鉄則です。英語の絞り込み検索テーブルは<a href="/petit-planet/neighbors/">Neighborsデータベース</a>をご覧ください。</p>
       <div class="table-wrap">
-        <table>
+        <table class="pp-wide-table">
           <thead>
             <tr><th>ご近所さん（公式名）</th><th>区分・出現／移住条件</th><th>大好物・好きなもの・嫌いなもの（コミュニティ検証）</th></tr>
           </thead>
@@ -2453,6 +2500,232 @@ def build_ja() -> tuple[str, list[tuple[str, str]], list[str]]:
         </table>
       </div>
       {fig('/assets/petit-planet/frames/recipes-cooking-ui.webp', '料理スキル画面と調理鍋インターフェースのゲーム内スクリーンショット', '熟練度を上げた料理はグレンのお店での売却額や依頼達成効率も上がります。')}
+    </section>
+    """
+    return body, faqs, []
+
+
+def build_ja_codes() -> tuple[str, list[tuple[str, str]], list[str]]:
+    rows = "".join(
+        f'<tr>'
+        f'<td><span class="code-pill">{esc(c["code"])}</span></td>'
+        f'<td><button type="button" class="copy-btn" data-copy-code="{esc(c["code"])}" data-copied-label="コピー済み" data-manual-label="手動でコピー">コピー</button></td>'
+        f'<td>{esc(c.get("ja_reward", c["reward"]))}</td>'
+        f'<td>{esc(c.get("ja_expiry", c["expiry"]))}</td>'
+        f'<td>{esc(c["added"])}</td>'
+        f"</tr>"
+        for c in CODES
+    )
+    if SCHEDULED_CODES:
+        first_exp = SCHEDULED_CODES[0]
+        next_exp_ja = (
+            f'、続けて{SCHEDULED_CODES[1]["code"]}（{SCHEDULED_CODES[1].get("ja_reward", SCHEDULED_CODES[1]["reward"])}）が{SCHEDULED_CODES[1].get("ja_expiry", SCHEDULED_CODES[1]["expiry"])}'
+            if len(SCHEDULED_CODES) > 1 else ""
+        )
+        expiry_faq_ja = f'最も早い期限は{first_exp["code"]}（{first_exp.get("ja_reward", first_exp["reward"])}）の{first_exp.get("ja_expiry", first_exp["expiry"])}{next_exp_ja}までです。期限切れ前に早めに入力してください。'
+        first_exp_inline_ja = f'特に期限が早い <strong>{esc(first_exp["code"])}</strong>（{esc(first_exp.get("ja_expiry", first_exp["expiry"]))}）から優先して入力しましょう。'
+        scheduled_items_ja = "".join(
+            f'<li><strong>{esc(c["code"])}</strong>（{esc(c.get("ja_reward", c["reward"]))}）— {esc(c.get("ja_expiry", c["expiry"]))} まで</li>'
+            for c in SCHEDULED_CODES
+        )
+    else:
+        expiry_faq_ja = "現在掲載中の交換コードに公式公表済みの締切日時はありませんが、予告なく終了する場合があるため早めの入力をおすすめします。"
+        first_exp_inline_ja = ""
+        scheduled_items_ja = "<li>現在、公式に締切日時が告知されている有効コードはありません。</li>"
+
+    whistle_codes = [c["code"] for c in CODES if int(c.get("whistles", 0)) > 0]
+    whistle_lead = "・".join(f'<strong>{esc(code)}</strong>' for code in whistle_codes)
+    whistle_summary_ja = (
+        f'まずはガチャアイテムがもらえる {whistle_lead}（計キュリオの海笛×{TOTAL_CURIO_WHISTLES}）と、'
+        if whistle_codes else ""
+    )
+
+    expired_rows_ja = "".join(
+        f'<tr><td><span class="code-pill">{esc(c["code"])}</span></td>'
+        f'<td>{esc(c.get("ja_reward", c["reward"]))}</td>'
+        f'<td>{esc(c.get("ja_expiry", c["expiry"]))}</td>'
+        f'<td>期限切れ</td></tr>'
+        for c in EXPIRED_CODES
+    )
+    expired_block_ja = (
+        '<h3>期限切れの交換コード</h3>'
+        '<div class="table-wrap"><table>'
+        '<thead><tr><th>コード</th><th>過去の報酬</th><th>終了日時</th><th>状態</th></tr></thead>'
+        f'<tbody>{expired_rows_ja}</tbody></table></div>'
+        if EXPIRED_CODES else ""
+    )
+
+    faqs = [
+        ("交換コードを入力したのにキャラクターが見つからない・使えないのはなぜですか？", "公式Webページで入力する場合は、先にゲーム内で対象サーバー（日本からはAsiaが一般的）を選んでキャラクター作成を完了させる必要があります。また、前後スペースの混入・全角入力・既に使用済み・有効期限切れでもエラーになるため、上のコピーボタンからそのまま貼り付けてください。"),
+        ("交換コードの報酬はどこに届きますか？", "交換に成功したキュリオの海笛・ルカの芽・クォーツ・コインなどの報酬は、すべてゲーム内のメール機能「パフポスト（PuffPost Box）」に届きます。"),
+        ("「交換コード」と「星コード（訪問コード）」は何が違いますか？", "交換コード（シリアルコード）は設定＞アカウントまたは公式Webでアイテムを受け取るギフトコードです。一方、星コード（Star Code）はフレンドの星へ一時訪問するためのマルチプレイ招待コードであり、入力場所も用途も完全に異なります。"),
+        ("どの交換コードが一番早く期限切れになりますか？", expiry_faq_ja),
+    ]
+    body = f"""
+    <div class="answer-box">
+      <strong>有効な交換コード {CODES_COUNT}件</strong> · {esc(DATA['updated'])} 確認（Ver.1.0／合計：キュリオの海笛×{TOTAL_CURIO_WHISTLES}、ルカの芽×{TOTAL_LUCASPROUTS}、コイン×{TOTAL_DOUGH:,}）。{whistle_summary_ja}{first_exp_inline_ja}（英語版の最新一覧は<a href="/petit-planet/codes/">English Codes</a>へ）
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>交換コード</th><th>コピー</th><th>報酬内容</th><th>有効期限（UTC+8／JST目安）</th><th>確認日</th></tr>
+        </thead>
+        <tbody>{rows}</tbody>
+      </table>
+    </div>
+
+    <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section id="how-to-redeem">
+      <h2>交換コードの入力方法（ゲーム内＆公式Web）</h2>
+      <p class="pp-prose">『プチプラネット』の交換コードは、<strong>ゲーム内の設定メニュー</strong>または<strong>HoYoverse公式コード入力ページ</strong>のどちらからでも入力できます。報酬はいずれもゲーム内の<strong>パフポスト（メール）</strong>に届きます。</p>
+      <h3>方法1：ゲーム内から入力する（PC・iOS・Android）</h3>
+      <ol class="quick-steps">
+        <li>画面左上の<strong>スマホアイコン</strong>（PCは <code>ESC</code> キー）を押してメニューを開きます。</li>
+        <li>メニュー下部にある<strong>設定（歯車アイコン）</strong>を選択します。</li>
+        <li>設定画面の右側タブから<strong>「アカウント」</strong>（人のアイコン）を開きます。</li>
+        <li>「交換コード」横の<strong>「交換へ」</strong>を押し、上の表からコピーしたコードを貼り付けて確定します。</li>
+        <li>ゲーム内の<strong>パフポスト（PuffPost Box）</strong>を開き、届いた報酬を受け取ります。</li>
+      </ol>
+      {fig('/assets/petit-planet/store-ui/redeem-portal.webp', 'プチプラネット公式Web交換コード入力画面（サーバー選択・キャラクター名・交換コード入力欄・確認ボタン）', '公式Web交換ページ（planet.hoyoverse.com/redeem）：正しいサーバーを選ぶとキャラクター名が自動表示されます。', eager=True)}
+
+      <h3>方法2：公式Webページから入力する</h3>
+      <ol class="quick-steps">
+        <li><a href="https://planet.hoyoverse.com/redeem" rel="noopener noreferrer" target="_blank">プチプラネット公式コード交換ページ（planet.hoyoverse.com/redeem）</a>を開きます。</li>
+        <li>HoYoverse通行証でログインし、プレイ中のサーバー（{esc(SERVER_NAMES_TEXT)}／日本からは通常 Asia）とキャラクター名を選択します。</li>
+        <li>コピーした交換コードを貼り付けて<strong>交換を確定</strong>し、ゲーム内のパフポストから受け取ります。</li>
+      </ol>
+      {fig('/assets/petit-planet/store-ui/seven-cups-whistles.webp', '公式7日間ログインイベント案内画面（キュリオの海笛×10配布）', '交換コードとは別に、7日間ログインイベントでもキュリオの海笛×10を無料入手できます。')}
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="star-code-diff">
+      <h2>注意：「交換コード」と「星コード」「衣装コード」の違い</h2>
+      <p class="pp-prose">「プチプラネット コード」と検索すると複数種類のコードが混在します。目的ごとに入力先が異なるため混同しないよう注意してください。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>コードの種類</th><th>用途</th><th>入力場所・関連ガイド</th></tr></thead>
+          <tbody>
+            <tr><td><strong>交換コード（シリアルコード）</strong></td><td>キュリオの海笛・ルカの芽・コイン等の無料アイテム受取</td><td>スマホ＞設定＞アカウント＞交換コード、または公式Web（本ページ上部）</td></tr>
+            <tr><td><strong>星コード（訪問コード）</strong></td><td>同じサーバーのフレンドの星へ一時訪問するマルチ招待用</td><td>スマホのフレンド／訪問メニュー（手順は<a href="/petit-planet/ja/#friends">日本語フレンド攻略</a>・<a href="/petit-planet/multiplayer/">Multiplayer</a>）</td></tr>
+            <tr><td><strong>サーバー別データ注意</strong></td><td>America / Europe / Asia / TW,HK,MO は完全独立</td><td>コード受取キャラとフレンド合流先サーバーは一致必須（移行不可）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="expired">
+      <h2>締切が近いコード＆期限切れ一覧</h2>
+      <p class="pp-prose">{esc(DATA['updated'])} 時点で有効な {CODES_COUNT}件のうち、終了日時が告知されている {len(SCHEDULED_CODES)}件の締切目安（公式基準 UTC+8／日本時間 JST は +1時間）は以下の通りです：</p>
+      <ul>
+        {scheduled_items_ja}
+      </ul>
+      {expired_block_ja}
+    </section>
+
+    <section id="where-posted">
+      <h2>新しい交換コードの配布元とガチャ・攻略リンク</h2>
+      <p class="pp-prose">新規シリアルコードはバージョン特別番組、季節イベント開始時（雪見シーズン等）、クリスマス等の記念日、コラボ企画で<a href="https://planet.hoyoverse.com/ja-jp/home" rel="noopener noreferrer" target="_blank">プチプラネット公式サイト</a>や公式SNSにて告知されます。受け取ったキュリオの海笛は<a href="/petit-planet/monetization/">星海の呼び舟（ガチャ確率・天井ガイド）</a>を確認して計画的に使い、ご近所さんの好物や星の海の旅は<a href="/petit-planet/ja/">プチプラネット日本語攻略まとめ</a>をご覧ください。</p>
+    </section>
+    """
+    return body, faqs, [COPY_JS]
+
+
+def build_zhtw_flower_breeding() -> tuple[str, list[tuple[str, str]], list[str]]:
+    toc = render_toc([
+        ("rules", "雜交核心規則與每日上限"),
+        ("layouts", "2×2 與棋盤格高效擺法"),
+        ("recipes", f"全 {FLOWER_FAMILIES_COUNT} 花系完整雜交表"),
+        ("uses", "微風花叢地與金花用途"),
+    ], aria_label="本頁目錄")
+    starter_rows = "".join(
+        f'<tr id="tw-flower-{esc(f["slug"])}">'
+        f'<td><strong>{esc(f["zhtw_name"])}</strong><br><small>{esc(f["zhtw_source"])}</small></td>'
+        f'<td><strong>{esc(f["zhtw_target"])}</strong></td>'
+        f'<td>{esc(f["zhtw_chain"])}</td>'
+        f'<td>{esc(f["zhtw_use"])}</td>'
+        f"</tr>"
+        for f in STARTER_FLOWERS
+    )
+    explore_rows = "".join(
+        f'<tr id="tw-flower-{esc(f["slug"])}">'
+        f'<td><strong>{esc(f["zhtw_name"])}</strong><br><small>{esc(f["zhtw_source"])}</small></td>'
+        f'<td><strong>{esc(f["zhtw_target"])}</strong></td>'
+        f'<td>{esc(f["zhtw_chain"])}</td>'
+        f'<td>{esc(f["zhtw_use"])}</td>'
+        f"</tr>"
+        for f in EXPLORE_FLOWERS
+    )
+    faqs = [
+        ("為什麼辛苦配出的稀有花（金花／紫花）採摘幾次後退回普通色？", "依 1.0 社群花圃紀錄，高階雜交花過度採收會觸發降階退化（社群常見紀錄約為藍花 7 次、紫花 6 次、金花 5 次）。剛配出稀有色時務必保留幾株當作母本不採摘，才能持續繁殖。"),
+        ("每天長出的雜交花有數量上限嗎？要怎麼避免普通花搶走配額？", "社群實測指出每日高品質新花有產出上限（常見紀錄為藍花 10 朵、紫花 8 朵、金花 6 朵）。建議把暫時不需要配種的商店普通花用裝飾石磚或圍欄圍起來「絕育」，將每天有限的高階額度留給正在攻略的冰凌花或星海金花。"),
+        ("沐雪季限定的「寒霜冰凌花」要怎麼配種？", "先到禾夏 H84 區沐雪季星海島嶼（雪濤嶼、松泉嶼等）挖回基礎冰凌花苗，接著按社群多代鏈依序雜交：白 × 橙 → 奶黃；白 × 奶黃 → 淺藍；白 × 淺藍 → 寒霜（金色品質）。另外 白 × 紅 → 奶桃可用於補齊圖鑑。"),
+        ("「微風花叢地」和種出來的高階金花有什麼用途？", "微風花叢地是星球家園種植與佈置雜交花圃的核心玩法區域。培育出的金色特等花除了高價出售（如星漫風鈴草單朵 240 幣）與製作花茶料理外，最重要的用途是帶到銀河集市找 Nimue 兌換免費的「魔髮泡泡」，用來解鎖角色頭髮挑染而免花星砂。"),
+    ]
+    body = f"""
+    <div class="answer-box">
+      《星布谷地》花朵配種口訣：<strong>同品種成熟花相鄰種植 ＋ 四周留空地 ＋ 每日 06:00 重置前澆水</strong>（邀請好友澆水可再提機率），配出稀有花務必保留母本切勿過度採摘以免退化。本頁整理全 <strong>{FLOWER_FAMILIES_COUNT} 大花系</strong>完整多代雜交配方（英文資料庫見 <a href="/petit-planet/flower-breeding/">English Flower Breeding Guide</a>）。
+    </div>
+
+    <figure class="lead-figure"><img src="/assets/petit-planet/frames/flower-layout.webp" width="960" height="540" alt="星布谷地中央廣場、戶外花壇攤位與露卡樹實機畫面" fetchpriority="high"></figure>
+
+    <section id="rules">
+      <h2>花朵配種 5 大核心規則與每日產出上限</h2>
+      {toc}
+      <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+      <ol class="quick-steps">
+        <li><strong>限同品種配對：</strong>只有相同花系（例如月季配月季、冰凌花配冰凌花）的成熟花朵彼此相鄰才會觸發雜交或同色自交。</li>
+        <li><strong>四周必留空土格：</strong>雜交小苗只會長在親本周圍的空土地上，花田旁至少保留一圈無地磚空地。</li>
+        <li><strong>每日 06:00 重置前澆水：</strong>每天須為親本澆水（下雨或下雪天會自動補水）；邀請同伺服器好友（TW,HK,MO 與 Asia 獨立分服，見<a href="/petit-planet/multiplayer/">連線與好友規則</a>）或友鄰幫忙澆水可額外提高稀有突變機率。</li>
+        <li><strong>露卡樹 13 級解鎖高山基礎色：</strong>青雛菊、青百合、青月季與綠向日葵等高山基礎花種，須將<strong>露卡樹升至 Lv.13</strong> 後才能於格連商店或星球區域取得（可搭配 <a href="/petit-planet/incline/">Lv.13 斜坡解鎖攻略</a>同步規劃高地）。</li>
+        <li><strong>控管每日品質上限與防退化（社群整理）：</strong>社群實測指出每日雜交新苗有品質上限（藍花約 10 朵、紫花約 8 朵、金花約 6 朵），且稀有花採收過多次會降階退化（藍 7 次／紫 6 次／金 5 次）。將不需要再配種的普通花用地磚圍住絕育，並為每一種高階稀色保留數株不採摘母本。</li>
+      </ol>
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="layouts">
+      <h2>高效率花圃擺法：雙色棋盤格 vs 同色 2×2 方陣</h2>
+      <p class="pp-prose">不同配方對應不同擺法最省體力：<strong>異色雜交（如白 × 黃）</strong>用雙排交錯／棋盤格排列，讓每朵花都貼著異色親本；<strong>同色自交（如青 × 青、紫霞 × 紫霞）</strong>用巴哈與社群最推崇的 <strong>2×2 正方形陣</strong>，外圈留空格長苗，不同花系之間再隔 2 格石磚避免串粉。整區搬移可用 <a href="/petit-planet/map/">星球編輯器（Planetmaker）與負載規劃器</a>一次框選移動。</p>
+      <pre class="layout-diagram">【異色雜交：雙排交錯／棋盤格】       【同色自交：2×2 方陣（四周留空）】
+[ 空地 ] [ 空地 ] [ 空地 ]           [ 空地 ] [ 空地 ] [ 空地 ] [ 空地 ]
+[  A色 ] [  B色 ] [  A色 ]           [ 空地 ] [  A色 ] [  A色 ] [ 空地 ]
+[  B色 ] [  A色 ] [  B色 ]           [ 空地 ] [  A色 ] [  A色 ] [ 空地 ]
+[ 空地 ] [ 空地 ] [ 空地 ]           [ 空地 ] [ 空地 ] [ 空地 ] [ 空地 ]</pre>
+      {fig('/assets/petit-planet/frames/flower-hybrids.webp', '星布谷地水岸旁成排盛開的紅橙色系雜交花圃實機截圖', '為每組目標花色保留獨立花床與外圍空土格，可大幅降低每日澆水與巡苗時間。')}
+    </section>
+
+    <section id="recipes">
+      <h2>全 {FLOWER_FAMILIES_COUNT} 大花系完整多代配種與雜交配方表</h2>
+      <p class="pp-prose">官方目前未公開完整雜交機率表，以下 {FLOWER_FAMILIES_COUNT} 花系配方皆標註為<strong>社群整理（Version 1.0 跨語系花圃實測核對）</strong>，依「常駐商店初始花系」與「星海旅行／沐雪季特產花系」兩大類排列，方便對照現有花苗直接開配：</p>
+      <h3>一、常駐商店與初始星球花系（禾夏／塔法共 {len(STARTER_FLOWERS)} 種）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>花系與來源</th><th>最終目標稀色</th><th>多代配種／自交配方鏈（社群整理）</th><th>培育重點與用途</th></tr></thead>
+          <tbody>{starter_rows}</tbody>
+        </table>
+      </div>
+      <h3>二、星海旅行與沐雪季限定花系（五大金花與星海共 {len(EXPLORE_FLOWERS)} 種）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>花系與來源</th><th>最終目標稀色</th><th>多代配種／自交配方鏈（社群整理）</th><th>培育重點與用途</th></tr></thead>
+          <tbody>{explore_rows}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="uses">
+      <h2>微風花叢地、沐雪季冰凌花與金花 4 大用途</h2>
+      <p class="pp-prose">在星球家園整理微風花叢地與雜交花圃時，建議將每日高品質配額優先留給五大高價值金花（<strong>寒霜冰凌花、星漫風鈴草、星什紫羅蘭、香檳美人蕉、綺霞／琥珀光松葉牡丹</strong>），其中冰凌花須於沐雪季（至 2027 年 2 月 22 日 UTC+8）前往禾夏 H84 區星海島嶼挖回花苗（路線見 <a href="/petit-planet/snowberry-islet/">雪莓小島與沐雪季攻略</a> 與 <a href="/petit-planet/starsea-voyage/">星海旅行島嶼指南</a>）。收穫的稀有花主要有四大用途：</p>
+      <ul>
+        <li><strong>免費兌換「魔髮泡泡」挑染：</strong>將多餘的金色特等花帶到銀河集市找 <strong>Nimue</strong> 交換魔髮泡泡，免費解鎖頭髮挑染外觀而無須消耗課金星砂（詳見 <a href="/petit-planet/monetization/#hair-dye">挑染機率說明</a>）。</li>
+        <li><strong>高單價變現賺金幣（Dough）：</strong>如星漫風鈴草單朵可賣 240 幣，搭配 <a href="/petit-planet/dough-farming/">快速賺錢攻略</a> 穩定累積家園建設資金。</li>
+        <li><strong>製作花茶料理與送禮：</strong>部分友鄰（如沐雪季限定的梅朵琳／メードリン）偏好花卉主題禮物，也能結合 <a href="/petit-planet/recipes/">料理食譜資料庫</a> 製作花茶飲品。</li>
+        <li><strong>解鎖全圖鑑與小棲地藍圖造景：</strong>用石磚隔開觀賞區與育種區，既能維持高顏值花園，又不會稀釋每日金花突變額度。</li>
+      </ul>
+      {fig('/assets/petit-planet/frames/snowberry-island.webp', '沐雪季冬島雪林探索實機畫面（取得限定冰凌花與冬季素材的星海區域）', '沐雪季期間優先在禾夏 H84 星海島嶼帶回白、紅、橙基礎冰凌花苗，回家排成棋盤格即可一路配出寒霜金花。')}
     </section>
     """
     return body, faqs, []
@@ -3113,6 +3386,8 @@ BUILDERS = {
     "materials": build_materials,
     "voice-actors": build_voice_actors,
     "ja": build_ja,
+    "ja/codes": build_ja_codes,
+    "zh-tw/flower-breeding": build_zhtw_flower_breeding,
     "about": build_about,
     "contact": build_contact,
 }
@@ -3157,6 +3432,18 @@ def render_page(page: dict) -> str:
             f'<link rel="alternate" hreflang="en" href="{SITE}/petit-planet/">'
             f'<link rel="alternate" hreflang="ja" href="{SITE}/petit-planet/ja/">'
             f'<link rel="alternate" hreflang="x-default" href="{SITE}/petit-planet/">'
+        )
+    elif slug in ("codes", "ja/codes"):
+        hreflang_tags = (
+            f'<link rel="alternate" hreflang="en" href="{SITE}/petit-planet/codes/">'
+            f'<link rel="alternate" hreflang="ja" href="{SITE}/petit-planet/ja/codes/">'
+            f'<link rel="alternate" hreflang="x-default" href="{SITE}/petit-planet/codes/">'
+        )
+    elif slug in ("flower-breeding", "zh-tw/flower-breeding"):
+        hreflang_tags = (
+            f'<link rel="alternate" hreflang="en" href="{SITE}/petit-planet/flower-breeding/">'
+            f'<link rel="alternate" hreflang="zh-Hant" href="{SITE}/petit-planet/zh-tw/flower-breeding/">'
+            f'<link rel="alternate" hreflang="x-default" href="{SITE}/petit-planet/flower-breeding/">'
         )
 
     css_links = f'<link rel="stylesheet" href="{THEME_CSS}">'

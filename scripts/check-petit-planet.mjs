@@ -124,6 +124,33 @@ for (const page of data.pages) {
     }
   }
 
+  if (page.slug === 'codes' || page.slug === 'ja/codes') {
+    if (!/src="\/assets\/petit-planet\/codes-copy\.js\?v=[a-f0-9]{10}"/.test(html)) {
+      throw new Error(`${file} missing versioned codes-copy.js script`);
+    }
+    if (!html.includes('hreflang="en" href="https://heartopia.life/petit-planet/codes/"') || !html.includes('hreflang="ja" href="https://heartopia.life/petit-planet/ja/codes/"')) {
+      throw new Error(`${file} missing bidirectional en/ja hreflang pair for codes`);
+    }
+    if (page.slug === 'ja/codes' && !html.includes('data-copied-label="コピー済み"')) {
+      throw new Error('ja/codes missing localized Japanese data-copied-label on copy buttons');
+    }
+  }
+
+  if (page.slug === 'flower-breeding' || page.slug === 'zh-tw/flower-breeding') {
+    const families = data.flower_families || [];
+    if (families.length < 14) throw new Error(`data/petit-planet-pages.json flower_families expected >= 14, got ${families.length}`);
+    if (!html.includes('hreflang="en" href="https://heartopia.life/petit-planet/flower-breeding/"') || !html.includes('hreflang="zh-Hant" href="https://heartopia.life/petit-planet/zh-tw/flower-breeding/"')) {
+      throw new Error(`${file} missing bidirectional en/zh-Hant hreflang pair for flower-breeding`);
+    }
+    const recipesSec = html.match(/<section id="recipes">([\s\S]*?)<\/section>/i)?.[1] || '';
+    for (const fam of families) {
+      const expectedName = page.slug === 'zh-tw/flower-breeding' ? fam.zhtw_name : fam.en_name;
+      if (!recipesSec.includes(expectedName)) {
+        throw new Error(`${file} #recipes missing flower family "${expectedName}"`);
+      }
+    }
+  }
+
   // Integration check: plain trust pages must have zero Nitro ads; regular pages match regularRef (plus optional reviewed local script)
   const inv = inventory(html);
   if (page.plain) {
