@@ -134,7 +134,7 @@ for (const event of current) {
     injectAlternates('zh-tw/events/call-of-whales/index.html', 'events/call-of-whales/');
   }
 }
-injectAlternates('download/index.html', 'download/', ['id', 'pt-br']);
+injectAlternates('download/index.html', 'download/', ['id', 'pt-br', 'es']);
 
 for (const key of ['id', 'pt-br']) {
   for (const relative of ['codes/index.html', 'guides/gacha/index.html', 'guides/top-up/index.html']) {

@@ -144,19 +144,19 @@ const LOCALES = {
     ],
     relatedTitle: 'Herramientas y guías útiles de Heartopia',
     relatedLinks: [
+      ['/es/', 'Guía completa de Heartopia en español (ES)'],
+      ['/es/download/', 'Descargar Heartopia gratis: PC, Android e iOS (ES)'],
       ['/guides/map/', 'Mapa interactivo y ubicaciones de Heartopia (EN)'],
       ['/database/recipes/', 'Lista completa de 227 recetas de cocina (EN)'],
       ['/guides/flower-crossbreeding/', 'Guía y calculadora de cruce de flores (EN)'],
-      ['/database/materials/fluorite/', 'Ubicación diaria de Flawless Fluorite (EN)'],
-      ['/database/materials/roaming-oak-timber/', 'Ubicación diaria de Roaming Oak Timber (EN)'],
       ['/tools/fish-tracker/', 'Rastreador de 130 peces (EN)']
     ],
     navLinks: [
-      ['/guides/map/', 'Mapa'],
+      ['/es/', 'Guía'],
+      ['/es/download/', 'Descargar'],
       ['/es/codes/', 'Códigos'],
-      ['/database/recipes/', 'Recetas'],
-      ['/guides/flower-crossbreeding/', 'Flores'],
-      ['/tools/', 'Herramientas']
+      ['/guides/map/', 'Mapa'],
+      ['/database/recipes/', 'Recetas']
     ],
     menuBtn: 'Menú',
     footerText: 'Heartopia.Life es un sitio de fans no oficial, sin afiliación con XD Entertainment.'
@@ -287,7 +287,7 @@ function renderLocalePage(cfg) {
     </header>
 
     <main class="mx-auto max-w-6xl px-4 py-8">
-        <nav class="mb-5 text-sm text-cozy-wood"><a href="/" class="hover:text-cozy-coral">${esc(cfg.homeLabel)}</a> / <span>${esc(cfg.crumbLabel)}</span></nav>
+        <nav class="mb-5 text-sm text-cozy-wood"><a href="${cfg.lang === 'es' ? '/es/' : '/'}" class="hover:text-cozy-coral">${esc(cfg.homeLabel)}</a> / <span>${esc(cfg.crumbLabel)}</span></nav>
 
         <section class="mb-8 rounded-2xl border border-cozy-peach/60 bg-white p-6 md:p-8">
             <div class="grid items-center gap-6 md:grid-cols-[1.2fr_.8fr]">
@@ -353,7 +353,7 @@ ${expiredRows}
 
         <div id="heartopia_in_content_2" class="ad-slot text-center"></div>
 
-        <section class="mb-8 rounded-2xl border border-cozy-peach/60 bg-white p-6">
+        <section ${cfg.lang === 'es' ? 'id="faq" ' : ''}class="mb-8 rounded-2xl border border-cozy-peach/60 bg-white p-6">
             <h2 class="font-display text-2xl font-bold">${esc(cfg.faqTitle)}</h2>
             <div class="mt-4 space-y-3">
                 ${cfg.faqs.map(([q, a], idx) => `<details class="rounded-xl border border-cozy-peach/50 bg-cozy-cream/60 p-4"${idx === 0 ? ' open' : ''}><summary class="cursor-pointer font-bold text-cozy-bark">${esc(q)}</summary><p class="mt-2.5 text-base leading-7 text-cozy-wood">${esc(a)}</p></details>`).join('\n                ')}

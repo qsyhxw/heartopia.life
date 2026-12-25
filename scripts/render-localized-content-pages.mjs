@@ -300,6 +300,7 @@ const downloadAlternates = [
   ['en', 'https://heartopia.life/download/'],
   ['id', 'https://heartopia.life/id/download/'],
   ['pt-BR', 'https://heartopia.life/pt-br/download/'],
+  ['es', 'https://heartopia.life/es/download/'],
   ['x-default', 'https://heartopia.life/download/'],
 ];
 for (const file of ['download/index.html', 'id/download/index.html', 'pt-br/download/index.html']) injectAlternateBlock(file, downloadAlternates);

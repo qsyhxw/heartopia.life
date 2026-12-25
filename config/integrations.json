@@ -65,7 +65,8 @@
     "zh-tw/events/whimsy-business-wave/index.html",
     "zh-tw/events/whimsy-business-wave/roly-poly-acorn-locations/index.html",
     "2026-12-24: Added /loftia/carbon-fiber/ inheriting exact Loftia guide NitroPay/GA4/Umami + table-filter.js integration signature.",
-    "2026-12-25: Added /loftia/roadmap/ inheriting exact Loftia guide NitroPay/GA4/Umami + table-filter.js integration signature."
+    "2026-12-25: Added /loftia/roadmap/ inheriting exact Loftia guide NitroPay/GA4/Umami + table-filter.js integration signature.",
+    "2026-12-26: Added /es/ and /es/download/ inheriting exact /es/codes/ Umami + GA4 G-FRJ91G3VRR + NitroPay 2368 + Tailwind integration signature."
   ],
   "dataException": "Recipe array is content data; ad/functional executable code remains fingerprinted.",
   "pages": {
@@ -19276,6 +19277,86 @@
       ],
       "containers": [
         "heartopia_in_content"
+      ]
+    },
+    "es/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "9ed0a73775a5d8d84b23357ac33c2128dfc4ea464c7aaa0bfe38582587dbf4f9"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8667a714a4a8c9bf50cdfb856ff0c6bcf415850415bda7cbab6e3c8e224af8"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "es/download/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8250de09d989dd40804429e8ba02ca1d220f20c39b44c654f057672d39158c"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "9ed0a73775a5d8d84b23357ac33c2128dfc4ea464c7aaa0bfe38582587dbf4f9"
+        },
+        {
+          "attributes": "",
+          "sha256": "cd8667a714a4a8c9bf50cdfb856ff0c6bcf415850415bda7cbab6e3c8e224af8"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
       ]
     }
   }

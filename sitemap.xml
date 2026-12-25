@@ -442,7 +442,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/download/</loc>
-        <lastmod>2026-11-25</lastmod>
+        <lastmod>2026-12-26</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -2280,7 +2280,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/es/codes/</loc>
-        <lastmod>2026-12-25</lastmod>
+        <lastmod>2026-12-26</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -2727,6 +2727,18 @@
         <loc>https://heartopia.life/zh-tw/events/wintertide-wishes/town-moments-scrapbook/</loc>
         <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/es/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/es/download/</loc>
+        <lastmod>2026-12-26</lastmod>
+        <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
 </urlset>
