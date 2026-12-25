@@ -106,12 +106,14 @@ export function renderHome({headScripts, adUnits}) {
   const estellaCount = String(estellaItems.length);
   const estellaTotalDew = `${estellaItems.reduce((sum, item) => sum + Number(item.priceDew || 0), 0).toLocaleString('en-US')} Dew`;
   const patchChangesCount = String((catalog.patchChanges || []).length);
-  const eaPatchCount = String((catalog.maintenanceWindows || []).filter(m => !/launch/i.test(m.release)).length);
+  const eaPatchCount = String((catalog.maintenanceWindows || []).filter(m => !/launch/i.test(m.release) && !/scheduled/i.test(m.status)).length);
+  const roadmapMilestonesCount = String((catalog.roadmapMilestones || []).length);
   const expandMetricText = s => String(s ?? '')
     .replaceAll('{{ESTELLA_COUNT}}', estellaCount)
     .replaceAll('{{ESTELLA_TOTAL_DEW}}', estellaTotalDew)
     .replaceAll('{{PATCH_CHANGES_COUNT}}', patchChangesCount)
     .replaceAll('{{EA_PATCH_COUNT}}', eaPatchCount)
+    .replaceAll('{{ROADMAP_MILESTONES_COUNT}}', roadmapMilestonesCount)
     .replaceAll('{{MATERIALS_COUNT}}', String(matCount))
     .replaceAll('{{TOOLS_COUNT}}', String(catalog.tools.length));
 

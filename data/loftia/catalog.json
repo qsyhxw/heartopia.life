@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-24",
-  "updatedLabel": "December 24, 2026",
+  "updated": "2026-12-25",
+  "updatedLabel": "December 25, 2026",
   "patch": "Frosted Skies Update",
   "priceUsd": "$29.99",
   "saleStatusLabel": "$23.99 (20% off; reg. $29.99)",
@@ -1637,8 +1637,8 @@
       "Finish Too Many Spores Spoil the Soup (#28) and Pebblethon: The Bounce Challenge, then speak to Pebble in Loftia City to start The Secret Loftian. Deliver all 11 clues in order (Pebble -> Milo -> Cliff -> Mita -> Dr. Marie -> Joanna -> Hazel -> Estella -> Linda -> Leela -> Kun -> Pebble) to receive the Bubble Wand social toy."
     ],
     [
-      "Is there a Loftia update today, and what is on the 2027 roadmap?",
-      "No new Loftia patch or server maintenance is scheduled for December 22, 2026; the latest live build is the free Frosted Skies update (December 17, 2026), with Holiday Chests active until January 26, 2027. For 2027, Qloud Games has not published a dated roadmap calendar yet, but official Steam listings confirm Study Cafe, Clubs, NPC Friendships, new islands and regions, extra questlines, and a 2027 Nintendo Switch port as free content updates."
+      "Is there a Loftia update coming soon, and what is on the 2027 roadmap?",
+      "Early Access Patch #6 is officially scheduled for Tuesday, December 29, 2026 at 3:00 PM EST / 8:00 PM UTC (up to 1 hour of server downtime) for bug fixes and improvements. For 2027, Qloud Games has not published a dated public roadmap calendar yet, but Steam Early Access listings confirm Study Cafe, Clubs, NPC Friendships, new islands and regions, extra questlines, and a 2027 Nintendo Switch port as free content updates."
     ],
     [
       "What is the best way to make money (Dew) in Loftia?",
@@ -2205,7 +2205,7 @@
       "feature": "Public 2027 Roadmap Calendar",
       "status": "No dated schedule yet",
       "badge": "uncommon",
-      "details": "Official loftia.gg/roadmap and /updates pages return 404 as of Dec 22, 2026 (live patch notes and known issues post on loftia.gg/news and Steam News); Qloud Games is gathering future-update priorities through official Discord feedback threads.",
+      "details": "Official loftia.gg/roadmap returns 404 as of Dec 25, 2026 (live patch notes and known issues post on loftia.gg/news and Steam News); Patch #6 is scheduled for Tue, Dec 29 (3pm EST / 8pm UTC) while Qloud Games gathers 2027 priorities via Discord feedback threads.",
       "takeaway": "Do not expect fixed month-by-month dates yet—watch official Steam News for the first dated 2027 milestone drop."
     },
     {
@@ -2515,11 +2515,18 @@
   ],
   "maintenanceWindows": [
     {
+      "date": "Dec 29, 2026",
+      "release": "Early Access Patch #6",
+      "window": "Tue, Dec 29 · 3:00 PM EST / 8:00 PM UTC",
+      "downtime": "Up to 1 hour",
+      "status": "Scheduled (next patch; announced Dec 24)"
+    },
+    {
       "date": "Dec 17, 2026",
       "release": "Frosted Skies (Content Update #1)",
       "window": "Thu, Dec 17 · 11:00 AM EST / 4:00 PM UTC",
       "downtime": "1 hour",
-      "status": "Live (latest build as of Dec 22, 2026)"
+      "status": "Live (latest build as of Dec 25, 2026)"
     },
     {
       "date": "Dec 9, 2026 (Dec 10 AEDT)",
@@ -2876,6 +2883,152 @@
       "input": "5x Sand",
       "timeEnergy": "5 min · 3 Energy",
       "uses": "2x needed for Locator, 2x for Hydrofarm, Medium Biofuel Station, and 20 crafts."
+    }
+  ],
+  "roadmapMilestones": [
+    {
+      "milestone": "Early Access Patch #6 (Bug Fixes & QoL)",
+      "icon": "hammer-lv-2",
+      "window": "Tue, Dec 29, 2026 · 3pm EST / 8pm UTC",
+      "status": "Scheduled",
+      "badge": "default",
+      "cat": "next",
+      "details": "Up to 1-hour server downtime announced Dec 24 on Steam News; community-feedback fixes and improvements with full patch notes posted on Steam News and loftia.gg/news after maintenance."
+    },
+    {
+      "milestone": "Steam Winter Sale (20% Off — $23.99)",
+      "icon": "radish-kimchi",
+      "window": "Ends Jan 4, 2027 · 1pm EST",
+      "status": "Active Deadline",
+      "badge": "rare",
+      "cat": "next",
+      "details": "Lowest confirmed price ($23.99 USD / ¥3,080 JPY vs. $29.99 regular) on Steam before any possible price increase closer to 1.0."
+    },
+    {
+      "milestone": "Holiday Chests (5 Winter Outfits)",
+      "icon": "estella-fireplace",
+      "window": "Ends Jan 26, 2027",
+      "status": "Active Event",
+      "badge": "default",
+      "cat": "next",
+      "details": "3 Purple Keys per chest across 6 zones for Cozy, Snow Angel, Nutcracker, Woodland Fawn, and Snowpal sets; leftover fragments rotate into Cella's Key Shop after Jan 26."
+    },
+    {
+      "milestone": "Study Cafe (Social Hangout System)",
+      "icon": "estella-books",
+      "window": "EA to 1.0 (2027)",
+      "status": "Confirmed",
+      "badge": "default",
+      "cat": "confirmed",
+      "details": "Explicitly named in Qloud Games' Steam Early Access roadmap section as an upcoming co-working and cozy social space; not live in Frosted Skies yet."
+    },
+    {
+      "milestone": "Clubs (Player Community Groups)",
+      "icon": "scrambled-coordinates",
+      "window": "EA to 1.0 (2027)",
+      "status": "Confirmed",
+      "badge": "default",
+      "cat": "confirmed",
+      "details": "Official guild-style player group feature confirmed on the Steam Early Access page for release ahead of 1.0."
+    },
+    {
+      "milestone": "NPC Friendships Progression",
+      "icon": "carrot",
+      "window": "EA to 1.0 (2027)",
+      "status": "Confirmed",
+      "badge": "default",
+      "cat": "confirmed",
+      "details": "Dedicated villager friendship system explicitly listed on Steam for the Early Access to 1.0 cycle (separate from current Pet Friendship Lv.5)."
+    },
+    {
+      "milestone": "New Islands, Regions, Quests & NPCs",
+      "icon": "propeller",
+      "window": "EA to 1.0 (2027)",
+      "status": "Confirmed",
+      "badge": "default",
+      "cat": "confirmed",
+      "details": "World expansion beyond the three launch districts (Loftia City, The Hanging Gardens, Gridfall) and four launch story chapters (33 main quests)."
+    },
+    {
+      "milestone": "Nintendo Switch Console Port",
+      "icon": "rail-boots",
+      "window": "Planned for 2027",
+      "status": "Confirmed",
+      "badge": "default",
+      "cat": "confirmed",
+      "details": "Confirmed on loftia.gg/early-access for 2027 (multiplayer requires a Nintendo Switch Online membership, $20/yr US; exact launch date TBA)."
+    },
+    {
+      "milestone": "Full 1.0 Launch & Free Post-1.0 Updates",
+      "icon": "memory-tiles",
+      "window": "Target: ~1 year EA",
+      "status": "Confirmed",
+      "badge": "default",
+      "cat": "confirmed",
+      "details": "Qloud Games targets roughly one year of Early Access from Nov 3, 2026 with continuous free updates after 1.0 and no planned paid DLC expansions."
+    },
+    {
+      "milestone": "Frosted Skies (Content Update #1)",
+      "icon": "estella-large-snowy-pine-tree",
+      "window": "Dec 17, 2026",
+      "status": "Live Now",
+      "badge": "default",
+      "cat": "live",
+      "details": "First major free content update: Kindwood Tree World Project, Snowy Player Island, Player Trading (same world, 100m), Photo Mode, Pet Penguin, Wishing Well, and Estella's 23-item shop."
+    },
+    {
+      "milestone": "Early Access Patch #5 (Balloons & Wind Turbine)",
+      "icon": "power-cable",
+      "window": "Dec 9, 2026",
+      "status": "Live Now",
+      "badge": "default",
+      "cat": "live",
+      "details": "Hot Air Balloon inter-district fast travel, Wind Turbine World Project, live map event timers, Golden Chest fragment odds buff, and regional matchmaking priority."
+    },
+    {
+      "milestone": "Early Access Patches #1–#4 (Stability & QoL)",
+      "icon": "gears",
+      "window": "Nov 6 – Nov 25, 2026",
+      "status": "Live Now",
+      "badge": "default",
+      "cat": "live",
+      "details": "Four launch-month patches fixing main quest blockers, Permit unlocks, station recycling, Dew cap warnings, Pet Lv.5 cap, shader preloading, and ping recovery."
+    },
+    {
+      "milestone": "Early Access Launch (3 Districts & 4 Chapters)",
+      "icon": "tomato",
+      "window": "Nov 3, 2026",
+      "status": "Live Now",
+      "badge": "default",
+      "cat": "live",
+      "details": "PC, macOS (Steam & Epic), and Steam Deck debut featuring Loftia City, Hanging Gardens, Gridfall, 33 main quests, housing, hydrofarms, pets, and Cloud Adventures."
+    },
+    {
+      "milestone": "Dated Public 2027 Roadmap Calendar",
+      "icon": "locator",
+      "window": "No fixed calendar yet",
+      "status": "Not Published",
+      "badge": "uncommon",
+      "cat": "evaluating",
+      "details": "Official loftia.gg/roadmap still returns 404 as of Dec 25, 2026; Qloud Games is gathering 2027 feature priorities through its official Discord feedback channel."
+    },
+    {
+      "milestone": "Kickstarter Remaining Backer Cosmetics & Titles",
+      "icon": "fabric-scraps",
+      "window": "Rolling during EA",
+      "status": "In Progress",
+      "badge": "uncommon",
+      "cat": "evaluating",
+      "details": "Remaining digital stretch-goal outfits and exclusive backer titles roll out progressively through Early Access patches alongside gameplay updates."
+    },
+    {
+      "milestone": "Additional Consoles, Switch 2, Mobile & Physical Copy",
+      "icon": "electronic-scraps",
+      "window": "No announced dates",
+      "status": "Evaluating",
+      "badge": "uncommon",
+      "cat": "evaluating",
+      "details": "Official FAQ notes plans to aim for additional platforms and mentions a physical copy as a future possibility; Switch 2, PS5, Xbox, and mobile have no announced dates."
     }
   ]
 }

@@ -264,6 +264,32 @@ function renderRoadmapTable() {
   return `<div class="table-wrap"><table><thead><tr><th>Upcoming Update / Topic</th><th>Status (Dec 2026)</th><th>Official Scope</th><th>Player Takeaway</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+function renderRoadmapMilestonesTable() {
+  const items = catalog.roadmapMilestones || [];
+  const nextCount = items.filter(x => x.cat === 'next').length;
+  const confirmedCount = items.filter(x => x.cat === 'confirmed').length;
+  const liveCount = items.filter(x => x.cat === 'live').length;
+  const evalCount = items.filter(x => x.cat === 'evaluating').length;
+  const rows = items.map((item, idx) => {
+    const cls = item.badge && item.badge !== 'default' ? ` ${esc(item.badge)}` : '';
+    return `<tr data-idx="${idx}" data-cat="${esc(item.cat)}"><td>${iconHtml(item.icon, item.milestone)}</td><td><strong>${esc(item.window)}</strong></td><td><span class="lf-badge${cls}">${esc(item.status)}</span></td><td>${esc(item.details)}</td></tr>`;
+  }).join('');
+  return `
+  <div class="lf-filter-bar filter-bar" data-table="lf-roadmap-table">
+    <input type="search" placeholder="Search all ${items.length} roadmap milestones (e.g., Patch #6, Study Cafe, Switch, 1.0, Clubs)..." aria-label="Search Loftia roadmap milestones">
+    <select data-sort aria-label="Sort roadmap milestones"><option value="default">Sort: Roadmap priority</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <div class="lf-filter-btns">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${items.length})</button>
+      <button type="button" data-filter="next" aria-pressed="false">Next Up (${nextCount})</button>
+      <button type="button" data-filter="confirmed" aria-pressed="false">Confirmed 2027 &amp; 1.0 (${confirmedCount})</button>
+      <button type="button" data-filter="live" aria-pressed="false">Live in EA (${liveCount})</button>
+      <button type="button" data-filter="evaluating" aria-pressed="false">Unannounced / Evaluating (${evalCount})</button>
+    </div>
+    <span class="lf-filter-count" data-count aria-live="polite">${items.length} of ${items.length} entries</span>
+  </div>
+  <div class="table-wrap"><table id="lf-roadmap-table"><thead><tr><th>Milestone / Feature</th><th>Window / Date</th><th>Status</th><th>Official Scope &amp; Player Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 function renderPatchHistoryTable() {
   const items = catalog.patchHistory || [];
   const rows = items.map(item => `<tr><td><strong>${esc(item.date)}</strong></td><td><strong>${esc(item.release)}</strong></td><td>${esc(item.highlights)}</td></tr>`).join('');
@@ -366,7 +392,8 @@ const estellaItems = catalog.estellaHolidayShop || [];
 const estellaCountStr = String(estellaItems.length);
 const estellaTotalDewStr = `${estellaItems.reduce((sum, item) => sum + assertFiniteNum(item.priceDew, `${item.name}.priceDew`), 0).toLocaleString('en-US')} Dew`;
 const patchChangesCountStr = String((catalog.patchChanges || []).length);
-const eaPatchCountStr = String((catalog.maintenanceWindows || []).filter(m => !/launch/i.test(m.release)).length);
+const eaPatchCountStr = String((catalog.maintenanceWindows || []).filter(m => !/launch/i.test(m.release) && !/scheduled/i.test(m.status)).length);
+const roadmapMilestonesCountStr = String((catalog.roadmapMilestones || []).length);
 const materialsCountStr = String((catalog.materials || []).length);
 const toolsCountStr = String((catalog.tools || []).length);
 
@@ -376,6 +403,7 @@ function expandDynamicText(str) {
     .replaceAll('{{ESTELLA_TOTAL_DEW}}', estellaTotalDewStr)
     .replaceAll('{{PATCH_CHANGES_COUNT}}', patchChangesCountStr)
     .replaceAll('{{EA_PATCH_COUNT}}', eaPatchCountStr)
+    .replaceAll('{{ROADMAP_MILESTONES_COUNT}}', roadmapMilestonesCountStr)
     .replaceAll('{{MATERIALS_COUNT}}', materialsCountStr)
     .replaceAll('{{TOOLS_COUNT}}', toolsCountStr);
 }
@@ -399,6 +427,7 @@ function expandTokens(html) {
     .replaceAll('{{ESTELLA_SHOP_TABLE}}', renderEstellaShopTable)
     .replaceAll('{{SECRET_LOFTIAN_TABLE}}', renderSecretLoftianTable)
     .replaceAll('{{ROADMAP_TABLE}}', renderRoadmapTable)
+    .replaceAll('{{ROADMAP_MILESTONES_TABLE}}', renderRoadmapMilestonesTable)
     .replaceAll('{{PATCH_HISTORY_TABLE}}', renderPatchHistoryTable)
     .replaceAll('{{PATCH_CHANGES_TABLE}}', renderPatchChangesTable)
     .replaceAll('{{MAINTENANCE_TABLE}}', renderMaintenanceTable)

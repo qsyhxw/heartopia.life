@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "assets": [
     {
       "file": "assets/loftia/world.jpg",
@@ -160,6 +160,16 @@
       "file": "assets/loftia/frames/project-station-lv3-ui.webp",
       "role": "In-game Project Station Lv.3 crafting menu showing Hammer, Hammer Lv.3, Pruners, and Locator recipes",
       "source": "YouTube gameplay frame from Ravynia Gaming (https://www.youtube.com/watch?v=PWeWWk0VOvU @ 0:35, reviewed 2026-12-24, 960x540 WebP)"
+    },
+    {
+      "file": "assets/loftia/frames/loftia-patch6-banner.webp",
+      "role": "Official Qloud Games Early Access Patch #6 announcement banner graphic",
+      "source": "Steam AppID 2320980 official announcement 1852363463760687 (2026-12-24 20:00 UTC, reviewed 2026-12-25, 800x306 WebP)"
+    },
+    {
+      "file": "assets/loftia/frames/steam-ea-roadmap-en.webp",
+      "role": "Official English Steam Early Access developer roadmap Q&A box (~1 year EA, Study Cafe, Clubs, NPC Friendships, new islands/regions)",
+      "source": "https://store.steampowered.com/app/2320980/Loftia/?l=english captured and cropped 2026-12-25 (780x297 WebP)"
     },
     {
       "file": "assets/loftia/icons/*.webp",

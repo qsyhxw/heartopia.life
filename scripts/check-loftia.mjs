@@ -244,7 +244,24 @@ for (const r3 of catalog.refiningLv3) {
   }
 }
 const patchChangesCountStr = String(catalog.patchChanges.length);
-const eaPatchCountStr = String(catalog.maintenanceWindows.filter(m => !/launch/i.test(m.release)).length);
+const eaPatchCountStr = String(catalog.maintenanceWindows.filter(m => !/launch/i.test(m.release) && !/scheduled/i.test(m.status)).length);
+if (!Array.isArray(catalog.roadmapMilestones) || catalog.roadmapMilestones.length < 14) {
+  throw new Error(`catalog.json expected >=14 roadmapMilestones entries, got ${catalog.roadmapMilestones?.length}`);
+}
+const seenRoadmapCats = new Set();
+for (const rm of catalog.roadmapMilestones) {
+  if (!rm.milestone || !rm.icon || !rm.window || !rm.status || !rm.cat || !rm.details) {
+    throw new Error(`Incomplete roadmapMilestones entry: ${JSON.stringify(rm)}`);
+  }
+  if (!fs.existsSync(`assets/loftia/icons/${rm.icon}.webp`)) {
+    throw new Error(`Missing roadmapMilestones icon file: assets/loftia/icons/${rm.icon}.webp`);
+  }
+  seenRoadmapCats.add(rm.cat);
+}
+for (const reqCat of ['next', 'confirmed', 'live', 'evaluating']) {
+  if (!seenRoadmapCats.has(reqCat)) throw new Error(`Missing roadmapMilestones category: ${reqCat}`);
+}
+const roadmapMilestonesCountStr = String(catalog.roadmapMilestones.length);
 const actualIcons = fs.readdirSync('assets/loftia/icons').filter(f => f.endsWith('.webp')).length;
 const iconSource = mediaSources.assets.find(a => a.file === 'assets/loftia/icons/*.webp');
 if (!iconSource || iconSource.count !== actualIcons) {
@@ -409,8 +426,33 @@ for (const entry of allEntries) {
   if (slug === 'map') {
     if (!html.includes(estellaTotalText)) throw new Error(`${file} missing dynamic Estella total (${estellaTotalText})`);
   }
-  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{PATCH_HISTORY_TABLE}}') || html.includes('{{PATCH_CHANGES_') || html.includes('{{MAINTENANCE_TABLE}}') || html.includes('{{EA_PATCH_COUNT}}') || html.includes('{{MONEY_METHODS_TABLE}}') || html.includes('{{SELLING_CHANNELS_TABLE}}') || html.includes('{{MONEY_STATIONS_TABLE}}') || html.includes('{{CARBON_') || html.includes('{{SALVAGE_NODES_TABLE}}') || html.includes('{{REFINING_LV3_TABLE}}') || html.includes('{{MATERIALS_COUNT}}') || html.includes('{{TOOLS_COUNT}}')) {
+  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{ROADMAP_MILESTONES_') || html.includes('{{PATCH_HISTORY_TABLE}}') || html.includes('{{PATCH_CHANGES_') || html.includes('{{MAINTENANCE_TABLE}}') || html.includes('{{EA_PATCH_COUNT}}') || html.includes('{{MONEY_METHODS_TABLE}}') || html.includes('{{SELLING_CHANNELS_TABLE}}') || html.includes('{{MONEY_STATIONS_TABLE}}') || html.includes('{{CARBON_') || html.includes('{{SALVAGE_NODES_TABLE}}') || html.includes('{{REFINING_LV3_TABLE}}') || html.includes('{{MATERIALS_COUNT}}') || html.includes('{{TOOLS_COUNT}}')) {
     throw new Error(`Unexpanded dynamic token in ${file}`);
+  }
+  if (slug === 'roadmap') {
+    for (const secId of ['patch-6-deadlines', 'confirmed-2027', 'platforms-10-window', 'shape-roadmap', 'faq']) {
+      if (!html.includes(`id="${secId}"`)) {
+        throw new Error(`${file} missing required section #${secId}`);
+      }
+    }
+    const answerBlock = html.match(/<p class="answer">([\s\S]*?)<\/p>/i)?.[1] || '';
+    const filterBlock = html.match(/<div class="lf-filter-bar[\s\S]*?<\/div>\s*<span[^>]*data-count[\s\S]*?<\/span>/i)?.[0] || '';
+    const faqBlock = html.match(/<section id="faq"[\s\S]*?<\/section>/i)?.[0] || '';
+    if (!desc.includes(`${roadmapMilestonesCountStr} tracked Early Access milestones`)) {
+      throw new Error(`${file} meta description missing dynamic roadmapMilestones count (${roadmapMilestonesCountStr})`);
+    }
+    if (!answerBlock.includes('December 29, 2026') || !answerBlock.includes('Study Cafe')) {
+      throw new Error(`${file} first-screen answer missing Patch #6 date or confirmed 2027 features`);
+    }
+    if (!filterBlock.includes(`All (${roadmapMilestonesCountStr})`) || !filterBlock.includes(`${roadmapMilestonesCountStr} of ${roadmapMilestonesCountStr} entries`)) {
+      throw new Error(`${file} filter bar missing dynamic roadmapMilestones count (${roadmapMilestonesCountStr})`);
+    }
+    if (!html.includes('/loftia/map/') || !html.includes('/loftia/updates/')) {
+      throw new Error(`${file} missing world-map disambiguation link or updates cross-link`);
+    }
+    if (!html.includes('"@type":"FAQPage"') || !faqBlock.includes('Patch #6')) {
+      throw new Error(`${file} missing FAQPage JSON-LD or Patch #6 FAQ entry`);
+    }
   }
   if (slug === 'carbon-fiber') {
     for (const secId of ['hammer-lv3-path', 'farming-route', 'all-uses-budget', 'faq']) {
