@@ -12,6 +12,7 @@ Env: GITHUB_TOKEN, GITHUB_REPOSITORY (owner/repo). Without them, dry-run only.
 import argparse, base64, gzip, hashlib, html, json, os, re, sys, time
 import urllib.error, urllib.parse, urllib.request, urllib.robotparser
 import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
 
 UA = "site-watch/1.0 (+notify-only; fan site content freshness)"
 API = "https://api.github.com"
@@ -41,7 +42,7 @@ def http_get(url, headers=None, tries=3, timeout=40):
                 break
             if i + 1 < tries:
                 time.sleep(5 * (i + 1))
-    raise WatchError(f"fetch failed {url}: {last}")
+    raise WatchError(f"fetch failed {url}: {last}") from last
 
 
 # ---------- GitHub Issues as state + notification ----------
@@ -177,6 +178,127 @@ def keep_matching(src, rows):
     return rows[0]["id"], {"ids": [r["id"] for r in rows]}, rows
 
 
+_MONTHS_ABBR = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+_MONTHS_FULL = (
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+)
+
+
+def _parse_steam_appdetails_url(url):
+    p = urllib.parse.urlsplit(url)
+    if p.netloc.lower() != "store.steampowered.com" or p.path.rstrip("/") != "/api/appdetails":
+        return None
+    qs = urllib.parse.parse_qs(p.query)
+    raw_id = (qs.get("appids") or [""])[0].strip()
+    if not raw_id.isdigit():
+        return None
+    cc = ((qs.get("cc") or ["us"])[0].strip() or "us").upper()
+    lang = (qs.get("l") or ["english"])[0].strip() or "english"
+    return int(raw_id), cc, lang
+
+
+def _nth_sunday(year, month, nth):
+    first = datetime(year, month, 1, tzinfo=timezone.utc)
+    offset = (6 - first.weekday()) % 7
+    return 1 + offset + 7 * (nth - 1)
+
+
+def _steam_pacific_dt(ts):
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.fromtimestamp(int(ts), tz=ZoneInfo("America/Los_Angeles"))
+    except Exception:
+        utc_dt = datetime.fromtimestamp(int(ts), tz=timezone.utc)
+        dst_start = datetime(utc_dt.year, 3, _nth_sunday(utc_dt.year, 3, 2), 10, 0, tzinfo=timezone.utc)
+        dst_end = datetime(utc_dt.year, 11, _nth_sunday(utc_dt.year, 11, 1), 9, 0, tzinfo=timezone.utc)
+        offset = timedelta(hours=-7 if dst_start <= utc_dt < dst_end else -8)
+        return utc_dt.astimezone(timezone(offset))
+
+
+def _format_steam_release_date(rel):
+    custom = str(rel.get("custom_release_date_message") or "").strip()
+    if custom:
+        return custom
+    display = str(rel.get("coming_soon_display") or "").strip().lower()
+    if display == "text_tba":
+        return "To be announced"
+    if display == "text_comingsoon":
+        return "Coming soon"
+    ts = rel.get("steam_release_date")
+    if not ts:
+        return ""
+    dt = _steam_pacific_dt(ts)
+    if rel.get("is_coming_soon"):
+        if display == "date_month":
+            return f"{_MONTHS_FULL[dt.month - 1]} {dt.year}"
+        if display == "date_quarter":
+            return f"Q{(dt.month - 1) // 3 + 1} {dt.year}"
+        if display == "date_year":
+            return str(dt.year)
+    return f"{_MONTHS_ABBR[dt.month - 1]} {dt.day}, {dt.year}"
+
+
+def fetch_steam_appdetails_via_browse(appid, cc="US", lang="english"):
+    """Fallback to api.steampowered.com IStoreBrowseService when store.steampowered.com returns 403/429."""
+    inp = json.dumps({
+        "ids": [{"appid": int(appid)}],
+        "context": {"language": lang, "country_code": cc.upper()},
+        "data_request": {
+            "include_release": True,
+            "include_platforms": True,
+            "include_basic_info": True,
+            "include_included_items": True,
+        },
+    }, separators=(",", ":"))
+    url = "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=" + urllib.parse.quote(inp)
+    payload = json.loads(http_get(url))
+    items = (payload.get("response") or {}).get("store_items") or []
+    item = next((it for it in items if isinstance(it, dict) and int(it.get("appid", -1)) == int(appid)), None)
+    if not item or (not item.get("name") and not item.get("platforms") and not item.get("release")):
+        raise WatchError(f"IStoreBrowseService returned no data for appid {appid}")
+    platforms_raw = item.get("platforms") or {}
+    release_raw = item.get("release") or {}
+    data = {
+        "name": item.get("name", ""),
+        "platforms": {
+            "windows": bool(platforms_raw.get("windows")),
+            "mac": bool(platforms_raw.get("mac")),
+            "linux": bool(platforms_raw.get("steamos_linux") or platforms_raw.get("linux")),
+        },
+        "release_date": {
+            "coming_soon": bool(release_raw.get("is_coming_soon")),
+            "date": _format_steam_release_date(release_raw),
+        },
+    }
+    opt = item.get("best_purchase_option")
+    if isinstance(opt, dict) and opt.get("formatted_final_price"):
+        data["price_overview"] = {
+            "final_formatted": opt["formatted_final_price"],
+            "initial_formatted": opt.get("formatted_original_price") or opt["formatted_final_price"],
+            "discount_percent": int(opt.get("discount_pct") or 0),
+        }
+    related = item.get("related_items") or {}
+    demo_ids = list(related.get("demo_appid") or [])
+    if not demo_ids:
+        demo_ids = [d["appid"] for d in (related.get("demos") or []) if isinstance(d, dict) and d.get("appid")]
+    if demo_ids:
+        data["demos"] = [{"appid": int(d), "description": ""} for d in demo_ids]
+    return {str(appid): {"success": True, "data": data}}
+
+
+def fetch_json_source(url):
+    try:
+        return json.loads(http_get(url))
+    except WatchError as e:
+        cause = e.__cause__
+        parsed = _parse_steam_appdetails_url(url)
+        if parsed and isinstance(cause, urllib.error.HTTPError) and cause.code in (403, 429):
+            print(f"appdetails {parsed[0]} returned HTTP {cause.code}; falling back to IStoreBrowseService", file=sys.stderr)
+            return fetch_steam_appdetails_via_browse(*parsed)
+        raise
+
+
 def snapshot(src):
     """Return (fingerprint, summary dict, items list) for one source."""
     t = src["type"]
@@ -207,7 +329,7 @@ def snapshot(src):
         summary["revs"] = revs
         return f"{fp_head}:{rev_fp}", summary, kept
     if t == "json":
-        data = json.loads(http_get(src["url"]))
+        data = fetch_json_source(src["url"])
         vals = {f: get_path(data, f) for f in src["fields"]}
         if any(v is None or v == "" for v in vals.values()):
             raise WatchError(f"json field empty: {vals}")

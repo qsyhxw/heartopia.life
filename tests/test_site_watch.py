@@ -477,6 +477,120 @@ class SiteWatchTests(unittest.TestCase):
         self.assertGreaterEqual(len(by_id["witchbrook-steam-news"]["affected"]), 5)
         self.assertIn("1846700.data.price_overview.final_formatted", by_id["witchbrook-steam-store"]["optional_fields"])
 
+    def test_steam_appdetails_403_falls_back_to_store_browse_with_identical_fingerprint(self):
+        src = {
+            "id": "rmwtd-steam-store",
+            "type": "json",
+            "url": "https://store.steampowered.com/api/appdetails?appids=5215890&cc=us&l=english",
+            "fields": [
+                "5215890.data.price_overview.final_formatted",
+                "5215890.data.price_overview.discount_percent",
+                "5215890.data.platforms",
+                "5215890.data.release_date.date",
+            ],
+            "optional_fields": ["5215890.data.demos"],
+        }
+        appdetails_doc = json.dumps({
+            "5215890": {
+                "success": True,
+                "data": {
+                    "price_overview": {"final_formatted": "$2.24", "discount_percent": 25},
+                    "platforms": {"windows": True, "mac": False, "linux": True},
+                    "release_date": {"coming_soon": False, "date": "Dec 18, 2026"},
+                    "demos": [{"appid": 5262830, "description": ""}],
+                },
+            }
+        }).encode("utf-8")
+        browse_doc = json.dumps({
+            "response": {
+                "store_items": [{
+                    "appid": 5215890,
+                    "name": "Run Man: Wash the Dish",
+                    "platforms": {"windows": True, "steamos_linux": True},
+                    "release": {"steam_release_date": 1797650187},
+                    "best_purchase_option": {
+                        "formatted_final_price": "$2.24",
+                        "formatted_original_price": "$2.99",
+                        "discount_pct": 25,
+                    },
+                    "related_items": {"demo_appid": [5262830]},
+                }]
+            }
+        }).encode("utf-8")
+
+        with mock.patch.object(site_watch, "http_get", return_value=appdetails_doc):
+            fp_direct, sum_direct, _ = site_watch.snapshot(src)
+
+        def fake_get(url, **kwargs):
+            if "store.steampowered.com/api/appdetails" in url:
+                err = site_watch.urllib.error.HTTPError(url, 403, "Forbidden", {}, None)
+                raise site_watch.WatchError(f"fetch failed {url}: {err}") from err
+            if "api.steampowered.com/IStoreBrowseService/GetItems/v1/" in url:
+                return browse_doc
+            raise AssertionError("Unexpected URL: " + url)
+
+        with mock.patch.object(site_watch, "http_get", side_effect=fake_get):
+            fp_fallback, sum_fallback, _ = site_watch.snapshot(src)
+
+        self.assertEqual(fp_fallback, fp_direct)
+        self.assertEqual(sum_fallback, sum_direct)
+
+    def test_steam_appdetails_fallback_handles_prelaunch_and_does_not_mask_404(self):
+        src = {
+            "id": "witchbrook-steam-store",
+            "type": "json",
+            "url": "https://store.steampowered.com/api/appdetails?appids=1846700&cc=us&l=english",
+            "fields": [
+                "1846700.data.release_date.coming_soon",
+                "1846700.data.release_date.date",
+                "1846700.data.platforms",
+            ],
+            "optional_fields": [
+                "1846700.data.price_overview.final_formatted",
+                "1846700.data.price_overview.discount_percent",
+                "1846700.data.demos",
+            ],
+        }
+        browse_prelaunch = json.dumps({
+            "response": {
+                "store_items": [{
+                    "appid": 1846700,
+                    "name": "Witchbrook",
+                    "platforms": {"windows": True},
+                    "release": {"steam_release_date": 1801137600, "is_coming_soon": True, "coming_soon_display": "date_full"},
+                }]
+            }
+        }).encode("utf-8")
+
+        def fake_429(url, **kwargs):
+            if "store.steampowered.com/api/appdetails" in url:
+                err = site_watch.urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
+                raise site_watch.WatchError(f"fetch failed {url}: {err}") from err
+            return browse_prelaunch
+
+        with mock.patch.object(site_watch, "http_get", side_effect=fake_429):
+            _, summary, _ = site_watch.snapshot(src)
+        self.assertEqual(summary["values"], {
+            "1846700.data.release_date.coming_soon": True,
+            "1846700.data.release_date.date": "Jan 28, 2027",
+            "1846700.data.platforms": {"windows": True, "mac": False, "linux": False},
+            "1846700.data.price_overview.final_formatted": None,
+            "1846700.data.price_overview.discount_percent": None,
+            "1846700.data.demos": None,
+        })
+
+        def fake_404(url, **kwargs):
+            err = site_watch.urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+            raise site_watch.WatchError(f"fetch failed {url}: {err}") from err
+
+        with mock.patch.object(site_watch, "http_get", side_effect=fake_404):
+            with self.assertRaises(site_watch.WatchError):
+                site_watch.snapshot(src)
+
+        self.assertEqual(site_watch._format_steam_release_date({"custom_release_date_message": "Winter 2027"}), "Winter 2027")
+        self.assertEqual(site_watch._format_steam_release_date({"is_coming_soon": True, "coming_soon_display": "date_quarter", "steam_release_date": 1801137600}), "Q1 2027")
+        self.assertEqual(site_watch._format_steam_release_date({"coming_soon_display": "text_tba"}), "To be announced")
+
 
 if __name__ == "__main__":
     unittest.main()
