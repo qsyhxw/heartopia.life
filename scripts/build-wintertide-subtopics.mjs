@@ -252,6 +252,13 @@ function renderSection(sec) {
     }
     parts.push('</ul>');
   }
+  if (Array.isArray(sec.links) && sec.links.length) {
+    parts.push('<div class="mt-4 flex flex-wrap gap-3 text-sm font-bold">');
+    for (const lnk of sec.links) {
+      parts.push(`<a class="rounded border border-cozy-bark bg-white px-3.5 py-2 text-cozy-bark hover:border-cozy-coral" href="${lnk.href}">${esc(lnk.label)}</a>`);
+    }
+    parts.push('</div>');
+  }
   parts.push('</section>');
   return parts.join('\n');
 }
@@ -263,6 +270,8 @@ function renderPage(locale, page, allPages) {
   const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
   const ogImage = `${SITE_ORIGIN}${media.src}`;
 
+  const modifiedDate = page.dateModified || PUBLISHED_DATE;
+  const updatedLabel = page.updatedBadge || locale.updatedPrefix;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -271,7 +280,7 @@ function renderPage(locale, page, allPages) {
         headline: page.title,
         description: page.description,
         datePublished: PUBLISHED_DATE,
-        dateModified: PUBLISHED_DATE,
+        dateModified: modifiedDate,
         image: ogImage,
         author: { '@type': 'Organization', name: 'Heartopia.Life' },
         mainEntityOfPage: canonicalUrl
@@ -410,7 +419,7 @@ ${safeJsonLd(jsonLd)}
 </nav>
 <div class="flex flex-wrap gap-2">
 <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900">${esc(page.badge)}</span>
-<span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">${esc(locale.updatedPrefix)}</span>
+<span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">${esc(updatedLabel)}</span>
 </div>
 <h1 class="font-display mt-3 text-3xl font-bold leading-snug md:text-4xl">${esc(page.h1)}</h1>
 <p class="mt-3 text-base leading-7 text-cozy-wood">${esc(page.lead)}</p>
@@ -491,7 +500,10 @@ for (const locale of LOCALES) {
     const outDir = path.join(root, relDir);
     fs.mkdirSync(outDir, { recursive: true });
     const outFile = path.join(outDir, 'index.html');
-    fs.writeFileSync(outFile, renderPage(locale, page, pages), 'utf8');
+    const eol = fs.existsSync(outFile) && fs.readFileSync(outFile).includes('\r\n') ? '\r\n' : '\n';
+    let rendered = renderPage(locale, page, pages);
+    if (eol === '\r\n') rendered = rendered.replaceAll('\n', '\r\n');
+    fs.writeFileSync(outFile, rendered, 'utf8');
     generated.push(path.join(relDir, 'index.html').replaceAll('\\', '/'));
   }
 }

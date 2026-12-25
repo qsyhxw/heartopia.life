@@ -865,12 +865,14 @@
     "slug": "curation-guide",
     "shortTitle": "Curation Dream, Stands & Party",
     "badge": "New Social System",
+    "dateModified": "2026-12-25",
+    "updatedBadge": "Updated 2026-12-25 · Dec 23 Patch",
     "title": "Heartopia Curation Guide: Stands, Dream & Party",
     "description": "Heartopia Curation guide: unlock Exhibition Stands & Curation Dream at Lv.20, Small vs. Medium capacities, public limits, and Lv.22 Curation Parties.",
     "h1": "Heartopia Curation Guide: Exhibition Stand, Curation Dream & Curation Party",
-    "lead": "Heartopia's December 23 update adds a complete creator-sharing loop built around three connected systems: Exhibition Stands (Lv.20), the Curation Dream (Lv.20), and Curation Parties (Lv.22) for showcasing and ordering Books, Music CDs, and Dance Notations.",
+    "lead": "Heartopia's December 23 update adds a complete creator-sharing loop built around three connected systems: Exhibition Stands (Lv.20, including the Cart Exhibition Stand sold at Ka Ching's store), the Curation Dream (Lv.20), and Curation Parties (Lv.22) for showcasing and ordering Books, Music CDs, and Dance Notations.",
     "answerLabel": "Quick Answer",
-    "answerBox": "Reach D.G. Member Level 20 and finish Main Story 'The Answer Lies Within' to unlock both the Exhibition Stand and the Curation Dream. Reach Level 22 (with the same quest finished) to host Curation Parties at your Home, where guests preview and order your public Books, Music CDs, and Dance Notations to advance your Dream Progress.",
+    "answerBox": "Reach D.G. Member Level 20 and finish Main Story 'The Answer Lies Within' to unlock Exhibition Stands and the Curation Dream (Curation Party unlocks at Lv.22). If the Independent Curator quest or Curation Dream Record sends you to buy a Cart Exhibition Stand from Ka Ching and it is missing from her shop, wait for the next 6:00 AM Server Time daily reset—logging in before patch-day reset delays newly added store stock.",
     "imageAlt": "Heartopia indoor showcase gallery with display tables, mannequins, and curated stands",
     "cardSummary": "Lv.20 Exhibition Stand specs, Curation Dream progression, public limits, and Lv.22 Curation Party rules.",
     "stats": [
@@ -897,6 +899,77 @@
     ],
     "sections": [
       {
+        "id": "cart-exhibition-stand",
+        "navLabel": "Cart Stand & Ka Ching Fix",
+        "heading": "Cart Exhibition Stand, Independent Curator Quest & Ka Ching Shop Fix",
+        "intro": "The December 23 Curation Dream Records include a milestone task to purchase an Exhibition Stand at Ka Ching's General Store in Residential Street, and the Independent Curator quest specifically directs players to buy the Cart Exhibition Stand.",
+        "callout": {
+          "tone": "warn",
+          "title": "Cart Exhibition Stand Missing at Ka Ching? (Community-Reported Fix)",
+          "body": "If you were already logged in before the daily server reset on update day (6:00 AM Server Time, such as 6:00 AM NA), Ka Ching's General Store stock can fail to populate newly added update furniture until the next daily reset. Wait for the next 6:00 AM Server Time rollover, restart the game, and re-open Ka Ching's shop."
+        },
+        "table": {
+          "headers": [
+            "Item Name",
+            "System & Visual Style",
+            "Where to Get It",
+            "Key Distinction"
+          ],
+          "rows": [
+            [
+              "Cart Exhibition Stand (Small / 3-Display Style)",
+              "Curation Exhibition Stand — wheeled trolley cart with acorn flag and 3 tabletop easels",
+              "Ka Ching's General Store (Residential Street) after unlocking Curation (check live Gold price in store)",
+              "Displays public Books, Music CDs & Dance Notations; target of Independent Curator & Curation Dream purchase task"
+            ],
+            [
+              "Creative Bazaar Exhibition Stand (Medium Style)",
+              "Curation Exhibition Stand — striped-awning wooden market stall with string lights and stool",
+              "Curation Dream progression / stand catalog (unlocks higher display format)",
+              "Larger stall style for showcasing multiple curated works in Home or town public areas"
+            ],
+            [
+              "Gilded Acorn Serving Cart (Not an Exhibition Stand)",
+              "Whimsy Business Wave cooking furniture",
+              "Crafted at the Workbench using the recipe from Massimo's Holiday Treats quest (Dec 19)",
+              "Used for cooking seasonal dishes (Caprese Salad, Beef Bourguignon)—cannot hold Books, CDs, or Dance Notations"
+            ]
+          ]
+        },
+        "steps": [
+          {
+            "title": "Confirm unlock prerequisites first",
+            "body": "Verify you have reached at least D.G. Member Level 20 (Lv.21+ for follow-up Independent Curator progression) and finished the Main Story quest 'The Answer Lies Within'."
+          },
+          {
+            "title": "Visit Ka Ching in Residential Street",
+            "body": "Track Ka Ching's NPC icon on your map to open her General Store and inspect furniture/update tabs for the Cart Exhibition Stand."
+          },
+          {
+            "title": "Wait for the next 6:00 AM Server Time reset if stock is missing",
+            "body": "Players who logged in prior to the server reset on patch day often see stale shop inventory (the same refresh behavior seen with earlier update-added store items). After the next 6:00 AM daily reset, fully relaunch Heartopia and check Ka Ching again."
+          },
+          {
+            "title": "Place the stand at Home or in a town public area",
+            "body": "After buying the Cart Exhibition Stand, place it to advance your Curation Dream Records (buying 1 stand at Ka Ching's store and placing 1 stand at Home each count toward Dream milestones) and load public Books, Music CDs, or Dance Notations."
+          }
+        ],
+        "links": [
+          {
+            "href": "/guides/ka-ching/",
+            "label": "Ka Ching General Store Guide"
+          },
+          {
+            "href": "/events/whimsy-business-wave/holiday-treats/",
+            "label": "Massimo Holiday Treats (Serving Cart)"
+          },
+          {
+            "href": "/guides/updates/",
+            "label": "Heartopia Update Roadmap & Patch Notes"
+          }
+        ]
+      },
+      {
         "id": "unlock-ladder",
         "navLabel": "Unlock Ladder",
         "heading": "Unlock Requirements Across All 3 Curation Features",
@@ -913,13 +986,13 @@
               "Exhibition Stand",
               "Level 20",
               "The Answer Lies Within",
-              "Automatically received after meeting both conditions"
+              "Automatically received after meeting both conditions; additional Cart Exhibition Stand bought at Ka Ching's store"
             ],
             [
               "New Dream: Curation",
               "Level 20",
               "The Answer Lies Within",
-              "Advance via browsing, placing stands, and sharing works for orders"
+              "Advance via browsing, buying/placing stands, and sharing works for orders"
             ],
             [
               "Curation Party",
@@ -995,7 +1068,7 @@
           },
           {
             "title": "Claim Curation Dream level rewards",
-            "body": "Browsing other players' works, arranging Stands, and securing orders during Curation Parties all advance your Curation Dream Progress toward level rewards."
+            "body": "Browsing other players' works, buying and arranging Stands, and securing orders during Curation Parties all advance your Curation Dream Progress toward level rewards."
           }
         ],
         "callout": {
@@ -1007,6 +1080,14 @@
     ],
     "faqHeading": "Curation Dream & Exhibition Stand FAQ",
     "faq": [
+      {
+        "q": "Where do I buy the Cart Exhibition Stand for the Independent Curator quest in Heartopia?",
+        "a": "Buy the Cart Exhibition Stand from Ka Ching's General Store on Residential Street after reaching D.G. Member Level 20+ and completing 'The Answer Lies Within'. Do not confuse it with the Gilded Acorn Serving Cart, which is crafted at the Workbench from Massimo's Holiday Treats cooking quest."
+      },
+      {
+        "q": "Why is the Cart Exhibition Stand not showing up in Ka Ching's shop?",
+        "a": "Based on community-reported troubleshooting, if you logged into Heartopia before the 6:00 AM Server Time daily reset on update day, Ka Ching's store inventory may not populate newly added items immediately. Wait until the next 6:00 AM Server Time reset, relaunch the game, and check her shop again."
+      },
       {
         "q": "How do I unlock the Exhibition Stand and Curation Dream in Heartopia?",
         "a": "Reach D.G. Member Level 20 and complete the Main Story quest 'The Answer Lies Within' to receive your Exhibition Stand and unlock the Curation Dream."
@@ -1025,6 +1106,14 @@
       }
     ],
     "extraLinks": [
+      {
+        "href": "/guides/ka-ching/",
+        "label": "Ka Ching General Store"
+      },
+      {
+        "href": "/guides/updates/",
+        "label": "Update Roadmap & Schedule"
+      },
       {
         "href": "/guides/friends-invites-gifting/",
         "label": "Friends & Social Guide"
