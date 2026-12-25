@@ -1912,7 +1912,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/loftia/</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-25</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -2110,7 +2110,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/loftia/platforms/</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-25</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -2170,7 +2170,13 @@
   </url>
   <url>
     <loc>https://heartopia.life/loftia/updates/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://heartopia.life/loftia/roadmap/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

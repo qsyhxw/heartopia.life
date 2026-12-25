@@ -7,8 +7,8 @@
   "theme_css": "/assets/loftia/theme.css",
   "hub_css": "/assets/loftia/hub.css",
   "brand_icon": "/assets/loftia/icons/propeller.webp",
-  "updated": "2026-12-24",
-  "updated_label": "December 24, 2026",
+  "updated": "2026-12-25",
+  "updated_label": "December 25, 2026",
   "version": "Frosted Skies Update",
   "contact_email": "contact@heartopia.life",
   "nav": [
@@ -50,25 +50,25 @@
   ],
   "latest_updates": [
     {
+      "slug": "roadmap",
+      "title": "Loftia 2027 Roadmap & Patch #6 (Dec 29): {{ROADMAP_MILESTONES_COUNT}} Tracked Milestones",
+      "date": "2026-12-25",
+      "note": "Patch #6 Dec 29 window, Study Cafe, Clubs, NPC Friendships, Switch 2027 & Live vs. Upcoming tracker",
+      "icon": "propeller"
+    },
+    {
+      "slug": "updates",
+      "title": "Loftia Update Today, Patch #6 (Dec 29) & {{PATCH_CHANGES_COUNT}} Patch Notes",
+      "date": "2026-12-25",
+      "note": "Scheduled Tue Dec 29 3pm EST / 8pm UTC maintenance (1 hr) plus all {{EA_PATCH_COUNT}} live EA patches",
+      "icon": "memory-tiles"
+    },
+    {
       "slug": "carbon-fiber",
       "title": "Carbon Fiber (Fibre): Locations, Hammer Lv.3 & All 19 Uses",
       "date": "2026-12-24",
       "note": "Lockbox Hammer (20m), Pile of Cars (2m), 3x quest reward & priority budget table",
       "icon": "carbon-fiber"
-    },
-    {
-      "slug": "materials",
-      "title": "Materials Database ({{MATERIALS_COUNT}} Items), Drill Machine & Refining Lv.3",
-      "date": "2026-12-24",
-      "note": "Added Gears, Rusted Metal, Rust Resistant Alloy, Circuit Boards, Glass & Drill Machine drops",
-      "icon": "gears"
-    },
-    {
-      "slug": "money-making",
-      "title": "Best Ways to Make Money (Dew), Shipping Bin Cap & Hydrofarms",
-      "date": "2026-12-23",
-      "note": "Early-to-endgame Dew loops, 16 top dishes, 23 crops, Vending Machines & Hydrofarm recipes",
-      "icon": "radish-kimchi"
     }
   ],
   "hub_groups": [
@@ -201,8 +201,14 @@
         {
           "slug": "updates",
           "title": "Updates & Patch Notes",
-          "summary": "Live Dec 22 update check, searchable {{PATCH_CHANGES_COUNT}}-change patch log, maintenance times & server fixes.",
+          "summary": "Patch #6 (Dec 29) window, searchable {{PATCH_CHANGES_COUNT}}-change patch log, maintenance times & server fixes.",
           "icon": "memory-tiles"
+        },
+        {
+          "slug": "roadmap",
+          "title": "2027 Roadmap & Patch #6",
+          "summary": "Dec 29 Patch #6 window, searchable {{ROADMAP_MILESTONES_COUNT}}-milestone tracker, Study Cafe, Clubs & Switch 2027.",
+          "icon": "estella-books"
         },
         {
           "slug": "referral-codes",
@@ -310,7 +316,7 @@
       "card": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     {
       "slug": "fishing",
@@ -570,7 +576,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-22",
+      "updated": "2026-12-25",
       "related": [
         "buying-checklist",
         "steam-deck",
@@ -741,12 +747,31 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-22",
+      "updated": "2026-12-25",
       "related": [
+        "roadmap",
         "frosted-skies",
         "platforms",
-        "steam-deck",
-        "beginner-guide"
+        "steam-deck"
+      ]
+    },
+    {
+      "slug": "roadmap",
+      "title": "Loftia Roadmap (2027): Patch #6, 1.0 Timeline & Updates",
+      "shortTitle": "2027 Roadmap & Patch #6",
+      "section": "Start",
+      "format": "database",
+      "icon": "estella-books",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-25",
+      "related": [
+        "updates",
+        "platforms",
+        "map",
+        "frosted-skies"
       ]
     },
     {

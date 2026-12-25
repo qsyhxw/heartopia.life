@@ -423,7 +423,7 @@ table {
   width: 100%;
   border-collapse: collapse;
   font-size: 15px;
-  min-width: 540px;
+  min-width: 580px;
 }
 
 th,
@@ -432,6 +432,7 @@ td {
   vertical-align: middle;
   border-bottom: 1px solid #d9e7db;
   padding: 11px 13px;
+  min-width: 108px;
 }
 
 tr:last-child td {
