@@ -8,8 +8,8 @@
   "steam_appid": 3581230,
   "soundtrack_appid": 5338940,
   "updated": "2026-12-25",
-  "patch_version": "Dec 24 Rollback · Beta 1.07",
-  "patch_short": "Dec 24, 2026 Rollback & Beta Branch",
+  "patch_version": "Dec 25 Hotfix · Beta 1.07",
+  "patch_short": "Dec 25, 2026 Default Hotfix & Beta Branch",
   "steam_reviews_total": 671,
   "steam_reviews_positive_pct": 79,
   "steam_reviews_recent": 280,
@@ -140,7 +140,7 @@
       "description": "All 6 retro consoles in Cozy Game Restoration (Super16, Silicon64, Galaxis16, GreyBox1, GameFriend, Nebula), 108 titles / 216 variants, and references.",
       "h1": "Cozy Game Restoration Consoles, 108 Titles & References Guide",
       "format": "entry",
-      "updated": "2026-12-23",
+      "updated": "2026-12-25",
       "og_image": "/assets/cozy-game-restoration/frames/gamefriend-cauldron-creatures.webp",
       "footer": true,
       "plain": false,
@@ -205,16 +205,16 @@
     {
       "slug": "tools-cleaning",
       "href": "/cozy-game-restoration/tools-cleaning/",
-      "title": "Tools, Scratches & Beta Disassembly Rollback",
+      "title": "Tools, Dec 25 Gizmo Hotfix & Beta Disassembly",
       "date": "2026-12-25",
-      "summary": "Cartridge Disassembly moved to Steam's public beta branch on Dec 24; added 5-step beta opt-in, save compatibility, and all 9 tools."
+      "summary": "Dec 25 default-branch hotfix adds 90-degree rotation arrows and Galaxis16 side-peg liquid mask fix (gizmo syncs to beta in the new year)."
     },
     {
-      "slug": "shelves-rarity-money",
-      "href": "/cozy-game-restoration/shelves-rarity-money/",
-      "title": "Shelves, 5 Rarity Tiers & Room Controls",
-      "date": "2026-12-23",
-      "summary": "Documented all 11 shelf stats, Regular-to-Legendary rarity progression, paintbrush wallpaper button, and door End Day flow."
+      "slug": "consoles-collection",
+      "href": "/cozy-game-restoration/consoles-collection/",
+      "title": "6 Retro Consoles, Galaxis16 Fix & 108-Game Dex",
+      "date": "2026-12-25",
+      "summary": "Updated Galaxis16 notes for the Dec 25 default-branch side-peg liquid mask fix alongside all 6 consoles and 216 PAL/NTSC variants."
     },
     {
       "slug": "achievements",
@@ -226,9 +226,9 @@
   ],
   "hub_entries": [
     {
-      "kicker": "Start Here · Dec 24 Rollback",
+      "kicker": "Start Here · Dec 25 Hotfix",
       "title": "Tools, Scratches & Cartridge Disassembly",
-      "summary": "All {tools_count} workbench tools, how to buff scratches with Polish, Tools Store upgrades, and how to opt into the Steam beta branch for Screwdriver disassembly.",
+      "summary": "All {tools_count} workbench tools, Dec 25 90-degree rotation gizmo arrows (default branch), Tools Store upgrades, and Steam beta opt-in for Screwdriver disassembly.",
       "href": "/cozy-game-restoration/tools-cleaning/",
       "thumb": "/assets/cozy-game-restoration/frames/tools-store-deep-clean.webp",
       "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0001.webp",
@@ -292,7 +292,7 @@
       "name": "Hand Tool",
       "hotkey": "Default / Select",
       "best_for": "Rotating cartridges, positioning shells, moving disassembled PCB parts",
-      "maintenance": "No sponge cleaning needed; rotation is default when selecting games (v1.02+).",
+      "maintenance": "No sponge cleaning needed; Dec 25 default hotfix widened rotation gizmo handles and added click-arrow 90-degree spins (syncing to beta in the new year).",
       "notes": "Use WASD to pan camera and Shift + W/S (or scroll wheel / + -) to zoom."
     },
     {
@@ -471,7 +471,7 @@
       "homage": "Sega Mega Drive / Genesis",
       "media": "Cartridge",
       "achievement": "Galaxis16 set get! (0.80%)",
-      "cleaning_quirk": "Notched side fins are hard for wide cotton tips—switch to the Patch 4-buffed Toothbrush.",
+      "cleaning_quirk": "Notched side fins are hard for wide cotton tips—switch to the Patch 4-buffed Toothbrush. Dec 25 default-branch hotfix also patched liquid masks on the side peg.",
       "verified_examples": "Dark 16-bit SEGUL cartridges with side molding grooves and regional artwork."
     },
     {
@@ -595,6 +595,11 @@
   ],
   "patch_timeline": [
     {
+      "date": "2026-12-25",
+      "title": "Default Branch Minor Bugfix",
+      "note": "Fixed Galaxis16 liquid masks on the side peg and updated rotation gizmo handles to be easier to grab, with click-arrow 90-degree spins (gizmo change is not yet on the beta branch; syncing in the new year)."
+    },
+    {
       "date": "2026-12-24",
       "title": "Internals Rolled Back & Moved to Beta Branch",
       "note": "Reverted the default Steam branch to outside-the-cart cleaning only and moved Full Cartridge Disassembly (Patch 1.07) to a public beta branch; saves remain cross-compatible with auto-backup."
@@ -606,8 +611,8 @@
     },
     {
       "date": "2026-12-21",
-      "title": "Full Cartridge Disassembly & UV Lamp",
-      "note": "Introduced Screwdriver, game-specific PCB chipsets with Corrosion (Polish) and Leaks (Isopropyl), 50% unassembled save penalty, and the early-game UV Lamp."
+      "title": "Full Cartridge Disassembly & UV Lamp (Beta Branch)",
+      "note": "Introduced Screwdriver, game-specific PCB chipsets with Corrosion (Polish) and Leaks (Isopropyl), 50% unassembled save penalty, and the early-game UV Lamp (post updated Dec 25 to note public Beta Branch status)."
     },
     {
       "date": "2026-11-30",
