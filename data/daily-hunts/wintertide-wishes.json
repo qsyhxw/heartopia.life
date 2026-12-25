@@ -21,7 +21,7 @@
     "Log in during the event window to unlock the next sequential Santa's Trail photo clue (8 targets total).",
     "Travel to the matching landmark in town and locate the Climbing Santa display shown in the clue.",
     "Aim your in-game Camera at Climbing Santa until the white recognition box and target name appear, then snap the photo.",
-    "Return to the Santa's Trail event page to claim that day's reward (Day 1 awards the Milu Turtleneck Sweater Dress) and advance toward Xmas Partner Loose Socks, Inflatable Santa Ornament, and Wishing Stars."
+    "Return to the Santa's Trail event page to claim that day's reward (Day 1 awards the Milu Turtleneck Sweater Dress; Day 2 awards the Xmas Partner Loose Socks) and advance toward Inflatable Santa Ornament and Wishing Stars."
   ],
   "redditKeywords": [
     "santa's trail",
@@ -268,11 +268,11 @@
       "day": 2,
       "id": "day-2-santas-trail",
       "unlockDate": "2026-12-25",
-      "name": "Day 2 Climbing Santa",
-      "color": "Pending verification",
-      "status": "unlocked_pending",
-      "location": "",
-      "rewardBubble": ""
+      "name": "Day 2 Climbing Santa (Town Hall)",
+      "color": "Central Square · Town Hall",
+      "status": "verified",
+      "location": "Central Square (Town Center) — look high up on the exterior roof and upper facade of the Town Hall building facing the plaza (in-game clue: \"Looking for a better view, Santa Claus climbed high up onto the town hall\").",
+      "rewardBubble": "You do not need to climb the building—open your Camera from Central Square (or step onto the nearby fountain for a clearer elevated angle), zoom in on Climbing Santa until the white focus frame and target label lock on, snap the photo, then claim the Xmas Partner Loose Socks on the Santa's Trail page."
     },
     {
       "day": 3,
