@@ -122,6 +122,83 @@ export function earliestExpiry(hit) {
   return values[0] || null;
 }
 
+const REWARD_PATTERNS = [
+  { key: 'moonlight_crystal', singular: 'Moonlight Crystal', plural: 'Moonlight Crystals', max: 1000, pattern: '(?:moonlight\\s+crystals?|月の水晶|달빛\\s*수정)' },
+  { key: 'wishing_star', singular: 'Wishing Star', plural: 'Wishing Stars', max: 1000, pattern: '(?:wishing\\s+stars?|願い星|소원별|滿願星)' },
+  { key: 'gold', singular: 'Gold', plural: 'Gold', max: 1000000, comma: true, pattern: '(?:\\bgold\\b|コイン|골드)' },
+  { key: 'mermaid_perfume', singular: 'Mermaid Perfume', plural: 'Mermaid Perfume', max: 500, pattern: '(?:mermaid\\s+perfumes?|マーメイドの香水)' },
+  { key: 'mermaid_fish_attractor', singular: 'Mermaid Fish Attractor', plural: 'Mermaid Fish Attractor', max: 500, pattern: '(?:mermaid\\s+fish\\s+attractors?|マーメイドの魚寄せ装置)' },
+  { key: 'crafty_repair_kit', singular: 'Crafty Repair Kit', plural: 'Crafty Repair Kits', max: 500, pattern: '(?:crafty\\s+repair\\s+kits?|便利な修理箱)' },
+  { key: 'repair_kit', singular: 'Repair Kit', plural: 'Repair Kits', max: 500, pattern: '(?:repair\\s+kits?|修理箱)' },
+  { key: 'premium_fertilizer', singular: 'Premium Fertilizer', plural: 'Premium Fertilizer', max: 500, pattern: '(?:premium\\s+fertilizers?|良質肥料)' },
+  { key: 'quality_fertilizer', singular: 'Quality Fertilizer', plural: 'Quality Fertilizer', max: 500, pattern: '(?:quality\\s+fertilizers?)' },
+  { key: 'fertilizer', singular: 'Fertilizer', plural: 'Fertilizer', max: 500, pattern: '(?:fertilizers?|肥料)' },
+  { key: 'growth_booster', singular: 'Growth Booster', plural: 'Growth Boosters', max: 500, pattern: '(?:growth\\s+boosters?|栄養剤)' },
+  { key: 'rainbow_bouquet', singular: 'Rainbow Bouquet', plural: 'Rainbow Bouquet', max: 500, pattern: '(?:rainbow\\s+bouquets?)' },
+  { key: 'surprise_gacha', singular: 'Surprise Gacha', plural: 'Surprise Gacha', max: 500, pattern: '(?:surprise\\s+gachas?)' },
+  { key: 'rare_timber', singular: 'Rare Timber', plural: 'Rare Timber', max: 500, pattern: '(?:rare\\s+timbers?)' },
+  { key: 'flawless_fluorite', singular: 'Flawless Fluorite', plural: 'Flawless Fluorite', max: 500, pattern: '(?:flawless\\s+fluorites?)' },
+  { key: 'dye', singular: 'Dye', plural: 'Dye', max: 500, pattern: '(?:\\bdyes?\\b)' }
+];
+
+function formatRewardAmount(raw, def) {
+  const value = Number(String(raw).replaceAll(',', ''));
+  if (!Number.isInteger(value) || value < 1 || value > def.max) return null;
+  const amount = def.comma ? value.toLocaleString('en-US') : String(value);
+  const label = value === 1 ? def.singular : def.plural;
+  return `${amount} ${label}`;
+}
+
+export function extractRewardSummary(line) {
+  if (!line) return null;
+  let work = String(line);
+  const found = [];
+  const seenKeys = new Set();
+
+  const blankSpan = (start, length) => {
+    work = work.slice(0, start) + ' '.repeat(length) + work.slice(start + length);
+  };
+
+  for (const def of REWARD_PATTERNS) {
+    const afterRe = new RegExp(`(${def.pattern})\\s*(?:[×✕x]\\s*|\\s+)(\\d[\\d,]{0,6})\\b(?!\\s*[-/:]|\\s*(?:am|pm)\\b)`, 'gi');
+    const beforeRe = new RegExp(`(?<![-/:\\d])(\\d[\\d,]{0,6})\\s*(?:[×✕x]\\s*)?(${def.pattern})`, 'gi');
+    const matches = [];
+    for (const m of work.matchAll(afterRe)) {
+      const formatted = formatRewardAmount(m[2], def);
+      if (formatted) matches.push({ index: m.index, length: m[0].length, text: formatted });
+    }
+    for (const m of work.matchAll(beforeRe)) {
+      const formatted = formatRewardAmount(m[1], def);
+      if (formatted) matches.push({ index: m.index, length: m[0].length, text: formatted });
+    }
+    if (!matches.length) continue;
+    matches.sort((a, b) => a.index - b.index);
+    const chosen = matches[0];
+    if (!seenKeys.has(def.key)) {
+      seenKeys.add(def.key);
+      found.push({ index: chosen.index, text: chosen.text });
+    }
+    for (const m of matches) blankSpan(m.index, m.length);
+  }
+
+  if (!found.length) return null;
+  found.sort((a, b) => a.index - b.index);
+  return found.map((entry) => entry.text).join(', ');
+}
+
+export function preferredReward(hit) {
+  const map = hit?.rewardBySource;
+  if (!(map instanceof Map) || !map.size) return null;
+  const counts = new Map();
+  for (const reward of map.values()) {
+    if (!reward) continue;
+    counts.set(reward, (counts.get(reward) || 0) + 1);
+  }
+  if (!counts.size) return null;
+  return [...counts.entries()]
+    .sort((a, b) => (b[1] - a[1]) || (b[0].split(',').length - a[0].split(',').length) || (b[0].length - a[0].length) || a[0].localeCompare(b[0]))[0][0];
+}
+
 const UPPER_UI_STOPWORDS = new Set([
   'HEADING', 'HEARTOPIA', 'REWARDS', 'EXPIRED', 'WORKING', 'GENERAL', 'MAILBOX', 'SETTINGS',
   'UPDATED', 'CURRENT', 'ACTIVE', 'REDEEM', 'CLAIMED', 'OFFICIAL', 'DISCORD',
@@ -195,6 +272,7 @@ export function extractCandidateSignals(html, url, knownCodes, stopwords) {
       if (!hintsByKey.has(nearest.key)) hintsByKey.set(nearest.key, new Set());
       hintsByKey.get(nearest.key).add(date.iso);
     }
+    const lineReward = spots.length === 1 ? extractRewardSummary(line) : null;
     let match;
     tokenRe.lastIndex = 0;
     while ((match = tokenRe.exec(line))) {
@@ -218,12 +296,17 @@ export function extractCandidateSignals(html, url, knownCodes, stopwords) {
         officialSources: new Set(),
         mirrorSources: new Set(),
         expiryHints: new Set(),
+        rewardBySource: new Map(),
         contexts: []
       };
       item[`${signal}Sources`].add(source);
       if (role === 'official') item.officialSources.add(source);
       if (role === 'official-mirror') item.mirrorSources.add(source);
       for (const iso of hintsByKey.get(key) || []) item.expiryHints.add(iso);
+      if (lineReward && spots[0]?.key === key) {
+        const prev = item.rewardBySource.get(source);
+        if (!prev || lineReward.length > prev.length) item.rewardBySource.set(source, lineReward);
+      }
       item.contexts.push(line.slice(0, 300));
       candidates.set(key, item);
     }
@@ -235,10 +318,15 @@ export function mergeSignal(target, incoming) {
   const output = target || {
     code: incoming.code,
     activeSources: new Set(), expiredSources: new Set(), ambiguousSources: new Set(),
-    officialSources: new Set(), mirrorSources: new Set(), expiryHints: new Set(), contexts: []
+    officialSources: new Set(), mirrorSources: new Set(), expiryHints: new Set(),
+    rewardBySource: new Map(), contexts: []
   };
   for (const field of ['activeSources', 'expiredSources', 'ambiguousSources', 'officialSources', 'mirrorSources', 'expiryHints']) {
     for (const value of incoming[field] || []) output[field].add(value);
+  }
+  for (const [src, reward] of incoming.rewardBySource || []) {
+    const prev = output.rewardBySource.get(src);
+    if (!prev || reward.length > prev.length) output.rewardBySource.set(src, reward);
   }
   output.contexts = [...new Set([...output.contexts, ...incoming.contexts])].slice(0, 6);
   return output;

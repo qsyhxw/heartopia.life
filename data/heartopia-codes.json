@@ -14,6 +14,24 @@
   ],
   "active": [
     {
+      "code": "BIGDEALS",
+      "reward": "20 Moonlight Crystals",
+      "expires": "2027-01-31 15:59 UTC",
+      "expiresAt": "2027-01-31T15:59:00.000Z",
+      "status": "new",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "sourceCount": 3,
+      "sources": [
+        "https://heartopia-plus.com/giftcode/",
+        "https://genzgamecode.com/games/heartopia/",
+        "https://www.memuplay.com/blog/heartopia-codes.html"
+      ],
+      "verification": "Confirmed by 3 independent current sources",
+      "note": "Rewards and 2027-01-31 15:59 UTC deadline cross-checked across independent sources on 2026-12-26.",
+      "needsCheck": false
+    },
+    {
       "code": "FULLHOUSE",
       "reward": "10 Moonlight Crystals",
       "expires": "2027-01-31 15:59 UTC",
@@ -221,23 +239,6 @@
       "note": "Rewards and 2027-02-05 15:59 UTC deadline cross-checked across independent sources on 2026-12-24.",
       "expiresAt": "2027-02-05T15:59:00.000Z",
       "needsCheck": false
-    },
-    {
-      "code": "BIGDEALS",
-      "reward": "Free rewards",
-      "expires": "2027-01-31 15:59 UTC",
-      "expiresAt": "2027-01-31T15:59:00.000Z",
-      "status": "new",
-      "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26",
-      "sourceCount": 3,
-      "sources": [
-        "https://heartopia-plus.com/giftcode/",
-        "https://genzgamecode.com/games/heartopia/",
-        "https://www.memuplay.com/blog/heartopia-codes.html"
-      ],
-      "verification": "Confirmed by 2 independent current sources",
-      "note": "Automatically published after the code quality gate passed."
     }
   ],
   "expired": [

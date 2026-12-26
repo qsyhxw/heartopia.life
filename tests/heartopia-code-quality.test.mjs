@@ -5,7 +5,9 @@ import {
   earliestExpiry,
   extractCandidateSignals,
   extractExpiryHints,
+  extractRewardSummary,
   mergeSignal,
+  preferredReward,
   promotionDecision,
   shouldRetire,
   sourceIdentity
@@ -176,4 +178,40 @@ test('parses Japanese JST slash deadlines in table rows to UTC', () => {
   const hits = extractCandidateSignals(html, 'https://jp.example/giftcode/', known, stopwords);
   assert.equal(hits.has('fullhouse'), true);
   assert.deepEqual([...hits.get('fullhouse').expiryHints], ['2027-01-31T15:59:00.000Z']);
+});
+
+test('extracts normalized rewards from English and Japanese rows and prefers cross-source consensus', () => {
+  const jp = extractCandidateSignals(
+    '<h2>配布中のギフトコード</h2><table><tr><td>2027/02/01 00:59</td><td>BIGDEALS</td><td>月の水晶×20</td></tr></table>',
+    'https://jp.example/giftcode/',
+    known,
+    stopwords
+  );
+  const en = extractCandidateSignals(
+    '<h2>Active codes</h2><table><tr><td>BIGDEALS</td><td>Moonlight Crystal x20</td><td>January 31, 2027, 10:59 AM (UTC-5)</td></tr></table>',
+    'https://en.example/codes/',
+    known,
+    stopwords
+  );
+  const merged = mergeSignal(mergeSignal(null, jp.get('bigdeals')), en.get('bigdeals'));
+  assert.equal(preferredReward(merged), '20 Moonlight Crystals');
+});
+
+test('extracts compound rewards without duplicating overlapping item names and ignores multi-code lines', () => {
+  assert.equal(
+    extractRewardSummary('2027/02/01 00:59 HAPPYHOUR 月の水晶×50 コイン×50000 マーメイドの香水×3 マーメイドの魚寄せ装置×3 便利な修理箱×5 良質肥料×10'),
+    '50 Moonlight Crystals, 50,000 Gold, 3 Mermaid Perfume, 3 Mermaid Fish Attractor, 5 Crafty Repair Kits, 10 Premium Fertilizer'
+  );
+  assert.equal(
+    extractRewardSummary('q2r6k9n4a8m5 New Rewards:Wishing star 3, Repair Kit 3, Growth Booster 10 · until Feb 5, 2027'),
+    '3 Wishing Stars, 3 Repair Kits, 10 Growth Boosters'
+  );
+  const multi = extractCandidateSignals(
+    '<h2>Active codes</h2><p>BIGDEALS FULLHOUSE Moonlight Crystal x20</p>',
+    'https://en.example/codes/',
+    known,
+    stopwords
+  );
+  assert.equal(preferredReward(multi.get('bigdeals')), null);
+  assert.equal(preferredReward(multi.get('fullhouse')), null);
 });

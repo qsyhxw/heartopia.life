@@ -7,6 +7,7 @@ import {
   isPastExpiry,
   mergeSignal,
   normalizeCode,
+  preferredReward,
   promotionDecision,
   shouldRetire,
   sourceIdentity,
@@ -99,6 +100,7 @@ function mergeFindings(data, findings, nowDate = new Date()) {
   const activeByKey = new Map(data.active.map((item) => [normalizeCode(item.code), item]));
   const expiredByKey = new Map(data.expired.map((item) => [normalizeCode(item.code), item]));
   const pendingByKey = new Map((data.pending || []).map((item) => [normalizeCode(item.code), item]));
+  const newlyAdded = [];
   const now = data.lastChecked;
   // 公开码必须每轮都有本轮的证据（官方公告或两个独立来源）；不满足就撤回到 pending，不再公开。
   const withdraw = (key, item, reason) => {
@@ -133,6 +135,10 @@ function mergeFindings(data, findings, nowDate = new Date()) {
     const deadlineFields = deadline
       ? { expiresAt: deadline, expires: `${deadline.slice(0, 16).replace('T', ' ')} UTC` }
       : {};
+    const extractedReward = preferredReward(hit);
+    const verificationLabel = decision.reason === 'official_announcement'
+      ? 'Official announcement'
+      : `Confirmed by ${hit.activeSources.size} independent current sources`;
 
     if (activeByKey.has(key) && pastDeadline) {
       const item = activeByKey.get(key);
@@ -144,6 +150,9 @@ function mergeFindings(data, findings, nowDate = new Date()) {
     if (activeByKey.has(key)) {
       const item = activeByKey.get(key);
       if (deadline && !item.expiresAt) Object.assign(item, deadlineFields);
+      if (extractedReward && (!item.reward || item.reward === 'Free rewards')) {
+        item.reward = extractedReward;
+      }
       if (hit.activeSources.size > 0) {
         item.lastSeen = now;
         item.sourceCount = hit.activeSources.size;
@@ -166,8 +175,9 @@ function mergeFindings(data, findings, nowDate = new Date()) {
       // 已有明确截止日期且已过期的码不得因为旧的追踪站仍列出而复活。
       if (decision.publish && !pastDeadline && !isPastExpiry(item, nowDate)) {
         expiredByKey.delete(key);
-        activeByKey.set(key, {
+        const restored = {
           ...item,
+          reward: item.reward && item.reward !== 'Free rewards' ? item.reward : (extractedReward || 'Free rewards'),
           status: 'new',
           firstSeen: item.firstSeen || now,
           lastSeen: now,
@@ -175,17 +185,19 @@ function mergeFindings(data, findings, nowDate = new Date()) {
           ...(deadline ? deadlineFields : {}),
           sourceCount: hit.activeSources.size,
           sources: activeUrls,
-          verification: decision.reason === 'official_announcement' ? 'Official announcement' : 'Confirmed by 2 independent current sources',
+          verification: verificationLabel,
           note: 'Automatically restored only after current-source consensus.'
-        });
+        };
+        activeByKey.set(key, restored);
+        newlyAdded.push(restored);
       }
       continue;
     }
 
     if (decision.publish && !pastDeadline) {
-      activeByKey.set(key, {
+      const promoted = {
         code: hit.code,
-        reward: 'Free rewards',
+        reward: extractedReward || 'Free rewards',
         expires: 'No posted expiry',
         ...deadlineFields,
         status: 'new',
@@ -193,9 +205,11 @@ function mergeFindings(data, findings, nowDate = new Date()) {
         lastSeen: now,
         sourceCount: hit.activeSources.size,
         sources: activeUrls,
-        verification: decision.reason === 'official_announcement' ? 'Official announcement' : 'Confirmed by 2 independent current sources',
+        verification: verificationLabel,
         note: 'Automatically published after the code quality gate passed.'
-      });
+      };
+      activeByKey.set(key, promoted);
+      newlyAdded.push(promoted);
       pendingByKey.delete(key);
       continue;
     }
@@ -246,7 +260,7 @@ function mergeFindings(data, findings, nowDate = new Date()) {
   }
 
   data.pending = [...pendingByKey.values()].sort((a, b) => String(b.lastSeen || '').localeCompare(String(a.lastSeen || '')));
-  data.active = dedupeByCode([...activeByKey.values()]);
+  data.active = dedupeByCode([...newlyAdded, ...activeByKey.values()]);
   data.expired = dedupeByCode([...expiredByKey.values()]);
 }
 
