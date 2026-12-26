@@ -1,0 +1,220 @@
+{
+  "updated": "2026-12-27",
+  "updatedDisplay": "December 27, 2026",
+  "pages": [
+    {
+      "id": "dog-question-mark",
+      "route": "/guides/dog-question-mark/",
+      "dataFormat": "fix",
+      "title": "Heartopia Question Mark Above Dog: Meaning & Stuck Fixes",
+      "h1": "Heartopia Question Mark Above Dog: Meaning & Stuck Pet Fixes",
+      "description": "Red or white question mark above your dog in Heartopia? It means pathfinding failed. Fix stuck outing, roof, and floor pets in 5 steps.",
+      "breadcrumbParent": "Guides",
+      "breadcrumbParentHref": "/guides/",
+      "breadcrumbCurrent": "Dog Question Mark & Stuck Fix",
+      "quickAnswer": "A red or white question mark above your dog's head in Heartopia means a pathfinding error: your pet is stuck behind an obstacle, blocked by water or stairs, or too far away to follow you. Use the 5 steps below in order to unstick your dog during an outing or inside your house.",
+      "quickSteps": [
+        "Walk back to your dog and tap Pet or Interact to force an immediate AI state reset.",
+        "Summon a vehicle (car, scooter, or two-seater bike) from the bottom HUD bar and drive a short distance to trigger a position recalculation.",
+        "If the dog is stuck during a Go Out walk, keep running away until the notification says your pet outing has ended; your dog will warp back next to your home Mailbox.",
+        "For a pet stuck inside your house, roof, or under the floor, enable Pet tracking on your Smartwatch, open Build Mode (house-and-wrench icon), and exit Build Mode to refresh plot coordinates.",
+        "If a roof or foundation clip persists, save your current home as a Blueprint, apply an empty-plot Blueprint to free the pet onto flat ground, and then re-apply your house Blueprint."
+      ],
+      "heroImage": "/img/guides/dog-pet-interaction-reset.webp",
+      "heroAlt": "Heartopia gameplay showing a player petting a small brown dog outdoors beside a blue house with the car vehicle icon at bottom right and Build Mode and Smartwatch buttons at top right",
+      "heroCaption": "Direct petting interaction and HUD controls (Build Mode wrench icon at top right, car icon at bottom right) used to reset stuck dogs in Heartopia.",
+      "secondaryImage": "/img/guides/dog-home-hud-controls.webp",
+      "secondaryAlt": "Heartopia gameplay showing a pet dog moving near the corner of a blue house wall with Basic Dog Caring Course tracker on the left and Build Mode and Smartwatch icons on the right",
+      "secondaryCaption": "House corners, raised porches, and tight yard props are the most common pathfinding choke points when walking or caring for dogs at home.",
+      "symptoms": [
+        {
+          "symptom": "Red or white question mark (?) above dog during Go Out walk",
+          "cause": "Pathfinding failed: the dog hit a fence, steep slope, lake/water edge, player house stairs, or fell too far behind you.",
+          "fix": "Interact with the dog, ride a vehicle away briefly, or keep running until the outing ends so it warps to your Mailbox."
+        },
+        {
+          "symptom": "Blue or bright exclamation mark (!) above dog or cat",
+          "cause": "Not a bug. Community reports note this alert signals that your pet spotted a nearby insect, collectible, or interactive cue.",
+          "fix": "Walk over and inspect the nearby spot instead of ending the outing."
+        },
+        {
+          "symptom": "Dog or cat frozen and uninteractable at home",
+          "cause": "Client-side interaction state desync or furniture clipping around doorways and pet bowls.",
+          "fix": "Open Build Mode and exit Build Mode without even moving furniture; this reloads home collision and restores interaction prompts."
+        },
+        {
+          "symptom": "Pet stuck on the roof of your house",
+          "cause": "Raised roofs, multi-tier staircases, or plot reload spawns placing pets on upper geometry.",
+          "fix": "Place temporary stairs in Solo Building to reach the roof, tap Go Out on the pet, jump down, and run away until the outing ends; the pet respawns by your Mailbox."
+        },
+        {
+          "symptom": "Pet clipped inside walls or under raised floor foundations",
+          "cause": "Hollow foundation gaps or complex raised porches that pets wander into and cannot exit.",
+          "fix": "Save your Current Home in Smartwatch > Blueprint, apply an empty-plot Blueprint to drop pets onto flat terrain, then reload your house Blueprint."
+        }
+      ],
+      "outingSteps": [
+        {
+          "title": "Step 1: Walk back and trigger a direct interaction",
+          "body": "Approach the dog closely and tap Pet or Feed. Clearing the pending follow command often removes the red question mark immediately if the dog only snagged on a corner."
+        },
+        {
+          "title": "Step 2: Hop onto a vehicle and pull away",
+          "body": "Tap the car icon on the bottom-right HUD to summon a vehicle (car, scooter, or two-seater bike) and drive a short stretch. Changing movement state prompts the game to re-anchor or warp following pets."
+        },
+        {
+          "title": "Step 3: Run away until the outing auto-ends (Mailbox warp)",
+          "body": "If your dog refuses to budge near water or another player's fence, simply keep moving away. Once you leave the follow tether range, Heartopia displays a notice that your pet outing has ended and automatically warps the dog back beside your home Mailbox."
+        }
+      ],
+      "homeSteps": [
+        {
+          "title": "Method A: Build Mode coordinate refresh (fastest)",
+          "body": "Open your Smartwatch Pet app and toggle tracking so you can verify where the pet is clipped. Tap the Build Mode button (house with wrench icon at top right), wait one second, and tap Complete to exit. Reloading plot assets frees most pets stuck on doors, rugs, or walls."
+        },
+        {
+          "title": "Method B: Roof rescue with Go Out + Mailbox warp",
+          "body": "If your dog (or a leveled-up cat that can go on walks) is stranded on your rooftop, enter Solo Building, place temporary stairs to climb onto the roof, undo the stairs, and tap Complete. Interact with the pet, select Go Out, jump off the roof, and run away until the outing ends—then return home to find your pet standing safely by the Mailbox."
+        },
+        {
+          "title": "Method C: Two-Blueprint swap for pets trapped under floors",
+          "body": "Open Smartwatch > Blueprint, pick an empty slot, choose Import > Current Home, and save your house. Next, enter Solo Building > Sky View, enable Continuous Selection with the hammer icon to clear the plot, and save that blank plot as a second Blueprint. Whenever a pet clips under a foundation, apply the blank Blueprint to free it, then re-apply your saved house Blueprint."
+        }
+      ],
+      "preventionTips": [
+        "Avoid leaving hollow gaps beneath raised foundations or multi-tier porch entrances where pets can clip under flooring.",
+        "Keep a clear walking lane around doorways, pet bowls, and staircases; community builders also place low tables around inner hollow foundation edges to block pets from wandering underneath.",
+        "When walking near lakes, Onsen slopes, or dense neighbor plots, avoid sprinting far ahead or cutting straight across deep water.",
+        "Check recent official updates if a specific prop causes repeated clipping: XD Entertainment patched pets appearing abnormally on top of planters (August 26, 2026), pet store overlapping (September 23, 2026), and raised the Pet Boarding limit (December 23, 2026)."
+      ],
+      "officialLink": {
+        "label": "Official Heartopia Steam Patch Notes",
+        "href": "https://steamcommunity.com/app/4025700/allnews/"
+      },
+      "faqs": [
+        {
+          "q": "What does a red question mark above my dog mean in Heartopia?",
+          "a": "A red or white question mark above your dog means a pathfinding error. Your dog is stuck behind furniture, fences, stairs, or water, or you walked too far ahead for it to calculate a route back to you."
+        },
+        {
+          "q": "Does a question mark mean my dog is hungry, sick, or needs training?",
+          "a": "No. Hunger, energy, and hygiene are tracked inside the Smartwatch Pet app and thought bubbles. A question mark specifically signals navigation confusion or a stuck state during following or outings."
+        },
+        {
+          "q": "Will I lose my dog if I walk away while it has a question mark?",
+          "a": "No. Leaving the area ends the active outing once you exceed the tether distance, and the game automatically teleports your dog back safely next to your home Mailbox."
+        },
+        {
+          "q": "How do I get my dog or cat off the roof or out from under my house?",
+          "a": "First open and exit Build Mode to refresh plot coordinates. If the pet stays trapped on the roof, climb up, choose Go Out, jump down, and run away until the outing ends. For pets clipped under raised floors, save your Current Home Blueprint, apply a blank-plot Blueprint to release the pet, and reload your house Blueprint."
+        }
+      ],
+      "related": [
+        {"label": "Dog Care Hobby Guide", "href": "/hobbies/dog-care/", "desc": "Unlock at DG Lv.12, daily care & Seek Treasure training"},
+        {"label": "All 11 Dog Breeds", "href": "/database/dogs/", "desc": "Breeds, size tiers, and adoption notes"},
+        {"label": "Pet Personalities Guide", "href": "/guides/pet-personalities/", "desc": "All cat and dog traits explained"},
+        {"label": "Pet Favorite Food List", "href": "/guides/pet-favorite-food/", "desc": "Best snacks and feeding preferences"},
+        {"label": "Cat Care Hobby Guide", "href": "/hobbies/cat-care/", "desc": "Prerequisite pet hobby & daily bonding"},
+        {"label": "Login & UI Glitch Fixes", "href": "/troubleshooting/login-glitch-overlapping/", "desc": "Fix crashes, freezes, and overlapping HUD"}
+      ]
+    },
+    {
+      "id": "questionnaire-survey",
+      "route": "/guides/questionnaire-survey/",
+      "dataFormat": "beginner",
+      "title": "Heartopia Questionnaire & Survey Guide: Rewards & Fixes",
+      "h1": "Heartopia Questionnaire & D.G. Member Survey Guide",
+      "description": "Find the Heartopia questionnaire (D.G. Member Survey) in Event > Discovery, avoid the rating-scale trap, and claim Gold and Wishing Stars.",
+      "breadcrumbParent": "Guides",
+      "breadcrumbParentHref": "/guides/",
+      "breadcrumbCurrent": "Questionnaire & Survey Guide",
+      "quickAnswer": "In Heartopia, official player questionnaires (D.G. Member Surveys) live under Event > Discovery when a feedback window is open. Tap Go, finish all required pages, close the web form, and claim your Gold and Wishing Stars from your in-game Mailbox.",
+      "quickSteps": [
+        "Open the Event menu from the top-right HUD (gift box icon) and switch to the Discovery tab on the left rail.",
+        "Select D.G. Member Survey and tap the teal Go button to load the in-game Version Feedback Survey.",
+        "Choose your preferred language in the top-right dropdown if needed, read each rating scale carefully, and complete every mandatory prompt.",
+        "Close the survey window after submission, then open your Smartwatch Mailbox and tap Claim on the Survey Rewards message from KaKa from Town Radio."
+      ],
+      "heroImage": "/img/guides/dg-member-survey-discovery.webp",
+      "heroAlt": "Heartopia Event menu on the Discovery tab highlighting the D.G. Member Survey banner with Wishing Star and Gold reward icons and the teal Go button",
+      "heroCaption": "Event > Discovery > D.G. Member Survey entry banner with the Go button and reward preview icons.",
+      "secondaryImage": "/img/guides/dg-member-survey-intro.webp",
+      "secondaryAlt": "Heartopia Version Feedback Survey welcome page showing the English language dropdown selector, 8,000 Gold and 20 Wishing Stars mail reward notice, validity date, and Next Page button",
+      "secondaryCaption": "Sample Version Feedback Survey start screen showing the language selector, reward amount for that wave, validity deadline, and Next Page button.",
+      "thirdImage": "/img/guides/dg-member-survey-mailbox.webp",
+      "thirdAlt": "Heartopia in-game Mailbox showing a Survey Rewards email from KaKa from Town Radio with an Obtained popup granting 8000 Gold and 20 Wishing Stars",
+      "thirdCaption": "Rewards arrive automatically in the in-game Mailbox under Survey Rewards (KaKa from Town Radio) after completing the questionnaire.",
+      "surveyTypes": [
+        {
+          "type": "D.G. Member Survey (Version Feedback)",
+          "location": "Event > Discovery > D.G. Member Survey",
+          "schedule": "Time-limited waves after major patches or Fashionwaves",
+          "rewards": "Varies by wave; documented 2026 waves awarded 8,000 Gold + 20 Wishing Stars (smaller waves reported at 2,000 Gold + 5 Wishing Stars)",
+          "notes": "Sent via Mailbox (KaKa from Town Radio) after full submission."
+        },
+        {
+          "type": "Collaboration & Future Content Survey",
+          "location": "Embedded inside D.G. Member Survey or official community announcements",
+          "schedule": "Periodic during crossover evaluations",
+          "rewards": "Included with the active survey wave reward when opened in-game",
+          "notes": "Asks players to rate past crossovers (such as My Little Pony) and vote on future IP collaborations."
+        },
+        {
+          "type": "MBTI / Personality Questionnaire",
+          "location": "Event / Discovery seasonal activity window (such as The Shape of You)",
+          "schedule": "Limited-time event feature; availability depends on current patch",
+          "rewards": "Personality label, themed dialogue, or event cosmetics when active",
+          "notes": "Not the same as the developer feedback survey; check the live Event tab to confirm if a personality quiz is active."
+        }
+      ],
+      "watchouts": [
+        {
+          "title": "Watch the leftmost option on rating matrices",
+          "body": "Community players repeatedly flag a layout quirk in Heartopia feedback scales: the leftmost button on several rating grids reads 'Have not experienced' rather than 'Extremely dissatisfied'. Read the column header before clicking, because many pages lock once you press Next Page."
+        },
+        {
+          "title": "Why D.G. Member Survey is missing from your Discovery tab",
+          "body": "Surveys only appear during active collection windows (each intro screen displays a specific expiration timestamp, such as 5:00 AM on the cutoff date). If the banner is gone, no feedback wave is live right now or your account has already submitted the current wave."
+        },
+        {
+          "title": "Mandatory fields and language switching",
+          "body": "You must select an answer for every required question on a page before Next Page will advance. If the form opens in the wrong language, switch it using the dropdown in the upper-right corner of the survey card before starting."
+        },
+        {
+          "title": "Reward values depend on the active wave",
+          "body": "Both June 2026 and November 2026 Version Feedback Survey captures showed 8,000 Gold and 20 Wishing Stars delivered by KaKa from Town Radio, while community discussions of smaller polls mention 2,000 Gold and 5 Wishing Stars. Always verify the exact payout printed on the survey welcome screen."
+        }
+      ],
+      "officialLink": {
+        "label": "Official Heartopia Steam Announcements",
+        "href": "https://steamcommunity.com/app/4025700/allnews/"
+      },
+      "faqs": [
+        {
+          "q": "Where do I find the questionnaire in Heartopia?",
+          "a": "Open the Event menu from the top-right HUD, tap Discovery on the left side, and select D.G. Member Survey. Tap Go to open the active questionnaire."
+        },
+        {
+          "q": "What rewards do you get for completing the Heartopia survey?",
+          "a": "Rewards vary by survey wave. Documented 2026 Version Feedback Surveys rewarded 8,000 Gold and 20 Wishing Stars via in-game mail, while some smaller surveys offered 2,000 Gold and 5 Wishing Stars. Check the welcome page before pressing Next Page for the current wave's exact reward."
+        },
+        {
+          "q": "Why didn't I receive my Heartopia survey rewards right away?",
+          "a": "Rewards are not added straight to your wallet. Close the browser overlay after reaching the completion confirmation, open your Smartwatch Mailbox, and tap Claim on the Survey Rewards message from KaKa from Town Radio."
+        },
+        {
+          "q": "Why is the D.G. Member Survey not showing up in my Events menu?",
+          "a": "Official questionnaires only run for limited windows tied to version updates or collaboration polls. Once the cutoff time passes—or after you have already submitted the current wave—the banner disappears from the Discovery tab until the next developer survey opens."
+        }
+      ],
+      "related": [
+        {"label": "Active Heartopia Codes", "href": "/codes/", "desc": "Claim free Gold, Wishing Stars & Exhibition Passes"},
+        {"label": "Update Roadmap & Patch Schedule", "href": "/guides/updates/", "desc": "Confirmed 2026–2027 maintenance and Fashionwave dates"},
+        {"label": "Current & Past Events", "href": "/events/", "desc": "Active festivals, mail gifts, and event calendars"},
+        {"label": "D.G. Member Level Guide", "href": "/progression/dg-levels/", "desc": "Unlock requirements, Contribution Medals, and perks"},
+        {"label": "Heartopia Beginner Guide", "href": "/beginner-guide/", "desc": "Essential HUD menus, watch apps, and daily routine"},
+        {"label": "All Heartopia Guides", "href": "/guides/", "desc": "Browse all walkthroughs, hobby guides, and tools"}
+      ]
+    }
+  ]
+}
