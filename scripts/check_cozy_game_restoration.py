@@ -192,7 +192,11 @@ def check_live_pages() -> None:
         full_url = SITE + route
         canonical = dom.find_one(lambda n: n.tag == "link" and n.get("rel") == "canonical")
         require(bool(canonical and canonical.get("href") == full_url), f"{rel}: bad canonical")
-        require(sm_entries[full_url] == [page["updated"]], f"{rel}: sitemap lastmod mismatch")
+        sm_lms = sm_entries.get(full_url, [])
+        require(
+            len(sm_lms) == 1 and sm_lms[0] >= page["updated"],
+            f"{rel}: sitemap lastmod mismatch (got {sm_lms}, expected >= {page['updated']})",
+        )
         h1s = dom.find_all(lambda n: n.tag == "h1")
         require(len(h1s) == 1 and "cozy game restoration" in h1s[0].text().lower(), f"{rel}: bad H1")
 
@@ -300,7 +304,37 @@ def run_self_test() -> None:
     hub_dom = parse_dom(outputs[f"{SECTION}/index.html"])
     footer = hub_dom.find_one(lambda n: n.tag == "footer" and "site-footer" in n.classes())
     require(footer is not None and "all 8 tools" in footer.text() and "all 19 Steam achievements" in footer.text(), "self-test failed: footer dynamic counts did not mutate")
-    print("PASS self-test: dynamic single-source-of-truth mutation assertions succeeded")
+
+    # Monotonic sitemap <lastmod> guard: newer existing lastmod must never regress to older page['updated']
+    sample_sm = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '  <url>\n'
+        f'    <loc>{SITE}/{SECTION}/achievements/</loc>\n'
+        '    <lastmod>2026-12-29</lastmod>\n'
+        '    <changefreq>weekly</changefreq>\n'
+        '    <priority>0.7</priority>\n'
+        '  </url>\n'
+        '  <url>\n'
+        f'    <loc>{SITE}/{SECTION}/tools-cleaning/</loc>\n'
+        '    <lastmod>2026-12-20</lastmod>\n'
+        '    <changefreq>weekly</changefreq>\n'
+        '    <priority>0.7</priority>\n'
+        '  </url>\n'
+        '</urlset>\n'
+    )
+    loaded = builder.load_data()
+    tools_updated = next(p["updated"] for p in loaded["pages"] if p["slug"] == "tools-cleaning")
+    merged_sm = builder.merge_sitemap_text(sample_sm, loaded)
+    require(
+        f"<loc>{SITE}/{SECTION}/achievements/</loc>\n    <lastmod>2026-12-29</lastmod>" in merged_sm,
+        "self-test failed: merge_sitemap_text regressed newer existing lastmod",
+    )
+    require(
+        f"<loc>{SITE}/{SECTION}/tools-cleaning/</loc>\n    <lastmod>{tools_updated}</lastmod>" in merged_sm,
+        "self-test failed: merge_sitemap_text did not advance older lastmod to page updated date",
+    )
+    print("PASS self-test: dynamic single-source-of-truth & monotonic sitemap lastmod assertions succeeded")
 
 
 def main() -> None:

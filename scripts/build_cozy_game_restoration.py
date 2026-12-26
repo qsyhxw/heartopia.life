@@ -1388,27 +1388,34 @@ def update_privacy_notice(data: dict) -> None:
         priv_path.write_bytes(new_text.replace("\n", eol).encode("utf-8"))
 
 
-def update_sitemap(data: dict) -> None:
-    sm_path = ROOT / "sitemap.xml"
-    raw_bytes = sm_path.read_bytes()
-    eol = "\r\n" if b"\r\n" in raw_bytes else "\n"
-    text = raw_bytes.decode("utf-8").replace("\r\n", "\n")
-
+def merge_sitemap_text(text: str, data: dict) -> str:
     # Remove existing /cozy-game-restoration/ entries in-place, preserving insertion index
+    # and never regressing existing <lastmod> dates (monotonic forward-only protection).
     prefix = f"{SITE}/{SECTION}/"
     url_block_re = re.compile(r"\s*<url>\s*<loc>([^<]+)</loc>[\s\S]*?</url>", re.S)
+    lastmod_re = re.compile(r"<lastmod>\s*(\d{4}-\d{2}-\d{2})\s*</lastmod>")
     matches = list(url_block_re.finditer(text))
     cgr_matches = [m for m in matches if m.group(1).strip().startswith(prefix)]
+
+    existing_lastmod: dict[str, str] = {}
+    for m in cgr_matches:
+        loc_key = m.group(1).strip()
+        lm_m = lastmod_re.search(m.group(0))
+        if lm_m:
+            prev = existing_lastmod.get(loc_key, "")
+            if lm_m.group(1) > prev:
+                existing_lastmod[loc_key] = lm_m.group(1)
 
     new_blocks = []
     for p in data["pages"]:
         loc = SITE + route_for(p["slug"])
         prio = "0.8" if p["slug"] == "" else ("0.4" if p.get("plain") else "0.7")
         freq = "weekly" if not p.get("plain") else "monthly"
+        lastmod = max(existing_lastmod.get(loc, ""), p["updated"])
         new_blocks.append(
             "  <url>\n"
             f"    <loc>{loc}</loc>\n"
-            f"    <lastmod>{p['updated']}</lastmod>\n"
+            f"    <lastmod>{lastmod}</lastmod>\n"
             f"    <changefreq>{freq}</changefreq>\n"
             f"    <priority>{prio}</priority>\n"
             "  </url>"
@@ -1433,8 +1440,17 @@ def update_sitemap(data: dict) -> None:
             raise RuntimeError("sitemap.xml missing </urlset>")
         new_text = text.replace(close_tag, replacement + "\n" + close_tag, 1)
 
-    # Verify valid XML before writing
+    # Verify valid XML before returning
     ET.fromstring(new_text)
+    return new_text
+
+
+def update_sitemap(data: dict) -> None:
+    sm_path = ROOT / "sitemap.xml"
+    raw_bytes = sm_path.read_bytes()
+    eol = "\r\n" if b"\r\n" in raw_bytes else "\n"
+    text = raw_bytes.decode("utf-8").replace("\r\n", "\n")
+    new_text = merge_sitemap_text(text, data)
     if new_text != text:
         sm_path.write_bytes(new_text.replace("\n", eol).encode("utf-8"))
 
