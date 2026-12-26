@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-25",
-  "updatedLabel": "December 25, 2026",
+  "updated": "2026-12-27",
+  "updatedLabel": "December 27, 2026",
   "patch": "Frosted Skies Update",
   "priceUsd": "$29.99",
   "saleStatusLabel": "$23.99 (20% off; reg. $29.99)",
@@ -3029,6 +3029,772 @@
       "badge": "uncommon",
       "cat": "evaluating",
       "details": "Official FAQ notes plans to aim for additional platforms and mentions a physical copy as a future possibility; Switch 2, PS5, Xbox, and mobile have no announced dates."
+    }
+  ],
+  "questlineEntries": [
+    {
+      "code": "M01",
+      "name": "A Fresh Start",
+      "stage": "Act 1 · Main",
+      "cat": "act1",
+      "district": "Loftia City",
+      "npc": "Pebble, Milo",
+      "prereq": "None (Opening quest)",
+      "unlocks": "Island home setup, Hammer, Project Station & Bed basics.",
+      "icon": "hammer"
+    },
+    {
+      "code": "M02",
+      "name": "Meet Hazel",
+      "stage": "Act 1 · Main",
+      "cat": "act1",
+      "district": "Player Island / City",
+      "npc": "Pebble, Hazel",
+      "prereq": "A Fresh Start (M01)",
+      "unlocks": "Opens Hazel's Seed Shop and farming intro.",
+      "icon": "lettuce"
+    },
+    {
+      "code": "M03",
+      "name": "The First Sprout",
+      "stage": "Act 1 · Main",
+      "cat": "act1",
+      "district": "Player Island / City",
+      "npc": "Hazel, Amani",
+      "prereq": "A Fresh Start (M01)",
+      "unlocks": "2x2 Garden Bed recipe, starter seeds & Amani's Permits.",
+      "icon": "carrot"
+    },
+    {
+      "code": "M04",
+      "name": "City Tour",
+      "stage": "Act 1 · Main",
+      "cat": "act1",
+      "district": "Loftia City",
+      "npc": "Pebble",
+      "prereq": "The First Sprout (M03)",
+      "unlocks": "Unlocks Linda (outfits) and Estella (decor) side chains.",
+      "icon": "estella-cozy-couch"
+    },
+    {
+      "code": "M05",
+      "name": "Permission to Glide",
+      "stage": "Act 1 · Main",
+      "cat": "act1",
+      "district": "Loftia City",
+      "npc": "Cliff, Milo",
+      "prereq": "The First Sprout (M03)",
+      "unlocks": "Unlocks Glider and Refining Station Lv.1.",
+      "icon": "propeller"
+    },
+    {
+      "code": "M06",
+      "name": "Adventure Awaits!",
+      "stage": "Act 1 · Main",
+      "cat": "act1",
+      "district": "Loftia City",
+      "npc": "Ryder",
+      "prereq": "Permission to Glide (M05)",
+      "unlocks": "Find 3 Scrambled Coordinates; unlocks Cloud Adventures & Daily Goodies Chest.",
+      "icon": "scrambled-coordinates"
+    },
+    {
+      "code": "M07",
+      "name": "Meet Ryder",
+      "stage": "Act 1 · Main",
+      "cat": "act1",
+      "district": "Loftia City",
+      "npc": "Cliff, Ryder",
+      "prereq": "Permission to Glide (M05)",
+      "unlocks": "Airship hub progression with Ryder.",
+      "icon": "propeller"
+    },
+    {
+      "code": "M08",
+      "name": "Certified Flying Loftian",
+      "stage": "Act 1 · Main",
+      "cat": "act1",
+      "district": "Loftia City",
+      "npc": "Cliff",
+      "prereq": "Permission to Glide (M05)",
+      "unlocks": "Gliding mastery check preparing for district travel.",
+      "icon": "propeller"
+    },
+    {
+      "code": "M09",
+      "name": "Meet Cliff by the Dome",
+      "stage": "Act 1 · Main",
+      "cat": "act1",
+      "district": "Loftia City",
+      "npc": "Ryder, Cliff",
+      "prereq": "Adventure Awaits! (M06)",
+      "unlocks": "Loftia City Dome storyline bridge to Hanging Gardens.",
+      "icon": "memory-tiles"
+    },
+    {
+      "code": "M10",
+      "name": "A Call From the Gardens",
+      "stage": "Act 2 · Main",
+      "cat": "act2",
+      "district": "The Hanging Gardens",
+      "npc": "Cliff, Herb, Arlo, Kassim",
+      "prereq": "Meet Cliff by the Dome (M09)",
+      "unlocks": "Opens The Hanging Gardens & instanced Community Farms.",
+      "icon": "vines"
+    },
+    {
+      "code": "M11",
+      "name": "Meet Cliff at the Airtram Station",
+      "stage": "Act 2 · Main",
+      "cat": "act2",
+      "district": "Loftia City",
+      "npc": "Cliff",
+      "prereq": "A Call From the Gardens (M10)",
+      "unlocks": "Airtram transit route between districts.",
+      "icon": "rail-boots"
+    },
+    {
+      "code": "M12",
+      "name": "Fish Are Friends",
+      "stage": "Act 2 · Main",
+      "cat": "act2",
+      "district": "The Hanging Gardens",
+      "npc": "Cliff, Kassim",
+      "prereq": "A Call From the Gardens (M10)",
+      "unlocks": "Awards Collector Rod and unlocks Fishing across all habitats.",
+      "icon": "collector-rod"
+    },
+    {
+      "code": "M13",
+      "name": "Field Research",
+      "stage": "Act 2 · Main",
+      "cat": "act2",
+      "district": "The Hanging Gardens",
+      "npc": "Kassim, Joanna, Hazel, Kun",
+      "prereq": "Fish Are Friends (M12)",
+      "unlocks": "Introduces Central Lake Research Station and ecological bundles.",
+      "icon": "european-mudminnow"
+    },
+    {
+      "code": "M14",
+      "name": "Everything Is Connected",
+      "stage": "Act 2 · Main",
+      "cat": "act2",
+      "district": "The Hanging Gardens",
+      "npc": "Herb, Cliff, Mita",
+      "prereq": "Field Research (M13)",
+      "unlocks": "Unlocks Pineapple Seeds at Hazel's Shop, Ivy Investigation & Bounce Shoes path.",
+      "icon": "pineapple"
+    },
+    {
+      "code": "M15",
+      "name": "Notes From the Air",
+      "stage": "Act 2 · Main",
+      "cat": "act2",
+      "district": "The Hanging Gardens",
+      "npc": "Hazel",
+      "prereq": "Field Research (M13)",
+      "unlocks": "Hanging Gardens air & flora research step.",
+      "icon": "bioluminescent-ivy"
+    },
+    {
+      "code": "M16",
+      "name": "Notes From the Fauna",
+      "stage": "Act 2 · Main",
+      "cat": "act2",
+      "district": "The Hanging Gardens",
+      "npc": "Joanna",
+      "prereq": "Field Research (M13)",
+      "unlocks": "Adopt first pet (Small Dog); unlocks Fur Real? (Cat) side quest.",
+      "icon": "carrot"
+    },
+    {
+      "code": "M17",
+      "name": "Notes From the Land",
+      "stage": "Act 2 · Main",
+      "cat": "act2",
+      "district": "The Hanging Gardens",
+      "npc": "Kun",
+      "prereq": "Field Research (M13)",
+      "unlocks": "Overgrowth gathering & mid-game tool upgrade path.",
+      "icon": "pruners-lv-2"
+    },
+    {
+      "code": "M18",
+      "name": "Keeping the Lights On",
+      "stage": "Act 3 · Main",
+      "cat": "act3",
+      "district": "The Gridfall",
+      "npc": "Mita, Milo",
+      "prereq": "Everything Is Connected (M14)",
+      "unlocks": "Gridfall entry, Wrench tool & Project Station Lv.3 path.",
+      "icon": "power-cable"
+    },
+    {
+      "code": "M19",
+      "name": "The Case of the Missing Curator",
+      "stage": "Act 3 · Main",
+      "cat": "act3",
+      "district": "The Gridfall",
+      "npc": "Milo, Mita, Atlas",
+      "prereq": "Keeping the Lights On (M18)",
+      "unlocks": "Opens Gridfall Museum, Dance Class & Home Is Where the Leak Is.",
+      "icon": "gears"
+    },
+    {
+      "code": "M20",
+      "name": "Field Notes and Loose Bolts",
+      "stage": "Act 3 · Main",
+      "cat": "act3",
+      "district": "The Gridfall",
+      "npc": "Atlas",
+      "prereq": "The Case of the Missing Curator (M19)",
+      "unlocks": "Museum artifact & Gridfall salvage investigation.",
+      "icon": "rusted-metal"
+    },
+    {
+      "code": "M21",
+      "name": "Meet Atlas at the Museum",
+      "stage": "Act 3 · Main",
+      "cat": "act3",
+      "district": "The Gridfall",
+      "npc": "Milo, Atlas",
+      "prereq": "The Case of the Missing Curator (M19)",
+      "unlocks": "Museum Research Station access (Electric Dreams -> Rail Boots).",
+      "icon": "rail-boots"
+    },
+    {
+      "code": "M22",
+      "name": "Beneath the Surface",
+      "stage": "Act 3 · Main",
+      "cat": "act3",
+      "district": "The Gridfall",
+      "npc": "Atlas, Mita",
+      "prereq": "Meet Atlas at the Museum (M21)",
+      "unlocks": "Gridfall Underground & Urbex tunnel exploration.",
+      "icon": "magnets"
+    },
+    {
+      "code": "M23",
+      "name": "The Art of Letting Go",
+      "stage": "Act 3 · Main",
+      "cat": "act3",
+      "district": "The Gridfall",
+      "npc": "Mita, Kassim",
+      "prereq": "Beneath the Surface (M22)",
+      "unlocks": "Awards 3x Carbon Fiber after Locator step; unlocks Lost in Translation.",
+      "icon": "carbon-fiber"
+    },
+    {
+      "code": "M24",
+      "name": "A Second Life",
+      "stage": "Act 3 · Main",
+      "cat": "act3",
+      "district": "The Gridfall",
+      "npc": "Mita, Milo",
+      "prereq": "The Art of Letting Go (M23)",
+      "unlocks": "Gridfall restoration arc & advanced scrap processing.",
+      "icon": "rust-resistant-alloy"
+    },
+    {
+      "code": "M25",
+      "name": "Mending What's Broken",
+      "stage": "Act 3 · Main",
+      "cat": "act3",
+      "district": "Loftia City / Gridfall",
+      "npc": "Mita",
+      "prereq": "A Second Life (M24)",
+      "unlocks": "Unlocks Kun's top Lv.3 recipes (+45 Dew) & Fur-ther Investigation (Capybara).",
+      "icon": "radish-kimchi"
+    },
+    {
+      "code": "M26",
+      "name": "Following The Crumbs",
+      "stage": "Act 4 · Main",
+      "cat": "act4",
+      "district": "Loftia City",
+      "npc": "Pebble",
+      "prereq": "Mending What's Broken (M25)",
+      "unlocks": "Use Locator near the Dome to track scent trail to Dr. Marie.",
+      "icon": "locator"
+    },
+    {
+      "code": "M27",
+      "name": "The Shroom Next Door",
+      "stage": "Act 4 · Main",
+      "cat": "act4",
+      "district": "Loftia City (Underground)",
+      "npc": "Pebble, Dr. Marie",
+      "prereq": "Following The Crumbs (M26)",
+      "unlocks": "Opens Mushroom Cave trapdoor under Loftia City & mycology arc.",
+      "icon": "blue-cap-mushroom"
+    },
+    {
+      "code": "M28",
+      "name": "Too Many Spores Spoil the Soup",
+      "stage": "Act 4 · Main",
+      "cat": "act4",
+      "district": "Loftia City",
+      "npc": "Dr. Marie, Kassim, Atlas, Amani, Hazel, Pebble",
+      "prereq": "The Shroom Next Door (M27)",
+      "unlocks": "Multi-NPC spore check; unlocks Frosted Skies side quests (Secret Loftian & All Paws).",
+      "icon": "mushroom-soup"
+    },
+    {
+      "code": "M29",
+      "name": "Blind Date",
+      "stage": "Act 4 · Main",
+      "cat": "act4",
+      "district": "Underground / Secret Lake",
+      "npc": "Kassim",
+      "prereq": "Too Many Spores Spoil the Soup (M28)",
+      "unlocks": "Subterranean fishing objective (Haditha Cavefish).",
+      "icon": "haditha-cavefish"
+    },
+    {
+      "code": "M30",
+      "name": "Bloom and Gloom",
+      "stage": "Act 4 · Main",
+      "cat": "act4",
+      "district": "Loftia City",
+      "npc": "Amani",
+      "prereq": "Too Many Spores Spoil the Soup (M28)",
+      "unlocks": "Assemble 5 Seismic Sonars (party progress counts since Patch #5).",
+      "icon": "circuit-boards"
+    },
+    {
+      "code": "M31",
+      "name": "Hope.exe",
+      "stage": "Act 4 · Main",
+      "cat": "act4",
+      "district": "The Gridfall",
+      "npc": "Atlas",
+      "prereq": "Too Many Spores Spoil the Soup (M28)",
+      "unlocks": "Track scattered computer components with the Locator tool.",
+      "icon": "electronic-scraps"
+    },
+    {
+      "code": "M32",
+      "name": "Never Too Mush",
+      "stage": "Act 4 · Main",
+      "cat": "act4",
+      "district": "The Gridfall / Underground",
+      "npc": "Dr. Marie",
+      "prereq": "Blind Date, Bloom and Gloom & Hope.exe",
+      "unlocks": "Penultimate Early Access mushroom restoration quest.",
+      "icon": "oyster-mushroom-gyoza"
+    },
+    {
+      "code": "M33",
+      "name": "Rooting for Survival",
+      "stage": "Act 4 · Finale",
+      "cat": "act4",
+      "district": "Loftia City",
+      "npc": "Hazel, Herb",
+      "prereq": "Never Too Mush (M32)",
+      "unlocks": "Final live Early Access main quest (Frosted Skies build).",
+      "icon": "bioluminescent-ivy-soup"
+    },
+    {
+      "code": "S01",
+      "name": "The Extremely Secret Surprise",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Pebble",
+      "prereq": "The First Sprout (M03)",
+      "unlocks": "Welcome gift & Customization Menu intro; starts Pebblethon chain.",
+      "icon": "fabric-scraps"
+    },
+    {
+      "code": "S02",
+      "name": "First Stitch",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Linda",
+      "prereq": "City Tour (M04)",
+      "unlocks": "Build Tailoring Station & craft first outfit; opens Linda's fashion chain.",
+      "icon": "cotton"
+    },
+    {
+      "code": "S03",
+      "name": "Home Décor Crisis",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Estella",
+      "prereq": "City Tour (M04)",
+      "unlocks": "Craft Carpentry Station & first furniture; required to open Estella's Holiday Shop.",
+      "icon": "estella-cozy-coffee-table"
+    },
+    {
+      "code": "S04",
+      "name": "Let the Pebblethon Begin",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Pebble",
+      "prereq": "Permission to Glide (M05) + City Tour (M04) + S01",
+      "unlocks": "Social minigame intro; opens Bonk Challenge, Project Runway & Cozy Corners.",
+      "icon": "scrambled-coordinates"
+    },
+    {
+      "code": "S05",
+      "name": "Ready for the Rumble",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Amani",
+      "prereq": "Permission to Glide (M05)",
+      "unlocks": "Acquire 3 Progression Skills & claim a Building Permit; unlocks Your Daily Do-Good.",
+      "icon": "hammer-lv-2"
+    },
+    {
+      "code": "S06",
+      "name": "A Thread of Inspiration",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Linda",
+      "prereq": "First Stitch (S02)",
+      "unlocks": "Inspire Linda to unlock new tailoring designs and Our First Collection.",
+      "icon": "fabric-scraps"
+    },
+    {
+      "code": "S07",
+      "name": "Creative Block",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Estella",
+      "prereq": "Home Décor Crisis (S03)",
+      "unlocks": "Inspire Estella for expanded carpentry decor; unlocks Home Sweet Home.",
+      "icon": "estella-books"
+    },
+    {
+      "code": "S08",
+      "name": "Pebblethon: The Bonk Challenge",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Pebble",
+      "prereq": "Let the Pebblethon Begin (S04)",
+      "unlocks": "Bonk another player in Loftia City; unlocks The Bounce Challenge.",
+      "icon": "bounce-shoes"
+    },
+    {
+      "code": "S09",
+      "name": "The Shared Table",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Kun, Jun",
+      "prereq": "Adventure Awaits! (M06)",
+      "unlocks": "Introduces Jun and Global Village donations (cooking & vendor discounts).",
+      "icon": "tomato-soup"
+    },
+    {
+      "code": "S10",
+      "name": "Your Daily Do-Good",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Amani",
+      "prereq": "Ready for the Rumble (S05) + Adventure Awaits! (M06)",
+      "unlocks": "Introduces Project Bots & World Projects (Dome, Wind Turbine, Kindwood Tree).",
+      "icon": "estella-large-snowy-pine-tree"
+    },
+    {
+      "code": "S11",
+      "name": "Home Sweet Home",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Estella",
+      "prereq": "Creative Block (S07)",
+      "unlocks": "Craft and place 10 different decorations; unlocks Cozy Corners.",
+      "icon": "estella-cozy-couch"
+    },
+    {
+      "code": "S12",
+      "name": "Our First Collection",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Linda",
+      "prereq": "A Thread of Inspiration (S06)",
+      "unlocks": "Craft 5 different outfits; unlocks Project Runway.",
+      "icon": "cotton"
+    },
+    {
+      "code": "S13",
+      "name": "Pebblethon: The Bounce Challenge",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Pebble",
+      "prereq": "Pebblethon: The Bonk Challenge (S08)",
+      "unlocks": "Play Don't Drop the Ball with another player; required prereq for The Secret Loftian.",
+      "icon": "bounce-shoes"
+    },
+    {
+      "code": "S14",
+      "name": "Cozy Corners",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Estella",
+      "prereq": "Home Sweet Home (S11) + Let the Pebblethon Begin (S04)",
+      "unlocks": "Estella's late home-decor showcase side quest.",
+      "icon": "estella-fireplace"
+    },
+    {
+      "code": "S15",
+      "name": "Food for All",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "The Hanging Gardens",
+      "npc": "Herb, Arlo",
+      "prereq": "A Call From the Gardens (M10)",
+      "unlocks": "Introduces instanced Community Farms and cooperative harvests.",
+      "icon": "tomato"
+    },
+    {
+      "code": "S16",
+      "name": "It's On the House",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Milo",
+      "prereq": "A Call From the Gardens (M10)",
+      "unlocks": "Grants your first free House Improvement upgrade from Milo.",
+      "icon": "adobe"
+    },
+    {
+      "code": "S17",
+      "name": "Project Runway",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Linda",
+      "prereq": "Our First Collection (S12) + Let the Pebblethon Begin (S04)",
+      "unlocks": "Bandstand fashion showcase with Linda in Loftia City.",
+      "icon": "banana-leather"
+    },
+    {
+      "code": "S18",
+      "name": "The Real Treasure",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Multi-District",
+      "npc": "Cella",
+      "prereq": "A Call From the Gardens (M10)",
+      "unlocks": "Find 3 Regular Keys and test Cella's Treasure Hunt chest loop.",
+      "icon": "memory-tiles"
+    },
+    {
+      "code": "S19",
+      "name": "Community Effort",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "The Hanging Gardens",
+      "npc": "Kassim",
+      "prereq": "Everything Is Connected (M14)",
+      "unlocks": "Donate to a Contribution Bin to earn Sol currency and ecosystem rewards.",
+      "icon": "rainbow-trout"
+    },
+    {
+      "code": "S20",
+      "name": "Fur Real?",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Loftia City",
+      "npc": "Joanna",
+      "prereq": "Notes From the Fauna (M16)",
+      "unlocks": "Forage & salvage 10 clues in Loftia City to unlock and adopt the Cat pet.",
+      "icon": "carrot"
+    },
+    {
+      "code": "S21",
+      "name": "Ivy Investigation",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "The Hanging Gardens",
+      "npc": "Hazel",
+      "prereq": "Everything Is Connected (M14)",
+      "unlocks": "Gather Bioluminescent Ivy in Hanging Gardens for Hazel's study.",
+      "icon": "bioluminescent-ivy"
+    },
+    {
+      "code": "S22",
+      "name": "Dance Class",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "The Gridfall",
+      "npc": "Leela",
+      "prereq": "The Case of the Missing Curator (M19)",
+      "unlocks": "Charge batteries on Gridfall's dance floor; unlocks Slip, Zip, Hooray!",
+      "icon": "power-cable"
+    },
+    {
+      "code": "S23",
+      "name": "Home Is Where the Leak Is",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "The Gridfall",
+      "npc": "Milo, Dr. Marie",
+      "prereq": "The Case of the Missing Curator (M19)",
+      "unlocks": "Repair leaking hydroponics pipes in Patchwork Plaza for Dr. Marie.",
+      "icon": "glass"
+    },
+    {
+      "code": "S24",
+      "name": "Slip, Zip, Hooray!",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "The Gridfall",
+      "npc": "Leela",
+      "prereq": "Dance Class (S22)",
+      "unlocks": "Craft Rail Boots, find Striker/Lighter/Breaker on Air Rails; awards Conga emote.",
+      "icon": "rail-boots"
+    },
+    {
+      "code": "S25",
+      "name": "Lost in Translation",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "The Gridfall",
+      "npc": "Atlas",
+      "prereq": "The Art of Letting Go (M23)",
+      "unlocks": "Find Old Earth artifacts (Used Ring Toss) for Atlas's Museum.",
+      "icon": "rubber"
+    },
+    {
+      "code": "S26",
+      "name": "Fur-ther Investigation",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "Multi-District",
+      "npc": "Mita, Joanna",
+      "prereq": "Mending What's Broken (M25)",
+      "unlocks": "Collect multi-district clues to unlock and adopt the Capybara pet.",
+      "icon": "pineapple"
+    },
+    {
+      "code": "S27",
+      "name": "All Paws on Deck",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "The Hanging Gardens",
+      "npc": "Joanna",
+      "prereq": "Too Many Spores (M28) + Fur-ther Investigation (S26)",
+      "unlocks": "Frosted Skies quest: unlocks Inspire Joanna and all 7 Pet Style bundles.",
+      "icon": "carrot"
+    },
+    {
+      "code": "S28",
+      "name": "The Secret Loftian",
+      "stage": "Side Quest",
+      "cat": "side",
+      "district": "All 3 Districts",
+      "npc": "Pebble + 10 Loftians",
+      "prereq": "Too Many Spores (M28) + Bounce Challenge (S13)",
+      "unlocks": "Frosted Skies 11-step gift chain across all districts; awards Bubble Wand.",
+      "icon": "locator"
+    }
+  ],
+  "reviewSnapshot": {
+    "checkedDate": "December 27, 2026",
+    "englishLabel": "Very Positive",
+    "englishPct": 89,
+    "englishCount": 1437,
+    "recentLabel": "Very Positive",
+    "recentPct": 88,
+    "recentCount": 390,
+    "allLangLabel": "Very Positive",
+    "allLangCount": 2004
+  },
+  "reviewDimensions": [
+    {
+      "area": "World & Solarpunk Art",
+      "icon": "propeller",
+      "verdict": "Standout",
+      "badge": "default",
+      "strengths": "Bright floating-island verticality across Loftia City, Hanging Gardens, and Gridfall with zero-combat exploration, air rails, and gliding.",
+      "tradeoffs": "Only 3 launch districts are live in Early Access; extra biomes and regions are slated for 2027 updates."
+    },
+    {
+      "area": "Housing & Customization",
+      "icon": "estella-cozy-couch",
+      "verdict": "Standout",
+      "badge": "default",
+      "strengths": "Off-grid placement, piece-by-piece furniture recoloring, 200 Other Placeables cap, and seasonal island plots (Autumn & Snowy Island).",
+      "tradeoffs": "Expanding building Permits requires steady Dew and Bloom farming from Amani's 11 upgrade tiers."
+    },
+    {
+      "area": "Co-op & Solo Flexibility",
+      "icon": "scrambled-coordinates",
+      "verdict": "Strong",
+      "badge": "default",
+      "strengths": "All 33 main quests and 28 side quests are playable solo, while Community Farms, World Projects, and Player Trading add optional social warmth.",
+      "tradeoffs": "Always-online requirement means no offline mode and occasional downtime during patches (such as the 1-hour Dec 29 Patch #6 window)."
+    },
+    {
+      "area": "Progression & Questline",
+      "icon": "hammer-lv-2",
+      "verdict": "Solid / Grindy",
+      "badge": "uncommon",
+      "strengths": "Clear tool milestones (Glider, Collector Rod, Bounce Shoes, Locator, Rail Boots) and 61 active quests give structured long-term goals.",
+      "tradeoffs": "Mid-game leans heavily on fetch tasks, salvaging respawn timers (Carbon Fiber, Magnets), and Research Station donation bundles."
+    },
+    {
+      "area": "Monetization & Value",
+      "icon": "radish-kimchi",
+      "verdict": "Fair / Debated",
+      "badge": "uncommon",
+      "strengths": "One-time buy-to-play ($29.99 reg.; $23.99 Steam Winter Sale through Jan 4, 2027), zero gacha, zero pay-to-win, and all 2027 content updates are free.",
+      "tradeoffs": "Some buyers push back against an optional cosmetic shop (Backer Boutique, $2–$8) and passes existing inside a paid Early Access title."
+    },
+    {
+      "area": "Technical & Steam Deck",
+      "icon": "gears",
+      "verdict": "Solid",
+      "badge": "default",
+      "strengths": "Full native controller support, smooth 30–40 FPS Steam Deck playability, and 6 rapid Early Access patches plus Frosted Skies in under two months.",
+      "tradeoffs": "Manual tool swapping, inventory UX polish, and occasional server latency/rubberbanding remain active Early Access rough edges."
+    }
+  ],
+  "reviewProsCons": [
+    {
+      "topic": "Visuals & Atmosphere",
+      "pro": "Optimistic solarpunk palette, relaxing music, and memorable landmarks like the Bamboo Forest, Overgrowth, and Gridfall Air Rails.",
+      "con": "Zero combat or high-stakes action—players looking for dungeons, bosses, or survival pressure will find the pace too gentle."
+    },
+    {
+      "topic": "Housing & Outfits",
+      "pro": "Most outfits, furniture sets, and 7 earnable pets unlock strictly through gameplay, crafting, and seasonal Dew shops (like Estella's 23 winter items).",
+      "con": "Optional paid cosmetics in the Backer Boutique draw criticism from players who prefer zero cash shops in a $29.99 buy-to-play release."
+    },
+    {
+      "topic": "Gameplay Loop & Quests",
+      "pro": "61 active quests (33 main + 28 side) plus Hydrofarms, 28 fish species, 30 datapads, and Cloud Adventures deliver dozens of hours of cozy tasks.",
+      "con": "Gathering chains and Research Station bundle gates can feel repetitive, and NPC dialogue/friendship depth awaits the confirmed 2027 NPC Friendships update."
+    },
+    {
+      "topic": "Multiplayer & Servers",
+      "pro": "Seamless shared neighborhoods, optional 100m Player Trading, and cooperative World Projects (Dome, Wind Turbine, Kindwood Tree) with zero solo penalties.",
+      "con": "Requires a persistent internet connection even when playing solo; scheduled server maintenance temporarily pauses access."
+    },
+    {
+      "topic": "Early Access Cadence",
+      "pro": "Fast studio turnaround since Nov 3, 2026: 5 stability patches, the free Frosted Skies update (Dec 17), and Patch #6 scheduled for Dec 29.",
+      "con": "Headline social features—Study Cafe, Clubs, NPC Friendships, new districts, and the Nintendo Switch port—are still slated for 2027."
+    },
+    {
+      "topic": "Controls & Platforms",
+      "pro": "Runs natively on Windows PC, macOS (Steam & Epic), and Steam Deck with full controller prompts and Frosted Skies radial shortcuts.",
+      "con": "No active free public demo after October's Next Fest, and no announced dates yet for Switch 2, PS5, Xbox, or mobile."
     }
   ]
 }

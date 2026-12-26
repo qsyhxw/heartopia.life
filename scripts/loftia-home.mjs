@@ -108,6 +108,14 @@ export function renderHome({headScripts, adUnits}) {
   const patchChangesCount = String((catalog.patchChanges || []).length);
   const eaPatchCount = String((catalog.maintenanceWindows || []).filter(m => !/launch/i.test(m.release) && !/scheduled/i.test(m.status)).length);
   const roadmapMilestonesCount = String((catalog.roadmapMilestones || []).length);
+  const questlineItems = catalog.questlineEntries || [];
+  const questlineTotalCount = String(questlineItems.length);
+  const mainQuestsCount = String(questlineItems.filter(q => q.cat !== 'side').length);
+  const sideQuestsCount = String(questlineItems.filter(q => q.cat === 'side').length);
+  const revSnap = catalog.reviewSnapshot || {};
+  const revEnPct = String(revSnap.englishPct ?? '');
+  const revEnCount = Number.isFinite(Number(revSnap.englishCount)) ? Number(revSnap.englishCount).toLocaleString('en-US') : '';
+  const revAllCount = Number.isFinite(Number(revSnap.allLangCount)) ? Number(revSnap.allLangCount).toLocaleString('en-US') : '';
   const expandMetricText = s => String(s ?? '')
     .replaceAll('{{ESTELLA_COUNT}}', estellaCount)
     .replaceAll('{{ESTELLA_TOTAL_DEW}}', estellaTotalDew)
@@ -115,7 +123,13 @@ export function renderHome({headScripts, adUnits}) {
     .replaceAll('{{EA_PATCH_COUNT}}', eaPatchCount)
     .replaceAll('{{ROADMAP_MILESTONES_COUNT}}', roadmapMilestonesCount)
     .replaceAll('{{MATERIALS_COUNT}}', String(matCount))
-    .replaceAll('{{TOOLS_COUNT}}', String(catalog.tools.length));
+    .replaceAll('{{TOOLS_COUNT}}', String(catalog.tools.length))
+    .replaceAll('{{QUESTLINE_TOTAL_COUNT}}', questlineTotalCount)
+    .replaceAll('{{MAIN_QUESTS_COUNT}}', mainQuestsCount)
+    .replaceAll('{{SIDE_QUESTS_COUNT}}', sideQuestsCount)
+    .replaceAll('{{REVIEW_EN_PCT}}', revEnPct)
+    .replaceAll('{{REVIEW_EN_COUNT}}', revEnCount)
+    .replaceAll('{{REVIEW_ALL_COUNT}}', revAllCount);
 
   // Compute economy highlights dynamically from catalog.json (M-02)
   const topCrop = [...catalog.crops].sort((a, b) => b.dewPerHour - a.dewPerHour)[0];

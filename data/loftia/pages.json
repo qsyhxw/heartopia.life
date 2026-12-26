@@ -409,10 +409,10 @@
     "alt": "Nine Loftia players posing together in front of a customized island house and grape trellises",
     "caption": "Shared island visits, outfit customization, and neighborhood farming sit at the core of Loftia Early Access.",
     "related": [
+      "review",
       "platforms",
       "vs-heartopia-palia",
-      "beginner-guide",
-      "steam-deck"
+      "roadmap"
     ],
     "sections": [
       [
@@ -427,11 +427,75 @@
       ],
       [
         "Key trade-offs before buying",
-        "<p>Loftia's core loop is deliberately methodical: unlocking higher-tier zones and mobility gear (Bounce Shoes, Locator, Rail Boots) requires completing fishing and material research bundles. Because <strong>no public free demo is active</strong> after the October 2026 Steam Next Fest window ended (see our <a href='/loftia/platforms/#demo-status'>demo status check</a>), review our <a href='/loftia/materials/'>materials chain</a> and <a href='/loftia/tools-upgrades/'>tools upgrade guide</a> first to confirm that step-by-step crafting fits your taste. If you were waiting for a discount, the Steam Winter Sale cuts the $29.99 USD regular price by <strong>20% to $23.99 USD</strong> from December 17, 2026 (1:00 PM EST) to January 4, 2027 (1:00 PM EST).</p><p>Still deciding between cozy MMOs? Compare pricing, platforms, and progression side by side in <a href='/loftia/vs-heartopia-palia/'>Loftia vs Heartopia vs Palia</a>, or inspect system requirements on the <a href='/loftia/platforms/'>platforms page</a>. Check current regional pricing directly on the <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>Loftia Steam Store page ↗</a>.</p>",
+        "<p>Loftia's core loop is deliberately methodical: unlocking higher-tier zones and mobility gear (Bounce Shoes, Locator, Rail Boots) requires completing fishing and material research bundles. Because <strong>no public free demo is active</strong> after the October 2026 Steam Next Fest window ended (see our <a href='/loftia/platforms/#demo-status'>demo status check</a>), review our <a href='/loftia/materials/'>materials chain</a> and <a href='/loftia/tools-upgrades/'>tools upgrade guide</a> first to confirm that step-by-step crafting fits your taste. If you were waiting for a discount, the Steam Winter Sale cuts the $29.99 USD regular price by <strong>20% to $23.99 USD</strong> from December 17, 2026 (1:00 PM EST) to January 4, 2027 (1:00 PM EST).</p><p>Want the full 6-pillar breakdown, <strong>{{REVIEW_EN_PCT}}% Very Positive Steam review score ({{REVIEW_EN_COUNT}} English / {{REVIEW_ALL_COUNT}} total reviews)</strong>, and detailed pros vs. cons? Read our <a href='/loftia/review/'>Loftia Early Access Review</a>, or check upcoming 2027 systems on the <a href='/loftia/roadmap/'>Loftia 2027 Roadmap</a>. Still deciding between cozy MMOs? Compare pricing, platforms, and progression side by side in <a href='/loftia/vs-heartopia-palia/'>Loftia vs Heartopia vs Palia</a>, or inspect system requirements on the <a href='/loftia/platforms/'>platforms page</a>. Check current regional pricing directly on the <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>Loftia Steam Store page ↗</a>.</p>",
         "trade-offs"
       ]
     ],
-    "updated": "December 22, 2026 · Frosted Skies Update"
+    "updated": "December 27, 2026 · Frosted Skies Update"
+  },
+  {
+    "slug": "review",
+    "title": "Loftia Review (Early Access): Steam Score, Pros & Cons",
+    "fullTitle": "Loftia Review (Early Access): Steam Score, Pros & Cons",
+    "shortTitle": "Early Access Review",
+    "description": "Loftia Early Access review (Dec 27, 2026): {{REVIEW_EN_PCT}}% Very Positive ({{REVIEW_EN_COUNT}} Steam reviews), pros, cons, playtime, monetization & verdict.",
+    "cardHint": "Dec 27 Steam score ({{REVIEW_EN_PCT}}% Very Positive across {{REVIEW_EN_COUNT}} EN reviews), 6-pillar review, pros/cons & playtime.",
+    "updated": "December 27, 2026 · Frosted Skies Update",
+    "format": "platform",
+    "filterJs": false,
+    "image": "frames/steam-reviews-en.webp",
+    "imageWidth": 960,
+    "imageHeight": 134,
+    "alt": "Official English Steam customer review summary for Loftia showing Very Positive across 1,437 English reviews, 2,004 total all-language reviews, and 390 recent reviews",
+    "caption": "Live official English Steam Customer Reviews summary for Loftia captured December 27, 2026 (AppID 2320980).",
+    "answer": "As of December 27, 2026 (Frosted Skies Update), Loftia holds a Very Positive Steam rating—{{REVIEW_EN_PCT}}% across {{REVIEW_EN_COUNT}} English reviews ({{REVIEW_RECENT_PCT}}% across {{REVIEW_RECENT_COUNT}} recent 30-day reviews; {{REVIEW_ALL_COUNT}} total across all languages). It excels as a relaxing, zero-combat solarpunk life-sim with strong housing customization, solo-friendly MMO progression, and fast free updates, while its main Early Access drawbacks are mid-game gathering grind, always-online requirements, and debate around optional paid cosmetics in a $29.99 ($23.99 on sale) game.",
+    "firstScreenHtml": "{{REVIEW_SNAPSHOT_TABLE}}",
+    "sections": [
+      [
+        "Early Access review breakdown across 6 core pillars",
+        "<p>Evaluating Loftia fairly means judging what is playable in the <strong>Frosted Skies</strong> build rather than future 1.0 promises. Here is how all six pillars hold up today:</p>{{REVIEW_DIMENSIONS_TABLE}}<figure><img src=\"/assets/loftia/frames/coop-island-trellis.webp\" alt=\"Nine Loftia players standing together outside a custom decorated sky-island home with grape trellises\" width=\"960\" height=\"527\" loading=\"lazy\"><figcaption>Island decorating, outfit customization, and low-pressure co-op neighborhoods are Loftia's highest-praised strengths in Early Access.</figcaption></figure>",
+        "verdict-breakdown"
+      ],
+      [
+        "Loftia pros and cons: what players love vs. common criticisms",
+        "<p>Across Steam user reviews, cozy-game outlets, and community discussions since the November 3, 2026 launch, praise and criticism cluster tightly around the same six design choices:</p>{{REVIEW_PROS_CONS_TABLE}}",
+        "pros-cons"
+      ],
+      [
+        "Playtime, content depth & monetization reality check",
+        "<ul><li><strong>How long is Loftia in Early Access?</strong> The current build contains <strong>33 main quests and 28 side quests</strong> (see the full <a href='/loftia/questline/'>61-quest database</a>), 3 districts, 28 fish species, 23 crops, 30 datapads, 7 adoptable pets, and 11 island Permit categories. Community-reported playtime typically ranges from <strong>30 to 60 hours</strong> to finish the main questline and unlock Gridfall tools, and <strong>80 to 100+ hours</strong> for completionists maxing permits, pets, and island builds.</li><li><strong>Is Loftia pay-to-win or gacha?</strong> No. Loftia is a one-time buy-to-play release (<strong>$29.99 USD regular</strong>; <strong>$23.99 USD</strong> 20% off during the Steam Winter Sale through January 4, 2027) with zero gacha banners, zero power boosts, and free content updates. Optional cosmetic items sit in the Backer Boutique ($2–$8), while the vast majority of outfits and decor—including all 23 items in Estella's Holiday Shop—are earned in-game with Dew, Blooms, or Sols.</li><li><strong>Why is there no Metacritic or OpenCritic score yet?</strong> Because Loftia is still in Early Access, major review outlets have largely held formal scored reviews until 1.0. Early indie and cozy-gaming reviews highlight the art direction and freedom in home decorating while docking points for Early Access fetch-quest repetition and unfinished social features.</li><li><strong>What is still missing until 2027 / 1.0?</strong> Study Cafe, Clubs, dedicated NPC Friendships, extra biomes/questlines, and the Nintendo Switch port are all officially confirmed for 2027 updates—track exact status on our <a href='/loftia/roadmap/'>Loftia 2027 Roadmap</a>.</li></ul>",
+        "playtime-depth"
+      ],
+      [
+        "Final verdict: should you buy Loftia now or wait for 1.0?",
+        "<div class='table-wrap'><table><thead><tr><th>Player Type</th><th>Verdict (Dec 2026)</th><th>Best Next Step</th></tr></thead><tbody><tr><td><strong>Cozy builders, gatherers &amp; solarpunk fans on PC/Mac/Steam Deck</strong></td><td><strong>Buy now (especially at $23.99 before Jan 4)</strong></td><td>Strong 89% Very Positive reception, dozens of hours of content live now, and all 2027 expansions included free. Check our <a href='/loftia/steam-deck/'>Steam Deck Settings</a> if playing handheld.</td></tr><tr><td><strong>Players wanting deep NPC romance/friendships, Study Cafe, or Clubs</strong></td><td><strong>Wait for 2027 updates</strong></td><td>Core gathering and housing are fun today, but the flagship social systems are not live yet. Follow milestones on our <a href='/loftia/roadmap/'>2027 Roadmap</a>.</td></tr><tr><td><strong>Offline-only, console-only, or combat-focused players</strong></td><td><strong>Skip / Wait for Switch 2027</strong></td><td>Loftia is strictly always-online with zero combat, and Nintendo Switch is slated for 2027 (no PS5/Xbox/mobile dates). Compare alternatives in <a href='/loftia/vs-heartopia-palia/'>Loftia vs Heartopia vs Palia</a>.</td></tr></tbody></table></div><p>Want a shorter purchase checklist before checkout? Read our <a href='/loftia/buying-checklist/'>Before You Buy guide</a> or check live regional pricing and specs on the <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>Loftia Steam Store page ↗</a> and the <a href='https://loftia.gg/early-access' rel='noopener noreferrer' target='_blank'>official Early Access FAQ ↗</a>.</p>",
+        "buy-or-wait"
+      ]
+    ],
+    "faq": [
+      [
+        "Is Loftia good right now in Early Access?",
+        "Yes for cozy life-sim and decorating fans. As of December 27, 2026, Loftia holds an 89% Very Positive rating across 1,437 English Steam reviews (88% across 390 recent reviews), backed by strong solarpunk visuals, deep home customization, solo-friendly progression, and frequent free updates like Frosted Skies. Players who dislike gathering grind or always-online requirements should wait for 1.0."
+      ],
+      [
+        "What is Loftia's Steam review score?",
+        "On December 27, 2026, Loftia's Steam score is Very Positive across the board: 89% positive from 1,437 English reviews, 88% positive from 390 recent 30-day reviews, and Very Positive across 2,004 total all-language reviews."
+      ],
+      [
+        "How many hours of content does Loftia Early Access have?",
+        "The Frosted Skies build includes 33 main quests, 28 side quests, 3 districts, 28 fish species, 7 pets, and 11 island Permit tiers. Community-reported playtime typically runs 30 to 60 hours for main progression and 80 to 100+ hours for decorating and completionist goals."
+      ],
+      [
+        "Does Loftia have microtransactions or pay-to-win?",
+        "Loftia has zero pay-to-win mechanics and zero gacha. It is buy-to-play ($29.99 regular; $23.99 during the Steam Winter Sale through January 4, 2027) with free future content updates, plus an optional cosmetic-only shop (Backer Boutique, $2–$8) that some buyers still note as a trade-off on a paid Early Access title."
+      ]
+    ],
+    "related": [
+      "buying-checklist",
+      "vs-heartopia-palia",
+      "roadmap",
+      "questline"
+    ]
   },
   {
     "slug": "money-making",
@@ -576,9 +640,9 @@
     "alt": "Loftia Pebblet tablet interface showing the locked Progression icon with a padlock and Dew/Bloom currency bar",
     "caption": "The locked Progression icon inside Pebblet—speak with Amani in Loftia City to unlock it.",
     "related": [
+      "questline",
       "tools-upgrades",
       "money-making",
-      "fishing",
       "quests"
     ],
     "sections": [
@@ -589,7 +653,7 @@
       ],
       [
         "All 33 Loftia main quests in order",
-        "<p>Use this full Early Access questline table to see which NPC unlocks Gridfall, Fishing, Pets, Pineapple Seeds, and Kun's Lv.3 money-making recipes:</p>{{QUESTS_TABLE}}<figure><img src=\"/assets/loftia/frames/bounce-shoes-quest-hud.webp\" alt=\"Loftia island at night showing the Hot Air Balloon fast-travel landmark and active main quest HUD\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Since Patch #5, use the Hot Air Balloon to fast-travel between Loftia City, Hanging Gardens, and Gridfall once visited.</figcaption></figure>",
+        "<p>Use this quick 33-quest table to see which NPC unlocks Gridfall, Fishing, Pets, Pineapple Seeds, and Kun's Lv.3 money-making recipes—or open our searchable <a href='/loftia/questline/'>Full Loftia Questline Database (33 Main + 28 Side Quests)</a> to filter by act, prerequisite, and endgame milestones:</p>{{QUESTS_TABLE}}<figure><img src=\"/assets/loftia/frames/bounce-shoes-quest-hud.webp\" alt=\"Loftia island at night showing the Hot Air Balloon fast-travel landmark and active main quest HUD\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Since Patch #5, use the Hot Air Balloon to fast-travel between Loftia City, Hanging Gardens, and Gridfall once visited.</figcaption></figure>",
         "quest-order"
       ],
       [
@@ -598,7 +662,7 @@
         "mistakes"
       ]
     ],
-    "updated": "December 22, 2026 · Frosted Skies Update"
+    "updated": "December 27, 2026 · Frosted Skies Update"
   },
   {
     "slug": "platforms",
@@ -665,15 +729,15 @@
     "alt": "Gridfall Patchwork Plaza with Lockbox crate and Locator equipped during mid-game quests",
     "caption": "Gridfall's Patchwork Plaza—starting hub for Urbex doors, Lockboxes, and Leela's rail-crew search.",
     "related": [
-      "rail-boots",
-      "beginner-guide",
-      "tools-upgrades",
-      "materials"
+      "questline",
+      "secret-loftian",
+      "frosted-skies",
+      "rail-boots"
     ],
     "sections": [
       [
         "Slip, Zip, Hooray! (Where to find Striker, Lighter, and Breaker)",
-        "<p>Leela's side quest (#24, unlocked after <em>Dance Class</em>) sends you to locate her three missing dance crew members—<strong>Striker, Lighter, and Breaker</strong>—across Gridfall:</p><ol><li>First claim the <strong>Electric Dreams</strong> reward at the Museum Research Station and craft <a href='/loftia/rail-boots/'>Rail Boots</a> (5 Magnets, 3 Carbon Fiber at Project Station Lv.3).</li><li>Equip Rail Boots and ride Gridfall's elevated <strong>Air Rails</strong> to upper rooftops and structural ledges unreachable on foot.</li><li>Glide off each rail junction onto the upper platforms to talk to Striker, Lighter, and Breaker one by one.</li><li>Return to Leela to complete the quest and unlock the <strong>Conga emote</strong>.</li></ol>",
+        "<p>Looking for the complete ordered list of all 33 main quests and 28 side quests with prerequisites? Open our searchable <a href='/loftia/questline/'>Loftia Full Questline Database (61 Quests)</a>. Below are step-by-step unblocks for the quests players get stuck on most often:</p><p>Leela's side quest (#24, unlocked after <em>Dance Class</em>) sends you to locate her three missing dance crew members—<strong>Striker, Lighter, and Breaker</strong>—across Gridfall:</p><ol><li>First claim the <strong>Electric Dreams</strong> reward at the Museum Research Station and craft <a href='/loftia/rail-boots/'>Rail Boots</a> (5 Magnets, 3 Carbon Fiber at Project Station Lv.3).</li><li>Equip Rail Boots and ride Gridfall's elevated <strong>Air Rails</strong> to upper rooftops and structural ledges unreachable on foot.</li><li>Glide off each rail junction onto the upper platforms to talk to Striker, Lighter, and Breaker one by one.</li><li>Return to Leela to complete the quest and unlock the <strong>Conga emote</strong>.</li></ol>",
         "slip-zip-hooray"
       ],
       [
@@ -692,7 +756,71 @@
         "dome-turbine"
       ]
     ],
-    "updated": "December 21, 2026 · Frosted Skies Update"
+    "updated": "December 27, 2026 · Frosted Skies Update"
+  },
+  {
+    "slug": "questline",
+    "title": "Loftia Questline: All 33 Main & 28 Side Quests in Order",
+    "fullTitle": "Loftia Questline: All 33 Main & 28 Side Quests in Order",
+    "shortTitle": "Full Questline (61)",
+    "description": "Full Loftia questline: all {{MAIN_QUESTS_COUNT}} main quests across 4 acts, {{SIDE_QUESTS_COUNT}} side quests with prerequisites, final quest #33 & endgame.",
+    "cardHint": "Searchable database of all {{MAIN_QUESTS_COUNT}} main quests (4 acts) and {{SIDE_QUESTS_COUNT}} side quests, prerequisites & endgame.",
+    "updated": "December 27, 2026 · Frosted Skies Update",
+    "format": "database",
+    "filterJs": true,
+    "image": "frames/bounce-shoes-quest-hud.webp",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "alt": "Loftia night sky island showing the Hot Air Balloon landmark and active main quest tracker on the HUD",
+    "caption": "Active Early Access quest tracking across Loftia's floating districts—enable the Frosted Skies Compass in Gameplay Settings to pin quest NPCs.",
+    "answer": "Loftia's Early Access questline currently spans {{QUESTLINE_TOTAL_COUNT}} active quests: {{MAIN_QUESTS_COUNT}} main story quests across 4 acts (ending with #33 Rooting for Survival) plus {{SIDE_QUESTS_COUNT}} side quests (including Frosted Skies' The Secret Loftian and All Paws on Deck). Filter the complete ordered database below by Act, District, NPC, or prerequisite.",
+    "firstScreenHtml": "<p class=\"lf-notice\"><strong>Stuck on a specific objective right now?</strong> Jump to step-by-step unblocks for <em>Slip, Zip, Hooray!</em>, <em>Following The Crumbs</em>, and <em>Kindwood Tree</em> in our <a href='/loftia/quests/'>Stuck Quests Walkthroughs</a>, or open the 11-step <a href='/loftia/secret-loftian/'>Secret Loftian guide</a>.</p>{{QUESTLINE_TABLE}}",
+    "sections": [
+      [
+        "4-act main story progression & major unlocks",
+        "<p>Every major tool, district, and money-making recipe in Loftia is gated behind one of four Early Access main story acts. Follow this high-level arc to see what unlocks next:</p><div class='table-wrap'><table><thead><tr><th>Story Act</th><th>Quest Range</th><th>Primary District</th><th>Core Unlocks &amp; Milestones</th></tr></thead><tbody><tr><td><strong>Act 1: Arrival &amp; Flight</strong></td><td><strong>M01–M09</strong> (9 quests)</td><td>Loftia City</td><td>Island home, Hammer, Hazel's Seed Shop, Amani's Permits, Glider, Refining Station Lv.1, Cloud Adventures &amp; Daily Goodies Chest.</td></tr><tr><td><strong>Act 2: Ecological Research</strong></td><td><strong>M10–M17</strong> (8 quests)</td><td>The Hanging Gardens</td><td>Airtram &amp; Community Farms, Collector Rod (<a href='/loftia/fishing/'>Fishing</a>), Central Lake Research Station, Pineapple Seeds, first pet (Small Dog), Bounce Shoes path.</td></tr><tr><td><strong>Act 3: Salvage &amp; Restoration</strong></td><td><strong>M18–M25</strong> (8 quests)</td><td>The Gridfall</td><td>Wrench, Project Station Lv.3, Museum Research Station (<a href='/loftia/rail-boots/'>Rail Boots</a>), Urbex tunnels, 3x free <a href='/loftia/carbon-fiber/'>Carbon Fiber</a>, Kun's Lv.3 +45 Dew dishes.</td></tr><tr><td><strong>Act 4: Underground Finale</strong></td><td><strong>M26–M33</strong> (8 quests)</td><td>Underground / All Districts</td><td>Dr. Marie's Mushroom Cave, Haditha Cavefish (<em>Blind Date</em>), Seismic Sonars (<em>Bloom and Gloom</em>), <em>Hope.exe</em>, and EA finale <strong>#33 Rooting for Survival</strong>.</td></tr></tbody></table></div><figure><img src=\"/assets/loftia/frames/underground-story-npcs.webp\" alt=\"Loftia main questline NPCs gathered inside the underground mushroom chamber during Act 4\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Act 4 brings Pebble, Dr. Marie, Atlas, and Loftia's core cast into the underground Mushroom Cave storyline.</figcaption></figure>",
+        "act-breakdown"
+      ],
+      [
+        "6 high-value side quest chains you should not skip",
+        "<p>While side quests are optional for reaching <em>Rooting for Survival</em>, six specific chains unlock permanent pets, mobility emotes, seasonal shops, and island upgrades:</p><ul><li><strong>Pet Adoption &amp; Pet Styles (S20 -> S26 -> S27):</strong> Clear <em>Fur Real?</em> (Cat after M16), <em>Fur-ther Investigation</em> (Capybara after M25), and Frosted Skies' <em>All Paws on Deck</em> (after M28 + S26) to unlock Inspire Joanna and all 7 Pet Style bundles. See all companions in our <a href='/loftia/pets/'>All 7 Pets Guide</a>.</li><li><strong>Estella's Decor &amp; Holiday Shop Chain (S03 -> S07 -> S11 -> S14):</strong> Starting with <em>Home Décor Crisis</em> after <em>City Tour</em> unlocks Carpentry and satisfies one of the two prerequisites for <a href='/loftia/frosted-skies/'>Estella's 23-item Holiday Shop</a>.</li><li><strong>Pebblethon &amp; The Secret Loftian (S01 -> S04 -> S08 -> S13 -> S28):</strong> Complete Pebble's social challenges through <em>The Bounce Challenge</em> plus M28 to unlock Frosted Skies' 11-step <a href='/loftia/secret-loftian/'>Secret Loftian</a> chain and the Bubble Wand.</li><li><strong>Leela's Rail Boots &amp; Dance Chain (S22 -> S24):</strong> Complete <em>Dance Class</em> after M19, then craft <a href='/loftia/rail-boots/'>Rail Boots</a> to finish <em>Slip, Zip, Hooray!</em> for the Conga emote.</li><li><strong>Amani's Permits &amp; World Projects (S05 -> S10):</strong> <em>Ready for the Rumble</em> and <em>Your Daily Do-Good</em> tie into Amani's <a href='/loftia/beginner-guide/#permits'>11 Island Permit tiers</a> and community World Projects (Dome, Wind Turbine, Kindwood Tree).</li><li><strong>Linda's Tailoring &amp; Milo's House Upgrade (S02 -> S06 -> S12 -> S17 &amp; S16):</strong> Unlocks full outfit crafting at the Tailoring Station plus Milo's free first House Improvement (<em>It's On the House</em>) right after reaching Hanging Gardens.</li></ul>",
+        "key-side-chains"
+      ],
+      [
+        "Most common questline bottlenecks & instant fixes",
+        "<div class='table-wrap'><table><thead><tr><th>Quest Bottleneck</th><th>Why Players Get Stuck</th><th>Fastest Fix</th></tr></thead><tbody><tr><td><strong>M03 / S05 · Locked Progression Tab</strong></td><td>Pebblet Progression icon stays padlocked after early farming.</td><td>Speak directly to Amani in Loftia City to clear her permit prompt (relog once if the tab does not refresh).</td></tr><tr><td><strong>M06 · Adventure Awaits!</strong></td><td>Daily Goodies Chest stays empty until all 3 first Coordinates are turned in.</td><td>Collect 3 starter pieces around Loftia City first—see exact spawns in <a href='/loftia/scrambled-coordinates/'>Scrambled Coordinates</a>.</td></tr><tr><td><strong>M18–M23 · Carbon Fiber &amp; Hammer Lv.3</strong></td><td>Players craft decor too early or cannot break Lockboxes in Gridfall.</td><td>Finish <em>The Art of Letting Go</em> (M23) for 3 free Carbon Fiber and follow the <a href='/loftia/carbon-fiber/'>Carbon Fiber &amp; Hammer Lv.3 route</a>.</td></tr><tr><td><strong>S24 · Slip, Zip, Hooray!</strong></td><td>Striker, Lighter, and Breaker stand on elevated Gridfall rooftops.</td><td>Claim Electric Dreams at the Museum Research Station, craft Rail Boots, and ride Air Rails (<a href='/loftia/quests/#slip-zip-hooray'>exact steps</a>).</td></tr><tr><td><strong>M26 · Following The Crumbs</strong></td><td>Scent trail near the Dome fades quickly and leads up a cliff.</td><td>Re-ping the Locator every few seconds and glide from the southern rocks to Dr. Marie (<a href='/loftia/quests/#following-the-crumbs'>walkthrough</a>).</td></tr><tr><td><strong>M29 · Blind Date</strong></td><td>Requires catching subterranean Haditha Cavefish.</td><td>Fish the Underground Cave or reach the <a href='/loftia/secret-lake/'>Secret Lake</a> with Glider Propeller or Bounce Shoes.</td></tr></tbody></table></div>",
+        "stuck-checkpoints"
+      ],
+      [
+        "What happens after #33 Rooting for Survival (Endgame & 61 vs. 64 quest note)",
+        "<p><strong>Rooting for Survival (M33)</strong> is the final live main story quest in the December 2026 Frosted Skies build. Once you finish it, your Early Access endgame shifts to five long-term progression goals while waiting for 2027 story chapters:</p><ol><li><strong>Complete all 28 side quests &amp; 30 Datapads:</strong> Finish Frosted Skies' <em>The Secret Loftian</em> and <em>All Paws on Deck</em>, then track down all <a href='/loftia/datapads/'>30 Datapads</a> across every district.</li><li><strong>Max all 11 Island Permits &amp; Dew loops:</strong> Upgrade Hydrofarms, Trellises, and Other Placeables (up to 200) using Kun's Lv.3 dishes in our <a href='/loftia/money-making/'>Money-Making &amp; Dew guide</a>.</li><li><strong>Stockpile Sols &amp; clear Frosted Skies before Jan 26:</strong> Turn in daily Contribution Bins, help finish the Kindwood Tree for Snowy Player Island, and collect Holiday Chests before rotation.</li><li><strong>Adopt &amp; max all 7 Pets to Lv.5:</strong> Unlock Pet Penguin (200 Sols) and level every companion for outfits and emotes.</li><li><strong>Watch for 2027 questline expansions:</strong> Qloud Games' Steam Early Access roadmap confirms new islands, regions, NPCs, and questlines heading toward 1.0—track upcoming drops on our <a href='/loftia/roadmap/'>Loftia 2027 Roadmap</a> and the <a href='https://store.steampowered.com/news/app/2320980' rel='noopener noreferrer' target='_blank'>official Steam News Hub ↗</a>.</li></ol><p><strong>Why some trackers list 64 quests instead of 61:</strong> Active gameplay trackers catalog <strong>61 playable quests</strong> (33 main + 28 side). Some raw datamined indexes display <strong>64 entries</strong> because they also include three legacy or transition database records (<em>Crossing the Skies</em>, <em>Yes, Chef!</em>, and <em>Lost and Found</em>) that do not appear as standard active NPC quest chains in the current Frosted Skies progression order.</p>",
+        "endgame-and-counts"
+      ]
+    ],
+    "faq": [
+      [
+        "How many main and side quests are in Loftia Early Access?",
+        "As of the December 2026 Frosted Skies update, Loftia has 61 active playable quests: 33 main story quests spanning 4 acts (Loftia City, Hanging Gardens, Gridfall, and Underground) plus 28 side quests. Some raw database trackers display 64 entries by counting 3 extra transition or legacy records."
+      ],
+      [
+        "What is the last main quest in Loftia right now?",
+        "Rooting for Survival (M33, with Hazel and Herb) is the final main story quest in the current Early Access build. Qloud Games has officially confirmed additional questlines, NPCs, and new islands will be added as free updates throughout Early Access toward 1.0."
+      ],
+      [
+        "How long does it take to finish the Loftia questline?",
+        "Community-reported completion times vary widely with decorating and farming habits: players focusing on the 33 main quests and tool unlocks typically report 30 to 60 hours, while completionists clearing all 28 side quests, permits, pets, and island builds often log 80 to 100+ hours."
+      ],
+      [
+        "Can you complete the entire Loftia questline solo?",
+        "Yes. Every main quest from #1 A Fresh Start through #33 Rooting for Survival can be completed solo. A handful of optional side tasks (such as Pebblethon's Bonk and Bounce challenges) involve another player in the shared public hub, while Patch #5 also made party progress count for Bloom and Gloom's Seismic Sonars."
+      ]
+    ],
+    "related": [
+      "quests",
+      "beginner-guide",
+      "secret-loftian",
+      "roadmap"
+    ]
   },
   {
     "slug": "vs-heartopia-palia",

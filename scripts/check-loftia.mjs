@@ -262,6 +262,57 @@ for (const reqCat of ['next', 'confirmed', 'live', 'evaluating']) {
   if (!seenRoadmapCats.has(reqCat)) throw new Error(`Missing roadmapMilestones category: ${reqCat}`);
 }
 const roadmapMilestonesCountStr = String(catalog.roadmapMilestones.length);
+if (!Array.isArray(catalog.questlineEntries) || catalog.questlineEntries.length !== 61) {
+  throw new Error(`catalog.json expected exactly 61 questlineEntries (33 main + 28 side), got ${catalog.questlineEntries?.length}`);
+}
+const seenQuestCodes = new Set();
+const seenQuestNames = new Set();
+const questCatCounts = {act1: 0, act2: 0, act3: 0, act4: 0, side: 0};
+for (const q of catalog.questlineEntries) {
+  if (!q.code || !q.name || !q.stage || !q.cat || !q.district || !q.npc || !q.prereq || !q.unlocks || !q.icon) {
+    throw new Error(`Incomplete questlineEntries item: ${JSON.stringify(q)}`);
+  }
+  if (seenQuestCodes.has(q.code)) throw new Error(`Duplicate questline code: ${q.code}`);
+  if (seenQuestNames.has(q.name)) throw new Error(`Duplicate questline name: ${q.name}`);
+  seenQuestCodes.add(q.code);
+  seenQuestNames.add(q.name);
+  if (!(q.cat in questCatCounts)) throw new Error(`Invalid questline category: ${q.cat}`);
+  questCatCounts[q.cat] += 1;
+  if (!fs.existsSync(`assets/loftia/icons/${q.icon}.webp`)) {
+    throw new Error(`Missing questline icon file: assets/loftia/icons/${q.icon}.webp`);
+  }
+}
+const mainQuestCountNum = questCatCounts.act1 + questCatCounts.act2 + questCatCounts.act3 + questCatCounts.act4;
+if (mainQuestCountNum !== 33 || questCatCounts.side !== 28) {
+  throw new Error(`Expected 33 main + 28 side quests, got ${mainQuestCountNum} main + ${questCatCounts.side} side`);
+}
+const questlineTotalStr = String(catalog.questlineEntries.length);
+const mainQuestsCountStr = String(mainQuestCountNum);
+const sideQuestsCountStr = String(questCatCounts.side);
+
+const revSnap = catalog.reviewSnapshot;
+if (!revSnap || !revSnap.checkedDate || !Number.isFinite(revSnap.englishPct) || !Number.isFinite(revSnap.englishCount) || !Number.isFinite(revSnap.recentPct) || !Number.isFinite(revSnap.recentCount) || !Number.isFinite(revSnap.allLangCount)) {
+  throw new Error('catalog.json missing valid reviewSnapshot metrics');
+}
+if (!Array.isArray(catalog.reviewDimensions) || catalog.reviewDimensions.length < 6) {
+  throw new Error(`catalog.json expected >=6 reviewDimensions entries, got ${catalog.reviewDimensions?.length}`);
+}
+for (const d of catalog.reviewDimensions) {
+  if (!d.area || !d.icon || !d.verdict || !d.strengths || !d.tradeoffs) {
+    throw new Error(`Incomplete reviewDimensions entry: ${JSON.stringify(d)}`);
+  }
+  if (!fs.existsSync(`assets/loftia/icons/${d.icon}.webp`)) {
+    throw new Error(`Missing reviewDimensions icon file: assets/loftia/icons/${d.icon}.webp`);
+  }
+}
+if (!Array.isArray(catalog.reviewProsCons) || catalog.reviewProsCons.length < 5) {
+  throw new Error(`catalog.json expected >=5 reviewProsCons entries, got ${catalog.reviewProsCons?.length}`);
+}
+for (const pc of catalog.reviewProsCons) {
+  if (!pc.topic || !pc.pro || !pc.con) {
+    throw new Error(`Incomplete reviewProsCons entry: ${JSON.stringify(pc)}`);
+  }
+}
 const actualIcons = fs.readdirSync('assets/loftia/icons').filter(f => f.endsWith('.webp')).length;
 const iconSource = mediaSources.assets.find(a => a.file === 'assets/loftia/icons/*.webp');
 if (!iconSource || iconSource.count !== actualIcons) {
@@ -426,8 +477,53 @@ for (const entry of allEntries) {
   if (slug === 'map') {
     if (!html.includes(estellaTotalText)) throw new Error(`${file} missing dynamic Estella total (${estellaTotalText})`);
   }
-  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{ROADMAP_MILESTONES_') || html.includes('{{PATCH_HISTORY_TABLE}}') || html.includes('{{PATCH_CHANGES_') || html.includes('{{MAINTENANCE_TABLE}}') || html.includes('{{EA_PATCH_COUNT}}') || html.includes('{{MONEY_METHODS_TABLE}}') || html.includes('{{SELLING_CHANNELS_TABLE}}') || html.includes('{{MONEY_STATIONS_TABLE}}') || html.includes('{{CARBON_') || html.includes('{{SALVAGE_NODES_TABLE}}') || html.includes('{{REFINING_LV3_TABLE}}') || html.includes('{{MATERIALS_COUNT}}') || html.includes('{{TOOLS_COUNT}}')) {
+  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{ROADMAP_MILESTONES_') || html.includes('{{PATCH_HISTORY_TABLE}}') || html.includes('{{PATCH_CHANGES_') || html.includes('{{MAINTENANCE_TABLE}}') || html.includes('{{EA_PATCH_COUNT}}') || html.includes('{{MONEY_METHODS_TABLE}}') || html.includes('{{SELLING_CHANNELS_TABLE}}') || html.includes('{{MONEY_STATIONS_TABLE}}') || html.includes('{{CARBON_') || html.includes('{{SALVAGE_NODES_TABLE}}') || html.includes('{{REFINING_LV3_TABLE}}') || html.includes('{{MATERIALS_COUNT}}') || html.includes('{{TOOLS_COUNT}}') || html.includes('{{QUESTLINE_') || html.includes('{{MAIN_QUESTS_COUNT}}') || html.includes('{{SIDE_QUESTS_COUNT}}') || html.includes('{{REVIEW_')) {
     throw new Error(`Unexpanded dynamic token in ${file}`);
+  }
+  if (slug === 'questline') {
+    for (const secId of ['act-breakdown', 'key-side-chains', 'stuck-checkpoints', 'endgame-and-counts', 'faq']) {
+      if (!html.includes(`id="${secId}"`)) {
+        throw new Error(`${file} missing required section #${secId}`);
+      }
+    }
+    const answerBlock = html.match(/<p class="answer">([\s\S]*?)<\/p>/i)?.[1] || '';
+    const filterBlock = html.match(/<div class="lf-filter-bar[\s\S]*?<\/div>\s*<span[^>]*data-count[\s\S]*?<\/span>/i)?.[0] || '';
+    const faqBlock = html.match(/<section id="faq"[\s\S]*?<\/section>/i)?.[0] || '';
+    if (!desc.includes(`${mainQuestsCountStr} main quests`) || !desc.includes(`${sideQuestsCountStr} side quests`)) {
+      throw new Error(`${file} meta description missing dynamic quest counts (${mainQuestsCountStr} / ${sideQuestsCountStr})`);
+    }
+    if (!answerBlock.includes('Rooting for Survival') || !answerBlock.includes(`${questlineTotalStr} active quests`)) {
+      throw new Error(`${file} first-screen answer missing finale quest or dynamic questline total`);
+    }
+    if (!filterBlock.includes(`All (${questlineTotalStr})`) || !filterBlock.includes(`${questlineTotalStr} of ${questlineTotalStr} entries`)) {
+      throw new Error(`${file} filter bar missing dynamic questline count (${questlineTotalStr})`);
+    }
+    if (!html.includes('"@type":"FAQPage"') || !faqBlock.includes('Rooting for Survival')) {
+      throw new Error(`${file} missing FAQPage JSON-LD or finale quest FAQ entry`);
+    }
+  }
+  if (slug === 'review') {
+    for (const secId of ['verdict-breakdown', 'pros-cons', 'playtime-depth', 'buy-or-wait', 'faq']) {
+      if (!html.includes(`id="${secId}"`)) {
+        throw new Error(`${file} missing required section #${secId}`);
+      }
+    }
+    const answerBlock = html.match(/<p class="answer">([\s\S]*?)<\/p>/i)?.[1] || '';
+    const faqBlock = html.match(/<section id="faq"[\s\S]*?<\/section>/i)?.[0] || '';
+    const enCountFmt = revSnap.englishCount.toLocaleString('en-US');
+    const allCountFmt = revSnap.allLangCount.toLocaleString('en-US');
+    if (!desc.includes(`${revSnap.englishPct}% Very Positive`) || !desc.includes(enCountFmt)) {
+      throw new Error(`${file} meta description missing dynamic Steam review score (${revSnap.englishPct}% / ${enCountFmt})`);
+    }
+    if (!answerBlock.includes(`${revSnap.englishPct}%`) || !answerBlock.includes(enCountFmt)) {
+      throw new Error(`${file} first-screen answer missing dynamic Steam review figures`);
+    }
+    if (!html.includes(allCountFmt) || !html.includes('/loftia/buying-checklist/') || !html.includes('/loftia/questline/')) {
+      throw new Error(`${file} missing all-language review total or key cross-links`);
+    }
+    if (!html.includes('"@type":"FAQPage"') || !faqBlock.includes(`${revSnap.englishPct}%`)) {
+      throw new Error(`${file} missing FAQPage JSON-LD or Steam score FAQ entry`);
+    }
   }
   if (slug === 'roadmap') {
     for (const secId of ['patch-6-deadlines', 'confirmed-2027', 'platforms-10-window', 'shape-roadmap', 'faq']) {

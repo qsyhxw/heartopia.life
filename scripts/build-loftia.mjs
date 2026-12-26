@@ -388,6 +388,65 @@ function renderRefiningLv3Table() {
   return `<div class="table-wrap"><table><thead><tr><th>Refined Material</th><th>Input (Refining Lv.3)</th><th>Time &amp; Energy</th><th>Primary Progression Uses</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+function renderQuestlineTable() {
+  const items = catalog.questlineEntries || [];
+  const act1Count = items.filter(q => q.cat === 'act1').length;
+  const act2Count = items.filter(q => q.cat === 'act2').length;
+  const act3Count = items.filter(q => q.cat === 'act3').length;
+  const act4Count = items.filter(q => q.cat === 'act4').length;
+  const sideCount = items.filter(q => q.cat === 'side').length;
+  const rows = items.map((q, idx) => {
+    const typeCls = q.cat === 'side' ? 'uncommon' : '';
+    return `<tr data-idx="${idx}" data-cat="${esc(q.cat)}"><td>${iconHtml(q.icon, `${q.code} · ${q.name}`)}</td><td><span class="lf-badge ${typeCls}">${esc(q.stage)}</span></td><td>${esc(q.district)}</td><td>${esc(q.npc)}</td><td>${esc(q.prereq)}</td><td>${esc(q.unlocks)}</td></tr>`;
+  }).join('');
+  return `
+  <div class="lf-filter-bar filter-bar" data-table="lf-questline-table">
+    <input type="search" placeholder="Search all ${items.length} quests (e.g., Rooting for Survival, Fur Real, Rail Boots, Pebble)..." aria-label="Search Loftia quests">
+    <select data-sort aria-label="Sort Loftia quests"><option value="default">Sort: Questline order</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <div class="lf-filter-btns">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${items.length})</button>
+      <button type="button" data-filter="act1" aria-pressed="false">Act 1: City (${act1Count})</button>
+      <button type="button" data-filter="act2" aria-pressed="false">Act 2: Gardens (${act2Count})</button>
+      <button type="button" data-filter="act3" aria-pressed="false">Act 3: Gridfall (${act3Count})</button>
+      <button type="button" data-filter="act4" aria-pressed="false">Act 4: Finale (${act4Count})</button>
+      <button type="button" data-filter="side" aria-pressed="false">Side Quests (${sideCount})</button>
+    </div>
+    <span class="lf-filter-count" data-count aria-live="polite">${items.length} of ${items.length} entries</span>
+  </div>
+  <div class="table-wrap"><table id="lf-questline-table"><thead><tr><th>Quest</th><th>Act / Type</th><th>District</th><th>Key NPCs</th><th>Prerequisite</th><th>Key Unlocks &amp; Objective</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderReviewSnapshotTable() {
+  const s = catalog.reviewSnapshot || {};
+  const enPct = assertFiniteNum(s.englishPct, 'reviewSnapshot.englishPct');
+  const enCount = assertFiniteNum(s.englishCount, 'reviewSnapshot.englishCount');
+  const recPct = assertFiniteNum(s.recentPct, 'reviewSnapshot.recentPct');
+  const recCount = assertFiniteNum(s.recentCount, 'reviewSnapshot.recentCount');
+  const allCount = assertFiniteNum(s.allLangCount, 'reviewSnapshot.allLangCount');
+  return `<div class="table-wrap"><table><thead><tr><th>Review Metric</th><th>Verified Value (${esc(s.checkedDate)})</th><th>What It Signals</th></tr></thead><tbody>` +
+    `<tr><td><strong>Steam English Reviews (All-Time)</strong></td><td><span class="lf-badge">${esc(s.englishLabel)}</span> <strong>${enPct}% of ${enCount.toLocaleString('en-US')}</strong></td><td>Strong core approval among English-speaking PC, Mac, and Steam Deck buyers since launch.</td></tr>` +
+    `<tr><td><strong>Steam Recent Reviews (Last 30 Days)</strong></td><td><span class="lf-badge">${esc(s.recentLabel)}</span> <strong>${recPct}% of ${recCount.toLocaleString('en-US')}</strong></td><td>Sentiment stayed steady through Patch #5 and the December 17 Frosted Skies content update.</td></tr>` +
+    `<tr><td><strong>Steam All-Language Total</strong></td><td><strong>${allCount.toLocaleString('en-US')} reviews (${esc(s.allLangLabel)})</strong></td><td>Consistent reception across global storefronts; 16 interface languages live in Frosted Skies.</td></tr>` +
+    `<tr><td><strong>Critic Aggregators (Metacritic / OpenCritic)</strong></td><td><span class="lf-badge uncommon">No Aggregate Score Yet</span></td><td>Early Access build has limited scored press reviews so far; niche cozy press praises art and housing while noting EA pacing limits.</td></tr>` +
+    `<tr><td><strong>Current Price &amp; Build</strong></td><td><strong>${esc(catalog.priceUsd)} USD</strong> (${esc(catalog.saleStatusLabel)})</td><td>Buy-to-play with zero gacha and free content updates; next maintenance (Patch #6) set for Dec 29, 2026.</td></tr>` +
+    `</tbody></table></div>`;
+}
+
+function renderReviewDimensionsTable() {
+  const items = catalog.reviewDimensions || [];
+  const rows = items.map(d => {
+    const cls = d.badge && d.badge !== 'default' ? ` ${esc(d.badge)}` : '';
+    return `<tr><td>${iconHtml(d.icon, d.area)}</td><td><span class="lf-badge${cls}">${esc(d.verdict)}</span></td><td>${esc(d.strengths)}</td><td>${esc(d.tradeoffs)}</td></tr>`;
+  }).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Review Pillar</th><th>Early Access Standing</th><th>Where Loftia Delivers</th><th>Where Early Access Shows Limits</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderReviewProsConsTable() {
+  const items = catalog.reviewProsCons || [];
+  const rows = items.map(p => `<tr><td><strong>${esc(p.topic)}</strong></td><td>${esc(p.pro)}</td><td>${esc(p.con)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Area</th><th>Pros (Strengths)</th><th>Cons (Trade-Offs)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 const estellaItems = catalog.estellaHolidayShop || [];
 const estellaCountStr = String(estellaItems.length);
 const estellaTotalDewStr = `${estellaItems.reduce((sum, item) => sum + assertFiniteNum(item.priceDew, `${item.name}.priceDew`), 0).toLocaleString('en-US')} Dew`;
@@ -396,6 +455,16 @@ const eaPatchCountStr = String((catalog.maintenanceWindows || []).filter(m => !/
 const roadmapMilestonesCountStr = String((catalog.roadmapMilestones || []).length);
 const materialsCountStr = String((catalog.materials || []).length);
 const toolsCountStr = String((catalog.tools || []).length);
+const questlineItems = catalog.questlineEntries || [];
+const questlineTotalCountStr = String(questlineItems.length);
+const mainQuestsCountStr = String(questlineItems.filter(q => q.cat !== 'side').length);
+const sideQuestsCountStr = String(questlineItems.filter(q => q.cat === 'side').length);
+const revSnap = catalog.reviewSnapshot || {};
+const revEnPctStr = String(revSnap.englishPct ?? '');
+const revEnCountStr = Number.isFinite(Number(revSnap.englishCount)) ? Number(revSnap.englishCount).toLocaleString('en-US') : '';
+const revRecPctStr = String(revSnap.recentPct ?? '');
+const revRecCountStr = Number.isFinite(Number(revSnap.recentCount)) ? Number(revSnap.recentCount).toLocaleString('en-US') : '';
+const revAllCountStr = Number.isFinite(Number(revSnap.allLangCount)) ? Number(revSnap.allLangCount).toLocaleString('en-US') : '';
 
 function expandDynamicText(str) {
   return String(str ?? '')
@@ -405,7 +474,15 @@ function expandDynamicText(str) {
     .replaceAll('{{EA_PATCH_COUNT}}', eaPatchCountStr)
     .replaceAll('{{ROADMAP_MILESTONES_COUNT}}', roadmapMilestonesCountStr)
     .replaceAll('{{MATERIALS_COUNT}}', materialsCountStr)
-    .replaceAll('{{TOOLS_COUNT}}', toolsCountStr);
+    .replaceAll('{{TOOLS_COUNT}}', toolsCountStr)
+    .replaceAll('{{QUESTLINE_TOTAL_COUNT}}', questlineTotalCountStr)
+    .replaceAll('{{MAIN_QUESTS_COUNT}}', mainQuestsCountStr)
+    .replaceAll('{{SIDE_QUESTS_COUNT}}', sideQuestsCountStr)
+    .replaceAll('{{REVIEW_EN_PCT}}', revEnPctStr)
+    .replaceAll('{{REVIEW_EN_COUNT}}', revEnCountStr)
+    .replaceAll('{{REVIEW_RECENT_PCT}}', revRecPctStr)
+    .replaceAll('{{REVIEW_RECENT_COUNT}}', revRecCountStr)
+    .replaceAll('{{REVIEW_ALL_COUNT}}', revAllCountStr);
 }
 
 function expandTokens(html) {
@@ -437,7 +514,11 @@ function expandTokens(html) {
     .replaceAll('{{CARBON_SOURCES_TABLE}}', renderCarbonSourcesTable)
     .replaceAll('{{CARBON_USES_TABLE}}', renderCarbonUsesTable)
     .replaceAll('{{SALVAGE_NODES_TABLE}}', renderSalvageNodesTable)
-    .replaceAll('{{REFINING_LV3_TABLE}}', renderRefiningLv3Table);
+    .replaceAll('{{REFINING_LV3_TABLE}}', renderRefiningLv3Table)
+    .replaceAll('{{QUESTLINE_TABLE}}', renderQuestlineTable)
+    .replaceAll('{{REVIEW_SNAPSHOT_TABLE}}', renderReviewSnapshotTable)
+    .replaceAll('{{REVIEW_DIMENSIONS_TABLE}}', renderReviewDimensionsTable)
+    .replaceAll('{{REVIEW_PROS_CONS_TABLE}}', renderReviewProsConsTable);
 }
 
 const pageBySlug = new Map(pages.map(p => [p.slug, p]));
