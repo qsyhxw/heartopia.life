@@ -21,7 +21,7 @@
     "Log in during the event window to unlock the next sequential Santa's Trail photo clue (8 targets total).",
     "Travel to the matching landmark in town and locate the Climbing Santa display shown in the clue.",
     "Aim your in-game Camera at Climbing Santa until the white recognition box and target name appear, then snap the photo.",
-    "Return to the Santa's Trail event page to claim that day's reward (Day 1 awards the Milu Turtleneck Sweater Dress; Day 2 awards the Xmas Partner Loose Socks) and advance toward Inflatable Santa Ornament and Wishing Stars."
+    "Return to the Santa's Trail event page to claim that day's reward (Day 1 awards the Milu Turtleneck Sweater Dress; Day 2 awards the Xmas Partner Loose Socks; Day 3 awards 20 Wishing Stars) and advance toward Inflatable Santa Ornament and additional Wishing Stars."
   ],
   "redditKeywords": [
     "santa's trail",
@@ -278,11 +278,11 @@
       "day": 3,
       "id": "day-3-santas-trail",
       "unlockDate": "2026-12-26",
-      "name": "Day 3 Climbing Santa",
-      "color": "Pending verification",
-      "status": "unlocked_pending",
-      "location": "",
-      "rewardBubble": ""
+      "name": "Day 3 Climbing Santa (Pet Store)",
+      "color": "Central Square · Pet Store (2F)",
+      "status": "verified",
+      "location": "Central Square (Town Center) — look on the second-floor exterior wall beside the window of the Pet Store (upstairs right near Bailey J, the birdwatching mentor).",
+      "rewardBubble": "Open your Camera from the street outside the Pet Store or upstairs beside Bailey J, aim at the Climbing Santa on the second-floor exterior wall until the white focus frame and target label lock on, snap the photo, then claim 20 Wishing Stars on the Santa's Trail page."
     },
     {
       "day": 4,
