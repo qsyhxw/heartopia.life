@@ -134,6 +134,11 @@ FLOWER_FAMILIES = DATA.get("flower_families", [])
 FLOWER_FAMILIES_COUNT = len(FLOWER_FAMILIES)
 STARTER_FLOWERS = [f for f in FLOWER_FAMILIES if f.get("group") == "starter"]
 EXPLORE_FLOWERS = [f for f in FLOWER_FAMILIES if f.get("group") != "starter"]
+QUESTLINE_CHAPTERS = DATA.get("questline_chapters", [])
+QUESTLINE_QUESTS = DATA.get("questline_quests", [])
+LUCA_MILESTONES = DATA.get("luca_milestones", [])
+QUEST_CHAPTERS_COUNT = len(QUESTLINE_CHAPTERS)
+QUEST_STEPS_COUNT = len(QUESTLINE_QUESTS)
 
 
 def refresh_code_metrics(as_of: datetime) -> None:
@@ -173,6 +178,8 @@ def fmt(text: str) -> str:
         map_height=MAP_HEIGHT,
         chunk_load_limit=CHUNK_LOAD_LIMIT,
         flower_families_count=FLOWER_FAMILIES_COUNT,
+        quest_chapters_count=QUEST_CHAPTERS_COUNT,
+        quest_steps_count=QUEST_STEPS_COUNT,
     )
 
 
@@ -203,6 +210,7 @@ FILTER_JS = f"/assets/petit-planet/neighbors-filter.js?v={asset_ver('assets/peti
 RECIPES_JS = f"/assets/petit-planet/recipes-filter.js?v={asset_ver('assets/petit-planet/recipes-filter.js')}"
 COUNTDOWN_JS = f"/assets/petit-planet/updates-countdown.js?v={asset_ver('assets/petit-planet/updates-countdown.js')}"
 MAP_PLANNER_JS = f"/assets/petit-planet/map-planner.js?v={asset_ver('assets/petit-planet/map-planner.js')}"
+QUESTLINE_JS = f"/assets/petit-planet/questline-filter.js?v={asset_ver('assets/petit-planet/questline-filter.js')}"
 
 PAGE_MAP = {p["slug"]: p for p in DATA["pages"]}
 
@@ -245,7 +253,7 @@ def render_header(current_slug: str) -> str:
 
 
 def render_footer() -> str:
-    col1_slugs = ["", "codes", "updates", "neighbors", "tika", "starsea-voyage", "recipes", "materials", "map", "incline", "snowberry-islet", "galactic-bazaar", "beginner-guide"]
+    col1_slugs = ["", "codes", "updates", "neighbors", "tika", "starsea-voyage", "recipes", "materials", "map", "incline", "snowberry-islet", "galactic-bazaar", "beginner-guide", "questline"]
     col2_slugs = ["loomix-mart", "dough-farming", "flower-breeding", "monetization", "multiplayer", "platforms", "mac", "hexia-vs-taffeh", "voice-actors", "vs-heartopia", "ja", "ja/codes", "zh-tw/flower-breeding"]
 
     def ul_links(slugs: list[str]) -> str:
@@ -503,6 +511,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
           <ul>
             <li><a href="/petit-planet/hexia-vs-taffeh/">Hexia vs Taffeh Starter Galaxy</a></li>
             <li><a href="/petit-planet/beginner-guide/">Beginner Guide, Map &amp; 06:00 Reset</a></li>
+            <li><a href="/petit-planet/questline/">Main Questline, Story Memos &amp; Unlocks ({QUEST_STEPS_COUNT})</a></li>
             <li><a href="/petit-planet/starsea-voyage/">Starsea Voyage: Unlock, Encounter Islets &amp; Companions</a></li>
             <li><a href="/petit-planet/map/">Planet Map Size, Area Load Planner &amp; Layout Ideas</a></li>
             <li><a href="/petit-planet/incline/">Incline &amp; Ramp Unlock (Luca Arbor Lv. 13)</a></li>
@@ -548,6 +557,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section class="hub-section">
       <h2>Latest Version 1.0 Updates</h2>
       <ul class="updates-list">
+        <li><span class="updates-date">2026-12-27</span><span>Published our <a href="/petit-planet/questline/">Petit Planet Questline &amp; Story Memos guide</a> mapping all {QUEST_CHAPTERS_COUNT} main chapters ({QUEST_STEPS_COUNT} sequential quests from <em>When the Planet Was Born</em> through <em>When the Planet Flourishes</em>), searchable chapter filters, Luca Arbor Lv. 1–40 unlocks (35–{FARM_PLOTS_MAX} farm plots and neighbor slots), and stuck-quest fixes for <em>A Prettier Home</em> (350 Home Rating), Glenn's top-price furniture task, and Lv. 23 terraforming; updated <a href="/petit-planet/dough-farming/#glenn-hot-pick">Dough Farming</a> with exact Glenn dialogue steps.</span></li>
         <li><span class="updates-date">2026-12-26</span><span>Added two new late-December codes (<code>PEPXMAS1225</code> and <code>QB6TGE3Q4R4V</code>, both expiring Dec 31 UTC+8) bringing our <a href="/petit-planet/codes/">Active Codes list to {CODES_COUNT} live codes</a>, and launched a dedicated Japanese <a href="/petit-planet/ja/codes/" lang="ja">プチプラネット交換コード一覧・入力方法</a> page; expanded <a href="/petit-planet/flower-breeding/">Flower Breeding</a> to all {FLOWER_FAMILIES_COUNT} flower families (adding 8 complete Starsea &amp; starter chains, 2×2 layouts, and daily spawn caps) alongside a Traditional Chinese <a href="/petit-planet/zh-tw/flower-breeding/" lang="zh-Hant">星布谷地花朵配種與雜交配方表</a> guide.</span></li>
         <li><span class="updates-date">2026-12-25</span><span>Published our <a href="/petit-planet/map/">Petit Planet Map Size, Planner &amp; Layout Ideas guide</a> featuring an interactive <strong>{CHUNK_LOAD_LIMIT:,} Area Load &amp; Farm Grid Planner</strong> (Luca Arbor Lv. 1–40 farm cap {FARM_PLOTS_BASE}–{FARM_PLOTS_MAX} plots), community-measured {MAP_WIDTH}×{MAP_HEIGHT} planet dimensions, all {len(MAP_FOOTPRINTS)} landmark/building footprints, Lv. 23 cliff/waterfall rules, and 4 layout blueprints; updated <a href="/petit-planet/beginner-guide/#planet-maker">Beginner Guide</a> cliff cap notes to Layer {MAX_TOTAL_LAYER} ({MAX_CLIFF_LAYERS} layers above ground) and linked ramp footprints from <a href="/petit-planet/incline/#placement">Incline</a>.</span></li>
         <li><span class="updates-date">2026-12-23</span><span>Published our <a href="/petit-planet/loomix-mart/">Loomix Mart &amp; Starlight Parade Hat guide</a> with the full {STARRY_PICKS_COUNT}-item <strong>Starry Surprise Picks</strong> Footprints price table (<strong>Starlight Parade Hat {STARLIGHT_HAT_PRICE:,}</strong>, {STARLIGHT_OUTFIT_COUNT}-piece outfit {STARLIGHT_OUTFIT_TOTAL:,}, full buyout {STARRY_PICKS_TOTAL:,} until Dec 28), <strong>Star Anchor</strong> daily limits ({STAR_ANCHOR_PRICES[0]}/{STAR_ANCHOR_PRICES[1]}/{STAR_ANCHOR_PRICES[2]} = {STAR_ANCHOR_DAILY_TOTAL}), and Footprints farming tips; corrected fixed holiday stock notes on <a href="/petit-planet/updates/#starry-surprise">Updates</a> and added Sold Out neighbor outfit warnings on <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbors</a>.</span></li>
@@ -1053,7 +1063,7 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
       <li><strong>Match servers</strong> ({esc(SERVER_NAMES_TEXT)} — {len(SERVERS)} separate servers, no transfers).</li>
       <li><strong>Pick galaxy:</strong> <a href="/petit-planet/hexia-vs-taffeh/">Hexia (Isaki) or Taffeh (Msafiri)</a>.</li>
       <li><strong>Redeem {CODES_COUNT} codes:</strong> <a href="/petit-planet/codes/">{TOTAL_CURIO_WHISTLES} Curio Sea Whistles &amp; {TOTAL_DOUGH:,} Dough</a>.</li>
-      <li><strong>Push Mobai memos:</strong> unlock <em>First Starsea Voyage</em> &amp; <strong>Planet Maker</strong>.</li>
+      <li><strong>Push Mobai memos:</strong> unlock <em>First Starsea Voyage</em> &amp; <strong>Planet Maker</strong> (<a href="/petit-planet/questline/">full Story Memo questline order</a>).</li>
       <li><strong>Donate first catches</strong> to Mors; gift Neighbors before 06:00.</li>
     </ol>
 
@@ -1177,7 +1187,7 @@ def build_dough() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="glenn-hot-pick">
       <h2>How to Sell Furniture at Top Price to Glenn</h2>
-      <p class="pp-prose">Glenn rotates his featured furniture request every day at <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server time</a>. Check the Hot Pick before dumping spare timber, stone, or fibers straight into the shop. Crafting the requested piece multiplies your Dough return per raw resource without costing Lucasprouts or stamina potions. Also claim all <a href="/petit-planet/codes/">active Petit Planet codes</a> for an instant {TOTAL_DOUGH:,} bonus Dough boost early on.</p>
+      <p class="pp-prose">Glenn rotates his featured furniture request every day at <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server time</a>. For the <strong>All Sorts of Money-Making Tips</strong> quest objective (<em>Sell furniture at top price to Glenn</em>), do not dump the crafted piece into his regular <em>I have something to sell</em> menu—talk to Glenn, pick the dedicated <strong>"What furniture are you buying today?"</strong> prompt to check today's Hot Pick, craft it at the DIY Bench, and turn it in through that same top-price prompt (see our <a href="/petit-planet/questline/#stuck-quests">stuck-quest walkthrough</a> for all three quest sub-steps). Crafting the requested piece multiplies your Dough return per raw resource without costing Lucasprouts or stamina potions. Also claim all <a href="/petit-planet/codes/">active Petit Planet codes</a> for an instant {TOTAL_DOUGH:,} bonus Dough boost early on.</p>
       {fig('/assets/petit-planet/frames/neighbors-voyage.webp', 'Petit Planet farm plot harvest scene with crops and Neighbor Yunguo', 'Harvest crops daily and pair cooked meals with StarDash orders and Glenn Hot Picks.')}
     </section>
 
@@ -3361,6 +3371,181 @@ def build_map() -> tuple[str, list[tuple[str, str]], list[str]]:
     return body, faqs, [MAP_PLANNER_JS]
 
 
+def build_questline() -> tuple[str, list[tuple[str, str]], list[str]]:
+    chapter_counts = {
+        ch["id"]: sum(1 for q in QUESTLINE_QUESTS if q["chapter"] == ch["id"])
+        for ch in QUESTLINE_CHAPTERS
+    }
+    chip_html = [
+        f'<button type="button" class="filter-chip active" data-quest-chapter="all" aria-pressed="true">All Chapters ({QUEST_STEPS_COUNT})</button>'
+    ]
+    select_opts = [f'<option value="all">All Chapters ({QUEST_STEPS_COUNT})</option>']
+    for ch in QUESTLINE_CHAPTERS:
+        cnt = chapter_counts.get(ch["id"], 0)
+        chip_html.append(
+            f'<button type="button" class="filter-chip" data-quest-chapter="{esc(ch["id"])}" aria-pressed="false">{esc(ch["short"])} ({cnt})</button>'
+        )
+        select_opts.append(
+            f'<option value="{esc(ch["id"])}">{esc(ch["short"])} — {esc(ch["timing"])} ({cnt})</option>'
+        )
+
+    quest_rows = []
+    for q in QUESTLINE_QUESTS:
+        search_blob = f'#{q["order"]} {q["name"]} {q["chapter_label"]} {q["timing"]} {q["npc"]} {q["objective"]} {q["unlocks"]}'
+        guide_link = (
+            f'<br><a href="{esc(q["guide_href"])}">{esc(q["guide_label"])} →</a>'
+            if q.get("guide_href") else ""
+        )
+        quest_rows.append(
+            f'<tr id="q-{esc(q["id"])}" data-quest-row="1" data-chapter="{esc(q["chapter"])}" data-search="{esc(search_blob)}">'
+            f'<td><strong>#{int(q["order"])}</strong><br><small>{esc(q["timing"])}</small></td>'
+            f'<td><strong>{esc(q["name"])}</strong><br><small>{esc(q["chapter_label"])}</small></td>'
+            f'<td>{esc(q["npc"])}</td>'
+            f'<td>{esc(q["objective"])}</td>'
+            f'<td>{esc(q["unlocks"])}{guide_link}</td>'
+            f"</tr>"
+        )
+
+    def _plots_at(lv: int) -> int:
+        return FARM_PLOTS_BASE + FARM_PLOTS_STEP * sum(1 for s in FARM_PLOTS_STEPS if s <= lv)
+
+    luca_rows = []
+    for m in LUCA_MILESTONES:
+        lv = int(m["level"])
+        plots_txt = f"{_plots_at(lv)} plots"
+        luca_rows.append(
+            f'<tr>'
+            f'<td><strong>{esc(m["label"])}</strong></td>'
+            f'<td>{esc(plots_txt)}</td>'
+            f'<td>{esc(m["unlocks"])}</td>'
+            f'<td>{esc(m["reward"])}</td>'
+            f'</tr>'
+        )
+
+    chapter_cards = "".join(
+        f'<div class="dir-card">'
+        f'<h3>{esc(ch["short"])}: {esc(ch["name"])}</h3>'
+        f'<p><strong>Window:</strong> {esc(ch["timing"])} · {chapter_counts.get(ch["id"], 0)} key quests</p>'
+        f'<p class="pp-prose">{esc(ch["summary"])}</p>'
+        f'</div>'
+        for ch in QUESTLINE_CHAPTERS
+    )
+
+    toc = render_toc([
+        ("quest-order", f"Full Quest Order ({QUEST_STEPS_COUNT} Quests)"),
+        ("day-by-day", "Day 1 to Day 3+ Route"),
+        ("luca-milestones", "Luca Arbor Lv. 1–40 Unlocks"),
+        ("stuck-quests", "5 Common Stuck-Quest Fixes"),
+        ("faq", "Questline & Discord Quest FAQ"),
+    ])
+
+    faqs = [
+        (
+            "What is the main questline order in Petit Planet?",
+            f"Petit Planet tracks its main storyline through four sequential Story Memo chapters ({QUEST_STEPS_COUNT} major milestones): Chapter 1 When the Planet Was Born (Day 1 arrival, Luca Seed, Yunguo's house, Time for Bed), Chapter 2 When the Planet Grows (Miracle Parade Station for Event Center, Travel Preparations for First Starsea Voyage, Planetmaker, Glenn money tips), Chapter 3 When the Planet Takes Root (A Prettier Home 350 Home Rating, Glenn walk-in shop, Epistolarian's Desk, Anchor Day, Lv. 13 Inclines), and Chapter 4 When the Planet Flourishes (multi-day progression, Lv. 23 Stargazing Campsite & Planet Landscaping Galore, and Lv. 25 Trixie Star Newscaster).",
+        ),
+        (
+            "How do you finish A Prettier Home (Home Rating 350) and Sell Furniture at Top Price to Glenn?",
+            "For A Prettier Home, first wait one real-world daily reset after paying Mobai 1,200 Dough for A New House, then craft interior furniture from Inspo Cards at your DIY Bench and place items inside your cottage (press K to Decorate and P to check Home Rating) until the tracker hits 350/350. For Sell Furniture at Top Price to Glenn (part of All Sorts of Money-Making Tips), talk to Glenn and select What furniture are you buying today? instead of his regular selling menu, craft the requested Hot Pick furniture at your DIY Bench, and hand it in through that same top-price dialogue option.",
+        ),
+        (
+            "Why is my Luca Arbor Grow button greyed out even with enough Jars of Luca?",
+            "When you have enough Jars of Luca but Grow stays locked, you have hit a Story Memo or Life Memo prerequisite gate (common around When the Planet Grows -> Takes Root, Lv. 13, Lv. 23, and Lv. 25). Open your in-game Memo app, clear all remaining non-Luca tasks in both Story Memos and Life Memos—including Trixie, Mobai, or Neighbor sub-quests—and wait for the 06:00 server daily reset if an active task tells you to rest until tomorrow.",
+        ),
+        (
+            "Is the Petit Planet Discord Quest part of the in-game questline?",
+            "No. The official Version 1.0 Petit Planet Discord Quest (running December 4 to December 31, 2026 at 11:59 PM UTC) is an external Discord promotion that rewards Discord Orbs or a Discord Avatar Decoration—not in-game items or Story Memo progress. Accept it under Discord User Settings -> Quests / Gift Inventory while playing Petit Planet on desktop or mobile before December 31.",
+        ),
+    ]
+
+    body = f"""
+    <div class="answer-box">
+      <strong>Petit Planet Questline:</strong> Clear all <strong>{QUEST_CHAPTERS_COUNT} Story Memo chapters</strong> ({QUEST_STEPS_COUNT} core quests)—<strong>When the Planet Was Born</strong> → <strong>When the Planet Grows</strong> → <strong>When the Planet Takes Root</strong> → <strong>When the Planet Flourishes</strong>—paired with 06:00 resets and Luca Arbor milestones (Lv. 13 Inclines, Lv. 23 Terraforming, Lv. 30 for 10 Sea Whistles).
+    </div>
+
+    {fig('/assets/petit-planet/frames/questline-prettier-home.webp', 'Petit Planet interior view showing the active A Prettier Home Story Memo tracker (Achieve a Home Rating of 350: 100/350) on the left and F2 Event Center, F3 Starsea Call, P Home Rating, and K Decorate shortcuts at top right', eager=True)}
+
+    <section id="quest-order">
+      <h2>Complete Petit Planet Questline Order ({QUEST_STEPS_COUNT} Story Memos)</h2>
+      {toc}
+      <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+      <p class="pp-prose">Unlike combat RPGs, Petit Planet structures progression around four sequential <strong>Story Memo</strong> chapters—<strong>When the Planet Was Born</strong> (Day 1), <strong>When the Planet Grows</strong> (Day 1–2), <strong>When the Planet Takes Root</strong> (Day 2–3+), and <strong>When the Planet Flourishes</strong> (multi-day mid-to-late game). Use the chapter buttons or search bar below to check exact quest order, NPC triggers, and unlocks (community-verified for Version 1.0):</p>
+
+      <div class="filter-bar" role="region" aria-label="Filter Petit Planet questline">
+        <input type="search" id="quest-search" placeholder="Search quest, NPC, or unlock (e.g. Prettier Home, Glenn, Miracle Parade, Lv. 23)..." aria-label="Search Petit Planet quests">
+        <select id="quest-chapter-select" aria-label="Filter by Story Memo chapter">
+          {"".join(select_opts)}
+        </select>
+        <div class="filter-chips">
+          {"".join(chip_html)}
+        </div>
+      </div>
+      <div class="filter-status">
+        <span id="quest-filter-status" aria-live="polite">Showing {QUEST_STEPS_COUNT} of {QUEST_STEPS_COUNT} Story Memo quests</span>
+        <button type="button" id="quest-filter-clear" class="filter-clear" hidden>Clear filters</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="pp-wide-table">
+          <thead>
+            <tr><th>Order &amp; Day</th><th>Quest / Story Memo</th><th>Key NPC</th><th>How to Complete (Community-Verified)</th><th>What It Unlocks</th></tr>
+          </thead>
+          <tbody>
+            {"".join(quest_rows)}
+            <tr id="quest-empty-row" hidden><td colspan="5">No matching Story Memo quests found. Clear filters or search another quest name or NPC.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="day-by-day">
+      <h2>Day 1 to Day 3+ Time-Gated Progression Route</h2>
+      <p class="pp-prose">Several major upgrades finish overnight at <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server time</a>. Queue these exact steps on each day so you never lose a full real-world reset waiting on construction:</p>
+      <ol class="quick-steps">
+        <li><strong>Day 1 (Before First Reset):</strong> Clear <em>When the Planet Was Born</em> through <strong>Yunguo's Home</strong> and <strong>First-Day Dinner</strong>, redeem all <a href="/petit-planet/codes/">{CODES_COUNT} active codes</a> ({TOTAL_DOUGH:,} Dough), push your <strong>Luca Arbor to Lv. 5</strong> (unlocks Farming at Lv. 2 and Weather at Lv. 5), and deposit <strong>1,200 Dough</strong> with Mobai for <em>A New House</em> before resting for <em>Time for Bed</em>.</li>
+        <li><strong>Day 2 (Core Unlocks):</strong> Walk into your upgraded cottage to start <strong>A Prettier Home</strong> (Home Rating 350), clear <strong>Miracle Parade Station</strong> with Trixie to open the <strong>Event Center (F2)</strong>, hand the Pink Toolbox to Elsasani in <strong>Travel Preparations</strong> to unlock <a href="/petit-planet/starsea-voyage/">Starsea Voyages</a> and Season of Snowfall, unlock <strong>Planetmaker (K)</strong> via Mobai, and finish Glenn's <strong>All Sorts of Money-Making Tips</strong>.</li>
+        <li><strong>Day 3 (Glenn's Walk-In Shop &amp; Chapter 3):</strong> Talk to Glenn to start his shop construction quest—bring <strong>15× Raw Timber + 15× Quartz</strong> on <strong>Hexia</strong> or <strong>15× Flamewood + 15× Quartz</strong> on <strong>Taffeh</strong> (sail to Starsea islets if your planet is short on Quartz; see <a href="/petit-planet/materials/">Rare Materials</a>). Clear pending Life Memos (<em>Epistolarian's Desk</em>, <em>Assorted Floral Goods</em>, kitchen appliances) to advance through <strong>Anchor Day</strong> into Chapter 4.</li>
+        <li><strong>Mid-Game to Endgame (Lv. 13 → Lv. 23 → Lv. 30+):</strong> Unlock the Mountain Area and <a href="/petit-planet/incline/">Simple Wooden Ramp</a> at Lv. 13, gather Meteorite Ore from dirt mounds (Lv. 9+) ahead of Lv. 23 so you can build the <em>Stargazing Campsite</em> and unlock full <a href="/petit-planet/map/">Planetmaker terraforming</a> immediately, then clear Trixie's multi-day <em>Star Newscaster</em> chain at Lv. 25.</li>
+      </ol>
+    </section>
+
+    <section id="luca-milestones">
+      <h2>Luca Arbor Lv. 1–40 Milestone Unlocks &amp; Rewards</h2>
+      <p class="pp-prose">Growing the <strong>Luca Arbor</strong> with <strong>Jars of Luca</strong> (earned from Story/Life Memos and ongoing Loomix Footprints) is the backbone of planet expansion. Farm plot caps scale from <strong>{FARM_PLOTS_BASE} to {FARM_PLOTS_MAX} plots</strong> across 11 upgrades (Lv. {", ".join(str(x) for x in FARM_PLOTS_STEPS)}), while the official <strong>Planet Growth Rewards</strong> track awards <strong>10 free Sea Whistles</strong> by Lv. 30—remember to claim each Sea Whistle manually inside the <strong>Event Center (F2)</strong>:</p>
+      <div class="table-wrap">
+        <table class="pp-wide-table">
+          <thead>
+            <tr><th>Luca Arbor Lv.</th><th>Farm Plot Cap</th><th>Major System / Story Unlock (Community-Reported)</th><th>Key Milestone Reward</th></tr>
+          </thead>
+          <tbody>
+            {"".join(luca_rows)}
+          </tbody>
+        </table>
+      </div>
+      {fig('/assets/petit-planet/store-ui/luca-arbor-growth.webp', 'Official Petit Planet Planet Growth Rewards banner showing 10 free Sea Whistles unlocked by upgrading the Luca Arbor to Level 30', 'Claim Planet Growth Rewards (10 cumulative Sea Whistles by Luca Arbor Lv. 30) manually in the Event Center once Miracle Parade Station is completed.')}
+    </section>
+
+    <section id="stuck-quests">
+      <h2>5 Most Common Stuck Quests &amp; How to Clear Them</h2>
+      <p class="pp-prose">Most Petit Planet roadblocks happen because an objective requires a specific dialogue branch, an overnight reset, or clearing a side Life Memo before the next chapter flips:</p>
+      <ol>
+        <li><strong>A Prettier Home — Achieve a Home Rating of 350 (0/350):</strong> You must first complete <em>A New House</em> (pay Mobai 1,200 Dough and wait one daily reset). Once your cottage upgrades, learn Inspo Cards, craft interior tables, beds, shelves, and lamps at your DIY Bench, and place them indoors (press <code>K</code> to Decorate, <code>Q</code>/<code>E</code> to rotate, <code>P</code> to inspect Home Rating) until the live counter crosses <strong>350</strong>.</li>
+        <li><strong>All Sorts of Money-Making Tips — Sell Furniture at Top Price to Glenn:</strong> This quest has three sequential parts—(1) top-price furniture sale, (2) selling creatures to Glenn, and (3) finishing a StarDash order. For step 1, do <strong>not</strong> sell the piece inside Glenn's general <em>I have something to sell</em> shop screen. Pick Glenn's dedicated <strong>"What furniture are you buying today?"</strong> prompt to learn today's Hot Pick (such as a Potted Plant), craft it at the DIY Bench, and submit it through that exact same prompt (<a href="/petit-planet/dough-farming/#glenn-hot-pick">Dough Farming tips</a>).</li>
+        <li><strong>Luca Arbor "Grow" Button Greyed Out / Prerequisite Memo Lock:</strong> Raising the Luca Arbor alone never advances a chapter. If you hold enough Jars of Luca around <em>When the Planet Grows</em>, <em>Takes Root</em>, or Lv. 25 <em>When the Planet Flourishes</em> (<em>Trixie, the Planet's Star Newscaster</em>), check both your <strong>Story Memos</strong> and <strong>Life Memos</strong> tabs for unfinished Neighbor, Trixie, or building tasks—and re-log if an NPC dialogue bubble fails to trigger.</li>
+        <li><strong>Event Center Locked (Cannot Claim Codes/Login Rewards):</strong> Keep advancing the Day 1–2 Story Memos until you visit the Galactic Bazaar and complete Trixie's <strong>Miracle Parade Station</strong> memo, which unlocks Event Center (<code>F2</code>) and Starsea Call (<code>F3</code>).</li>
+        <li><strong>Lv. 23 Stargazing Campsite &amp; Planet Landscaping Galore!:</strong> Dig <strong>Meteorite Ore</strong> from dark dirt mounds on your home planet with a <strong>Shovel</strong> (unlocks at Lv. 9), place the <em>Stargazing Campsite</em> Blueprint in the mountain area, craft and place the required Radiant Star furniture inside the blueprint zone, watch the Meteor Shower cutscene with Mobai and Neighbors, and talk to Mobai afterward to claim the <strong>Landscaping</strong> Planetmaker pack (Cliff Mode Layer 10 &amp; Water Mode).</li>
+      </ol>
+      <div class="media-grid">
+        {fig('/assets/petit-planet/frames/questline-home-decor.webp', 'Petit Planet indoor cottage decoration view placing wooden furniture with Q/E Rotate 90 degrees, F Confirm, and Esc Exit controls visible', 'A Prettier Home (350 Home Rating): craft higher-value interior furniture at your DIY Bench and place pieces inside your upgraded cottage using Decorate mode.')}
+        {fig('/assets/petit-planet/frames/questline-glenn-stall.webp', 'Petit Planet dialogue menu at Glenn Stall showing Neighbor Wardrobe, I want to buy something, I have something to sell, and I wanna chat options', 'At Glenn Stall, avoid selling Hot Pick quest furniture through the standard I have something to sell menu—use his dedicated daily furniture prompt instead.')}
+      </div>
+    </section>
+    """
+    return body, faqs, [QUESTLINE_JS]
+
+
 BUILDERS = {
     "": build_hub,
     "codes": build_codes,
@@ -3371,6 +3556,7 @@ BUILDERS = {
     "monetization": build_monetization,
     "hexia-vs-taffeh": build_hexia_taffeh,
     "beginner-guide": build_beginner,
+    "questline": build_questline,
     "loomix-mart": build_loomix_mart,
     "map": build_map,
     "dough-farming": build_dough,

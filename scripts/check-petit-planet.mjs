@@ -151,6 +151,40 @@ for (const page of data.pages) {
     }
   }
 
+  if (page.slug === 'questline') {
+    const chapters = data.questline_chapters || [];
+    const quests = data.questline_quests || [];
+    const milestones = data.luca_milestones || [];
+    if (chapters.length < 4 || quests.length < 15 || milestones.length < 10) {
+      throw new Error(`data/petit-planet-pages.json questline data incomplete: chapters=${chapters.length}, quests=${quests.length}, milestones=${milestones.length}`);
+    }
+    const metaDesc = html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || '';
+    const answerBox = html.match(/<div class="answer-box">([\s\S]*?)<\/div>/i)?.[1] || '';
+    const questSec = html.match(/<section id="quest-order">([\s\S]*?)<\/section>/i)?.[1] || '';
+    const lucaSec = html.match(/<section id="luca-milestones">([\s\S]*?)<\/section>/i)?.[1] || '';
+    const faqSec = html.match(/<section id="faq">([\s\S]*?)<\/section>/i)?.[1] || '';
+    const rowCount = (questSec.match(/data-quest-row="1"/g) || []).length;
+    if (rowCount !== quests.length) {
+      throw new Error(`questline table row count mismatch: got ${rowCount}, expected ${quests.length}`);
+    }
+    for (const [label, block, tokens] of [
+      ['meta description', metaDesc, [String(chapters.length), String(quests.length)]],
+      ['answer-box', answerBox, ['When the Planet Was Born', 'When the Planet Flourishes', String(quests.length)]],
+      ['quest-order section', questSec, ['id="quest-search"', 'A Prettier Home', 'All Sorts of Money-Making Tips', 'Planet Landscaping Galore']],
+      ['luca-milestones section', lucaSec, ['Lv. 13', 'Lv. 23', 'Lv. 30', 'Lv. 40']],
+      ['faq section', faqSec, ['350', 'Discord Quest']],
+    ]) {
+      for (const tok of tokens) {
+        if (!block.includes(tok)) {
+          throw new Error(`questline ${label} missing expected dynamic value "${tok}"`);
+        }
+      }
+    }
+    if (!/src="\/assets\/petit-planet\/questline-filter\.js\?v=[a-f0-9]{10}"/.test(html)) {
+      throw new Error('questline page missing versioned questline-filter.js script');
+    }
+  }
+
   // Integration check: plain trust pages must have zero Nitro ads; regular pages match regularRef (plus optional reviewed local script)
   const inv = inventory(html);
   if (page.plain) {
@@ -159,7 +193,7 @@ for (const page of data.pages) {
   } else {
     const filteredInv = {
       ...inv,
-      scripts: inv.scripts.filter(s => !/src="\/assets\/petit-planet\/(codes-copy|neighbors-filter|recipes-filter|updates-countdown|map-planner)\.js\?v=[a-f0-9]{10}"/.test(s.attributes)),
+      scripts: inv.scripts.filter(s => !/src="\/assets\/petit-planet\/(codes-copy|neighbors-filter|recipes-filter|updates-countdown|map-planner|questline-filter)\.js\?v=[a-f0-9]{10}"/.test(s.attributes)),
     };
     if (JSON.stringify(filteredInv) !== JSON.stringify(regularRef)) {
       throw new Error(`Inherited integrations mismatch: ${file}`);

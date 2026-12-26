@@ -3,7 +3,7 @@
   "name": "Petit Planet",
   "subtitle": "LAUNCH & GAME GUIDES",
   "hub_url": "/petit-planet/",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "version": "Version 1.0 (Season of Snowfall)",
   "release_date": "December 4, 2026",
   "release_short": "Dec 4, 2026",
@@ -100,7 +100,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-26",
+      "updated": "2026-12-27",
       "og_image": "/assets/petit-planet/planet.webp"
     },
     {
@@ -193,13 +193,35 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-25",
+      "updated": "2026-12-27",
       "og_image": "/assets/petit-planet/frames/beginner-planetmaker.webp",
       "related": [
+        "questline",
         "map",
         "starsea-voyage",
         "incline",
         "hexia-vs-taffeh",
+        ""
+      ]
+    },
+    {
+      "slug": "questline",
+      "title": "Petit Planet Questline — Story Memos Order & Unlocks",
+      "h1": "Petit Planet Questline: Story Memos Order & Unlocks",
+      "description": "Follow the Petit Planet questline across all {quest_chapters_count} Story Memo chapters ({quest_steps_count} key quests), Luca Arbor Lv. 1-40 unlocks, and stuck-quest fixes.",
+      "section": "Progression",
+      "format": "location",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-27",
+      "og_image": "/assets/petit-planet/frames/questline-prettier-home.webp",
+      "related": [
+        "beginner-guide",
+        "starsea-voyage",
+        "incline",
+        "dough-farming",
+        "map",
         ""
       ]
     },
@@ -213,9 +235,10 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-27",
       "og_image": "/assets/petit-planet/frames/dough-stardash.webp",
       "related": [
+        "questline",
         "recipes",
         "materials",
         "beginner-guide",
@@ -2462,6 +2485,372 @@
       "zhtw_chain": "列屬 14 大主花系之一；目前 1.0 社群尚無跨來源確認的多代稀色固定配方，建議優先保留每日產出額度給上述 13 種花系。",
       "en_use": "Catalog & garden fill (border with path tiles while farming Gold hybrids)",
       "zhtw_use": "補圖鑑與景觀點綴（刷金花期間建議用路磚圍起絕育）"
+    }
+  ],
+  "questline_chapters": [
+    {
+      "id": "ch1",
+      "short": "Ch. 1: Planet Born",
+      "name": "When the Planet Was Born",
+      "timing": "Day 1",
+      "summary": "Arrival, first tea party, planting the Luca Seed, Map App unlock, shore/insect observation, Yunguo's house, and Time for Bed."
+    },
+    {
+      "id": "ch2",
+      "short": "Ch. 2: Planet Grows",
+      "name": "When the Planet Grows",
+      "timing": "Day 1–2",
+      "summary": "Miracle Parade Station (Event Center), Travel Preparations (First Starsea Voyage), Planetmaker App, Mors's Eco-House, and Glenn's money-making tips."
+    },
+    {
+      "id": "ch3",
+      "short": "Ch. 3: Takes Root",
+      "name": "When the Planet Takes Root",
+      "timing": "Day 2–3+",
+      "summary": "A New House (1,200 Dough) into A Prettier Home (Home Rating 350), Glenn's walk-in shop upgrade, Epistolarian's Desk, Anchor Day, and Lv. 13 Inclines."
+    },
+    {
+      "id": "ch4",
+      "short": "Ch. 4: Flourishes",
+      "name": "When the Planet Flourishes",
+      "timing": "Multi-Day / Mid–Late",
+      "summary": "Multi-day time-gated progression, Lv. 23 Stargazing Campsite & Planet Landscaping Galore (full terraforming), Lv. 25 Trixie Star Newscaster, and Lv. 30–40 endgame milestones."
+    }
+  ],
+  "questline_quests": [
+    {
+      "id": "a-new-home",
+      "order": 1,
+      "chapter": "ch1",
+      "chapter_label": "Ch. 1 · When the Planet Was Born",
+      "timing": "Day 1",
+      "npc": "Mobai, Glenn & Elsasani",
+      "name": "A New Home & First Tea Party",
+      "objective": "Tour your landing zone, shake nearby trees for 5 starter fruits (Plums on Hexia or Mangoes on Taffeh), and hand them to Mobai to brew your first tea.",
+      "unlocks": "Starter tools & galaxy introduction",
+      "guide_href": "/petit-planet/hexia-vs-taffeh/",
+      "guide_label": "Hexia vs Taffeh"
+    },
+    {
+      "id": "welcoming-visitor",
+      "order": 2,
+      "chapter": "ch1",
+      "chapter_label": "Ch. 1 · When the Planet Was Born",
+      "timing": "Day 1",
+      "npc": "Yunguo",
+      "name": "Welcoming a Visitor from Afar",
+      "objective": "Locate the arriving visitor on your planet to introduce Yunguo (your shared starter Neighbor on both Hexia and Taffeh).",
+      "unlocks": "First Neighbor intro (Yunguo)",
+      "guide_href": "/petit-planet/neighbors/#yunguo",
+      "guide_label": "Yunguo Gifts"
+    },
+    {
+      "id": "jar-of-luca",
+      "order": 3,
+      "chapter": "ch1",
+      "chapter_label": "Ch. 1 · When the Planet Was Born",
+      "timing": "Day 1",
+      "npc": "Mobai",
+      "name": "Jar of Luca: Settling Down",
+      "objective": "Plant Mobai's Luca Seed in the central flower bed and water it with a Jar of Luca to sprout your planet's Luca Arbor.",
+      "unlocks": "Phone Map App & Luca Arbor progression",
+      "guide_href": "/petit-planet/map/",
+      "guide_label": "Planet Map"
+    },
+    {
+      "id": "beach-and-sea",
+      "order": 4,
+      "chapter": "ch1",
+      "chapter_label": "Ch. 1 · When the Planet Was Born",
+      "timing": "Day 1",
+      "npc": "Elsasani",
+      "name": "The Planet's Beach and Sea",
+      "objective": "Head down to the coastal pier to meet Elsasani and unlock beachcombing along the shoreline.",
+      "unlocks": "Beach zone & pier hub",
+      "guide_href": "/petit-planet/beginner-guide/",
+      "guide_label": "Beginner Checklist"
+    },
+    {
+      "id": "wildlife-observation",
+      "order": 5,
+      "chapter": "ch1",
+      "chapter_label": "Ch. 1 · When the Planet Was Born",
+      "timing": "Day 1",
+      "npc": "Mobai & Mors",
+      "name": "Marine Life & Insect Observation",
+      "objective": "Catch 5 different shore-dwellers along the water and 5 different insects with your net, then place them into the Eco-Tank and meet Mors at the beach.",
+      "unlocks": "Omnidex tracking & Eco-House kit",
+      "guide_href": "/petit-planet/beginner-guide/#starsea-donate",
+      "guide_label": "Omnidex Donations"
+    },
+    {
+      "id": "yunguo-home",
+      "order": 6,
+      "chapter": "ch1",
+      "chapter_label": "Ch. 1 · When the Planet Was Born",
+      "timing": "Day 1",
+      "npc": "Mobai & Yunguo",
+      "name": "Getting Yunguo Settled / Yunguo's Home",
+      "objective": "Arrange Yunguo's housing plan with Mobai, open your Backpack (E), pick Place & Build on Yunguo's Building Kit, and confirm a flat 4x5 plot.",
+      "unlocks": "First settled Neighbor cottage",
+      "guide_href": "/petit-planet/map/#footprints",
+      "guide_label": "House Footprints"
+    },
+    {
+      "id": "first-day-dinner",
+      "order": 7,
+      "chapter": "ch1",
+      "chapter_label": "Ch. 1 · When the Planet Was Born",
+      "timing": "Day 1 Finale",
+      "npc": "Yunguo, Glenn & Mobai",
+      "name": "First-Day Dinner & Time for Bed",
+      "objective": "Water the Luca Arbor for First-Day Dinner, speak with Yunguo, Glenn, and Mobai, then rest on your bed. Push Luca Arbor to Lv. 2-5 and pay Mobai 1,200 Dough for A New House before logging off.",
+      "unlocks": "Day 2 transition, basic Cooking Pot & overnight build",
+      "guide_href": "/petit-planet/beginner-guide/#daily-reset",
+      "guide_label": "06:00 Reset Table"
+    },
+    {
+      "id": "miracle-parade-station",
+      "order": 8,
+      "chapter": "ch2",
+      "chapter_label": "Ch. 2 · When the Planet Grows",
+      "timing": "Day 1–2",
+      "npc": "Trixie",
+      "name": "Miracle Parade Station",
+      "objective": "Follow Trixie's Miracle Parade Station Story Memo after visiting the Galactic Bazaar with Elsasani.",
+      "unlocks": "Event Center (F2), Starsea Call (F3) & launch reward tabs",
+      "guide_href": "/petit-planet/monetization/",
+      "guide_label": "Starsea Call Rates"
+    },
+    {
+      "id": "travel-preparations",
+      "order": 9,
+      "chapter": "ch2",
+      "chapter_label": "Ch. 2 · When the Planet Grows",
+      "timing": "Day 2",
+      "npc": "Elsasani",
+      "name": "Travel Preparations / First Starsea Voyage",
+      "objective": "Deliver the Pink Toolbox to Elsasani at your planet's pier, claim starter Star Anchors (restock at Loomix Mart), and sail to your first outer islet.",
+      "unlocks": "Starsea Voyages, Encounter Islets & Season of Snowfall Travel Pass",
+      "guide_href": "/petit-planet/starsea-voyage/",
+      "guide_label": "Starsea Voyage Guide"
+    },
+    {
+      "id": "money-making-tips",
+      "order": 10,
+      "chapter": "ch2",
+      "chapter_label": "Ch. 2 · When the Planet Grows",
+      "timing": "Day 2",
+      "npc": "Glenn",
+      "name": "All Sorts of Money-Making Tips",
+      "objective": "Complete three sub-goals: (1) sell today's Hot Pick furniture at top price via Glenn's dedicated dialogue prompt, (2) sell creatures to Glenn, and (3) complete a StarDash delivery order.",
+      "unlocks": "Daily Hot Pick loop & StarDash Dough farming",
+      "guide_href": "/petit-planet/dough-farming/#glenn-hot-pick",
+      "guide_label": "Dough & Hot Picks"
+    },
+    {
+      "id": "better-outdoor-space",
+      "order": 11,
+      "chapter": "ch2",
+      "chapter_label": "Ch. 2 · When the Planet Grows",
+      "timing": "Day 2",
+      "npc": "Mobai",
+      "name": "Create a Better Outdoor Space",
+      "objective": "Complete Mobai's outdoor arrangement memo to install Planetmaker Item Mode on your phone.",
+      "unlocks": "Planetmaker App (K) for free building moves & multi-select",
+      "guide_href": "/petit-planet/map/#editor-rules",
+      "guide_label": "Planetmaker Rules"
+    },
+    {
+      "id": "omni-gallery-giftarium",
+      "order": 12,
+      "chapter": "ch2",
+      "chapter_label": "Ch. 2 · When the Planet Grows",
+      "timing": "Day 2 · Lv. 7",
+      "npc": "Mors",
+      "name": "Eco-House Setup & First Visit to the Giftarium",
+      "objective": "Place Mors's Eco-House kit, donate saltwater fish and first catches to settle Mors, and reach Luca Arbor Lv. 7 to open Giftarium Omni-Voucher exchanges.",
+      "unlocks": "Permanent Omni-Gallery & Giftarium rewards",
+      "guide_href": "/petit-planet/galactic-bazaar/#giftarium",
+      "guide_label": "Giftarium Guide"
+    },
+    {
+      "id": "a-prettier-home",
+      "order": 13,
+      "chapter": "ch3",
+      "chapter_label": "Ch. 3 · When the Planet Takes Root",
+      "timing": "Day 2–3",
+      "npc": "Mobai",
+      "name": "A New House → A Prettier Home",
+      "objective": "Wait one real-world reset after depositing 1,200 Dough for A New House, then craft and place interior furniture until Home Rating reaches 350/350 (follow-up A Bigger House deposits 5,000 Dough).",
+      "unlocks": "Home Rating (P) system & Charming Cottage progression",
+      "guide_href": "#stuck-quests",
+      "guide_label": "350 Rating Fix"
+    },
+    {
+      "id": "glenn-shop-upgrade",
+      "order": 14,
+      "chapter": "ch3",
+      "chapter_label": "Ch. 3 · When the Planet Takes Root",
+      "timing": "Day 3",
+      "npc": "Glenn",
+      "name": "Glenn's Goods Walk-In Shop Upgrade",
+      "objective": "Deliver 15x Raw Timber + 15x Quartz (Hexia) or 15x Flamewood + 15x Quartz (Taffeh) to upgrade Glenn's outdoor stall into a permanent shop after the next 06:00 reset.",
+      "unlocks": "Expanded Glenn's Goods interior & Neighbor Wardrobe terminal",
+      "guide_href": "/petit-planet/materials/",
+      "guide_label": "Gathering Guide"
+    },
+    {
+      "id": "life-memos-anchor-day",
+      "order": 15,
+      "chapter": "ch3",
+      "chapter_label": "Ch. 3 · When the Planet Takes Root",
+      "timing": "Day 3+",
+      "npc": "Mobai & Neighbors",
+      "name": "Epistolarian's Desk, Assorted Floral Goods & Anchor Day",
+      "objective": "Clear pending Life Memos—including the Epistolarian's Desk Set, flower crossbreeding (Assorted Floral Goods), and cooking appliance unlocks—to finish Chapter 3 and trigger Anchor Day.",
+      "unlocks": "Anonymous star letters, Blender/Oven & Chapter 4 gate",
+      "guide_href": "/petit-planet/flower-breeding/",
+      "guide_label": "Flower Breeding"
+    },
+    {
+      "id": "craft-an-incline",
+      "order": 16,
+      "chapter": "ch3",
+      "chapter_label": "Ch. 3 · When the Planet Takes Root",
+      "timing": "Luca Arbor Lv. 13",
+      "npc": "Mobai",
+      "name": "Craft an Incline (Highland Area)",
+      "objective": "Reach Luca Arbor Lv. 13 to unlock the Mountain/Highland Area, learn Mobai's Simple Wooden Ramp Inspo Card, and craft it at your DIY Bench (10x Broken Wood + 5x Stone).",
+      "unlocks": "Upper highland access & ramp/stair crafting",
+      "guide_href": "/petit-planet/incline/",
+      "guide_label": "Incline Guide"
+    },
+    {
+      "id": "planet-landscaping-galore",
+      "order": 17,
+      "chapter": "ch4",
+      "chapter_label": "Ch. 4 · When the Planet Flourishes",
+      "timing": "Luca Arbor Lv. 23",
+      "npc": "Mobai",
+      "name": "Let's Go Watch the Meteor Shower → Planet Landscaping Galore!",
+      "objective": "Dig Meteorite Ore from dirt mounds (Lv. 9+), place the Stargazing Campsite Blueprint in the mountain area with Radiant Star furniture, watch the Meteor Shower cutscene, and report back to Mobai.",
+      "unlocks": "Full Planetmaker Landscaping (Cliff Mode Layer 10 & Water Mode)",
+      "guide_href": "/petit-planet/map/#editor-rules",
+      "guide_label": "Cliff & River Rules"
+    },
+    {
+      "id": "trixie-star-newscaster",
+      "order": 18,
+      "chapter": "ch4",
+      "chapter_label": "Ch. 4 · When the Planet Flourishes",
+      "timing": "Multi-Day / Lv. 25",
+      "npc": "Trixie & Mobai",
+      "name": "Trixie, the Planet's Star Newscaster",
+      "objective": "Complete Trixie's multi-day broadcast assessment and studio setup sub-memos across daily resets to clear the Luca Arbor Lv. 25 prerequisite memo gate.",
+      "unlocks": "Trixie's Broadcast Studio & unblocked Lv. 25–40 Arbor growth",
+      "guide_href": "/petit-planet/updates/",
+      "guide_label": "Events & Updates"
+    }
+  ],
+  "luca_milestones": [
+    {
+      "level": 1,
+      "label": "Lv. 1",
+      "unlocks": "Beach zone unlocked for shore-dweller & shell foraging; basic starter planet",
+      "reward": "Map App (via Settling Down memo)",
+      "tier": "Official / Verified"
+    },
+    {
+      "level": 2,
+      "label": "Lv. 2",
+      "unlocks": "Farming system unlocked (first crop beds & watering loop)",
+      "reward": "1x Sea Whistle (Event Center), 10 Lucasprouts",
+      "tier": "Community-Reported"
+    },
+    {
+      "level": 5,
+      "label": "Lv. 5",
+      "unlocks": "Dynamic Weather system unlocked (including winter snow during Season of Snowfall)",
+      "reward": "50 Lucasprouts (recommended Day 1 target)",
+      "tier": "Community-Reported"
+    },
+    {
+      "level": 7,
+      "label": "Lv. 7",
+      "unlocks": "Dragonstone Reef Luca Fruit Slot + First Visit to the Giftarium quest gate",
+      "reward": "1x Sea Whistle (Event Center), 10 Lucasprouts",
+      "tier": "Community-Reported"
+    },
+    {
+      "level": 9,
+      "label": "Lv. 9",
+      "unlocks": "Dirt Mounds terrain spawns (dig with Shovel for Meteorite Ore)",
+      "reward": "10 Lucasprouts",
+      "tier": "Community-Reported"
+    },
+    {
+      "level": 10,
+      "label": "Lv. 10",
+      "unlocks": "Pinecone Constellations Luca & additional Luca Fruit Slot",
+      "reward": "1x Sea Whistle (Event Center), 50 Lucasprouts",
+      "tier": "Community-Reported"
+    },
+    {
+      "level": 13,
+      "label": "Lv. 13",
+      "unlocks": "Mountain / Highland Area unlocked + Mobai's Simple Wooden Ramp (Craft an Incline)",
+      "reward": "10 Lucasprouts + highland wild flowers",
+      "tier": "Community-Reported"
+    },
+    {
+      "level": 17,
+      "label": "Lv. 17",
+      "unlocks": "Neighbor Housing Capacity +1 (first extra Neighbor slot)",
+      "reward": "10 Lucasprouts",
+      "tier": "Community-Reported"
+    },
+    {
+      "level": 23,
+      "label": "Lv. 23",
+      "unlocks": "Meteor Shower (Stargazing Campsite) → Planet Landscaping Galore! (Cliff Layer 10 & Water Mode)",
+      "reward": "10 Lucasprouts + full terraforming tools",
+      "tier": "Community-Reported"
+    },
+    {
+      "level": 24,
+      "label": "Lv. 24",
+      "unlocks": "Neighbor Housing Capacity +1 (second extra Neighbor slot)",
+      "reward": "10 Lucasprouts",
+      "tier": "Community-Reported"
+    },
+    {
+      "level": 28,
+      "label": "Lv. 28",
+      "unlocks": "Neighbor Housing Capacity +1 (third extra Neighbor slot)",
+      "reward": "10 Lucasprouts",
+      "tier": "Community-Reported"
+    },
+    {
+      "level": 30,
+      "label": "Lv. 30",
+      "unlocks": "Completes Planet Growth Rewards Sea Whistle milestone track (claim manually in Event Center)",
+      "reward": "10/10 cumulative Sea Whistles (Lv. 2/7/10/15/20/25/30)",
+      "tier": "Official CMS 167611 + Community"
+    },
+    {
+      "level": 31,
+      "label": "Lv. 31",
+      "unlocks": "Final Neighbor Housing Capacity +1 (all 4 extra slots unlocked; 8 permanent slots total)",
+      "reward": "10 Lucasprouts",
+      "tier": "Community-Reported"
+    },
+    {
+      "level": 40,
+      "label": "Lv. 40",
+      "unlocks": "Version 1.0 Max Luca Arbor Level (90 max farm plots reached at Lv. 29)",
+      "reward": "Max-level profile title & final Lucasprouts",
+      "tier": "Community-Reported"
     }
   ]
 }
