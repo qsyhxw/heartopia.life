@@ -1912,7 +1912,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/loftia/</loc>
-        <lastmod>2026-12-25</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -1972,10 +1972,16 @@
     </url>
     <url>
         <loc>https://heartopia.life/loftia/buying-checklist/</loc>
-        <lastmod>2026-12-25</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
+  <url>
+    <loc>https://heartopia.life/loftia/review/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 <url><loc>https://heartopia.life/database/recipes/chocolate-sauce/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://heartopia.life/guides/spider-lily/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://heartopia.life/guides/games-like-heartopia/</loc><lastmod>2026-12-08</lastmod></url>
@@ -2092,7 +2098,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/loftia/beginner-guide/</loc>
-        <lastmod>2026-12-25</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -2116,10 +2122,16 @@
     </url>
     <url>
         <loc>https://heartopia.life/loftia/quests/</loc>
-        <lastmod>2026-12-25</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
+  <url>
+    <loc>https://heartopia.life/loftia/questline/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
     <url>
         <loc>https://heartopia.life/loftia/tools-upgrades/</loc>
         <lastmod>2026-12-25</lastmod>

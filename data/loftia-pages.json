@@ -7,8 +7,8 @@
   "theme_css": "/assets/loftia/theme.css",
   "hub_css": "/assets/loftia/hub.css",
   "brand_icon": "/assets/loftia/icons/propeller.webp",
-  "updated": "2026-12-25",
-  "updated_label": "December 25, 2026",
+  "updated": "2026-12-27",
+  "updated_label": "December 27, 2026",
   "version": "Frosted Skies Update",
   "contact_email": "contact@heartopia.life",
   "nav": [
@@ -50,25 +50,25 @@
   ],
   "latest_updates": [
     {
+      "slug": "questline",
+      "title": "Loftia Full Questline: All {{MAIN_QUESTS_COUNT}} Main & {{SIDE_QUESTS_COUNT}} Side Quests",
+      "date": "2026-12-27",
+      "note": "Searchable {{QUESTLINE_TOTAL_COUNT}}-quest database across 4 acts, side chains, final quest #33 & endgame",
+      "icon": "scrambled-coordinates"
+    },
+    {
+      "slug": "review",
+      "title": "Loftia Early Access Review: {{REVIEW_EN_PCT}}% Very Positive ({{REVIEW_EN_COUNT}} Steam Reviews)",
+      "date": "2026-12-27",
+      "note": "Live Dec 27 Steam score, 6-pillar review breakdown, pros & cons, playtime & buy-or-wait verdict",
+      "icon": "estella-cozy-couch"
+    },
+    {
       "slug": "roadmap",
       "title": "Loftia 2027 Roadmap & Patch #6 (Dec 29): {{ROADMAP_MILESTONES_COUNT}} Tracked Milestones",
       "date": "2026-12-25",
       "note": "Patch #6 Dec 29 window, Study Cafe, Clubs, NPC Friendships, Switch 2027 & Live vs. Upcoming tracker",
       "icon": "propeller"
-    },
-    {
-      "slug": "updates",
-      "title": "Loftia Update Today, Patch #6 (Dec 29) & {{PATCH_CHANGES_COUNT}} Patch Notes",
-      "date": "2026-12-25",
-      "note": "Scheduled Tue Dec 29 3pm EST / 8pm UTC maintenance (1 hr) plus all {{EA_PATCH_COUNT}} live EA patches",
-      "icon": "memory-tiles"
-    },
-    {
-      "slug": "carbon-fiber",
-      "title": "Carbon Fiber (Fibre): Locations, Hammer Lv.3 & All 19 Uses",
-      "date": "2026-12-24",
-      "note": "Lockbox Hammer (20m), Pile of Cars (2m), 3x quest reward & priority budget table",
-      "icon": "carbon-fiber"
     }
   ],
   "hub_groups": [
@@ -161,6 +161,12 @@
           "icon": "locator"
         },
         {
+          "slug": "questline",
+          "title": "Full Questline ({{QUESTLINE_TOTAL_COUNT}})",
+          "summary": "Searchable {{MAIN_QUESTS_COUNT}} main quests (4 acts) + {{SIDE_QUESTS_COUNT}} side quests, prereqs & endgame.",
+          "icon": "scrambled-coordinates"
+        },
+        {
           "slug": "secret-loftian",
           "title": "The Secret Loftian",
           "summary": "All 11 gift clues in order (Pebble to Kun), fast Gridfall routing & Bubble Wand.",
@@ -221,6 +227,12 @@
           "title": "Before You Buy",
           "summary": "Evaluate Loftia’s Early Access loop, $23.99 Steam sale, and Frosted Skies scope.",
           "icon": "tomato-soup"
+        },
+        {
+          "slug": "review",
+          "title": "Early Access Review",
+          "summary": "{{REVIEW_EN_PCT}}% Very Positive ({{REVIEW_EN_COUNT}} Steam reviews), pros & cons, playtime & verdict.",
+          "icon": "estella-cozy-couch"
         },
         {
           "slug": "steam-deck",
@@ -316,7 +328,7 @@
       "card": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-25"
+      "updated": "2026-12-27"
     },
     {
       "slug": "fishing",
@@ -481,12 +493,31 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-21",
+      "updated": "2026-12-27",
       "related": [
+        "questline",
         "secret-loftian",
         "frosted-skies",
-        "rail-boots",
-        "beginner-guide"
+        "rail-boots"
+      ]
+    },
+    {
+      "slug": "questline",
+      "title": "Loftia Questline: All 33 Main & 28 Side Quests in Order",
+      "shortTitle": "Full Questline (61)",
+      "section": "Explore",
+      "format": "database",
+      "icon": "scrambled-coordinates",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-27",
+      "related": [
+        "quests",
+        "beginner-guide",
+        "secret-loftian",
+        "roadmap"
       ]
     },
     {
@@ -557,11 +588,11 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-27",
       "related": [
+        "questline",
         "tools-upgrades",
         "money-making",
-        "fishing",
         "quests"
       ]
     },
@@ -595,12 +626,31 @@
       "card": true,
       "footer": false,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-27",
       "related": [
+        "review",
         "platforms",
         "vs-heartopia-palia",
-        "beginner-guide",
-        "steam-deck"
+        "roadmap"
+      ]
+    },
+    {
+      "slug": "review",
+      "title": "Loftia Review (Early Access): Steam Score, Pros & Cons",
+      "shortTitle": "Early Access Review",
+      "section": "Start",
+      "format": "platform",
+      "icon": "estella-cozy-couch",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-27",
+      "related": [
+        "buying-checklist",
+        "vs-heartopia-palia",
+        "roadmap",
+        "questline"
       ]
     },
     {
