@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "assets": [
     {
       "file": "assets/loftia/world.jpg",
@@ -170,6 +170,11 @@
       "file": "assets/loftia/frames/steam-ea-roadmap-en.webp",
       "role": "Official English Steam Early Access developer roadmap Q&A box (~1 year EA, Study Cafe, Clubs, NPC Friendships, new islands/regions)",
       "source": "https://store.steampowered.com/app/2320980/Loftia/?l=english captured and cropped 2026-12-25 (780x297 WebP)"
+    },
+    {
+      "file": "assets/loftia/frames/steam-reviews-en.webp",
+      "role": "Official English Steam Customer Reviews summary bar (Very Positive: 1,437 English, 2,004 all-language, 390 recent)",
+      "source": "https://store.steampowered.com/app/2320980/Loftia/?l=english captured and cropped 2026-12-27 (960x134 WebP)"
     },
     {
       "file": "assets/loftia/icons/*.webp",
