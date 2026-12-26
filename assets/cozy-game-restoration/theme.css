@@ -151,16 +151,16 @@ body.cgr-theme :focus-visible {
 .cgr-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-wrap: nowrap;
 }
 
 .cgr-nav a {
   color: #f6ebd7;
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  padding: 8px 11px;
+  padding: 8px 8px;
   border-radius: 6px;
   white-space: nowrap;
   min-height: 40px;
@@ -332,6 +332,12 @@ body.cgr-hub .cgr-main {
 .cgr-prose p,
 .cgr-prose li {
   max-width: 74ch;
+  overflow-wrap: anywhere;
+}
+
+body.cgr-theme code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .cgr-answer-box {
@@ -548,7 +554,7 @@ body.cgr-hub .cgr-main {
   min-width: 0;
   max-width: 100%;
   min-height: 44px;
-  padding: 8px 11px;
+  padding: 8px 9px;
   border: 2px solid var(--line-strong);
   border-radius: 6px;
   background: #fff;
@@ -832,7 +838,31 @@ footer.site-footer {
   text-decoration: underline;
 }
 
-@media (max-width: 960px) {
+.cgr-code-block {
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  background: #23160f;
+  color: #f8eedc;
+  border: 1px solid #573624;
+  border-left: 4px solid var(--gold-glow);
+  border-radius: 8px;
+  overflow-x: auto;
+  max-width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.cgr-code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+@media (max-width: 1140px) {
   .cgr-nav {
     display: none;
   }

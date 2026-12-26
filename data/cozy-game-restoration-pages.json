@@ -7,7 +7,7 @@
   "release_short": "Nov 4, 2026",
   "steam_appid": 3581230,
   "soundtrack_appid": 5338940,
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "patch_version": "Dec 25 Hotfix · Beta 1.07",
   "patch_short": "Dec 25, 2026 Default Hotfix & Beta Branch",
   "steam_reviews_total": 671,
@@ -59,6 +59,11 @@
       "href": "/cozy-game-restoration/consoles-collection/"
     },
     {
+      "slug": "mods",
+      "label": "Mods",
+      "href": "/cozy-game-restoration/mods/"
+    },
+    {
       "slug": "platforms-faq",
       "label": "Platforms & FAQ",
       "href": "/cozy-game-restoration/platforms-faq/"
@@ -71,7 +76,7 @@
       "description": "Cozy Game Restoration wiki for Patch 1.07: all 9 cleaning tools, scratch & disassembly fixes, shelf rarity boosts, 20 achievements, and Steam Deck info.",
       "h1": "Cozy Game Restoration Guide & Wiki",
       "format": "hub",
-      "updated": "2026-12-25",
+      "updated": "2026-12-27",
       "og_image": "/assets/cozy-game-restoration/promo/hero-workbench.webp",
       "footer": true,
       "plain": false,
@@ -80,6 +85,7 @@
         "shelves-rarity-money",
         "achievements",
         "consoles-collection",
+        "mods",
         "platforms-faq"
       ]
     },
@@ -145,10 +151,27 @@
       "footer": true,
       "plain": false,
       "related": [
+        "mods",
         "shelves-rarity-money",
         "tools-cleaning",
-        "achievements",
-        "platforms-faq"
+        "achievements"
+      ]
+    },
+    {
+      "slug": "mods",
+      "title": "Cozy Game Restoration Mods, BepInEx 5 & Best Nexus List",
+      "description": "Cozy Game Restoration mods guide: no Steam Workshop yet, BepInEx 5.4.23.6 setup, Real Games & Cozy Tweaks mods, Steam Deck flags, and save paths.",
+      "h1": "Cozy Game Restoration Mods & BepInEx Setup Guide",
+      "format": "entry",
+      "updated": "2026-12-27",
+      "og_image": "/assets/cozy-game-restoration/frames/real-games-mod-gameboy.webp",
+      "footer": true,
+      "plain": false,
+      "related": [
+        "platforms-faq",
+        "consoles-collection",
+        "tools-cleaning",
+        "achievements"
       ]
     },
     {
@@ -157,14 +180,14 @@
       "description": "Cozy Game Restoration platforms (PC, Mac, Steam Deck Playable, Switch), why the demo ended, 4-region pricing, zero-AI statement, and vs ReStory.",
       "h1": "Cozy Game Restoration Platforms, Steam Deck, Demo & vs ReStory",
       "format": "platform",
-      "updated": "2026-12-25",
+      "updated": "2026-12-27",
       "og_image": "/assets/cozy-game-restoration/store-ui/steam-store-features-en.webp",
       "footer": true,
       "plain": false,
       "related": [
+        "mods",
         "tools-cleaning",
         "shelves-rarity-money",
-        "achievements",
         "consoles-collection"
       ]
     },
@@ -203,6 +226,13 @@
   ],
   "latest_updates": [
     {
+      "slug": "mods",
+      "href": "/cozy-game-restoration/mods/",
+      "title": "Mods, BepInEx 5.4.23.6 & Nexus Mod List",
+      "date": "2026-12-27",
+      "summary": "New guide covering no Steam Workshop status, BepInEx 5.4.23.6 Unity Mono setup, Real Games, Cozy Tweaks, Collector Orders, Steam Deck launch flags, and save backups."
+    },
+    {
       "slug": "tools-cleaning",
       "href": "/cozy-game-restoration/tools-cleaning/",
       "title": "Tools, Dec 25 Gizmo Hotfix & Beta Disassembly",
@@ -215,13 +245,6 @@
       "title": "6 Retro Consoles, Galaxis16 Fix & 108-Game Dex",
       "date": "2026-12-25",
       "summary": "Updated Galaxis16 notes for the Dec 25 default-branch side-peg liquid mask fix alongside all 6 consoles and 216 PAL/NTSC variants."
-    },
-    {
-      "slug": "achievements",
-      "href": "/cozy-game-restoration/achievements/",
-      "title": "All 20 Steam Achievements Database",
-      "date": "2026-12-23",
-      "summary": "Added filterable 20-achievement table with Dec 23, 2026 Steam unlock snapshot, official icons, and Bio Degradable / Ultra tips."
     }
   ],
   "hub_entries": [
@@ -274,6 +297,16 @@
       "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0004.webp",
       "alt": "English Steam store view showing Cozy Game Restoration price, bundles, 22 languages, and Steam Deck Playable badge",
       "lead": false
+    },
+    {
+      "kicker": "New · Nexus & BepInEx 5",
+      "title": "Mods, BepInEx 5.4.23.6 & Real Games Setup",
+      "summary": "All {mods_count} verified mods (Real Games, Cozy Tweaks, Collector Orders, Cozy Tool Boost, modmenu), exact BepInEx Unity Mono folder layout, Steam Deck launch options, and save backup paths.",
+      "href": "/cozy-game-restoration/mods/",
+      "thumb": "/assets/cozy-game-restoration/frames/real-games-mod-gameboy.webp",
+      "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0003.webp",
+      "alt": "GameFriend cartridge displaying a real classic Game Boy Mega Man IV label via the Real Games community mod",
+      "lead": true
     },
     {
       "kicker": "Dec 24 Beta Branch Live",
@@ -850,6 +883,48 @@
       "category": "endgame",
       "icon": "/assets/cozy-game-restoration/icons/cgr_cheevo_0020.webp",
       "tip": "Earn S-rank clean ratings on 50 Legendary-tier games; combine UV Lamp scratch reveals, upgraded tools, and shelf multipliers for consistent S-ranks."
+    }
+  ],
+  "mods": [
+    {
+      "name": "Real Games",
+      "author": "Hylugo",
+      "host": "Nexus Mods",
+      "category": "Catalog Overhaul",
+      "requirements": "Bundles BepInEx + winhttp.dll (extract directly next to CozyGameRestoration.exe)",
+      "key_features": "Replaces the in-game parody catalog, titles, cartridge labels, optical discs, and placeholder artwork with real classic retro games without overwriting core Steam files."
+    },
+    {
+      "name": "Cozy Tweaks",
+      "author": "FakkFak / BroRost",
+      "host": "Nexus Mods",
+      "category": "QoL & Core Framework",
+      "requirements": "BepInEx 5.4.23.6 (Unity Mono x64) -> BepInEx/plugins/CozyTweaks/CozyTweaks.dll",
+      "key_features": "Speeds up parcel and completion animations, adds a searchable and sortable inventory table, custom tool shortcuts, shelf tools, a movable percentage HUD, and an F10 settings menu."
+    },
+    {
+      "name": "Collector Orders",
+      "author": "BroRost / FakkFak",
+      "host": "Nexus Mods",
+      "category": "Collection & Economy",
+      "requirements": "BepInEx 5 + Cozy Tweaks v0.5.2+",
+      "key_features": "Spend in-game currency to order specific dirty games by chosen rarity and region for manual restoration, with missing-collection filtering and save-file order tracking."
+    },
+    {
+      "name": "Cozy Tool Boost",
+      "author": "Kartones",
+      "host": "GitHub (v1.0.0)",
+      "category": "Tool & Price Balance",
+      "requirements": "BepInEx 5.4.23.6 -> BepInEx/plugins/CozyToolBoost.dll",
+      "key_features": "Open-source plugin (Kartones/cozy-cart-boost-plugin) with editable multipliers (0.1–20 in local.cozygame.toolboost.cfg) for cleaning radius (x2.5), dirt capacity (x6), UV duration (x3), heat gun (x1.5), tweezers (x2), and S-rank sale price (x1.75 vs x1.15)."
+    },
+    {
+      "name": "modmenu",
+      "author": "Glizzeman67",
+      "host": "Nexus Mods",
+      "category": "Utility / Misc",
+      "requirements": "BepInEx 5 -> BepInEx/plugins/",
+      "key_features": "Lightweight community DLL menu placed inside BepInEx/plugins for miscellaneous utility tweaks and toggles."
     }
   ]
 }

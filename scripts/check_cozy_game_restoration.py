@@ -118,6 +118,7 @@ def check_live_pages() -> None:
     console_count = len(data["consoles"])
     ach_count = len(data["achievements"])
     lang_count = len(data["languages"])
+    mods_count = len(data["mods"])
 
     require(tools_count == 9, f"expected 9 tools, got {tools_count}")
     require(rarity_count == 5, f"expected 5 rarity tiers, got {rarity_count}")
@@ -125,6 +126,7 @@ def check_live_pages() -> None:
     require(console_count == 6, f"expected 6 consoles, got {console_count}")
     require(ach_count == 20, f"expected 20 achievements, got {ach_count}")
     require(lang_count == 22, f"expected 22 languages, got {lang_count}")
+    require(mods_count >= 5, f"expected >= 5 verified mods, got {mods_count}")
 
     # Sitemap exact check
     sm_root = ET.fromstring((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
@@ -269,6 +271,12 @@ def check_live_pages() -> None:
                 require(bool(tr.get("data-slug") and tr.get("data-category") and tr.get("data-rate")), f"{rel}: row missing filter data-* attrs")
                 require(tr.find_one(lambda n: n.tag == "img") is not None, f"{rel}: achievement row missing icon")
 
+        if slug == "mods":
+            best_mods = dom.find_one(lambda n: n.get("id") == "best-mods")
+            require(best_mods is not None, f"{rel}: missing #best-mods section")
+            mod_trs = best_mods.find_all(lambda n: n.tag == "tr")
+            require(len(mod_trs) == mods_count + 1, f"{rel}: expected {mods_count} mod rows + header, got {len(mod_trs)}")
+
         if slug == "":
             entries = dom.find_one(lambda n: n.get("data-hub-entries") == "true")
             require(entries is not None and len(entries.find_all(lambda n: n.tag == "a")) >= 6, f"{rel}: hub must expose >= 6 task entries")
@@ -282,7 +290,7 @@ def check_live_pages() -> None:
             if href.startswith("#") and len(href) > 1:
                 require(href[1:] in ids, f"{rel}: broken in-page anchor {href}")
 
-    print(f"PASS Cozy Game Restoration ({len(pages)} pages, {ach_count} achievements, {tools_count} tools, {console_count} consoles, 0 errors)")
+    print(f"PASS Cozy Game Restoration ({len(pages)} pages, {ach_count} achievements, {tools_count} tools, {console_count} consoles, {mods_count} mods, 0 errors)")
 
 
 def run_self_test() -> None:
@@ -293,7 +301,12 @@ def run_self_test() -> None:
     mutated = copy.deepcopy(builder.load_data())
     mutated["achievements"].pop()
     mutated["tools"].pop()
+    mutated["mods"].pop()
     outputs = builder.build_all(mutated, write_files=False)
+
+    mods_dom = parse_dom(outputs[f"{SECTION}/mods/index.html"])
+    best_mods = mods_dom.find_one(lambda n: n.get("id") == "best-mods")
+    require(best_mods is not None and len(best_mods.find_all(lambda n: n.tag == "tr")) == len(mutated["mods"]) + 1, "self-test failed: mods table count did not mutate")
 
     ach_dom = parse_dom(outputs[f"{SECTION}/achievements/index.html"])
     status_el = ach_dom.find_one(lambda n: n.get("id") == "cgr-ach-count")

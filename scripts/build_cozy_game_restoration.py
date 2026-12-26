@@ -128,6 +128,7 @@ def counts_of(data: dict) -> dict[str, int]:
         "price_region_count": len(data["prices"]),
         "lang_count": len(data["languages"]),
         "patch_count": len(data["patch_timeline"]),
+        "mods_count": len(data["mods"]),
         "guide_page_count": sum(1 for p in data["pages"] if not p.get("plain")),
     }
 
@@ -410,6 +411,12 @@ def build_hub(data: dict, counts: dict[str, int], page: dict) -> str:
             "a": "To change your collection room wallpaper, click the small paintbrush icon directly underneath the display shelf on the right side. To end the current workday and receive tomorrow's mystery parcels, click the door exit icon in the top-right corner.",
             "link_href": f"/{SECTION}/shelves-rarity-money/#room-controls",
             "link_label": "Open room customization & daily loop controls",
+        },
+        {
+            "q": "Does Cozy Game Restoration support Steam Workshop or mods?",
+            "a": "Cozy Game Restoration does not have Steam Workshop integration as of December 27, 2026, but the game runs on Unity Mono (URP) and supports community BepInEx 5.4.23.6 mods hosted on Nexus Mods and GitHub—including Real Games, Cozy Tweaks, Collector Orders, and Cozy Tool Boost.",
+            "link_href": f"/{SECTION}/mods/",
+            "link_label": "Open the full Mods & BepInEx 5 setup guide",
         },
     ]
 
@@ -1054,7 +1061,7 @@ def build_consoles(data: dict, counts: dict[str, int], page: dict) -> str:
 
 <section id="verified-references" class="cgr-prose">
   <h2>Verified Classic Game References &amp; Parody Publishers</h2>
-  <p>Every cartridge label blends 1980s–early 2000s nostalgia with playful parody publishers like <strong>Spagetto</strong> and <strong>SEGUL</strong>. Below are directly inspected titles visible across official workbench builds, showing how label jokes, shell colors, and regional codes mirror classic eras:</p>
+  <p>Every cartridge label blends 1980s–early 2000s nostalgia with playful parody publishers like <strong>Spagetto</strong> and <strong>SEGUL</strong>. Below are directly inspected titles visible across official workbench builds, showing how label jokes, shell colors, and regional codes mirror classic eras. Players on PC who prefer restoring authentic retro box art and real game titles can also swap the parody catalog using the <a href="/{SECTION}/mods/#best-mods">Real Games community mod</a>.</p>
   <div class="cgr-table-wrap">
     <table>
       <thead>
@@ -1182,6 +1189,7 @@ def build_platforms(data: dict, counts: dict[str, int], page: dict) -> str:
   <a href="#pricing-specs">4-Region Pricing &amp; Specs</a>
   <a href="#steam-deck">Steam Deck Playable &amp; OLED Fix</a>
   <a href="#demo-status">Why the Demo Is Gone</a>
+  <a href="#engine-stores">Engine, Stores &amp; Save Files</a>
   <a href="#ai-vs-restory">Zero-AI Check &amp; vs ReStory</a>
   <a href="#faq">FAQ</a>
 </nav>
@@ -1223,7 +1231,26 @@ def build_platforms(data: dict, counts: dict[str, int], page: dict) -> str:
 
 <section id="demo-status" class="cgr-prose">
   <h2>Why Is the Cozy Game Restoration Demo Gone?</h2>
-  <p>Players searching for <code>cozy game restoration demo gone</code> are running into Parasol Corp's planned pre-launch demo retirement. The studio ran a hugely popular Steam Next Fest Demo (24th most-played demo with 146,000 downloads, sunset on June 27, 2026) followed by a 7-game Final Demo on October 1, 2026. After the full game launched on November 4, 2026, the demo listing was removed from Steam, with no active public demo listed as of December 23, 2026. Official news and future test announcements are posted on the <a href="https://cozygamerestoration.com/" rel="noopener noreferrer" target="_blank">Cozy Game Restoration website</a>.</p>
+  <p>Players searching for <code>cozy game restoration demo gone</code> are running into Parasol Corp's planned pre-launch demo retirement. The studio ran a hugely popular Steam Next Fest Demo (24th most-played demo with 146,000 downloads, sunset on June 27, 2026) followed by a 7-game Final Demo on October 1, 2026. After the full game launched on November 4, 2026, the demo listing was removed from Steam, with no active public demo listed as of December 27, 2026. Official news and future test announcements are posted on the <a href="https://cozygamerestoration.com/" rel="noopener noreferrer" target="_blank">Cozy Game Restoration website</a>.</p>
+</section>
+
+<section id="engine-stores" class="cgr-prose">
+  <h2>Game Engine, Storefronts (GOG / itch.io / GeForce NOW) &amp; Save Paths</h2>
+  <p>Several store and technical questions come up frequently before buying or backing up progress:</p>
+  <div class="cgr-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Topic</th><th>Status (Dec 2026)</th><th>Details</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Game Engine</strong></td><td>Unity (URP / Mono)</td><td>Built on Unity Universal Render Pipeline with a Mono scripting backend, which enables <a href="/{SECTION}/mods/">BepInEx 5 community mods</a> on PC.</td></tr>
+        <tr><td><strong>Early Access?</strong></td><td>No — Full 1.0 Release</td><td>Launched as a full commercial release on November 4, 2026 (not Early Access), with ongoing post-launch updates and an optional Steam <code>beta</code> branch for Cartridge Disassembly.</td></tr>
+        <tr><td><strong>GOG / itch.io / Epic</strong></td><td>Steam Only</td><td>Not sold on GOG (listed only on community Dreamlist voting), itch.io, or Epic Games Store; Steam AppID 3581230 is the sole official storefront.</td></tr>
+        <tr><td><strong>GeForce NOW / VR / iPad</strong></td><td>Not Supported</td><td>No native GeForce NOW catalog listing, no VR mode, and no iPad / iOS release.</td></tr>
+        <tr><td><strong>Local Save Paths</strong></td><td>Steam Cloud + Local</td><td>Windows: <code>%USERPROFILE%\\AppData\\LocalLow\\Parasol Corp\\GameRestoration_URP\\</code> &middot; macOS: <code>~/Library/Application Support/dev.ParasolCorp.CozyGameRestoration/</code>. See our <a href="/{SECTION}/mods/#save-backup">save backup checklist</a> before installing mods.</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <section id="ai-vs-restory" class="cgr-prose">
@@ -1247,6 +1274,188 @@ def build_platforms(data: dict, counts: dict[str, int], page: dict) -> str:
 </section>
 
 {render_faq_block(faqs, 'Platforms, Demo & Buying FAQ')}
+{render_related(data, page['related'])}
+<div id="heartopia_in_content_3" class="heartopia-ad-slot"></div>
+"""
+    return render_shell(
+        data,
+        counts,
+        page,
+        main_html,
+        schemas=[breadcrumb_schema(page), faq_schema(SITE + route_for(page["slug"]), faqs)],
+        extra_css=["/assets/guide-article-layout.css"],
+        include_ads=True,
+    )
+
+
+def build_mods(data: dict, counts: dict[str, int], page: dict) -> str:
+    mod_rows = "".join(
+        f'<tr><td><strong>{esc(m["name"])}</strong><br><small>{esc(m["author"])}</small></td>'
+        f'<td>{esc(m["category"])}</td>'
+        f'<td>{esc(m["host"])}</td>'
+        f'<td>{esc(m["requirements"])}</td>'
+        f'<td>{esc(m["key_features"])}</td></tr>'
+        for m in data["mods"]
+    )
+    faqs = [
+        {
+            "q": "Does Cozy Game Restoration have Steam Workshop support?",
+            "a": "No. Steam store metadata for AppID 3581230 does not include Steam Workshop as of December 27, 2026. Community mods are distributed externally on Nexus Mods and GitHub and loaded through BepInEx 5 (Unity Mono).",
+        },
+        {
+            "q": "Which version of BepInEx works with Cozy Game Restoration?",
+            "a": "Use BepInEx 5.4.23.6 for Windows x64 (BepInEx_win_x64_5.4.23.6.zip, Unity Mono LTS). Do not install BepInEx 6 pre-releases or IL2CPP builds, because Cozy Game Restoration uses the Unity Mono backend and current plugins target BepInEx 5.",
+        },
+        {
+            "q": "Do Cozy Game Restoration mods work on Steam Deck or macOS?",
+            "a": "On Steam Deck (Proton), Windows BepInEx 5 mods work when you extract the files next to CozyGameRestoration.exe and add WINEDLLOVERRIDES=\"winhttp=n,b\" %command% to Steam Launch Options. On macOS, BepInEx 5.4.23.6 ships a universal build (BepInEx_macos_universal_5.4.23.6.zip), but current Nexus mods are packaged and tested primarily for Windows x64, so compatibility varies per mod.",
+        },
+        {
+            "q": "Will installing mods delete my save or break on the December 24 Beta branch?",
+            "a": "BepInEx plugins such as Cozy Tool Boost and modern Real Games builds do not overwrite base Steam files, and you can revert by removing the plugin DLL or running Verify Integrity of Game Files. However, mods like Collector Orders write extra tables into your save file and major branch changes (default branch vs. the December 24 Cartridge Disassembly beta branch) can break older plugins, so always back up your save folder first.",
+        },
+    ]
+
+    main_html = f"""
+<nav class="cgr-breadcrumb" aria-label="Breadcrumb">
+  <a href="/{SECTION}/">Cozy Game Restoration</a><span>&rsaquo;</span>
+  <span>Mods &amp; BepInEx 5 Setup</span>
+</nav>
+<p class="cgr-meta-line">
+  <span class="cgr-pill cgr-pill-red">Unity Mono · BepInEx 5.4.23.6</span>
+  <span>Heartopia.Life · Updated {esc(page['updated'])} · {counts['mods_count']} Verified Community Mods</span>
+</p>
+<h1>{esc(page['h1'])}</h1>
+
+<div class="cgr-answer-box">
+  <p><strong>Cozy Game Restoration has no official Steam Workshop yet, but PC and Steam Deck players can install {counts['mods_count']} verified community mods via Nexus Mods and BepInEx 5.4.23.6 (Unity Mono x64).</strong> Standout picks are <strong>Real Games</strong> (swaps parody carts for real retro classics), <strong>Cozy Tweaks</strong> (faster animations, searchable inventory, F10 menu), <strong>Collector Orders</strong> (buy missing Dex games to clean), and <strong>Cozy Tool Boost</strong> (customizable tool power and S-rank price multipliers).</p>
+</div>
+
+<div class="cgr-table-wrap">
+  <table>
+    <thead>
+      <tr><th>Modding Aspect</th><th>Current Status (Dec 27, 2026)</th><th>Actionable Rule</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Steam Workshop</strong></td><td>Not Supported (AppID 3581230)</td><td>Download mods manually from <a href="https://www.nexusmods.com/cozygamerestoration/mods" rel="noopener noreferrer" target="_blank">Nexus Mods (Cozy Game Restoration)</a> or GitHub.</td></tr>
+      <tr><td><strong>Required Loader</strong></td><td>BepInEx 5.4.23.6 (Unity Mono x64)</td><td>Grab <code>BepInEx_win_x64_5.4.23.6.zip</code> from <a href="https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6" rel="noopener noreferrer" target="_blank">BepInEx GitHub Releases</a> (never BepInEx 6 / IL2CPP).</td></tr>
+      <tr><td><strong>Install Root</strong></td><td>Next to <code>CozyGameRestoration.exe</code></td><td>Extract <code>winhttp.dll</code>, <code>doorstop_config.ini</code>, and <code>BepInEx/</code> in the game root—not inside <code>CozyGameRestoration_Data</code>.</td></tr>
+      <tr><td><strong>Steam Deck / Proton</strong></td><td>Supported via Launch Option</td><td>Add <code>WINEDLLOVERRIDES=&quot;winhttp=n,b&quot; %command%</code> in Steam Properties.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<nav class="cgr-toc" aria-label="On this page">
+  <a href="#best-mods">All {counts['mods_count']} Verified Mods</a>
+  <a href="#bepinex-install">BepInEx 5.4.23.6 Setup</a>
+  <a href="#deck-macos">Steam Deck &amp; macOS</a>
+  <a href="#save-backup">Save File Backup</a>
+  <a href="#troubleshooting">Fixes &amp; Branch Notes</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+<section id="best-mods" class="cgr-prose">
+  <h2>All {counts['mods_count']} Verified Cozy Game Restoration Mods (Nexus &amp; GitHub)</h2>
+  <p>The active modding ecosystem focuses on three goals: replacing the 108 fictional parody titles with authentic retro releases, speeding up repetitive animations and inventory scrolling, and cutting endgame Dex grind for the 6 <a href="/{SECTION}/consoles-collection/">retro console families</a>.</p>
+  <div class="cgr-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Mod &amp; Author</th><th>Category</th><th>Host</th><th>Requirements / Path</th><th>What It Changes</th></tr>
+      </thead>
+      <tbody>{mod_rows}</tbody>
+    </table>
+  </div>
+  <figure class="cgr-figure">
+    {img_tag('/assets/cozy-game-restoration/frames/real-games-mod-gameboy.webp', 'Real Games community mod running in Cozy Game Restoration showing a GameFriend cartridge with an authentic Game Boy Mega Man IV label being cleaned with a toothbrush', loading='eager')}
+    <figcaption>Real Games mod in action: parody catalog entries swap to real retro labels such as Game Boy Mega Man IV on a GameFriend shell (frame via Nenorock 11, Dec 2026).</figcaption>
+  </figure>
+  <h3>Which Mods Should You Pair Together?</h3>
+  <ul>
+    <li><strong>For authentic nostalgia:</strong> Install <strong>Real Games</strong> first (if you used an older version, run Steam <em>Verify integrity of game files</em> before extracting the current BepInEx-based package).</li>
+    <li><strong>For faster daily loops &amp; 108-title completion:</strong> Pair <strong>Cozy Tweaks</strong> (press <strong>F10</strong> in-game for the dark config panel) with <strong>Collector Orders</strong> (requires Cozy Tweaks v0.5.2+) so you can spend earned cash to order specific missing rarities and regions without skipping the actual cleaning gameplay.</li>
+    <li><strong>For faster heavy-grime cleanup:</strong> Add <strong>Cozy Tool Boost</strong> (<code>CozyToolBoost.dll</code> from GitHub <code>Kartones/cozy-cart-boost-plugin</code>) and tune multipliers in <code>BepInEx/config/local.cozygame.toolboost.cfg</code> between <code>0.1</code> and <code>20</code>. Because a <code>x2.5</code> radius cleans roughly <code>x6.25</code> area per stroke, keep dirt absorption boosted (default <code>x6</code>) so tools do not saturate instantly.</li>
+  </ul>
+</section>
+
+<section id="bepinex-install" class="cgr-prose">
+  <h2>How to Install BepInEx 5.4.23.6 &amp; Mods (Windows PC)</h2>
+  <p>Because Cozy Game Restoration is built on Unity Universal Render Pipeline (URP) with a Mono runtime, follow this exact sequence for clean plugin loading:</p>
+  <ol>
+    <li><strong>Back up your save folder first</strong> (exact Windows and macOS paths are listed under <a href="#save-backup">Save File Locations</a> below).</li>
+    <li><strong>Open the game root folder:</strong> In Steam Library, right-click <strong>Cozy Game Restoration</strong> &rarr; <strong>Manage</strong> &rarr; <strong>Browse local files</strong>. Confirm you can see <code>CozyGameRestoration.exe</code>.</li>
+    <li><strong>Download BepInEx 5.4.23.6 (Windows x64):</strong> From the official BepInEx GitHub Releases page, select <code>BepInEx_win_x64_5.4.23.6.zip</code> (avoid <code>win_x86</code>, BepInEx 6 pre-releases, or IL2CPP packages).</li>
+    <li><strong>Extract into the game root:</strong> Unzip directly beside <code>CozyGameRestoration.exe</code> so <code>winhttp.dll</code>, <code>doorstop_config.ini</code>, and the <code>BepInEx</code> folder sit in the top directory—never inside <code>CozyGameRestoration_Data</code>.</li>
+    <li><strong>Generate plugin folders:</strong> Launch the game once through Steam, reach the main menu, and close it. BepInEx creates <code>BepInEx/plugins/</code>, <code>BepInEx/config/</code>, and <code>BepInEx/LogOutput.log</code>.</li>
+    <li><strong>Drop in mod DLLs or folders:</strong> Copy each mod as instructed (for example, <code>BepInEx/plugins/CozyTweaks/CozyTweaks.dll</code> or <code>BepInEx/plugins/CozyToolBoost.dll</code>). For <strong>Real Games</strong>, extract its zip directly beside <code>CozyGameRestoration.exe</code> because its archive already bundles the required loader structure.</li>
+    <li><strong>Verify load status:</strong> Launch the game and press <strong>F10</strong> (for Cozy Tweaks) or open <code>BepInEx/LogOutput.log</code> to confirm your plugins initialized cleanly (for example, <code>Cozy Tool Boost loaded</code>).</li>
+  </ol>
+  <pre class="cgr-code-block"><code>Cozy Game Restoration/
+├── CozyGameRestoration.exe
+├── CozyGameRestoration_Data/        (do NOT put BepInEx here)
+├── doorstop_config.ini
+├── winhttp.dll
+└── BepInEx/
+    ├── config/                      (e.g. local.cozygame.toolboost.cfg)
+    ├── LogOutput.log                (check here if a mod fails to load)
+    └── plugins/
+        ├── CozyTweaks/CozyTweaks.dll
+        └── CozyToolBoost.dll</code></pre>
+  <figure class="cgr-figure">
+    {img_tag('/assets/cozy-game-restoration/frames/bepinex-v54236-assets.webp', 'Official BepInEx v5.4.23.6 GitHub Releases assets table listing BepInEx_win_x64_5.4.23.6.zip, BepInEx_macos_universal_5.4.23.6.zip, and BepInEx_linux_x64_5.4.23.6.zip', loading='lazy')}
+    <figcaption>BepInEx v5.4.23.6 official release files: pick BepInEx_win_x64_5.4.23.6.zip for Windows PC and Steam Deck Proton.</figcaption>
+  </figure>
+</section>
+
+<div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+<section id="deck-macos" class="cgr-prose">
+  <h2>Steam Deck Launch Options &amp; macOS Mod Limits</h2>
+  <ul>
+    <li><strong>Steam Deck / Linux (Proton):</strong> Install the Windows x64 BepInEx and mod files into the Steam library folder in Desktop Mode, then open Steam &rarr; <strong>Cozy Game Restoration</strong> &rarr; <strong>Properties</strong> &rarr; <strong>General</strong> &rarr; <strong>Launch Options</strong> and enter:
+      <pre class="cgr-code-block"><code>WINEDLLOVERRIDES=&quot;winhttp=n,b&quot; %command%</code></pre>
+      Without that override, Proton ignores <code>winhttp.dll</code> and launches the unmodded game. If you also play handheld, see our <a href="/{SECTION}/platforms-faq/#steam-deck">Steam Deck Playable &amp; OLED touchscreen guide</a>.</li>
+    <li><strong>macOS (Intel &amp; Apple Silicon):</strong> While BepInEx <code>5.4.23.6</code> ships a native universal macOS package (<code>BepInEx_macos_universal_5.4.23.6.zip</code>) with Apple Silicon arm64 plugin-loading fixes, Windows <code>winhttp.dll</code> archives (including Real Games and Cozy Tweaks pre-packages) do not hook macOS automatically. macOS users must either use the BepInEx universal Unix runner (<code>run_bepinex.sh</code>) and verify each DLL's macOS compatibility or run the Windows build via a compatibility layer.</li>
+  </ul>
+</section>
+
+<section id="save-backup" class="cgr-prose">
+  <h2>Save File Locations &amp; Backup Before Modding</h2>
+  <p>Copy your save directory to a separate backup folder before installing mods that touch inventory or order databases (such as <strong>Collector Orders</strong>, which adds a <code>cozytweaks_collector_orders</code> table inside your save):</p>
+  <div class="cgr-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Operating System</th><th>Local Save Directory</th><th>Cloud Sync</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Windows PC</strong></td><td><code>%USERPROFILE%\\AppData\\LocalLow\\Parasol Corp\\GameRestoration_URP\\</code></td><td>Steam Cloud (live since Nov 30, 2026)</td></tr>
+        <tr><td><strong>macOS</strong></td><td><code>~/Library/Application Support/dev.ParasolCorp.CozyGameRestoration/</code></td><td>Steam Cloud</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>On Windows, press <strong>Win + R</strong>, paste <code>%USERPROFILE%\\AppData\\LocalLow\\Parasol Corp\\GameRestoration_URP</code>, and hit Enter to jump straight to your saves. If you want to test mods safely without syncing experimental changes across devices, temporarily disable Steam Cloud in Steam <em>Properties &rarr; General</em> until you confirm everything loads cleanly.</p>
+</section>
+
+<section id="troubleshooting" class="cgr-prose">
+  <h2>Troubleshooting Mods, Dec 24–25 Branch Splits &amp; Trainers</h2>
+  <div class="cgr-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Symptom</th><th>Likely Cause</th><th>Fix</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Mods do nothing on launch (no LogOutput.log)</strong></td><td>Extracted inside <code>CozyGameRestoration_Data</code>, used BepInEx 6 / IL2CPP, or missed Proton override on Steam Deck</td><td>Move <code>winhttp.dll</code> + <code>BepInEx/</code> beside <code>CozyGameRestoration.exe</code>, switch to <code>BepInEx_win_x64_5.4.23.6.zip</code>, and verify <code>WINEDLLOVERRIDES=&quot;winhttp=n,b&quot; %command%</code> on Deck.</td></tr>
+        <tr><td><strong>Mod broke after Dec 24–25 updates</strong></td><td>Mismatch between the default branch (outside-only cleaning + Dec 25 rotation gizmo) and the Steam <code>beta</code> branch (Full Cartridge Disassembly)</td><td>Check which Steam branch each mod targets before updating; see <a href="/{SECTION}/tools-cleaning/#disassembly">how the Dec 24–25 branch split works</a>.</td></tr>
+        <tr><td><strong>Collector Orders will not appear</strong></td><td>Missing or outdated Cozy Tweaks dependency</td><td>Install or update <strong>Cozy Tweaks v0.5.2+</strong> first, then check the <strong>F10</strong> menu.</td></tr>
+        <tr><td><strong>Clean uninstall needed</strong></td><td>Old asset files or conflicting plugin DLLs</td><td>Delete the plugin DLL from <code>BepInEx/plugins/</code> (or remove <code>winhttp.dll</code> + <code>BepInEx/</code>) and run Steam <em>Properties &rarr; Installed Files &rarr; Verify integrity of game files</em>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>BepInEx mods vs. third-party trainers:</strong> Community BepInEx plugins adjust gameplay rules and artwork directly inside Unity without subscription walls. Third-party trainer overlays (such as WeMod or Wand) are separate Windows memory-editing apps that toggle money, instant quest completion, or forced Legendary boxes—use manual save backups before experimenting with either option, especially when chasing the <a href="/{SECTION}/achievements/">20 Steam achievements</a>.</p>
+</section>
+
+{render_faq_block(faqs, 'Mods & BepInEx FAQ')}
 {render_related(data, page['related'])}
 <div id="heartopia_in_content_3" class="heartopia-ad-slot"></div>
 """
@@ -1464,6 +1673,7 @@ def build_all(data: dict | None = None, *, write_files: bool = True) -> dict[str
         "shelves-rarity-money": build_shelves,
         "achievements": build_achievements,
         "consoles-collection": build_consoles,
+        "mods": build_mods,
         "platforms-faq": build_platforms,
         "about": build_about,
         "contact": build_contact,
