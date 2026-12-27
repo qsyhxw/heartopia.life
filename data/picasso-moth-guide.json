@@ -1,0 +1,157 @@
+{
+  "updated": "2026-12-28",
+  "updatedDisplay": "December 28, 2026",
+  "patch": "Whimsy Business Wave (Week 2)",
+  "route": "/guides/picasso-moth/",
+  "dataFormat": "location",
+  "title": "Heartopia Picasso Moth Location, Spawn Time & Whimsy Bugs",
+  "description": "Find the Picasso Moth at Whale Mountain in Heartopia (Whimsy Business Wave, Lv.1, all weather & times), plus all 5 seasonal bug locations and values.",
+  "h1": "Heartopia Picasso Moth Location & Catch Guide",
+  "breadcrumbParent": "Guides",
+  "breadcrumbParentHref": "/guides/",
+  "breadcrumbCurrent": "Picasso Moth",
+  "quickAnswer": "Catch the Picasso Moth on the grassy slopes and bushes of Whale Mountain (Flower Field) during Whimsy Business Wave (Dec 26, 2026 – Jan 30, 2027, 5:59 AM Server Time). It unlocks at Insect Catching Level 1 and spawns in every weather condition (Sunny, Rainy, Rainbow) and all four time slots (Day, Dawn, Dusk, Night).",
+  "quickFacts": [
+    { "label": "Location", "value": "Whale Mountain (Flower Field)" },
+    { "label": "Hobby Level", "value": "Insect Catching Lv. 1" },
+    { "label": "Time & Weather", "value": "All Day · Sunny / Rainy / Rainbow" },
+    { "label": "Event Window", "value": "Dec 26 – Jan 30 (5:59 AM)" }
+  ],
+  "heroImage": "/img/guides/picasso-moth-whale-mountain-map.webp",
+  "heroAlt": "Heartopia in-game world map with the player arrow positioned on the Whale Mountain trail junction west of the main road where Picasso Moth spawns",
+  "heroCaption": "Whale Mountain map pin: sweep the trail junction directly below the Whale Mountain label, northeast of the large summit tree.",
+  "catchImage": "/img/guides/picasso-moth-catching-slope.webp",
+  "catchAlt": "Heartopia gameplay screenshot showing a player holding the bubble net with a gold targeting reticle locked onto a low-flying Picasso Moth on the Whale Mountain slope",
+  "catchCaption": "Wait for the gold bubble-net reticle to lock onto the white patterned moth before releasing your bubble.",
+  "storyImage": "/img/guides/picasso-moth-insects-story-card.webp",
+  "storyAlt": "Heartopia Insects Story entry for Picasso Moth showing Active Period Whimsy Business Wave, all four time slots, Sunny Rainy Rainbow weather icons, and Source Flower Field (Whale Mountain)",
+  "storyCaption": "In-game Insects Story card confirming Flower Field (Whale Mountain) as the source with all time slots and weather icons lit.",
+  "collectionImage": "/img/guides/whimsy-insects-story-collection.webp",
+  "collectionAlt": "Heartopia Current Fashionwave Insects Story panel displaying Picasso Moth, Golden Tortoise Beetle, Violin Beetle, Longan Lanternfly, one locked slot, and All 116 total insects",
+  "collectionCaption": "Current Fashionwave Insects Story page showing all four Week 2 bugs unlocked alongside the locked Jan 2 slot (Venezuelan Poodle Moth).",
+  "routeSteps": [
+    {
+      "title": "Travel to Whale Mountain on the west side of Flower Field",
+      "body": "Teleport to the Meadow Lake bus stop and head north uphill, or walk west from residential Plots 03 and 04 until the map shows Whale Mountain."
+    },
+    {
+      "title": "Sweep the bushes and trail fork under the Whale Mountain label",
+      "body": "Check the red-flower bushes, low grass slopes, and string-light fences just northeast of the large hilltop tree. Picasso Moth flutters low over the grass and is easiest to spot by its white wings with teal, red, and yellow markings."
+    },
+    {
+      "title": "Lock the gold reticle with your Bubble Net before casting",
+      "body": "Equip your Bubble Net and walk at a steady pace rather than sprinting into the moth. Hold the cast button to line up the gold butterfly targeting ring, then release to secure the catch."
+    },
+    {
+      "title": "Loop Whale Mountain for Longan Lanternfly and Wonder Oak Leaves",
+      "body": "Because Longan Lanternfly also spawns on Whale Mountain under the exact same Lv. 1 all-weather, all-day rules, sweep both the bushes and tree trunks in one loop to farm Fashionwave Tokens and Wonder Oak Leaves together."
+    }
+  ],
+  "starValues": [
+    { "stars": "1-Star", "gold": 60, "tokens": 35 },
+    { "stars": "2-Star", "gold": 90, "tokens": 52 },
+    { "stars": "3-Star", "gold": 120, "tokens": 70 },
+    { "stars": "4-Star", "gold": 240, "tokens": 140 },
+    { "stars": "5-Star", "gold": 480, "tokens": 280 }
+  ],
+  "whimsyInsects": [
+    {
+      "name": "Picasso Moth",
+      "icon": "/img/insects/Picasso-Moth.webp",
+      "unlock": "Dec 26, 2026 (Week 2)",
+      "location": "Whale Mountain (Flower Field)",
+      "level": "Lv. 1",
+      "conditions": "All Day · Sunny, Rainy, Rainbow",
+      "goldRange": "60 – 480",
+      "tokenRange": "35 – 280"
+    },
+    {
+      "name": "Longan Lanternfly",
+      "icon": "/img/insects/Longan-Lanternfly.webp",
+      "unlock": "Dec 26, 2026 (Week 2)",
+      "location": "Whale Mountain (Flower Field)",
+      "level": "Lv. 1",
+      "conditions": "All Day · Sunny, Rainy, Rainbow",
+      "goldRange": "75 – 600",
+      "tokenRange": "45 – 360"
+    },
+    {
+      "name": "Golden Tortoise Beetle",
+      "icon": "/img/insects/Golden-Tortoise-Beetle.webp",
+      "unlock": "Dec 26, 2026 (Week 2)",
+      "location": "Windmill Flower Field",
+      "level": "Lv. 1",
+      "conditions": "All Day · Sunny, Rainy, Rainbow",
+      "goldRange": "110 – 880",
+      "tokenRange": "65 – 520"
+    },
+    {
+      "name": "Violin Beetle",
+      "icon": "/img/insects/Violin-Beetle.webp",
+      "unlock": "Dec 26, 2026 (Week 2)",
+      "location": "Amethyst Beach (Flower Field)",
+      "level": "Lv. 1",
+      "conditions": "All Day · Sunny, Rainy, Rainbow",
+      "goldRange": "110 – 880",
+      "tokenRange": "65 – 520"
+    },
+    {
+      "name": "Venezuelan Poodle Moth",
+      "icon": "/img/insects/Venezuelan-Poodle-Moth.webp",
+      "unlock": "Jan 2, 2027 (Week 3)",
+      "location": "Special Wonder Insect Event",
+      "level": "Lv. 1",
+      "conditions": "Weekend Special Event or Naniwa + Wonder Oak Leaves",
+      "goldRange": "90 – 720",
+      "tokenRange": "Special Event Tokens"
+    }
+  ],
+  "comparisonRows": [
+    { "field": "Availability", "moth": "Seasonal (Whimsy Business Wave: Dec 26 – Jan 30)", "bug": "Permanent (Common collection)" },
+    { "field": "Insect Catching Level", "moth": "Level 1", "bug": "Level 8" },
+    { "field": "Primary Location", "moth": "Whale Mountain (Flower Field)", "bug": "Amethyst Beach (near Flower Field bridge)" },
+    { "field": "Spawn Time", "moth": "All 4 slots (Day, Dawn, Dusk, Night)", "bug": "Dusk and Night only" },
+    { "field": "Weather", "moth": "Sunny, Rainy, Rainbow (all weather)", "bug": "Sunny and Rainbow only" },
+    { "field": "1-Star to 5-Star Gold", "moth": "60 – 480 Gold (+ 35 – 280 Event Tokens)", "bug": "185 – 1,480 Gold (no Event Tokens)" }
+  ],
+  "faqs": [
+    {
+      "q": "Is Picasso Moth the same insect as Picasso Bug in Heartopia?",
+      "a": "No. Picasso Moth is a Level 1 seasonal Whimsy Business Wave insect found at Whale Mountain in any weather and at any hour from December 26, 2026 to January 30, 2027. Picasso Bug is a permanent Level 8 insect found at Amethyst Beach only during Dusk or Night in Sunny or Rainbow weather."
+    },
+    {
+      "q": "What time and weather does Picasso Moth spawn in Heartopia?",
+      "a": "Picasso Moth spawns across all four time slots (Day, Dawn, Dusk, and Night) and all three weather types (Sunny, Rainy, and Rainbow). You do not need to wait for a specific hour or rainbow forecast."
+    },
+    {
+      "q": "What Insect Catching level do I need for Picasso Moth?",
+      "a": "You only need Insect Catching Level 1. Unlock the Whimsy Business Wave Start Phase (D.G. Member Level 7 and The Answer Lies Within) so seasonal insects appear, then bring your Bubble Net to Whale Mountain."
+    },
+    {
+      "q": "Why is there a fifth locked insect slot next to Picasso Moth in Insects Story?",
+      "a": "The fifth Current Fashionwave insect slot belongs to the Venezuelan Poodle Moth, which unlocks on January 2, 2027 at 6:00 AM (Server Time) exclusively through the Special Wonder Insect Event hosted on weekends or triggered via Naniwa with Wonder Oak Leaves."
+    }
+  ],
+  "related": [
+    {
+      "href": "/guides/picasso/",
+      "label": "Picasso Bug Location Guide",
+      "desc": "Permanent Lv. 8 Amethyst Beach bridge route, Dusk/Night window, and Picaso spelling notes."
+    },
+    {
+      "href": "/database/insects/",
+      "label": "All 116 Insects Database",
+      "desc": "Searchable insect table with all 5 Whimsy Business Wave bugs, icons, levels, and progress tracking."
+    },
+    {
+      "href": "/events/whimsy-business-wave/",
+      "label": "Whimsy Business Wave Guide",
+      "desc": "Full Dec 19 – Jan 30 season schedule, Whimsy Resort guide, Azure Store rewards, and Wave 2 unlocks."
+    },
+    {
+      "href": "/events/whimsy-business-wave/rainbow-fish-event/",
+      "label": "Special Collector Events & Wonder Oak Leaves",
+      "desc": "How to farm Wonder Oak Leaves and unlock Venezuelan Poodle Moth on January 2, 2027."
+    }
+  ]
+}
