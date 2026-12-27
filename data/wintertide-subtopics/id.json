@@ -9,7 +9,7 @@
     "lead": "Gilded Acorn Exhibition: Rosa Time dibuka pada 2 Januari 2027 pukul 06:00 hingga 18 Januari 2027 pukul 05:59 (Waktu Server), menghadirkan 3 banner bertema mawar, varian warna dari Ticket Stub, serta sistem baru Full Collection Rewards.",
     "answerLabel": "Jawaban Cepat",
     "answerBox": "Simpan hingga 60 Time-Limited Exhibition Pass gratis dari Harvest of Gratitude untuk 2 Januari jika kamu mengincar Rosa Time (Romance), Rosa Time (Grace), atau Rosa Time (Yard). Pass terbatas dipakai otomatis lebih dulu dan kedaluwarsa 25 Januari 2027 pukul 05:59 (Waktu Server).",
-    "imageAlt": "Taman bertema mawar, ayunan balon bunga, dan setelan pesta Heartopia",
+    "imageAlt": "Visual utama PV resmi Rosa Time Heartopia dengan air mancur mawar, tangga lengkung berlapis emas, pilar mawar menyala, lampu taman, dan dua karakter bergaun pesta",
     "cardSummary": "Jadwal 2–18 Jan, 3 banner Romance/Grace/Yard, varian Ticket Stub, dan Full Collection Rewards.",
     "stats": [
       {
@@ -72,6 +72,49 @@
           "title": "Fokus Satu Banner Dulu",
           "body": "Karena Full Collection Rewards hanya terbuka setelah kamu mengoleksi seluruh item dalam satu pameran tertentu, pusatkan pass ke satu banner pilihan sebelum berpindah ke banner lain."
         }
+      },
+      {
+        "id": "pv-preview",
+        "navLabel": "Pratinjau PV",
+        "heading": "Pratinjau PV Resmi Rosa Time: Kostum & Dekorasi Taman",
+        "intro": "Heartopia merilis PV resmi Gilded Acorn Exhibition: Rosa Time pada 26 Desember dengan slogan \"A rose beyond compare, blooming in the heart\", menegaskan rilis 2 Januari serta menampilkan desain kostum dan bangunan taman.",
+        "gallery": [
+          {
+            "src": "/img/events/rosa-time-pv-outfits.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Cuplikan PV resmi Rosa Time Heartopia menampilkan dua karakter memakai kostum krem-emas, mahkota, sayap tipis keemasan, dan taman bunga mawar",
+            "caption": "Pratinjau kostum di PV resmi: gaun krem-emas dengan mahkota dan sayap tipis keemasan, serta setelan jas formal beraksen mawar dan topi mahkota."
+          },
+          {
+            "src": "/img/events/rosa-time-pv-yard.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Cuplikan PV resmi Rosa Time Heartopia pada malam hari menampilkan manor beratap biru, tangga lengkung emas, lampu taman, dan perahu gondola mawar untuk dua pemain",
+            "caption": "Pratinjau Yard & bangunan: manor beratap biru, jendela lengkung, balkon berlapis emas, lampu taman klasik, dan perahu gondola mawar berhias lilin."
+          }
+        ],
+        "bullets": [
+          {
+            "label": "Sorotan Kostum & Aksesori",
+            "text": "Busana formal bertema mawar krem-emas, hiasan kepala mahkota, sayap tipis keemasan, aksesori mata bermotif mawar, jubah bersulam, dan gaya rambut gulung kembar."
+          },
+          {
+            "label": "Sorotan Furnitur & Bangunan Yard",
+            "text": "Tangga lengkung berlapis emas, air mancur mawar bertingkat, pilar bunga bercahaya, lampu taman ganda, ubin motif mawar, serta perahu gondola mawar dua kursi."
+          },
+          {
+            "label": "Detail Lengkap saat Rilis 2 Januari",
+            "text": "Daftar lengkap item per banner, biaya tukar Ticket Stub, dan hadiah spesifik Full Collection Reward dapat dilihat langsung di menu Pameran saat dibuka pada 2 Januari 2027 pukul 06:00 (Waktu Server)."
+          }
+        ],
+        "links": [
+          {
+            "href": "https://youtu.be/4_-2w4UHYkg",
+            "label": "Tonton PV Resmi Rosa Time di YouTube",
+            "external": true
+          }
+        ]
       },
       {
         "id": "full-collection",
@@ -151,7 +194,9 @@
         "href": "/id/guides/gacha/",
         "label": "Panduan Gacha Heartopia"
       }
-    ]
+    ],
+    "dateModified": "2026-12-27",
+    "updatedBadge": "Diperbarui 2026-12-27 · PV Resmi"
   },
   {
     "slug": "town-moments-scrapbook",

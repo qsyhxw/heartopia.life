@@ -161,7 +161,7 @@ const LOCALES = [
 ];
 
 const MEDIA = {
-  'rosa-time': { src: '/img/screenshot_04.jpg', width: 1920, height: 1080 },
+  'rosa-time': { src: '/img/events/rosa-time-pv-hero.webp', width: 1280, height: 720, fit: 'contain' },
   'town-moments-scrapbook': { src: '/img/events/wintertide-wishes.jpg', width: 1280, height: 720 },
   'terrain-building': { src: '/img/screenshot_05.jpg', width: 1920, height: 1080 },
   'hobby-levels-and-collectibles': { src: '/img/screenshot_01.jpg', width: 1920, height: 1080 },
@@ -252,10 +252,23 @@ function renderSection(sec) {
     }
     parts.push('</ul>');
   }
+  if (Array.isArray(sec.gallery) && sec.gallery.length) {
+    parts.push('<div class="mt-5 grid gap-4 md:grid-cols-2">');
+    for (const img of sec.gallery) {
+      parts.push('<figure class="overflow-hidden rounded-lg border border-[#eaded2] bg-cozy-cream/50">');
+      parts.push(`<img src="${img.src}" alt="${esc(img.alt)}" width="${img.width}" height="${img.height}" loading="lazy" class="block h-auto w-full object-contain" style="max-height:min(70vh,420px)">`);
+      if (img.caption) {
+        parts.push(`<figcaption class="px-3.5 py-2.5 text-xs leading-5 text-cozy-wood">${esc(img.caption)}</figcaption>`);
+      }
+      parts.push('</figure>');
+    }
+    parts.push('</div>');
+  }
   if (Array.isArray(sec.links) && sec.links.length) {
     parts.push('<div class="mt-4 flex flex-wrap gap-3 text-sm font-bold">');
     for (const lnk of sec.links) {
-      parts.push(`<a class="rounded border border-cozy-bark bg-white px-3.5 py-2 text-cozy-bark hover:border-cozy-coral" href="${lnk.href}">${esc(lnk.label)}</a>`);
+      const extAttrs = lnk.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+      parts.push(`<a class="rounded border border-cozy-bark bg-white px-3.5 py-2 text-cozy-bark hover:border-cozy-coral" href="${lnk.href}"${extAttrs}>${esc(lnk.label)}</a>`);
     }
     parts.push('</div>');
   }
@@ -431,7 +444,7 @@ ${quickNavHtml}
 </div>
 </div>
 <figure>
-<img src="${media.src}" alt="${esc(page.imageAlt)}" width="${media.width}" height="${media.height}" class="w-full rounded-xl border border-cozy-peach object-cover" style="max-height:min(70vh,520px)">
+<img src="${media.src}" alt="${esc(page.imageAlt)}" width="${media.width}" height="${media.height}" class="w-full rounded-xl border border-cozy-peach ${media.fit === 'contain' ? 'h-auto object-contain bg-cozy-cream' : 'object-cover'}" style="max-height:min(70vh,520px)">
 </figure>
 </div>
 </section>

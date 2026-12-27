@@ -6,10 +6,10 @@
     "title": "心動小鎮 Rosa Time 攻略：三池與全收集獎勵",
     "description": "心動小鎮金橡果展演 Rosa Time（1/2–1/18）攻略：Romance/Grace/Yard 三池、票根異色款、全收集獎勵與 60 張限時通票分配。",
     "h1": "心動小鎮 金橡果展演：Rosa Time 完整攻略",
-    "lead": "全新金橡果展演「Rosa Time」將於 2027 年 1 月 2 日 06:00 至 1 月 18 日 05:59（伺服器時間）限時開放，分為 2 座服裝池與 1 座家具建材池，並首度加入「全收集獎勵（Full Collection Rewards）」。",
+    "lead": "全新金橡果展演「Rosa Time」（又稱玫瑰時光／薔薇時光）將於 2027 年 1 月 2 日 06:00 至 1 月 18 日 05:59（伺服器時間）限時開放，分為 2 座服裝池與 1 座家具建材池，並首度加入「全收集獎勵（Full Collection Rewards）」。",
     "answerLabel": "重點速答",
     "answerBox": "建議將「Harvest of Gratitude」免費領取的最高 60 張限時展演通票留到 1 月 2 日投入 Rosa Time（Romance / Grace / Yard）。限時通票抽池時會自動優先扣除，有效期至 2027 年 1 月 25 日 05:59（伺服器時間）。",
-    "imageAlt": "心動小鎮玫瑰主題庭園、花飾熱氣球鞦韆與禮服穿搭展示畫面",
+    "imageAlt": "心動小鎮 Rosa Time 官方 PV 主視覺：玫瑰噴泉、弧形金邊樓梯、發光玫瑰花柱、復古庭園路燈與雙人禮服角色",
     "cardSummary": "1/2–1/18 開放時間、Romance/Grace/Yard 三池、票根異色版與全新全收集獎勵。",
     "stats": [
       {
@@ -71,6 +71,49 @@
           "title": "集中單池效益最高",
           "body": "由於全收集獎勵需收齊「對應單一展演池」的所有品項才能解鎖，把 60 張限時通票集中投入最喜歡的一池，會比分散三池更容易拿滿獎勵。"
         }
+      },
+      {
+        "id": "pv-preview",
+        "navLabel": "官方PV預覽",
+        "heading": "Rosa Time（玫瑰時光／薔薇時光）官方 PV 服裝與庭園亮點預覽",
+        "intro": "官方已於 2026 年 12 月 26 日在 Steam 與 YouTube 公開「Gilded Acorn Exhibition | Rosa Time PV」（玩家常稱玫瑰時光或薔薇時光），確認 1 月 2 日上線並展示本次服裝外觀與莊園庭園建築實機畫面。",
+        "gallery": [
+          {
+            "src": "/img/events/rosa-time-pv-outfits.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "心動小鎮 Rosa Time 官方 PV 服裝特寫：奶油白金邊禮服、皇冠頭飾、金色薄紗翅膀與男款皇冠禮帽、玫瑰眼飾套裝",
+            "caption": "官方 PV 服裝預覽：奶油白金邊蕾絲禮服、皇冠頭飾與金色半透明翅膀，以及搭配皇冠小禮帽與玫瑰眼飾的男款禮服套裝。"
+          },
+          {
+            "src": "/img/events/rosa-time-pv-yard.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "心動小鎮 Rosa Time 官方 PV 夜景莊園預覽：藍瓦尖頂城堡、金邊露台與弧形樓梯、復古庭園路燈及雙人玫瑰貢多拉花船",
+            "caption": "官方 PV 庭園（Yard）預覽：藍瓦尖頂玫瑰莊園、拱形長窗、金邊露台與旋轉樓梯、復古雙頭路燈及雙人可乘的燭光玫瑰貢多拉。"
+          }
+        ],
+        "bullets": [
+          {
+            "label": "PV 實機可見服裝與配飾",
+            "text": "奶油白金邊玫瑰禮服套裝、華麗皇冠頭飾、金色半透明薄紗翅膀、玫瑰眼飾、刺繡披肩與雙捲髮型等。"
+          },
+          {
+            "label": "PV 實機可見庭園家具與建材",
+            "text": "弧形金邊樓梯、多層玫瑰噴泉、發光玫瑰花柱、復古雙頭庭園路燈、玫瑰花紋地磚、莊園拱門窗飾，以及雙人玫瑰貢多拉花船。"
+          },
+          {
+            "label": "開池後可確認完整清單",
+            "text": "Romance、Grace 與 Yard 各池精確件數、票根兌換價格與全收集獎勵具體品項，將於 2027 年 1 月 2 日 06:00（伺服器時間）開池後在遊戲內展演介面正式公布。"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://youtu.be/4_-2w4UHYkg",
+            "label": "前往 YouTube 觀看 Rosa Time 官方 PV",
+            "external": true
+          }
+        ]
       },
       {
         "id": "full-collection",
@@ -144,7 +187,9 @@
         "q": "如何領取 Rosa Time 全收集獎勵？",
         "a": "集滿對應展演池的所有物品後至 Collection 介面解鎖，其條件與該圖鑑最終階段獎勵一致。"
       }
-    ]
+    ],
+    "dateModified": "2026-12-27",
+    "updatedBadge": "更新日期 2026-12-27 · 官方PV公開"
   },
   {
     "slug": "town-moments-scrapbook",

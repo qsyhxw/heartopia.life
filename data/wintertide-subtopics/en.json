@@ -9,7 +9,7 @@
     "lead": "Gilded Acorn Exhibition: Rosa Time opens January 2, 2027 at 6:00 AM and closes January 18, 2027 at 5:59 AM (Server Time). It introduces three themed pools, Ticket Stub color variants, and Heartopia's new Full Collection Rewards.",
     "answerLabel": "Quick Answer",
     "answerBox": "Save your 60 free Time-Limited Exhibition Passes from Harvest of Gratitude for January 2 if you want Rosa Time (Romance), Rosa Time (Grace), or Rosa Time (Yard). Time-Limited Passes are spent first automatically and expire on January 25, 2027 at 5:59 AM (Server Time).",
-    "imageAlt": "Heartopia rose-themed garden seating, floral balloon swing, and formal outfits in a courtyard showcase",
+    "imageAlt": "Official Heartopia Rosa Time PV key visual showing a rose fountain, curved gold-trimmed staircase, glowing rose column, courtyard lamps, and two formal-dressed characters",
     "cardSummary": "Jan 2–18 sale dates, Romance/Grace/Yard banners, Ticket Stub variants, and Full Collection Rewards.",
     "stats": [
       {
@@ -72,6 +72,49 @@
           "title": "Pick One Pool First",
           "body": "Because Full Collection Rewards unlock only after collecting every item inside a specific Exhibition, concentrating your Exhibition Passes into one target pool (Romance, Grace, or Yard) yields better value than splitting passes across all three."
         }
+      },
+      {
+        "id": "pv-preview",
+        "navLabel": "PV Showcase",
+        "heading": "Official Rosa Time PV Preview: Outfits & Yard Showcase",
+        "intro": "Heartopia released the official Gilded Acorn Exhibition: Rosa Time PV on December 26 (\"A rose beyond compare, blooming in the heart\"), confirming the January 2 launch and previewing both outfit silhouettes and manor-scale yard builds.",
+        "gallery": [
+          {
+            "src": "/img/events/rosa-time-pv-outfits.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Heartopia Rosa Time PV close-up of two characters wearing cream-and-gold rose outfits, crown headpieces, sheer golden wings, and rose garden planters",
+            "caption": "Official PV outfit preview: cream-and-gold gown with crown headpiece, dual curled hairstyle, sheer golden back wings, and matching formal suit with crown hat and rose eye accessory."
+          },
+          {
+            "src": "/img/events/rosa-time-pv-yard.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Heartopia Rosa Time PV night showcase of a blue-roofed rose manor, gold-trimmed balconies, curved staircases, lamps, and two characters riding a rose gondola boat",
+            "caption": "Official PV yard & architecture preview: blue-roofed manor towers, arched windows, gold-trimmed terraces, courtyard lamps, rose fountain plaza, and a pink-and-gold two-seat rose gondola."
+          }
+        ],
+        "bullets": [
+          {
+            "label": "Outfits & Accessories Seen in PV",
+            "text": "Cream-and-gold rose formalwear for both silhouettes, ornate crown headpieces, sheer golden wings, rose eye accessories, embroidered capes, and themed twin-curl hairstyles."
+          },
+          {
+            "label": "Yard Furniture & Building Pieces",
+            "text": "Curved gold-trimmed staircases, tiered rose fountains, glowing floral pillars, vintage double courtyard lamps, rose-patterned tiles, manor arches, and a candle-lit rose gondola."
+          },
+          {
+            "label": "Live Banner Details on January 2",
+            "text": "Exact item counts per pool, Ticket Stub exchange costs, and the specific Full Collection Reward item for Romance, Grace, and Yard become visible inside the live Exhibition menu when banners open on January 2, 2027 at 6:00 AM (Server Time)."
+          }
+        ],
+        "links": [
+          {
+            "href": "https://youtu.be/4_-2w4UHYkg",
+            "label": "Watch Official Rosa Time PV on YouTube",
+            "external": true
+          }
+        ]
       },
       {
         "id": "full-collection",
@@ -181,7 +224,9 @@
         "href": "/events/whimsy-business-wave/winter-picking/",
         "label": "Winter Picking Banner"
       }
-    ]
+    ],
+    "dateModified": "2026-12-27",
+    "updatedBadge": "Updated 2026-12-27 · Official PV"
   },
   {
     "slug": "town-moments-scrapbook",
