@@ -74,13 +74,17 @@ async function fetchPage(kind) {
     return { content: fs.readFileSync(fallbackFile, 'utf8'), format: 'markdown' };
   }
   const fallbackUrl = 'https://r.jina.ai/http://www.heartodex.com/en/' + kind + '/';
+  const directReason = directError ? ` (${String(directError.message || directError).replace(/https?:\/\/\S+/g, '[remote URL]')})` : '';
+  const fallbackHeaders = {
+    'user-agent': 'HeartopiaLifeCollectionMonitor/1.2 (+https://heartopia.life/)',
+    accept: 'text/plain,text/markdown;q=0.9,*/*;q=0.8'
+  };
+  const jinaApiKey = String(process.env.JINA_API_KEY || '').trim();
+  if (jinaApiKey) fallbackHeaders.authorization = `Bearer ${jinaApiKey}`;
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     try {
       const response = await fetch(fallbackUrl, {
-        headers: {
-          'user-agent': 'HeartopiaLifeCollectionMonitor/1.2 (+https://heartopia.life/)',
-          accept: 'text/plain,text/markdown;q=0.9,*/*;q=0.8'
-        },
+        headers: fallbackHeaders,
         signal: AbortSignal.timeout(45000)
       });
       if (!response.ok) {
@@ -88,7 +92,7 @@ async function fetchPage(kind) {
         if (attempt < 2) await sleep(retryDelay(response, attempt));
         continue;
       }
-      console.warn('Direct listing unavailable for ' + kind + '; using validated text fallback.');
+      console.warn('Direct listing unavailable for ' + kind + directReason + '; using validated text fallback.');
       return { content: await response.text(), format: 'markdown' };
     } catch (error) {
       fallbackError = error;

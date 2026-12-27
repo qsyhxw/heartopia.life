@@ -61,6 +61,7 @@ if (readiness.ready.insects?.length) {
   const file = 'data/heartopia-insects.json';
   const data = JSON.parse(read(file));
   const known = new Set(data.insects.map((insect) => insect.name.toLowerCase()));
+  let insectChanges = 0;
   for (const insect of readiness.ready.insects) {
     if (known.has(insect.name.toLowerCase())) continue;
     data.insects.push({
@@ -76,10 +77,13 @@ if (readiness.ready.insects?.length) {
     });
     known.add(insect.name.toLowerCase());
     changes += 1;
+    insectChanges += 1;
   }
-  data.count = data.insects.length;
-  data.generatedAt = new Date().toISOString().slice(0, 10);
-  write(file, JSON.stringify(data, null, 2) + '\n');
+  if (insectChanges) {
+    data.count = data.insects.length;
+    data.generatedAt = new Date().toISOString().slice(0, 10);
+    write(file, JSON.stringify(data, null, 2) + '\n');
+  }
 }
 
 console.log(`Applied ${changes} auto-synced entries.`);

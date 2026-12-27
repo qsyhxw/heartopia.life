@@ -83,13 +83,23 @@ if(window['nitroAds']){window['nitroAds'].createAd('heartopia_anchor',{format:'a
 <script src="/assets/js/database-search-query.js"></script>
 </body></html>`;
 
-write('database/flowers/index.html', html);
+const flowerPagePath = 'database/flowers/index.html';
+const normalizeForCompare = (value) => value
+  .replace(/\r\n/g, '\n')
+  .replace(/(\/assets\/js\/[A-Za-z0-9._/-]+\.js)\?v=[A-Za-z0-9]+/g, '$1');
+const previousHtml = fs.existsSync(path.join(root, flowerPagePath)) ? read(flowerPagePath) : '';
+const pageChanged = normalizeForCompare(previousHtml) !== normalizeForCompare(html);
+if (pageChanged) write(flowerPagePath, html);
 
 const sitemapPath = 'sitemap.xml';
 let sitemap = read(sitemapPath);
 const url = 'https://heartopia.life/database/flowers/';
 const entry = `    <url>\n        <loc>${url}</loc>\n        <lastmod>${data.generatedAt}</lastmod>\n        <changefreq>weekly</changefreq>\n        <priority>0.7</priority>\n    </url>\n`;
-if (!sitemap.includes(`<loc>${url}</loc>`)) sitemap = sitemap.replace('</urlset>', `${entry}</urlset>`);
-else sitemap = sitemap.replace(new RegExp(`(<loc>${url.replace(/[/.]/g, '\\$&')}</loc>\\s*<lastmod>)[^<]+`), `$1${data.generatedAt}`);
-write(sitemapPath, sitemap);
+if (!sitemap.includes(`<loc>${url}</loc>`)) {
+  sitemap = sitemap.replace('</urlset>', `${entry}</urlset>`);
+  write(sitemapPath, sitemap);
+} else if (pageChanged) {
+  const nextSitemap = sitemap.replace(new RegExp(`(<loc>${url.replace(/[/.]/g, '\\$&')}</loc>\\s*<lastmod>)[^<]+`), `$1${data.generatedAt}`);
+  if (nextSitemap !== sitemap) write(sitemapPath, nextSitemap);
+}
 console.log(`Built Flowers database with ${data.flowers.length} documented forms.`);
