@@ -241,7 +241,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/database/insects/</loc>
-        <lastmod>2026-11-25</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -814,7 +814,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/guides/picasso/</loc>
-        <lastmod>2026-11-25</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1996,7 +1996,7 @@
 <url><loc>https://heartopia.life/dreadmoor/bloodgill/</loc><lastmod>2026-12-18</lastmod></url><url><loc>https://heartopia.life/dreadmoor/map/</loc><lastmod>2026-12-18</lastmod></url><url><loc>https://heartopia.life/dreadmoor/platforms/</loc><lastmod>2026-12-18</lastmod></url><url><loc>https://heartopia.life/dreadmoor/</loc><lastmod>2026-12-18</lastmod></url>
     <url>
         <loc>https://heartopia.life/events/whimsy-business-wave/</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -2271,7 +2271,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/events/whimsy-business-wave/rainbow-fish-event/</loc>
-        <lastmod>2026-12-21</lastmod>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -2771,6 +2771,12 @@
     <url>
         <loc>https://heartopia.life/guides/questionnaire-survey/</loc>
         <lastmod>2026-12-27</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/guides/picasso-moth/</loc>
+        <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
