@@ -46,6 +46,12 @@
     "白色": "White",
     "黑色": "Black",
     "灰色": "Gray",
+    "深红": "Crimson",
+    "深紅": "Crimson",
+    "深红色": "Crimson",
+    "深紅色": "Crimson",
+    "酒红": "Crimson",
+    "酒紅": "Crimson",
     "红色": "Red",
     "紅色": "Red",
     "橙色": "Orange",
@@ -83,7 +89,7 @@
     "Classic", "Golden", "Gold", "Silver", "Light Green", "Deep Green", "Yellow-Green",
     "Sky Blue", "Light Blue", "Deep Blue", "Blue-Purple", "Light Purple", "Deep Purple",
     "Peach-Green", "Iridescent", "Rainbow", "Ivory", "Beige", "White", "Black", "Gray", "Grey",
-    "Red", "Orange", "Yellow", "Green", "Cyan", "Teal", "Blue", "Purple", "Pink", "Brown"
+    "Red", "Crimson", "Orange", "Yellow", "Green", "Cyan", "Teal", "Blue", "Purple", "Pink", "Brown"
   ],
   "areas": [
     { "patterns": ["旧海度假区", "舊海度假區"], "value": "Old Sea Resort Area" },
@@ -130,6 +136,9 @@
     { "patterns": ["木桥", "木橋", "小桥", "小橋", "桥", "橋"], "value": "bridge" },
     { "patterns": ["长椅", "長椅", "椅子"], "value": "bench" },
     { "patterns": ["路灯", "路燈"], "value": "streetlamp" },
+    { "patterns": ["吧台", "吧臺", "户外吧台", "戶外吧臺"], "value": "outdoor bar" },
+    { "patterns": ["遮阳棚", "遮陽棚"], "value": "awning" },
+    { "patterns": ["枯树", "枯樹", "树枝", "樹枝"], "value": "bare tree branch" },
     { "patterns": ["大树", "大樹", "树下", "樹下", "树", "樹"], "value": "tree" },
     { "patterns": ["花坛", "花壇", "草丛", "草叢", "灌木"], "value": "flowerbed / bush" },
     { "patterns": ["围栏", "圍欄", "栏杆", "欄杆"], "value": "fence" },
