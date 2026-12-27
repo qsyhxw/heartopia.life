@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12",
-  "count": 695,
+  "generatedAt": "2026-12-27",
+  "count": 705,
   "typeOrder": [
     "fish",
     "insects",
@@ -2653,6 +2653,21 @@
       "searchText": "golden stag beetle insect spirit oak pine forest lv 9 rainbow rainy golden stag beetle golden stag common dusk night golden stag beetle"
     },
     {
+      "id": "insects:golden-tortoise-beetle",
+      "name": "Golden Tortoise Beetle",
+      "normalized": "golden tortoise beetle",
+      "aliases": [
+        "Golden Tortoise Beetle"
+      ],
+      "type": "Insect",
+      "typeKey": "insects",
+      "image": "/img/insects/Golden-Tortoise-Beetle.webp",
+      "href": "/database/insects/?search=Golden%20Tortoise%20Beetle",
+      "listingHref": "/database/insects/?search=Golden%20Tortoise%20Beetle",
+      "meta": "Windmill Flower Field | Lv. 1 | Rainbow, Sunny, Rainy",
+      "searchText": "golden tortoise beetle insect windmill flower field lv 1 rainbow sunny rainy golden tortoise beetle whimsy business wave season day dawn dusk night golden tortoise beetle"
+    },
+    {
       "id": "insects:goliath-beetle",
       "name": "Goliath Beetle",
       "normalized": "goliath beetle",
@@ -2878,6 +2893,36 @@
       "searchText": "large red damselfly insect lake river lv 1 rainbow sunny rainy large red damselfly common day dawn dusk night large red damselfly"
     },
     {
+      "id": "insects:leafcutter-ant",
+      "name": "Leafcutter Ant",
+      "normalized": "leafcutter ant",
+      "aliases": [
+        "Leafcutter Ant"
+      ],
+      "type": "Insect",
+      "typeKey": "insects",
+      "image": "/img/insects/Leafcutter-Ant.webp",
+      "href": "/database/insects/?search=Leafcutter%20Ant",
+      "listingHref": "/database/insects/?search=Leafcutter%20Ant",
+      "meta": "Onsen | Lv. 7 | Rainbow, Sunny, Rainy",
+      "searchText": "leafcutter ant insect onsen lv 7 rainbow sunny rainy leafcutter ant common day dawn dusk night leafcutter ant"
+    },
+    {
+      "id": "insects:longan-lanternfly",
+      "name": "Longan Lanternfly",
+      "normalized": "longan lanternfly",
+      "aliases": [
+        "Longan Lanternfly"
+      ],
+      "type": "Insect",
+      "typeKey": "insects",
+      "image": "/img/insects/Longan-Lanternfly.webp",
+      "href": "/database/insects/?search=Longan%20Lanternfly",
+      "listingHref": "/database/insects/?search=Longan%20Lanternfly",
+      "meta": "Whale Mountain | Lv. 1 | Rainbow, Sunny, Rainy",
+      "searchText": "longan lanternfly insect whale mountain lv 1 rainbow sunny rainy longan lanternfly whimsy business wave season day dawn dusk night longan lanternfly"
+    },
+    {
       "id": "insects:mandarin-dung-beetle",
       "name": "Mandarin Dung Beetle",
       "normalized": "mandarin dung beetle",
@@ -3075,6 +3120,21 @@
       "listingHref": "/database/insects/?search=Picasso%20Bug",
       "meta": "Amethyst Beach | Lv. 8 | Rainbow, Sunny",
       "searchText": "picasso bug insect amethyst beach lv 8 rainbow sunny picasso bug picaso picaso heartopia picasso picasso bug heartopia common dusk night picasso bug"
+    },
+    {
+      "id": "insects:picasso-moth",
+      "name": "Picasso Moth",
+      "normalized": "picasso moth",
+      "aliases": [
+        "Picasso Moth"
+      ],
+      "type": "Insect",
+      "typeKey": "insects",
+      "image": "/img/insects/Picasso-Moth.webp",
+      "href": "/database/insects/?search=Picasso%20Moth",
+      "listingHref": "/database/insects/?search=Picasso%20Moth",
+      "meta": "Whale Mountain | Lv. 1 | Rainbow, Sunny, Rainy",
+      "searchText": "picasso moth insect whale mountain lv 1 rainbow sunny rainy picasso moth whimsy business wave season day dawn dusk night picasso moth"
     },
     {
       "id": "insects:pink-brick-large-red-damselfly",
@@ -3304,6 +3364,21 @@
       "searchText": "red milkweed locust insect onsen mountain lake lv 12 rainbow rainy red milkweed locust common day dawn red milkweed locust"
     },
     {
+      "id": "insects:red-rose-stick-insect",
+      "name": "Red Rose Stick Insect",
+      "normalized": "red rose stick insect",
+      "aliases": [
+        "Red Rose Stick Insect"
+      ],
+      "type": "Insect",
+      "typeKey": "insects",
+      "image": "/img/insects/Red-Rose-Stick-Insect.webp",
+      "href": "/database/insects/?search=Red%20Rose%20Stick%20Insect",
+      "listingHref": "/database/insects/?search=Red%20Rose%20Stick%20Insect",
+      "meta": "East Pier of Fishing Village | Lv. 15 | Rainbow, Sunny",
+      "searchText": "red rose stick insect insect east pier of fishing village lv 15 rainbow sunny red rose stick insect common dusk night red rose stick insect"
+    },
+    {
       "id": "insects:red-script-supervisor-bumblebee",
       "name": "Red Script Supervisor Bumblebee",
       "normalized": "red script supervisor bumblebee",
@@ -3394,6 +3469,21 @@
       "searchText": "silver jewel scarab insect stone cliff lv 6 rainbow sunny silver jewel scarab common day dawn night silver jewel scarab"
     },
     {
+      "id": "insects:snail",
+      "name": "Snail",
+      "normalized": "snail",
+      "aliases": [
+        "Snail"
+      ],
+      "type": "Insect",
+      "typeKey": "insects",
+      "image": "/img/insects/Snail.webp",
+      "href": "/database/insects/?search=Snail",
+      "listingHref": "/database/insects/?search=Snail",
+      "meta": "Amethyst Beach | Lv. 4 | Rainbow, Rainy",
+      "searchText": "snail insect amethyst beach lv 4 rainbow rainy snail common day dawn dusk night snail"
+    },
+    {
       "id": "insects:spanish-moon-moth",
       "name": "Spanish Moon Moth",
       "normalized": "spanish moon moth",
@@ -3437,6 +3527,21 @@
       "listingHref": "/database/insects/?search=Stag%20Beetle",
       "meta": "Forest Jump Puzzle | Lv. 6 | Rainbow, Rainy",
       "searchText": "stag beetle insect forest jump puzzle lv 6 rainbow rainy stag beetle common day dawn dusk stag beetle"
+    },
+    {
+      "id": "insects:stick-insect",
+      "name": "Stick Insect",
+      "normalized": "stick insect",
+      "aliases": [
+        "Stick Insect"
+      ],
+      "type": "Insect",
+      "typeKey": "insects",
+      "image": "/img/insects/Stick-Insect.webp",
+      "href": "/database/insects/?search=Stick%20Insect",
+      "listingHref": "/database/insects/?search=Stick%20Insect",
+      "meta": "Wharf | Lv. 6 | Rainbow, Sunny, Rainy",
+      "searchText": "stick insect insect wharf lv 6 rainbow sunny rainy stick insect common dusk night stick insect"
     },
     {
       "id": "insects:strawberry-dung-beetle",
@@ -3485,6 +3590,21 @@
       "searchText": "sunset morpho insect deer tower lv 10 rainbow sunset morpho common day dawn sunset morpho"
     },
     {
+      "id": "insects:thin-winged-cicada",
+      "name": "Thin-winged Cicada",
+      "normalized": "thin winged cicada",
+      "aliases": [
+        "Thin-winged Cicada"
+      ],
+      "type": "Insect",
+      "typeKey": "insects",
+      "image": "/img/insects/Thin-winged-Cicada.webp",
+      "href": "/database/insects/?search=Thin-winged%20Cicada",
+      "listingHref": "/database/insects/?search=Thin-winged%20Cicada",
+      "meta": "Forest Jump Puzzle | Lv. 15 | Rainbow, Sunny",
+      "searchText": "thin winged cicada insect forest jump puzzle lv 15 rainbow sunny thin winged cicada common day dawn thin winged cicada"
+    },
+    {
       "id": "insects:truffle-dung-beetle",
       "name": "Truffle Dung Beetle",
       "normalized": "truffle dung beetle",
@@ -3498,6 +3618,36 @@
       "listingHref": "/database/insects/?search=Truffle%20Dung%20Beetle",
       "meta": "Check in game | Lv. 1 | Rainbow, Sunny, Rainy",
       "searchText": "truffle dung beetle insect check in game lv 1 rainbow sunny rainy truffle dung beetle auto synced location pending check in game truffle dung beetle"
+    },
+    {
+      "id": "insects:venezuelan-poodle-moth",
+      "name": "Venezuelan Poodle Moth",
+      "normalized": "venezuelan poodle moth",
+      "aliases": [
+        "Venezuelan Poodle Moth"
+      ],
+      "type": "Insect",
+      "typeKey": "insects",
+      "image": "/img/insects/Venezuelan-Poodle-Moth.webp",
+      "href": "/database/insects/?search=Venezuelan%20Poodle%20Moth",
+      "listingHref": "/database/insects/?search=Venezuelan%20Poodle%20Moth",
+      "meta": "Wonder Insect Event | Lv. 1 | Rainbow, Sunny, Rainy",
+      "searchText": "venezuelan poodle moth insect wonder insect event lv 1 rainbow sunny rainy venezuelan poodle moth whimsy business wave season day dawn dusk night venezuelan poodle moth"
+    },
+    {
+      "id": "insects:violin-beetle",
+      "name": "Violin Beetle",
+      "normalized": "violin beetle",
+      "aliases": [
+        "Violin Beetle"
+      ],
+      "type": "Insect",
+      "typeKey": "insects",
+      "image": "/img/insects/Violin-Beetle.webp",
+      "href": "/database/insects/?search=Violin%20Beetle",
+      "listingHref": "/database/insects/?search=Violin%20Beetle",
+      "meta": "Amethyst Beach | Lv. 1 | Rainbow, Sunny, Rainy",
+      "searchText": "violin beetle insect amethyst beach lv 1 rainbow sunny rainy violin beetle whimsy business wave season day dawn dusk night violin beetle"
     },
     {
       "id": "insects:waroona-cuckoo-bee",

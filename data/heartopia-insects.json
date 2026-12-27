@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-10-18",
-  "count": 106,
+  "generatedAt": "2026-12-28",
+  "count": 116,
   "insects": [
     {
       "slug": "golden script supervisor bumblebee",
@@ -1167,6 +1167,116 @@
       "category": "Auto-synced (location pending)",
       "image": "/img/insects/Truffle-Dung-Beetle.webp",
       "imageSourceName": "Truffle Dung Beetle"
+    },
+    {
+      "slug": "picasso moth",
+      "level": 1,
+      "weather": "Rainbow, Sunny, Rainy",
+      "schedule": "Day, Dawn, Dusk, Night",
+      "location": "Whale Mountain",
+      "category": "Whimsy Business Wave season",
+      "name": "Picasso Moth",
+      "image": "/img/insects/Picasso-Moth.webp",
+      "imageSourceName": "Picasso Moth"
+    },
+    {
+      "slug": "longan lanternfly",
+      "level": 1,
+      "weather": "Rainbow, Sunny, Rainy",
+      "schedule": "Day, Dawn, Dusk, Night",
+      "location": "Whale Mountain",
+      "category": "Whimsy Business Wave season",
+      "name": "Longan Lanternfly",
+      "image": "/img/insects/Longan-Lanternfly.webp",
+      "imageSourceName": "Longan Lanternfly"
+    },
+    {
+      "slug": "golden tortoise beetle",
+      "level": 1,
+      "weather": "Rainbow, Sunny, Rainy",
+      "schedule": "Day, Dawn, Dusk, Night",
+      "location": "Windmill Flower Field",
+      "category": "Whimsy Business Wave season",
+      "name": "Golden Tortoise Beetle",
+      "image": "/img/insects/Golden-Tortoise-Beetle.webp",
+      "imageSourceName": "Golden Tortoise Beetle"
+    },
+    {
+      "slug": "violin beetle",
+      "level": 1,
+      "weather": "Rainbow, Sunny, Rainy",
+      "schedule": "Day, Dawn, Dusk, Night",
+      "location": "Amethyst Beach",
+      "category": "Whimsy Business Wave season",
+      "name": "Violin Beetle",
+      "image": "/img/insects/Violin-Beetle.webp",
+      "imageSourceName": "Violin Beetle"
+    },
+    {
+      "slug": "venezuelan poodle moth",
+      "level": 1,
+      "weather": "Rainbow, Sunny, Rainy",
+      "schedule": "Day, Dawn, Dusk, Night",
+      "location": "Wonder Insect Event",
+      "category": "Whimsy Business Wave season",
+      "name": "Venezuelan Poodle Moth",
+      "image": "/img/insects/Venezuelan-Poodle-Moth.webp",
+      "imageSourceName": "Venezuelan Poodle Moth"
+    },
+    {
+      "slug": "snail",
+      "level": 4,
+      "weather": "Rainbow, Rainy",
+      "schedule": "Day, Dawn, Dusk, Night",
+      "location": "Amethyst Beach",
+      "category": "Common",
+      "name": "Snail",
+      "image": "/img/insects/Snail.webp",
+      "imageSourceName": "Snail"
+    },
+    {
+      "slug": "stick insect",
+      "level": 6,
+      "weather": "Rainbow, Sunny, Rainy",
+      "schedule": "Dusk, Night",
+      "location": "Wharf",
+      "category": "Common",
+      "name": "Stick Insect",
+      "image": "/img/insects/Stick-Insect.webp",
+      "imageSourceName": "Stick Insect"
+    },
+    {
+      "slug": "leafcutter ant",
+      "level": 7,
+      "weather": "Rainbow, Sunny, Rainy",
+      "schedule": "Day, Dawn, Dusk, Night",
+      "location": "Onsen",
+      "category": "Common",
+      "name": "Leafcutter Ant",
+      "image": "/img/insects/Leafcutter-Ant.webp",
+      "imageSourceName": "Leafcutter Ant"
+    },
+    {
+      "slug": "thin-winged cicada",
+      "level": 15,
+      "weather": "Rainbow, Sunny",
+      "schedule": "Day, Dawn",
+      "location": "Forest Jump Puzzle",
+      "category": "Common",
+      "name": "Thin-winged Cicada",
+      "image": "/img/insects/Thin-winged-Cicada.webp",
+      "imageSourceName": "Thin-winged Cicada"
+    },
+    {
+      "slug": "red rose stick insect",
+      "level": 15,
+      "weather": "Rainbow, Sunny",
+      "schedule": "Dusk, Night",
+      "location": "East Pier of Fishing Village",
+      "category": "Common",
+      "name": "Red Rose Stick Insect",
+      "image": "/img/insects/Red-Rose-Stick-Insect.webp",
+      "imageSourceName": "Red Rose Stick Insect"
     }
   ]
 }
