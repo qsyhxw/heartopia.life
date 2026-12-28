@@ -24,7 +24,7 @@
     "max_server_players": 6,
     "playing": 7013,
     "visits": "2.30M+",
-    "group_members": "79K+"
+    "group_members": "80K+"
   },
   "nav": [
     {"slug": "", "label": "Home", "href": "/pull-a-seed/"},
@@ -142,7 +142,7 @@
       "official_effect": "Your roots grow 25% faster!",
       "playstyle": "Everyone (Active & AFK)",
       "icon": "/assets/pull-a-seed/icons/green-thumb.webp",
-      "verdict": "Best entry-level pass under R$100. Permanent +25% root growth stacks cleanly with every bucket or Sprinkler."
+      "verdict": "Best entry-level pass under R$100 for its official +25% root growth boost (modeled multiplicatively alongside buckets or Sprinkler in the planner above)."
     },
     {
       "id": "gold-bucket",
@@ -315,7 +315,7 @@
     }
   ],
   "footer": {
-    "tagline": "Independent Roblox reference for Pull a Seed: verified codes, 7-day rewards, weather mutations, and official game pass math.",
+    "tagline": "{footer_tagline}",
     "disclaimer": "Unofficial fan guide on Heartopia.Life. Not affiliated with or endorsed by Grows Underground or Roblox Corporation.",
     "version": "Verified Dec 28, 2026 · Place 102393510184784",
     "columns": [

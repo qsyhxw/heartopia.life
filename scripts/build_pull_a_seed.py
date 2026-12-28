@@ -173,15 +173,15 @@ def resolve_codes_state(codes_data: dict, as_of_dt: datetime) -> dict:
     # - Added <= as_of_date < expired_on (when live=True): active on that historical date!
     # - As_of_date >= expired_on: archived in expired_hist
     expired_hist: list[dict] = []
-    for item in codes_data.get("expired_codes", []):
-        added_raw = str(item.get("added", "")).strip()
-        exp_on = str(item.get("expired_on", "")).strip()
-        added_d = date.fromisoformat(added_raw[:10]) if added_raw else None
-        exp_d = date.fromisoformat(exp_on[:10]) if exp_on else None
-        if added_d and added_d > as_of_date:
-            continue
-        if exp_d and as_of_date < exp_d:
-            if live:
+    if live:
+        for item in codes_data.get("expired_codes", []):
+            added_raw = str(item.get("added", "")).strip()
+            exp_on = str(item.get("expired_on", "")).strip()
+            added_d = date.fromisoformat(added_raw[:10]) if added_raw else None
+            exp_d = date.fromisoformat(exp_on[:10]) if exp_on else None
+            if added_d and added_d > as_of_date:
+                continue
+            if exp_d and as_of_date < exp_d:
                 entry = {
                     "code": item["code"],
                     "reward": item["reward"],
@@ -190,8 +190,8 @@ def resolve_codes_state(codes_data: dict, as_of_dt: datetime) -> dict:
                     "past_review": False,
                 }
                 active.append(entry)
-            continue
-        expired_hist.append(dict(item))
+                continue
+            expired_hist.append(dict(item))
 
     all_expired = expired_from_live + expired_hist
     is_replay = as_of_date != updated_date
@@ -201,7 +201,8 @@ def resolve_codes_state(codes_data: dict, as_of_dt: datetime) -> dict:
     ms = codes_data["next_milestone"]
     ms_snap_date = date.fromisoformat(ms["snapshot_date"])
     ms_snap_long = fmt_long_date(ms_snap_date)
-    ms_is_different_day = as_of_date != ms_snap_date
+    ms_snap_utc = parse_iso_utc(ms["snapshot_utc"]) if ms.get("snapshot_utc") else parse_iso_utc(ms["snapshot_date"] + "T00:00:00Z")
+    ms_is_different_instant = (as_of_date != ms_snap_date) or (as_of_utc < ms_snap_utc)
     pct = min(100, int(round((ms["current_likes"] * 100) / ms["target_likes"])))
 
     if not live:
@@ -233,7 +234,7 @@ def resolve_codes_state(codes_data: dict, as_of_dt: datetime) -> dict:
         "milestone_pct": pct,
         "milestone_label": ms["label"],
         "milestone_snapshot_long": ms_snap_long,
-        "milestone_is_replay_note": f" (Roblox snapshot {ms_snap_long})" if ms_is_different_day else "",
+        "milestone_is_replay_note": f" (Roblox snapshot {ms_snap_long} {ms_snap_utc.strftime('%H:%M')} UTC)" if ms_is_different_instant else "",
         "like_ratio_pct": ms["like_ratio_pct"],
     }
 
@@ -262,6 +263,14 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of_dt: datetime) -> dic
             "Code redemption is not live yet; track the 5K likes milestone, 7-day daily rewards, "
             "and free group Lucky Seed."
         )
+        hub_hero_lead = (
+            "Code release tracker, 7-day free rewards, HUD walkthrough, weather mutations, "
+            "and exact Robux math for all official Pull a Seed game passes."
+        )
+        footer_tagline = (
+            "Independent Roblox reference for Pull a Seed: code release tracking, 7-day rewards, "
+            "weather mutations, and official game pass math."
+        )
     elif cs["active_code_count"] > 0:
         n = cs["active_code_count"]
         word = "code" if n == 1 else "codes"
@@ -277,6 +286,14 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of_dt: datetime) -> dic
             f"{n} developer-listed {word} ({cs['latest_code_label']}), 5K likes progress tracker, "
             "and community-reported Shop redeem steps."
         )
+        hub_hero_lead = (
+            "Developer-listed codes, 7-day free rewards, HUD walkthrough, weather mutations, "
+            "and exact Robux math for all official Pull a Seed game passes."
+        )
+        footer_tagline = (
+            "Independent Roblox reference for Pull a Seed: developer-listed codes, 7-day rewards, "
+            "weather mutations, and official game pass math."
+        )
     else:
         hub_desc = (
             f"Pull a Seed Roblox guide: 0 active codes listed right now, 7-day rewards, weather mutations, "
@@ -289,12 +306,22 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of_dt: datetime) -> dic
         codes_card_desc = (
             "0 active codes listed right now; track the 5K likes goal, archived codes, and free 7-day rewards."
         )
+        hub_hero_lead = (
+            "Code milestone tracker, 7-day free rewards, HUD walkthrough, weather mutations, "
+            "and exact Robux math for all official Pull a Seed game passes."
+        )
+        footer_tagline = (
+            "Independent Roblox reference for Pull a Seed: code milestone tracking, 7-day rewards, "
+            "weather mutations, and official game pass math."
+        )
 
     return {
         **cs,
         "hub_desc": hub_desc,
         "codes_desc": codes_desc,
         "codes_card_desc": codes_card_desc,
+        "hub_hero_lead": hub_hero_lead,
+        "footer_tagline": footer_tagline,
         "pass_count": pass_count,
         "total_robux": total_robux,
         "total_robux_fmt": f"R${total_robux:,}",
@@ -367,7 +394,7 @@ def render_footer(pages_data: dict, st: dict) -> str:
         '  <div class="footer-grid">\n'
         '    <div class="footer-brand">\n'
         f'      <strong>{esc(pages_data["brand_title"])} Guide</strong>\n'
-        f'      <p>{esc(ft["tagline"])}</p>\n'
+        f'      <p>{esc(fmt(ft["tagline"], st))}</p>\n'
         f'      <p>{esc(ft["disclaimer"])}</p>\n'
         f'      <span class="footer-version">{esc(ft["version"])}</span>\n'
         '    </div>\n'
@@ -648,7 +675,7 @@ def build_hub(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
         f'        <span class="pas-hero-date">&middot; Updated {esc(st["status_date_long"])}</span>'
         '      </div>\n'
         f'      <h1>{esc(fmt(page["h1"], st))}</h1>\n'
-        '      <p class="pas-hero-lead">Verified codes, 7-day free rewards, HUD walkthrough, weather mutations, and exact Robux math for all official Pull a Seed game passes.</p>\n'
+        f'      <p class="pas-hero-lead">{esc(st["hub_hero_lead"])}</p>\n'
         f'      {live_code_block}\n'
         '      <div class="pas-hero-actions">\n'
         '        <a class="pas-btn pas-btn-primary" href="/pull-a-seed/codes/">All Codes &amp; Freebies</a>\n'
@@ -818,7 +845,7 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
         code_names = ", ".join(c["code"] for c in st["active"])
         faq_active_a = (
             f"The developer lists {st['active_code_count']} active code ({code_names}) as of {st['status_date_long']}, granting {st['active'][0]['reward']}. "
-            "Paste it in uppercase inside the Shop menu Codes box."
+            "Enter it in uppercase inside the community-reported Shop Codes menu (in-game HUD captures confirm the green Shop cart sits above Index)."
         )
     else:
         faq_active_a = (
@@ -1187,8 +1214,8 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
             "Gold Bucket delivers 40x active watering for R$199 (0.201x speed per Robux), while Diamond Bucket delivers 70x for R$449 (0.156x per Robux). Most active players get better efficiency either stopping at Gold Bucket or jumping directly to Rainbow Bucket (100x for R$629, 0.159x per Robux).",
         ),
         (
-            "Does Green Thumb stack with Sprinkler and Buckets?",
-            "Yes. Green Thumb (R$99) adds +25% base root growth speed permanently, making it the cheapest universal upgrade for both offline Sprinkler setups and active bucket watering.",
+            "How does Green Thumb combine with Sprinkler and Buckets?",
+            "The official Roblox Store text confirms Green Thumb (R$99) adds +25% root growth speed on its own. Our planner models that +25% multiplicatively with Sprinkler or your equipped bucket (for example 6.25x AFK or 50x with Gold Bucket), though exact in-game stacking can be adjusted by developer balance patches.",
         ),
     ]
     faq_html, faq_schema = render_faq(faqs)
@@ -1438,8 +1465,13 @@ def run_self_test() -> None:
     if [c["code"] for c in replay_26["active"]] != ["LUCKY"] or replay_26["expired_code_count"] != 0:
         raise RuntimeError(f"Replay 2026-12-26 expected active=['LUCKY'], expired=[], got {replay_26['active']} / {replay_26['expired']}")
     rep_html_26 = render_all_in_memory(PAGES_DATA, CODES_DATA, parse_iso_utc("2026-12-26T12:00:00Z"))["codes"]
-    if "Roblox snapshot December 28, 2026" not in rep_html_26:
-        raise RuntimeError("Historical replay missing explicit milestone snapshot date label")
+    if "Roblox snapshot December 28, 2026 08:47 UTC" not in rep_html_26:
+        raise RuntimeError("Historical replay missing explicit milestone snapshot UTC label")
+    # Same-day pre-snapshot instant (08:47:40Z < 08:47:41Z) must also carry snapshot label
+    pre_snap = resolve_codes_state(CODES_DATA, parse_iso_utc("2026-12-28T08:47:40Z"))
+    at_snap = resolve_codes_state(CODES_DATA, parse_iso_utc("2026-12-28T08:47:41Z"))
+    if not pre_snap["milestone_is_replay_note"] or at_snap["milestone_is_replay_note"]:
+        raise RuntimeError("Same-day pre-snapshot vs at-snapshot milestone label boundary failed")
     for dstr in ("2026-12-27T12:00:00Z", "2026-12-28T12:00:00Z"):
         rep = resolve_codes_state(CODES_DATA, parse_iso_utc(dstr))
         if [c["code"] for c in rep["active"]] != ["PULL"]:
@@ -1456,7 +1488,7 @@ def run_self_test() -> None:
         raise RuntimeError("Past review_by should keep code active with needs_review_count=1")
 
     # 6. Three-state full-site conflict scan across ALL 6 pages (B02 & v3.103):
-    #    covers visible body, cards, meta/OG descriptions, FAQ, JSON-LD, and Related cards.
+    #    covers visible body, cards, meta/OG descriptions, footer, FAQ, JSON-LD, and Related cards.
     s_not_live = copy.deepcopy(CODES_DATA)
     s_not_live["live"] = False
     html_not_live = render_all_in_memory(PAGES_DATA, s_not_live, as_of_updated)
@@ -1466,6 +1498,8 @@ def run_self_test() -> None:
             "data-copy-code=",
             "1 active code",
             "1 developer-listed",
+            "verified codes",
+            ">lucky<",
             "active pull a seed roblox codes",
             "exact shop redeem",
             "copy the latest developer-listed",
