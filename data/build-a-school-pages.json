@@ -1,0 +1,325 @@
+{
+  "game": "Build A School",
+  "slug": "build-a-school",
+  "hub_url": "/build-a-school/",
+  "subtitle": "PRINCIPAL & CAMPUS GUIDE",
+  "creator": "Roleplay School Simulation",
+  "group_id": 1106108993,
+  "place_id": 99847975705743,
+  "universe_id": 10781477135,
+  "roblox_url": "https://www.roblox.com/games/99847975705743/Build-A-School",
+  "group_url": "https://www.roblox.com/communities/1106108993/Roleplay-School-Simulation",
+  "contact_email": "contact@heartopia.life",
+  "privacy_anchor": "/privacy/#build-a-school",
+  "updated": "2026-12-29",
+  "version_label": "Dec 28, 2026 Update",
+  "snapshot_utc": "2026-12-28 22:47 UTC",
+  "snapshot_stats": {
+    "playing": 1139,
+    "visits": 352102,
+    "favorites": 2072,
+    "max_players": 6,
+    "welcome_badge_24h": 56610,
+    "welcome_badge_total": 257071,
+    "welcome_badge_id": 805792817852127,
+    "welcome_badge_name": "Build A School",
+    "welcome_badge_desc": "You joined Build A School! Welcome, Principal."
+  },
+  "school_themes": [
+    {
+      "id": "starter",
+      "name": "Starter Campus",
+      "stage": "Starting School",
+      "focus": "Step on coin tiles, build first classrooms, hire basic teachers, and keep noisy kids in line.",
+      "unlock_note": "Unlocked automatically on first join (awards the Build A School welcome badge)."
+    },
+    {
+      "id": "sports",
+      "name": "Sports School",
+      "stage": "Themed Unlock #1",
+      "focus": "Athletic campus track featuring outdoor courts, active recess zones, and higher-tier expansion.",
+      "unlock_note": "Confirmed in the official Roblox description; exact cash threshold is verified in-game."
+    },
+    {
+      "id": "anime",
+      "name": "Anime School",
+      "stage": "Themed Unlock #2",
+      "focus": "Stylized anime campus theme built by scaling passive money-per-second income.",
+      "unlock_note": "Confirmed in the official Roblox description; exact cash threshold is verified in-game."
+    },
+    {
+      "id": "royal",
+      "name": "Royal School",
+      "stage": "Themed Unlock #3",
+      "focus": "Regal academy campus for late-game principals reinvesting high classroom revenue.",
+      "unlock_note": "Confirmed in the official Roblox description; exact cash threshold is verified in-game."
+    },
+    {
+      "id": "sci-fi",
+      "name": "Sci-Fi School",
+      "stage": "Themed Unlock #4+",
+      "focus": "Futuristic campus featuring rocket and sci-fi attractions shown in official expansion artwork.",
+      "unlock_note": "Confirmed in the official Roblox description (plus additional future themed schools)."
+    }
+  ],
+  "game_passes": [
+    {
+      "id": 2127632682,
+      "slug": "2x-money",
+      "name": "2x Money",
+      "price": 199,
+      "category": "Income",
+      "tier": "S",
+      "icon": "/assets/build-a-school/icons/pass-2x-money.webp",
+      "official_desc": "Double money, forever!",
+      "income_bonus_pct": 100,
+      "mult_num": 2,
+      "mult_den": 1,
+      "role": "Permanent +100% money multiplier",
+      "best_for": "Best first purchase for almost every player; beats VIP Principal by 7.5x in bonus-per-Robux.",
+      "verdict": "Top Priority"
+    },
+    {
+      "id": 2126433457,
+      "slug": "head-teacher",
+      "name": "Head Teacher",
+      "price": 249,
+      "category": "Classroom Control",
+      "tier": "A",
+      "icon": "/assets/build-a-school/icons/pass-head-teacher.webp",
+      "official_desc": "All your teachers at top level, so they calm classes fastest.",
+      "income_bonus_pct": 0,
+      "mult_num": 1,
+      "mult_den": 1,
+      "role": "Auto-maxes all teachers for fastest classroom calming",
+      "best_for": "Hands-off principals who want teachers calming noisy rooms automatically instead of chasing every room.",
+      "verdict": "Best Automation"
+    },
+    {
+      "id": 2127139277,
+      "slug": "megaphone",
+      "name": "Megaphone",
+      "price": 149,
+      "category": "Classroom Control",
+      "tier": "A",
+      "icon": "/assets/build-a-school/icons/pass-megaphone.webp",
+      "official_desc": "Shout at every noisy class at once.",
+      "income_bonus_pct": 0,
+      "mult_num": 1,
+      "mult_den": 1,
+      "role": "Global shout to quiet all noisy rooms simultaneously",
+      "best_for": "Active players on a tighter budget who want instant campus-wide crowd control for R$100 less than Head Teacher.",
+      "verdict": "Budget Crowd Control"
+    },
+    {
+      "id": 2123933774,
+      "slug": "vip-principal",
+      "name": "VIP Principal",
+      "price": 299,
+      "category": "Income & Status",
+      "tier": "B",
+      "icon": "/assets/build-a-school/icons/pass-vip-principal.webp",
+      "official_desc": "+20% money and a gold star by your name.",
+      "income_bonus_pct": 20,
+      "mult_num": 6,
+      "mult_den": 5,
+      "role": "Permanent +20% money plus gold star nameplate",
+      "best_for": "Late-game spenders who already own 2x Money and want an extra stacked boost plus the gold star badge.",
+      "verdict": "Buy After 2x Money"
+    },
+    {
+      "id": 2127722697,
+      "slug": "brain-o-meter",
+      "name": "Brain-o-meter",
+      "price": 99,
+      "category": "Utility",
+      "tier": "B",
+      "icon": "/assets/build-a-school/icons/pass-brain-o-meter.webp",
+      "official_desc": "Test IQ right at the desk.",
+      "income_bonus_pct": 0,
+      "mult_num": 1,
+      "mult_den": 1,
+      "role": "Instant desk-side student IQ testing tool",
+      "best_for": "Cheapest pass (R$99) for players who want faster desk IQ checks without extra walking.",
+      "verdict": "Optional Convenience"
+    }
+  ],
+  "nav": [
+    { "label": "Home", "url": "/build-a-school/", "slug": "" },
+    { "label": "Codes", "url": "/build-a-school/codes/", "slug": "codes" },
+    { "label": "Game Passes", "url": "/build-a-school/game-passes/", "slug": "game-passes" },
+    { "label": "Beginner Guide", "url": "/build-a-school/beginner-guide/", "slug": "beginner-guide" }
+  ],
+  "hub_cards": [
+    {
+      "title": "{codes_card_title}",
+      "desc": "{codes_card_desc}",
+      "url": "/build-a-school/codes/",
+      "icon": "/assets/build-a-school/icons/school-badge.webp",
+      "badge": "{codes_card_badge}",
+      "featured": true
+    },
+    {
+      "title": "All {pass_count} Game Passes & Robux Planner",
+      "desc": "Compare every official pass ({total_robux_fmt} total), see why 2x Money beats VIP Principal by 7.5x per Robux, and test combinations.",
+      "url": "/build-a-school/game-passes/",
+      "icon": "/assets/build-a-school/icons/pass-2x-money.webp",
+      "badge": "Calculator",
+      "featured": true
+    },
+    {
+      "title": "Beginner Guide & Principal Loop",
+      "desc": "Step-by-step start: coin pads, disciplining naughty kids, praising good students, hiring teachers, and scaling cash per second.",
+      "url": "/build-a-school/beginner-guide/",
+      "icon": "/assets/build-a-school/icons/pass-head-teacher.webp",
+      "badge": "Start Here",
+      "featured": false
+    },
+    {
+      "title": "Sports, Anime, Royal & Sci-Fi Schools",
+      "desc": "How themed school progression works and what campus expansions to prioritize before switching schools.",
+      "url": "/build-a-school/beginner-guide/#school-themes",
+      "icon": "/assets/build-a-school/icons/pass-vip-principal.webp",
+      "badge": "Progression",
+      "featured": false
+    },
+    {
+      "title": "Head Teacher vs Megaphone Control",
+      "desc": "Avoid overlapping R$398 in crowd-control passes—compare automatic top-level teachers against global megaphone shouts.",
+      "url": "/build-a-school/game-passes/#overlap-guide",
+      "icon": "/assets/build-a-school/icons/pass-megaphone.webp",
+      "badge": "Save Robux",
+      "featured": false
+    },
+    {
+      "title": "Why Old Tycoon Codes Fail Here",
+      "desc": "Do not confuse Roleplay School Simulation's Build A School (99847975705743) with Split Second Studios' 2025 tycoon codes.",
+      "url": "/build-a-school/codes/#not-tycoon",
+      "icon": "/assets/build-a-school/icons/pass-brain-o-meter.webp",
+      "badge": "Fix Error",
+      "featured": false
+    }
+  ],
+  "latest_updates": [
+    {
+      "date": "2026-12-29",
+      "title": "All {pass_count} Official Game Passes & Interactive Robux Planner",
+      "url": "/build-a-school/game-passes/",
+      "note": "Exact official store pricing ({total_robux_fmt} total), BigInt income comparison, and Head Teacher vs Megaphone overlap check."
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Codes Status Check & Build a School Tycoon Disambiguation",
+      "url": "/build-a-school/codes/",
+      "note": "{codes_update_note}"
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Beginner Principal Playbook & Themed Schools Roadmap",
+      "url": "/build-a-school/beginner-guide/",
+      "note": "Core 5-step campus loop, teacher hiring priorities, naughty-kid discipline, and Sports/Anime/Royal/Sci-Fi themes."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "url": "/build-a-school/",
+      "format": "hub",
+      "title": "Build A School Guide & Wiki (Roblox) - Passes & Tips",
+      "description": "Build A School Roblox guide: {codes_meta_short}, {pass_count} Game Passes ({total_robux_fmt}) planner, and campus tips.",
+      "h1": "Build A School Guide & Wiki",
+      "crumb": "Build A School",
+      "related": ["codes", "game-passes", "beginner-guide"],
+      "plain": false
+    },
+    {
+      "slug": "codes",
+      "url": "/build-a-school/codes/",
+      "format": "codes",
+      "title": "Build A School Codes ({month_year}) - Roblox Status",
+      "description": "{codes_page_meta}",
+      "h1": "Build A School Codes ({month_year})",
+      "crumb": "Codes",
+      "related": ["", "beginner-guide", "game-passes"],
+      "plain": false
+    },
+    {
+      "slug": "game-passes",
+      "url": "/build-a-school/game-passes/",
+      "format": "database",
+      "title": "Build A School Game Passes - Best Value & Robux Planner",
+      "description": "Compare all {pass_count} Build A School Roblox Game Passes ({total_robux_fmt} total): 2x Money vs VIP Principal value math, Head Teacher vs Megaphone, and budget planner.",
+      "h1": "Build A School Game Passes & Value Planner",
+      "crumb": "Game Passes",
+      "related": ["", "beginner-guide", "codes"],
+      "plain": false
+    },
+    {
+      "slug": "beginner-guide",
+      "url": "/build-a-school/beginner-guide/",
+      "format": "beginner",
+      "title": "Build A School Beginner Guide - Principal & Schools",
+      "description": "How to play Build A School on Roblox: step on coins, discipline naughty kids, hire teachers, and unlock Sports, Anime, Royal & Sci-Fi schools.",
+      "h1": "Build A School Beginner Guide & Campus Themes",
+      "crumb": "Beginner Guide",
+      "related": ["", "game-passes", "codes"],
+      "plain": false
+    },
+    {
+      "slug": "about",
+      "url": "/build-a-school/about/",
+      "format": "other",
+      "title": "About Build A School Guide - Heartopia.Life",
+      "description": "Editorial scope, official Roblox API verification method, and unofficial fan disclaimer for the Build A School guide hub on Heartopia.Life.",
+      "h1": "About This Build A School Guide",
+      "crumb": "About",
+      "related": [],
+      "plain": true
+    },
+    {
+      "slug": "contact",
+      "url": "/build-a-school/contact/",
+      "format": "other",
+      "title": "Contact Build A School Editors - Heartopia.Life",
+      "description": "Report newly dropped Build A School Roblox codes, themed school unlock prices, or game pass changes to the Heartopia.Life editors.",
+      "h1": "Contact Build A School Editors",
+      "crumb": "Contact",
+      "related": [],
+      "plain": true
+    }
+  ],
+  "footer": {
+    "tagline": "Unofficial principal playbook, game pass value calculator, and live code tracker for Roblox Build A School.",
+    "disclaimer": "Independent fan guide on Heartopia.Life. Not affiliated with or endorsed by Roleplay School Simulation or Roblox Corporation.",
+    "columns": [
+      {
+        "heading": "Core Guides",
+        "links": [
+          { "label": "Build A School Hub", "url": "/build-a-school/" },
+          { "label": "Codes & Disambiguation", "url": "/build-a-school/codes/" },
+          { "label": "All {pass_count} Game Passes & Planner", "url": "/build-a-school/game-passes/" },
+          { "label": "Beginner Principal Guide", "url": "/build-a-school/beginner-guide/" }
+        ]
+      },
+      {
+        "heading": "Quick Jumps",
+        "links": [
+          { "label": "Sports, Anime, Royal & Sci-Fi", "url": "/build-a-school/beginner-guide/#school-themes" },
+          { "label": "2x Money vs VIP Principal", "url": "/build-a-school/game-passes/#value-math" },
+          { "label": "Head Teacher vs Megaphone", "url": "/build-a-school/game-passes/#overlap-guide" },
+          { "label": "Why Tycoon Codes Fail", "url": "/build-a-school/codes/#not-tycoon" }
+        ]
+      }
+    ],
+    "official": [
+      { "label": "Play on Roblox", "url": "https://www.roblox.com/games/99847975705743/Build-A-School" },
+      { "label": "Roleplay School Simulation Group", "url": "https://www.roblox.com/communities/1106108993/Roleplay-School-Simulation" }
+    ],
+    "info": [
+      { "label": "About", "url": "/build-a-school/about/" },
+      { "label": "Contact", "url": "/build-a-school/contact/" },
+      { "label": "Privacy", "url": "/privacy/#build-a-school" },
+      { "label": "More games", "url": "/#more-games" }
+    ]
+  }
+}

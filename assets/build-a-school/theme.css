@@ -1,0 +1,1031 @@
+@font-face {
+  font-family: "BAS Display";
+  src: url("/assets/fonts/mplus-rounded-800-latin.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Four-dimensional visual baseline: Chalkboard Forest Green + School Bus Gold + Chalk Paper */
+:root {
+  --bas-paper: #f9f6ec;
+  --bas-surface: #ffffff;
+  --bas-surface-alt: #f1ecd9;
+  --bas-board-deep: #123626;
+  --bas-board-mid: #1a4d36;
+  --bas-board-light: #225e43;
+  --bas-wood: #c78832;
+  --bas-wood-dark: #8c5a18;
+  --bas-gold: #f5be2c;
+  --bas-gold-bright: #ffd86b;
+  --bas-blue: #145c96;
+  --bas-blue-hover: #0e4573;
+  --bas-ink: #17251e;
+  --bas-muted: #45584e;
+  --bas-border: #1b3b2c;
+  --bas-border-soft: #cfd8cf;
+  --bas-input-border: #587064;
+  --bas-warn-bg: #fff5d9;
+  --bas-warn-border: #b67610;
+  --bas-warn-ink: #5a3800;
+  --bas-danger-bg: #fdeeee;
+  --bas-danger-border: #a62b2b;
+  --bas-danger-ink: #6f1515;
+  --bas-radius: 10px;
+  --bas-shadow: 3px 3px 0 #1b3b2c;
+  /* Map guide-article-layout tokens */
+  --paper: #f9f6ec;
+  --ink: #17251e;
+  --line: #cfd8cf;
+  --pale: #f1ecd9;
+  --muted: #45584e;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body.build-a-school-theme {
+  margin: 0;
+  background: var(--bas-paper);
+  color: var(--bas-ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+:where(body.build-a-school-theme) a {
+  color: var(--bas-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:where(body.build-a-school-theme) a:hover {
+  color: var(--bas-blue-hover);
+}
+
+:where(body.build-a-school-theme) a:focus-visible,
+:where(body.build-a-school-theme) button:focus-visible,
+:where(body.build-a-school-theme) input:focus-visible,
+:where(body.build-a-school-theme) select:focus-visible,
+:where(body.build-a-school-theme) summary:focus-visible {
+  outline: 3px solid var(--bas-blue);
+  outline-offset: 2px;
+}
+
+.bas-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--bas-gold);
+  color: var(--bas-ink);
+  padding: 10px 16px;
+  font-weight: 800;
+  z-index: 999;
+  text-decoration: none;
+}
+
+.bas-skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* ==================== HEADER (CHALKBOARD + OAK TRIM) ==================== */
+.bas-header {
+  background: linear-gradient(135deg, var(--bas-board-deep) 0%, var(--bas-board-mid) 65%, #174636 100%);
+  border-bottom: 5px solid var(--bas-wood);
+  color: #ffffff;
+  position: relative;
+  z-index: 40;
+}
+
+.bas-header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.bas-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.bas-brand:hover {
+  color: var(--bas-gold-bright);
+}
+
+.bas-brand:focus-visible {
+  outline: 3px solid var(--bas-gold-bright);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.bas-brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--bas-gold);
+  background: #ffffff;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.bas-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.bas-brand-title {
+  font-family: "BAS Display", system-ui, sans-serif;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+
+.bas-brand-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--bas-gold-bright);
+  margin-top: 2px;
+}
+
+.bas-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.bas-nav a {
+  color: #f4faf6;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.94rem;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  white-space: nowrap;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.bas-nav a:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.bas-nav a[aria-current="page"] {
+  background: var(--bas-gold);
+  color: #14221a;
+  border-color: #ffffff;
+}
+
+.bas-nav a:focus-visible {
+  outline: 3px solid var(--bas-gold-bright);
+  outline-offset: 2px;
+}
+
+.bas-menu-btn {
+  display: none;
+  background: var(--bas-gold);
+  color: #14221a;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 8px 14px;
+  min-height: 44px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bas-menu-btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* ==================== MAIN CONTAINER & TYPOGRAPHY ==================== */
+.bas-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 26px 20px 56px;
+}
+
+.bas-prose {
+  max-width: 820px;
+}
+
+.bas-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--bas-muted);
+  margin: 0 0 14px;
+}
+
+.bas-crumb a {
+  color: var(--bas-blue);
+  font-weight: 600;
+}
+
+.bas-page-head {
+  background: var(--bas-surface);
+  border: 2px solid var(--bas-border);
+  border-radius: var(--bas-radius);
+  box-shadow: var(--bas-shadow);
+  padding: 22px 24px;
+  margin-bottom: 22px;
+  border-left: 8px solid var(--bas-board-mid);
+}
+
+.bas-page-head h1 {
+  font-family: "BAS Display", system-ui, sans-serif;
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+  line-height: 1.18;
+  margin: 0 0 10px;
+  color: var(--bas-ink);
+}
+
+.bas-byline {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--bas-muted);
+}
+
+.bas-lead {
+  margin: 0;
+  font-size: 1.03rem;
+  color: var(--bas-ink);
+  max-width: 72ch;
+}
+
+.bas-section {
+  background: var(--bas-surface);
+  border: 2px solid var(--bas-border);
+  border-radius: var(--bas-radius);
+  box-shadow: var(--bas-shadow);
+  padding: 22px 24px;
+  margin: 24px 0;
+}
+
+.bas-section h2 {
+  font-family: "BAS Display", system-ui, sans-serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--bas-surface-alt);
+  color: var(--bas-board-deep);
+}
+
+.bas-section h3 {
+  font-family: "BAS Display", system-ui, sans-serif;
+  font-size: 1.08rem;
+  margin: 18px 0 8px;
+  color: var(--bas-ink);
+}
+
+.bas-section p {
+  margin: 0 0 14px;
+  max-width: 72ch;
+}
+
+.bas-section p:last-child {
+  margin-bottom: 0;
+}
+
+.bas-section ul,
+.bas-section ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+  max-width: 72ch;
+}
+
+.bas-section li {
+  margin-bottom: 8px;
+}
+
+/* ==================== TOC BAR ==================== */
+.bas-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 12px 14px;
+  background: var(--bas-surface-alt);
+  border: 2px solid var(--bas-border);
+  border-radius: var(--bas-radius);
+}
+
+.bas-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  background: var(--bas-surface);
+  color: var(--bas-board-deep);
+  border: 1.5px solid var(--bas-border);
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.bas-toc a:hover {
+  background: var(--bas-gold);
+  color: #14221a;
+}
+
+/* ==================== TABLES & CALLOUTS ==================== */
+.bas-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 2px solid var(--bas-border);
+  border-radius: 8px;
+  background: var(--bas-surface);
+  margin: 14px 0;
+}
+
+.bas-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  min-width: 560px;
+}
+
+.bas-table th {
+  background: var(--bas-board-deep);
+  color: #ffffff;
+  text-align: left;
+  padding: 12px 14px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.bas-table td {
+  padding: 12px 14px;
+  border-top: 1px solid var(--bas-border-soft);
+  vertical-align: middle;
+  color: var(--bas-ink);
+}
+
+.bas-table tbody tr:nth-child(even) {
+  background: #faf8f1;
+}
+
+.bas-table tbody tr.bas-row-highlight {
+  background: #fff7dd;
+}
+
+.bas-pass-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 165px;
+}
+
+.bas-pass-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--bas-border);
+  background: #ffffff;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.bas-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border: 1.5px solid var(--bas-border);
+  white-space: nowrap;
+}
+
+.bas-tier-s {
+  background: var(--bas-gold);
+  color: #14221a;
+}
+
+.bas-tier-a {
+  background: #d8f2e1;
+  color: #114528;
+}
+
+.bas-tier-b {
+  background: #e1eef9;
+  color: #0e416c;
+}
+
+.bas-status-box {
+  background: var(--bas-warn-bg);
+  border: 2px solid var(--bas-warn-border);
+  border-radius: var(--bas-radius);
+  padding: 16px 18px;
+  color: var(--bas-warn-ink);
+  margin: 14px 0 18px;
+}
+
+.bas-status-box strong {
+  color: #3d2400;
+}
+
+.bas-danger-box {
+  background: var(--bas-danger-bg);
+  border: 2px solid var(--bas-danger-border);
+  border-radius: var(--bas-radius);
+  padding: 14px 16px;
+  color: var(--bas-danger-ink);
+  margin: 14px 0;
+}
+
+/* ==================== BUTTONS & FORM CONTROLS ==================== */
+.bas-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.94rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid var(--bas-border);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.bas-btn:hover {
+  transform: translateY(-1px);
+}
+
+.bas-btn-primary {
+  background: var(--bas-gold);
+  color: #14221a;
+  box-shadow: 2px 2px 0 #1b3b2c;
+}
+
+.bas-btn-primary:hover {
+  background: #ffcb3d;
+  color: #14221a;
+}
+
+.bas-btn-secondary {
+  background: var(--bas-surface);
+  color: var(--bas-board-deep);
+}
+
+.bas-btn-secondary:hover {
+  background: var(--bas-surface-alt);
+  color: var(--bas-board-deep);
+}
+
+.bas-btn-dark-outline {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.bas-btn-dark-outline:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.bas-btn-dark-outline:focus-visible,
+.bas-hero .bas-btn-primary:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.bas-filter-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  background: var(--bas-surface-alt);
+  border: 2px solid var(--bas-border);
+  border-radius: var(--bas-radius);
+  padding: 14px;
+  margin: 14px 0 12px;
+}
+
+.bas-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.bas-filter-field label {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--bas-ink);
+}
+
+.bas-filter-field input,
+.bas-filter-field select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 0.96rem;
+  color: var(--bas-ink);
+  background: var(--bas-surface);
+  border: 2px solid var(--bas-input-border);
+  border-radius: 7px;
+}
+
+.bas-status-line {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--bas-muted);
+  margin: 8px 0 12px;
+}
+
+/* ==================== INTERACTIVE PLANNER WIDGET ==================== */
+.bas-planner-box {
+  background: #faf8f1;
+  border: 2px solid var(--bas-border);
+  border-radius: var(--bas-radius);
+  padding: 18px;
+  margin-top: 12px;
+}
+
+.bas-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.bas-preset-btn {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1.5px solid var(--bas-border);
+  background: var(--bas-surface);
+  color: var(--bas-ink);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.bas-preset-btn:hover,
+.bas-preset-btn.is-active {
+  background: var(--bas-board-deep);
+  color: #ffffff;
+}
+
+.bas-planner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+
+.bas-check-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bas-surface);
+  border: 2px solid var(--bas-input-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  min-height: 54px;
+  min-width: 0;
+}
+
+.bas-check-card:has(input:checked) {
+  border-color: var(--bas-board-mid);
+  background: #ebf7ef;
+  box-shadow: 2px 2px 0 var(--bas-board-mid);
+}
+
+.bas-check-card input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--bas-board-mid);
+  flex-shrink: 0;
+}
+
+.bas-check-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bas-check-meta strong {
+  font-size: 0.94rem;
+  color: var(--bas-ink);
+  line-height: 1.25;
+}
+
+.bas-check-meta span {
+  font-size: 0.8rem;
+  color: var(--bas-muted);
+}
+
+.bas-planner-out {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bas-stat-card {
+  background: var(--bas-surface);
+  border: 2px solid var(--bas-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bas-stat-card span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bas-muted);
+  margin-bottom: 4px;
+}
+
+.bas-stat-card strong {
+  display: block;
+  font-family: "BAS Display", system-ui, sans-serif;
+  font-size: 1.2rem;
+  color: var(--bas-board-deep);
+  line-height: 1.25;
+}
+
+/* ==================== FIGURES & MEDIA (00 §3) ==================== */
+.bas-figure {
+  margin: 18px 0;
+  padding: 10px;
+  background: var(--bas-surface-alt);
+  border: 2px solid var(--bas-border);
+  border-radius: var(--bas-radius);
+  text-align: center;
+}
+
+.bas-figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(68vh, 460px);
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.bas-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--bas-muted);
+  text-align: left;
+}
+
+.bas-scene-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.bas-scene-card {
+  background: var(--bas-surface-alt);
+  border: 2px solid var(--bas-border);
+  border-radius: var(--bas-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bas-scene-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 2px solid var(--bas-border);
+}
+
+.bas-scene-body {
+  padding: 12px 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bas-scene-body strong {
+  display: block;
+  font-family: "BAS Display", system-ui, sans-serif;
+  font-size: 0.98rem;
+  color: var(--bas-board-deep);
+  margin-bottom: 4px;
+}
+
+.bas-scene-body p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--bas-muted);
+}
+
+/* ==================== FAQ & RELATED ==================== */
+.bas-faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+.bas-faq-item {
+  border: 2px solid var(--bas-border);
+  border-radius: 8px;
+  background: var(--bas-surface);
+  overflow: hidden;
+}
+
+.bas-faq-item summary {
+  padding: 13px 16px;
+  font-weight: 800;
+  color: var(--bas-ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+}
+
+.bas-faq-item summary::after {
+  content: "+";
+  font-family: "BAS Display", system-ui, sans-serif;
+  font-size: 1.25rem;
+  color: var(--bas-board-mid);
+  flex-shrink: 0;
+}
+
+.bas-faq-item[open] summary::after {
+  content: "-";
+}
+
+.bas-faq-item > p {
+  margin: 0;
+  padding: 12px 16px 14px;
+  border-top: 1px solid var(--bas-border-soft);
+}
+
+.bas-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.bas-related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--bas-surface-alt);
+  border: 2px solid var(--bas-border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--bas-ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bas-related-card:hover {
+  background: #fff7dd;
+  color: var(--bas-ink);
+}
+
+.bas-related-card strong {
+  font-family: "BAS Display", system-ui, sans-serif;
+  color: var(--bas-board-deep);
+  font-size: 1rem;
+}
+
+.bas-related-card span {
+  font-size: 0.86rem;
+  color: var(--bas-muted);
+}
+
+/* ==================== AD CONTAINERS ==================== */
+.bas-ad-slot {
+  margin: 22px auto;
+  text-align: center;
+  min-height: 24px;
+}
+
+/* ==================== 5-BLOCK FOOTER (02 §5.2) ==================== */
+.site-footer {
+  background: var(--bas-board-deep);
+  color: #eaf5ee;
+  border-top: 6px solid var(--bas-wood);
+  margin-top: 40px;
+}
+
+.site-footer a {
+  color: #f3fbf6;
+  text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--bas-gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-footer a:focus-visible {
+  outline: 3px solid var(--bas-gold-bright);
+  outline-offset: 2px;
+}
+
+.footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 36px 20px 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.footer-brand strong {
+  display: block;
+  font-family: "BAS Display", system-ui, sans-serif;
+  font-size: 1.18rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.footer-brand p {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: #d6e7dd;
+  line-height: 1.55;
+}
+
+.footer-version {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(245, 190, 44, 0.18);
+  border: 1px solid var(--bas-gold-bright);
+  color: var(--bas-gold-bright);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.footer-col h2 {
+  font-family: "BAS Display", system-ui, sans-serif;
+  font-size: 0.96rem;
+  color: var(--bas-gold-bright);
+  margin: 0 0 10px;
+  letter-spacing: 0.02em;
+}
+
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-col li a {
+  display: inline-block;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.footer-info {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.88rem;
+}
+
+.footer-info-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-consent {
+  text-align: center;
+  padding: 10px 20px 18px;
+  font-size: 0.8rem;
+  color: #c8dcd0;
+}
+
+.footer-consent a {
+  color: #e4f2ea;
+}
+
+/* ==================== MOBILE-FIRST BREAKPOINTS (00 §3) ==================== */
+@media (max-width: 900px) {
+  .bas-header-inner {
+    flex-wrap: wrap;
+  }
+
+  .bas-menu-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .bas-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .bas-nav.is-open {
+    display: flex;
+  }
+
+  .bas-nav a {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .bas-wrap {
+    padding: 18px 14px 40px;
+  }
+
+  .bas-page-head,
+  .bas-section {
+    padding: 16px;
+  }
+
+  .bas-filter-bar,
+  .bas-planner-out,
+  .bas-scene-grid,
+  .bas-related-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bas-table {
+    font-size: 0.9rem;
+    min-width: 480px;
+  }
+}

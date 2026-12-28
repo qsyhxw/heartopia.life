@@ -36,3 +36,7 @@ pull-a-seed/** text eol=lf
 assets/pull-a-seed/*.css text eol=lf
 assets/pull-a-seed/*.js text eol=lf
 data/pull-a-seed-*.json text eol=lf
+build-a-school/** text eol=lf
+assets/build-a-school/*.css text eol=lf
+assets/build-a-school/*.js text eol=lf
+data/build-a-school-*.json text eol=lf
