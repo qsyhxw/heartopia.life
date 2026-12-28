@@ -14,7 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/pull-a-seed/theme.css?v=7770ec44">
+  <link rel="stylesheet" href="/assets/pull-a-seed/theme.css?v=fced89b3">
 <script defer src="https://stats.megabonk.org/script.js" data-website-id="c26db431-b7f2-41af-8453-25f9017d12ff"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR"></script>
 <script>
@@ -75,7 +75,7 @@
   <section id="pass-planner" class="pas-section">
     <h2>Interactive Robux Budget &amp; Growth Speed Planner</h2>
     <div id="pas-planner-widget" class="pas-planner-box">
-      <p style="margin-top:0">Toggle the passes you are considering below. The planner calculates total Robux spend, warns if you accidentally stack overlapping Water Buckets, and converts your base growth timer using exact rational math.</p>
+      <p style="margin-top:0">Toggle the passes you are considering below. Individual pass rates come from the official Roblox Store descriptions; combined speeds (such as 6.25x or 50x) and single-active-bucket comparisons use a multiplicative planner model and alert you if multiple buckets are selected.</p>
       <div class="pas-filter-bar" style="margin:10px 0 12px">
         <div class="pas-filter-field">
           <label for="pas-planner-minutes">Base unwatered seed time (minutes, 1–10080)</label>
@@ -97,7 +97,7 @@
   <div class="pas-ad-wrap"><div id="heartopia_in_content_2"></div></div>
   <section id="bucket-math" class="pas-section">
     <h2>Water Bucket Comparison: Speed per Robux</h2>
-    <p>Free manual watering already gives <strong>5x</strong> growth speed. Paid buckets replace that active rate (40x, 70x, or 100x), so buying more than one bucket wastes Robux. Compare exact speed-per-Robux (<code>Bucket Multiplier / Robux Price</code>) before purchasing:</p>
+    <p>Free manual watering gives <strong>5x</strong> growth speed, while each paid bucket lists its own watering rate (40x, 70x, or 100x). Because you water with one equipped bucket at a time in our planner model, compare exact speed-per-Robux (<code>Bucket Multiplier / Robux Price</code>) before purchasing:</p>
     <div class="pas-table-wrap">
       <table class="pas-table">
         <thead><tr><th>Bucket Pass</th><th>Price</th><th>Active Speed</th><th>Speed / R$</th><th>Verdict</th></tr></thead>
@@ -112,8 +112,8 @@
         <thead><tr><th>Budget Tier</th><th>Recommended Passes</th><th>Total Cost</th><th>Why This Combination Works</th></tr></thead>
         <tbody>
           <tr><td><strong>Free-to-Play</strong></td><td>No passes needed</td><td>R$0</td><td>Claim <a href="/pull-a-seed/codes/">active codes</a>, 7-day rewards, and the free group Lucky Seed; rely on offline growth plus active 5x watering during <a href="/pull-a-seed/beginner-guide/#weather-mutations">weather events</a>.</td></tr>
-          <tr><td><strong>Starter (Under R$350)</strong></td><td>Green Thumb + Gold Bucket</td><td>R$298</td><td>Combines permanent +25% root growth with the highest-efficiency active watering bucket (50x combined active speed).</td></tr>
-          <tr><td><strong>Best AFK / Overnight</strong></td><td>Green Thumb + Sprinkler</td><td>R$548</td><td>Turns every offline hour into 6.25x watered growth automatically with zero active clicking.</td></tr>
+          <tr><td><strong>Starter (Under R$350)</strong></td><td>Green Thumb + Gold Bucket</td><td>R$298</td><td>Combines permanent +25% root growth with the highest-efficiency active watering bucket (modeled at 50x combined active speed).</td></tr>
+          <tr><td><strong>Best AFK / Overnight</strong></td><td>Green Thumb + Sprinkler</td><td>R$548</td><td>Pairs offline 5x Sprinkler watering with permanent +25% root growth (modeled at 6.25x AFK speed).</td></tr>
           <tr><td><strong>Endgame Hunter</strong></td><td>Green Thumb + Sprinkler + Lucky Gloves</td><td>R$897</td><td>Pairs 24/7 watered growth with permanent 2x luck on every pull for deeper soil layers and Secret hunts.</td></tr>
           <tr><td><strong>Complete Store (No Dupes)</strong></td><td>All non-bucket passes + Rainbow Bucket</td><td>R$2,574</td><td>Saves R$648 versus buying every pass (R$3,222) by skipping Gold and Diamond Buckets.</td></tr>
         </tbody>
@@ -127,7 +127,7 @@
 </section>
   <section class="pas-related" aria-label="Related guides">
   <h2>Next Pull a Seed Guides</h2>
-  <div class="pas-related-grid"><a class="pas-related-link" href="/pull-a-seed/beginner-guide/"><strong>Pull a Seed Beginner Guide: Soil, Luck &amp; Weather</strong><span>First-30-minute Pull a Seed Roblox guide: Barlow sell strategy, x10,000 luck timing, 12 soil layers, Sunflare &amp; Ember Shower mutations, and Index bonus.</span></a><a class="pas-related-link" href="/pull-a-seed/codes/"><strong>Pull a Seed Codes (December 2026) &amp; Free Lucky Seed</strong><span>Active Pull a Seed Roblox codes (1 live: PULL), 5K likes tracker, exact Shop redeem steps, 7-day daily rewards &amp; free Lucky Seed.</span></a><a class="pas-related-link" href="/pull-a-seed/"><strong>Pull a Seed Guide: Codes, Soil &amp; Pass Tips</strong><span>Pull a Seed Roblox guide: 1 active code (PULL), 7-day rewards, weather mutations, 12 soil layers &amp; all 8 game passes.</span></a></div>
+  <div class="pas-related-grid"><a class="pas-related-link" href="/pull-a-seed/beginner-guide/"><strong>Pull a Seed Beginner Guide: Soil, Luck &amp; Weather</strong><span>First-30-minute Pull a Seed Roblox guide: Barlow sell strategy, x10,000 luck timing, 12 soil layers, Sunflare &amp; Ember Shower mutations, and Index bonus.</span></a><a class="pas-related-link" href="/pull-a-seed/codes/"><strong>Pull a Seed Codes (December 2026) &amp; Free Lucky Seed</strong><span>Pull a Seed Roblox codes (1 developer-listed: PULL), 5K likes tracker, reported Shop redeem steps, 7-day rewards &amp; free Lucky Seed.</span></a><a class="pas-related-link" href="/pull-a-seed/"><strong>Pull a Seed Guide: Codes, Soil &amp; Pass Tips</strong><span>Pull a Seed Roblox guide: 1 developer-listed code (PULL), 7-day rewards, weather mutations, 12 soil layers &amp; all 8 game passes.</span></a></div>
 </section>
 </div>
 </main>

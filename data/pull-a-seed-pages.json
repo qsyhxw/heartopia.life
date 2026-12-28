@@ -22,8 +22,8 @@
     "manual_water_mult": "5x",
     "index_luck_bonus": "+10%",
     "max_server_players": 6,
-    "playing": 7202,
-    "visits": "2.25M+",
+    "playing": 7013,
+    "visits": "2.30M+",
     "group_members": "79K+"
   },
   "nav": [
@@ -39,7 +39,7 @@
       "href": "/pull-a-seed/codes/",
       "icon": "/assets/pull-a-seed/icons/lucky-gloves.webp",
       "badge": "F1 Codes",
-      "desc": "{active_code_count} active developer code ({latest_code_label}), 5K likes progress tracker, and exact Shop redeem path.",
+      "desc": "{codes_card_desc}",
       "featured": true
     },
     {
@@ -247,7 +247,7 @@
       "format": "hub",
       "title": "Pull a Seed Guide: Codes, Soil & Pass Tips",
       "h1": "Pull a Seed Guide & Wiki",
-      "description": "Pull a Seed Roblox guide: {active_code_count} active code ({latest_code_label}), 7-day rewards, weather mutations, 12 soil layers & all {pass_count} game passes.",
+      "description": "{hub_desc}",
       "section": "Hub",
       "plain": false,
       "updated": "2026-12-28",
@@ -259,7 +259,7 @@
       "format": "codes",
       "title": "Pull a Seed Codes ({month_year}) & Free Lucky Seed",
       "h1": "Pull a Seed Codes ({month_year})",
-      "description": "Active Pull a Seed Roblox codes ({active_code_count} live: {latest_code_label}), 5K likes tracker, exact Shop redeem steps, 7-day daily rewards & free Lucky Seed.",
+      "description": "{codes_desc}",
       "section": "Codes",
       "plain": false,
       "updated": "2026-12-28",

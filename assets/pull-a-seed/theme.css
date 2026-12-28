@@ -1024,4 +1024,52 @@
   .pas-wrap {
     padding: 18px 14px 36px;
   }
+
+  /* Keep primary active code + Copy button directly visible on 390px without horizontal scroll (A01) */
+  .pas-codes-table {
+    min-width: 0;
+  }
+
+  .pas-codes-table thead {
+    display: none;
+  }
+
+  .pas-codes-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pas-codes-table tbody td {
+    padding: 0;
+    border: none;
+    min-width: 0;
+  }
+
+  .pas-codes-table tbody td.pas-td-code {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .pas-codes-table tbody td.pas-td-copy {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+  }
+
+  .pas-codes-table tbody td.pas-td-reward {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .pas-codes-table tbody td.pas-td-added {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
 }

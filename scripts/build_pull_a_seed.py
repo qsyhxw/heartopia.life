@@ -168,14 +168,28 @@ def resolve_codes_state(codes_data: dict, as_of_dt: datetime) -> dict:
             entry["past_review"] = past_review
             active.append(entry)
 
-    # Preserve historical expired_codes fidelity during replay (v3.103)
+    # Preserve historical fidelity during replay (B01 & v3.103):
+    # - Before added: not yet live (skip)
+    # - Added <= as_of_date < expired_on (when live=True): active on that historical date!
+    # - As_of_date >= expired_on: archived in expired_hist
     expired_hist: list[dict] = []
     for item in codes_data.get("expired_codes", []):
         added_raw = str(item.get("added", "")).strip()
         exp_on = str(item.get("expired_on", "")).strip()
-        if added_raw and date.fromisoformat(added_raw[:10]) > as_of_date:
+        added_d = date.fromisoformat(added_raw[:10]) if added_raw else None
+        exp_d = date.fromisoformat(exp_on[:10]) if exp_on else None
+        if added_d and added_d > as_of_date:
             continue
-        if exp_on and date.fromisoformat(exp_on[:10]) > as_of_date:
+        if exp_d and as_of_date < exp_d:
+            if live:
+                entry = {
+                    "code": item["code"],
+                    "reward": item["reward"],
+                    "added": added_raw[:10],
+                    "status_note": f"Listed by the developer on {fmt_long_date(added_d)}" if added_d else "Listed by the developer",
+                    "past_review": False,
+                }
+                active.append(entry)
             continue
         expired_hist.append(dict(item))
 
@@ -184,15 +198,18 @@ def resolve_codes_state(codes_data: dict, as_of_dt: datetime) -> dict:
     status_date_str = as_of_date.isoformat() if is_replay else codes_data["updated"]
     status_date_long = fmt_long_date(as_of_date if is_replay else updated_date)
 
+    ms = codes_data["next_milestone"]
+    ms_snap_date = date.fromisoformat(ms["snapshot_date"])
+    ms_snap_long = fmt_long_date(ms_snap_date)
+    ms_is_different_day = as_of_date != ms_snap_date
+    pct = min(100, int(round((ms["current_likes"] * 100) / ms["target_likes"])))
+
     if not live:
-        latest_label = "code system not live yet"
+        latest_label = "not live yet"
     elif active:
         latest_label = active[0]["code"]
     else:
-        latest_label = "0 live right now"
-
-    ms = codes_data["next_milestone"]
-    pct = min(100, int(round((ms["current_likes"] * 100) / ms["target_likes"])))
+        latest_label = "none currently listed"
 
     return {
         "live": live,
@@ -215,6 +232,8 @@ def resolve_codes_state(codes_data: dict, as_of_dt: datetime) -> dict:
         "milestone_remaining": max(0, ms["target_likes"] - ms["current_likes"]),
         "milestone_pct": pct,
         "milestone_label": ms["label"],
+        "milestone_snapshot_long": ms_snap_long,
+        "milestone_is_replay_note": f" (Roblox snapshot {ms_snap_long})" if ms_is_different_day else "",
         "like_ratio_pct": ms["like_ratio_pct"],
     }
 
@@ -227,9 +246,56 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of_dt: datetime) -> dic
     best_bucket_eff = max(buckets, key=lambda p: p["bucket_mult"] / p["price"])
     cheapest_pass = min(passes, key=lambda p: p["price"])
     most_expensive = max(passes, key=lambda p: p["price"])
+
+    pass_count = len(passes)
+    # Unified 3-state descriptions so Hub cards, meta/OG, and Related cards stay 100% consistent (B02)
+    if not cs["live"]:
+        hub_desc = (
+            f"Pull a Seed Roblox guide: code release tracker, 7-day rewards, weather mutations, "
+            f"12 soil layers & all {pass_count} game passes."
+        )
+        codes_desc = (
+            "Pull a Seed Roblox code status (redemption panel not live yet), 5K likes milestone tracker, "
+            "7-day daily rewards & free Lucky Seed."
+        )
+        codes_card_desc = (
+            "Code redemption is not live yet; track the 5K likes milestone, 7-day daily rewards, "
+            "and free group Lucky Seed."
+        )
+    elif cs["active_code_count"] > 0:
+        n = cs["active_code_count"]
+        word = "code" if n == 1 else "codes"
+        hub_desc = (
+            f"Pull a Seed Roblox guide: {n} developer-listed {word} ({cs['latest_code_label']}), "
+            f"7-day rewards, weather mutations, 12 soil layers & all {pass_count} game passes."
+        )
+        codes_desc = (
+            f"Pull a Seed Roblox codes ({n} developer-listed: {cs['latest_code_label']}), 5K likes tracker, "
+            "reported Shop redeem steps, 7-day rewards & free Lucky Seed."
+        )
+        codes_card_desc = (
+            f"{n} developer-listed {word} ({cs['latest_code_label']}), 5K likes progress tracker, "
+            "and community-reported Shop redeem steps."
+        )
+    else:
+        hub_desc = (
+            f"Pull a Seed Roblox guide: 0 active codes listed right now, 7-day rewards, weather mutations, "
+            f"12 soil layers & all {pass_count} game passes."
+        )
+        codes_desc = (
+            "Pull a Seed Roblox codes: 0 active codes listed right now, 5K likes tracker, archived codes, "
+            "7-day daily rewards & free Lucky Seed."
+        )
+        codes_card_desc = (
+            "0 active codes listed right now; track the 5K likes goal, archived codes, and free 7-day rewards."
+        )
+
     return {
         **cs,
-        "pass_count": len(passes),
+        "hub_desc": hub_desc,
+        "codes_desc": codes_desc,
+        "codes_card_desc": codes_card_desc,
+        "pass_count": pass_count,
         "total_robux": total_robux,
         "total_robux_fmt": f"R${total_robux:,}",
         "bucket_count": len(buckets),
@@ -487,7 +553,7 @@ def build_hub(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
             '    </div>\n'
             f'    <button type="button" class="pas-btn-copy" data-copy-code="{esc(first_code["code"])}" data-copy-target="pas-hub-code-val">Copy Code</button>\n'
             '  </div>\n'
-            f'  <p style="margin:0;font-size:0.86rem;color:#e6ddf7">Next code milestone: <strong>{esc(st["milestone_label"])}</strong> ({st["milestone_current"]:,} / {st["milestone_target"]:,} likes &middot; {st["milestone_pct"]}%).</p>\n'
+            f'  <p style="margin:0;font-size:0.86rem;color:#e6ddf7">Next code milestone: <strong>{esc(st["milestone_label"])}</strong> ({st["milestone_current"]:,} / {st["milestone_target"]:,} likes &middot; {st["milestone_pct"]}%{esc(st["milestone_is_replay_note"])}).</p>\n'
             '</div>'
         )
     else:
@@ -696,10 +762,10 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
             rev_tag = ' <span class="pas-badge pas-badge-expired">Needs recheck</span>' if c.get("past_review") else ""
             rows.append(
                 '<tr>'
-                f'<td><span id="{cid}" class="pas-code-pill">{esc(c["code"])}</span>{rev_tag}</td>'
-                f'<td><strong>{esc(c["reward"])}</strong><br><span style="font-size:0.84rem;color:var(--muted)">{esc(c["status_note"])}</span></td>'
-                f'<td>{esc(c["added"])}</td>'
-                f'<td><button type="button" class="pas-btn-copy" data-copy-code="{esc(c["code"])}" data-copy-target="{cid}">Copy</button></td>'
+                f'<td class="pas-td-code"><span id="{cid}" class="pas-code-pill">{esc(c["code"])}</span>{rev_tag}</td>'
+                f'<td class="pas-td-reward"><strong>{esc(c["reward"])}</strong><br><span style="font-size:0.84rem;color:var(--muted)">{esc(c["status_note"])}</span></td>'
+                f'<td class="pas-td-added">Added {esc(c["added"])}</td>'
+                f'<td class="pas-td-copy"><button type="button" class="pas-btn-copy" data-copy-code="{esc(c["code"])}" data-copy-target="{cid}">Copy</button></td>'
                 '</tr>'
             )
         active_rows = "".join(rows)
@@ -761,10 +827,10 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
         )
 
     faqs = [
-        ("What is the newest working Pull a Seed code?", faq_active_a),
+        ("What is the newest developer-listed Pull a Seed code?", faq_active_a),
         (
             "When does the next Pull a Seed code release?",
-            f"The official Roblox description states '{st['milestone_label']}'. As of {st['updated_long']}, Pull a Seed has {st['milestone_current']:,} likes ({st['milestone_pct']}% of the goal), leaving {st['milestone_remaining']:,} likes until the next milestone code.",
+            f"The official Roblox description states '{st['milestone_label']}'. As of {st['milestone_snapshot_long']}, Pull a Seed has {st['milestone_current']:,} likes ({st['milestone_pct']}% of the goal), leaving {st['milestone_remaining']:,} likes until the next milestone code.",
         ),
         (
             "Why did codes like FROSTY, STARFALL, or HARVEST fail?",
@@ -798,11 +864,12 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
         redeem_section = (
             '  <section id="how-to-redeem" class="pas-section">\n'
             '    <h2>How to Redeem Codes in Pull a Seed</h2>\n'
+            '    <p><strong>Menu location (Community-Reported):</strong> In-game HUD captures confirm the green <strong>Shop</strong> cart sits directly above the blue Index book icon (with no separate Twitter bird button). Look for the Codes input inside that Shop window; sub-tab layout can shift with updates.</p>\n'
             '    <ol class="pas-steps">\n'
             f'      <li>Launch <a href="{esc(pages_data["roblox_url"])}" rel="noopener noreferrer" target="_blank">Pull a Seed on Roblox</a> (verified Place ID <code>102393510184784</code> by Grows Underground).</li>\n'
-            '      <li>Click or tap the <strong>green Shop cart icon</strong> on the left side of the screen (directly above the blue Index book icon; there is no separate Twitter bird button on the HUD).</li>\n'
-            '      <li>Scroll to or select the <strong>Codes</strong> input section inside the Shop window.</li>\n'
-            '      <li>Paste the exact uppercase code (no trailing spaces) and press <strong>Redeem</strong> to collect your Lucky Pull reward.</li>\n'
+            '      <li>Click or tap the <strong>green Shop cart icon</strong> on the left side of the screen (directly above the blue Index book icon).</li>\n'
+            '      <li>Open or scroll to the <strong>Codes</strong> input area inside the Shop menu (community-reported path).</li>\n'
+            '      <li>Paste the developer-listed uppercase code (no trailing spaces) and press <strong>Redeem</strong>.</li>\n'
             '    </ol>\n'
             f'    <figure class="pas-figure">{shop_img}<figcaption>The green Shop cart button sits on the left HUD bar above the blue Index icon, next to Barlow\'s SELL stall and the SEEDS shop.</figcaption></figure>\n'
             '  </section>\n'
@@ -815,10 +882,11 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
         redeem_section = (
             '  <section id="how-to-redeem" class="pas-section">\n'
             '    <h2>How to Redeem Codes in Pull a Seed</h2>\n'
+            '    <p><strong>Menu location (Community-Reported):</strong> In-game HUD captures confirm the green <strong>Shop</strong> cart sits above the blue Index book icon; look for the Codes input inside Shop once new milestone codes go live.</p>\n'
             '    <ol class="pas-steps">\n'
             f'      <li>Launch <a href="{esc(pages_data["roblox_url"])}" rel="noopener noreferrer" target="_blank">Pull a Seed on Roblox</a> (verified Place ID <code>102393510184784</code> by Grows Underground).</li>\n'
-            '      <li>Click or tap the <strong>green Shop cart icon</strong> on the left side of the screen (directly above the blue Index book icon; there is no separate Twitter bird button on the HUD).</li>\n'
-            '      <li>Open the <strong>Codes</strong> input section inside the Shop window whenever the developer posts a new milestone code.</li>\n'
+            '      <li>Click or tap the <strong>green Shop cart icon</strong> on the left side of the screen (above the blue Index book icon).</li>\n'
+            '      <li>Open the <strong>Codes</strong> input area inside Shop (community-reported path) whenever the developer posts a new milestone code.</li>\n'
             '      <li>Enter the new uppercase code without extra spaces and press <strong>Redeem</strong>.</li>\n'
             '    </ol>\n'
             f'    <figure class="pas-figure">{shop_img}<figcaption>The green Shop cart button sits on the left HUD bar above the blue Index icon, next to Barlow\'s SELL stall and the SEEDS shop.</figcaption></figure>\n'
@@ -836,7 +904,7 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
         '  <div class="pas-answer-box">\n'
         f'    {status_banner}\n'
         '    <div class="pas-table-wrap" style="margin:10px 0 0">\n'
-        '      <table class="pas-table">\n'
+        '      <table class="pas-table pas-codes-table">\n'
         '        <thead><tr><th>Code</th><th>Reward &amp; Status</th><th>Added</th><th>Copy</th></tr></thead>\n'
         f'        <tbody>{active_rows}</tbody>\n'
         '      </table>\n'
@@ -844,10 +912,10 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
         '    <div class="pas-milestone">\n'
         '      <div class="pas-milestone-head">'
         f'        <span>Next Code Milestone: {esc(st["milestone_label"])}</span>'
-        f'        <span>{st["milestone_current"]:,} / {st["milestone_target"]:,} likes ({st["milestone_pct"]}%)</span>'
+        f'        <span>{st["milestone_current"]:,} / {st["milestone_target"]:,} likes ({st["milestone_pct"]}%{esc(st["milestone_is_replay_note"])})</span>'
         '      </div>\n'
         f'      <div class="pas-bar-track" role="progressbar" aria-valuenow="{st["milestone_pct"]}" aria-valuemin="0" aria-valuemax="100"><div class="pas-bar-fill" style="width:{st["milestone_pct"]}%"></div></div>\n'
-        f'      <p style="margin:8px 0 0;font-size:0.86rem;color:var(--muted)">{st["milestone_remaining"]:,} likes remaining to unlock the next developer milestone code ({st["like_ratio_pct"]}% approval ratio on Roblox).</p>\n'
+        f'      <p style="margin:8px 0 0;font-size:0.86rem;color:var(--muted)">{st["milestone_remaining"]:,} likes remaining to unlock the next developer milestone code ({st["like_ratio_pct"]}% approval ratio on Roblox{esc(st["milestone_is_replay_note"])}).</p>\n'
         '    </div>\n'
         '  </div>\n'
         '  <nav class="pas-toc" aria-label="Page sections">'
@@ -917,12 +985,12 @@ def build_beginner(page: dict, pages_data: dict, codes_data: dict, st: dict) -> 
 
     garden_img = img_tag(
         "/assets/pull-a-seed/frames/garden-plot-loop.webp",
-        "Pull a Seed garden plot showing 8 planting spots, a growing colorful plant, and top SEEDS, GARDEN and SELL buttons",
+        "Pull a Seed garden plot showing tilled planting spots, a growing multicolor plant, and top SEEDS, GARDEN and SELL tabs",
         loading="eager",
     )
     pull_img = img_tag(
         "/assets/pull-a-seed/frames/pull-luck-mechanic.webp",
-        "Pull a Seed active pull showing x22 Luck above a purple plant, the 3-dot PULL button, Cancel button, and Double This Pull option",
+        "Pull a Seed active pull showing x22 Luck above a purple plant, the 3-dot PULL wheel, and the red CANCEL button",
         loading="lazy",
     )
     weather_img = img_tag(
@@ -995,10 +1063,10 @@ def build_beginner(page: dict, pages_data: dict, codes_data: dict, st: dict) -> 
         f'  {render_ad_slot("heartopia_in_content")}\n'
         '  <section id="core-loop" class="pas-section">\n'
         '    <h2>HUD Navigation &amp; The Core Pull Loop</h2>\n'
-        '    <p>Every action loops through three top-bar teleports: <strong>SEEDS</strong> (buy mystery seeds), <strong>GARDEN</strong> (your 8-spot planting plot plus the Grow All sign), and <strong>SELL</strong> (NPC <strong>Barlow\'s</strong> stand where you liquidate plants for cash). On the left HUD, the green cart opens <strong>Shop</strong> (passes and codes) and the blue book opens your <strong>Index</strong>.</p>\n'
-        f'    <figure class="pas-figure">{garden_img}<figcaption>Fill all 8 garden spots early so multiple roots accumulate luck simultaneously while you water or play offline.</figcaption></figure>\n'
+        '    <p>Every action loops through three top-bar teleports: <strong>SEEDS</strong> (buy mystery seeds), <strong>GARDEN</strong> (your fenced planting plot), and <strong>SELL</strong> (NPC <strong>Barlow\'s</strong> stand where you liquidate plants for cash). On the left HUD, the green cart opens <strong>Shop</strong> (passes and codes) and the blue book opens your <strong>Index</strong>.</p>\n'
+        f'    <figure class="pas-figure">{garden_img}<figcaption>Keep multiple planting spots filled in your garden plot so several roots accumulate luck in parallel while you water or play offline.</figcaption></figure>\n'
         '    <p>Pressing <strong>PULL</strong> starts a 3-dot tug sequence displaying your live Luck multiplier (scaling up to <strong>x10,000 Luck</strong>). You can hit the red <strong>CANCEL</strong> button before finishing if you accidentally triggered a pull too early. After the third tug, the game plays an odds reveal (for example <code>1 in 6</code>) with a <strong>TAP TO SKIP</strong> prompt.</p>\n'
-        f'    <figure class="pas-figure">{pull_img}<figcaption>The 3-dot PULL sequence shows your current Luck multiplier, a red CANCEL safety button, and an optional Robux Double This Pull prompt.</figcaption></figure>\n'
+        f'    <figure class="pas-figure">{pull_img}<figcaption>The 3-dot PULL sequence displays your live Luck multiplier (x22 Luck here) and a red CANCEL safety button if you decide to hold off.</figcaption></figure>\n'
         f'    <figure class="pas-figure">{reveal_img}<figcaption>Completed pulls display exact 1-in-N odds before placing the harvested plant into your inventory or garden.</figcaption></figure>\n'
         '  </section>\n'
         f'  {render_ad_slot("heartopia_in_content_2")}\n'
@@ -1181,7 +1249,7 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         '  <section id="pass-planner" class="pas-section">\n'
         '    <h2>Interactive Robux Budget &amp; Growth Speed Planner</h2>\n'
         '    <div id="pas-planner-widget" class="pas-planner-box">\n'
-        '      <p style="margin-top:0">Toggle the passes you are considering below. The planner calculates total Robux spend, warns if you accidentally stack overlapping Water Buckets, and converts your base growth timer using exact rational math.</p>\n'
+        '      <p style="margin-top:0">Toggle the passes you are considering below. Individual pass rates come from the official Roblox Store descriptions; combined speeds (such as 6.25x or 50x) and single-active-bucket comparisons use a multiplicative planner model and alert you if multiple buckets are selected.</p>\n'
         '      <div class="pas-filter-bar" style="margin:10px 0 12px">\n'
         '        <div class="pas-filter-field">\n'
         '          <label for="pas-planner-minutes">Base unwatered seed time (minutes, 1–10080)</label>\n'
@@ -1203,7 +1271,7 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         f'  {render_ad_slot("heartopia_in_content_2")}\n'
         '  <section id="bucket-math" class="pas-section">\n'
         '    <h2>Water Bucket Comparison: Speed per Robux</h2>\n'
-        '    <p>Free manual watering already gives <strong>5x</strong> growth speed. Paid buckets replace that active rate (40x, 70x, or 100x), so buying more than one bucket wastes Robux. Compare exact speed-per-Robux (<code>Bucket Multiplier / Robux Price</code>) before purchasing:</p>\n'
+        '    <p>Free manual watering gives <strong>5x</strong> growth speed, while each paid bucket lists its own watering rate (40x, 70x, or 100x). Because you water with one equipped bucket at a time in our planner model, compare exact speed-per-Robux (<code>Bucket Multiplier / Robux Price</code>) before purchasing:</p>\n'
         '    <div class="pas-table-wrap">\n'
         '      <table class="pas-table">\n'
         '        <thead><tr><th>Bucket Pass</th><th>Price</th><th>Active Speed</th><th>Speed / R$</th><th>Verdict</th></tr></thead>\n'
@@ -1218,8 +1286,8 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         '        <thead><tr><th>Budget Tier</th><th>Recommended Passes</th><th>Total Cost</th><th>Why This Combination Works</th></tr></thead>\n'
         '        <tbody>\n'
         '          <tr><td><strong>Free-to-Play</strong></td><td>No passes needed</td><td>R$0</td><td>Claim <a href="/pull-a-seed/codes/">active codes</a>, 7-day rewards, and the free group Lucky Seed; rely on offline growth plus active 5x watering during <a href="/pull-a-seed/beginner-guide/#weather-mutations">weather events</a>.</td></tr>\n'
-        '          <tr><td><strong>Starter (Under R$350)</strong></td><td>Green Thumb + Gold Bucket</td><td>R$298</td><td>Combines permanent +25% root growth with the highest-efficiency active watering bucket (50x combined active speed).</td></tr>\n'
-        '          <tr><td><strong>Best AFK / Overnight</strong></td><td>Green Thumb + Sprinkler</td><td>R$548</td><td>Turns every offline hour into 6.25x watered growth automatically with zero active clicking.</td></tr>\n'
+        '          <tr><td><strong>Starter (Under R$350)</strong></td><td>Green Thumb + Gold Bucket</td><td>R$298</td><td>Combines permanent +25% root growth with the highest-efficiency active watering bucket (modeled at 50x combined active speed).</td></tr>\n'
+        '          <tr><td><strong>Best AFK / Overnight</strong></td><td>Green Thumb + Sprinkler</td><td>R$548</td><td>Pairs offline 5x Sprinkler watering with permanent +25% root growth (modeled at 6.25x AFK speed).</td></tr>\n'
         '          <tr><td><strong>Endgame Hunter</strong></td><td>Green Thumb + Sprinkler + Lucky Gloves</td><td>R$897</td><td>Pairs 24/7 watered growth with permanent 2x luck on every pull for deeper soil layers and Secret hunts.</td></tr>\n'
         '          <tr><td><strong>Complete Store (No Dupes)</strong></td><td>All non-bucket passes + Rainbow Bucket</td><td>R$2,574</td><td>Saves R$648 versus buying every pass (R$3,222) by skipping Gold and Diamond Buckets.</td></tr>\n'
         '        </tbody>\n'
@@ -1359,61 +1427,89 @@ def run_self_test() -> None:
     if any(c["code"] == "MIDNIGHT" for c in at_exp["active"]):
         raise RuntimeError("Expired code remained active at exact expires_at <= as_of boundary")
 
-    # 4. Historical replay fidelity (v3.103):
-    #    - 2026-12-26: neither future PULL nor future-expired LUCKY leaks
-    #    - 2026-12-27 & 2026-12-28: archived expired LUCKY MUST be preserved in state and rendered HTML
+    # 4. Historical replay fidelity (B01 & v3.103):
+    #    - 2026-12-25: neither future LUCKY nor future PULL appears
+    #    - 2026-12-26: LUCKY is active (added 12-26, expired 12-27), expired is empty
+    #    - 2026-12-27 & 2026-12-28: PULL is active, LUCKY is preserved in expired & HTML
+    replay_25 = resolve_codes_state(CODES_DATA, parse_iso_utc("2026-12-25T12:00:00Z"))
+    if replay_25["active_code_count"] != 0 or replay_25["expired_code_count"] != 0:
+        raise RuntimeError(f"Replay 2026-12-25 leaked future codes: {replay_25['active_code_count']} / {replay_25['expired_code_count']}")
     replay_26 = resolve_codes_state(CODES_DATA, parse_iso_utc("2026-12-26T12:00:00Z"))
-    if replay_26["active_code_count"] != 0 or replay_26["expired_code_count"] != 0:
-        raise RuntimeError(f"Replay 2026-12-26 leaked future codes: {replay_26['active_code_count']} / {replay_26['expired_code_count']}")
+    if [c["code"] for c in replay_26["active"]] != ["LUCKY"] or replay_26["expired_code_count"] != 0:
+        raise RuntimeError(f"Replay 2026-12-26 expected active=['LUCKY'], expired=[], got {replay_26['active']} / {replay_26['expired']}")
+    rep_html_26 = render_all_in_memory(PAGES_DATA, CODES_DATA, parse_iso_utc("2026-12-26T12:00:00Z"))["codes"]
+    if "Roblox snapshot December 28, 2026" not in rep_html_26:
+        raise RuntimeError("Historical replay missing explicit milestone snapshot date label")
     for dstr in ("2026-12-27T12:00:00Z", "2026-12-28T12:00:00Z"):
         rep = resolve_codes_state(CODES_DATA, parse_iso_utc(dstr))
+        if [c["code"] for c in rep["active"]] != ["PULL"]:
+            raise RuntimeError(f"Replay {dstr} expected active=['PULL'], got {rep['active']}")
         if not any(e["code"] == "LUCKY" for e in rep["expired"]):
             raise RuntimeError(f"Replay {dstr} dropped archived expired code LUCKY")
     rep_html_27 = render_all_in_memory(PAGES_DATA, CODES_DATA, parse_iso_utc("2026-12-27T12:00:00Z"))["codes"]
-    if ">LUCKY<" not in rep_html_27:
-        raise RuntimeError("Rendered 2026-12-27 codes HTML missing archived expired code LUCKY")
+    if ">LUCKY<" not in rep_html_27 or ">PULL<" not in rep_html_27:
+        raise RuntimeError("Rendered 2026-12-27 codes HTML missing PULL or archived LUCKY")
 
     # 5. Past review_by warning check (2027-01-10 > 2027-01-04)
     past_rev = resolve_codes_state(CODES_DATA, parse_iso_utc("2027-01-10T12:00:00Z"))
     if past_rev["active_code_count"] != 1 or past_rev["needs_review_count"] != 1:
         raise RuntimeError("Past review_by should keep code active with needs_review_count=1")
 
-    # 6. Three-state full-page conflict scan (v3.103): live=False, live=True+0 active, live=True+>=1 active
+    # 6. Three-state full-site conflict scan across ALL 6 pages (B02 & v3.103):
+    #    covers visible body, cards, meta/OG descriptions, FAQ, JSON-LD, and Related cards.
     s_not_live = copy.deepcopy(CODES_DATA)
     s_not_live["live"] = False
     html_not_live = render_all_in_memory(PAGES_DATA, s_not_live, as_of_updated)
-    for slug in ("", "codes"):
-        low = html_not_live[slug].lower()
+    for slug, doc in html_not_live.items():
+        low = doc.lower()
         for bad in (
             "data-copy-code=",
             "1 active code",
+            "1 developer-listed",
+            "active pull a seed roblox codes",
+            "exact shop redeem",
             "copy the latest developer-listed",
-            "paste the exact uppercase code",
+            "paste the developer-listed uppercase code",
             "how to redeem codes in pull a seed",
         ):
             if bad in low:
                 raise RuntimeError(f"live=False state leaked '{bad}' in slug={slug!r}")
+    if "not live yet" not in html_not_live["codes"].lower() or "code release tracker" not in html_not_live[""].lower():
+        raise RuntimeError("live=False missing expected unlaunched phrasing")
 
     s_zero = copy.deepcopy(CODES_DATA)
     s_zero["codes"] = []
     html_zero = render_all_in_memory(PAGES_DATA, s_zero, as_of_updated)
-    for slug in ("", "codes"):
-        low = html_zero[slug].lower()
+    for slug, doc in html_zero.items():
+        low = doc.lower()
         for bad in (
             "data-copy-code=",
             "1 active code",
+            "1 developer-listed",
+            "0 live: 0 live right now",
+            "exact shop redeem",
             "copy the latest developer-listed",
-            "paste the exact uppercase code",
+            "paste the developer-listed uppercase code",
         ):
             if bad in low:
                 raise RuntimeError(f"live=True+0 active state leaked '{bad}' in slug={slug!r}")
+    if "0 active codes listed right now" not in html_zero["codes"].lower():
+        raise RuntimeError("live=True+0 missing expected zero-active phrasing")
 
     html_active = render_all_in_memory(PAGES_DATA, CODES_DATA, as_of_updated)
-    for slug in ("", "codes"):
-        low = html_active[slug].lower()
-        for bad in ("0 active codes", "not live yet", "no in-game code redemption"):
+    for slug, doc in html_active.items():
+        low = doc.lower()
+        for bad in (
+            "0 active codes",
+            "not live yet",
+            "no in-game code redemption",
+            "exact shop redeem",
+            "newest working pull a seed code",
+        ):
             if bad in low:
                 raise RuntimeError(f"live=True+active state leaked '{bad}' in slug={slug!r}")
+    if "data-copy-code=\"PULL\"" not in html_active["codes"] or "data-copy-code=\"PULL\"" not in html_active[""]:
+        raise RuntimeError("live=True+active missing PULL copy buttons")
 
     print(
         f"SELF-TEST PASS: {st['pass_count']} passes ({st['total_robux_fmt']}), "
