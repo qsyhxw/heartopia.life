@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-27",
-  "updatedLabel": "December 27, 2026",
+  "updated": "2026-12-28",
+  "updatedLabel": "December 28, 2026",
   "patch": "Frosted Skies Update",
   "priceUsd": "$29.99",
   "saleStatusLabel": "$23.99 (20% off; reg. $29.99)",
@@ -955,6 +955,14 @@
       "unlock": "Wrench from Gridfall helper quests with Milo/Mita; Locator unlocked during The Art of Letting Go (#23)",
       "materials": "Locator: 5 Magnets, 2 Carbon Fiber, 2 Glass",
       "purpose": "Locator tracks scent trails (Following The Crumbs) and Residential Artifacts; Wrench fixes Gridfall machinery."
+    },
+    {
+      "name": "Particle Accelerator",
+      "icon": "rust-resistant-alloy",
+      "category": "station",
+      "unlock": "Complete World Project Build the Dome (4 stages: 10/14/20/20 points) + Project Station Lv.3 + Refining Station Lv.3",
+      "materials": "5 Rust Resistant Alloy, 5 Circuit Boards, 10 Power Cable (10 Energy, 10s; Processing Stations permit)",
+      "purpose": "Fuses duplicate clothing pieces plus 1 Bloom for a chance at glowing Shiny cosmetic variants (consumes the duplicate on failure)."
     }
   ],
   "pets": [
@@ -3795,6 +3803,1243 @@
       "topic": "Controls & Platforms",
       "pro": "Runs natively on Windows PC, macOS (Steam & Epic), and Steam Deck with full controller prompts and Frosted Skies radial shortcuts.",
       "con": "No active free public demo after October's Next Fest, and no announced dates yet for Switch 2, PS5, Xbox, or mobile."
+    }
+  ],
+  "urbexThemes": [
+    {
+      "theme": "Office Urbex",
+      "icon": "circuit-boards",
+      "doors": 3,
+      "locations": "Historical Quarter (2 doors), Concrete Jungle (1 door)",
+      "materials": "Magnets, Electronic Scraps, Cardboard, Power Cable",
+      "highlights": "7 Office artifacts (Floppy Disk to Techshot) plus 3 Computer for Dummies books for the Hope.exe main quest."
+    },
+    {
+      "theme": "Residential Urbex",
+      "icon": "carbon-fiber",
+      "doors": 3,
+      "locations": "West Gridfall (2 doors), Patchwork Plaza (1 door)",
+      "materials": "Magnets, Fabric Scraps, Glass Cullets, Carbon Fiber",
+      "highlights": "7 Residential artifacts (Rubber Duck to Lofufu) plus indoor Hammer Lv.3 Carbon Fiber lockboxes."
+    },
+    {
+      "theme": "Underground Urbex",
+      "icon": "gears",
+      "doors": 5,
+      "locations": "Historical Quarter, Concrete Jungle subway, Patchwork Plaza subway, West Gridfall, South Gridfall",
+      "materials": "Gears, Rusted Metal, Sand, Rust Resistant Alloy",
+      "highlights": "6 Underground artifacts (Fidget Spinner to Lava Lamp) and fastest route for early Gridfall salvage without Lv.3 tools."
+    }
+  ],
+  "urbexArtifacts": [
+    {
+      "name": "Floppy Disk",
+      "icon": "memory-tiles",
+      "cat": "office",
+      "theme": "Office",
+      "doors": "Historical Quarter (2), Concrete Jungle (1)",
+      "materials": "Magnets, Electronic Scraps, Cardboard, Power Cable",
+      "notes": "Museum Research Station bundles (Groovy Gadgets) & Gridfall daily artifact bins."
+    },
+    {
+      "name": "Blockia 3310",
+      "icon": "electronic-scraps",
+      "cat": "office",
+      "theme": "Office",
+      "doors": "Historical Quarter (2), Concrete Jungle (1)",
+      "materials": "Magnets, Electronic Scraps, Cardboard, Power Cable",
+      "notes": "Office artifact spot; common spots lean Battered, rare spots lean Spotless."
+    },
+    {
+      "name": "YouPod",
+      "icon": "circuit-boards",
+      "cat": "office",
+      "theme": "Office",
+      "doors": "Historical Quarter (2), Concrete Jungle (1)",
+      "materials": "Magnets, Electronic Scraps, Cardboard, Power Cable",
+      "notes": "Office Locator dig; save Battered/Used copies for Gridfall Contribution Bins."
+    },
+    {
+      "name": "Boombox",
+      "icon": "power-cable",
+      "cat": "office",
+      "theme": "Office",
+      "doors": "Historical Quarter (2), Concrete Jungle (1)",
+      "materials": "Magnets, Electronic Scraps, Cardboard, Power Cable",
+      "notes": "Office Locator dig; rooms rotate layouts so revisiting cleared doors refreshes spots."
+    },
+    {
+      "name": "Walkboy",
+      "icon": "electronic-scraps",
+      "cat": "office",
+      "theme": "Office",
+      "doors": "Historical Quarter (2), Concrete Jungle (1)",
+      "materials": "Magnets, Electronic Scraps, Cardboard, Power Cable",
+      "notes": "Office Locator dig; pairs well with Power Cable runs using Pruners Lv.3."
+    },
+    {
+      "name": "Game Guy",
+      "icon": "memory-tiles",
+      "cat": "office",
+      "theme": "Office",
+      "doors": "Historical Quarter (2), Concrete Jungle (1)",
+      "materials": "Magnets, Electronic Scraps, Cardboard, Power Cable",
+      "notes": "Office Locator dig; Spotless variants are best held for Museum display bundles."
+    },
+    {
+      "name": "Techshot",
+      "icon": "locator",
+      "cat": "office",
+      "theme": "Office",
+      "doors": "Historical Quarter (2), Concrete Jungle (1)",
+      "materials": "Magnets, Electronic Scraps, Cardboard, Power Cable",
+      "notes": "Office Locator dig; artifact spots respawn 3 minutes after harvesting."
+    },
+    {
+      "name": "Computer for Dummies (Quest Book)",
+      "icon": "estella-books",
+      "cat": "office",
+      "theme": "Office",
+      "doors": "Any Office Urbex door (Historical Quarter / Concrete Jungle)",
+      "materials": "Quest item (3 required for Hope.exe)",
+      "notes": "Use the Locator inside Office Urbex rooms to collect 3 copies for Atlas and the Archivist on Museum Island."
+    },
+    {
+      "name": "Rubber Duck",
+      "icon": "fabric-scraps",
+      "cat": "residential",
+      "theme": "Residential",
+      "doors": "West Gridfall (2), Patchwork Plaza (1)",
+      "materials": "Magnets, Fabric Scraps, Glass Cullets, Carbon Fiber",
+      "notes": "Required for Fluffy & Squishy Museum bundles and frequent Gridfall bin requests."
+    },
+    {
+      "name": "Game Cartridge",
+      "icon": "memory-tiles",
+      "cat": "residential",
+      "theme": "Residential",
+      "doors": "West Gridfall (2), Patchwork Plaza (1)",
+      "materials": "Magnets, Fabric Scraps, Glass Cullets, Carbon Fiber",
+      "notes": "Residential Locator dig; bring Hammer Lv.3 to break chained Carbon Fiber lockboxes."
+    },
+    {
+      "name": "Pet Pal",
+      "icon": "fabric-scraps",
+      "cat": "residential",
+      "theme": "Residential",
+      "doors": "West Gridfall (2), Patchwork Plaza (1)",
+      "materials": "Magnets, Fabric Scraps, Glass Cullets, Carbon Fiber",
+      "notes": "Residential Locator dig; rare glowing spots drop higher-condition Spotless pieces."
+    },
+    {
+      "name": "Action Figure",
+      "icon": "carbon-fiber",
+      "cat": "residential",
+      "theme": "Residential",
+      "doors": "West Gridfall (2), Patchwork Plaza (1)",
+      "materials": "Magnets, Fabric Scraps, Glass Cullets, Carbon Fiber",
+      "notes": "Residential Locator dig; check balconies and rooftop exits for hidden chests."
+    },
+    {
+      "name": "Ruby Doll",
+      "icon": "fabric-scraps",
+      "cat": "residential",
+      "theme": "Residential",
+      "doors": "West Gridfall (2), Patchwork Plaza (1)",
+      "materials": "Magnets, Fabric Scraps, Glass Cullets, Carbon Fiber",
+      "notes": "Residential Locator dig; keep spare Battered/Used duplicates for 10-Sol daily bins."
+    },
+    {
+      "name": "Fooby",
+      "icon": "glass",
+      "cat": "residential",
+      "theme": "Residential",
+      "doors": "West Gridfall (2), Patchwork Plaza (1)",
+      "materials": "Magnets, Fabric Scraps, Glass Cullets, Carbon Fiber",
+      "notes": "Residential Locator dig; Residential rooms double as fast rooftop traversal shortcuts."
+    },
+    {
+      "name": "Lofufu",
+      "icon": "glass",
+      "cat": "residential",
+      "theme": "Residential",
+      "doors": "West Gridfall (2), Patchwork Plaza (1)",
+      "materials": "Magnets, Fabric Scraps, Glass Cullets, Carbon Fiber",
+      "notes": "Residential Locator dig; pairs with Glass Cullets and Magnets salvage."
+    },
+    {
+      "name": "Fidget Spinner",
+      "icon": "gears",
+      "cat": "underground",
+      "theme": "Underground",
+      "doors": "Historical Quarter, Concrete Jungle & Patchwork subways, West & South",
+      "materials": "Gears, Rusted Metal, Sand, Rust Resistant Alloy",
+      "notes": "Underground Locator dig; Historical Quarter entrance is the easiest low-energy starter door."
+    },
+    {
+      "name": "Puzzle Cube",
+      "icon": "gears",
+      "cat": "underground",
+      "theme": "Underground",
+      "doors": "Historical Quarter, Concrete Jungle & Patchwork subways, West & South",
+      "materials": "Gears, Rusted Metal, Sand, Rust Resistant Alloy",
+      "notes": "Underground Locator dig; great loop when also farming Rusted Metal for alloys."
+    },
+    {
+      "name": "Ring Toss",
+      "icon": "rusted-metal",
+      "cat": "underground",
+      "theme": "Underground",
+      "doors": "Historical Quarter, Concrete Jungle & Patchwork subways, West & South",
+      "materials": "Gears, Rusted Metal, Sand, Rust Resistant Alloy",
+      "notes": "Underground Locator dig; 3-minute respawn lets you chain two nearby subway doors."
+    },
+    {
+      "name": "Gone Fishin'",
+      "icon": "rusted-metal",
+      "cat": "underground",
+      "theme": "Underground",
+      "doors": "Historical Quarter, Concrete Jungle & Patchwork subways, West & South",
+      "materials": "Gears, Rusted Metal, Sand, Rust Resistant Alloy",
+      "notes": "Underground Locator dig; useful filler for Museum Artifact Hunt events."
+    },
+    {
+      "name": "Kevin Says",
+      "icon": "rust-resistant-alloy",
+      "cat": "underground",
+      "theme": "Underground",
+      "doors": "Historical Quarter, Concrete Jungle & Patchwork subways, West & South",
+      "materials": "Gears, Rusted Metal, Sand, Rust Resistant Alloy",
+      "notes": "Underground Locator dig; rare underground spots can yield Rust Resistant Alloy directly."
+    },
+    {
+      "name": "Lava Lamp",
+      "icon": "rust-resistant-alloy",
+      "cat": "underground",
+      "theme": "Underground",
+      "doors": "Historical Quarter, Concrete Jungle & Patchwork subways, West & South",
+      "materials": "Gears, Rusted Metal, Sand, Rust Resistant Alloy",
+      "notes": "Underground Locator dig; check subway corners for both chests and artifact rings."
+    }
+  ],
+  "gauntlets": [
+    {
+      "name": "Bonk, Bonk, Bonk",
+      "icon": "hammer",
+      "cat": "frosted",
+      "players": "1-2",
+      "glider": "Varies",
+      "propeller": "No",
+      "mechanic": "Frosted Skies (unlocks after Kindwood Tree). Locate and strike switches with your Hammer; two players can split switches to save time."
+    },
+    {
+      "name": "Echo",
+      "icon": "memory-tiles",
+      "cat": "frosted",
+      "players": "1-2",
+      "glider": "Varies",
+      "propeller": "No",
+      "mechanic": "Frosted Skies (unlocks after Kindwood Tree). Memorize and repeat the exact sequence of lit panels; assign one light per teammate in co-op."
+    },
+    {
+      "name": "Pretty Fly",
+      "icon": "propeller",
+      "cat": "frosted",
+      "players": "1",
+      "glider": "Yes",
+      "propeller": "No",
+      "mechanic": "Frosted Skies (unlocks after Kindwood Tree). Ride vertical wind currents from pillar to pillar; glide into the next updraft while staying high."
+    },
+    {
+      "name": "It's High Bloom",
+      "icon": "bounce-shoes",
+      "cat": "coop",
+      "players": "2",
+      "glider": "No",
+      "propeller": "No",
+      "mechanic": "2-player coordination gauntlet. One player operates lift switches while the other ascends; use the in-gauntlet help ping if queued with randoms."
+    },
+    {
+      "name": "Smooth Operation",
+      "icon": "gears",
+      "cat": "coop",
+      "players": "2",
+      "glider": "No",
+      "propeller": "No",
+      "mechanic": "2-player synchronized platforming and switch sequence. Avoid rushing ahead before your partner locks the next bridge."
+    },
+    {
+      "name": "Fly High",
+      "icon": "propeller",
+      "cat": "coop",
+      "players": "2",
+      "glider": "Yes",
+      "propeller": "No",
+      "mechanic": "2-player vertical gliding gauntlet. Glider is permitted, but Propeller stays disabled; coordinate air-current switches together."
+    },
+    {
+      "name": "Split Paths",
+      "icon": "rail-boots",
+      "cat": "coop",
+      "players": "2",
+      "glider": "Yes",
+      "propeller": "No",
+      "mechanic": "2-player dual-lane course. Each player clears alternating switches on opposite lanes; Glider helps recover between ledges."
+    },
+    {
+      "name": "On and On and On",
+      "icon": "bounce-shoes",
+      "cat": "solo",
+      "players": "1",
+      "glider": "No",
+      "propeller": "No",
+      "mechanic": "Solo timing and endurance jump course. Glider is disabled, so pause on safe pads before committing to moving gaps."
+    },
+    {
+      "name": "Might As Well Jump",
+      "icon": "bounce-shoes",
+      "cat": "solo",
+      "players": "1",
+      "glider": "No",
+      "propeller": "No",
+      "mechanic": "Solo precision platforming without a Glider. Watch platform rhythms and angle your camera slightly downward to judge landings."
+    },
+    {
+      "name": "Under Pressure",
+      "icon": "propeller",
+      "cat": "solo",
+      "players": "1",
+      "glider": "Yes",
+      "propeller": "No",
+      "mechanic": "Solo traversal with Glider enabled. Use short glide taps to correct drift across pressure plates without overshooting."
+    },
+    {
+      "name": "Drop It",
+      "icon": "hammer",
+      "cat": "solo",
+      "players": "1",
+      "glider": "No",
+      "propeller": "No",
+      "mechanic": "Solo timing and drop-pad challenge with Glider disabled. Read the falling pattern before stepping onto collapsible tiles."
+    },
+    {
+      "name": "Spin To Win",
+      "icon": "propeller",
+      "cat": "solo",
+      "players": "1",
+      "glider": "Yes",
+      "propeller": "No",
+      "mechanic": "Solo rotating-beam course with Glider enabled. Run with the rotation direction and glide cleanly past sweeping obstacles."
+    },
+    {
+      "name": "Beam Me Up",
+      "icon": "propeller",
+      "cat": "solo",
+      "players": "1",
+      "glider": "Yes",
+      "propeller": "No",
+      "mechanic": "Solo vertical beam and teleport puzzle with Glider enabled. Check landing ledges before stepping into vertical lifts."
+    },
+    {
+      "name": "Twisted Metals",
+      "icon": "rail-boots",
+      "cat": "solo",
+      "players": "1",
+      "glider": "No",
+      "propeller": "No",
+      "mechanic": "Solo girder balance and jump sequence with Glider disabled. Center your character on narrow beams before each sprint jump."
+    },
+    {
+      "name": "High Roller",
+      "icon": "propeller",
+      "cat": "solo",
+      "players": "1",
+      "glider": "Yes",
+      "propeller": "No",
+      "mechanic": "Solo moving-cylinder and momentum course with Glider enabled. Feather movement inputs against spinning rollers."
+    },
+    {
+      "name": "The Grid",
+      "icon": "memory-tiles",
+      "cat": "solo",
+      "players": "1",
+      "glider": "No",
+      "propeller": "No",
+      "mechanic": "Solo grid-path logic puzzle with Glider disabled. Trace the safe tile route before sprinting across the board."
+    },
+    {
+      "name": "Convey Your Way",
+      "icon": "gears",
+      "cat": "solo",
+      "players": "1",
+      "glider": "No",
+      "propeller": "No",
+      "mechanic": "Solo conveyor and falling-ball puzzle. Shift platforms to catch the ball, place it on the belt, then trigger the belt button to drop it onto the target switch."
+    },
+    {
+      "name": "Ramp Age",
+      "icon": "rail-boots",
+      "cat": "solo",
+      "players": "1",
+      "glider": "No",
+      "propeller": "No",
+      "mechanic": "Solo ramp-momentum course with Glider disabled. Build full sprint speed on straightaways before launching across gaps."
+    },
+    {
+      "name": "Sanctuary Station",
+      "icon": "locator",
+      "cat": "solo",
+      "players": "1",
+      "glider": "No",
+      "propeller": "No",
+      "mechanic": "Solo obstacle course with Glider disabled. Keep moving steadily to stay well inside the 4-minute Adventure clock."
+    }
+  ],
+  "fragmentOutfits": [
+    {
+      "outfit": "Cozy",
+      "icon": "estella-dreamy-snowflakes",
+      "cat": "event",
+      "rarity": "Winter Event",
+      "fragments": 15,
+      "district": "Holiday Chests (All 6 zones until Jan 26, 2027)",
+      "notes": "Frosted Skies limited Holiday Chests (3-4 frags/chest); moves to Cella's Key Shop rotation after Jan 26, 2027."
+    },
+    {
+      "outfit": "Snow Angel",
+      "icon": "estella-dreamy-snowflakes",
+      "cat": "event",
+      "rarity": "Winter Event",
+      "fragments": 15,
+      "district": "Holiday Chests (All 6 zones until Jan 26, 2027)",
+      "notes": "Frosted Skies limited Holiday Chests (3-4 frags/chest); moves to Cella's Key Shop rotation after Jan 26, 2027."
+    },
+    {
+      "outfit": "Nutcracker",
+      "icon": "estella-dreamy-snowflakes",
+      "cat": "event",
+      "rarity": "Winter Event",
+      "fragments": 15,
+      "district": "Holiday Chests (All 6 zones until Jan 26, 2027)",
+      "notes": "Frosted Skies limited Holiday Chests (3-4 frags/chest); moves to Cella's Key Shop rotation after Jan 26, 2027."
+    },
+    {
+      "outfit": "Woodland Fawn",
+      "icon": "estella-dreamy-snowflakes",
+      "cat": "event",
+      "rarity": "Winter Event",
+      "fragments": 15,
+      "district": "Holiday Chests (All 6 zones until Jan 26, 2027)",
+      "notes": "Frosted Skies limited Holiday Chests (3-4 frags/chest); moves to Cella's Key Shop rotation after Jan 26, 2027."
+    },
+    {
+      "outfit": "Snowpal",
+      "icon": "estella-dreamy-snowflakes",
+      "cat": "event",
+      "rarity": "Winter Event",
+      "fragments": 15,
+      "district": "Holiday Chests (All 6 zones until Jan 26, 2027)",
+      "notes": "Frosted Skies limited Holiday Chests (3-4 frags/chest); moves to Cella's Key Shop rotation after Jan 26, 2027."
+    },
+    {
+      "outfit": "Solarpunk (Datapads)",
+      "icon": "memory-tiles",
+      "cat": "event",
+      "rarity": "Datapads Special",
+      "fragments": 2,
+      "district": "Datapads (Loftia City, Gardens, Gridfall)",
+      "notes": "Only 2 fragments per piece by collecting world Datapads across all three districts."
+    },
+    {
+      "outfit": "Carimbo",
+      "icon": "fabric-scraps",
+      "cat": "uncommon",
+      "rarity": "Uncommon",
+      "fragments": 15,
+      "district": "Neighborhood",
+      "notes": "Needs 15 fragments/piece (~4-5 standard chests if targeting one piece); Patch #5 removed 1-star drops from Golden Chests."
+    },
+    {
+      "outfit": "Dark Academia",
+      "icon": "fabric-scraps",
+      "cat": "uncommon",
+      "rarity": "Uncommon",
+      "fragments": 15,
+      "district": "The Hanging Gardens",
+      "notes": "Needs 15 fragments/piece (~4-5 standard chests if targeting one piece); Patch #5 removed 1-star drops from Golden Chests."
+    },
+    {
+      "outfit": "Dashing",
+      "icon": "fabric-scraps",
+      "cat": "uncommon",
+      "rarity": "Uncommon",
+      "fragments": 15,
+      "district": "Neighborhood",
+      "notes": "Needs 15 fragments/piece (~4-5 standard chests if targeting one piece); Patch #5 removed 1-star drops from Golden Chests."
+    },
+    {
+      "outfit": "Emo",
+      "icon": "fabric-scraps",
+      "cat": "uncommon",
+      "rarity": "Uncommon",
+      "fragments": 15,
+      "district": "The Gridfall",
+      "notes": "Needs 15 fragments/piece (~4-5 standard chests if targeting one piece); Patch #5 removed 1-star drops from Golden Chests."
+    },
+    {
+      "outfit": "Explorer",
+      "icon": "fabric-scraps",
+      "cat": "uncommon",
+      "rarity": "Uncommon",
+      "fragments": 15,
+      "district": "Loftia City",
+      "notes": "Needs 15 fragments/piece (~4-5 standard chests if targeting one piece); Patch #5 removed 1-star drops from Golden Chests."
+    },
+    {
+      "outfit": "Firefly",
+      "icon": "fabric-scraps",
+      "cat": "uncommon",
+      "rarity": "Uncommon",
+      "fragments": 15,
+      "district": "The Hanging Gardens",
+      "notes": "Needs 15 fragments/piece (~4-5 standard chests if targeting one piece); Patch #5 removed 1-star drops from Golden Chests."
+    },
+    {
+      "outfit": "Hip-Hop",
+      "icon": "fabric-scraps",
+      "cat": "uncommon",
+      "rarity": "Uncommon",
+      "fragments": 15,
+      "district": "The Gridfall",
+      "notes": "Needs 15 fragments/piece (~4-5 standard chests if targeting one piece); Patch #5 removed 1-star drops from Golden Chests."
+    },
+    {
+      "outfit": "Meadow",
+      "icon": "fabric-scraps",
+      "cat": "uncommon",
+      "rarity": "Uncommon",
+      "fragments": 15,
+      "district": "The Hanging Gardens",
+      "notes": "Needs 15 fragments/piece (~4-5 standard chests if targeting one piece); Patch #5 removed 1-star drops from Golden Chests."
+    },
+    {
+      "outfit": "Platypus",
+      "icon": "fabric-scraps",
+      "cat": "uncommon",
+      "rarity": "Uncommon",
+      "fragments": 15,
+      "district": "The Hanging Gardens",
+      "notes": "Needs 15 fragments/piece (~4-5 standard chests if targeting one piece); Patch #5 removed 1-star drops from Golden Chests."
+    },
+    {
+      "outfit": "Ranger",
+      "icon": "fabric-scraps",
+      "cat": "uncommon",
+      "rarity": "Uncommon",
+      "fragments": 15,
+      "district": "Loftia City",
+      "notes": "Needs 15 fragments/piece (~4-5 standard chests if targeting one piece); Patch #5 removed 1-star drops from Golden Chests."
+    },
+    {
+      "outfit": "Scout",
+      "icon": "fabric-scraps",
+      "cat": "uncommon",
+      "rarity": "Uncommon",
+      "fragments": 15,
+      "district": "Loftia City",
+      "notes": "Needs 15 fragments/piece (~4-5 standard chests if targeting one piece); Patch #5 removed 1-star drops from Golden Chests."
+    },
+    {
+      "outfit": "Wolf",
+      "icon": "fabric-scraps",
+      "cat": "uncommon",
+      "rarity": "Uncommon",
+      "fragments": 15,
+      "district": "The Gridfall",
+      "notes": "Needs 15 fragments/piece (~4-5 standard chests if targeting one piece); Patch #5 removed 1-star drops from Golden Chests."
+    },
+    {
+      "outfit": "Zoot",
+      "icon": "fabric-scraps",
+      "cat": "uncommon",
+      "rarity": "Uncommon",
+      "fragments": 15,
+      "district": "Neighborhood",
+      "notes": "Needs 15 fragments/piece (~4-5 standard chests if targeting one piece); Patch #5 removed 1-star drops from Golden Chests."
+    },
+    {
+      "outfit": "Cloud Catcher",
+      "icon": "banana-leather",
+      "cat": "rare",
+      "rarity": "Rare",
+      "fragments": 30,
+      "district": "Loftia City",
+      "notes": "Needs 30 fragments/piece (~8-10 standard chests or 6-8 Golden Chests); trade surplus fragments via Player Trading."
+    },
+    {
+      "outfit": "Diver",
+      "icon": "banana-leather",
+      "cat": "rare",
+      "rarity": "Rare",
+      "fragments": 30,
+      "district": "Loftia City",
+      "notes": "Needs 30 fragments/piece (~8-10 standard chests or 6-8 Golden Chests); trade surplus fragments via Player Trading."
+    },
+    {
+      "outfit": "Eclipse",
+      "icon": "banana-leather",
+      "cat": "rare",
+      "rarity": "Rare",
+      "fragments": 30,
+      "district": "The Gridfall",
+      "notes": "Needs 30 fragments/piece (~8-10 standard chests or 6-8 Golden Chests); trade surplus fragments via Player Trading."
+    },
+    {
+      "outfit": "Frog Princess",
+      "icon": "banana-leather",
+      "cat": "rare",
+      "rarity": "Rare",
+      "fragments": 30,
+      "district": "Loftia City",
+      "notes": "Needs 30 fragments/piece (~8-10 standard chests or 6-8 Golden Chests); trade surplus fragments via Player Trading."
+    },
+    {
+      "outfit": "Kawaii Goth",
+      "icon": "banana-leather",
+      "cat": "rare",
+      "rarity": "Rare",
+      "fragments": 30,
+      "district": "The Gridfall",
+      "notes": "Needs 30 fragments/piece (~8-10 standard chests or 6-8 Golden Chests); trade surplus fragments via Player Trading."
+    },
+    {
+      "outfit": "Neo-Noir",
+      "icon": "banana-leather",
+      "cat": "rare",
+      "rarity": "Rare",
+      "fragments": 30,
+      "district": "The Gridfall",
+      "notes": "Needs 30 fragments/piece (~8-10 standard chests or 6-8 Golden Chests); trade surplus fragments via Player Trading."
+    },
+    {
+      "outfit": "Scarecrow",
+      "icon": "banana-leather",
+      "cat": "rare",
+      "rarity": "Rare",
+      "fragments": 30,
+      "district": "The Hanging Gardens",
+      "notes": "Needs 30 fragments/piece (~8-10 standard chests or 6-8 Golden Chests); trade surplus fragments via Player Trading."
+    },
+    {
+      "outfit": "Starry",
+      "icon": "banana-leather",
+      "cat": "rare",
+      "rarity": "Rare",
+      "fragments": 30,
+      "district": "The Hanging Gardens",
+      "notes": "Needs 30 fragments/piece (~8-10 standard chests or 6-8 Golden Chests); trade surplus fragments via Player Trading."
+    },
+    {
+      "outfit": "Whimsical",
+      "icon": "banana-leather",
+      "cat": "rare",
+      "rarity": "Rare",
+      "fragments": 30,
+      "district": "The Hanging Gardens",
+      "notes": "Needs 30 fragments/piece (~8-10 standard chests or 6-8 Golden Chests); trade surplus fragments via Player Trading."
+    },
+    {
+      "outfit": "Cosmic",
+      "icon": "estella-books",
+      "cat": "very-rare",
+      "rarity": "Very Rare",
+      "fragments": 50,
+      "district": "Loftia City",
+      "notes": "Needs 50 fragments/piece (~13-17 standard chests or 10-13 Golden Chests); Golden Chests give the best odds after Patch #5."
+    },
+    {
+      "outfit": "Cut-Out",
+      "icon": "estella-books",
+      "cat": "very-rare",
+      "rarity": "Very Rare",
+      "fragments": 50,
+      "district": "The Gridfall",
+      "notes": "Needs 50 fragments/piece (~13-17 standard chests or 10-13 Golden Chests); Golden Chests give the best odds after Patch #5."
+    },
+    {
+      "outfit": "Decora",
+      "icon": "estella-books",
+      "cat": "very-rare",
+      "rarity": "Very Rare",
+      "fragments": 50,
+      "district": "The Gridfall",
+      "notes": "Needs 50 fragments/piece (~13-17 standard chests or 10-13 Golden Chests); Golden Chests give the best odds after Patch #5."
+    },
+    {
+      "outfit": "Dinosaur",
+      "icon": "estella-books",
+      "cat": "very-rare",
+      "rarity": "Very Rare",
+      "fragments": 50,
+      "district": "Loftia City",
+      "notes": "Needs 50 fragments/piece (~13-17 standard chests or 10-13 Golden Chests); Golden Chests give the best odds after Patch #5."
+    },
+    {
+      "outfit": "Dreamy",
+      "icon": "estella-books",
+      "cat": "very-rare",
+      "rarity": "Very Rare",
+      "fragments": 50,
+      "district": "The Gridfall",
+      "notes": "Needs 50 fragments/piece (~13-17 standard chests or 10-13 Golden Chests); Golden Chests give the best odds after Patch #5."
+    },
+    {
+      "outfit": "Flower Power",
+      "icon": "estella-books",
+      "cat": "very-rare",
+      "rarity": "Very Rare",
+      "fragments": 50,
+      "district": "The Hanging Gardens",
+      "notes": "Needs 50 fragments/piece (~13-17 standard chests or 10-13 Golden Chests); Golden Chests give the best odds after Patch #5."
+    },
+    {
+      "outfit": "Hanfu",
+      "icon": "estella-books",
+      "cat": "very-rare",
+      "rarity": "Very Rare",
+      "fragments": 50,
+      "district": "Neighborhood",
+      "notes": "Needs 50 fragments/piece (~13-17 standard chests or 10-13 Golden Chests); Golden Chests give the best odds after Patch #5."
+    },
+    {
+      "outfit": "Knight",
+      "icon": "estella-books",
+      "cat": "very-rare",
+      "rarity": "Very Rare",
+      "fragments": 50,
+      "district": "Neighborhood",
+      "notes": "Needs 50 fragments/piece (~13-17 standard chests or 10-13 Golden Chests); Golden Chests give the best odds after Patch #5."
+    },
+    {
+      "outfit": "Mermaid",
+      "icon": "estella-books",
+      "cat": "very-rare",
+      "rarity": "Very Rare",
+      "fragments": 50,
+      "district": "The Hanging Gardens",
+      "notes": "Needs 50 fragments/piece (~13-17 standard chests or 10-13 Golden Chests); Golden Chests give the best odds after Patch #5."
+    },
+    {
+      "outfit": "Racing",
+      "icon": "estella-books",
+      "cat": "very-rare",
+      "rarity": "Very Rare",
+      "fragments": 50,
+      "district": "The Gridfall",
+      "notes": "Needs 50 fragments/piece (~13-17 standard chests or 10-13 Golden Chests); Golden Chests give the best odds after Patch #5."
+    },
+    {
+      "outfit": "Rainbow",
+      "icon": "estella-books",
+      "cat": "very-rare",
+      "rarity": "Very Rare",
+      "fragments": 50,
+      "district": "The Hanging Gardens",
+      "notes": "Needs 50 fragments/piece (~13-17 standard chests or 10-13 Golden Chests); Golden Chests give the best odds after Patch #5."
+    },
+    {
+      "outfit": "Starweaver",
+      "icon": "estella-books",
+      "cat": "very-rare",
+      "rarity": "Very Rare",
+      "fragments": 50,
+      "district": "Loftia City",
+      "notes": "Needs 50 fragments/piece (~13-17 standard chests or 10-13 Golden Chests); Golden Chests give the best odds after Patch #5."
+    },
+    {
+      "outfit": "Streetwear",
+      "icon": "estella-books",
+      "cat": "very-rare",
+      "rarity": "Very Rare",
+      "fragments": 50,
+      "district": "The Gridfall",
+      "notes": "Needs 50 fragments/piece (~13-17 standard chests or 10-13 Golden Chests); Golden Chests give the best odds after Patch #5."
+    },
+    {
+      "outfit": "Stunt Squad",
+      "icon": "estella-books",
+      "cat": "very-rare",
+      "rarity": "Very Rare",
+      "fragments": 50,
+      "district": "Loftia City",
+      "notes": "Needs 50 fragments/piece (~13-17 standard chests or 10-13 Golden Chests); Golden Chests give the best odds after Patch #5."
+    },
+    {
+      "outfit": "Victorian",
+      "icon": "estella-books",
+      "cat": "very-rare",
+      "rarity": "Very Rare",
+      "fragments": 50,
+      "district": "Neighborhood",
+      "notes": "Needs 50 fragments/piece (~13-17 standard chests or 10-13 Golden Chests); Golden Chests give the best odds after Patch #5."
+    }
+  ],
+  "petFragments": [
+    {
+      "pet": "Small Dog",
+      "requirement": "5 fragments / clues",
+      "source": "Main quest (Fur Real)",
+      "notes": "Starter story companion unlocked early in Loftia City."
+    },
+    {
+      "pet": "Cat",
+      "requirement": "10 fragments / clues",
+      "source": "Side quest (A Purr-fect Match)",
+      "notes": "Unlocks via Loftia City clues and Joanna's pet system."
+    },
+    {
+      "pet": "Capybara",
+      "requirement": "30 fragments / clues",
+      "source": "Side quest (Fur-ther Investigation)",
+      "notes": "Hanging Gardens questline; no Joanna Style bundle yet."
+    },
+    {
+      "pet": "Alpaca, Duck & Tortoise",
+      "requirement": "50 Location Pieces each",
+      "source": "World chests & exploration",
+      "notes": "Collected passively from exploration and chest loops across districts."
+    },
+    {
+      "pet": "Pet Penguin",
+      "requirement": "0 fragments (200 Sols)",
+      "source": "Kindwood Tree Community Pass",
+      "notes": "Direct 200-Sol purchase on the final page of the Kindwood Tree World Project."
+    }
+  ],
+  "chestTypes": [
+    {
+      "chest": "Normal Clothing Chest (Hat / Shirt / Pants / Shoes)",
+      "icon": "fabric-scraps",
+      "key": "1x Chest Key (250 Dew at Cella or 100 Scrap Bits)",
+      "fragments": "3 to 4 fragments",
+      "respawn": "20 minutes",
+      "notes": "The icon painted on the chest tells you the exact clothing slot—skip slots you already finished."
+    },
+    {
+      "chest": "Golden Chest",
+      "icon": "estella-dreamy-snowflakes",
+      "key": "1x Golden Chest Key (5,000 Dew at Cella)",
+      "fragments": "4 to 5 fragments",
+      "respawn": "20 minutes (5 fixed spots/district)",
+      "notes": "Patch #5 removed 1-star Uncommon fragments from Golden Chests, making them the best target for Rare and Very Rare sets."
+    },
+    {
+      "chest": "Holiday Chest (Frosted Skies)",
+      "icon": "estella-fireplace",
+      "key": "1x Chest Key (standard Purple Key)",
+      "fragments": "3 to 4 winter fragments",
+      "respawn": "Available through Jan 26, 2027",
+      "notes": "Drops Cozy, Snow Angel, Nutcracker, Woodland Fawn, and Snowpal fragments across all 6 zones; top priority before Jan 26."
+    },
+    {
+      "chest": "Daily Goodies & Adventure End Chest",
+      "icon": "scrambled-coordinates",
+      "key": "Free (no key)",
+      "fragments": "2 to 3 fragments + seeds/coords",
+      "respawn": "Daily / per Adventure run",
+      "notes": "Daily Goodies Chest refreshes daily in your Neighborhood; Adventure end chests guarantee 2-3 fragments plus Bloom."
+    }
+  ],
+  "chestDistricts": [
+    {
+      "district": "Loftia City",
+      "icon": "propeller",
+      "cat": "city",
+      "areas": "Airtram Station, Scrap Quarter, The Hills, Global Village",
+      "goldenSpots": "5 fixed Golden Chest spots",
+      "outfits": "Scout, Explorer, Ranger (15) · Frog Princess, Diver, Cloud Catcher (30) · Stunt Squad, Cosmic, Starweaver, Dinosaur (50)"
+    },
+    {
+      "district": "The Hanging Gardens",
+      "icon": "bioluminescent-ivy",
+      "cat": "gardens",
+      "areas": "Bamboo Forest, Central Lake, The Overgrowth, Secret Lake",
+      "goldenSpots": "5 fixed Golden Chest spots",
+      "outfits": "Meadow, Platypus, Dark Academia, Firefly (15) · Scarecrow, Whimsical, Starry (30) · Rainbow, Flower Power, Mermaid (50)"
+    },
+    {
+      "district": "The Gridfall",
+      "icon": "carbon-fiber",
+      "cat": "gridfall",
+      "areas": "Neon Alley, Concrete Jungle, Patchwork Plaza, Historical Quarter",
+      "goldenSpots": "5 fixed Golden Chest spots",
+      "outfits": "Emo, Wolf, Hip-Hop (15) · Neo-Noir, Kawaii Goth, Eclipse (30) · Dreamy, Racing, Streetwear, Cut-Out, Decora (50)"
+    },
+    {
+      "district": "Neighborhood Island",
+      "icon": "estella-cozy-couch",
+      "cat": "neighborhood",
+      "areas": "Home Hub & Neighborhood plots (check near Hot Air Balloon)",
+      "goldenSpots": "Daily Neighborhood chest spawns",
+      "outfits": "Dashing, Carimbo, Zoot (15) · Victorian, Knight, Hanfu (50)"
+    }
+  ],
+  "tradingRules": [
+    {
+      "rule": "How to Initiate",
+      "limit": "Interact -> Trade or /trade PlayerName",
+      "badge": "",
+      "details": "Walk up to another player and pick Trade, or type /trade PlayerName in chat while in the same world."
+    },
+    {
+      "rule": "Distance & Instance",
+      "limit": "Same world & within 100 meters",
+      "badge": "uncommon",
+      "details": "Both players must stand in the same world instance within 100 meters when initiating via chat command."
+    },
+    {
+      "rule": "Items & Currency Cap",
+      "limit": "Up to 4 stacks + Dew per player",
+      "badge": "",
+      "details": "Each side can offer up to four eligible item stacks plus Dews; set the stack quantity before adding an item."
+    },
+    {
+      "rule": "Adventures Restriction",
+      "limit": "Disabled during Adventures",
+      "badge": "rare",
+      "details": "Leave your Adventure island and return to a hub district or neighborhood before opening a trade."
+    },
+    {
+      "rule": "Eligible Items & Tabs",
+      "limit": "Only listed items (dedicated Fragments tab)",
+      "badge": "",
+      "details": "If an item does not appear in the trade menu, it is non-tradable. Item Fragments have a separate tab; Flowers are under Crops."
+    },
+    {
+      "rule": "Confirmation & Full Backpack",
+      "limit": "Dual Accept + Personal Storage overflow",
+      "badge": "uncommon",
+      "details": "Both players must accept after reviewing amounts under each icon. If a backpack is full, a warning appears and overflow items route to Personal Storage with a chat notice."
+    }
+  ],
+  "tradingChannels": [
+    {
+      "channel": "Direct Player Trading",
+      "icon": "scrambled-coordinates",
+      "onlineReq": "Both players online, same world, <=100m",
+      "currency": "Up to 4 item stacks + Dew",
+      "bestFor": "Swapping duplicate outfit fragments, Chest Keys, or materials directly with another player."
+    },
+    {
+      "channel": "Neighborhood Vending Machine",
+      "icon": "radish-kimchi",
+      "onlineReq": "Offline passive sales",
+      "currency": "Dew only (separate Item Fragments tab)",
+      "bestFor": "Listing surplus fragments, furniture, or spare clothing for Dew while you are offline (hold +/- to adjust prices fast)."
+    },
+    {
+      "channel": "Share Box (Personal Island)",
+      "icon": "estella-cozy-couch",
+      "onlineReq": "Async between friends",
+      "currency": "Free item gifting (0 Dew)",
+      "bestFor": "Passing free resources or gifts to friends; Frosted Skies lets you deposit straight from Personal Storage."
+    }
+  ],
+  "tradingBenchmarks": [
+    {
+      "item": "Chest Key (Purple)",
+      "icon": "memory-tiles",
+      "baseline": "250 Dew at Cella's Key Shop (or 100 Scrap Bits)",
+      "notes": "Never trade away or buy a regular Chest Key far above 250 Dew unless bundled with rare fragments."
+    },
+    {
+      "item": "Golden Chest Key",
+      "icon": "estella-dreamy-snowflakes",
+      "baseline": "5,000 Dew at Cella's Key Shop",
+      "notes": "High-value anchor item; check the quantity under the icon before pressing Accept."
+    },
+    {
+      "item": "Clothing Fragments (15 / 30 / 50 tier)",
+      "icon": "fabric-scraps",
+      "baseline": "1:1 same-tier swap preferred",
+      "notes": "Swapping duplicate fragments for missing pieces of equal rarity avoids inflated Dew pricing."
+    },
+    {
+      "item": "Craftable Materials & Cooked Dishes",
+      "icon": "tomato-soup",
+      "baseline": "Check NPC / Shipping Bin sell value first",
+      "notes": "Selling below normal NPC or Shipping Bin value is an automatic Dew loss."
+    }
+  ],
+  "dailyTasks": [
+    {
+      "task": "Harvest, Water & Queue Long Crafts",
+      "icon": "carrot",
+      "cat": "quick",
+      "tier": "15-Min Core",
+      "reward": "Steady Dew + crafting materials",
+      "reset": "Real-time timers",
+      "action": "Clear ripe Hydrofarms/beds first, replant, and load Refining Station Lv.3 alloys or Circuit Boards before leaving home."
+    },
+    {
+      "task": "Empty All 9 Contribution Bins (3 Districts)",
+      "icon": "radish-kimchi",
+      "cat": "quick",
+      "tier": "15-Min Core",
+      "reward": "Up to 90 Sols (10 Sols x 9 bins)",
+      "reset": "Daily 03:00 UTC",
+      "action": "Stock soups/salads (City), 2 of each common fish (Gardens), and Battered/Used artifacts (Gridfall) to finish in under 5 minutes."
+    },
+    {
+      "task": "Amani's 'Your Daily Do-Good' / World Project",
+      "icon": "propeller",
+      "cat": "quick",
+      "tier": "15-Min Core",
+      "reward": "30 Sols (33 with bonus donation)",
+      "reset": "Daily 03:00 UTC",
+      "action": "Donating to either stage of the Kindwood Tree counts directly toward Amani's daily quest."
+    },
+    {
+      "task": "Daily Goodies Chest (Neighborhood)",
+      "icon": "scrambled-coordinates",
+      "cat": "quick",
+      "tier": "15-Min Core",
+      "reward": "Free seeds, Scrambled Coordinates & Blooms",
+      "reset": "Daily",
+      "action": "Grab on your way out of your Neighborhood island before fast-traveling by Hot Air Balloon."
+    },
+    {
+      "task": "Community Farm Session (Hourly :00)",
+      "icon": "wheat",
+      "cat": "hourly",
+      "tier": "Hourly Event",
+      "reward": "Item Fragments (Rank D+) & Dew",
+      "reset": "Every hour at :00 (sign-up :55)",
+      "action": "Instanced sessions in Frosted Skies mean you never get locked out—one 5-minute round beats grinding low-tier chests."
+    },
+    {
+      "task": "Treasure Hunt Event (Hourly :30)",
+      "icon": "locator",
+      "cat": "hourly",
+      "tier": "Hourly Event",
+      "reward": "Free Chest Keys & bonus chests",
+      "reset": "Every hour at :30 (alert :25)",
+      "action": "Watch the :25 notification showing the exact district, area, and countdown so you arrive with zero wasted travel."
+    },
+    {
+      "task": "Kassim's Wishing Well (Bamboo Forest)",
+      "icon": "rainbow-trout",
+      "cat": "full",
+      "tier": "30-Min Full",
+      "reward": "10 Bloom (rare) or 10 Sols (3 target fish)",
+      "reset": "Daily reset (partial progress kept)",
+      "action": "Donate one fish at a time; prioritize the 10-Bloom and 10-Sol fish requests and skip 20-30 Dew common fish requests."
+    },
+    {
+      "task": "One District Chest Loop (or Holiday Chests)",
+      "icon": "estella-fireplace",
+      "cat": "full",
+      "tier": "30-Min Full",
+      "reward": "Outfit Fragments (3-5 per chest)",
+      "reset": "20-minute chest respawn",
+      "action": "Prioritize Holiday Chests until Jan 26, 2027; two laps through one district fits cleanly in a 30-minute session."
+    },
+    {
+      "task": "Charge Battery & Empty Shipping Bin",
+      "icon": "power-cable",
+      "cat": "full",
+      "tier": "30-Min Full",
+      "reward": "Ready energy for next login + Dew payout",
+      "reset": "Before logoff",
+      "action": "Top up your Battery so Urbex doors and Refining Stations never stall your next session."
+    }
+  ],
+  "resetSchedule": [
+    {
+      "system": "Contribution Bins (9 bins across 3 districts)",
+      "utc": "Daily at 03:00 UTC",
+      "est": "Daily at 10:00 PM EST (prev. evening)",
+      "notes": "All 9 bin requests rotate every 24 hours (10 Sols per completed bin)."
+    },
+    {
+      "system": "District Efforts (Weekly Goals)",
+      "utc": "Mondays at 03:00 UTC",
+      "est": "Sundays at 10:00 PM EST",
+      "notes": "Weekly community district targets reset alongside Monday's bin turnover."
+    },
+    {
+      "system": "Kassim's Wishing Well (8 Fish Requests)",
+      "utc": "Next daily reset",
+      "est": "Daily reset",
+      "notes": "Completed requests return at the next daily reset; unfinished progress carries over."
+    },
+    {
+      "system": "Community Farm Event",
+      "utc": "Every hour at :00",
+      "est": "Every hour at :00 (sign-up :55)",
+      "notes": "Multiple instanced groups run simultaneously in the Hanging Gardens."
+    },
+    {
+      "system": "Treasure Hunt Event",
+      "utc": "Every hour at :30",
+      "est": "Every hour at :30 (alert :25)",
+      "notes": "Free Chest Keys and special purple/golden chests; alert names exact area."
+    },
+    {
+      "system": "In-Game Day / Night Cycle",
+      "utc": "Every 20 minutes",
+      "est": "Every 20 minutes",
+      "notes": "Useful for Photo Mode lighting; Light Snow and Heavy Snow can start anytime."
+    },
+    {
+      "system": "Resource Nodes / Urbex Artifact Spots",
+      "utc": "3 to 5 minutes",
+      "est": "3 to 5 minutes after harvest",
+      "notes": "Urbex artifact spots return after 3 minutes; regular resource nodes 3-5 minutes."
+    },
+    {
+      "system": "Treasure Chests & Lockboxes",
+      "utc": "20 minutes",
+      "est": "20 minutes after opening",
+      "notes": "Two chest rounds in a single district fit easily into a 30-minute play session."
+    }
+  ],
+  "wishingWellTiers": [
+    {
+      "tier": "Rare Fish (Bloom Tier)",
+      "icon": "red-handfish",
+      "fish": "10x Red Handfish, Leafy Sea Dragon, Splendid Poison Frog, or Sunflower Sea Star",
+      "reward": "10 Bloom",
+      "verdict": "Always complete — highest endgame value for upgrades and Particle Accelerator."
+    },
+    {
+      "tier": "Mid-Tier Fish (Sol Tier)",
+      "icon": "rainbow-trout",
+      "fish": "10x Rainbow Trout, Blind Cave Brotula, or Southern Bluefin Tuna",
+      "reward": "10 Sols",
+      "verdict": "High priority if saving 200 Sols for the Pet Penguin or World Project copies."
+    },
+    {
+      "tier": "Common Fish (Dew Tier)",
+      "icon": "european-mudminnow",
+      "fish": "10x common habitat fish",
+      "reward": "20 to 30 Dew",
+      "verdict": "Skip for Dew — selling or cooking common fish pays more than Wishing Well Dew."
+    }
+  ],
+  "petStyleBundles": [
+    {
+      "bundle": "Dog Styles (4 colors)",
+      "icon": "radish",
+      "materials": "30 Radish, 35 Rattan",
+      "colors": "Chocolate, Yellow, Black, Tuxedo",
+      "notes": "Easy early unlock once you gather Rattan in the Hanging Gardens."
+    },
+    {
+      "bundle": "Cat Styles 1 (5 colors)",
+      "icon": "watermelon",
+      "materials": "25 Watermelon, 30 Sand",
+      "colors": "White Pointed, Black Spotted, Gray, Orange, Calico",
+      "notes": "Best value bundle per crop (5 colors in one turn-in)."
+    },
+    {
+      "bundle": "Cat Styles 2 (5 colors)",
+      "icon": "rice",
+      "materials": "30 Rice, 40 Cardboard",
+      "colors": "Chocolate, Tuxedo, Tabby, Tortoiseshell, Orange Van",
+      "notes": "Gather Cardboard from Gridfall Office Urbex runs while farming Magnets."
+    },
+    {
+      "bundle": "Alpaca Styles (3 colors)",
+      "icon": "carrot",
+      "materials": "50 Carrot, 40 Linen",
+      "colors": "Spotted, Chocolate, Black",
+      "notes": "Fastest farmer starter bundle — Carrots grow quickly in bulk."
+    },
+    {
+      "bundle": "Tortoise Styles (2 colors)",
+      "icon": "blue-cap-mushroom",
+      "materials": "36 Blue Cap Mushroom, 32 Basil",
+      "colors": "Sandy, Bright",
+      "notes": "Slowest bundle because Blue Cap Mushroom is rarer; start stockpiling early."
+    },
+    {
+      "bundle": "Duck Styles (3 colors)",
+      "icon": "wheat",
+      "materials": "40 Wheat, 24 Grape",
+      "colors": "Khaki, Spotted, Mallard",
+      "notes": "Easy farmable turn-in alongside your regular cooking Wheat plots."
+    },
+    {
+      "bundle": "Penguin Styles (3 colors)",
+      "icon": "estella-snowy-pine-tree",
+      "materials": "30 Straw, 20 Tamago Sushi",
+      "colors": "Blue, Spotted, Tuxedo",
+      "notes": "Requires adopting the 200-Sol Penguin from Kindwood Tree first; cook 20 Tamago Sushi."
+    }
+  ],
+  "penguinLevels": [
+    {
+      "level": 1,
+      "xp": "500 XP",
+      "reward": "Wave emote"
+    },
+    {
+      "level": 2,
+      "xp": "1,000 XP",
+      "reward": "Winter Beanie accessory"
+    },
+    {
+      "level": 3,
+      "xp": "1,500 XP",
+      "reward": "Jump emote"
+    },
+    {
+      "level": 4,
+      "xp": "2,000 XP",
+      "reward": "Winter Scarf outfit"
+    },
+    {
+      "level": 5,
+      "xp": "3,000 XP",
+      "reward": "Waddle emote (Max Friendship)"
+    }
+  ],
+  "photoModeControls": [
+    {
+      "setting": "Open Photo Mode",
+      "what": "Menu Hub -> Photo Mode",
+      "tip": "On-screen prompts display snap, hide UI, and Photo Album hotkeys for keyboard and controller."
+    },
+    {
+      "setting": "Camera Tilt & Field of View",
+      "what": "Angle tilt, wide vs. zoom framing",
+      "tip": "Use a lower FOV for character/pet portraits and a wider FOV for full island showcases."
+    },
+    {
+      "setting": "Focus Distance & Background Blur",
+      "what": "Depth-of-field sharpness and bokeh",
+      "tip": "Focus on your Loftian and dial up blur to separate outfits from busy district backgrounds."
+    },
+    {
+      "setting": "Grids, Filters & Frames",
+      "what": "Rule-of-thirds gridlines, adjustable filter strength (e.g., Sepia), borders (e.g., Polaroid)",
+      "tip": "Fine-tune filter intensity instead of leaving presets at 100%."
+    },
+    {
+      "setting": "Visibility & Subject Toggles",
+      "what": "Hide names, UI, NPCs, pets, or select which players appear",
+      "tip": "Hide floating player names and HUD before snapping crowded Kindwood Tree or Global Village shots."
+    },
+    {
+      "setting": "Emote Pose + Live Outfit Swap",
+      "what": "Freeze any emote and switch clothes without breaking pose",
+      "tip": "Preview multiple outfits in the exact same snow or sunset lighting (a full day lasts 20 minutes)."
+    },
+    {
+      "setting": "Photo Album & Local Folder (HDR)",
+      "what": "Full-screen viewer, favorites, batch delete, open saved folder",
+      "tip": "Photos save locally per character on your device and support HDR displays."
     }
   ]
 }

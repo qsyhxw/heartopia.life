@@ -116,6 +116,12 @@ export function renderHome({headScripts, adUnits}) {
   const revEnPct = String(revSnap.englishPct ?? '');
   const revEnCount = Number.isFinite(Number(revSnap.englishCount)) ? Number(revSnap.englishCount).toLocaleString('en-US') : '';
   const revAllCount = Number.isFinite(Number(revSnap.allLangCount)) ? Number(revSnap.allLangCount).toLocaleString('en-US') : '';
+  const urbexDoorsCount = String((catalog.urbexThemes || []).reduce((s, t) => s + Number(t.doors || 0), 0));
+  const urbexArtifactsCount = String((catalog.urbexArtifacts || []).length);
+  const gauntletsCount = String((catalog.gauntlets || []).length);
+  const fragmentOutfitsCount = String((catalog.fragmentOutfits || []).length);
+  const dailyTasksCount = String((catalog.dailyTasks || []).length);
+  const petStyleBundlesCount = String((catalog.petStyleBundles || []).length);
   const expandMetricText = s => String(s ?? '')
     .replaceAll('{{ESTELLA_COUNT}}', estellaCount)
     .replaceAll('{{ESTELLA_TOTAL_DEW}}', estellaTotalDew)
@@ -129,7 +135,13 @@ export function renderHome({headScripts, adUnits}) {
     .replaceAll('{{SIDE_QUESTS_COUNT}}', sideQuestsCount)
     .replaceAll('{{REVIEW_EN_PCT}}', revEnPct)
     .replaceAll('{{REVIEW_EN_COUNT}}', revEnCount)
-    .replaceAll('{{REVIEW_ALL_COUNT}}', revAllCount);
+    .replaceAll('{{REVIEW_ALL_COUNT}}', revAllCount)
+    .replaceAll('{{URBEX_DOORS_COUNT}}', urbexDoorsCount)
+    .replaceAll('{{URBEX_ARTIFACTS_COUNT}}', urbexArtifactsCount)
+    .replaceAll('{{GAUNTLETS_COUNT}}', gauntletsCount)
+    .replaceAll('{{FRAGMENT_OUTFITS_COUNT}}', fragmentOutfitsCount)
+    .replaceAll('{{DAILY_TASKS_COUNT}}', dailyTasksCount)
+    .replaceAll('{{PET_STYLES_COUNT}}', petStyleBundlesCount);
 
   // Compute economy highlights dynamically from catalog.json (M-02)
   const topCrop = [...catalog.crops].sort((a, b) => b.dewPerHour - a.dewPerHour)[0];

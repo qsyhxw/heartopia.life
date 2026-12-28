@@ -447,6 +447,186 @@ function renderReviewProsConsTable() {
   return `<div class="table-wrap"><table><thead><tr><th>Area</th><th>Pros (Strengths)</th><th>Cons (Trade-Offs)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+function renderUrbexDoorsTable() {
+  const items = catalog.urbexThemes || [];
+  const rows = items.map(t => `<tr><td>${iconHtml(t.icon, t.theme)}</td><td><strong>${assertFiniteNum(t.doors, `${t.theme}.doors`)} doors</strong></td><td>${esc(t.locations)}</td><td>${esc(t.materials)}</td><td>${esc(t.highlights)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Urbex Theme</th><th>Doors</th><th>Gridfall Locations</th><th>Key Salvage Materials</th><th>Special Drops &amp; Quest Role</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderUrbexArtifactsTable() {
+  const items = catalog.urbexArtifacts || [];
+  const offCount = items.filter(a => a.cat === 'office').length;
+  const resCount = items.filter(a => a.cat === 'residential').length;
+  const undCount = items.filter(a => a.cat === 'underground').length;
+  const rows = items.map((a, idx) => `<tr data-idx="${idx}" data-cat="${esc(a.cat)}"><td>${iconHtml(a.icon, a.name)}</td><td><span class="lf-badge${a.cat === 'office' ? '' : a.cat === 'residential' ? ' uncommon' : ' rare'}">${esc(a.theme)}</span></td><td>${esc(a.doors)}</td><td>${esc(a.materials)}</td><td>${esc(a.notes)}</td></tr>`).join('');
+  return `
+  <div class="lf-filter-bar filter-bar" data-table="lf-urbex-table">
+    <input type="search" placeholder="Search all ${items.length} Urbex artifacts (e.g., Floppy Disk, Rubber Duck, Fidget Spinner, Computer for Dummies)..." aria-label="Search Loftia Urbex artifacts">
+    <select data-sort aria-label="Sort Urbex artifacts"><option value="default">Sort: By theme</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <div class="lf-filter-btns">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${items.length})</button>
+      <button type="button" data-filter="office" aria-pressed="false">Office (${offCount})</button>
+      <button type="button" data-filter="residential" aria-pressed="false">Residential (${resCount})</button>
+      <button type="button" data-filter="underground" aria-pressed="false">Underground (${undCount})</button>
+    </div>
+    <span class="lf-filter-count" data-count aria-live="polite">${items.length} of ${items.length} entries</span>
+  </div>
+  <div class="table-wrap"><table id="lf-urbex-table"><thead><tr><th>Artifact / Drop</th><th>Urbex Theme</th><th>Best Entrance Areas</th><th>Paired Materials</th><th>Museum &amp; Quest Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderGauntletsTable() {
+  const items = catalog.gauntlets || [];
+  const soloCount = items.filter(g => g.cat === 'solo').length;
+  const coopCount = items.filter(g => g.cat === 'coop').length;
+  const frostedCount = items.filter(g => g.cat === 'frosted').length;
+  const rows = items.map((g, idx) => {
+    const pBadge = g.players === '2' ? '<span class="lf-badge rare">2 Players</span>' : g.cat === 'frosted' ? '<span class="lf-badge uncommon">Frosted Skies</span>' : '<span class="lf-badge">Solo / Any</span>';
+    return `<tr data-idx="${idx}" data-cat="${esc(g.cat)}"><td>${iconHtml(g.icon, g.name)}</td><td>${pBadge}</td><td><strong>${esc(g.glider)}</strong></td><td>${esc(g.propeller)}</td><td>${esc(g.mechanic)}</td></tr>`;
+  }).join('');
+  return `
+  <div class="lf-filter-bar filter-bar" data-table="lf-gauntlets-table">
+    <input type="search" placeholder="Search all ${items.length} Adventure Gauntlets (e.g., Drop It, Fly High, Echo, Bonk, Split Paths)..." aria-label="Search Loftia Adventure Gauntlets">
+    <select data-sort aria-label="Sort Adventure Gauntlets"><option value="default">Sort: Release order</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <div class="lf-filter-btns">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${items.length})</button>
+      <button type="button" data-filter="solo" aria-pressed="false">Solo-Friendly (${soloCount})</button>
+      <button type="button" data-filter="coop" aria-pressed="false">2-Player Required (${coopCount})</button>
+      <button type="button" data-filter="frosted" aria-pressed="false">Frosted Skies (${frostedCount})</button>
+    </div>
+    <span class="lf-filter-count" data-count aria-live="polite">${items.length} of ${items.length} entries</span>
+  </div>
+  <div class="table-wrap"><table id="lf-gauntlets-table"><thead><tr><th>Gauntlet</th><th>Group / Release</th><th>Glider</th><th>Propeller</th><th>Mechanic &amp; Clear Strategy</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderFragmentOutfitsTable() {
+  const items = catalog.fragmentOutfits || [];
+  const uncCount = items.filter(f => f.cat === 'uncommon').length;
+  const rareCount = items.filter(f => f.cat === 'rare').length;
+  const vrCount = items.filter(f => f.cat === 'very-rare').length;
+  const evCount = items.filter(f => f.cat === 'event').length;
+  const rows = items.map((f, idx) => {
+    const cls = f.cat === 'very-rare' ? 'rare' : f.cat === 'rare' || f.cat === 'event' ? 'uncommon' : '';
+    return `<tr data-idx="${idx}" data-num="${assertFiniteNum(f.fragments, `${f.outfit}.fragments`)}" data-cat="${esc(f.cat)}"><td>${iconHtml(f.icon, f.outfit)}</td><td><span class="lf-badge ${cls}">${esc(f.rarity)}</span></td><td><strong>${esc(String(f.fragments))} / piece</strong></td><td>${esc(f.district)}</td><td>${esc(f.notes)}</td></tr>`;
+  }).join('');
+  return `
+  <div class="lf-filter-bar filter-bar" data-table="lf-fragments-table">
+    <input type="search" placeholder="Search all ${items.length} outfit sets (e.g., Cozy, Snow Angel, Frog Princess, Dark Academia, Hanfu)..." aria-label="Search Loftia outfit fragment sets">
+    <select data-sort aria-label="Sort outfit fragment sets"><option value="default">Sort: Rarity tier</option><option value="num-desc">Sort: Most fragments first</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <div class="lf-filter-btns">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${items.length})</button>
+      <button type="button" data-filter="uncommon" aria-pressed="false">15 Frags (${uncCount})</button>
+      <button type="button" data-filter="rare" aria-pressed="false">30 Frags (${rareCount})</button>
+      <button type="button" data-filter="very-rare" aria-pressed="false">50 Frags (${vrCount})</button>
+      <button type="button" data-filter="event" aria-pressed="false">Winter &amp; Special (${evCount})</button>
+    </div>
+    <span class="lf-filter-count" data-count aria-live="polite">${items.length} of ${items.length} entries</span>
+  </div>
+  <div class="table-wrap"><table id="lf-fragments-table"><thead><tr><th>Outfit Set</th><th>Tier</th><th>Fragments Needed</th><th>Drop District / Source</th><th>Farming &amp; Rotation Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderPetFragmentsTable() {
+  const items = catalog.petFragments || [];
+  const rows = items.map(p => `<tr><td><strong>${esc(p.pet)}</strong></td><td><strong>${esc(p.requirement)}</strong></td><td>${esc(p.source)}</td><td>${esc(p.notes)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Pet</th><th>Fragments / Cost</th><th>Primary Source</th><th>Unlock Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderChestTypesTable() {
+  const items = catalog.chestTypes || [];
+  const rows = items.map(c => `<tr><td>${iconHtml(c.icon, c.chest)}</td><td><strong>${esc(c.key)}</strong></td><td>${esc(c.fragments)}</td><td>${esc(c.respawn)}</td><td>${esc(c.notes)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Chest Type</th><th>Key / Cost</th><th>Fragments Yield</th><th>Respawn / Window</th><th>Best Use &amp; Priority</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderChestDistrictsTable() {
+  const items = catalog.chestDistricts || [];
+  const rows = items.map((d, idx) => `<tr data-idx="${idx}" data-cat="${esc(d.cat)}"><td>${iconHtml(d.icon, d.district)}</td><td>${esc(d.areas)}</td><td><strong>${esc(d.goldenSpots)}</strong></td><td>${esc(d.outfits)}</td></tr>`).join('');
+  return `
+  <div class="lf-filter-bar filter-bar" data-table="lf-chests-table">
+    <input type="search" placeholder="Search district or outfit set (e.g., Frog Princess, Gridfall, Secret Lake, Hanfu)..." aria-label="Search Loftia treasure chest drops by district">
+    <select data-sort aria-label="Sort chest districts"><option value="default">Sort: District order</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <div class="lf-filter-btns">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${items.length})</button>
+      <button type="button" data-filter="city" aria-pressed="false">Loftia City</button>
+      <button type="button" data-filter="gardens" aria-pressed="false">Hanging Gardens</button>
+      <button type="button" data-filter="gridfall" aria-pressed="false">Gridfall</button>
+      <button type="button" data-filter="neighborhood" aria-pressed="false">Neighborhood</button>
+    </div>
+    <span class="lf-filter-count" data-count aria-live="polite">${items.length} of ${items.length} entries</span>
+  </div>
+  <div class="table-wrap"><table id="lf-chests-table"><thead><tr><th>District / Zone</th><th>Chest Spawn Areas</th><th>Fixed Golden Spots</th><th>Exclusive Outfit Fragment Pool</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderTradingRulesTable() {
+  const items = catalog.tradingRules || [];
+  const rows = items.map(r => `<tr><td><strong>${esc(r.rule)}</strong></td><td><span class="lf-badge${r.badge ? ' ' + esc(r.badge) : ''}">${esc(r.limit)}</span></td><td>${esc(r.details)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Trading Rule</th><th>Official Limit</th><th>How It Works In-Game</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderTradingChannelsTable() {
+  const items = catalog.tradingChannels || [];
+  const rows = items.map(c => `<tr><td>${iconHtml(c.icon, c.channel)}</td><td>${esc(c.onlineReq)}</td><td>${esc(c.currency)}</td><td>${esc(c.bestFor)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Transfer Method</th><th>Online Requirement</th><th>Items / Currency Supported</th><th>When to Use It</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderTradingBenchmarksTable() {
+  const items = catalog.tradingBenchmarks || [];
+  const rows = items.map(b => `<tr><td>${iconHtml(b.icon, b.item)}</td><td><strong>${esc(b.baseline)}</strong></td><td>${esc(b.notes)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Commonly Traded Item</th><th>NPC / Craft Baseline</th><th>Fair-Trade Check</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderDailyTasksTable() {
+  const items = catalog.dailyTasks || [];
+  const quickCount = items.filter(t => t.cat === 'quick').length;
+  const fullCount = items.filter(t => t.cat === 'full').length;
+  const hourlyCount = items.filter(t => t.cat === 'hourly').length;
+  const rows = items.map((t, idx) => {
+    const cls = t.cat === 'quick' ? '' : t.cat === 'hourly' ? 'uncommon' : 'rare';
+    return `<tr data-idx="${idx}" data-cat="${esc(t.cat)}"><td>${iconHtml(t.icon, t.task)}</td><td><span class="lf-badge ${cls}">${esc(t.tier)}</span></td><td><strong>${esc(t.reward)}</strong></td><td>${esc(t.reset)}</td><td>${esc(t.action)}</td></tr>`;
+  }).join('');
+  return `
+  <div class="lf-filter-bar filter-bar" data-table="lf-daily-table">
+    <input type="search" placeholder="Search daily tasks (e.g., Contribution Bins, Sols, Wishing Well, Community Farm, Battery)..." aria-label="Search Loftia daily checklist tasks">
+    <select data-sort aria-label="Sort daily tasks"><option value="default">Sort: Recommended order</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <div class="lf-filter-btns">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${items.length})</button>
+      <button type="button" data-filter="quick" aria-pressed="false">15-Min Core (${quickCount})</button>
+      <button type="button" data-filter="full" aria-pressed="false">30-Min Full (${fullCount})</button>
+      <button type="button" data-filter="hourly" aria-pressed="false">Hourly Events (${hourlyCount})</button>
+    </div>
+    <span class="lf-filter-count" data-count aria-live="polite">${items.length} of ${items.length} entries</span>
+  </div>
+  <div class="table-wrap"><table id="lf-daily-table"><thead><tr><th>Daily Activity</th><th>Priority</th><th>Key Rewards</th><th>Reset / Timing</th><th>Fastest Execution Tip</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderResetScheduleTable() {
+  const items = catalog.resetSchedule || [];
+  const rows = items.map(r => `<tr><td><strong>${esc(r.system)}</strong></td><td><strong>${esc(r.utc)}</strong></td><td>${esc(r.est)}</td><td>${esc(r.notes)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Activity / Respawn</th><th>UTC Schedule</th><th>EST Equivalent</th><th>Practical Note</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderWishingWellTable() {
+  const items = catalog.wishingWellTiers || [];
+  const rows = items.map(w => `<tr><td>${iconHtml(w.icon, w.tier)}</td><td>${esc(w.fish)}</td><td><strong>${esc(w.reward)}</strong></td><td>${esc(w.verdict)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Request Tier</th><th>Requested Fish (10x)</th><th>Reward</th><th>Keep or Skip?</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderPetStyleBundlesTable() {
+  const items = catalog.petStyleBundles || [];
+  const rows = items.map(b => `<tr><td>${iconHtml(b.icon, b.bundle)}</td><td><strong>${esc(b.materials)}</strong></td><td>${esc(b.colors)}</td><td>${esc(b.notes)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Pet Style Bundle</th><th>Inspire Materials (Joanna)</th><th>Unlocked Colors</th><th>Farming Priority</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderPenguinLevelsTable() {
+  const items = catalog.penguinLevels || [];
+  const rows = items.map(l => `<tr><td><strong>Lv. ${assertFiniteNum(l.level, 'penguinLevel')}</strong></td><td>${esc(l.xp)}</td><td><strong>${esc(l.reward)}</strong></td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Friendship Level</th><th>XP Needed</th><th>Penguin Unlock</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderPhotoModeTable() {
+  const items = catalog.photoModeControls || [];
+  const rows = items.map(p => `<tr><td><strong>${esc(p.setting)}</strong></td><td>${esc(p.what)}</td><td>${esc(p.tip)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Photo Mode Tool</th><th>What It Controls</th><th>Best Use</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 const estellaItems = catalog.estellaHolidayShop || [];
 const estellaCountStr = String(estellaItems.length);
 const estellaTotalDewStr = `${estellaItems.reduce((sum, item) => sum + assertFiniteNum(item.priceDew, `${item.name}.priceDew`), 0).toLocaleString('en-US')} Dew`;
@@ -465,6 +645,12 @@ const revEnCountStr = Number.isFinite(Number(revSnap.englishCount)) ? Number(rev
 const revRecPctStr = String(revSnap.recentPct ?? '');
 const revRecCountStr = Number.isFinite(Number(revSnap.recentCount)) ? Number(revSnap.recentCount).toLocaleString('en-US') : '';
 const revAllCountStr = Number.isFinite(Number(revSnap.allLangCount)) ? Number(revSnap.allLangCount).toLocaleString('en-US') : '';
+const urbexDoorsCountStr = String((catalog.urbexThemes || []).reduce((s, t) => s + Number(t.doors || 0), 0));
+const urbexArtifactsCountStr = String((catalog.urbexArtifacts || []).length);
+const gauntletsCountStr = String((catalog.gauntlets || []).length);
+const fragmentOutfitsCountStr = String((catalog.fragmentOutfits || []).length);
+const dailyTasksCountStr = String((catalog.dailyTasks || []).length);
+const petStyleBundlesCountStr = String((catalog.petStyleBundles || []).length);
 
 function expandDynamicText(str) {
   return String(str ?? '')
@@ -482,7 +668,13 @@ function expandDynamicText(str) {
     .replaceAll('{{REVIEW_EN_COUNT}}', revEnCountStr)
     .replaceAll('{{REVIEW_RECENT_PCT}}', revRecPctStr)
     .replaceAll('{{REVIEW_RECENT_COUNT}}', revRecCountStr)
-    .replaceAll('{{REVIEW_ALL_COUNT}}', revAllCountStr);
+    .replaceAll('{{REVIEW_ALL_COUNT}}', revAllCountStr)
+    .replaceAll('{{URBEX_DOORS_COUNT}}', urbexDoorsCountStr)
+    .replaceAll('{{URBEX_ARTIFACTS_COUNT}}', urbexArtifactsCountStr)
+    .replaceAll('{{GAUNTLETS_COUNT}}', gauntletsCountStr)
+    .replaceAll('{{FRAGMENT_OUTFITS_COUNT}}', fragmentOutfitsCountStr)
+    .replaceAll('{{DAILY_TASKS_COUNT}}', dailyTasksCountStr)
+    .replaceAll('{{PET_STYLES_COUNT}}', petStyleBundlesCountStr);
 }
 
 function expandTokens(html) {
@@ -518,7 +710,23 @@ function expandTokens(html) {
     .replaceAll('{{QUESTLINE_TABLE}}', renderQuestlineTable)
     .replaceAll('{{REVIEW_SNAPSHOT_TABLE}}', renderReviewSnapshotTable)
     .replaceAll('{{REVIEW_DIMENSIONS_TABLE}}', renderReviewDimensionsTable)
-    .replaceAll('{{REVIEW_PROS_CONS_TABLE}}', renderReviewProsConsTable);
+    .replaceAll('{{REVIEW_PROS_CONS_TABLE}}', renderReviewProsConsTable)
+    .replaceAll('{{URBEX_DOORS_TABLE}}', renderUrbexDoorsTable)
+    .replaceAll('{{URBEX_ARTIFACTS_TABLE}}', renderUrbexArtifactsTable)
+    .replaceAll('{{GAUNTLETS_TABLE}}', renderGauntletsTable)
+    .replaceAll('{{FRAGMENT_OUTFITS_TABLE}}', renderFragmentOutfitsTable)
+    .replaceAll('{{PET_FRAGMENTS_TABLE}}', renderPetFragmentsTable)
+    .replaceAll('{{CHEST_TYPES_TABLE}}', renderChestTypesTable)
+    .replaceAll('{{CHEST_DISTRICTS_TABLE}}', renderChestDistrictsTable)
+    .replaceAll('{{TRADING_RULES_TABLE}}', renderTradingRulesTable)
+    .replaceAll('{{TRADING_CHANNELS_TABLE}}', renderTradingChannelsTable)
+    .replaceAll('{{TRADING_BENCHMARKS_TABLE}}', renderTradingBenchmarksTable)
+    .replaceAll('{{DAILY_TASKS_TABLE}}', renderDailyTasksTable)
+    .replaceAll('{{RESET_SCHEDULE_TABLE}}', renderResetScheduleTable)
+    .replaceAll('{{WISHING_WELL_TABLE}}', renderWishingWellTable)
+    .replaceAll('{{PET_STYLE_BUNDLES_TABLE}}', renderPetStyleBundlesTable)
+    .replaceAll('{{PENGUIN_LEVELS_TABLE}}', renderPenguinLevelsTable)
+    .replaceAll('{{PHOTO_MODE_TABLE}}', renderPhotoModeTable);
 }
 
 const pageBySlug = new Map(pages.map(p => [p.slug, p]));

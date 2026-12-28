@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "assets": [
     {
       "file": "assets/loftia/world.jpg",
@@ -175,6 +175,56 @@
       "file": "assets/loftia/frames/steam-reviews-en.webp",
       "role": "Official English Steam Customer Reviews summary bar (Very Positive: 1,437 English, 2,004 all-language, 390 recent)",
       "source": "https://store.steampowered.com/app/2320980/Loftia/?l=english captured and cropped 2026-12-27 (960x134 WebP)"
+    },
+    {
+      "file": "assets/loftia/frames/official-treasure-hunt-the-hills.webp",
+      "role": "Steam AppID 2320980 official screenshot #0 (Treasure Hunt in The Hills HUD)",
+      "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2320980/cad0c49718bd5ef153908af4eb92ab7e7c3981c7/ss_cad0c49718bd5ef153908af4eb92ab7e7c3981c7.1920x1080.jpg?t=1797992159 (reviewed 2026-12-28, 960x540 WebP)"
+    },
+    {
+      "file": "assets/loftia/frames/official-gauntlet-high-bloom-drop-it.webp",
+      "role": "Steam AppID 2320980 official screenshot #3 (Adventure Gauntlets It's High Bloom & Drop It HUD)",
+      "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2320980/245f2d3ec1e45e2ce6aec0629b881020d9770d5f/ss_245f2d3ec1e45e2ce6aec0629b881020d9770d5f.1920x1080.jpg?t=1797992159 (reviewed 2026-12-28, 960x540 WebP)"
+    },
+    {
+      "file": "assets/loftia/frames/official-urbex-office-locator-scan.webp",
+      "role": "Steam AppID 2320980 official screenshot #4 (Gridfall Urbex Office interior with Locator scan ring)",
+      "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2320980/0b68ecb4b2c6dca921bd04271d71493a170c89e8/ss_0b68ecb4b2c6dca921bd04271d71493a170c89e8.1920x1080.jpg?t=1797992159 (reviewed 2026-12-28, 960x540 WebP)"
+    },
+    {
+      "file": "assets/loftia/frames/official-pet-styles-menu.webp",
+      "role": "Steam AppID 2320980 official screenshot #9 (Pets -> Style menu previewing Alpaca color styles)",
+      "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2320980/6e2251cb840b28e1b684bad74c2ef3d0fef93519/ss_6e2251cb840b28e1b684bad74c2ef3d0fef93519.1920x1080.jpg?t=1797992159 (reviewed 2026-12-28, 960x540 WebP)"
+    },
+    {
+      "file": "assets/loftia/frames/official-photo-mode-group-pose.webp",
+      "role": "Steam AppID 2320980 official screenshot #11 (Multiplayer group emote pose by waterfall)",
+      "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2320980/024af43460deb9308bcb0db7486c98405bf935df/ss_024af43460deb9308bcb0db7486c98405bf935df.1920x1080.jpg?t=1797992159 (reviewed 2026-12-28, 960x540 WebP)"
+    },
+    {
+      "file": "assets/loftia/frames/official-global-village-players-meet.webp",
+      "role": "Steam AppID 2320980 official screenshot #15 (Global Village multiplayer player meetup for trading and social play)",
+      "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2320980/99492eca03644fe54e1e8d019b10865b5d12e362/ss_99492eca03644fe54e1e8d019b10865b5d12e362.1920x1080.jpg?t=1797992159 (reviewed 2026-12-28, 960x540 WebP)"
+    },
+    {
+      "file": "assets/loftia/frames/official-community-farms-hud.webp",
+      "role": "Steam AppID 2320980 official screenshot #19 (Hourly Community Farms event HUD with leaderboard and crop goals)",
+      "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2320980/3748f5319fa7881a8202f6764afa45a068c64185/ss_3748f5319fa7881a8202f6764afa45a068c64185.1920x1080.jpg?t=1797992159 (reviewed 2026-12-28, 960x540 WebP)"
+    },
+    {
+      "file": "assets/loftia/frames/official-gauntlet-fly-high-twisted-metals.webp",
+      "role": "Steam AppID 2320980 official screenshot #20 (Adventure Gauntlets Twisted Metals & Fly High traversal HUD)",
+      "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2320980/6b5885e12169d09dfc0bbf533b36aa0417a9c3bc/ss_6b5885e12169d09dfc0bbf533b36aa0417a9c3bc.1920x1080.jpg?t=1797992159 (reviewed 2026-12-28, 960x540 WebP)"
+    },
+    {
+      "file": "assets/loftia/frames/official-frosted-skies-5-outfits.webp",
+      "role": "Steam AppID 2320980 official Frosted Skies announcement image (all 5 Holiday Chest outfits: Snow Angel, Nutcracker, Woodland Fawn, Snowpal, Cozy)",
+      "source": "Steam AppID 2320980 Frosted Skies announcement gid=1852363463730738 (reviewed 2026-12-28, 960x487 WebP)"
+    },
+    {
+      "file": "assets/loftia/frames/official-penguin-styles-snow.webp",
+      "role": "Steam AppID 2320980 official Frosted Skies announcement image (3 Pet Penguin styles on snowy island)",
+      "source": "Steam AppID 2320980 Frosted Skies announcement gid=1852363463730738 (reviewed 2026-12-28, 960x438 WebP)"
     },
     {
       "file": "assets/loftia/icons/*.webp",

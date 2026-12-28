@@ -7,8 +7,8 @@
   "theme_css": "/assets/loftia/theme.css",
   "hub_css": "/assets/loftia/hub.css",
   "brand_icon": "/assets/loftia/icons/propeller.webp",
-  "updated": "2026-12-27",
-  "updated_label": "December 27, 2026",
+  "updated": "2026-12-28",
+  "updated_label": "December 28, 2026",
   "version": "Frosted Skies Update",
   "contact_email": "contact@heartopia.life",
   "nav": [
@@ -50,25 +50,25 @@
   ],
   "latest_updates": [
     {
-      "slug": "questline",
-      "title": "Loftia Full Questline: All {{MAIN_QUESTS_COUNT}} Main & {{SIDE_QUESTS_COUNT}} Side Quests",
-      "date": "2026-12-27",
-      "note": "Searchable {{QUESTLINE_TOTAL_COUNT}}-quest database across 4 acts, side chains, final quest #33 & endgame",
-      "icon": "scrambled-coordinates"
+      "slug": "urbex",
+      "title": "Loftia Urbex Locations: All {{URBEX_DOORS_COUNT}} Gridfall Doors & 20 Artifacts",
+      "date": "2026-12-28",
+      "note": "Office, Residential & Underground doors, Mita Keycard, Locator drops & Hope.exe Computer for Dummies",
+      "icon": "circuit-boards"
     },
     {
-      "slug": "review",
-      "title": "Loftia Early Access Review: {{REVIEW_EN_PCT}}% Very Positive ({{REVIEW_EN_COUNT}} Steam Reviews)",
-      "date": "2026-12-27",
-      "note": "Live Dec 27 Steam score, 6-pillar review breakdown, pros & cons, playtime & buy-or-wait verdict",
-      "icon": "estella-cozy-couch"
+      "slug": "item-fragments",
+      "title": "Loftia Item Fragments ({{FRAGMENT_OUTFITS_COUNT}} Sets) & Particle Accelerator Guide",
+      "date": "2026-12-28",
+      "note": "15/30/50 fragment tiers, Frosted Skies 5 winter sets, best farming routes & Lv.3 Shiny fusion recipe",
+      "icon": "estella-dreamy-snowflakes"
     },
     {
-      "slug": "roadmap",
-      "title": "Loftia 2027 Roadmap & Patch #6 (Dec 29): {{ROADMAP_MILESTONES_COUNT}} Tracked Milestones",
-      "date": "2026-12-25",
-      "note": "Patch #6 Dec 29 window, Study Cafe, Clubs, NPC Friendships, Switch 2027 & Live vs. Upcoming tracker",
-      "icon": "propeller"
+      "slug": "daily-checklist",
+      "title": "Loftia Daily Checklist: 03:00 UTC Reset, 120+ Sols/Day & Hourly Events",
+      "date": "2026-12-28",
+      "note": "15-min vs 30-min routine, all 9 Contribution Bins, Kassim's Wishing Well tiers & :00/:30 timers",
+      "icon": "rainbow-trout"
     }
   ],
   "hub_groups": [
@@ -119,6 +119,18 @@
           "title": "Frosted Skies & Estella Shop",
           "summary": "All {{ESTELLA_COUNT}} winter decor items ({{ESTELLA_TOTAL_DEW}}), Holiday Chests, Snowballs & 200-Sol Penguin.",
           "icon": "estella-fireplace"
+        },
+        {
+          "slug": "item-fragments",
+          "title": "Item Fragments & Shiny",
+          "summary": "All {{FRAGMENT_OUTFITS_COUNT}} outfit sets (15/30/50 tiers), winter drops & Particle Accelerator recipe.",
+          "icon": "estella-dreamy-snowflakes"
+        },
+        {
+          "slug": "daily-checklist",
+          "title": "Daily Checklist & Reset",
+          "summary": "15-min routine, 03:00 UTC reset, 9 bins (90 Sols), Wishing Well & :00/:30 events.",
+          "icon": "rainbow-trout"
         }
       ]
     },
@@ -183,6 +195,24 @@
           "title": "Scrambled Coordinates",
           "summary": "First 3 coordinates for Ryder, Daily Goodies Chest unlock, and Bloom runs.",
           "icon": "scrambled-coordinates"
+        },
+        {
+          "slug": "urbex",
+          "title": "All {{URBEX_DOORS_COUNT}} Urbex Doors",
+          "summary": "Searchable Office, Residential & Underground drops, 20 artifacts & Hope.exe books.",
+          "icon": "circuit-boards"
+        },
+        {
+          "slug": "gauntlets",
+          "title": "All {{GAUNTLETS_COUNT}} Gauntlets",
+          "summary": "4 two-player courses, Glider bans, solo clear tricks & 3 Frosted Skies gauntlets.",
+          "icon": "bounce-shoes"
+        },
+        {
+          "slug": "treasure-chests",
+          "title": "Treasure Chest Locations",
+          "summary": "All 3 districts + Neighborhood pools, 5 fixed Golden spots/zone & 250 Dew key trap.",
+          "icon": "locator"
         }
       ]
     },
@@ -251,6 +281,12 @@
           "title": "日本語攻略（ロフティア）",
           "summary": "Steam価格¥3,850（冬セール¥3,080）、Switch予定、金策、魚、ハンマーLv2・秘密の湖早見表。",
           "icon": "european-mudminnow"
+        },
+        {
+          "slug": "trading",
+          "title": "Player Trading Guide",
+          "summary": "/trade command, 100m same-world rule, 4 stacks + Dew cap & Vending comparison.",
+          "icon": "scrambled-coordinates"
         }
       ]
     }
@@ -328,7 +364,7 @@
       "card": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-27"
+      "updated": "2026-12-28"
     },
     {
       "slug": "fishing",
@@ -360,12 +396,12 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-22",
+      "updated": "2026-12-28",
       "related": [
+        "urbex",
+        "treasure-chests",
         "datapads",
-        "frosted-skies",
-        "fishing",
-        "secret-lake"
+        "frosted-skies"
       ]
     },
     {
@@ -436,12 +472,12 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-24",
+      "updated": "2026-12-28",
       "related": [
+        "item-fragments",
         "carbon-fiber",
         "materials",
-        "rail-boots",
-        "fishing"
+        "rail-boots"
       ]
     },
     {
@@ -455,12 +491,12 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-28",
       "related": [
-        "beginner-guide",
-        "materials",
-        "platforms",
-        "quests"
+        "frosted-skies",
+        "daily-checklist",
+        "item-fragments",
+        "beginner-guide"
       ]
     },
     {
@@ -550,12 +586,12 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-28",
       "related": [
-        "beginner-guide",
+        "gauntlets",
+        "daily-checklist",
         "quests",
-        "materials",
-        "rail-boots"
+        "materials"
       ]
     },
     {
@@ -607,12 +643,12 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-25",
+      "updated": "2026-12-28",
       "related": [
+        "trading",
         "buying-checklist",
         "steam-deck",
-        "vs-heartopia-palia",
-        "beginner-guide"
+        "vs-heartopia-palia"
       ]
     },
     {
@@ -778,12 +814,12 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-22",
+      "updated": "2026-12-28",
       "related": [
-        "secret-loftian",
-        "pets",
-        "map",
-        "money-making"
+        "item-fragments",
+        "trading",
+        "treasure-chests",
+        "pets"
       ]
     },
     {
@@ -822,6 +858,120 @@
         "platforms",
         "map",
         "frosted-skies"
+      ]
+    },
+    {
+      "slug": "urbex",
+      "title": "Loftia Urbex Locations: All 11 Doors & Artifacts",
+      "shortTitle": "All 11 Urbex Doors",
+      "section": "Explore",
+      "format": "database",
+      "icon": "circuit-boards",
+      "nav": false,
+      "card": true,
+      "footer": false,
+      "plain": false,
+      "updated": "2026-12-28",
+      "related": [
+        "carbon-fiber",
+        "materials",
+        "datapads",
+        "map"
+      ]
+    },
+    {
+      "slug": "gauntlets",
+      "title": "All 19 Loftia Adventure Gauntlets: Rules & Tips",
+      "shortTitle": "All 19 Gauntlets",
+      "section": "Explore",
+      "format": "database",
+      "icon": "bounce-shoes",
+      "nav": false,
+      "card": true,
+      "footer": false,
+      "plain": false,
+      "updated": "2026-12-28",
+      "related": [
+        "scrambled-coordinates",
+        "frosted-skies",
+        "daily-checklist",
+        "item-fragments"
+      ]
+    },
+    {
+      "slug": "item-fragments",
+      "title": "Loftia Item Fragments & Particle Accelerator Guide",
+      "shortTitle": "Item Fragments & Shiny",
+      "section": "Databases",
+      "format": "database",
+      "icon": "estella-dreamy-snowflakes",
+      "nav": false,
+      "card": true,
+      "footer": false,
+      "plain": false,
+      "updated": "2026-12-28",
+      "related": [
+        "treasure-chests",
+        "trading",
+        "tools-upgrades",
+        "frosted-skies"
+      ]
+    },
+    {
+      "slug": "treasure-chests",
+      "title": "Loftia Treasure Chest Locations, Keys & Drops",
+      "shortTitle": "Treasure Chest Locations",
+      "section": "Explore",
+      "format": "database",
+      "icon": "locator",
+      "nav": false,
+      "card": true,
+      "footer": false,
+      "plain": false,
+      "updated": "2026-12-28",
+      "related": [
+        "item-fragments",
+        "frosted-skies",
+        "map",
+        "daily-checklist"
+      ]
+    },
+    {
+      "slug": "trading",
+      "title": "How to Trade in Loftia: Rules, Limits & Fair Prices",
+      "shortTitle": "Player Trading Guide",
+      "section": "Start",
+      "format": "platform",
+      "icon": "scrambled-coordinates",
+      "nav": false,
+      "card": true,
+      "footer": false,
+      "plain": false,
+      "updated": "2026-12-28",
+      "related": [
+        "item-fragments",
+        "treasure-chests",
+        "platforms",
+        "frosted-skies"
+      ]
+    },
+    {
+      "slug": "daily-checklist",
+      "title": "Loftia Daily Checklist: Reset Times & Sols Loop",
+      "shortTitle": "Daily Checklist & Reset",
+      "section": "Databases",
+      "format": "database",
+      "icon": "rainbow-trout",
+      "nav": false,
+      "card": true,
+      "footer": false,
+      "plain": false,
+      "updated": "2026-12-28",
+      "related": [
+        "money-making",
+        "frosted-skies",
+        "treasure-chests",
+        "pets"
       ]
     },
     {

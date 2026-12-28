@@ -314,6 +314,34 @@ for (const pc of catalog.reviewProsCons) {
   }
 }
 const actualIcons = fs.readdirSync('assets/loftia/icons').filter(f => f.endsWith('.webp')).length;
+if (!Array.isArray(catalog.urbexThemes) || catalog.urbexThemes.length !== 3) {
+  throw new Error(`catalog.json expected 3 urbexThemes entries, got ${catalog.urbexThemes?.length}`);
+}
+if (!Array.isArray(catalog.urbexArtifacts) || catalog.urbexArtifacts.length < 20) {
+  throw new Error(`catalog.json expected >=20 urbexArtifacts entries, got ${catalog.urbexArtifacts?.length}`);
+}
+if (!Array.isArray(catalog.gauntlets) || catalog.gauntlets.length !== 19) {
+  throw new Error(`catalog.json expected 19 gauntlets entries, got ${catalog.gauntlets?.length}`);
+}
+if (!Array.isArray(catalog.fragmentOutfits) || catalog.fragmentOutfits.length < 40) {
+  throw new Error(`catalog.json expected >=40 fragmentOutfits entries, got ${catalog.fragmentOutfits?.length}`);
+}
+if (!Array.isArray(catalog.chestDistricts) || catalog.chestDistricts.length !== 4) {
+  throw new Error(`catalog.json expected 4 chestDistricts entries, got ${catalog.chestDistricts?.length}`);
+}
+if (!Array.isArray(catalog.dailyTasks) || catalog.dailyTasks.length < 7) {
+  throw new Error(`catalog.json expected >=7 dailyTasks entries, got ${catalog.dailyTasks?.length}`);
+}
+if (!Array.isArray(catalog.petStyleBundles) || catalog.petStyleBundles.length !== 7) {
+  throw new Error(`catalog.json expected 7 petStyleBundles entries, got ${catalog.petStyleBundles?.length}`);
+}
+for (const arr of [catalog.urbexThemes, catalog.urbexArtifacts, catalog.gauntlets, catalog.fragmentOutfits, catalog.chestTypes, catalog.chestDistricts, catalog.tradingChannels, catalog.tradingBenchmarks, catalog.dailyTasks, catalog.wishingWellTiers, catalog.petStyleBundles]) {
+  for (const row of arr || []) {
+    if (row.icon && !fs.existsSync(`assets/loftia/icons/${row.icon}.webp`)) {
+      throw new Error(`Missing catalog icon file: assets/loftia/icons/${row.icon}.webp`);
+    }
+  }
+}
 const iconSource = mediaSources.assets.find(a => a.file === 'assets/loftia/icons/*.webp');
 if (!iconSource || iconSource.count !== actualIcons) {
   throw new Error(`media-sources.json icon count (${iconSource?.count}) !== actual icons directory (${actualIcons})`);
@@ -477,8 +505,56 @@ for (const entry of allEntries) {
   if (slug === 'map') {
     if (!html.includes(estellaTotalText)) throw new Error(`${file} missing dynamic Estella total (${estellaTotalText})`);
   }
-  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{ROADMAP_MILESTONES_') || html.includes('{{PATCH_HISTORY_TABLE}}') || html.includes('{{PATCH_CHANGES_') || html.includes('{{MAINTENANCE_TABLE}}') || html.includes('{{EA_PATCH_COUNT}}') || html.includes('{{MONEY_METHODS_TABLE}}') || html.includes('{{SELLING_CHANNELS_TABLE}}') || html.includes('{{MONEY_STATIONS_TABLE}}') || html.includes('{{CARBON_') || html.includes('{{SALVAGE_NODES_TABLE}}') || html.includes('{{REFINING_LV3_TABLE}}') || html.includes('{{MATERIALS_COUNT}}') || html.includes('{{TOOLS_COUNT}}') || html.includes('{{QUESTLINE_') || html.includes('{{MAIN_QUESTS_COUNT}}') || html.includes('{{SIDE_QUESTS_COUNT}}') || html.includes('{{REVIEW_')) {
+  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{ROADMAP_MILESTONES_') || html.includes('{{PATCH_HISTORY_TABLE}}') || html.includes('{{PATCH_CHANGES_') || html.includes('{{MAINTENANCE_TABLE}}') || html.includes('{{EA_PATCH_COUNT}}') || html.includes('{{MONEY_METHODS_TABLE}}') || html.includes('{{SELLING_CHANNELS_TABLE}}') || html.includes('{{MONEY_STATIONS_TABLE}}') || html.includes('{{CARBON_') || html.includes('{{SALVAGE_NODES_TABLE}}') || html.includes('{{REFINING_LV3_TABLE}}') || html.includes('{{MATERIALS_COUNT}}') || html.includes('{{TOOLS_COUNT}}') || html.includes('{{QUESTLINE_') || html.includes('{{MAIN_QUESTS_COUNT}}') || html.includes('{{SIDE_QUESTS_COUNT}}') || html.includes('{{REVIEW_') || html.includes('{{URBEX_') || html.includes('{{GAUNTLETS_') || html.includes('{{FRAGMENT_') || html.includes('{{PET_FRAGMENTS') || html.includes('{{CHEST_') || html.includes('{{TRADING_') || html.includes('{{DAILY_') || html.includes('{{RESET_SCHEDULE') || html.includes('{{WISHING_WELL') || html.includes('{{PET_STYLE') || html.includes('{{PENGUIN_LEVELS') || html.includes('{{PHOTO_MODE')) {
     throw new Error(`Unexpanded dynamic token in ${file}`);
+  }
+  if (slug === 'urbex') {
+    for (const secId of ['unlock-keycard', 'all-11-doors', 'computer-for-dummies', 'lockboxes-chests', 'faq']) {
+      if (!html.includes(`id="${secId}"`)) throw new Error(`${file} missing required section #${secId}`);
+    }
+    if (!html.includes('"@type":"FAQPage"') || !html.includes('Urbex Keycard') || !html.includes('Computer for Dummies')) {
+      throw new Error(`${file} missing FAQPage or core Urbex facts`);
+    }
+  }
+  if (slug === 'gauntlets') {
+    for (const secId of ['frosted-skies-gauntlets', 'coop-and-glider-rules', 'solo-and-clear-tips', 'faq']) {
+      if (!html.includes(`id="${secId}"`)) throw new Error(`${file} missing required section #${secId}`);
+    }
+    if (!html.includes('"@type":"FAQPage"') || !html.includes('Bonk, Bonk, Bonk') || !html.includes('Pretty Fly')) {
+      throw new Error(`${file} missing FAQPage or Frosted Skies gauntlets`);
+    }
+  }
+  if (slug === 'item-fragments') {
+    for (const secId of ['fragment-thresholds', 'best-farming-sources', 'particle-accelerator', 'pet-fragments', 'faq']) {
+      if (!html.includes(`id="${secId}"`)) throw new Error(`${file} missing required section #${secId}`);
+    }
+    if (!html.includes('"@type":"FAQPage"') || !html.includes('Particle Accelerator') || !html.includes('Rust Resistant Alloy')) {
+      throw new Error(`${file} missing FAQPage or Particle Accelerator facts`);
+    }
+  }
+  if (slug === 'treasure-chests') {
+    for (const secId of ['chest-types-keys', 'district-routes', 'fast-keys-trap', 'faq']) {
+      if (!html.includes(`id="${secId}"`)) throw new Error(`${file} missing required section #${secId}`);
+    }
+    if (!html.includes('"@type":"FAQPage"') || !html.includes('250 Dew') || !html.includes('5,000 Dew')) {
+      throw new Error(`${file} missing FAQPage or Cella key pricing facts`);
+    }
+  }
+  if (slug === 'trading') {
+    for (const secId of ['how-to-trade', 'rules-and-limits', 'trade-vs-vending', 'fair-trade-benchmarks', 'faq']) {
+      if (!html.includes(`id="${secId}"`)) throw new Error(`${file} missing required section #${secId}`);
+    }
+    if (!html.includes('"@type":"FAQPage"') || !html.includes('/trade') || !html.includes('100 meters')) {
+      throw new Error(`${file} missing FAQPage or official trading rules`);
+    }
+  }
+  if (slug === 'daily-checklist') {
+    for (const secId of ['reset-times', 'contribution-bins-sols', 'wishing-well', 'faq']) {
+      if (!html.includes(`id="${secId}"`)) throw new Error(`${file} missing required section #${secId}`);
+    }
+    if (!html.includes('"@type":"FAQPage"') || !html.includes('03:00 UTC') || !html.includes('Wishing Well')) {
+      throw new Error(`${file} missing FAQPage or daily reset facts`);
+    }
   }
   if (slug === 'questline') {
     for (const secId of ['act-breakdown', 'key-side-chains', 'stuck-checkpoints', 'endgame-and-counts', 'faq']) {

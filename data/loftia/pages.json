@@ -217,10 +217,10 @@
     "alt": "Loftia player indoors beside an adopted Duck pet wearing a straw hat and ribbon outfit",
     "caption": "An adopted Duck pet wearing unlocked headwear inside a decorated Loftia home.",
     "related": [
-      "beginner-guide",
-      "materials",
-      "platforms",
-      "quests"
+      "frosted-skies",
+      "daily-checklist",
+      "item-fragments",
+      "beginner-guide"
     ],
     "sections": [
       [
@@ -240,11 +240,11 @@
       ],
       [
         "Pet Friendship max level (Level 5), XP table, and Joanna's Pet Styles",
-        "<p>Earnable in-game pets reach a maximum of <strong>Friendship Level 5</strong> (paid Backer Boutique cosmetic pets do not use the friendship XP track). Buying or claiming a pet outfit does not unlock the pet itself—adopt the companion first, then equip unlocked styles and accessories.</p><p><strong>Frosted Skies Pet Styles (<em>All Paws on Deck</em>):</strong> After finishing <em>Too Many Spores Spoil the Soup (#28)</em> and <em>Fur-ther Investigation (#26)</em>, visit Joanna in the Hanging Gardens to start <strong>All Paws on Deck</strong>. Inspiring Joanna unlocks <strong>7 Pet Style bundles</strong> across Dogs, Cats, Alpacas, Tortoises, Ducks, and Penguins (you must have adopted the matching pet first to unlock each bundle).</p>{{PET_LEVELS_TABLE}}",
+        "<p>Every Loftia pet reaches <strong>Level 5 max friendship</strong>, unlocking emotes, pet accessories, and stronger habitat drops. Feed, pet, and walk with your companion daily to hit 3,000 total XP.</p>{{PET_LEVELS_TABLE}}<h3>Pet Penguin (200 Sols) &amp; Level 1–5 Rewards</h3><p>The <strong>Pet Penguin</strong> requires no location fragments: unlock it for <strong>200 Sols</strong> on the final page of the <a href=\"/loftia/frosted-skies/#kindwood-penguin\">Kindwood Tree Community Pass</a> (check our <a href=\"/loftia/daily-checklist/\">Daily Checklist</a> to earn 120+ Sols per day from Contribution Bins and Amani). Placed in a Pet Habitat, the Penguin can bring back <strong>3–5 Bloom</strong>, <strong>3–5 Chest Keys</strong>, or <strong>1 Golden Chest Key</strong>, and Frosted Skies also includes a Holiday Pet Hats bundle for all 7 pets.</p>{{PENGUIN_LEVELS_TABLE}}<figure><img src=\"/assets/loftia/frames/official-penguin-styles-snow.webp\" alt=\"Three Pet Penguin color styles standing in the snow during Loftia Frosted Skies\" width=\"960\" height=\"438\" loading=\"lazy\"><figcaption>Three Pet Penguin styles (Tuxedo, Blue, and Spotted) unlocked through Kindwood Tree and Joanna's Penguin Style bundle.</figcaption></figure><h3>Joanna's All 7 Pet Styles Bundles (25 Colors)</h3><p>After finishing <em>Too Many Spores Spoil the Soup</em> and <em>Fur-ther Investigation</em>, start <strong>All Paws on Deck</strong> with Joanna in The Hanging Gardens. Once you have adopted the matching pet, bring her the bundle items below and select <strong>Inspire</strong> to unlock every color in that set at once (Capybara does not have a Style bundle yet).</p>{{PET_STYLE_BUNDLES_TABLE}}<figure><img src=\"/assets/loftia/frames/official-pet-styles-menu.webp\" alt=\"Loftia Pets Style menu showing unlocked Alpaca color options\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Switch unlocked Pet Styles anytime inside the Pets -> Style customization menu.</figcaption></figure>",
         "friendship-level"
       ]
     ],
-    "updated": "December 22, 2026 · Frosted Skies Update"
+    "updated": "December 28, 2026 · Frosted Skies Update"
   },
   {
     "slug": "scrambled-coordinates",
@@ -261,10 +261,10 @@
     "alt": "Loftia main cast including Amani, Hazel, Herb, and Pebble gathered around an exploration device",
     "caption": "Main storyline NPCs during Loftia's shared exploration and adventure milestones.",
     "related": [
-      "beginner-guide",
+      "gauntlets",
+      "daily-checklist",
       "quests",
-      "materials",
-      "rail-boots"
+      "materials"
     ],
     "sections": [
       [
@@ -274,11 +274,11 @@
       ],
       [
         "Daily Goodies Chest, Blooms, and Frosted Skies Adventure updates",
-        "<p>Checking the Daily Goodies Chest before finishing Ryder's introductory adventure will not give coordinates—both <strong>Scrambled Coordinates</strong> and <strong>Blooms</strong> unlock in the chest only after you complete <em>Adventure Awaits!</em></p><div class='table-wrap'><table><thead><tr><th>Activity / Source</th><th>Coordinate Cost or Yield</th><th>Key Rule (Frosted Skies)</th></tr></thead><tbody><tr><td><strong>Intro Quest (Adventure Awaits!)</strong></td><td>Gather 3 -> Reward 15</td><td>Must be active before gathering in Loftia City</td></tr><tr><td><strong>Standard Cloud Adventure</strong></td><td>Costs 3 per run</td><td>Counts coordinates in both inventory and storage; Bloom Boost I &amp; II and Community XP bugs fixed in Frosted Skies</td></tr><tr><td><strong>Daily Goodies Chest</strong></td><td>Daily Coordinates &amp; Blooms</td><td>Unlocks after completing Ryder's intro adventure</td></tr></tbody></table></div><p><strong>New Frosted Skies Adventure Gauntlets:</strong> Finishing the <strong>Kindwood Tree</strong> World Project unlocks new Adventure Islands and <strong>three new Gauntlets</strong>—<em>Bonk, Bonk, Bonk</em> (team Hammer switches), <em>Echo</em> (light-pattern memory), and <em>Pretty Fly</em> (riding wind currents). Leaving Urbex early now asks for confirmation, and Treasure Hunt sign-up alerts display the exact district, area, and countdown.</p><figure><img src=\"/assets/loftia/frames/bounce-shoes-quest-hud.webp\" alt=\"Loftia island scene showing the travel hot air balloon and quest tracker at night\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Hot Air Balloons fast-travel between visited districts alongside Ryder's Airship runs.</figcaption></figure><p>Save your <strong>Blooms</strong> from Cloud Adventures and the Daily Goodies Chest for Tier 3–4 island <a href='/loftia/beginner-guide/#permits'>Permits</a> and alternative island layouts like the Autumn Island from Milo's shop.</p>",
+        "<p>Checking the Daily Goodies Chest before finishing Ryder's introductory adventure will not give coordinates—both <strong>Scrambled Coordinates</strong> and <strong>Blooms</strong> unlock in the chest only after you complete <em>Adventure Awaits!</em></p><div class='table-wrap'><table><thead><tr><th>Activity / Source</th><th>Coordinate Cost or Yield</th><th>Key Rule (Frosted Skies)</th></tr></thead><tbody><tr><td><strong>Intro Quest (Adventure Awaits!)</strong></td><td>Gather 3 -> Reward 15</td><td>Must be active before gathering in Loftia City</td></tr><tr><td><strong>Standard Cloud Adventure</strong></td><td>Costs 3 per run</td><td>Counts coordinates in both inventory and storage; Bloom Boost I &amp; II and Community XP bugs fixed in Frosted Skies</td></tr><tr><td><strong>Daily Goodies Chest</strong></td><td>Daily Coordinates &amp; Blooms</td><td>Unlocks after completing Ryder's intro adventure</td></tr></tbody></table></div><p><strong>New Frosted Skies Adventure Gauntlets:</strong> Finishing the <strong>Kindwood Tree</strong> World Project unlocks new Adventure Islands and <strong>three new Gauntlets</strong>—<em>Bonk, Bonk, Bonk</em> (team Hammer switches), <em>Echo</em> (light-pattern memory), and <em>Pretty Fly</em> (riding wind currents). Leaving Urbex early now asks for confirmation, and Treasure Hunt sign-up alerts display the exact district, area, and countdown.</p><figure><img src=\"/assets/loftia/frames/bounce-shoes-quest-hud.webp\" alt=\"Loftia island scene showing the travel hot air balloon and quest tracker at night\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Hot Air Balloons fast-travel between visited districts alongside Ryder's Airship runs.</figcaption></figure><p>Save your <strong>Blooms</strong> from Cloud Adventures and the Daily Goodies Chest for Tier 3–4 island <a href='/loftia/beginner-guide/#permits'>Permits</a> and alternative island layouts like the Autumn Island from Milo's shop.</p><p>Want the full list of all 19 Adventure Gauntlets—including which four require 2 players, where Gliders are disabled, and how to clear <em>Bonk, Bonk, Bonk</em>, <em>Echo</em>, and <em>Pretty Fly</em>? Check our searchable <a href=\"/loftia/gauntlets/\">All 19 Loftia Adventure Gauntlets guide</a> and <a href=\"/loftia/daily-checklist/\">Daily Checklist</a>.</p>",
         "adventures-blooms"
       ]
     ],
-    "updated": "December 22, 2026 · Frosted Skies Update"
+    "updated": "December 28, 2026 · Frosted Skies Update"
   },
   {
     "slug": "steam-deck",
@@ -577,7 +577,7 @@
   {
     "slug": "tools-upgrades",
     "shortTitle": "Tools & Stations",
-    "updated": "December 24, 2026 · Frosted Skies Update",
+    "updated": "December 28, 2026 · Frosted Skies Update",
     "format": "database",
     "filterJs": true,
     "title": "Loftia Tools & Stations Upgrade Guide (Hammer to Boots)",
@@ -592,15 +592,15 @@
     "caption": "In-game quest HUD tracking Bounce Shoes unlock and crafting during Everything Is Connected.",
     "firstScreenHtml": "{{TOOLS_TABLE}}",
     "related": [
+      "item-fragments",
       "carbon-fiber",
       "materials",
-      "rail-boots",
-      "fishing"
+      "rail-boots"
     ],
     "sections": [
       [
         "Recommended upgrade order (don't waste scarce materials)",
-        "<ol><li><strong>Refining Station Lv.1 &amp; Glider:</strong> Unlocked automatically during <em>Permission to Glide (#5)</em>.</li><li><strong>Collector Rod:</strong> Claim from Kassim in <em>Fish Are Friends (#12)</em>—you need it immediately for Central Lake research bundles.</li><li><strong>Project Station Lv.2 &amp; Refining Station Lv.2:</strong> Finish <em>Anadromous Odyssey</em> and a full Central Lake research page (build with Copper Scraps, Screws, Scrap Wire, Metal Plate, Plank).</li><li><strong>Hammer Lv.2 &amp; Pruners Lv.2:</strong> Clear <em>Heavy-Weight Titans</em> and <em>Murky Waters</em> to open Overgrowth boulders, Bauxite Ore, Bioluminescent Ivy, and Gridfall <a href='/loftia/materials/#drill-machine-gears'>Drill Machines</a> for Gears.</li><li><strong>Bounce Shoes:</strong> Claim the Central Lake Page 2 completion reward and craft with <strong>2 Aluminium Bar, 10 Resin, and 2 Banana Leather</strong>.</li><li><strong>Project Station Lv.3 &amp; Refining Station Lv.3:</strong> Finish <em>Keeping the Lights On</em> for Project Station Lv.3 (<strong>5 Electronic Scraps, 2 Rusted Metal, 10 Scrap Wire</strong>) and Museum Page 1 for Refining Station Lv.3 (<strong>5 Gears, 5 Magnets, 2 Power Cable</strong>).</li><li><strong>Hammer Lv.3, Locator &amp; Rail Boots:</strong> Clear <em>Advanced Mechanics</em> at the Museum to craft <strong>Hammer Lv.3</strong> (<strong>1 Hammer Lv.2, 5 Electronic Scraps, 3 Rust Resistant Alloy, 1 Lignin</strong>), farm <a href='/loftia/carbon-fiber/'>Carbon Fiber</a> for the <strong>Locator</strong> (5 Magnets, 2 Carbon Fiber, 2 Glass), then spend the 3 quest-reward Carbon Fiber on <a href='/loftia/rail-boots/'>Rail Boots</a> (5 Magnets, 3 Carbon Fiber).</li></ol><figure><img src=\"/assets/loftia/frames/project-station-lv3-ui.webp\" alt=\"In-game Project Station Lv.3 crafting interface displaying Hammer Lv.3 and advanced tool recipes\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Project Station Lv.3 unlocks Hammer Lv.3, Rail Boots, Collector Rod Lv.2, Hydrofarms, and Seed Makers.</figcaption></figure>",
+        "<ol><li><strong>Refining Station Lv.1 &amp; Glider:</strong> Unlocked automatically during <em>Permission to Glide (#5)</em>.</li><li><strong>Collector Rod:</strong> Claim from Kassim in <em>Fish Are Friends (#12)</em>—you need it immediately for Central Lake research bundles.</li><li><strong>Project Station Lv.2 &amp; Refining Station Lv.2:</strong> Finish <em>Anadromous Odyssey</em> and a full Central Lake research page (build with Copper Scraps, Screws, Scrap Wire, Metal Plate, Plank).</li><li><strong>Hammer Lv.2 &amp; Pruners Lv.2:</strong> Clear <em>Heavy-Weight Titans</em> and <em>Murky Waters</em> to open Overgrowth boulders, Bauxite Ore, Bioluminescent Ivy, and Gridfall <a href='/loftia/materials/#drill-machine-gears'>Drill Machines</a> for Gears.</li><li><strong>Bounce Shoes:</strong> Claim the Central Lake Page 2 completion reward and craft with <strong>2 Aluminium Bar, 10 Resin, and 2 Banana Leather</strong>.</li><li><strong>Project Station Lv.3 &amp; Refining Station Lv.3:</strong> Finish <em>Keeping the Lights On</em> for Project Station Lv.3 (<strong>5 Electronic Scraps, 2 Rusted Metal, 10 Scrap Wire</strong>) and Museum Page 1 for Refining Station Lv.3 (<strong>5 Gears, 5 Magnets, 2 Power Cable</strong>).</li><li><strong>Hammer Lv.3, Locator &amp; Rail Boots:</strong> Clear <em>Advanced Mechanics</em> at the Museum to craft <strong>Hammer Lv.3</strong> (<strong>1 Hammer Lv.2, 5 Electronic Scraps, 3 Rust Resistant Alloy, 1 Lignin</strong>), farm <a href='/loftia/carbon-fiber/'>Carbon Fiber</a> for the <strong>Locator</strong> (5 Magnets, 2 Carbon Fiber, 2 Glass), then spend the 3 quest-reward Carbon Fiber on <a href='/loftia/rail-boots/'>Rail Boots</a> (5 Magnets, 3 Carbon Fiber).</li></ol><figure><img src=\"/assets/loftia/frames/project-station-lv3-ui.webp\" alt=\"In-game Project Station Lv.3 crafting interface displaying Hammer Lv.3 and advanced tool recipes\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Project Station Lv.3 unlocks Hammer Lv.3, Rail Boots, Collector Rod Lv.2, Hydrofarms, and Seed Makers.</figcaption></figure><h3>Endgame Station: Particle Accelerator &amp; Frosted Skies Skins</h3><p>Once you finish the <strong>Build the Dome</strong> World Project (4 stages: 10, 14, 20, and 20 points) and unlock both Project Station Lv.3 and Refining Station Lv.3, you can craft the <strong>Particle Accelerator</strong> (5 Rust Resistant Alloy, 5 Circuit Boards, 10 Power Cable; 10 Energy; Processing Stations permit). It spends 1 Bloom to fuse duplicate outfits into glowing Shiny variants—see our <a href=\"/loftia/item-fragments/#particle-accelerator\">Item Fragments &amp; Particle Accelerator guide</a> before risking rare duplicates. Note that the Loftech and Mushroom Hydrofarms, Solar Panels, and Loftech Beehive added in Frosted Skies are cosmetic station skins for eligible Kickstarter rewards, while the Futuristic Project Station unlocks via the Dome's Community Rewards.</p>",
         "upgrade-order"
       ],
       [
@@ -680,10 +680,10 @@
     "alt": "Group of Loftia players gathered together on a shared neighborhood island",
     "caption": "Loftia supports solo progression alongside persistent multiplayer neighborhoods and co-op events.",
     "related": [
+      "trading",
       "buying-checklist",
       "steam-deck",
-      "vs-heartopia-palia",
-      "beginner-guide"
+      "vs-heartopia-palia"
     ],
     "sections": [
       [
@@ -698,7 +698,7 @@
       ],
       [
         "Multiplayer, solo play, Player Trading & cross-progression",
-        "<ul><li><strong>Solo friendly, always online:</strong> You can complete all 33 main quests and upgrade your island alone without joining a group, but offline play is not supported.</li><li><strong>Co-op &amp; Instanced Farms:</strong> Share floating-island neighborhoods, decorate houses with friends, and join <strong>instanced hourly Community Farm</strong> sessions (multiple groups can participate simultaneously) and Treasure Hunts.</li><li><strong>Player Trading (added in Frosted Skies):</strong> Both players must be in the <strong>same world</strong> and within <strong>100 meters</strong> of each other—then interact directly or type <code>/trade PlayerName</code> in chat to offer up to <strong>4 eligible items plus Dews</strong> each, preview both offers, and chat before confirming. Trading is disabled inside Adventures.</li><li><strong>Multiple platforms:</strong> Cross-play across PC/Mac storefronts (Steam &amp; Epic) is live; full console cross-play is still being evaluated ahead of Switch 2027, and owning Loftia on separate storefronts requires a copy per platform.</li></ul>",
+        "<ul><li><strong>Solo friendly, always online:</strong> You can complete all 33 main quests and upgrade your island alone without joining a group, but offline play is not supported.</li><li><strong>Co-op &amp; Instanced Farms:</strong> Share floating-island neighborhoods, decorate houses with friends, and join <strong>instanced hourly Community Farm</strong> sessions (multiple groups can participate simultaneously) and Treasure Hunts.</li><li><strong>Player Trading (added in Frosted Skies):</strong> Both players must be in the <strong>same world</strong> and within <strong>100 meters</strong> of each other—then interact directly or type <code>/trade PlayerName</code> in chat to offer up to <strong>4 eligible items plus Dews</strong> each, preview both offers, and chat before confirming. Trading is disabled inside Adventures.</li><li><strong>Multiple platforms:</strong> Cross-play across PC/Mac storefronts (Steam &amp; Epic) is live; full console cross-play is still being evaluated ahead of Switch 2027, and owning Loftia on separate storefronts requires a copy per platform.</li></ul><p>For step-by-step <code>/trade</code> commands, stack limits, full-backpack overflow to Personal Storage, and Vending Machine vs. Share Box trade benchmarks, see our full <a href=\"/loftia/trading/\">How to Trade in Loftia guide</a>.</p>",
         "multiplayer"
       ],
       [
@@ -712,7 +712,7 @@
         "codes-drops"
       ]
     ],
-    "updated": "December 25, 2026 · Frosted Skies Update"
+    "updated": "December 28, 2026 · Frosted Skies Update"
   },
   {
     "slug": "quests",
@@ -874,10 +874,10 @@
     "caption": "Unlabeled overhead overview of The Hanging Gardens; pair with the 16-zone directory above to match Central Lake, Bamboo Forest, Overgrowth, The Grove, Windmill Island, and Secret Lake.",
     "firstScreenHtml": "{{MAP_TABLE}}",
     "related": [
-      "fishing",
-      "materials",
-      "secret-lake",
-      "quests"
+      "urbex",
+      "treasure-chests",
+      "datapads",
+      "frosted-skies"
     ],
     "sections": [
       [
@@ -897,11 +897,11 @@
       ],
       [
         "Holiday Chests (until Jan 26, 2027) & chest farming routes",
-        "<p><strong>Holiday Chests</strong> run across the Frosted Skies update through <strong>January 26, 2027</strong>, dropping fragments for five winter outfits (<em>Cozy, Snow Angel, Nutcracker, Snowpal, and Woodland Fawn</em>). After January 26, remaining fragments rotate into Cella's Key Shop. <strong>The Season of Giving</strong> chest bonus event ended on <strong>Monday, December 21, 2026 at 12:00 PM EST</strong>, returning regular and Golden Chests to standard stacks while Holiday Chests remain live.</p><ul><li><strong>Keys &amp; Cella's Gift Box:</strong> Each Holiday Chest requires <strong>3 Purple Keys</strong>—save keys for Holiday Chests first, or buy keyless <strong>Holiday Gift Boxes</strong> for 400 Dew at Cella's Key Shop (see our <a href='/loftia/frosted-skies/'>Frosted Skies guide</a> for Estella's Holiday Shop and Snow Piles).</li><li><strong>All 6 Holiday Chest zones:</strong> Sweep <strong>Loftia City</strong> (rooftops &amp; Hills edges), <strong>The Hanging Gardens</strong> (Bamboo Forest, Overgrowth ledges &amp; Windmill Island), <strong>Gridfall</strong> (Historical Quarter rooftops &amp; Concrete Jungle), your <strong>Neighborhood</strong>, <strong>Cloud Adventures</strong>, and <strong>Gridfall Urbex</strong> interiors.</li><li><strong>Golden Chest tip:</strong> Patch #5 removed 1-star Uncommon fragments from Golden Chests across all three districts, making Golden Chest sweeps the fastest way to finish Duck, Alpaca, and Tortoise 50-piece pet unlocks alongside <a href='/loftia/materials/'>Gridfall materials</a>.</li></ul><figure><img src=\"/assets/loftia/frames/gridfall-historical-quarter.webp\" alt=\"Gridfall Historical Quarter overlook with rooftops and upper rail ledges where chests spawn\" width=\"960\" height=\"600\" loading=\"lazy\"><figcaption>Sweep elevated rooftops in Gridfall Historical Quarter with Bounce Shoes or Rail Boots during Holiday Chest runs.</figcaption></figure><p>Hunting district lore collectibles while sweeping chests? Use our searchable <a href='/loftia/datapads/'>All 30 Datapad Locations database</a> covering all 10 entries each in Loftia City, The Hanging Gardens, and Gridfall.</p>",
+        "<p><strong>Holiday Chests</strong> run across the Frosted Skies update through <strong>January 26, 2027</strong>, dropping fragments for five winter outfits (<em>Cozy, Snow Angel, Nutcracker, Snowpal, and Woodland Fawn</em>). After January 26, remaining fragments rotate into Cella's Key Shop. <strong>The Season of Giving</strong> chest bonus event ended on <strong>Monday, December 21, 2026 at 12:00 PM EST</strong>, returning regular and Golden Chests to standard stacks while Holiday Chests remain live.</p><ul><li><strong>Keys &amp; Cella's Gift Box:</strong> Each Holiday Chest requires <strong>3 Purple Keys</strong>—save keys for Holiday Chests first, or buy keyless <strong>Holiday Gift Boxes</strong> for 400 Dew at Cella's Key Shop (see our <a href='/loftia/frosted-skies/'>Frosted Skies guide</a> for Estella's Holiday Shop and Snow Piles).</li><li><strong>All 6 Holiday Chest zones:</strong> Sweep <strong>Loftia City</strong> (rooftops &amp; Hills edges), <strong>The Hanging Gardens</strong> (Bamboo Forest, Overgrowth ledges &amp; Windmill Island), <strong>Gridfall</strong> (Historical Quarter rooftops &amp; Concrete Jungle), your <strong>Neighborhood</strong>, <strong>Cloud Adventures</strong>, and <strong>Gridfall Urbex</strong> interiors.</li><li><strong>Golden Chest tip:</strong> Patch #5 removed 1-star Uncommon fragments from Golden Chests across all three districts, making Golden Chest sweeps the fastest way to finish Duck, Alpaca, and Tortoise 50-piece pet unlocks alongside <a href='/loftia/materials/'>Gridfall materials</a>.</li></ul><figure><img src=\"/assets/loftia/frames/gridfall-historical-quarter.webp\" alt=\"Gridfall Historical Quarter overlook with rooftops and upper rail ledges where chests spawn\" width=\"960\" height=\"600\" loading=\"lazy\"><figcaption>Sweep elevated rooftops in Gridfall Historical Quarter with Bounce Shoes or Rail Boots during Holiday Chest runs.</figcaption></figure><p>Hunting district lore collectibles while sweeping chests? Use our searchable <a href='/loftia/datapads/'>All 30 Datapad Locations database</a> covering all 10 entries each in Loftia City, The Hanging Gardens, and Gridfall.</p><p>Looking for non-seasonal chest loops or Gridfall indoor doors? Use our dedicated <a href=\"/loftia/treasure-chests/\">Treasure Chest Locations &amp; Outfit Drops guide</a> (all 3 districts, 5 fixed Golden Chest spots per district, and 20-minute respawn routes) and our <a href=\"/loftia/urbex/\">All 11 Gridfall Urbex Doors &amp; Artifacts guide</a>.</p>",
         "chests"
       ]
     ],
-    "updated": "December 22, 2026 · Frosted Skies Update"
+    "updated": "December 28, 2026 · Frosted Skies Update"
   },
   {
     "slug": "ja",
@@ -1042,6 +1042,375 @@
       ]
     ],
     "updated": "December 22, 2026 · Frosted Skies Update"
+  },
+  {
+    "slug": "urbex",
+    "title": "Loftia Urbex Locations: All 11 Doors & Artifacts",
+    "fullTitle": "Loftia Urbex Locations: All 11 Doors & Artifacts",
+    "shortTitle": "All 11 Urbex Doors",
+    "description": "Find all {{URBEX_DOORS_COUNT}} Gridfall Urbex doors in Loftia: Office, Residential & Underground drops, 20 artifacts, Hope.exe books & Hammer Lv.3 routes.",
+    "cardHint": "All 11 Gridfall Urbex doors (Office, Residential, Underground), 20 artifacts, Locator & Hope.exe books.",
+    "updated": "December 28, 2026 · Frosted Skies Update",
+    "format": "database",
+    "filterJs": true,
+    "image": "frames/official-urbex-office-locator-scan.webp",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "alt": "Loftia player scanning a Gridfall Office Urbex floor with the green Locator ring to find hidden artifacts",
+    "caption": "Inside a Gridfall Office Urbex room: trigger the green Locator ring to reveal hidden artifact and Hope.exe quest spots.",
+    "answer": "The Gridfall contains 11 Urbex doors split across three themes: 3 Office doors (Historical Quarter and Concrete Jungle), 3 Residential doors (West Gridfall and Patchwork Plaza), and 5 Underground doors. Unlock the Urbex Keycard from Mita during Beneath the Surface, bring a charged Battery and Locator (from The Art of Letting Go), and check the filterable table below for all 20 artifacts, salvage materials, and Hope.exe Computer for Dummies books.",
+    "firstScreenHtml": "{{URBEX_ARTIFACTS_TABLE}}",
+    "related": [
+      "carbon-fiber",
+      "materials",
+      "datapads",
+      "map"
+    ],
+    "sections": [
+      [
+        "How to unlock Urbex (Keycard, Battery & Locator)",
+        "<p>Every Urbex entrance sits in <strong>The Gridfall</strong>, but you need three items before clearing rooms efficiently:</p><ol><li><strong>Urbex Keycard:</strong> Progress the Gridfall main story to <em>Beneath the Surface</em> and speak with <strong>Mita</strong> around Patchwork Plaza to receive the keycard. One keycard unlocks all 11 doors permanently.</li><li><strong>Charged Battery:</strong> Several high-tier doors spend Battery charge (2, 5, or 10 Energy depending on the door) to open. Charge your Battery before entering Gridfall so you never stall mid-route.</li><li><strong>Locator Tool:</strong> Craft the Locator during <em>The Art of Letting Go</em> (5 Magnets, 2 Carbon Fiber, 2 Glass) to scan glowing floor spots for artifacts and quest books inside Urbex rooms.</li></ol><p>Rooms behind each door rotate their layouts over time, so revisiting a previously cleared door still yields fresh artifact spots and rooftop exits. Since Frosted Skies, exiting an Urbex room early also triggers a confirmation prompt to prevent accidental leave-clicks.</p>",
+        "unlock-keycard"
+      ],
+      [
+        "All 11 Urbex doors by theme (Office, Residential & Underground)",
+        "<p>Each of the three Urbex themes draws from its own artifact pool and secondary salvage materials. Pick the door theme that matches your Museum bundle or crafting bottleneck:</p>{{URBEX_DOORS_TABLE}}<figure><img src=\"/assets/loftia/frames/gridfall-historical-quarter.webp\" alt=\"Gridfall Historical Quarter street leading to starter Office and Underground Urbex entrances\" width=\"960\" height=\"600\" loading=\"lazy\"><figcaption>Historical Quarter holds two Office doors and the easiest low-energy Underground starter door.</figcaption></figure><p>Artifact spots respawn <strong>3 minutes</strong> after harvesting. Common spots mostly yield Battered artifacts (ideal for daily Gridfall Contribution Bins), while rare spots lean toward Spotless variants needed for Museum Research Station sets.</p>",
+        "all-11-doors"
+      ],
+      [
+        "Where to find Computer for Dummies (Hope.exe quest)",
+        "<p>During Atlas's main quest <strong>Hope.exe</strong>, you must collect <strong>3 Computer for Dummies books</strong>. These quest books spawn exclusively inside <strong>Office Urbex</strong> rooms—enter either of the two Office doors in the Historical Quarter or the Office door in Concrete Jungle, activate your Locator, and dig every glowing floor spot.</p><p>Once you hold all three books, deliver them to the <strong>Archivist on Museum Island</strong>, repair the cave PC cables, and power up the terminal to advance the main storyline (see our <a href=\"/loftia/questline/\">full 61-quest database</a> for exact prerequisites).</p>",
+        "computer-for-dummies"
+      ],
+      [
+        "Indoor Lockboxes, Chests & Carbon Fiber prep",
+        "<p>Urbex interiors are not just for artifacts—they also spawn high-value tool lockboxes and clothing chests:</p><ul><li><strong>Hammer Lockboxes (Hammer Lv.3):</strong> Break chained lockboxes inside Residential and Concrete Jungle routes to farm <a href=\"/loftia/carbon-fiber/\">Carbon Fiber</a> without waiting on outdoor car piles.</li><li><strong>Pruners Lockboxes (Pruners Lv.3):</strong> Open overgrown lockboxes for <strong>Power Cable</strong>, a key ingredient for the <a href=\"/loftia/item-fragments/#particle-accelerator\">Particle Accelerator</a> and late-game stations.</li><li><strong>Urbex Chests &amp; Holiday Chests:</strong> Carry spare Chest Keys into every run; both standard clothing chests and seasonal Holiday Chests (through January 26, 2027) spawn inside Urbex rooms.</li></ul><p>Need to upgrade your Hammer or Refining Station first? Follow the step-by-step recipe chain in our <a href=\"/loftia/tools-upgrades/\">Tools &amp; Stations Upgrade Guide</a>.</p>",
+        "lockboxes-chests"
+      ]
+    ],
+    "faq": [
+      [
+        "How many Urbex doors are in Loftia?",
+        "There are 11 Urbex doors in The Gridfall: 3 Office doors (2 in Historical Quarter, 1 in Concrete Jungle), 3 Residential doors (2 in West Gridfall, 1 in Patchwork Plaza), and 5 Underground doors."
+      ],
+      [
+        "How do you get the Urbex Keycard in Loftia?",
+        "Progress the main storyline into The Gridfall until you reach Beneath the Surface, then speak with Mita near Patchwork Plaza to receive the permanent Urbex Keycard."
+      ],
+      [
+        "Where do you find Computer for Dummies for Hope.exe?",
+        "Enter any Office Urbex door (Historical Quarter or Concrete Jungle) and scan the floor with your Locator to dig up all 3 Computer for Dummies books, then bring them to the Archivist on Museum Island."
+      ],
+      [
+        "How often do Urbex artifact spots respawn?",
+        "Urbex artifact spots respawn 3 minutes after you harvest them, and indoor layouts rotate so revisiting the same door remains worthwhile."
+      ]
+    ]
+  },
+  {
+    "slug": "gauntlets",
+    "title": "All 19 Loftia Adventure Gauntlets: Rules & Tips",
+    "fullTitle": "All 19 Loftia Adventure Gauntlets: Rules & Tips",
+    "shortTitle": "All 19 Gauntlets",
+    "description": "Every Loftia Adventure Gauntlet ({{GAUNTLETS_COUNT}} total): which 4 require 2 players, where Gliders work, Frosted Skies new gauntlets & clear strategies.",
+    "cardHint": "Search all 19 Adventure Gauntlets: 4 two-player courses, Glider bans, and Frosted Skies new gauntlets.",
+    "updated": "December 28, 2026 · Frosted Skies Update",
+    "format": "database",
+    "filterJs": true,
+    "image": "frames/official-gauntlet-high-bloom-drop-it.webp",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "alt": "Four Loftia players tackling Adventure Gauntlets It's High Bloom and Drop It with a 3:11 countdown timer",
+    "caption": "An Adventure run on Grassy Islands displays both active gauntlets (It's High Bloom and Drop It) under the 4-minute mission timer.",
+    "answer": "Loftia has 19 Adventure Gauntlets in total: 16 classic Grassy Island courses plus 3 Frosted Skies gauntlets (Bonk, Bonk, Bonk, Echo, and Pretty Fly) unlocked by finishing the Kindwood Tree World Project. Every Adventure costs 3 Scrambled Coordinates, lasts 4 minutes with two gauntlets, disables the Propeller everywhere, and requires 2 players on exactly four classic courses: It's High Bloom, Smooth Operation, Fly High, and Split Paths.",
+    "firstScreenHtml": "{{GAUNTLETS_TABLE}}",
+    "related": [
+      "scrambled-coordinates",
+      "frosted-skies",
+      "daily-checklist",
+      "item-fragments"
+    ],
+    "sections": [
+      [
+        "Frosted Skies: 3 new Adventure Gauntlets",
+        "<p>Completing the <a href=\"/loftia/frosted-skies/#kindwood-penguin\">Kindwood Tree World Project</a> unlocks new Adventure Islands featuring three Frosted Skies gauntlets:</p><ul><li><strong>Bonk, Bonk, Bonk:</strong> Hunt down hidden switches and hit them with your <strong>Hammer</strong>. In a party, split across different lanes so switches activate before timers reset.</li><li><strong>Echo:</strong> Watch a sequence of lights flash, then repeat the exact pattern. Calling out positions or assigning one panel per teammate clears it cleanly on the first try.</li><li><strong>Pretty Fly:</strong> Ride vertical wind currents from pillar to pillar. Glide into the next updraft while staying near the top of your arc rather than dropping to the base.</li></ul>",
+        "frosted-skies-gauntlets"
+      ],
+      [
+        "Two-player gauntlets & Glider / Propeller rules",
+        "<p>Before jumping into a gap, check the Glider column in the table above—missing a jump on a <strong>No Glider</strong> course drops you straight down and eats precious seconds from the 4-minute Adventure clock.</p><ul><li><strong>Propeller disabled everywhere:</strong> None of the 19 gauntlets allow the Glider Propeller boost.</li><li><strong>Only 6 classic gauntlets allow the Glider:</strong> <em>Under Pressure</em>, <em>Fly High</em>, <em>Spin To Win</em>, <em>Beam Me Up</em>, <em>High Roller</em>, and <em>Split Paths</em> (plus wind-current gliding in <em>Pretty Fly</em>).</li><li><strong>Only 4 classic gauntlets require 2 players:</strong> <em>It's High Bloom</em>, <em>Smooth Operation</em>, <em>Fly High</em>, and <em>Split Paths</em>. When playing in a public group, trigger the in-gauntlet help request ping so nearby teammates warp over.</li></ul><figure><img src=\"/assets/loftia/frames/official-gauntlet-fly-high-twisted-metals.webp\" alt=\"Loftia player crossing an elevated steel girder during Twisted Metals and Fly High Adventure Gauntlets\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Twisted Metals disables the Glider on narrow steel beams, while Fly High requires a second player and allows gliding.</figcaption></figure>",
+        "coop-and-glider-rules"
+      ],
+      [
+        "Solo tricks, Bloom rewards & stuck recovery",
+        "<p>Each Adventure run costs <strong>3 Scrambled Coordinates</strong> at Ryder's Airship (see our <a href=\"/loftia/scrambled-coordinates/\">Scrambled Coordinates guide</a> to farm free coordinates from the Daily Goodies Chest). Every cleared mission and gauntlet pays <strong>Bloom</strong>, and equipping the <strong>Completionist Bonus</strong> perk awards an extra Bloom for finishing every objective on the island, alongside a guaranteed purple chest (2–3 outfit fragments).</p><ul><li><strong>Convey Your Way quick solution:</strong> Use the environment buttons to shift platforms under the falling ball, pick the ball up onto the conveyor belt, and hit the adjacent belt button so it drops onto the target switch underneath.</li><li><strong>Stuck or trapped?</strong> Open the pause menu and choose <strong>Return to Start</strong> to reset your character immediately without abandoning the island.</li><li><strong>Bloom Boost fixes:</strong> Frosted Skies fixed Bloom Boost I and II plus missing Community Experience in Adventures, making full clears much more reliable for <a href=\"/loftia/item-fragments/\">Item Fragments</a> and Bloom farming.</li></ul>",
+        "solo-and-clear-tips"
+      ]
+    ],
+    "faq": [
+      [
+        "How many Adventure Gauntlets are in Loftia?",
+        "There are 19 Adventure Gauntlets in Early Access: 16 classic Grassy Island gauntlets plus 3 Frosted Skies gauntlets (Bonk, Bonk, Bonk, Echo, and Pretty Fly)."
+      ],
+      [
+        "Which Loftia gauntlets require two players?",
+        "Four classic gauntlets require a second player: It's High Bloom, Smooth Operation, Fly High, and Split Paths. Use the in-gauntlet help ping when running with other players."
+      ],
+      [
+        "Why can't I use my Glider or Propeller in a gauntlet?",
+        "Every gauntlet disables the Propeller, and 10 of the 16 classic gauntlets also disable the Glider. Only Under Pressure, Fly High, Spin To Win, Beam Me Up, High Roller, Split Paths, and Pretty Fly allow gliding."
+      ],
+      [
+        "How do you unlock Bonk, Bonk, Bonk, Echo, and Pretty Fly?",
+        "Finish the Kindwood Tree World Project in Loftia City to unlock the new Adventure Islands that rotate these three Frosted Skies gauntlets."
+      ]
+    ]
+  },
+  {
+    "slug": "item-fragments",
+    "title": "Loftia Item Fragments & Particle Accelerator Guide",
+    "fullTitle": "Loftia Item Fragments & Particle Accelerator Guide",
+    "shortTitle": "Item Fragments & Shiny",
+    "description": "Loftia Item Fragments guide: 15, 30 & 50 fragment outfit tiers across {{FRAGMENT_OUTFITS_COUNT}} sets, best farming routes, and Particle Accelerator shiny recipe.",
+    "cardHint": "All 43 outfit fragment sets (15/30/50 tiers), winter drops, and Particle Accelerator Shiny fusion recipe.",
+    "updated": "December 28, 2026 · Frosted Skies Update",
+    "format": "database",
+    "filterJs": true,
+    "image": "frames/official-frosted-skies-5-outfits.webp",
+    "imageWidth": 960,
+    "imageHeight": 487,
+    "alt": "All five Frosted Skies winter fragment outfits in Loftia: Snow Angel, Nutcracker, Woodland Fawn, Snowpal, and Cozy",
+    "caption": "All five Frosted Skies outfits (Snow Angel, Nutcracker, Woodland Fawn, Snowpal, and Cozy) drop from Holiday Chests through January 26, 2027.",
+    "answer": "Loftia outfits combine automatically once you collect 15 fragments for Uncommon pieces, 30 for Rare pieces, or 50 for Very Rare pieces (Datapad Solarpunk clothes need just 2 fragments). Farm fragments fastest from district chests, Holiday Chests (until January 26, 2027), Adventure end chests, and hourly Community Farms, then swap extras via Player Trading or fuse duplicate outfits into glowing Shiny variants at the Particle Accelerator (Project Station Lv.3: 5 Rust Resistant Alloy, 5 Circuit Boards, 10 Power Cable).",
+    "firstScreenHtml": "{{FRAGMENT_OUTFITS_TABLE}}",
+    "related": [
+      "treasure-chests",
+      "trading",
+      "tools-upgrades",
+      "frosted-skies"
+    ],
+    "sections": [
+      [
+        "Fragment thresholds (15 / 30 / 50) & chest math",
+        "<p>You never have to craft finished outfits manually—once your inventory reaches the threshold for a specific hat, top, bottom, or shoe piece, it converts into a wearable cosmetic in your Appearance menu.</p><ul><li><strong>Uncommon (15 fragments):</strong> ~4–5 standard chests (3–4 fragments each) or 3–4 Golden Chests (4–5 fragments each) if every drop matched one piece.</li><li><strong>Rare (30 fragments):</strong> ~8–10 standard chests or 6–8 Golden Chests per piece.</li><li><strong>Very Rare (50 fragments):</strong> ~13–17 standard chests or 10–13 Golden Chests per piece. Patch #5 removed 1-star Uncommon drops from Golden Chests across all three districts, making Golden Chests far more efficient for Rare and Very Rare sets.</li><li><strong>Datapads Special (2 fragments):</strong> Solarpunk clothing pieces only require 2 fragments each from our <a href=\"/loftia/datapads/\">All 30 Datapads route</a>.</li></ul><p>Because each chest draws from its district's entire pool, focus on one district at a time and check the clothing icon painted on the chest lid so you only spend keys on slots you still need.</p>",
+        "fragment-thresholds"
+      ],
+      [
+        "6 best ways to farm Item Fragments fast",
+        "<ol><li><strong>District Treasure Chests &amp; Golden Chests:</strong> Standard chests drop 3–4 fragments and Golden Chests drop 4–5 on a 20-minute respawn. Use our <a href=\"/loftia/treasure-chests/\">Treasure Chest Locations guide</a> to match outfits to districts.</li><li><strong>Holiday Chests (Priority until Jan 26, 2027):</strong> Spend standard Chest Keys on Holiday Chests first to finish Cozy, Snow Angel, Nutcracker, Woodland Fawn, and Snowpal before they move to Cella's Key Shop rotation.</li><li><strong>Hourly Community Farm (:00):</strong> Reaching Rank D or higher awards Item Fragments with zero key cost—and Frosted Skies instancing ensures every group gets a slot.</li><li><strong>Adventure End Chests:</strong> Completing an <a href=\"/loftia/gauntlets/\">Adventure run</a> guarantees a purple end chest paying 2–3 fragments plus Bloom.</li><li><strong>Cella's Key Shop Rotation:</strong> Buy missing fragments directly when featured in Cella's rotating inventory.</li><li><strong>Direct Player Trading &amp; Vending Machines:</strong> Item Fragments have their own dedicated tab in both <a href=\"/loftia/trading/\">Player Trading</a> and Neighborhood Vending Machines—swapping duplicate pieces 1:1 with other players cuts grind time in half.</li></ol><figure><img src=\"/assets/loftia/frames/frosted-skies-fragments-snowball.webp\" alt=\"Loftia inventory showing Item Fragments tab during the Frosted Skies winter event\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Track collected cosmetic pieces inside the dedicated Item Fragments inventory tab before trading or opening more chests.</figcaption></figure>",
+        "best-farming-sources"
+      ],
+      [
+        "How to make the Particle Accelerator & fuse Shiny outfits",
+        "<p>Duplicate outfits are not wasted—the <strong>Particle Accelerator</strong> fuses two copies of the same cosmetic into a glowing <strong>Shiny variant</strong> with customizable spark effects.</p><ul><li><strong>Unlock prerequisites:</strong> Finish the <strong>Build the Dome</strong> World Project (4 stages: 10, 14, 20, and 20 points), unlock <strong>Project Station Lv.3</strong> (repair 3 lampposts in <em>Keeping the Lights On</em> and talk to Milo), and unlock <strong>Refining Station Lv.3</strong> (Museum Research Station Page 1).</li><li><strong>Exact crafting recipe (Project Station Lv.3):</strong> <strong>5x Rust Resistant Alloy</strong> (refined from 25 Rusted Metal), <strong>5x Circuit Boards</strong> (refined from 25 Electronic Scraps), and <strong>10x Power Cable</strong>. Costs 10 Energy and crafts in 10 seconds (recycles for 100% of its ingredients).</li><li><strong>Placement permit:</strong> Shares the <em>Processing Stations</em> permit with your Refining Station (starts with 1 slot; upgrading to 2 slots costs 300 Dew).</li><li><strong>Fusion cost &amp; failure warning:</strong> Each attempt costs <strong>1 Bloom</strong> plus a duplicate clothing item. If the roll fails, <strong>the duplicate is consumed</strong> and you keep only your single original piece—never gamble your only spare of a seasonal or favorite item unless you are prepared to lose it.</li></ul><figure><img src=\"/assets/loftia/frames/project-station-lv3-ui.webp\" alt=\"Project Station Lv.3 crafting menu in Loftia\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Upgrade to Project Station Lv.3 via Milo in Gridfall to unlock the Particle Accelerator alongside Hammer Lv.3 and Rail Boots.</figcaption></figure>",
+        "particle-accelerator"
+      ],
+      [
+        "Pet fragments & location pieces",
+        "<p>Pets use a separate collection counter from clothing fragments. Only the Frosted Skies Penguin skips fragments completely (200 Sols at the Kindwood Tree):</p>{{PET_FRAGMENTS_TABLE}}<p>See our <a href=\"/loftia/pets/\">All 7 Pets &amp; Joanna's Pet Styles guide</a> for full unlock quests, Level 5 XP totals, and all 25 unlockable pet colors.</p>",
+        "pet-fragments"
+      ]
+    ],
+    "faq": [
+      [
+        "How many Item Fragments do you need to unlock an outfit piece in Loftia?",
+        "Uncommon pieces require 15 fragments, Rare pieces require 30 fragments, and Very Rare pieces require 50 fragments. Solarpunk clothes from Datapads are an exception at just 2 fragments per piece."
+      ],
+      [
+        "How do you craft the Particle Accelerator in Loftia?",
+        "Complete the Build the Dome World Project, then craft the Particle Accelerator at Project Station Lv.3 using 5 Rust Resistant Alloy, 5 Circuit Boards, and 10 Power Cable (10 Energy). You also need Refining Station Lv.3 to refine the alloy and circuit boards."
+      ],
+      [
+        "Does the Particle Accelerator destroy your original outfit if it fails?",
+        "No. Your original base item is safe, but a failed shiny fusion permanently consumes the duplicate copy and the 1 Bloom fee."
+      ],
+      [
+        "What happens to Frosted Skies outfit fragments after January 26, 2027?",
+        "Holiday Chests leave the world on January 26, 2027, and fragments for Cozy, Snow Angel, Nutcracker, Woodland Fawn, and Snowpal move into Cella's Key Shop rotation."
+      ]
+    ]
+  },
+  {
+    "slug": "treasure-chests",
+    "title": "Loftia Treasure Chest Locations, Keys & Drops",
+    "fullTitle": "Loftia Treasure Chest Locations, Keys & Drops",
+    "shortTitle": "Treasure Chest Locations",
+    "description": "Loftia Treasure Chest locations across all 3 districts & Neighborhood: 5 fixed Golden Chest spots per district, 20-min respawn, outfit pools & key tips.",
+    "cardHint": "All 3 districts + Neighborhood chest routes, 5 fixed Golden spots/zone, 20-min respawn & key pricing trap.",
+    "updated": "December 28, 2026 · Frosted Skies Update",
+    "format": "database",
+    "filterJs": true,
+    "image": "frames/official-treasure-hunt-the-hills.webp",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "alt": "Loftia Treasure Hunt event active in The Hills with a 00:25 countdown banner on screen",
+    "caption": "Hourly Treasure Hunts at :30 (such as The Hills shown above) are the best free source of Chest Keys and bonus purple/golden chests.",
+    "answer": "Every main Loftia district has 4 standard chest areas and 5 fixed Golden Chest spots, all respawning 20 minutes after you open them. Match your farming district to the outfit pool you want below, inspect the hat/shirt/pants/shoes icon on each chest before spending a key, join hourly Treasure Hunts at :30 for free keys, and never buy Scrap Bits from Cella (100 bits cost 1,000 Dew, while a ready-made Chest Key costs just 250 Dew).",
+    "firstScreenHtml": "{{CHEST_DISTRICTS_TABLE}}",
+    "related": [
+      "item-fragments",
+      "frosted-skies",
+      "map",
+      "daily-checklist"
+    ],
+    "sections": [
+      [
+        "Chest types, keys & respawn timers",
+        "<p>Loftia separates exploration chests into four tiers. Prioritize <strong>Holiday Chests</strong> with standard Chest Keys until January 26, 2027, and save <strong>Golden Chest Keys</strong> for Rare and Very Rare district sets (Patch #5 removed 1-star Uncommon drops from Golden Chests):</p>{{CHEST_TYPES_TABLE}}<p>Each standard chest shows a small icon for <strong>Hats, Shirts, Pants, or Shoes</strong>. If you already own every hat in a district's pool, walk past hat chests and save your keys for missing slots.</p>",
+        "chest-types-keys"
+      ],
+      [
+        "20-minute district routes & Neighborhood spawns",
+        "<p>Opened chests respawn after <strong>20 minutes</strong>, so running two laps through one district fits cleanly inside a 30-minute session. Chests are intentionally sparse—if a Golden Chest spot is empty, keep moving rather than camping it.</p><ul><li><strong>Loftia City loop:</strong> Start at Airtram Station, sweep Scrap Quarter and The Hills (check waterfall ledges during Treasure Hunts), then finish in Global Village.</li><li><strong>The Hanging Gardens loop:</strong> Sweep Bamboo Forest (pair with Kassim's Wishing Well), circle Central Lake and The Overgrowth, then glide or climb into <a href=\"/loftia/secret-lake/\">Secret Lake</a>.</li><li><strong>The Gridfall loop:</strong> Sweep Neon Alley, Concrete Jungle, Patchwork Plaza, and Historical Quarter—and bring extra keys if you enter <a href=\"/loftia/urbex/\">Urbex doors</a> since chests also spawn indoors.</li><li><strong>Neighborhood &amp; Daily Goodies:</strong> Check beside the Hot Air Balloon on your Neighborhood island every day for free Daily Goodies and Neighborhood-exclusive outfit sets (Dashing, Carimbo, Zoot, Victorian, Knight, Hanfu).</li></ul><p>Check our <a href=\"/loftia/map/\">World Map &amp; Districts guide</a> for fast-travel Hot Air Balloon unlocks and Holiday Chest spots.</p>",
+        "district-routes"
+      ],
+      [
+        "How to get Chest Keys fast (and avoid Cella's 1,000 Dew trap)",
+        "<p>Running out of keys is the biggest bottleneck in fragment farming. Follow these four rules to keep your key stack full without wasting Dew:</p><ol><li><strong>Join Treasure Hunts every hour at :30:</strong> Frosted Skies added exact district, area, and countdown alerts at <strong>:25</strong>. Showing up costs zero Dew and pays free keys plus bonus chests.</li><li><strong>Craft keys from gathered Scrap Bits only:</strong> 100 Scrap Bits craft 1 Chest Key at Project Station Lv.1. <strong>Never buy Scrap Bits from Cella</strong>—100 bits cost 1,000 Dew, whereas Cella sells a finished Chest Key directly for <strong>250 Dew</strong>.</li><li><strong>Know Cella's exact key prices:</strong> Standard Chest Key = <strong>250 Dew</strong>; Golden Chest Key = <strong>5,000 Dew</strong>. Compare these baselines before accepting any <a href=\"/loftia/trading/\">Player Trade</a>.</li><li><strong>Use your Pet Penguin Habitat:</strong> Once you adopt the 200-Sol <a href=\"/loftia/pets/\">Pet Penguin</a>, its habitat can passively return 3–5 Chest Keys or 1 Golden Chest Key.</li></ol>",
+        "fast-keys-trap"
+      ]
+    ],
+    "faq": [
+      [
+        "How often do treasure chests respawn in Loftia?",
+        "Standard chests, Golden Chests, and lockboxes respawn 20 minutes after you open them, allowing two full district laps in a 30-minute session."
+      ],
+      [
+        "How many Golden Chest spots are in each district?",
+        "Each of the three main districts (Loftia City, The Hanging Gardens, and The Gridfall) has 5 fixed Golden Chest spawn spots alongside 4 standard chest areas."
+      ],
+      [
+        "Should I buy Scrap Bits from Cella to craft Chest Keys?",
+        "No. Buying 100 Scrap Bits from Cella costs 1,000 Dew, while Cella sells a finished Chest Key directly for 250 Dew. Only craft keys from free Scrap Bits you gather naturally."
+      ],
+      [
+        "Which district drops Frog Princess or Hanfu outfit fragments?",
+        "Frog Princess drops in Loftia City chests (30 fragments/piece), while Hanfu drops exclusively from Neighborhood chests (50 fragments/piece)."
+      ]
+    ]
+  },
+  {
+    "slug": "trading",
+    "title": "How to Trade in Loftia: Rules, Limits & Fair Prices",
+    "fullTitle": "How to Trade in Loftia: Rules, Limits & Fair Prices",
+    "shortTitle": "Player Trading Guide",
+    "description": "How to trade in Loftia: /trade command, 100-meter same-world rule, 4-item + Dew cap, Personal Storage overflow, Vending Machines & fair-price checks.",
+    "cardHint": "/trade PlayerName, 100m same-world rule, 4 stacks + Dew cap, Personal Storage overflow & Vending comparison.",
+    "updated": "December 28, 2026 · Frosted Skies Update",
+    "format": "platform",
+    "filterJs": false,
+    "image": "frames/official-global-village-players-meet.webp",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "alt": "Loftia players gathered together in Global Village in the same world instance for social play and direct trading",
+    "caption": "Meet in the same world within 100 meters (such as Global Village) to start a direct trade via interaction or /trade PlayerName.",
+    "answer": "To trade in Loftia, meet another player in the same world within 100 meters (outside Adventures), then interact with their character and pick Trade—or type /trade PlayerName in chat. Each side can offer up to 4 eligible item stacks plus Dews, Item Fragments have their own tab, and both players must click Accept before anything transfers.",
+    "firstScreenHtml": "{{TRADING_RULES_TABLE}}",
+    "related": [
+      "item-fragments",
+      "treasure-chests",
+      "platforms",
+      "frosted-skies"
+    ],
+    "sections": [
+      [
+        "Step-by-step: How to start and complete a trade",
+        "<ol><li><strong>Leave any Adventure:</strong> Direct trading is disabled on Adventure islands. Meet your trade partner in Loftia City, The Hanging Gardens, The Gridfall, or a Neighborhood.</li><li><strong>Get within 100 meters in the same world:</strong> Walk up to the player and choose <strong>Trade</strong> from the interaction menu, or type <code>/trade PlayerName</code> in chat.</li><li><strong>Set stack quantities first:</strong> Pick the exact amount before adding an item to your 4 offer slots, then optionally add <strong>Dews</strong>. Use the dedicated <strong>Item Fragments</strong> tab for cosmetic pieces (Flowers sit under Crops).</li><li><strong>Verify both sides &amp; accept:</strong> Check the stack numbers printed under each icon on the other player's side and confirm in chat if needed. Items only change hands after <strong>both players accept</strong>.</li></ol><p>If an item does not show up inside the trade window, it is non-tradable. If either player's backpack is full, the game warns you first, and any overflow items from a completed trade automatically move into <strong>Personal Storage</strong> with a confirmation message in chat.</p>",
+        "how-to-trade"
+      ],
+      [
+        "Official trading rules & full-backpack safety",
+        "<p>Review these official Frosted Skies limits before organizing large swaps:</p><ul><li><strong>4-stack limit per trade:</strong> Large multi-item swaps must be split into separate trades—agree on the split in chat before clicking Accept.</li><li><strong>Dew is the only trade currency:</strong> You cannot trade Sols directly; spend Sols on your own World Project rewards or the 200-Sol Penguin instead.</li><li><strong>Personal Storage overflow:</strong> Do not panic if traded items do not appear in a full backpack—check your chat log for the Personal Storage transfer notice.</li><li><strong>Blocking &amp; privacy:</strong> Blocking an unwanted trader hides General and Adventure chat messages, speech bubbles, typing indicators, and tool hits in both directions.</li></ul>",
+        "rules-and-limits"
+      ],
+      [
+        "Player Trading vs. Vending Machine vs. Share Box",
+        "<p>Loftia gives you three ways to move items between players. Use direct trading for live swaps, Neighborhood Vending Machines for offline Dew sales, and Share Boxes for free gifting:</p>{{TRADING_CHANNELS_TABLE}}<p>To find active fragment swap partners outside your server instance, use the trading channels on the <a href=\"https://discord.gg/loftia\" target=\"_blank\" rel=\"noopener noreferrer\">official Loftia Discord</a>.</p>",
+        "trade-vs-vending"
+      ],
+      [
+        "Fair-trade value benchmarks (avoid overpaying)",
+        "<p>Always compare a stranger's asking price against Cella's Key Shop or normal <a href=\"/loftia/money-making/\">Dew sell prices</a> before pressing Accept:</p>{{TRADING_BENCHMARKS_TABLE}}<p>Check your Appearance menu before trading away finished clothing pieces so you only trade genuine duplicates—or save duplicates if you plan to roll Shiny variants at the <a href=\"/loftia/item-fragments/#particle-accelerator\">Particle Accelerator</a>.</p>",
+        "fair-trade-benchmarks"
+      ]
+    ],
+    "faq": [
+      [
+        "What is the chat command to trade in Loftia?",
+        "Type /trade PlayerName in chat while you and the other player are in the same world instance and within 100 meters of each other."
+      ],
+      [
+        "How many items can you trade at once in Loftia?",
+        "Each player can place up to 4 eligible item stacks plus an optional amount of Dew into a single trade window."
+      ],
+      [
+        "Can you trade Item Fragments in Loftia?",
+        "Yes. Frosted Skies added a dedicated Item Fragments tab to both Player Trading and Neighborhood Vending Machines, making 1:1 fragment swaps the fastest way to complete outfits."
+      ],
+      [
+        "What happens if my backpack is full during a trade?",
+        "The trade window shows a low-space warning; once both sides accept, any new items that do not fit in your backpack go straight into Personal Storage and a chat message notifies you."
+      ]
+    ]
+  },
+  {
+    "slug": "daily-checklist",
+    "title": "Loftia Daily Checklist: Reset Times & Sols Loop",
+    "fullTitle": "Loftia Daily Checklist: Reset Times & Sols Loop",
+    "shortTitle": "Daily Checklist & Reset",
+    "description": "Loftia daily checklist & reset times: 03:00 UTC Contribution Bins (90 Sols), Amani (30 Sols), Wishing Well fish, hourly :00/:30 events & 15-min routine.",
+    "cardHint": "15-min vs 30-min daily routine, 03:00 UTC reset times, 120+ Sols/day bins & hourly :00/:30 events.",
+    "updated": "December 28, 2026 · Frosted Skies Update",
+    "format": "database",
+    "filterJs": true,
+    "image": "frames/official-community-farms-hud.webp",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "alt": "Loftia hourly Community Farms HUD showing live leaderboard, 02:14 timer, and crop contribution goals",
+    "caption": "Join one hourly Community Farm session (:00, sign-up at :55) alongside your 9 daily Contribution Bins for the highest return in 15 minutes.",
+    "answer": "If you only have 15 minutes in Loftia, harvest and queue slow crafts, empty all 9 Contribution Bins across the three districts (90 Sols), finish Amani's Your Daily Do-Good / Kindwood Tree task (30 Sols), grab your Neighborhood Daily Goodies Chest, and join one hourly Community Farm at :00. Contribution Bins reset daily at 03:00 UTC (10:00 PM EST), District Efforts reset Mondays at 03:00 UTC, and Treasure Hunts fire every hour at :30.",
+    "firstScreenHtml": "{{DAILY_TASKS_TABLE}}",
+    "related": [
+      "money-making",
+      "frosted-skies",
+      "treasure-chests",
+      "pets"
+    ],
+    "sections": [
+      [
+        "All Loftia daily, weekly & hourly reset times",
+        "<p>Use this schedule to plan quick logins around Contribution Bin turnovers and hourly multiplayer events without waiting around empty plazas:</p>{{RESET_SCHEDULE_TABLE}}<p>Track live in-game event alerts directly on your map after Frosted Skies, and verify current patch maintenance windows on our <a href=\"/loftia/updates/\">Updates &amp; Server Status page</a>.</p>",
+        "reset-times"
+      ],
+      [
+        "Contribution Bins: earn 120+ Sols per day (what to stockpile)",
+        "<p>Need <strong>200 Sols</strong> fast for the <a href=\"/loftia/pets/\">Pet Penguin</a> or extra World Project decorations? Emptying all 9 Contribution Bins pays <strong>90 Sols</strong> (10 Sols per bin), and Amani's daily World Project quest adds <strong>30 Sols</strong> (33 with a bonus donation)—putting 200 Sols within two short logins.</p><ul><li><strong>Loftia City (3 bins — Cooked Dishes):</strong> Keep a small stock of soups and salads (Tomato Soup, Winter Soup, Summer Salad) in Personal Storage so you can turn in immediately without cooking on the spot.</li><li><strong>The Hanging Gardens (3 bins — Fish):</strong> Save two copies of every common habitat fish from your <a href=\"/loftia/fishing/\">Fishing runs</a>.</li><li><strong>The Gridfall (3 bins — Artifacts):</strong> Turn in Battered and Used duplicate artifacts from <a href=\"/loftia/urbex/\">Urbex runs</a> while keeping Spotless pieces for Museum bundles.</li></ul><figure><img src=\"/assets/loftia/frames/floating-village-fishing-bin.webp\" alt=\"Loftia Floating Village Contribution Bin beside a player and dog companion\" width=\"960\" height=\"600\" loading=\"lazy\"><figcaption>Clearing all nine Contribution Bins across the three districts takes under five minutes when you keep common dishes, fish, and Battered artifacts stocked.</figcaption></figure>",
+        "contribution-bins-sols"
+      ],
+      [
+        "Kassim's Wishing Well (Bamboo Forest): which fish to donate",
+        "<p>Frosted Skies added <strong>8 daily fish requests</strong> at Kassim's Wishing Well in the Bamboo Forest. You can donate <strong>one fish at a time</strong>, completed requests refresh at the next daily reset, and partial progress on unfinished requests carries over—so never rush low-value Dew requests:</p>{{WISHING_WELL_TABLE}}<p>Pair your 30-minute routine with one district lap from our <a href=\"/loftia/treasure-chests/\">Treasure Chest Locations guide</a> and charge your Battery before logging off so tomorrow's Urbex and Refining queues start immediately.</p>",
+        "wishing-well"
+      ]
+    ],
+    "faq": [
+      [
+        "What time is the daily reset in Loftia?",
+        "Contribution Bins rotate every day at 03:00 UTC (10:00 PM EST the previous evening), and weekly District Efforts reset every Monday at 03:00 UTC."
+      ],
+      [
+        "How many Sols can you earn per day in Loftia?",
+        "You can reliably earn 120 to 130+ Sols per day: up to 90 Sols from all 9 Contribution Bins (10 each), 30 to 33 Sols from Amani's daily World Project quest, plus 10 Sols per qualifying Kassim's Wishing Well request."
+      ],
+      [
+        "When do Community Farm and Treasure Hunt events start?",
+        "Community Farm starts every hour at :00 (sign-ups open at :55) and Treasure Hunt starts every hour at :30 (map announcement and countdown at :25)."
+      ],
+      [
+        "Do unfinished Kassim's Wishing Well fish requests reset overnight?",
+        "No. Completed requests return at the next daily reset, while any unfinished request keeps your donated fish progress."
+      ]
+    ]
   },
   {
     "slug": "about",
@@ -1210,7 +1579,7 @@
     "filterJs": true,
     "description": "Loftia Frosted Skies guide: Estella's Holiday Shop ({{ESTELLA_COUNT}} items, {{ESTELLA_TOTAL_DEW}} total), Holiday Chests (3 Purple Keys), Snowballs, Kindwood Tree & Penguin.",
     "cardHint": "Estella's {{ESTELLA_COUNT}}-item Holiday Shop prices, Holiday Chests, Snow Piles, Kindwood Tree & Penguin.",
-    "updated": "December 22, 2026 · Frosted Skies Update",
+    "updated": "December 28, 2026 · Frosted Skies Update",
     "answer": "Loftia's free Frosted Skies winter update launched December 17, 2026 with Estella's {{ESTELLA_COUNT}}-item Holiday Shop ({{ESTELLA_TOTAL_DEW}} total), Holiday Chests (3 Purple Keys each, live until January 26, 2027), Cella's 400 Dew Holiday Gift Boxes, throwable Snowballs from Snow Piles, the Kindwood Tree World Project (unlocking the 200-Sol Pet Penguin), and two new side quests.",
     "firstScreenHtml": "{{ESTELLA_SHOP_TABLE}}",
     "image": "frames/estella-holiday-shop-ui.webp",
@@ -1219,10 +1588,10 @@
     "alt": "In-game Estella's Holiday Shop menu in Loftia showing all 23 seasonal winter items and Dew prices with Dreamy Snowflakes selected at 5,000 Dew",
     "caption": "Estella's Holiday Shop tab in Loftia City displays all 23 winter decor pieces—from the 300 Dew Log Stool to 5,000 Dew Dreamy Snowflakes wallpaper.",
     "related": [
-      "secret-loftian",
-      "pets",
-      "map",
-      "money-making"
+      "item-fragments",
+      "trading",
+      "treasure-chests",
+      "pets"
     ],
     "sections": [
       [
@@ -1249,6 +1618,11 @@
         "Frosted Skies quests & major gameplay changes",
         "<ul><li><strong>The Secret Loftian (Bubble Wand):</strong> Complete Pebble's 11-NPC holiday clue chain using our <a href='/loftia/secret-loftian/'>Secret Loftian walkthrough</a> to unlock the Bubble Wand social toy.</li><li><strong>All Paws on Deck (7 Pet Styles):</strong> Finish <em>Too Many Spores Spoil the Soup (#28)</em> and <em>Fur-ther Investigation (#26)</em>, then visit Joanna in the Hanging Gardens to unlock 7 Pet Style bundles—note that you must adopt each matching pet first before unlocking that pet's style bundle (details on our <a href='/loftia/pets/#friendship-level'>All 7 Pets page</a>).</li><li><strong>Photo Mode &amp; Player Trading:</strong> Open Photo Mode for camera angles, depth of field, filters, and posing with friends; trade up to 4 eligible items plus Dew with any player in the same world within 100m (trading is not available inside Cloud Adventures).</li><li><strong>Economy &amp; Quality-of-Life upgrades:</strong> Donate up to 8 daily fish at <strong>Kassim's Wishing Well</strong> (<a href='/loftia/fishing/'>Fish Database</a>), expand island decoration cap from 150 to <strong>200</strong> via Amani's Permits (<a href='/loftia/beginner-guide/#permits'>Permits Table</a>), toggle the new top-bar <strong>Compass</strong>, and check full patch notes on the <a href='https://store.steampowered.com/news/app/2320980' rel='noopener noreferrer' target='_blank'>official Loftia Steam News page</a>.</li></ul><p>Tracking what comes after Frosted Skies? Check our <a href='/loftia/platforms/#roadmap'>Loftia future updates &amp; 2027 roadmap tracker</a> for confirmed Early Access systems (Study Cafe, Clubs, NPC Friendships), Switch 2027 status, or search all {{EA_PATCH_COUNT}} Early Access patches and maintenance windows on our <a href='/loftia/updates/'>Loftia Updates &amp; Patch Notes hub</a>.</p>",
         "quests-and-features"
+      ],
+      [
+        "Photo Mode, Filters & Photo Album Guide",
+        "<p>Open <strong>Photo Mode</strong> from the Menu Hub to frame screenshots with camera tilt, FOV, depth-of-field blur, grids, adjustable filter strength, borders, and any character emote. You can hide player names, UI, NPCs, or pets, and even swap outfits without losing your current pose. Wait for sunset or snowfall—an in-game day cycles every 20 minutes, and Light or Heavy Snow can occur at any hour.</p>{{PHOTO_MODE_TABLE}}<figure><img src=\"/assets/loftia/frames/official-photo-mode-group-pose.webp\" alt=\"Group of Loftia players posing together with emotes in front of a waterfall\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Use Photo Mode visibility toggles and emotes to stage clean solo portraits or group shots, then manage HDR captures in the Photo Album.</figcaption></figure><p>Open your <strong>Photo Album</strong> from Photo Mode or the Menu Hub to view captures full screen, favorite shots, batch-delete, or open the local folder where photos are stored per character. For the other major Frosted Skies systems, see our dedicated <a href=\"/loftia/trading/\">Player Trading guide</a>, <a href=\"/loftia/item-fragments/\">Item Fragments database</a>, <a href=\"/loftia/treasure-chests/\">Treasure Chest locations</a>, and <a href=\"/loftia/gauntlets/\">19 Adventure Gauntlets guide</a>.</p>",
+        "photo-mode"
       ]
     ],
     "faq": [
