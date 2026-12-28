@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-28",
   "trackedCategories": [
     {
       "id": "fish",
@@ -71,7 +71,7 @@
   "totals": {
     "fish": 130,
     "birds": 114,
-    "insects": 106,
+    "insects": 116,
     "wildlife": 11,
     "crops": 21,
     "flowers": 10,
@@ -84,6 +84,29 @@
     "events": 21
   },
   "entries": [
+    {
+      "id": "2026-12-28-3c38493605240894",
+      "timestamp": "2026-12-28T07:57:53.327Z",
+      "date": "2026-12-28",
+      "title": "Database records updated",
+      "summary": "2 Events updated",
+      "signature": "3c38493605240894",
+      "changes": [
+        {
+          "category": "Events",
+          "singular": "Event",
+          "categoryId": "events",
+          "action": "updated",
+          "count": 2,
+          "items": [
+            "Whimsy Business Wave",
+            "Night of Divination"
+          ],
+          "truncated": false,
+          "url": "/events/"
+        }
+      ]
+    },
     {
       "id": "2026-12-24-8e41e6022f3cbe41",
       "timestamp": "2026-12-24T05:43:22.889Z",

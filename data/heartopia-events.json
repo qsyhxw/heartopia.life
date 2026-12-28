@@ -1,8 +1,21 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24",
+  "generatedAt": "2026-12-28",
   "count": 21,
   "events": [
+    {
+      "slug": "whimsy-business-wave",
+      "localSlug": "whimsy-business-wave",
+      "name": "Whimsy Business Wave",
+      "status": "active",
+      "type": "Fashionwave",
+      "startDate": "December 12, 2026",
+      "endDate": "January 29, 2027",
+      "dateLabel": "Dec 12 → Jan 29, 2027",
+      "officialUrl": "https://store.steampowered.com/news/app/4025700/view/667257940512604217",
+      "officialImageUrl": "https://clan.fastly.steamstatic.com/images/45812445/a958ec3bd90e42b7f58e635ce26b8ee671c05860.jpg",
+      "officialVerified": true
+    },
     {
       "slug": "night-of-divination",
       "localSlug": "night-of-divination",
@@ -11,7 +24,7 @@
       "type": "Content",
       "startDate": "October 10, 2026",
       "endDate": "November 21, 2026",
-      "dateLabel": "Oct 10 → Nov 21, 2026",
+      "dateLabel": "Oct 10 – Nov 21",
       "officialUrl": "",
       "officialImageUrl": "",
       "officialVerified": false
@@ -222,19 +235,6 @@
       "dateLabel": "Dec 24, 2026 – Jan 18, 2027 (Server Time)",
       "officialUrl": "https://store.steampowered.com/news/app/4025700/view/370021728263342243",
       "officialImageUrl": "https://img.youtube.com/vi/tq2zcYdxLoA/maxresdefault.jpg",
-      "officialVerified": true
-    },
-    {
-      "slug": "whimsy-business-wave",
-      "localSlug": "whimsy-business-wave",
-      "name": "Whimsy Business Wave",
-      "status": "active",
-      "type": "Fashionwave",
-      "startDate": "December 12, 2026",
-      "endDate": "January 30, 2027",
-      "dateLabel": "Prep: Dec 12–19 · Start: Dec 19, 2026 – Jan 30, 2027 (Server Time)",
-      "officialUrl": "https://store.steampowered.com/news/app/4025700/view/667257940512604217",
-      "officialImageUrl": "https://clan.fastly.steamstatic.com/images/45812445/a958ec3bd90e42b7f58e635ce26b8ee671c05860.jpg",
       "officialVerified": true
     },
     {
