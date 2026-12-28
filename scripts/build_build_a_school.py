@@ -1091,6 +1091,54 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         )
     utility_heading = "Head Teacher vs Megaphone &amp; Brain-o-meter Utility" if "brain-o-meter" in by_slug else "Head Teacher vs Megaphone Classroom Control"
 
+    preset_defs = [
+        ("f2p", "F2P", []),
+        ("starter", "Best Starter", ["2x-money"]),
+        ("active", "Active Control", ["2x-money", "megaphone"]),
+        ("handsoff", "Hands-Off", ["2x-money", "head-teacher"]),
+        ("maxcash", "Both Income Passes", ["2x-money", "vip-principal"]),
+        ("all", "Full Store", [p["slug"] for p in passes]),
+    ]
+    preset_buttons = []
+    for pkey, plabel, req_slugs in preset_defs:
+        if pkey != "all" and not all(s in by_slug for s in req_slugs):
+            continue
+        pcost = sum(int(by_slug[s]["price"]) for s in req_slugs if s in by_slug)
+        act = " is-active" if pkey == "starter" else ""
+        slugs_attr = ",".join(req_slugs)
+        preset_buttons.append(
+            f'        <button type="button" class="bas-preset-btn{act}" data-preset="{esc(pkey)}" data-preset-slugs="{esc(slugs_attr)}">{esc(plabel)} (R${pcost:,})</button>\n'
+        )
+
+    budget_rows = [
+        '          <tr><td><strong>Free-to-Play</strong></td><td>None</td><td>R$0</td><td>Reinvest coins into classrooms and teachers early; follow the <a href="/build-a-school/beginner-guide/">Beginner Principal Playbook</a>.</td></tr>\n'
+    ]
+    if "2x-money" in by_slug:
+        p2x = int(by_slug["2x-money"]["price"])
+        budget_rows.append(
+            f'          <tr><td><strong>Best Starter (Under R${p2x + 1:,})</strong></td><td>2x Money</td><td>R${p2x:,}</td><td>Doubles cash permanently at the highest income efficiency in the shop.</td></tr>\n'
+        )
+    if "2x-money" in by_slug and "megaphone" in by_slug:
+        p_act = int(by_slug["2x-money"]["price"]) + int(by_slug["megaphone"]["price"])
+        budget_rows.append(
+            f'          <tr><td><strong>Active Principal (R${p_act:,})</strong></td><td>2x Money + Megaphone</td><td>R${p_act:,}</td><td>Pairs double cash with instant global shout control across every noisy classroom.</td></tr>\n'
+        )
+    if "2x-money" in by_slug and "head-teacher" in by_slug:
+        p_ho = int(by_slug["2x-money"]["price"]) + int(by_slug["head-teacher"]["price"])
+        budget_rows.append(
+            f'          <tr><td><strong>Hands-Off Tycoon (R${p_ho:,})</strong></td><td>2x Money + Head Teacher</td><td>R${p_ho:,}</td><td>Pairs double cash with top-level teachers who calm classes fastest automatically.</td></tr>\n'
+        )
+    if "2x-money" in by_slug and "vip-principal" in by_slug:
+        p_both = int(by_slug["2x-money"]["price"]) + int(by_slug["vip-principal"]["price"])
+        budget_rows.append(
+            f'          <tr><td><strong>Both Income Passes (R${p_both:,})</strong></td><td>2x Money + VIP Principal</td><td>R${p_both:,}</td><td>Combines both income passes (modeled at 2.20x additive or 2.40x multiplicative; actual in-game stacking is unconfirmed) plus the gold star tag.</td></tr>\n'
+        )
+
+    init_robux = f"R${int(by_slug['2x-money']['price']):,}" if "2x-money" in by_slug else "R$0"
+    init_mult = "2.00x" if "2x-money" in by_slug else "1.00x"
+    init_inc = "$200/s" if "2x-money" in by_slug else "$100/s"
+    init_eff = f"{st['income_math']['2x-money']} / 100 R$" if "2x-money" in by_slug else "+0.00% / 100 R$"
+
     main_html = (
         '<div class="bas-wrap">\n'
         f'  {crumb_html}\n'
@@ -1140,12 +1188,7 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         '    <div id="bas-planner-widget" class="bas-planner-box">\n'
         '      <p style="margin-top:0">Choose a quick preset or toggle individual passes. Actual in-game stacking between 2x Money and VIP Principal is not confirmed by the Roblox Store, so this planner shows two illustrative hypotheses—additive (2.20x) and multiplicative (2.40x)—computed with exact integer BigInt math.</p>\n'
         '      <div class="bas-preset-row" role="group" aria-label="Quick Robux presets">\n'
-        '        <button type="button" class="bas-preset-btn" data-preset="f2p">F2P (R$0)</button>\n'
-        '        <button type="button" class="bas-preset-btn is-active" data-preset="starter">Best Starter (R$199)</button>\n'
-        '        <button type="button" class="bas-preset-btn" data-preset="active">Active Control (R$348)</button>\n'
-        '        <button type="button" class="bas-preset-btn" data-preset="handsoff">Hands-Off (R$448)</button>\n'
-        '        <button type="button" class="bas-preset-btn" data-preset="maxcash">Both Income Passes (R$498)</button>\n'
-        f'        <button type="button" class="bas-preset-btn" data-preset="all">Full Store ({esc(st["total_robux_fmt"])})</button>\n'
+        f'{"".join(preset_buttons)}'
         '      </div>\n'
         '      <div class="bas-filter-bar" style="margin:10px 0 12px;grid-template-columns:repeat(2,minmax(0,1fr))">\n'
         '        <div class="bas-filter-field">\n'
@@ -1158,11 +1201,11 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         '      </div>\n'
         f'      <div class="bas-planner-grid">{"".join(planner_checks)}</div>\n'
         '      <div class="bas-planner-out">\n'
-        '        <div class="bas-stat-card"><span>Selected Robux Total</span><strong id="bas-out-robux">R$199</strong></div>\n'
-        '        <div class="bas-stat-card"><span>Modeled Multiplier</span><strong id="bas-out-mult">2.00x</strong></div>\n'
-        '        <div class="bas-stat-card"><span>Modeled Cash / Sec</span><strong id="bas-out-income">$200/s</strong></div>\n'
+        f'        <div class="bas-stat-card"><span>Selected Robux Total</span><strong id="bas-out-robux">{esc(init_robux)}</strong></div>\n'
+        f'        <div class="bas-stat-card"><span>Modeled Multiplier</span><strong id="bas-out-mult">{esc(init_mult)}</strong></div>\n'
+        f'        <div class="bas-stat-card"><span>Modeled Cash / Sec</span><strong id="bas-out-income">{esc(init_inc)}</strong></div>\n'
         '      </div>\n'
-        '      <p class="bas-status-line" style="margin-top:10px">Selected income efficiency: <strong id="bas-out-eff">+50.25% / 100 R$</strong></p>\n'
+        f'      <p class="bas-status-line" style="margin-top:10px">Selected income efficiency: <strong id="bas-out-eff">{esc(init_eff)}</strong></p>\n'
         '      <div id="bas-out-warn" class="bas-status-box" role="status" aria-live="polite" hidden></div>\n'
         '    </div>\n'
         '  </section>\n'
@@ -1191,11 +1234,7 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         '      <table class="bas-table">\n'
         '        <thead><tr><th>Budget Tier</th><th>Recommended Passes</th><th>Total Cost</th><th>Why This Setup Works</th></tr></thead>\n'
         '        <tbody>\n'
-        '          <tr><td><strong>Free-to-Play</strong></td><td>None</td><td>R$0</td><td>Reinvest coins into classrooms and teachers early; follow the <a href="/build-a-school/beginner-guide/">Beginner Principal Playbook</a>.</td></tr>\n'
-        '          <tr><td><strong>Best Starter (Under R$200)</strong></td><td>2x Money</td><td>R$199</td><td>Doubles cash permanently at the highest income efficiency in the shop.</td></tr>\n'
-        '          <tr><td><strong>Active Principal (R$348)</strong></td><td>2x Money + Megaphone</td><td>R$348</td><td>Pairs double cash with instant global shout control across every noisy classroom for R$100 less than Head Teacher.</td></tr>\n'
-        '          <tr><td><strong>Hands-Off Tycoon (R$448)</strong></td><td>2x Money + Head Teacher</td><td>R$448</td><td>Pairs double cash with top-level teachers who calm classes fastest automatically.</td></tr>\n'
-        '          <tr><td><strong>Both Income Passes (R$498)</strong></td><td>2x Money + VIP Principal</td><td>R$498</td><td>Combines both income passes (modeled at 2.20x additive or 2.40x multiplicative; actual in-game stacking is unconfirmed) plus the gold star tag.</td></tr>\n'
+        f'{"".join(budget_rows)}'
         '        </tbody>\n'
         '      </table>\n'
         '    </div>\n'
@@ -1505,6 +1544,22 @@ def run_self_test() -> None:
     for slug, doc in mut_html.items():
         if "pass-brain-o-meter" in doc or "R$99" in doc or "Brain-o-meter" in doc:
             raise RuntimeError(f"Mutation test failed (B04): deleted pass leaked into slug={slug!r}")
+
+    # 2b. Full 5-item single-deletion preset parity sweep (B04 closure):
+    for idx_del in range(len(PAGES_DATA["game_passes"])):
+        m_data = copy.deepcopy(PAGES_DATA)
+        dropped = m_data["game_passes"].pop(idx_del)
+        rem_by_slug = {p["slug"]: int(p["price"]) for p in m_data["game_passes"]}
+        gp_doc = render_all_in_memory(m_data, CODES_DATA, as_of_updated)["game-passes"]
+        for p_slugs, p_label_price in re.findall(r'data-preset-slugs="([^"]*)"[^>]*>[^<]*\(R\$([0-9,]+)\)</button>', gp_doc):
+            req = [s for s in p_slugs.split(",") if s]
+            for s in req:
+                if s not in rem_by_slug:
+                    raise RuntimeError(f"Preset still references deleted pass {dropped['slug']}: {req}")
+            expect_p = sum(rem_by_slug[s] for s in req)
+            got_p = int(p_label_price.replace(",", ""))
+            if got_p != expect_p:
+                raise RuntimeError(f"Preset price mismatch after dropping {dropped['slug']}: label R${got_p} != R${expect_p}")
 
     # 3. Dual-clock timezone parity, cross-day UTC archive date (B06), added lower bound, expires_at <= as_of, review_by, replay
     ts_codes = copy.deepcopy(CODES_DATA)

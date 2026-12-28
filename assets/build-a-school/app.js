@@ -371,21 +371,11 @@
     var presetBtns = planner.querySelectorAll("[data-preset]");
     var checks = planner.querySelectorAll("input[data-plan-pass]");
     var catalog = readCatalogFromInputs(checks);
-    var allActiveSlugs = Object.keys(catalog);
     var outRobux = document.getElementById("bas-out-robux");
     var outMult = document.getElementById("bas-out-mult");
     var outIncome = document.getElementById("bas-out-income");
     var outEff = document.getElementById("bas-out-eff");
     var outWarn = document.getElementById("bas-out-warn");
-
-    var PRESETS = {
-      f2p: [],
-      starter: ["2x-money"],
-      active: ["2x-money", "megaphone"],
-      handsoff: ["2x-money", "head-teacher"],
-      maxcash: ["2x-money", "vip-principal"],
-      all: allActiveSlugs
-    };
 
     function updatePlanner() {
       var slugs = [];
@@ -446,8 +436,8 @@
     for (var b = 0; b < presetBtns.length; b++) {
       (function (btn) {
         btn.addEventListener("click", function () {
-          var key = btn.getAttribute("data-preset");
-          var target = PRESETS[key] || [];
+          var raw = (btn.getAttribute("data-preset-slugs") || "").trim();
+          var target = raw ? raw.split(",") : [];
           for (var i = 0; i < checks.length; i++) {
             checks[i].checked = target.indexOf(checks[i].getAttribute("data-plan-pass")) >= 0;
           }

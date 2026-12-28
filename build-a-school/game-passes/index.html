@@ -89,12 +89,12 @@
     <div id="bas-planner-widget" class="bas-planner-box">
       <p style="margin-top:0">Choose a quick preset or toggle individual passes. Actual in-game stacking between 2x Money and VIP Principal is not confirmed by the Roblox Store, so this planner shows two illustrative hypotheses—additive (2.20x) and multiplicative (2.40x)—computed with exact integer BigInt math.</p>
       <div class="bas-preset-row" role="group" aria-label="Quick Robux presets">
-        <button type="button" class="bas-preset-btn" data-preset="f2p">F2P (R$0)</button>
-        <button type="button" class="bas-preset-btn is-active" data-preset="starter">Best Starter (R$199)</button>
-        <button type="button" class="bas-preset-btn" data-preset="active">Active Control (R$348)</button>
-        <button type="button" class="bas-preset-btn" data-preset="handsoff">Hands-Off (R$448)</button>
-        <button type="button" class="bas-preset-btn" data-preset="maxcash">Both Income Passes (R$498)</button>
-        <button type="button" class="bas-preset-btn" data-preset="all">Full Store (R$995)</button>
+        <button type="button" class="bas-preset-btn" data-preset="f2p" data-preset-slugs="">F2P (R$0)</button>
+        <button type="button" class="bas-preset-btn is-active" data-preset="starter" data-preset-slugs="2x-money">Best Starter (R$199)</button>
+        <button type="button" class="bas-preset-btn" data-preset="active" data-preset-slugs="2x-money,megaphone">Active Control (R$348)</button>
+        <button type="button" class="bas-preset-btn" data-preset="handsoff" data-preset-slugs="2x-money,head-teacher">Hands-Off (R$448)</button>
+        <button type="button" class="bas-preset-btn" data-preset="maxcash" data-preset-slugs="2x-money,vip-principal">Both Income Passes (R$498)</button>
+        <button type="button" class="bas-preset-btn" data-preset="all" data-preset-slugs="2x-money,head-teacher,megaphone,vip-principal,brain-o-meter">Full Store (R$995)</button>
       </div>
       <div class="bas-filter-bar" style="margin:10px 0 12px;grid-template-columns:repeat(2,minmax(0,1fr))">
         <div class="bas-filter-field">
@@ -151,7 +151,7 @@
         <tbody>
           <tr><td><strong>Free-to-Play</strong></td><td>None</td><td>R$0</td><td>Reinvest coins into classrooms and teachers early; follow the <a href="/build-a-school/beginner-guide/">Beginner Principal Playbook</a>.</td></tr>
           <tr><td><strong>Best Starter (Under R$200)</strong></td><td>2x Money</td><td>R$199</td><td>Doubles cash permanently at the highest income efficiency in the shop.</td></tr>
-          <tr><td><strong>Active Principal (R$348)</strong></td><td>2x Money + Megaphone</td><td>R$348</td><td>Pairs double cash with instant global shout control across every noisy classroom for R$100 less than Head Teacher.</td></tr>
+          <tr><td><strong>Active Principal (R$348)</strong></td><td>2x Money + Megaphone</td><td>R$348</td><td>Pairs double cash with instant global shout control across every noisy classroom.</td></tr>
           <tr><td><strong>Hands-Off Tycoon (R$448)</strong></td><td>2x Money + Head Teacher</td><td>R$448</td><td>Pairs double cash with top-level teachers who calm classes fastest automatically.</td></tr>
           <tr><td><strong>Both Income Passes (R$498)</strong></td><td>2x Money + VIP Principal</td><td>R$498</td><td>Combines both income passes (modeled at 2.20x additive or 2.40x multiplicative; actual in-game stacking is unconfirmed) plus the gold star tag.</td></tr>
         </tbody>
@@ -216,7 +216,7 @@
     <span id="gdpr-consent-box" style="display:none;"> &nbsp;|&nbsp; <a href="#" onclick="if(window.__cmp) window.__cmp('showModal'); return false;">Update Privacy Preferences</a></span>
   </div>
 </footer>
-<script defer src="/assets/build-a-school/app.js?v=e446b527"></script>
+<script defer src="/assets/build-a-school/app.js?v=407097a3"></script>
 <script>
         if (window['nitroAds']) {
             window['nitroAds'].createAd('heartopia_anchor', {
