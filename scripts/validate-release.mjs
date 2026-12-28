@@ -37,6 +37,9 @@ execFileSync('python',['scripts/check_garden_horizons_calculator.py'],{stdio:'in
 execFileSync('python',['scripts/build_pull_a_seed.py','--self-test'],{stdio:'inherit'});
 execFileSync('python',['scripts/build_pull_a_seed.py','--as-of-updated'],{stdio:'inherit'});
 execFileSync('python',['scripts/check_pull_a_seed.py'],{stdio:'inherit'});
+execFileSync('python',['scripts/build_bake_or_die.py','--self-test'],{stdio:'inherit'});
+execFileSync('python',['scripts/build_bake_or_die.py','--as-of-updated'],{stdio:'inherit'});
+execFileSync('python',['scripts/check_bake_or_die.py'],{stdio:'inherit'});
 execFileSync(process.execPath,['--input-type=module','-e',"import w from './_worker.js';const env={ASSETS:{async fetch(){return new Response('OK',{status:200});}}};for(const p of ['/_private/x.json','/scripts/x.py','/config/integrations.json']){const r=await w.fetch(new Request('https://heartopia.life'+p),env);if(r.status!==404)throw new Error('Worker isolation failed for '+p);}"],{stdio:'inherit'});
 execFileSync('python',['scripts/check_guide_layout.py'],{stdio:'inherit'});
 execFileSync(process.execPath,['scripts/audit-monthly-integrations.mjs'],{stdio:'inherit'});
