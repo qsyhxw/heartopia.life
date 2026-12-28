@@ -274,6 +274,28 @@
         "/pull-a-seed/beginner-guide/ (核心机制、12 层土壤与天气突变说明)",
         "/pull-a-seed/game-passes/ (通行证核对日与官方元数据)"
       ]
+    },
+    {
+      "id": "bake-or-die-roblox-api",
+      "name": "Bake or Die Roblox 官方体验描述与更新哨兵 (Universe 7488668004)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=7488668004",
+      "fields": [
+        "data.0.description",
+        "data.0.updated"
+      ],
+      "optional_fields": [
+        "data.0.isContentRestricted"
+      ],
+      "note": "仅监测 Bake or Die 官方体验简介（新促销码/活动说明）、客户端更新时间（如圣诞活动结束或新大更）与公开可访问性状态，不自动改写页面。",
+      "affected": [
+        "/bake-or-die/ (专区首页状态栏、圣诞活动与核心摘要)",
+        "/bake-or-die/codes/ (促销码箱状态、免费途径与设施门禁路线)",
+        "/bake-or-die/classes-tier-list/ (全 28 职业排行与新职业/平衡变动)",
+        "/bake-or-die/beginner-guide/ (新手流程、存档规则与 6 官方徽章)",
+        "/bake-or-die/recipes/ (烤派配方库、Divine 售价与自动化产线)",
+        "/bake-or-die/bosses-locations/ (全 8 大 Boss、圣诞 Neo Snowman 与 Perk/武器位置)"
+      ]
     }
   ]
 }
