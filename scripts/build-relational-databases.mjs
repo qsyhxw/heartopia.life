@@ -273,7 +273,8 @@ function buildCrops(recipes) {
     const date = latestDate(currentBuildDate, source.generatedAt);
     const cards = entries.map(item => {
         const names = item.recipes || [];
-        const search = `${item.name} ${item.type} ${item.plantingWindow} ${names.join(' ')}`;
+        const alias = norm(item.name) === 'cacao bean' ? ' cocoa cocoa beans chocolate' : '';
+        const search = `${item.name}${alias} ${item.type} ${item.plantingWindow} ${names.join(' ')}`;
         const title = existingLink(`/database/crops/${item.id}/`, item.name);
         return `<article ${relationCardAttributes({ name: item.name, key: norm(item.name), search, filters: [item.type, item.plantingWindow], sortValue: item.seedPrice, relations: item.recipeCount })} class="relation-card bg-white border border-cozy-peach/40 p-4">
             <div class="flex gap-4"><img src="${item.image}" alt="${esc(item.name)} crop image" class="w-16 h-16 object-contain bg-cozy-cream p-1 shrink-0" loading="lazy"><div class="min-w-0"><p class="text-xs font-bold text-cozy-sage">${esc(item.type)}</p><h2 class="font-display text-xl font-bold mt-1">${title}</h2><p class="text-xs text-cozy-wood mt-1">${esc(item.plantingWindow)}</p></div></div>
