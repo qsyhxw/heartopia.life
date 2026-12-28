@@ -176,32 +176,37 @@ def verify_calc_truth_table() -> None:
     js_test = r"""
 const fs = require('fs');
 const code = fs.readFileSync('assets/garden-horizons-calculator/app.js', 'utf8');
-// Extract calcExactPrice & toScaledInt
-const fnStart = code.indexOf('function toScaledInt');
+const fnStart = code.indexOf('function parseDecimalToScaledBigInt');
 const fnEnd = code.indexOf('function formatMoney');
 if (fnStart === -1 || fnEnd === -1) throw new Error('Could not locate math functions');
-const fn = new Function(code.slice(fnStart, fnEnd) + '; return { calcExactPrice };')();
+const fn = new Function(code.slice(fnStart, fnEnd) + '; return { parseDecimalToScaledBigInt, formatScaledDecimal, calcExactPriceFromMilli, calcExactPrice };')();
 
 function assertEq(actual, expect, label) {
   if (actual !== expect) throw new Error(`${label}: got ${actual}, expected ${expect}`);
 }
 
 // 1. Carrot avg weight 0.07kg, Lush 3x, None 1x, no mutations => 30 * 3 = 90
-assertEq(fn.calcExactPrice(30, 0.07, 0.07, 3.0, 1, []).price, 90n, 'Carrot Lush');
+assertEq(fn.calcExactPrice(30, '0.07', '0.07', '3.0', 1, []).price, 90n, 'Carrot Lush');
 // 2. Gold (5x) * Lush (3x) = 15x on Carrot => 30 * 15 = 450 (NOT 8x = 240)
-assertEq(fn.calcExactPrice(30, 0.07, 0.07, 3.0, 5, []).price, 450n, 'Carrot Gold Lush 15x');
+assertEq(fn.calcExactPrice(30, '0.07', '0.07', '3.0', 5, []).price, 450n, 'Carrot Gold Lush 15x');
 // 3. Double weight = 4x value on Carrot Lush => 30 * 4 * 3 = 360
-assertEq(fn.calcExactPrice(30, 0.14, 0.07, 3.0, 1, []).price, 360n, 'Carrot 2x weight');
+assertEq(fn.calcExactPrice(30, '0.14', '0.07', '3.0', 1, []).price, 360n, 'Carrot 2x weight');
 // 4. Additive mutations: Shocked (4.5x) + Starstruck (6.5x) => 10.0x => 30 * 3 * 10 = 900
-assertEq(fn.calcExactPrice(30, 0.07, 0.07, 3.0, 1, [4.5, 6.5]).price, 900n, 'Shocked+Starstruck 10x');
+assertEq(fn.calcExactPrice(30, '0.07', '0.07', '3.0', 1, [4.5, 6.5]).price, 900n, 'Shocked+Starstruck 10x');
 // 5. Meteoric (10x) + Foggy (1.25x) => 10.25x => 1000 * 1 * 1 * 10.25 = 10250
-assertEq(fn.calcExactPrice(1000, 0.10, 0.10, 1.0, 1, [10, 1.25]).price, 10250n, 'Meteoric+Foggy 10.25x');
-// 6. IEEE-754 floor boundary case: 10250 * 1.40 exact = 14350 (float floor(10250*1.4) often drifts to 14349!)
-assertEq(fn.calcExactPrice(10250, 0.10, 0.10, 1.4, 1, []).price, 14350n, 'Exact BigInt floor 10250*1.4=14350');
-// 7. Extreme weight clamp safety (no RangeError)
-const clamped = fn.calcExactPrice(250000, 999999999, 0.3, 3.0, 5, [11.5, 10]);
-if (clamped.price <= 0n) throw new Error('Clamp failed');
-console.log('CALC_TRUTH_TABLE_PASS (7/7 cases incl. IEEE-754 floor boundary)');
+assertEq(fn.calcExactPrice(1000, '0.10', '0.10', '1.0', 1, [10, 1.25]).price, 10250n, 'Meteoric+Foggy 10.25x');
+// 6. IEEE-754 floor boundary case: 10250 * 1.40 exact = 14350
+assertEq(fn.calcExactPrice(10250, '0.10', '0.10', '1.4', 1, []).price, 14350n, 'Exact BigInt floor 10250*1.4=14350');
+// 7. B02 decimal half-up rounding: '4.0005' at 3 decimals => 4001n (not float 4000n)
+assertEq(fn.parseDecimalToScaledBigInt('4.0005', 3, 1n, 5000000n), 4001n, 'Decimal half-up 4.0005->4001');
+// 8. B02 thousandth precision & display parity: 1.099 -> '1.099', 1.10 -> '1.10'
+assertEq(fn.formatScaledDecimal(1099n, 3, 2), '1.099', 'Thousandth display 1.099');
+assertEq(fn.formatScaledDecimal(1100n, 3, 2), '1.10', 'Hundredth display 1.10');
+assertEq(fn.calcExactPrice(60000, '1.099', '1.1', '3.0', 1, []).price, 179672n, 'Cabbage 1.099kg');
+assertEq(fn.calcExactPrice(60000, '1.101', '1.1', '3.0', 1, []).price, 180327n, 'Cabbage 1.101kg');
+// 9. B02 upper clamp boundary at 5000 kg
+assertEq(fn.parseDecimalToScaledBigInt('5000.005', 3, 1n, 5000000n), 5000000n, 'Upper clamp 5000 kg');
+console.log('CALC_TRUTH_TABLE_PASS (12/12 cases incl. IEEE-754 floor & B02 decimal precision)');
 """
     res = subprocess.run(["node", "-e", js_test], cwd=str(ROOT), capture_output=True, text=True)
     if res.returncode != 0:

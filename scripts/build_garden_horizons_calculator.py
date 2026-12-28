@@ -294,8 +294,10 @@ def render_shell(
     head_scripts = TRUST_HEAD_SCRIPTS if is_plain else REGULAR_HEAD_SCRIPTS
     body_cls = "garden-horizons-calculator-theme " + ("garden-horizons-calculator-hub" if is_hub else "garden-horizons-calculator-guide")
 
-    ld_blocks = "\n".join(
-        f'<script type="application/ld+json">{json_ld_dump(s)}</script>' for s in schemas
+    ld_section = (
+        "\n".join(f'  <script type="application/ld+json">{json_ld_dump(s)}</script>' for s in schemas) + "\n"
+        if schemas
+        else ""
     )
     ad_footer = "" if is_plain else f"\n{AD_UNITS}"
 
@@ -318,7 +320,7 @@ def render_shell(
         '  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n'
         f'  {"".join(css_links)}\n'
         f'  {head_scripts}\n'
-        f'  {ld_blocks}\n'
+        f'{ld_section}'
         "</head>\n"
         f'<body class="{body_cls}" data-format="{esc(page["format"])}">\n'
         f'{render_header(page["slug"])}\n'
@@ -450,8 +452,8 @@ def build_hub(page: dict, st: dict) -> str:
         f'        <p class="gh-status-line"><span>Roblox &middot; Free to Play</span><span>{st["plant_count"]} Plants ({st["shilling_count"]} Shillings + {st["pearl_count"]} Pearls)</span><span>{st["mut_count"]} Mutations</span><span>Updated {esc(DATA["updated_short"])}</span></p>\n'
         f'        <p class="gh-hero-desc">Price any harvest before you sell at the Stand or Forgotten Isle. Combines exact integer-scaled math, Gold &times; Lush multiplicative variants, additive mutation stacking, and +/-0.005 kg rounding bounds.</p>\n'
         '        <div class="gh-hero-actions">\n'
-        f'          <a class="gh-btn gh-btn-gold" href="/garden-horizons-calculator/plants-tier-list/">All {st["plant_count"]} Plants</a>\n'
-        f'          <a class="gh-btn gh-btn-ghost" href="/garden-horizons-calculator/mutations/">All {st["mut_count"]} Mutations</a>\n'
+        '          <a class="gh-btn gh-btn-gold" href="#out-price">Jump to Estimate</a>\n'
+        f'          <a class="gh-btn gh-btn-ghost" href="/garden-horizons-calculator/plants-tier-list/">All {st["plant_count"]} Plants</a>\n'
         '        </div>\n'
         '      </div>\n'
         f'      <div class="gh-hero-art">{hero_img}</div>\n'
@@ -483,7 +485,7 @@ def build_hub(page: dict, st: dict) -> str:
         '          </div>\n'
         '          <div class="gh-calc-row">\n'
         f'            <div class="gh-field"><label for="calc-crop">Plant (<span id="calc-crop-count">{st["plant_count"]} crops</span>)</label><select id="calc-crop"></select></div>\n'
-        '            <div class="gh-field"><label for="calc-weight">Harvest Weight (kg)</label><input id="calc-weight" type="number" step="0.01" min="0.001" max="5000" value="0.07"></div>\n'
+        '            <div class="gh-field"><label for="calc-weight">Harvest Weight (kg)</label><input id="calc-weight" type="number" step="0.001" min="0.001" max="5000" value="1.1"></div>\n'
         '            <div class="gh-field"><label for="calc-qty">Quantity</label><input id="calc-qty" type="number" step="1" min="1" max="9999" value="1"></div>\n'
         '          </div>\n'
         '          <div class="gh-mut-actions">\n'
@@ -885,7 +887,7 @@ def build_codes(page: dict, st: dict) -> str:
     crumb_html, crumb_schema = render_breadcrumb(page, st)
     recent_rows = []
     for c in DATA["codes"]["recently_reported"]:
-        badge_cls = "gh-status-live" if c["status"] == "Recently Listed" else "gh-status-warn"
+        badge_cls = "gh-status-warn"
         recent_rows.append(
             f'<tr><td><code>{esc(c["code"])}</code></td>'
             f'<td>{esc(c["reward"])}</td>'
@@ -1209,13 +1211,15 @@ def build_contact(page: dict, st: dict) -> str:
 
 def run_self_test() -> None:
     st = compute_stats(DATA)
-    assert st["plant_count"] >= 65, f"Expected >=65 plants, got {st['plant_count']}"
+    assert st["plant_count"] == 66, f"Expected 66 verified plants (excluding TBA), got {st['plant_count']}"
+    assert st["shilling_count"] == 56, f"Expected 56 Shilling plants, got {st['shilling_count']}"
     assert st["pearl_count"] == 10, f"Expected 10 Pearl plants, got {st['pearl_count']}"
+    assert st["tba_count"] == 2, f"Expected 2 TBA excluded plants (Pomaganit & Grape), got {st['tba_count']}"
     assert st["mut_count"] == 22, f"Expected 22 verified mutations, got {st['mut_count']}"
     assert st["gear_count"] == 17, f"Expected 17 gear items, got {st['gear_count']}"
-    # Check unique IDs
     pids = [p["id"] for p in DATA["plants"]]
     assert len(pids) == len(set(pids)), "Duplicate plant IDs"
+    assert "pomegranate" not in pids and "grape" not in pids, "TBA plants must not enter verified calculator list"
     mids = [m["id"] for m in DATA["mutations"]]
     assert len(mids) == len(set(mids)), "Duplicate mutation IDs"
     # Verify exact Lush math = 3 * base_price for every plant

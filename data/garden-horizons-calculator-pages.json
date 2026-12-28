@@ -146,7 +146,7 @@
       "url": "/garden-horizons-calculator/codes/",
       "title": "Garden Horizons Codes (Dec 2026) & How to Redeem",
       "h1": "Garden Horizons Codes & Redemption Steps",
-      "description": "Check recently listed Garden Horizons Roblox codes, browse the complete expired archive, and redeem rewards inside the Settings gear menu without errors.",
+      "description": "Check recently listed Garden Horizons Roblox codes (live redemption unconfirmed), browse the expired archive, and redeem via the Settings gear menu.",
       "format": "codes",
       "section": "Core Guides",
       "footer": true,
@@ -469,23 +469,6 @@
       "tier": "A",
       "roi_pct": null,
       "icon": "/assets/garden-horizons-calculator/icons/olive.webp"
-    },
-    {
-      "id": "pomegranate",
-      "name": "Pomaganit",
-      "rarity": "legendary",
-      "harvest_type": "multi",
-      "currency": "Shillings",
-      "buy_price": 0,
-      "base_price": 8333,
-      "lush_price": 24999,
-      "base_weight": 0.28,
-      "fruits_per_tree": null,
-      "grow_seconds": 5400,
-      "source": "Seed Pack / Event",
-      "tier": "D",
-      "roi_pct": null,
-      "icon": "/assets/garden-horizons-calculator/icons/pomegranate.webp"
     },
     {
       "id": "cherry",
@@ -1391,13 +1374,22 @@
   ],
   "tba_plants": [
     {
+      "id": "pomegranate",
+      "name": "Pomaganit",
+      "rarity": "legendary",
+      "harvest_type": "multi",
+      "lush_reported": 25000,
+      "base_weight": 0.28,
+      "note": "Marked TBA / dev-only or missing verified base price/weight across community sources; excluded from calculator math until verified."
+    },
+    {
       "id": "grape",
       "name": "Grape",
       "rarity": "legendary",
       "harvest_type": "multi",
       "lush_reported": null,
       "base_weight": null,
-      "note": "Base price or weight data is incomplete across community sources; excluded from calculator math until verified."
+      "note": "Marked TBA / dev-only or missing verified base price/weight across community sources; excluded from calculator math until verified."
     }
   ],
   "mutations": [
@@ -1773,23 +1765,23 @@
       {
         "code": "WEAREBACK",
         "reward": "2x Royal Seed Packs, 1x Super Sprinkler, 50,000 Shillings",
-        "status": "Recently Listed",
+        "status": "Unconfirmed Live",
         "added": "2026-03",
-        "requirement": "Finish in-game tutorial first; check live status in Settings > Codes"
+        "requirement": "Finish in-game tutorial first; live redemption is not confirmed as of Dec 2026"
       },
       {
         "code": "MONSTER",
         "reward": "5x Royal Seed Packs",
-        "status": "Mixed Status",
+        "status": "Mixed / Unconfirmed",
         "added": "2026-03-14",
-        "requirement": "Still listed on select community trackers; expired on others"
+        "requirement": "Listed on select community trackers; marked expired on others"
       },
       {
         "code": "358",
         "reward": "2,000 Shillings",
-        "status": "Mixed Status",
+        "status": "Mixed / Unconfirmed",
         "added": "2026-02-22",
-        "requirement": "Launch milestone code; may return invalid on newer servers"
+        "requirement": "Launch milestone code; may return invalid on current servers"
       }
     ],
     "expired": [

@@ -94,21 +94,54 @@
     return false;
   }
 
-  /* Exact BigInt rational math helpers (03 §8 v3.56: eliminate IEEE-754 floor boundary drift) */
-  function toScaledInt(val, scaleDigits, minVal, maxVal) {
-    var num = parseFloat(val);
-    if (isNaN(num)) num = minVal;
-    if (num < minVal) num = minVal;
-    if (num > maxVal) num = maxVal;
-    var factor = Math.pow(10, scaleDigits);
-    return BigInt(Math.round(num * factor));
+  /* Exact BigInt decimal string parser & rational math (03 §8 v3.56, B02 hardened: zero float rounding drift) */
+  function parseDecimalToScaledBigInt(raw, scaleDigits, minScaled, maxScaled) {
+    var str = String(raw == null ? "" : raw).trim();
+    if (!str) return minScaled;
+    var m = /^([+-])?(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:[eE]([+-]?\d+))?$/.exec(str);
+    if (!m) return minScaled;
+    if (m[1] === "-") return minScaled;
+    var intPart = m[2] || "0";
+    var fracPart = m[3] || m[4] || "";
+    var exp = m[5] ? parseInt(m[5], 10) : 0;
+    var digits = (intPart + fracPart).replace(/^0+/, "") || "0";
+    var decPos = intPart.length + exp;
+    // We want digits * 10^(scaleDigits - (digits.length - decPos))
+    var shift = scaleDigits + decPos - (intPart.length + fracPart.length);
+    var val;
+    if (shift >= 0) {
+      if (shift > 18) return maxScaled;
+      val = BigInt(digits) * (10n ** BigInt(shift));
+    } else {
+      var cut = -shift;
+      if (cut > digits.length + 1) {
+        val = 0n;
+      } else {
+        var padded = digits.length < cut ? ("0".repeat(cut - digits.length) + digits) : digits;
+        var splitAt = padded.length - cut;
+        var head = padded.slice(0, splitAt) || "0";
+        var firstDrop = padded.charAt(splitAt) || "0";
+        val = BigInt(head) + (firstDrop >= "5" ? 1n : 0n);
+      }
+    }
+    if (val < minScaled) return minScaled;
+    if (val > maxScaled) return maxScaled;
+    return val;
   }
 
-  function calcExactPrice(basePriceInt, weightKgNum, baseWeightKgNum, ripenMultNum, colorMultInt, mutMultList) {
+  function formatScaledDecimal(scaledBig, scaleDigits, minDecimals) {
+    var factor = 10n ** BigInt(scaleDigits);
+    var whole = scaledBig / factor;
+    var frac = (scaledBig % factor).toString().padStart(scaleDigits, "0");
+    var trimmed = frac.replace(/0+$/, "");
+    if (minDecimals && trimmed.length < minDecimals) {
+      trimmed = frac.slice(0, minDecimals);
+    }
+    return trimmed ? (whole.toString() + "." + trimmed) : whole.toString();
+  }
+
+  function calcExactPriceFromMilli(basePriceInt, wMilli, bwMilli, ripenCenti, colorMultInt, mutMultList) {
     var baseP = BigInt(Math.max(0, Math.round(basePriceInt)));
-    var wMilli = toScaledInt(weightKgNum, 3, 0.001, 5000);
-    var bwMilli = toScaledInt(baseWeightKgNum, 3, 0.001, 5000);
-    var ripenCenti = toScaledInt(ripenMultNum, 2, 1.0, 3.0);
     var colorB = BigInt(colorMultInt);
 
     // Exact additive mutation multiplier: 1.00 if empty, else sum(m_i) + 1 - n (in centi units, scale 100)
@@ -116,7 +149,7 @@
     if (mutMultList && mutMultList.length > 0) {
       var sumCenti = 0n;
       for (var i = 0; i < mutMultList.length; i++) {
-        sumCenti += BigInt(Math.round(mutMultList[i] * 100));
+        sumCenti += parseDecimalToScaledBigInt(mutMultList[i], 2, 0n, 100000n);
       }
       mutCenti = sumCenti + 100n - BigInt(mutMultList.length) * 100n;
       if (mutCenti < 100n) mutCenti = 100n;
@@ -131,6 +164,13 @@
       mutCenti: mutCenti,
       ripenCenti: ripenCenti
     };
+  }
+
+  function calcExactPrice(basePriceInt, weightKgRaw, baseWeightKgRaw, ripenMultRaw, colorMultInt, mutMultList) {
+    var wMilli = parseDecimalToScaledBigInt(weightKgRaw, 3, 1n, 5000000n);
+    var bwMilli = parseDecimalToScaledBigInt(baseWeightKgRaw, 3, 1n, 5000000n);
+    var ripenCenti = parseDecimalToScaledBigInt(ripenMultRaw, 2, 100n, 300n);
+    return calcExactPriceFromMilli(basePriceInt, wMilli, bwMilli, ripenCenti, colorMultInt, mutMultList);
   }
 
   function formatMoney(bigVal, currency) {
@@ -280,28 +320,29 @@
 
       var qtyNum = Math.max(1, Math.min(9999, parseInt(elQty.value, 10) || 1));
       state.qty = qtyNum;
-      var wNum = parseFloat(elWeight.value);
-      if (isNaN(wNum) || wNum <= 0) wNum = crop.base_weight;
-      if (wNum > 5000) wNum = 5000;
-      state.weight = wNum;
+      var bwMilli = parseDecimalToScaledBigInt(crop.base_weight, 3, 1n, 5000000n);
+      var rawW = (elWeight.value || "").trim();
+      var wMilli = rawW ? parseDecimalToScaledBigInt(rawW, 3, 1n, 5000000n) : bwMilli;
+      var ripenCenti = parseDecimalToScaledBigInt(state.ripenMult, 2, 100n, 300n);
+      state.weight = Number(wMilli) / 1000;
 
       var mutVals = getSelectedMutList();
-      var res = calcExactPrice(crop.base_price, wNum, crop.base_weight, state.ripenMult, state.colorMult, mutVals);
+      var res = calcExactPriceFromMilli(crop.base_price, wMilli, bwMilli, ripenCenti, state.colorMult, mutVals);
       var total = res.price * BigInt(qtyNum);
 
-      // Weight rounding bounds (+/- 0.005 kg)
-      var lowW = Math.max(0.001, Number((wNum - 0.005).toFixed(3)));
-      var highW = Number((wNum + 0.005).toFixed(3));
-      var resLow = calcExactPrice(crop.base_price, lowW, crop.base_weight, state.ripenMult, state.colorMult, mutVals);
-      var resHigh = calcExactPrice(crop.base_price, highW, crop.base_weight, state.ripenMult, state.colorMult, mutVals);
+      // Weight rounding bounds (+/- 0.005 kg) driven by the exact same clamped BigInt milli bounds
+      var lowMilli = wMilli > 5n ? (wMilli - 5n) : 1n;
+      var highMilli = (wMilli + 5n) <= 5000000n ? (wMilli + 5n) : 5000000n;
+      var resLow = calcExactPriceFromMilli(crop.base_price, lowMilli, bwMilli, ripenCenti, state.colorMult, mutVals);
+      var resHigh = calcExactPriceFromMilli(crop.base_price, highMilli, bwMilli, ripenCenti, state.colorMult, mutVals);
 
       elOutPrice.textContent = formatMoney(total, crop.currency);
-      elOutRange.textContent = "In-game 2-decimal weight range (" + lowW.toFixed(3) + "-" + highW.toFixed(3) + " kg): " + formatMoney(resLow.price * BigInt(qtyNum), crop.currency) + " to " + formatMoney(resHigh.price * BigInt(qtyNum), crop.currency);
+      elOutRange.textContent = "In-game 2-decimal weight range (" + formatScaledDecimal(lowMilli, 3, 3) + "-" + formatScaledDecimal(highMilli, 3, 3) + " kg): " + formatMoney(resLow.price * BigInt(qtyNum), crop.currency) + " to " + formatMoney(resHigh.price * BigInt(qtyNum), crop.currency);
 
       var mutFloat = Number(res.mutCenti) / 100;
-      var wtRatio = wNum / crop.base_weight;
+      var wtRatio = Number(wMilli) / Number(bwMilli);
       var wtFactor = wtRatio * wtRatio;
-      var totalMult = state.ripenMult * state.colorMult * mutFloat * wtFactor;
+      var totalMult = (Number(ripenCenti) / 100) * state.colorMult * mutFloat * wtFactor;
 
       elOutMult.textContent = totalMult.toFixed(2) + "x";
       elOutMut.textContent = mutFloat.toFixed(2) + "x (" + mutVals.length + " active)";
@@ -317,7 +358,9 @@
         elOutRoi.textContent = "No Shilling seed cost";
       }
 
-      elOutFormula.textContent = "Formula: " + crop.base_price.toLocaleString() + " base x (" + wNum.toFixed(2) + " / " + crop.base_weight + ")^2 x " + state.ripenMult.toFixed(2) + "x " + state.ripenStage + " x " + state.colorMult + "x variant x " + mutFloat.toFixed(2) + "x mutations" + (qtyNum > 1 ? " x " + qtyNum + " qty" : "") + ".";
+      var wDisp = formatScaledDecimal(wMilli, 3, 2);
+      var bwDisp = formatScaledDecimal(bwMilli, 3, 2);
+      elOutFormula.textContent = "Formula: " + crop.base_price.toLocaleString() + " base x (" + wDisp + " / " + bwDisp + ")^2 x " + formatScaledDecimal(ripenCenti, 2, 2) + "x " + state.ripenStage + " x " + state.colorMult + "x variant x " + formatScaledDecimal(res.mutCenti, 2, 2) + "x mutations" + (qtyNum > 1 ? " x " + qtyNum + " qty" : "") + ".";
     }
 
     function updateCompare() {
@@ -510,7 +553,13 @@
     if (elCmpQty) elCmpQty.addEventListener("input", updateCompare);
 
     // Expose pure formula engine for automated truth-table verification
-    window.__GH_CALC_MATH__ = { calcExactPrice: calcExactPrice, formatMoney: formatMoney };
+    window.__GH_CALC_MATH__ = {
+      parseDecimalToScaledBigInt: parseDecimalToScaledBigInt,
+      formatScaledDecimal: formatScaledDecimal,
+      calcExactPriceFromMilli: calcExactPriceFromMilli,
+      calcExactPrice: calcExactPrice,
+      formatMoney: formatMoney
+    };
   }
 
   /* ==================== FILTERABLE & SORTABLE TABLES (F3 / F4) ==================== */

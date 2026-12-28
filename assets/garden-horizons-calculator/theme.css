@@ -454,7 +454,7 @@ body.garden-horizons-calculator-guide .gh-prose {
 
 .gh-field input:focus-visible,
 .gh-field select:focus-visible {
-  outline: 3px solid var(--gh-gold);
+  outline: 3px solid var(--gh-brand-dark);
   outline-offset: 1px;
   border-color: var(--gh-deep);
 }
