@@ -66,19 +66,19 @@ body.bake-or-die-theme .skip-link:focus {
   top: 12px;
 }
 
-body.bake-or-die-theme a:focus-visible,
-body.bake-or-die-theme button:focus-visible,
-body.bake-or-die-theme summary:focus-visible,
-body.bake-or-die-theme input:focus-visible,
-body.bake-or-die-theme select:focus-visible {
+:where(body.bake-or-die-theme) a:focus-visible,
+:where(body.bake-or-die-theme) button:focus-visible,
+:where(body.bake-or-die-theme) summary:focus-visible,
+:where(body.bake-or-die-theme) input:focus-visible,
+:where(body.bake-or-die-theme) select:focus-visible {
   outline: 3px solid #181a1f;
   outline-offset: 2px;
 }
-.bod-header a:focus-visible,
-.bod-header button:focus-visible,
-.bod-hero a:focus-visible,
-.bod-hero button:focus-visible,
-.site-footer a:focus-visible {
+body.bake-or-die-theme .bod-header a:focus-visible,
+body.bake-or-die-theme .bod-header button:focus-visible,
+body.bake-or-die-theme .bod-hero a:focus-visible,
+body.bake-or-die-theme .bod-hero button:focus-visible,
+body.bake-or-die-theme .site-footer a:focus-visible {
   outline: 3px solid var(--amber);
   outline-offset: 2px;
 }

@@ -767,10 +767,24 @@ def render_codes_page(pages_data: dict, codes_data: dict, page: dict, st: dict) 
         ("faq", "FAQ"),
     ]
 
+    expired_html = ""
+    if cs["expired"]:
+        exp_rows = "".join(
+            f'<tr><td><strong>{esc(e["code"])}</strong></td><td>{esc(e.get("reward", ""))}</td><td>Expired</td></tr>'
+            for e in cs["expired"]
+        )
+        expired_html = (
+            '<details class="bod-faq-item" style="margin:12px 0 18px">'
+            f'<summary>Expired Codes ({cs["expired_count"]})</summary>'
+            '<div class="bod-table-wrap" style="margin:10px 14px 14px"><table class="bod-table bod-table-compact"><thead><tr><th>Code</th><th>Past Reward</th><th>Status</th></tr></thead><tbody>'
+            f'{exp_rows}</tbody></table></div></details>\n'
+        )
+
     inner = (
         f'<p><strong>{summary_line}</strong></p>\n'
         '<div class="bod-table-wrap"><table class="bod-table bod-table-compact"><thead><tr><th>Status / Code</th><th>State / Reward</th><th>Verified Details</th></tr></thead><tbody>'
         f'{code_status_row}</tbody></table></div>\n'
+        f'{expired_html}'
         f'<figure class="bod-figure">{fig_lobby}<figcaption>Lobby view showing the Classes and Gold Nuggets booths; no promo code redemption kiosk appears in this lobby hub.</figcaption></figure>\n'
         f'{ad_slot("heartopia_in_content", False)}\n'
         '<h2 id="free-rewards">4 Legitimate Free Reward Routes (No Codes Needed)</h2>\n'
