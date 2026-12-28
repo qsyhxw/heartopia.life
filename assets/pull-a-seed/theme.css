@@ -78,6 +78,23 @@
   outline-offset: 2px;
 }
 
+.pas-header a:focus-visible,
+.pas-header button:focus-visible,
+.pas-hero-band a:focus-visible,
+.pas-hero-band button:focus-visible,
+.pas-quick-calc input:focus-visible,
+.pas-quick-calc select:focus-visible,
+.site-footer a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.pas-hero-band .pas-btn-primary:focus-visible,
+.pas-nav a[aria-current="page"]:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
 .pas-skip {
   position: absolute;
   left: -9999px;

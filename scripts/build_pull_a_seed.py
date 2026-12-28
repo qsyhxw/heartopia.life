@@ -777,13 +777,61 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
     ]
     faq_html, faq_schema = render_faq(faqs)
 
+    if not st["live"]:
+        lead_text = (
+            "Track the Pull a Seed Roblox code release status, 5,000-like milestone countdown, "
+            "all 7 Daily Rewards, and the free Grows Underground group Lucky Seed."
+        )
+        redeem_section = (
+            '  <section id="how-to-redeem" class="pas-section">\n'
+            '    <h2>Where Codes Will Appear Once Redemption Opens</h2>\n'
+            '    <p>No in-game code redemption panel is active at this timestamp. When developer codes open, check inside the <strong>green Shop cart icon</strong> on the left HUD (above the blue Index book icon) after launching '
+            f'<a href="{esc(pages_data["roblox_url"])}" rel="noopener noreferrer" target="_blank">Pull a Seed on Roblox</a> (Place ID <code>102393510184784</code>).</p>\n'
+            f'    <figure class="pas-figure">{shop_img}<figcaption>The green Shop cart button sits on the left HUD bar above the blue Index icon, next to Barlow\'s SELL stall and the SEEDS shop.</figcaption></figure>\n'
+            '  </section>\n'
+        )
+    elif st["active_code_count"] > 0:
+        lead_text = (
+            "Copy the latest developer-listed Pull a Seed Roblox code, track the 5,000-like milestone countdown, "
+            "and claim all 7 Daily Rewards plus the free Grows Underground group Lucky Seed."
+        )
+        redeem_section = (
+            '  <section id="how-to-redeem" class="pas-section">\n'
+            '    <h2>How to Redeem Codes in Pull a Seed</h2>\n'
+            '    <ol class="pas-steps">\n'
+            f'      <li>Launch <a href="{esc(pages_data["roblox_url"])}" rel="noopener noreferrer" target="_blank">Pull a Seed on Roblox</a> (verified Place ID <code>102393510184784</code> by Grows Underground).</li>\n'
+            '      <li>Click or tap the <strong>green Shop cart icon</strong> on the left side of the screen (directly above the blue Index book icon; there is no separate Twitter bird button on the HUD).</li>\n'
+            '      <li>Scroll to or select the <strong>Codes</strong> input section inside the Shop window.</li>\n'
+            '      <li>Paste the exact uppercase code (no trailing spaces) and press <strong>Redeem</strong> to collect your Lucky Pull reward.</li>\n'
+            '    </ol>\n'
+            f'    <figure class="pas-figure">{shop_img}<figcaption>The green Shop cart button sits on the left HUD bar above the blue Index icon, next to Barlow\'s SELL stall and the SEEDS shop.</figcaption></figure>\n'
+            '  </section>\n'
+        )
+    else:
+        lead_text = (
+            "Track the 5,000-like Pull a Seed Roblox code milestone, review archived codes, "
+            "and claim all 7 Daily Rewards plus the free Grows Underground group Lucky Seed while 0 codes are active."
+        )
+        redeem_section = (
+            '  <section id="how-to-redeem" class="pas-section">\n'
+            '    <h2>How to Redeem Codes in Pull a Seed</h2>\n'
+            '    <ol class="pas-steps">\n'
+            f'      <li>Launch <a href="{esc(pages_data["roblox_url"])}" rel="noopener noreferrer" target="_blank">Pull a Seed on Roblox</a> (verified Place ID <code>102393510184784</code> by Grows Underground).</li>\n'
+            '      <li>Click or tap the <strong>green Shop cart icon</strong> on the left side of the screen (directly above the blue Index book icon; there is no separate Twitter bird button on the HUD).</li>\n'
+            '      <li>Open the <strong>Codes</strong> input section inside the Shop window whenever the developer posts a new milestone code.</li>\n'
+            '      <li>Enter the new uppercase code without extra spaces and press <strong>Redeem</strong>.</li>\n'
+            '    </ol>\n'
+            f'    <figure class="pas-figure">{shop_img}<figcaption>The green Shop cart button sits on the left HUD bar above the blue Index icon, next to Barlow\'s SELL stall and the SEEDS shop.</figcaption></figure>\n'
+            '  </section>\n'
+        )
+
     main_html = (
         '<div class="pas-wrap">\n'
         f'  {crumb_html}\n'
         '  <div class="pas-page-head">\n'
         f'    <h1>{esc(fmt(page["h1"], st))}</h1>\n'
         f'    <p class="pas-byline">Heartopia.Life &middot; Updated {esc(st["status_date_long"])}{replay_note}</p>\n'
-        '    <p class="pas-lead">Copy the latest developer-listed Pull a Seed Roblox code, track the 5,000-like milestone countdown, and claim all 7 Daily Rewards plus the free Grows Underground group Lucky Seed.</p>\n'
+        f'    <p class="pas-lead">{esc(lead_text)}</p>\n'
         '  </div>\n'
         '  <div class="pas-answer-box">\n'
         f'    {status_banner}\n'
@@ -810,16 +858,7 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
         '    <a href="#faq">FAQ</a>'
         '  </nav>\n'
         f'  {render_ad_slot("heartopia_in_content")}\n'
-        '  <section id="how-to-redeem" class="pas-section">\n'
-        '    <h2>How to Redeem Codes in Pull a Seed</h2>\n'
-        '    <ol class="pas-steps">\n'
-        f'      <li>Launch <a href="{esc(pages_data["roblox_url"])}" rel="noopener noreferrer" target="_blank">Pull a Seed on Roblox</a> (verified Place ID <code>102393510184784</code> by Grows Underground).</li>\n'
-        '      <li>Click or tap the <strong>green Shop cart icon</strong> on the left side of the screen (directly above the blue Index book icon; there is no separate Twitter bird button on the HUD).</li>\n'
-        '      <li>Scroll to or select the <strong>Codes</strong> input section inside the Shop window.</li>\n'
-        '      <li>Paste the exact uppercase code (no trailing spaces) and press <strong>Redeem</strong> to collect your Lucky Pull reward.</li>\n'
-        '    </ol>\n'
-        f'    <figure class="pas-figure">{shop_img}<figcaption>The green Shop cart button sits on the left HUD bar above the blue Index icon, next to Barlow\'s SELL stall and the SEEDS shop.</figcaption></figure>\n'
-        '  </section>\n'
+        f'{redeem_section}'
         f'  {render_ad_slot("heartopia_in_content_2")}\n'
         '  <section id="daily-rewards" class="pas-section">\n'
         f'    <h2>All {st["daily_count"]} Daily Login Rewards (No Codes Needed)</h2>\n'
@@ -1320,10 +1359,19 @@ def run_self_test() -> None:
     if any(c["code"] == "MIDNIGHT" for c in at_exp["active"]):
         raise RuntimeError("Expired code remained active at exact expires_at <= as_of boundary")
 
-    # 4. Historical replay fidelity (2026-12-26: PULL not added yet, LUCKY not expired yet)
+    # 4. Historical replay fidelity (v3.103):
+    #    - 2026-12-26: neither future PULL nor future-expired LUCKY leaks
+    #    - 2026-12-27 & 2026-12-28: archived expired LUCKY MUST be preserved in state and rendered HTML
     replay_26 = resolve_codes_state(CODES_DATA, parse_iso_utc("2026-12-26T12:00:00Z"))
     if replay_26["active_code_count"] != 0 or replay_26["expired_code_count"] != 0:
         raise RuntimeError(f"Replay 2026-12-26 leaked future codes: {replay_26['active_code_count']} / {replay_26['expired_code_count']}")
+    for dstr in ("2026-12-27T12:00:00Z", "2026-12-28T12:00:00Z"):
+        rep = resolve_codes_state(CODES_DATA, parse_iso_utc(dstr))
+        if not any(e["code"] == "LUCKY" for e in rep["expired"]):
+            raise RuntimeError(f"Replay {dstr} dropped archived expired code LUCKY")
+    rep_html_27 = render_all_in_memory(PAGES_DATA, CODES_DATA, parse_iso_utc("2026-12-27T12:00:00Z"))["codes"]
+    if ">LUCKY<" not in rep_html_27:
+        raise RuntimeError("Rendered 2026-12-27 codes HTML missing archived expired code LUCKY")
 
     # 5. Past review_by warning check (2027-01-10 > 2027-01-04)
     past_rev = resolve_codes_state(CODES_DATA, parse_iso_utc("2027-01-10T12:00:00Z"))
@@ -1335,20 +1383,37 @@ def run_self_test() -> None:
     s_not_live["live"] = False
     html_not_live = render_all_in_memory(PAGES_DATA, s_not_live, as_of_updated)
     for slug in ("", "codes"):
-        if "data-copy-code=" in html_not_live[slug] or "1 active code" in html_not_live[slug].lower():
-            raise RuntimeError(f"live=False state leaked active code wording in slug={slug!r}")
+        low = html_not_live[slug].lower()
+        for bad in (
+            "data-copy-code=",
+            "1 active code",
+            "copy the latest developer-listed",
+            "paste the exact uppercase code",
+            "how to redeem codes in pull a seed",
+        ):
+            if bad in low:
+                raise RuntimeError(f"live=False state leaked '{bad}' in slug={slug!r}")
 
     s_zero = copy.deepcopy(CODES_DATA)
     s_zero["codes"] = []
     html_zero = render_all_in_memory(PAGES_DATA, s_zero, as_of_updated)
     for slug in ("", "codes"):
-        if "data-copy-code=" in html_zero[slug] or "1 active code" in html_zero[slug].lower():
-            raise RuntimeError(f"live=True+0 active state leaked active code wording in slug={slug!r}")
+        low = html_zero[slug].lower()
+        for bad in (
+            "data-copy-code=",
+            "1 active code",
+            "copy the latest developer-listed",
+            "paste the exact uppercase code",
+        ):
+            if bad in low:
+                raise RuntimeError(f"live=True+0 active state leaked '{bad}' in slug={slug!r}")
 
     html_active = render_all_in_memory(PAGES_DATA, CODES_DATA, as_of_updated)
     for slug in ("", "codes"):
-        if "0 active codes" in html_active[slug].lower() or "not live yet" in html_active[slug].lower():
-            raise RuntimeError(f"live=True+active state leaked zero/unlaunched wording in slug={slug!r}")
+        low = html_active[slug].lower()
+        for bad in ("0 active codes", "not live yet", "no in-game code redemption"):
+            if bad in low:
+                raise RuntimeError(f"live=True+active state leaked '{bad}' in slug={slug!r}")
 
     print(
         f"SELF-TEST PASS: {st['pass_count']} passes ({st['total_robux_fmt']}), "
