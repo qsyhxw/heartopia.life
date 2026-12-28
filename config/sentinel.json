@@ -36,6 +36,14 @@
         "/loftia/roadmap/ (2027 路线图、Patch #6 排期、16 项可筛选里程碑、Live vs Upcoming 与购买决策)",
         "/loftia/questline/ (61 项活跃主支线任务数据库、4 幕进度与新主线更新)",
         "/loftia/review/ (Early Access 评测、Steam 评分快照、更新节奏与优缺点)"
+      ],
+      "affected_pages": [
+        "/loftia/urbex/",
+        "/loftia/gauntlets/",
+        "/loftia/item-fragments/",
+        "/loftia/treasure-chests/",
+        "/loftia/trading/",
+        "/loftia/daily-checklist/"
       ]
     },
     {
