@@ -1,0 +1,61 @@
+{
+  "game": "Bake or Die",
+  "slug": "bake-or-die",
+  "updated": "2026-12-28",
+  "updated_long": "December 28, 2026",
+  "review_by": "2027-01-16",
+  "live": false,
+  "status_label": "No active promo code box",
+  "status_note": "Checked December 28, 2026 on the official Roblox listing and lobby booths: Bake or Die does not have a promo code redemption box yet. Use free daily login classes, badges, daily quests, and the Christmas Jingle Bells shop (open through January 16) instead.",
+  "codes": [],
+  "expired": [],
+  "free_alternatives": [
+    {
+      "channel": "Daily Login Streak (Day 15 & Day 30)",
+      "reward": "Free Scavenger class (Day 15) and free S-tier Mad Scientist class (Day 30)",
+      "requirement": "Claim daily login rewards across 15 and 30 days in the lobby",
+      "availability": "Permanent"
+    },
+    {
+      "channel": "Lobby Daily Quests Board",
+      "reward": "Gold Nuggets for unlocking permanent shop classes",
+      "requirement": "Check the quest board before joining a 24-player server and complete daily objectives",
+      "availability": "Resets daily"
+    },
+    {
+      "channel": "In-Game Badges & Milestones",
+      "reward": "Free Gold Nuggets redeemable from the badge menu",
+      "requirement": "Earn badges such as Bake Your First Pie, Sunrise Shift Begins, Five Star Flavor, and Gone Bananas",
+      "availability": "One-time per badge"
+    },
+    {
+      "channel": "Christmas Event Shop (Save Christmas)",
+      "reward": "Santa class (2,000 Jingle Bells), 20 weapon skins, and holiday diner decor",
+      "requirement": "Farm Jingle Bells from the Dec 19 Christmas storyline, holiday enemies, and Neo Snowman train waves",
+      "availability": "Scheduled through January 16"
+    }
+  ],
+  "facility_codes": [
+    {
+      "id": "evergreen-keypad",
+      "facility": "Evergreen Science Facility Gate",
+      "access_type": "Randomized 4-Digit Keypad Code",
+      "universal_code": "None (changes every server run)",
+      "where_to_find": "Defeat the sewer boss (King Biggie Cheese, or The Gingerbread Man during the Christmas rework), clear the Underground Facility behind the diner, beat the Doomberry boss, and read the 4-digit code beside the rear elevator before riding up to the Hospital."
+    },
+    {
+      "id": "hospital-doors",
+      "facility": "Hospital Main Entrance",
+      "access_type": "Interior Elevator Unlock (No Code)",
+      "universal_code": "Locked from outside until cleared",
+      "where_to_find": "Ride the elevator behind the Doomberry boss arena up into the Hospital interior, then eliminate every zombie on the second floor to permanently unlock the ground-floor doors for that run."
+    },
+    {
+      "id": "food-factory-keycard",
+      "facility": "Food Factory Security Door",
+      "access_type": "Food Factory Keycard Item",
+      "universal_code": "Keycard quest item (not a keypad code)",
+      "where_to_find": "Defeat the Mutated Mad Scientist boss inside Evergreen, pick up the dropped Floppy Disk, insert it into the diner back-room computer to finish the cutscene, grab the Keycard from the unlocked cabinet, and swipe it at the left-side map gate."
+    }
+  ]
+}

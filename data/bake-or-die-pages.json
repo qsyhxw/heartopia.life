@@ -1,0 +1,868 @@
+{
+  "game": "Bake or Die",
+  "slug": "bake-or-die",
+  "hub_url": "/bake-or-die/",
+  "brand_title": "Bake or Die",
+  "subtitle": "CLASSES, RECIPES & BOSS GUIDES",
+  "developer": "Big Bakers",
+  "group_id": "35829731",
+  "group_url": "https://www.roblox.com/communities/35829731/Big-Bakers",
+  "roblox_url": "https://www.roblox.com/games/86479448397834/Bake-or-Die",
+  "place_id": "86479448397834",
+  "universe_id": "7488668004",
+  "platform": "Roblox (PC, Mobile, Console)",
+  "price": "Free-to-Play",
+  "patch_label": "Dec 19, 2026 (Christmas Update)",
+  "updated": "2026-12-28",
+  "updated_long": "December 28, 2026",
+  "contact_email": "contact@heartopia.life",
+  "stats_snapshot": {
+    "snapshot_utc": "2026-12-28 09:27 UTC",
+    "playing": 5184,
+    "visits": "386.1M+",
+    "favorites": "503K+",
+    "approval_pct": "92.2%",
+    "max_players": 24,
+    "group_members": "548K+",
+    "last_game_update": "Dec 19, 2026"
+  },
+  "nav": [
+    {"slug": "", "label": "Home", "href": "/bake-or-die/"},
+    {"slug": "beginner-guide", "label": "Beginner", "href": "/bake-or-die/beginner-guide/"},
+    {"slug": "classes-tier-list", "label": "Classes", "href": "/bake-or-die/classes-tier-list/"},
+    {"slug": "codes", "label": "Codes & Doors", "href": "/bake-or-die/codes/"},
+    {"slug": "recipes", "label": "Recipes", "href": "/bake-or-die/recipes/"},
+    {"slug": "bosses-locations", "label": "Bosses & Map", "href": "/bake-or-die/bosses-locations/"}
+  ],
+  "hub_cards": [
+    {
+      "id": "card-classes",
+      "title": "All {class_count} Classes Tier List",
+      "href": "/bake-or-die/classes-tier-list/",
+      "icon": "/assets/bake-or-die/icons/pump-shotgun.webp",
+      "badge": "F3 Tier + DB",
+      "desc": "Filter all {class_count} classes from Santa and Mad Scientist to budget Gold Nugget picks, with solo and boss verdicts.",
+      "featured": true
+    },
+    {
+      "id": "card-codes",
+      "title": "Codes, Evergreen Keypad & Keycard",
+      "href": "/bake-or-die/codes/",
+      "icon": "/assets/bake-or-die/icons/badge-sunrise-shift-begins.webp",
+      "badge": "F1 Codes",
+      "desc": "{codes_card_desc}",
+      "featured": true
+    },
+    {
+      "id": "card-beginner",
+      "title": "Beginner Guide, Save Rules & Badges",
+      "href": "/bake-or-die/beginner-guide/",
+      "icon": "/assets/bake-or-die/icons/badge-bake-your-first-pie.webp",
+      "badge": "F8 Guide",
+      "desc": "Survive Night 1, learn what saves vs resets, unlock all {badge_count} Roblox badges, and farm Gold Nuggets fast.",
+      "featured": true
+    },
+    {
+      "id": "card-recipes",
+      "title": "Pie Recipes, Ingredients & Auto Bakery",
+      "href": "/bake-or-die/recipes/",
+      "icon": "/assets/bake-or-die/icons/badge-five-star-flavor.webp",
+      "badge": "F4 Database",
+      "desc": "Search {recipe_count} pie and ingredient entries, 6-slot Divine pie setups ($1,872-$1,952), and Conveyor-Auto Mixer automation.",
+      "featured": false
+    },
+    {
+      "id": "card-bosses",
+      "title": "All {boss_count} Bosses, Perks & Blueprints",
+      "href": "/bake-or-die/bosses-locations/",
+      "icon": "/assets/bake-or-die/icons/badge-the-zombo-slayer.webp",
+      "badge": "F5 Walkthrough",
+      "desc": "Progression order from Evil Chicken to The Fermented One and Neo Snowman, plus all {perk_count} Perk Juices, Raygun, and Minigun.",
+      "featured": false
+    },
+    {
+      "id": "card-free-classes",
+      "title": "Free Day 15 & Day 30 Login Classes",
+      "href": "/bake-or-die/classes-tier-list/?unlock=Daily+Login#class-table",
+      "icon": "/assets/bake-or-die/icons/wrench.webp",
+      "badge": "Free Meta",
+      "desc": "Skip early Robux spend by unlocking Scavenger (Day 15) and S-tier Mad Scientist (Day 30) straight from daily logins.",
+      "featured": false
+    }
+  ],
+  "latest_updates": [
+    {
+      "date": "2026-12-28",
+      "title": "Bake or Die Classes Tier List (Christmas Update: Santa, Vampire, Mad Scientist)",
+      "href": "/bake-or-die/classes-tier-list/",
+      "summary": "Ranks all 28 playable classes with filterable unlock sources, starter weapons, and updated Dec 19 Santa snowman meta."
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Codes Status + Evergreen Keypad, Hospital & Food Factory Keycard Routes",
+      "href": "/bake-or-die/codes/",
+      "summary": "Confirms promo code box status and walks through all three locked facility barriers players mistake for redeem codes."
+    },
+    {
+      "date": "2026-12-28",
+      "title": "All 8 Bosses in Order, 5 Perk Juices, Blueprints & Minigun Location",
+      "href": "/bake-or-die/bosses-locations/",
+      "summary": "Covers Evil Chicken through The Fermented One plus the Night 20+ Neo Snowman Christmas train and $40,000 Minigun room."
+    }
+  ],
+  "badges": [
+    {
+      "id": "bake-your-first-pie",
+      "name": "Bake Your First Pie",
+      "official_desc": "Bake 1 pie",
+      "awarded": "15,474,605",
+      "icon": "/assets/bake-or-die/icons/badge-bake-your-first-pie.webp",
+      "how_to": "Toss the first zombie corpse into the diner Meat Grinder, load the Mixer, and bake one batch in the Oven on Day 1."
+    },
+    {
+      "id": "sunrise-shift-begins",
+      "name": "Sunrise Shift Begins",
+      "official_desc": "Survive your first night",
+      "awarded": "13,536,660",
+      "icon": "/assets/bake-or-die/icons/badge-sunrise-shift-begins.webp",
+      "how_to": "Join an active 24-player server, stay inside the diner with barricaded windows repaired, and hold until Day 2 sunrise."
+    },
+    {
+      "id": "gone-bananas",
+      "name": "Gone Bananas",
+      "official_desc": "Kill your first Banana Zombie",
+      "awarded": "9,724,424",
+      "icon": "/assets/bake-or-die/icons/badge-gone-bananas.webp",
+      "how_to": "Eliminate a yellow Banana Zombie variant during night waves or street scavenging runs; collect its fruit drop for mixed pies."
+    },
+    {
+      "id": "five-star-flavor",
+      "name": "Five Star Flavor",
+      "official_desc": "Bake a pie with 6 unique ingredients",
+      "awarded": "5,797,241",
+      "icon": "/assets/bake-or-die/icons/badge-five-star-flavor.webp",
+      "how_to": "Upgrade your Mixer to 6 slots and drop six distinct ingredients (for example Zombie Meat, Carrot, Yeast, Cheese, Egg, and Fruit) into one batch."
+    },
+    {
+      "id": "the-zombo-slayer",
+      "name": "The Zombo-Slayer",
+      "official_desc": "Kill 1000 zombies",
+      "awarded": "2,400,040",
+      "icon": "/assets/bake-or-die/icons/badge-the-zombo-slayer.webp",
+      "how_to": "Accumulates across runs. Use AoE or fast-clearing classes (Santa, Mad Scientist, Wizard, Bombastica) plus Auto-Turrets to speed up waves."
+    },
+    {
+      "id": "master-baker",
+      "name": "Master Baker",
+      "official_desc": "Bake 1000 pies",
+      "awarded": "285,021",
+      "icon": "/assets/bake-or-die/icons/badge-master-baker.webp",
+      "how_to": "Long-term grind across sessions. Build the Grinder -> Conveyor Belt -> Auto Mixer -> Oven Upgrader loop so pies bake non-stop while you fight."
+    }
+  ],
+  "classes": [
+    {
+      "slug": "santa",
+      "name": "Santa",
+      "tier": "S",
+      "unlock": "Seasonal Event",
+      "cost": "2,000 Jingle Bells (Christmas Shop)",
+      "role": "Summoner / Support",
+      "weapon": "North Pole Staff (Lv.1-5)",
+      "icon": "/assets/bake-or-die/icons/badge-sunrise-shift-begins.webp",
+      "summary": "Freezes zombie waves with Blizzard, full-heals and boosts ally speed (+30%) via Christmas Cheer, and fields up to 10 Snowmen at Level 3."
+    },
+    {
+      "slug": "mad-scientist",
+      "name": "Mad Scientist",
+      "tier": "S",
+      "unlock": "Daily Login",
+      "cost": "Free (Day 30 Login)",
+      "role": "DPS / Summoner",
+      "weapon": "Hand Cannon (Lv.1-5)",
+      "icon": "/assets/bake-or-die/icons/dmr.webp",
+      "summary": "Best zero-cost endgame class. Upgrading the Hand Cannon to Level 5 combines heavy explosive damage with summoned Crawler minions."
+    },
+    {
+      "slug": "wizard",
+      "name": "Wizard",
+      "tier": "S",
+      "unlock": "Gold Nuggets",
+      "cost": "Lobby Shop (3 Rainbow Pies)",
+      "role": "Magic AoE / Sustain",
+      "weapon": "Wizard Staff (Lv.1-5)",
+      "icon": "/assets/bake-or-die/icons/m4.webp",
+      "summary": "Self-sufficient solo powerhouse rotating Illusion distraction, Fireball burst, chain Lightning wave clear, and a free built-in heal spell."
+    },
+    {
+      "slug": "vampire",
+      "name": "Vampire",
+      "tier": "S",
+      "unlock": "Seasonal Event",
+      "cost": "Halloween Exclusive (3 Rainbow Pies)",
+      "role": "Melee / Lifesteal",
+      "weapon": "Vampire Scythe",
+      "icon": "/assets/bake-or-die/icons/butcher-knife.webp",
+      "summary": "High-mobility scythe teleport with lifesteal; Level 2 grants +50% max HP at night and Level 3 boosts lifesteal and life drain healing by +50%."
+    },
+    {
+      "slug": "angel",
+      "name": "Angel",
+      "tier": "A",
+      "unlock": "Gold Nuggets",
+      "cost": "Lobby Shop (6 Pies)",
+      "role": "Solo Safety / Support",
+      "weapon": "Angelic Kit & Passive Heal",
+      "icon": "/assets/bake-or-die/icons/badge-five-star-flavor.webp",
+      "summary": "Automatic healing plus three free revives at Level 3 that work on yourself in solo runs or on downed teammates in co-op."
+    },
+    {
+      "slug": "bounty-hunter",
+      "name": "Bounty Hunter",
+      "tier": "A",
+      "unlock": "Gold Nuggets",
+      "cost": "Lobby Shop (6 Pies)",
+      "role": "Gunner / Economy",
+      "weapon": "Pump Shotgun",
+      "icon": "/assets/bake-or-die/icons/pump-shotgun.webp",
+      "summary": "Upgrades directly over Gunslinger: +30% gun damage, -35% recoil, +35% reload speed, 10% ammo save, plus $2,500 per boss and $1,500 per rescued civilian."
+    },
+    {
+      "slug": "bombastica",
+      "name": "Bombastica",
+      "tier": "A",
+      "unlock": "Gold Nuggets",
+      "cost": "250 Gold Nuggets",
+      "role": "Explosive Boss Killer",
+      "weapon": "Kaboom Cannon",
+      "icon": "/assets/bake-or-die/icons/sawed-off.webp",
+      "summary": "Fires Explosive Pies with expanding blast radius and Level 3 Overcharge; melts late waves if you keep Fire Zombie explosive meat stocked."
+    },
+    {
+      "slug": "necromancer",
+      "name": "Necromancer",
+      "tier": "A",
+      "unlock": "Gold Nuggets",
+      "cost": "300 Gold Nuggets",
+      "role": "Summoner",
+      "weapon": "Undead Staff",
+      "icon": "/assets/bake-or-die/icons/badge-the-zombo-slayer.webp",
+      "summary": "Infinite-ammo staff plus 45-second zombie minions that pull boss aggro; Level 2 adds +25% summon HP/damage and Level 3 doubles soul capacity."
+    },
+    {
+      "slug": "turkey-shaman",
+      "name": "Turkey Shaman",
+      "tier": "A",
+      "unlock": "Seasonal Event",
+      "cost": "Thanksgiving Exclusive (3 Rainbow Pies)",
+      "role": "Magic / Summoner",
+      "weapon": "Soul Quill (Lv.1-5)",
+      "icon": "/assets/bake-or-die/icons/smg.webp",
+      "summary": "Slow starter damage that spikes hard once Soul Quill hits Level 5, pairing rapid-fire bolts with Turkey Bombs, Tornado, and follower turkeys."
+    },
+    {
+      "slug": "doctor",
+      "name": "Doctor",
+      "tier": "B",
+      "unlock": "Gold Nuggets",
+      "cost": "75 Gold Nuggets",
+      "role": "Team Healer",
+      "weapon": "6 Bandages / 6 Medkits",
+      "icon": "/assets/bake-or-die/icons/badge-sunrise-shift-begins.webp",
+      "summary": "Best co-op support pick: starts with 6 bandages, upgrades to 6 first-aid kits at Level 2, and grants a free Revive Kit plus higher chest drop odds at Level 3."
+    },
+    {
+      "slug": "gladiator",
+      "name": "Gladiator",
+      "tier": "B",
+      "unlock": "Gold Nuggets",
+      "cost": "75 Gold Nuggets",
+      "role": "Pure Melee Bruiser",
+      "weapon": "Steel of Mars",
+      "icon": "/assets/bake-or-die/icons/butcher-knife.webp",
+      "summary": "Cannot equip guns, but stacks +6% melee damage per hit taken (up to 6 stacks), +67% AoE melee when surrounded, and a 10-second 200% damage Death Wish frenzy."
+    },
+    {
+      "slug": "scavenger",
+      "name": "Scavenger",
+      "tier": "B",
+      "unlock": "Daily Login",
+      "cost": "Free (Day 15 Login)",
+      "role": "Scrap / Base Economy",
+      "weapon": "Scrap Magnet",
+      "icon": "/assets/bake-or-die/icons/wrench.webp",
+      "summary": "Pulls metal and wood scrap straight through walls, cuts defense upgrade material cost by 50%, and doubles deposited scrap at Level 3."
+    },
+    {
+      "slug": "exterminator",
+      "name": "Exterminator",
+      "tier": "B",
+      "unlock": "Gold Nuggets",
+      "cost": "Lobby Shop (4 Pies)",
+      "role": "Poison DoT",
+      "weapon": "Blowpipe (Infinite Ammo)",
+      "icon": "/assets/bake-or-die/icons/revolver.webp",
+      "summary": "Hit-and-run poison darts kill standard zombies over time and spread toxins to nearby enemies on death; strong budget kiting pick."
+    },
+    {
+      "slug": "witch",
+      "name": "Witch",
+      "tier": "B",
+      "unlock": "Seasonal Event",
+      "cost": "Halloween Exclusive (4 Pies)",
+      "role": "Potion Support",
+      "weapon": "6 Potion Kit",
+      "icon": "/assets/bake-or-die/icons/badge-five-star-flavor.webp",
+      "summary": "Cycles damage, fire, poison, knockback, healing, and skeleton potions. Low boss DPS for solo runs, but dependable free healing in squads."
+    },
+    {
+      "slug": "scarecrow",
+      "name": "Scarecrow",
+      "tier": "B",
+      "unlock": "Seasonal Event",
+      "cost": "Halloween Exclusive (3 Rainbow + 1 Pie)",
+      "role": "Mid-Range AoE",
+      "weapon": "Vine Grab & Harvest Moon",
+      "icon": "/assets/bake-or-die/icons/rolling-pin.webp",
+      "summary": "Can strike enemies through walls with 150-stud fire blasts and vine slams, though sustained single-target boss damage trails Wizard and Santa."
+    },
+    {
+      "slug": "gunslinger",
+      "name": "Gunslinger",
+      "tier": "C",
+      "unlock": "Gold Nuggets",
+      "cost": "65 Gold Nuggets",
+      "role": "Budget Gunner",
+      "weapon": "Semi-Auto Pistol",
+      "icon": "/assets/bake-or-die/icons/semi-auto-pistol.webp",
+      "summary": "Best early-game gun stepping stone (+35% reload, +25% gun damage, 10% headshot ammo save), later outclassed by Bounty Hunter."
+    },
+    {
+      "slug": "technician",
+      "name": "Technician",
+      "tier": "C",
+      "unlock": "Gold Nuggets",
+      "cost": "Lobby Shop",
+      "role": "Turret Defense",
+      "weapon": "Pro Wrench & Spikes",
+      "icon": "/assets/bake-or-die/icons/wrench.webp",
+      "summary": "Shines in long 24-player defense runs with traps and automated turrets, but moves slower on mobile boss-clearing routes."
+    },
+    {
+      "slug": "juggernaut",
+      "name": "Juggernaut",
+      "tier": "C",
+      "unlock": "Gold Nuggets",
+      "cost": "30 Gold Nuggets",
+      "role": "Early Tank",
+      "weapon": "Brass Knuckles",
+      "icon": "/assets/bake-or-die/icons/frying-pan.webp",
+      "summary": "Doubles max health and blocks incoming melee hits for just 30 Gold Nuggets; forgiving for beginners before switching to endgame DPS."
+    },
+    {
+      "slug": "ninja",
+      "name": "Ninja",
+      "tier": "C",
+      "unlock": "Gold Nuggets",
+      "cost": "Lobby Shop",
+      "role": "Agile Melee",
+      "weapon": "Katana",
+      "icon": "/assets/bake-or-die/icons/butcher-knife.webp",
+      "summary": "Adds katana slashes, faster movement speed, and dodge chance. Fun for dodging street mobs, weaker against late armored bosses."
+    },
+    {
+      "slug": "archer",
+      "name": "Archer",
+      "tier": "C",
+      "unlock": "Seasonal Event",
+      "cost": "Thanksgiving Exclusive (4 Pies)",
+      "role": "Ranged Bow",
+      "weapon": "Field Bow (Lv.1-5)",
+      "icon": "/assets/bake-or-die/icons/revolver.webp",
+      "summary": "Maintains full move speed while shooting and fires rapidly at Level 5, but slow leveling and moving targets make Arrow Shower inconsistent."
+    },
+    {
+      "slug": "baker",
+      "name": "Baker",
+      "tier": "D",
+      "unlock": "Gold Nuggets",
+      "cost": "Starter / 1 Pie Tier",
+      "role": "Economy Starter",
+      "weapon": "Cutting Board",
+      "icon": "/assets/bake-or-die/icons/cutting-board.webp",
+      "summary": "Bakes 50% faster and raises pie payout by +5% (+10% at Level 3). Helpful for early cash flow, weak in boss rooms."
+    },
+    {
+      "slug": "butcher",
+      "name": "Butcher",
+      "tier": "D",
+      "unlock": "Gold Nuggets",
+      "cost": "Lobby Shop",
+      "role": "Corpse Harvester",
+      "weapon": "Chainsaw",
+      "icon": "/assets/bake-or-die/icons/chainsaw.webp",
+      "summary": "Chainsaw turns corpses directly into ingredients on kill, but yields fewer pieces than hauling whole corpses into the diner Grinder with a Vacuum Backpack."
+    },
+    {
+      "slug": "gardener",
+      "name": "Gardener",
+      "tier": "D",
+      "unlock": "Gold Nuggets",
+      "cost": "Lobby Shop (5 Pies)",
+      "role": "Crop Farming",
+      "weapon": "Watering Can",
+      "icon": "/assets/bake-or-die/icons/badge-bake-your-first-pie.webp",
+      "summary": "Can generate strong pie money from watered plots, but repeated trips to distant water sources consume valuable daytime exploration windows."
+    },
+    {
+      "slug": "big-back",
+      "name": "Big Back",
+      "tier": "D",
+      "unlock": "Seasonal Event",
+      "cost": "Thanksgiving Exclusive (3 Pies)",
+      "role": "Heavy Tank",
+      "weapon": "Turkey Club",
+      "icon": "/assets/bake-or-die/icons/rolling-pin.webp",
+      "summary": "Gets +50% health and a fullness vomit skill, yet slow swing speed and low club damage leave it far behind Gladiator and Juggernaut."
+    },
+    {
+      "slug": "pilgrim",
+      "name": "Pilgrim",
+      "tier": "D",
+      "unlock": "Seasonal Event",
+      "cost": "Thanksgiving Exclusive (3 Pies)",
+      "role": "Single-Shot Gunner",
+      "weapon": "Flintlock",
+      "icon": "/assets/bake-or-die/icons/revolver.webp",
+      "summary": "One-shot Flintlock and Buckshot knockback fail to stagger big zombies or bosses; Gunslinger and Bounty Hunter deliver much smoother gun DPS."
+    },
+    {
+      "slug": "medic",
+      "name": "Medic",
+      "tier": "E",
+      "unlock": "Gold Nuggets",
+      "cost": "Starter / 1 Pie Tier",
+      "role": "Basic Healer",
+      "weapon": "Bandages",
+      "icon": "/assets/bake-or-die/icons/badge-gone-bananas.webp",
+      "summary": "Boosts bandage healing by 50% with slow night regen, completely overshadowed once you unlock Doctor (75 Nuggets) or Angel."
+    },
+    {
+      "slug": "unicyclist",
+      "name": "Unicyclist",
+      "tier": "E",
+      "unlock": "Gold Nuggets",
+      "cost": "Lobby Shop (4 Pies)",
+      "role": "Mobility Novelty",
+      "weapon": "Unicycle Speed Boost",
+      "icon": "/assets/bake-or-die/icons/wood-repair-hammer.webp",
+      "summary": "Entertaining travel speed across the desert street, but offers no combat damage boost for late-game boss arenas."
+    },
+    {
+      "slug": "repairman",
+      "name": "Repairman",
+      "tier": "F",
+      "unlock": "Gold Nuggets",
+      "cost": "20 Gold Nuggets",
+      "role": "Window Repair",
+      "weapon": "Iron Repair Hammer",
+      "icon": "/assets/bake-or-die/icons/iron-repair-hammer.webp",
+      "summary": "Only swings repair tools 50% faster with 2x repair cash; save those 20 Nuggets toward Juggernaut, Gunslinger, or Doctor instead."
+    }
+  ],
+  "recipes": [
+    {
+      "id": "spicy-green-pea-pie",
+      "name": "Spicy Green Pea Pie",
+      "category": "Divine Pie",
+      "source": "6-Slot Mixer + Variant Crops",
+      "slots": "6 slots",
+      "payout": "$1,952 (Divine best price)",
+      "icon": "/assets/bake-or-die/icons/badge-five-star-flavor.webp",
+      "notes": "Confirmed in-game Recipe Book Divine tier pie; combine Pea Zombie, spicy/fire ingredients, and high-tier fillers inside a 6-slot Mixer."
+    },
+    {
+      "id": "inferno-grape-pie",
+      "name": "Inferno Grape Pie",
+      "category": "Divine Pie",
+      "source": "6-Slot Mixer + Grape/Fire Zombies",
+      "slots": "6 slots",
+      "payout": "$1,872 (Divine best price)",
+      "icon": "/assets/bake-or-die/icons/badge-master-baker.webp",
+      "notes": "Confirmed in-game Recipe Book Divine tier pie combining Grape Zombie drops with Fire/Explosive and filler ingredients."
+    },
+    {
+      "id": "doomberry-pie",
+      "name": "Doomberry Pie",
+      "category": "Boss Pie",
+      "source": "Doomberry Boss (Underground Facility)",
+      "slots": "Up to 6 slots",
+      "payout": "Top boss-drop tier",
+      "icon": "/assets/bake-or-die/icons/badge-the-zombo-slayer.webp",
+      "notes": "Uses Doomberry boss material; triggers special customer reaction text when served and pays far above standard meat pies."
+    },
+    {
+      "id": "explosive-pie",
+      "name": "Explosive Pie",
+      "category": "Combat Pie",
+      "source": "Fire Zombie + Any Other Meat",
+      "slots": "2-6 slots",
+      "payout": "Combat ammo / mid cash",
+      "icon": "/assets/bake-or-die/icons/sawed-off.webp",
+      "notes": "Requires Explosive Meat from Fire Zombies plus at least one other meat type. Core ammunition for Bombastica's Kaboom Cannon."
+    },
+    {
+      "id": "radioactive-pie",
+      "name": "Radioactive Pie",
+      "category": "Sewer Pie",
+      "source": "Radioactive Rat Meat / Radioactive Drops",
+      "slots": "3-6 slots",
+      "payout": "High mid-game tier",
+      "icon": "/assets/bake-or-die/icons/badge-gone-bananas.webp",
+      "notes": "Crafted from Radioactive Rat Meat farmed in the Sewers or radioactive variant zombies; huge upgrade over Day 1 meat pies."
+    },
+    {
+      "id": "cheese-pie",
+      "name": "Cheese Pie",
+      "category": "Sewer Pie",
+      "source": "Cheese (Sewers / Rat Waves)",
+      "slots": "3-6 slots",
+      "payout": "Mid-game cash tier",
+      "icon": "/assets/bake-or-die/icons/badge-bake-your-first-pie.webp",
+      "notes": "Made with Cheese collected while clearing the Sewers en route to King Biggie Cheese or the Christmas Gingerbread boss."
+    },
+    {
+      "id": "savory-meat-pie",
+      "name": "Savory Meat Pie",
+      "category": "Starter Pie",
+      "source": "Standard Zombie Meat (Grinder)",
+      "slots": "1-3 slots",
+      "payout": "Baseline Day 1 cash",
+      "icon": "/assets/bake-or-die/icons/cutting-board.webp",
+      "notes": "Your Day 1 survival income. Fill all Mixer slots immediately instead of baking single-piece pies to multiply cash per oven cycle."
+    },
+    {
+      "id": "hyper-yeast",
+      "name": "Hyper Yeast",
+      "category": "Boss Ingredient",
+      "source": "The Fermented One (Food Factory Final Boss)",
+      "slots": "Mixer booster",
+      "payout": "Endgame multiplier (expires in 2 days)",
+      "icon": "/assets/bake-or-die/icons/badge-sunrise-shift-begins.webp",
+      "notes": "Rare Food Factory final boss drop that heavily scales pie value—use it within 2 in-game days before it spoils."
+    },
+    {
+      "id": "evil-chicken-eggs",
+      "name": "Chicken, Eggs & Radioactive Eggs",
+      "category": "Boss Ingredient",
+      "source": "Evil Chicken Boss (Day 6 Farmyard)",
+      "slots": "Mixer filler",
+      "payout": "High early-mid multiplier",
+      "icon": "/assets/bake-or-die/icons/badge-five-star-flavor.webp",
+      "notes": "Farmed on Day 6 when the giant radioactive egg hatches; counts toward the 6 unique ingredients needed for Five Star Flavor."
+    },
+    {
+      "id": "moopocalypse-milk",
+      "name": "Milk & Chocolate Milk",
+      "category": "Boss Ingredient",
+      "source": "Moopocalypse Cow Boss (Barn)",
+      "slots": "Mixer filler",
+      "payout": "High mid-game multiplier",
+      "icon": "/assets/bake-or-die/icons/badge-master-baker.webp",
+      "notes": "Drops alongside the Sewer Key after defeating Moopocalypse the morning after Evil Chicken."
+    },
+    {
+      "id": "carrots-yeast",
+      "name": "Carrots, Golden Carrots & Yeast",
+      "category": "Variant Ingredient",
+      "source": "Carrot / Vegetable Zombies",
+      "slots": "Mixer filler",
+      "payout": "Strong early upgrade",
+      "icon": "/assets/bake-or-die/icons/badge-gone-bananas.webp",
+      "notes": "Mix these with Zombie Meat as early as Night 2 to escape flat starter meat payouts."
+    },
+    {
+      "id": "fruit-crop-drops",
+      "name": "Banana, Tomato, Apple, Grape, Cherry & Pea",
+      "category": "Variant Ingredient",
+      "source": "Fruit & Tropical Variant Zombies",
+      "slots": "Mixer filler",
+      "payout": "High variety / Divine combos",
+      "icon": "/assets/bake-or-die/icons/badge-five-star-flavor.webp",
+      "notes": "Essential for unlocking the Five Star Flavor badge (6 unique ingredients in one pie) and crafting Divine recipes."
+    },
+    {
+      "id": "desert-seasonal-drops",
+      "name": "Cactus Guts, Prickly Pear, Corn & Holiday Drops",
+      "category": "Seasonal / Biome",
+      "source": "Cactus, Thanksgiving & Christmas Mobs",
+      "slots": "Mixer filler",
+      "payout": "Event bonus variety",
+      "icon": "/assets/bake-or-die/icons/badge-sunrise-shift-begins.webp",
+      "notes": "Rotate seasonal mob drops (Gingerbread, Gumdrop, Turkey, Cactus) into your 6-slot Auto Mixer to boost variety."
+    }
+  ],
+  "bosses": [
+    {
+      "order": "1",
+      "name": "Evil Chicken",
+      "location": "Farmyard (hatches from giant radioactive egg at start of Day 6)",
+      "unlocks": "Vacuum Backpack blueprint, 1 Gold Nugget, silver coins, Chicken/Eggs/Radioactive Eggs",
+      "tip": "Kite around the farm fence with a Pistol, SMG, or Wizard Staff; loot the Vacuum Backpack blueprint immediately to speed up corpse hauling."
+    },
+    {
+      "order": "2",
+      "name": "Moopocalypse",
+      "location": "Barn (spawns the morning after Evil Chicken is defeated)",
+      "unlocks": "Sewer Key, Milk & Chocolate Milk drops, and unlocks Speed Juice inside the Barn",
+      "tip": "Keep mid-range distance so its barn charge misses; grab Speed Juice right after clearing the arena."
+    },
+    {
+      "order": "3",
+      "name": "King Biggie Cheese / The Gingerbread Man (Christmas)",
+      "location": "Deep inside the Sewers (unlocked with Sewer Key)",
+      "unlocks": "Red access doors to Underground Facility behind the diner, Auto-Mixer blueprint, Cheese/event loot",
+      "tip": "During the December Christmas sewer rework, The Gingerbread Man replaces the standard rat king encounter—clear tight corridors before pulling."
+    },
+    {
+      "order": "4",
+      "name": "Doomberry Zombie",
+      "location": "Underground Facility Boss Arena (behind the diner)",
+      "unlocks": "Doomberry ingredient, randomized 4-digit Evergreen keypad code beside rear elevator, elevator up to Hospital",
+      "tip": "Do not leave the room without writing down the 4-digit code beside the back elevator; ride the elevator straight into the Hospital."
+    },
+    {
+      "order": "5",
+      "name": "Mutated Mad Scientist",
+      "location": "Evergreen Science Facility (past the 4-digit coded gate)",
+      "unlocks": "Floppy Disk (insert into diner back-room computer to unlock the Food Factory Keycard cabinet)",
+      "tip": "Buy the Raygun inside Evergreen and drink Pow Pow Juice from the Level 4 Biohazard lab before pulling."
+    },
+    {
+      "order": "6",
+      "name": "Grimcrust Supreme",
+      "location": "Food Factory (mid-facility boss room, left side of map)",
+      "unlocks": "Progress toward final boss chamber; pairs with $40,000 Minigun purchase on Floor 1 Room 4",
+      "tip": "Grimcrust Supreme has a very large health pool—bring upgraded guns, Level 5 Santa/Wizard/Mad Scientist, or a co-op squad."
+    },
+    {
+      "order": "7",
+      "name": "Dr. Vincent Green / The Fermented One",
+      "location": "Food Factory Final Chamber (transforms after drinking green serum)",
+      "unlocks": "Story ending sequence and Hyper Yeast drop (expires after 2 in-game days)",
+      "tip": "Save healing cooldowns (Christmas Cheer, Angel self-revive, or Revive Kits) for the mutated Fermented One phase."
+    },
+    {
+      "order": "Event",
+      "name": "Neo Snowman (Christmas Train)",
+      "location": "Town train tracks — arrives Night 20 and repeats every 10 nights (Night 30, 40, 50...)",
+      "unlocks": "Jingle Bells currency for the Christmas Shop (Santa class costs 2,000 Jingle Bells)",
+      "tip": "Sidestep Snowball Charge and scatter during Ice Fall AoE while turrets or summoned snowmen clean up Zombie Elves and Gingerbread Men."
+    }
+  ],
+  "perks": [
+    {
+      "name": "Jug-Chug Juice",
+      "effect": "+50 Max Health",
+      "location": "Inside the Diner / Bakery, back right side",
+      "cost_note": "Available from Day 1 — grab first before leaving town"
+    },
+    {
+      "name": "Jumpy Juice",
+      "effect": "Higher jump height",
+      "location": "Small Convenience Store on the right side of main street",
+      "cost_note": "Easy early pickup while grabbing Convenience Store blueprints"
+    },
+    {
+      "name": "Speed Juice",
+      "effect": "Faster movement speed",
+      "location": "Inside the Barn",
+      "cost_note": "Unlocks once the Moopocalypse boss spawns / is defeated"
+    },
+    {
+      "name": "Pow Pow Juice",
+      "effect": "Increased weapon damage",
+      "location": "Underground Laboratory — Level 4 Biohazard area (left side)",
+      "cost_note": "Huge power spike for Doomberry, Mad Scientist, and Food Factory"
+    },
+    {
+      "name": "Pew Pew Juice",
+      "effect": "Faster weapon fire rate",
+      "location": "Food Factory — 3rd floor inside the Test Chamber Rooms",
+      "cost_note": "Costs $10,000 in-run cash; pairs well with Exo Rifle, Raygun, or Minigun"
+    }
+  ],
+  "blueprints": [
+    {"item": "Early Defense & Utility Blueprints", "location": "Church & Convenience Store (right of spawn)", "priority": "Day 1"},
+    {"item": "Iron Fence & Iron Repair Hammer", "location": "Warehouse / Large Building next to Gas Station", "priority": "Day 1-2"},
+    {"item": "Gas Station Automation Blueprint", "location": "Gas Station along the desert road", "priority": "Day 2-3"},
+    {"item": "Vacuum Backpack", "location": "Evil Chicken boss reward (Day 6 Farmyard)", "priority": "Must-have"},
+    {"item": "Auto-Mixer", "location": "King Biggie Cheese boss reward (Sewers)", "priority": "Automation core"},
+    {"item": "Oven Upgrader", "location": "Supermarket (right side of map near Evergreen)", "priority": "Automation core"},
+    {"item": "Conveyor Belts & Advanced Blueprints", "location": "Hospital (enter via Doomberry rear elevator)", "priority": "Automation core"},
+    {"item": "Raygun (Direct Purchase)", "location": "Evergreen Science Facility Lab (no crafting blueprint required)", "priority": "Endgame gun"},
+    {"item": "Minigun ($40,000 Direct Purchase)", "location": "Food Factory Floor 1, Room 4 (250-round mag; cannot be upgraded at Reconstructor)", "priority": "Endgame gun"},
+    {"item": "Revive Kit", "location": "Hospital, Evergreen back area, Food Factory, random chests, or free at Doctor Lv.3", "priority": "Co-op lifesaver"}
+  ],
+  "home_faq": [
+    {
+      "q": "Are there any working Bake or Die codes in December 2026?",
+      "a": "No. Bake or Die does not have an in-game promo code box yet. Free rewards come from Day 15 and Day 30 login classes, Lobby Daily Quests, Roblox badges, and the Christmas Jingle Bells shop.",
+      "link_label": "See full codes & facility passcodes guide",
+      "link_href": "/bake-or-die/codes/"
+    },
+    {
+      "q": "What is the Evergreen Science Facility keypad code in Bake or Die?",
+      "a": "There is no universal Evergreen code because the 4-digit keypad number randomizes every run. Defeat the sewer boss and Doomberry in the Underground Facility, then read your run's code next to the back elevator.",
+      "link_label": "Follow the Evergreen & Food Factory unlock steps",
+      "link_href": "/bake-or-die/codes/#facility-codes"
+    },
+    {
+      "q": "Does Bake or Die save your progress when you leave?",
+      "a": "Permanent account progress saves—including Gold Nuggets, unlocked classes, and Roblox badges. Your current diner layout, day count, guns, and in-run cash reset whenever you die or leave the server.",
+      "link_label": "Read the Beginner Guide & Save Rules table",
+      "link_href": "/bake-or-die/beginner-guide/#save-rules"
+    },
+    {
+      "q": "What is the best class in Bake or Die right now?",
+      "a": "After the December 19 Christmas update, Santa (2,000 Jingle Bells), Mad Scientist (free at 30 daily logins), Wizard, and Vampire lead S-tier for solo and boss runs. For budget Gold Nuggets, pick Gunslinger (65) or Doctor (75), then upgrade to Bounty Hunter or Angel.",
+      "link_label": "Filter all 28 classes in the Tier List",
+      "link_href": "/bake-or-die/classes-tier-list/"
+    },
+    {
+      "q": "How do you get the Five Star Flavor badge and best pies?",
+      "a": "Upgrade your Mixer to 6 slots and bake one pie using six unique ingredients such as Zombie Meat, Carrot, Yeast, Cheese, Egg, and Fruit drops. Six-slot Divine pies like Inferno Grape Pie ($1,872) and Spicy Green Pea Pie ($1,952) produce the fastest cash.",
+      "link_label": "Open the Pie Recipes & Automation Database",
+      "link_href": "/bake-or-die/recipes/"
+    },
+    {
+      "q": "How do you unlock the Hospital and Food Factory in Bake or Die?",
+      "a": "Reach the Hospital by riding the elevator behind the Doomberry boss arena and clearing all second-floor zombies to open the front doors. Unlock the Food Factory by beating the Mutated Mad Scientist for the Floppy Disk and loading it into the diner back-room computer for the Keycard.",
+      "link_label": "Check all 8 bosses, perks & blueprints",
+      "link_href": "/bake-or-die/bosses-locations/"
+    }
+  ],
+  "footer": {
+    "brand_blurb": "Independent fan guide for Bake or Die on Roblox (Big Bakers). Verified classes, recipes, facility unlock routes, and boss guides with zero clickbait codes.",
+    "columns": [
+      {
+        "title": "Core Guides",
+        "links": [
+          {"label": "Bake or Die Home", "href": "/bake-or-die/"},
+          {"label": "Beginner Guide & Save Rules", "href": "/bake-or-die/beginner-guide/"},
+          {"label": "All 28 Classes Tier List", "href": "/bake-or-die/classes-tier-list/"},
+          {"label": "Codes & Facility Doors", "href": "/bake-or-die/codes/"}
+        ]
+      },
+      {
+        "title": "Databases & Routes",
+        "links": [
+          {"label": "Pie Recipes & Ingredients", "href": "/bake-or-die/recipes/"},
+          {"label": "Auto Bakery Blueprints", "href": "/bake-or-die/recipes/#automation"},
+          {"label": "All 8 Bosses in Order", "href": "/bake-or-die/bosses-locations/"},
+          {"label": "5 Perk Juices & Minigun", "href": "/bake-or-die/bosses-locations/#perks"}
+        ]
+      }
+    ],
+    "official_links": [
+      {"label": "Play Bake or Die on Roblox", "href": "https://www.roblox.com/games/86479448397834/Bake-or-Die"},
+      {"label": "Big Bakers Official Group", "href": "https://www.roblox.com/communities/35829731/Big-Bakers"}
+    ],
+    "bottom_links": [
+      {"label": "About Bake or Die Guide", "href": "/bake-or-die/about/"},
+      {"label": "Contact & Corrections", "href": "/bake-or-die/contact/"},
+      {"label": "Privacy Policy", "href": "/privacy/#bake-or-die"},
+      {"label": "More games", "href": "/#more-games"}
+    ]
+  },
+  "pages": [
+    {
+      "slug": "",
+      "url": "/bake-or-die/",
+      "title": "Bake or Die Guide & Wiki: Classes, Codes, Recipes & Bosses",
+      "h1": "Bake or Die Guide & Wiki",
+      "description": "Roblox Bake or Die guide for the Dec 19 Christmas update: all 28 classes tier list, codes & Evergreen door routes, Divine pie recipes, and 8 bosses.",
+      "format": "hub",
+      "og_image": "/assets/bake-or-die/promo/hero-diner-defense.webp",
+      "plain": false,
+      "related": ["classes-tier-list", "codes", "beginner-guide", "recipes", "bosses-locations"]
+    },
+    {
+      "slug": "beginner-guide",
+      "url": "/bake-or-die/beginner-guide/",
+      "title": "Bake or Die Beginner Guide: Night 1, Save Rules & Badges",
+      "h1": "Bake or Die Beginner Guide",
+      "description": "Survive Night 1 in Roblox Bake or Die: 30-minute checklist, Grinder-Mixer-Oven loop, what saves vs resets, all 6 official badges, and free Nuggets.",
+      "format": "beginner",
+      "og_image": "/assets/bake-or-die/frames/diner-front.webp",
+      "plain": false,
+      "related": ["classes-tier-list", "recipes", "codes", "bosses-locations", ""]
+    },
+    {
+      "slug": "classes-tier-list",
+      "url": "/bake-or-die/classes-tier-list/",
+      "title": "Bake or Die Class Tier List: All 28 Classes (Dec 2026)",
+      "h1": "Bake or Die Class Tier List & All 28 Classes",
+      "description": "Filter all 28 Bake or Die classes after the Dec 19 Christmas update: S-tier Santa, free Day 30 Mad Scientist, Wizard, Vampire, and budget picks.",
+      "format": "tier",
+      "og_image": "/assets/bake-or-die/frames/class-shop-santa.webp",
+      "plain": false,
+      "related": ["beginner-guide", "bosses-locations", "codes", "recipes", ""]
+    },
+    {
+      "slug": "codes",
+      "url": "/bake-or-die/codes/",
+      "title": "Bake or Die Codes (Dec 2026) & Evergreen / Factory Doors",
+      "h1": "Bake or Die Codes & Facility Passcodes",
+      "description": "Bake or Die promo code status for Dec 2026, 4 free reward routes without codes, plus randomized Evergreen 4-digit keypad and Food Factory Keycard.",
+      "format": "codes",
+      "og_image": "/assets/bake-or-die/frames/lobby-classes-nuggets.webp",
+      "plain": false,
+      "related": ["bosses-locations", "beginner-guide", "classes-tier-list", "recipes", ""]
+    },
+    {
+      "slug": "recipes",
+      "url": "/bake-or-die/recipes/",
+      "title": "Bake or Die Recipes, Ingredients & Auto Bakery Guide",
+      "h1": "Bake or Die Pie Recipes & Ingredients Database",
+      "description": "Searchable Bake or Die recipes table: Divine Inferno Grape ($1,872) & Spicy Green Pea ($1,952) pies, 6-slot Five Star Flavor tips, and Auto-Mixer.",
+      "format": "database",
+      "og_image": "/assets/bake-or-die/frames/recipe-spicy-green-pea-pie.webp",
+      "plain": false,
+      "related": ["beginner-guide", "bosses-locations", "classes-tier-list", "codes", ""]
+    },
+    {
+      "slug": "bosses-locations",
+      "url": "/bake-or-die/bosses-locations/",
+      "title": "Bake or Die Bosses, Perk Juices, Blueprints & Minigun",
+      "h1": "Bake or Die All Bosses, Perks & Blueprint Locations",
+      "description": "Beat all 8 Bake or Die bosses in order from Evil Chicken to The Fermented One and Neo Snowman, plus 5 Perk Juices, Raygun, Revive Kit & Minigun.",
+      "format": "location",
+      "og_image": "/assets/bake-or-die/frames/world-map-overview.webp",
+      "plain": false,
+      "related": ["codes", "classes-tier-list", "recipes", "beginner-guide", ""]
+    },
+    {
+      "slug": "about",
+      "url": "/bake-or-die/about/",
+      "title": "About This Bake or Die Fan Guide | Heartopia.Life",
+      "h1": "About This Bake or Die Guide",
+      "description": "How our unofficial Bake or Die section on Heartopia.Life verifies Roblox API snapshots, in-game screenshots, classes, recipes, and boss progression.",
+      "format": "other",
+      "og_image": "/assets/bake-or-die/promo/hero-diner-defense.webp",
+      "plain": true,
+      "related": ["", "beginner-guide", "classes-tier-list", "contact"]
+    },
+    {
+      "slug": "contact",
+      "url": "/bake-or-die/contact/",
+      "title": "Contact & Corrections | Bake or Die Guide",
+      "h1": "Contact & Corrections for Bake or Die Guides",
+      "description": "Report new Bake or Die promo code boxes, class balance changes, boss updates, or recipe price corrections to the Heartopia.Life editorial team.",
+      "format": "other",
+      "og_image": "/assets/bake-or-die/promo/hero-diner-defense.webp",
+      "plain": true,
+      "related": ["", "about", "codes", "classes-tier-list"]
+    }
+  ]
+}

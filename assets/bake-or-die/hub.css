@@ -1,0 +1,381 @@
+/* Bake or Die — Hub Homepage Layout (Full-Bleed Midnight Diner + Asymmetric Command Board, 08 F9) */
+.bod-hub-main {
+  margin: 0;
+  padding: 0 0 44px;
+}
+
+/* Full-Bleed Diner Night Hero (breaks out of boxed 1180px card formula) */
+.bod-hero {
+  background:
+    radial-gradient(circle at 82% 24%, rgba(230, 157, 36, 0.16), transparent 46%),
+    linear-gradient(155deg, #12161d 0%, #1c222d 62%, #24191b 100%);
+  color: #f8f5ee;
+  border-bottom: 4px solid #1c2026;
+  padding: 28px 18px 34px;
+}
+.bod-hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: center;
+}
+.bod-hero-copy {
+  min-width: 0;
+}
+.bod-hero-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #f8d27d;
+}
+.bod-hero-tag {
+  background: #a92323;
+  color: #ffffff;
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1px solid #f2b341;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.bod-hero h1 {
+  margin: 0 0 10px;
+  font-family: "BOD Display", system-ui, sans-serif;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  line-height: 1.12;
+  color: #ffffff;
+}
+.bod-hero-lead {
+  margin: 0 0 14px;
+  font-size: 1.02rem;
+  color: #e4e8ef;
+  max-width: 58ch;
+}
+.bod-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 12px;
+  margin: 0 0 16px;
+  background: rgba(12, 15, 20, 0.72);
+  border: 1.5px solid #445066;
+  border-radius: 6px;
+  font-size: 0.86rem;
+  color: #dde3ec;
+}
+.bod-status-strip span {
+  white-space: nowrap;
+}
+.bod-status-strip strong {
+  color: #f8d27d;
+}
+
+.bod-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.bod-hero-btn-alt {
+  background: #232b38;
+  color: #ffffff;
+  border: 2px solid #f2b341;
+}
+.bod-hero-btn-alt:hover {
+  background: #303b4d;
+  color: #ffffff;
+}
+
+/* Right Hero Visual Frame + Live Meta Strip */
+.bod-hero-visual {
+  min-width: 0;
+  background: #10141a;
+  border: 3px solid #f2b341;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 5px 5px 0 #090b0f;
+}
+.bod-hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.bod-hero-strip-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 2px solid #2b3342;
+  background: #171c25;
+}
+.bod-stat-cell {
+  padding: 9px 10px;
+  text-align: center;
+  border-right: 1px solid #2b3342;
+}
+.bod-stat-cell:last-child {
+  border-right: none;
+}
+.bod-stat-cell strong {
+  display: block;
+  font-family: "BOD Display", system-ui, sans-serif;
+  font-size: 1.05rem;
+  color: #f8d27d;
+}
+.bod-stat-cell span {
+  display: block;
+  font-size: 0.76rem;
+  color: #c9d1dc;
+}
+
+/* Hub Content Container */
+.bod-hub-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 18px 0;
+}
+
+/* Asymmetric Featured Entry Board (Overlaps visual energy with comic borders) */
+.bod-hub-section {
+  margin-bottom: 30px;
+}
+.bod-hub-section h2 {
+  font-family: "BOD Display", system-ui, sans-serif;
+  font-size: clamp(1.3rem, 2.3vw, 1.65rem);
+  margin: 0 0 14px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 3px solid var(--line-strong);
+  padding-bottom: 6px;
+}
+.bod-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.bod-entry-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: #ffffff;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-comic);
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+.bod-entry-card:hover {
+  background: #fff7e6;
+  border-color: var(--accent);
+}
+.bod-entry-card.is-featured {
+  border-left: 6px solid var(--accent);
+}
+.bod-entry-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 7px;
+  border: 2px solid var(--line-strong);
+  background: #f5efe3;
+  object-fit: contain;
+  padding: 3px;
+  flex-shrink: 0;
+}
+.bod-entry-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bod-entry-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+.bod-entry-body h3 {
+  margin: 0 0 4px;
+  font-size: 1.02rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.bod-entry-body p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Live Meta Preview Split (S-Tier Classes + Christmas/Codes Snapshot) */
+.bod-preview-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 16px;
+}
+.bod-preview-panel {
+  background: #ffffff;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-comic);
+  padding: 18px;
+  min-width: 0;
+}
+.bod-preview-panel h3 {
+  margin: 0 0 10px;
+  font-family: "BOD Display", system-ui, sans-serif;
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+.bod-s-tier-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.bod-s-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  background: #faf6ed;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+.bod-s-card:hover {
+  background: #fdecc8;
+}
+.bod-s-card img {
+  width: 38px;
+  height: 38px;
+  border-radius: 5px;
+  border: 1.5px solid var(--line-strong);
+  background: #ffffff;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.bod-s-card strong {
+  display: block;
+  font-size: 0.94rem;
+}
+.bod-s-card span {
+  display: block;
+  font-size: 0.79rem;
+  color: var(--muted);
+}
+
+.bod-updates-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bod-updates-list li {
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+.bod-updates-list time {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--accent);
+  display: inline-block;
+  margin-bottom: 2px;
+}
+.bod-updates-list a {
+  display: block;
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: underline;
+  margin-bottom: 3px;
+}
+.bod-updates-list a:hover {
+  color: var(--accent);
+}
+.bod-updates-list p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .bod-hero-inner,
+  .bod-preview-split {
+    grid-template-columns: 1fr;
+  }
+  .bod-entry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .bod-hero {
+    padding: 14px 14px 16px;
+  }
+  .bod-hero-inner {
+    gap: 12px;
+  }
+  .bod-hero-kicker {
+    margin-bottom: 6px;
+    font-size: 0.78rem;
+  }
+  .bod-hero h1 {
+    font-size: 1.55rem;
+    margin-bottom: 6px;
+  }
+  .bod-hero-lead {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  .bod-status-strip {
+    padding: 7px 10px;
+    margin-bottom: 10px;
+    gap: 4px 10px;
+    font-size: 0.8rem;
+  }
+  .bod-hero-actions {
+    gap: 8px;
+  }
+  .bod-hero-actions .bod-btn {
+    flex: 1 1 0;
+    padding: 8px 8px;
+    font-size: 0.84rem;
+    min-height: 44px;
+  }
+  .bod-hero-visual img {
+    max-height: 155px;
+  }
+  .bod-stat-cell {
+    padding: 6px 6px;
+  }
+  .bod-stat-cell strong {
+    font-size: 0.95rem;
+  }
+  .bod-hub-wrap {
+    padding: 14px 14px 0;
+  }
+  .bod-entry-grid {
+    grid-template-columns: 1fr;
+  }
+  .bod-s-tier-list {
+    grid-template-columns: 1fr;
+  }
+}
