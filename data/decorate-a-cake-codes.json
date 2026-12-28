@@ -1,0 +1,42 @@
+{
+  "game": "Decorate a Cake",
+  "slug": "decorate-a-cake",
+  "updated": "2026-12-29",
+  "updated_long": "December 29, 2026",
+  "live": true,
+  "redeem_button_location": "Top-left Ticket icon between the Settings gear and feedback speech bubble (available after skipping the opening cutscene or selling your first cake)",
+  "official_channel": {
+    "label": "Official Decorate a Cake Roblox page",
+    "url": "https://www.roblox.com/games/80782665641688/Decorate-a-Cake"
+  },
+  "codes": [
+    {
+      "code": "RELEASE",
+      "reward": "$1,000 Cash",
+      "cash_value": 1000,
+      "source_note": "Confirmed on BrickSand Cakes' official Roblox experience description (verified Dec 29, 2026)",
+      "added": "2026-11-17T09:41:32Z",
+      "listed_label": "Confirmed Dec 2026",
+      "expires_at": null,
+      "review_by": "2027-01-12"
+    }
+  ],
+  "expired": [],
+  "unverified_rumors": [
+    {
+      "code": "25KLIKES",
+      "status": "Unverified / Not official",
+      "note": "Circulates in clickbait code videos but is not listed on BrickSand Cakes' official Roblox page as of December 29, 2026."
+    },
+    {
+      "code": "STRAWBERRYSHORTCAKE",
+      "status": "Wrong game (Cake Off)",
+      "note": "Belongs to the separate Roblox game Cake Off by Flipping Frogs, not Decorate a Cake."
+    },
+    {
+      "code": "MERRYCAKEMAS",
+      "status": "Wrong game (Cake Off)",
+      "note": "Another Cake Off promo string that returns invalid inside Decorate a Cake."
+    }
+  ]
+}

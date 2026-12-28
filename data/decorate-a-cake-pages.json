@@ -1,0 +1,385 @@
+{
+  "game": "Decorate a Cake",
+  "slug": "decorate-a-cake",
+  "hub_url": "/decorate-a-cake/",
+  "brand_title": "Decorate a Cake",
+  "subtitle": "CODES, BAKERY & DECORATING GUIDES",
+  "developer": "BrickSand Cakes",
+  "group_id": "906815913",
+  "group_url": "https://www.roblox.com/communities/906815913/BrickSand-Cakes",
+  "roblox_url": "https://www.roblox.com/games/80782665641688/Decorate-a-Cake",
+  "place_id": "80782665641688",
+  "universe_id": "10777317895",
+  "platform": "Roblox (PC, Mobile, Console)",
+  "price": "Free-to-Play",
+  "patch_label": "Dec 24, 2026 Update",
+  "updated": "2026-12-29",
+  "updated_long": "December 29, 2026",
+  "contact_email": "contact@heartopia.life",
+  "bakery_total_steps": 48,
+  "stats_snapshot": {
+    "snapshot_utc": "2026-12-28 22:54 UTC",
+    "playing": 3707,
+    "visits": "9.08M+",
+    "favorites": "228K+",
+    "approval_pct": "85.7%",
+    "max_players": 6,
+    "group_members": "494K+",
+    "last_game_update": "Dec 24, 2026"
+  },
+  "nav": [
+    {"slug": "", "label": "Home", "href": "/decorate-a-cake/"},
+    {"slug": "codes", "label": "Codes", "href": "/decorate-a-cake/codes/"},
+    {"slug": "beginner-guide", "label": "Beginner", "href": "/decorate-a-cake/beginner-guide/"},
+    {"slug": "decorating-guide", "label": "Decorating", "href": "/decorate-a-cake/decorating-guide/"},
+    {"slug": "cash-rebirth-gamepasses", "label": "Cash & Passes", "href": "/decorate-a-cake/cash-rebirth-gamepasses/"}
+  ],
+  "hub_cards": [
+    {
+      "id": "card-codes",
+      "title": "Active Codes & Redeem Steps",
+      "href": "/decorate-a-cake/codes/",
+      "icon": "/assets/decorate-a-cake/icons/ui-codes-ticket.webp",
+      "badge": "F1 Codes",
+      "desc": "{codes_card_desc}",
+      "featured": true
+    },
+    {
+      "id": "card-beginner",
+      "title": "Beginner & 48-Step Bakery Guide",
+      "href": "/decorate-a-cake/beginner-guide/",
+      "icon": "/assets/decorate-a-cake/icons/ui-bakery-badge.webp",
+      "badge": "F8 Guide",
+      "desc": "Start from $0, buy the $10 Bakery Floor (+900% cake value), unlock Glossy at step 4/48, and reach the second floor.",
+      "featured": true
+    },
+    {
+      "id": "card-decorating",
+      "title": "All {tool_count} Decorating Tools & Daily Quests",
+      "href": "/decorate-a-cake/decorating-guide/",
+      "icon": "/assets/decorate-a-cake/icons/ui-cherry-topping.webp",
+      "badge": "F4 Database",
+      "desc": "Filter all 6 workbench tabs (Frosting, Piping, Drizzle, Toppings, Crumbs, Cake), Borders, Christmas Free, and 5-star quest tips.",
+      "featured": true
+    },
+    {
+      "id": "card-passes",
+      "title": "All {active_pass_count} Game Passes & Cash Calculator",
+      "href": "/decorate-a-cake/cash-rebirth-gamepasses/",
+      "icon": "/assets/decorate-a-cake/icons/pass-rebirth-master.webp",
+      "badge": "F4 + Tool",
+      "desc": "Compare every official Robux pass from 25 R$ Billboard to 240 R$ Golden Cakes, plus a live multiplier and Rebirth ROI calculator.",
+      "featured": true
+    },
+    {
+      "id": "card-toppings-filter",
+      "title": "Free vs Locked Toppings & Nozzles",
+      "href": "/decorate-a-cake/decorating-guide/?cat=Toppings#tools-table",
+      "icon": "/assets/decorate-a-cake/icons/pass-golden-cakes.webp",
+      "badge": "Quick Filter",
+      "desc": "Jump straight to starter vs unlockable toppings and piping tips so you can clear Daily Rewards like 5+ Cherry toppings fast.",
+      "featured": false
+    },
+    {
+      "id": "card-rebirth-calc",
+      "title": "Rebirth & Offline Cash Planner",
+      "href": "/decorate-a-cake/cash-rebirth-gamepasses/#cash-calculator",
+      "icon": "/assets/decorate-a-cake/icons/pass-vip.webp",
+      "badge": "Calculator",
+      "desc": "Model how Bakery Floor (+900%), x2 Goldify, Rebirth Master (40 R$), VIP, and Golden Cakes stack on your cake payouts.",
+      "featured": false
+    }
+  ],
+  "latest_updates": [
+    {
+      "date": "2026-12-29",
+      "title": "Decorate a Cake Codes & First-$1,000 Spend Plan",
+      "href": "/decorate-a-cake/codes/",
+      "summary": "Verified active RELEASE code ($1,000 Cash), Ticket menu location, fake code warnings (25KLIKES, Cake Off strings), and immediate Bakery Floor spend."
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Bakery Progress Milestones, 9 HUD Menus & Server Crowding Tip",
+      "href": "/decorate-a-cake/beginner-guide/",
+      "summary": "Covers key milestones on the 48-step bar ($10 Bakery Floor +900%, Glossy at 4/48, second floor at 22/48), all 9 HUD menus, and switching to quiet public servers."
+    },
+    {
+      "date": "2026-12-29",
+      "title": "6 Official Game Passes Ranked + Live Cash Multiplier Calculator",
+      "href": "/decorate-a-cake/cash-rebirth-gamepasses/",
+      "summary": "Full breakdown of Billboard (25 R$), Rebirth Master (40 R$), Greedy Customers (140 R$), VIP (200 R$), Speedy Shoes (200 R$), Golden Cakes (240 R$), and unlisted Steal Cakes."
+    }
+  ],
+  "bakery_milestones": [
+    {
+      "step": "1/48",
+      "name": "Starter Plot & Decorating Station",
+      "cost": "Free ($0)",
+      "effect": "Unlocks the 6-tab cake workbench and tutorial flow; Offline income starts at $0/day."
+    },
+    {
+      "step": "2/48",
+      "name": "Bakery Floor",
+      "cost": "$10",
+      "effect": "Adds +900% Cake Value immediately—the highest-ROI purchase in the entire opening minute ({floor_funding_note})."
+    },
+    {
+      "step": "3/48",
+      "name": "Sell Counter & First Display Stand",
+      "cost": "{counter_cost_label}",
+      "effect": "Places finished cakes on display so NPC customers buy them and starts building your Cakes collection and Offline $/day rate."
+    },
+    {
+      "step": "4/48",
+      "name": "Frosting: Glossy Finish Unlock",
+      "cost": "Progress Milestone",
+      "effect": "Triggers the in-game unlock banner for Glossy Finish in the Frosting tab, expanding visual texture options alongside Matte."
+    },
+    {
+      "step": "Mid-Game (5/48–21/48)",
+      "name": "Display Stands, Bakers, Coffee Tables & x2 Goldify",
+      "cost": "Scales with shop cash",
+      "effect": "Adds extra display slots, automated bakers that keep earning offline, cafe seating, and display stands supporting x2 Goldify."
+    },
+    {
+      "step": "22/48+",
+      "name": "Second Floor & Spiral Staircase",
+      "cost": "Mid-to-late Cash",
+      "effect": "Builds the pink-and-white spiral staircase up to the second floor and unlocks later decorative tiers toward 48/48 and Rebirth."
+    }
+  ],
+  "hud_menus": [
+    {"name": "Shop", "side": "Left HUD", "purpose": "Access Robux Game Passes, Cash Packs, and paid shop boosts."},
+    {"name": "Free!", "side": "Left HUD", "purpose": "Claim time-based or free in-game session gifts without spending Robux."},
+    {"name": "Wheel", "side": "Left HUD", "purpose": "Spin the reward wheel for bonus cash or bakery perks when spins are available."},
+    {"name": "Buildings", "side": "Left HUD", "purpose": "Preview and unlock new bakery building styles as your empire grows."},
+    {"name": "Cakes", "side": "Left HUD", "purpose": "Inspect your personal cake collection index and finished creations."},
+    {"name": "Trophies", "side": "Left HUD", "purpose": "Track progression milestones and trophy achievements across your bakery."},
+    {"name": "Rebirth", "side": "Left HUD", "purpose": "Reset bakery progress at milestone thresholds for permanent cash multipliers that stack with Rebirth Master."},
+    {"name": "Daily Rewards", "side": "Right HUD", "purpose": "Rotating objectives such as placing 5+ Cherry toppings, 15+ total toppings, or finishing 4-star and 5-star cakes."},
+    {"name": "1.5x Cash & Invite Friends", "side": "Right HUD", "purpose": "Bonus cash multipliers and friend invites on 6-player servers."}
+  ],
+  "decorating_tools": [
+    {"slug": "frosting-matte", "name": "Matte Frosting (12 Base Colors)", "category": "Frosting", "unlock": "Starter (Free)", "controls": "Hold & drag, Size slider, Cover Cake, Erase", "best_use": "Fast full-cake base coating; press Cover Cake to coat evenly in one click."},
+    {"slug": "frosting-glossy", "name": "Glossy Finish", "category": "Frosting", "unlock": "Bakery Progress 4/48", "controls": "Finish toggle on right panel", "best_use": "Adds reflective glaze shine unlocked automatically at step 4/48."},
+    {"slug": "frosting-shimmer", "name": "Shimmer Finish", "category": "Frosting", "unlock": "Later Progression / Shop", "controls": "Finish toggle on right panel", "best_use": "Sparkling late-game frosting finish for showcase cakes."},
+    {"slug": "frosting-cover-cake", "name": "Cover Cake Button", "category": "Frosting", "unlock": "Starter (Free)", "controls": "One-tap auto-coat button", "best_use": "Eliminates bare patches quickly before moving to Piping and Toppings."},
+    {"slug": "frosting-erase", "name": "Frosting Erase & Undo/Clear", "category": "Frosting", "unlock": "Starter (Free)", "controls": "Erase toggle, Undo, Clear, Discard", "best_use": "Fix misclicks without throwing away your entire cake."},
+    {"slug": "piping-star", "name": "Star Nozzle", "category": "Piping", "unlock": "Starter (Free)", "controls": "Hold to pipe swirls, Size & Spacing sliders", "best_use": "Default piping tip for quick rings and rosette borders."},
+    {"slug": "piping-rosette", "name": "Rosette Nozzle", "category": "Piping", "unlock": "Unlockable", "controls": "Size & Spacing sliders, 12 colors", "best_use": "Fuller floral swirls for layered showcase cakes."},
+    {"slug": "piping-shell", "name": "Shell Nozzle", "category": "Piping", "unlock": "Unlockable", "controls": "Size & Spacing sliders, 12 colors", "best_use": "Classic scalloped bakery trim along top and bottom edges."},
+    {"slug": "piping-pearl", "name": "Pearl Nozzle", "category": "Piping", "unlock": "Unlockable", "controls": "Size & Spacing sliders, 12 colors", "best_use": "Tight beaded dots around cake rims and tiers."},
+    {"slug": "piping-frost-snow-rosette", "name": "Frost Snow Rosette", "category": "Piping", "unlock": "Christmas Free Toggle", "controls": "Available when CHRISTMAS ON is toggled", "best_use": "Free holiday swirl tip from the Dec 2026 Christmas pack."},
+    {"slug": "piping-borders", "name": "BORDERS Auto-Trim", "category": "Piping", "unlock": "Workbench Top Bar", "controls": "Top bar BORDERS toggle", "best_use": "Speeds up clean circular edge piping without hand-drawing crooked rings."},
+    {"slug": "drizzle-caramel-sauces", "name": "Drizzle (Caramel & Glazes)", "category": "Drizzle", "unlock": "Workbench Tab 3", "controls": "Tap/drag glaze pour over frosted top", "best_use": "Adds layered sauce coverage before placing toppings."},
+    {"slug": "topping-strawberry", "name": "Strawberry", "category": "Toppings", "unlock": "Starter (Free)", "controls": "Tap cake to place, Size slider (1.0x+)", "best_use": "Free starter fruit topping for fast topping count and color contrast."},
+    {"slug": "topping-cherry", "name": "Cherry", "category": "Toppings", "unlock": "Starter (Free)", "controls": "Tap cake to place, Size slider", "best_use": "Directly clears the 5+ Cherry toppings Daily Reward quest at zero cost."},
+    {"slug": "topping-blueberry", "name": "Blueberry", "category": "Toppings", "unlock": "Unlockable", "controls": "Tap cake to place, Size slider", "best_use": "Compact fruit clusters for filling 15+ toppings daily tasks."},
+    {"slug": "topping-choc-chip", "name": "Choc Chip", "category": "Toppings", "unlock": "Unlockable", "controls": "Tap cake to place, Size slider", "best_use": "High-density accents that pair cleanly with chocolate and caramel drizzles."},
+    {"slug": "topping-gumdrop", "name": "Gumdrop", "category": "Toppings", "unlock": "Unlockable", "controls": "Tap cake to place, Size slider", "best_use": "Colorful candy toppers for themed collection cakes."},
+    {"slug": "topping-sparkle-candle", "name": "Sparkle Candle", "category": "Toppings", "unlock": "Unlockable", "controls": "Tap cake to place, Size slider", "best_use": "Centerpiece topper for birthday and high-star display cakes."},
+    {"slug": "crumbs-sprinkles", "name": "Crumbs & Sprinkles", "category": "Crumbs", "unlock": "Workbench Tab 5", "controls": "Apply crumb/sprinkle accents over frosting", "best_use": "Adds texture variety quickly toward higher visual completion."},
+    {"slug": "cake-bases", "name": "Cake Shapes & Bases", "category": "Cake", "unlock": "Workbench Tab 6", "controls": "Select sponge/cake base before finishing", "best_use": "Switch base silhouettes and styles as you unlock more collection pieces."},
+    {"slug": "special-christmas-free", "name": "CHRISTMAS FREE / ON Pack", "category": "Special Modes", "unlock": "Free Seasonal Toggle", "controls": "Top workbench switch", "best_use": "Unlocks festive holiday options like Frost Snow Rosette at zero Robux."},
+    {"slug": "special-magic-icing", "name": "MAGIC ICING", "category": "Special Modes", "unlock": "Workbench Top Bar", "controls": "Rainbow bar above color palette", "best_use": "Applies rainbow / multi-tone icing effects for eye-catching display cakes."},
+    {"slug": "special-premium-toggle", "name": "PREMIUM Toggle", "category": "Special Modes", "unlock": "Optional Paid / Unlock", "controls": "Top-left workbench switch", "best_use": "Filters or activates premium decorative options if owned."},
+    {"slug": "special-ready-to-finish", "name": "READY TO FINISH! Star Preview", "category": "Special Modes", "unlock": "Always Visible", "controls": "Top-right 1–5 star meter + FINISH button", "best_use": "Check live star rating and estimated cash payout before hitting FINISH."}
+  ],
+  "daily_quests": [
+    {"task": "5+ Cherry toppings", "how_to_clear": "Open Toppings (Tab 4), select the free starter Cherry, and tap 5+ times before pressing FINISH."},
+    {"task": "15+ toppings", "how_to_clear": "Rapid-tap Strawberry and Cherry across the frosted top until you hit 15 placements on a single cake."},
+    {"task": "4+ star cake", "how_to_clear": "Use Cover Cake in Frosting, add a quick Piping ring with Star nozzle, then place toppings until the top-right meter hits 4 stars."},
+    {"task": "5 star cake", "how_to_clear": "Combine full Frosting coverage, Piping/Borders, Drizzle or Crumbs, and well-spaced Toppings while watching the top-right READY TO FINISH! meter reach 5 stars before clicking FINISH."}
+  ],
+  "game_passes": [
+    {
+      "id": "2130661246",
+      "slug": "rebirth-master",
+      "name": "Rebirth Master",
+      "price_robux": 40,
+      "for_sale": true,
+      "icon": "/assets/decorate-a-cake/icons/pass-rebirth-master.webp",
+      "official_desc": "Earn 1.5x cash from your cakes and bakers, even while offline, forever! Stacks with your rebirths.",
+      "cash_mult_note": "1.5x active + bakers + offline",
+      "efficiency_tier": "S (Best Value)",
+      "value_verdict": "Best Robux-to-cash pass in the game: 40 Robux gives a permanent +50% boost to manual cakes, automated bakers, and offline $/day while stacking with every Rebirth."
+    },
+    {
+      "id": "2128378564",
+      "slug": "billboard",
+      "name": "Billboard",
+      "price_robux": 25,
+      "for_sale": true,
+      "icon": "/assets/decorate-a-cake/icons/pass-billboard.webp",
+      "official_desc": "Customers come to your bakery 50% faster, forever!",
+      "cash_mult_note": "+50% customer arrival speed",
+      "efficiency_tier": "A (Budget Throughput)",
+      "value_verdict": "Cheapest pass at 25 Robux. Clears display stands faster so you sell more cakes per hour once your stands stay stocked."
+    },
+    {
+      "id": "2125140419",
+      "slug": "vip",
+      "name": "VIP",
+      "price_robux": 200,
+      "for_sale": true,
+      "icon": "/assets/decorate-a-cake/icons/pass-vip.webp",
+      "official_desc": "+50% cash from every cake you sell, forever! Plus a gold VIP chat tag and name tag.",
+      "cash_mult_note": "+50% cake cash (1.5x)",
+      "efficiency_tier": "A (Strong Stack)",
+      "value_verdict": "Same +50% cake bonus as Rebirth Master but costs 5x as much (200 R$) and excludes offline baker phrasing. Buy Rebirth Master first, then stack VIP if you play heavily."
+    },
+    {
+      "id": "2124057801",
+      "slug": "golden-cakes",
+      "name": "Golden Cakes",
+      "price_robux": 240,
+      "for_sale": true,
+      "icon": "/assets/decorate-a-cake/icons/pass-golden-cakes.webp",
+      "official_desc": "Every 5th cake you sell is GOLDEN and pays 3x cash, forever!",
+      "cash_mult_note": "3x every 5th cake (1.40x avg)",
+      "efficiency_tier": "B (Late-Game Stack)",
+      "value_verdict": "Turns 5 equal-value cakes into 7x standard base payout (1.40x long-run average) for 240 Robux. Fun spike on every 5th sale, but lower per-Robux efficiency than Rebirth Master and VIP."
+    },
+    {
+      "id": "2126899352",
+      "slug": "greedy-customers",
+      "name": "Greedy Customers",
+      "price_robux": 140,
+      "for_sale": true,
+      "icon": "/assets/decorate-a-cake/icons/pass-greedy-customers.webp",
+      "official_desc": "Customers pay +25% more cash for every cake you sell, forever!",
+      "cash_mult_note": "+25% cake cash (1.25x)",
+      "efficiency_tier": "B (Mid-Tier Stack)",
+      "value_verdict": "Steady +25% payout bump for 140 Robux. Worth considering only after Rebirth Master (40 R$) and Billboard (25 R$)."
+    },
+    {
+      "id": "2125092398",
+      "slug": "speedy-shoes",
+      "name": "Speedy Shoes",
+      "price_robux": 200,
+      "for_sale": true,
+      "icon": "/assets/decorate-a-cake/icons/pass-speedy-shoes.webp",
+      "official_desc": "Run 1.6x faster around your bakery, forever!",
+      "cash_mult_note": "1.6x walk speed (QoL)",
+      "efficiency_tier": "C (Pure QoL)",
+      "value_verdict": "Quality-of-life speed boost once your bakery expands to the second floor, but adds zero direct cash multiplier—skip until income passes are covered."
+    }
+  ],
+  "unlisted_passes": [
+    {
+      "id": "2123727964",
+      "slug": "steal-cakes",
+      "name": "Steal Cakes",
+      "price_robux": null,
+      "for_sale": false,
+      "icon": "/assets/decorate-a-cake/icons/pass-steal-cakes.webp",
+      "official_desc": "Oven experiment only. Carry one eligible cake from another table back to yours. One at a time.",
+      "note": "Listed as not for sale (isForSale: false, price: null) in the Roblox catalog on December 29, 2026, with the official developer note \"Oven experiment only.\""
+    }
+  ],
+  "hub_faq": [
+    {
+      "q": "What is the active Decorate a Cake code right now?",
+      "a": "{codes_faq_answer}"
+    },
+    {
+      "q": "Where do I redeem codes in Decorate a Cake?",
+      "a": "Skip the opening cutscene or finish your first cake, then click the Ticket icon in the top-left row between the Settings gear and feedback speech bubble. Enter RELEASE in all caps and press REDEEM."
+    },
+    {
+      "q": "What should I buy first with the $1,000 RELEASE cash?",
+      "a": "Buy the $10 Bakery Floor right away for its +900% Cake Value boost, then spend the remaining $990 on your Sell Counter, early display stands, and Bakery Progress steps toward Glossy frosting at 4/48."
+    },
+    {
+      "q": "How many bakery upgrades are in Decorate a Cake?",
+      "a": "The top Bakery Progress bar tracks 48 total build milestones (1/48 through 48/48), unlocking new decorations like Glossy Finish at 4/48, display stands, bakers, and a spiral-staircase second floor by 22/48."
+    },
+    {
+      "q": "Which Decorate a Cake Game Pass is best value for Robux?",
+      "a": "Rebirth Master (40 Robux) gives the highest return per Robux because it grants 1.5x cash from cakes and bakers even while offline and stacks with rebirths. Billboard (25 Robux) is the top budget throughput pick."
+    },
+    {
+      "q": "Is Decorate a Cake the same game as Cake Off or Make a Cake?",
+      "a": "No. Decorate a Cake is a 6-player bakery tycoon by BrickSand Cakes (Place ID 80782665641688), separate from Flipping Frogs' Cake Off and thebenster's Make a Cake, so promo codes do not cross over."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "url": "/decorate-a-cake/",
+      "format": "hub",
+      "title": "Decorate a Cake Guide & Wiki: Codes, 48 Upgrades & Passes",
+      "description": "Decorate a Cake Roblox guide: {hub_meta_codes}, 48-step bakery path, 6 workbench tabs, Daily Rewards, and 6 Game Passes calculator.",
+      "h1": "Decorate a Cake Guide & Wiki",
+      "og_image": "/assets/decorate-a-cake/promo/hero-piping.webp",
+      "plain": false,
+      "related": ["codes", "beginner-guide", "decorating-guide", "cash-rebirth-gamepasses"]
+    },
+    {
+      "slug": "codes",
+      "url": "/decorate-a-cake/codes/",
+      "format": "codes",
+      "title": "Decorate a Cake Codes (December 2026) & Redeem Guide",
+      "description": "{codes_meta_desc}",
+      "h1": "Decorate a Cake Codes (December 2026)",
+      "og_image": "/assets/decorate-a-cake/frames/codes-redeem-modal.webp",
+      "plain": false,
+      "related": ["", "beginner-guide", "cash-rebirth-gamepasses", "decorating-guide"]
+    },
+    {
+      "slug": "beginner-guide",
+      "url": "/decorate-a-cake/beginner-guide/",
+      "format": "beginner",
+      "title": "Decorate a Cake Beginner Guide: 48 Bakery Upgrades & Tips",
+      "description": "First 30 minutes in Decorate a Cake on Roblox: $10 Bakery Floor (+900%), 4/48 Glossy unlock, 9 HUD menus, second floor, and quiet-server tips.",
+      "h1": "Decorate a Cake Beginner Guide & 48-Step Bakery Path",
+      "og_image": "/assets/decorate-a-cake/frames/starter-plot-ui.webp",
+      "plain": false,
+      "related": ["", "codes", "decorating-guide", "cash-rebirth-gamepasses"]
+    },
+    {
+      "slug": "decorating-guide",
+      "url": "/decorate-a-cake/decorating-guide/",
+      "format": "database",
+      "title": "Decorate a Cake Decorating Guide: 6 Tools, 5-Star & Quests",
+      "description": "Searchable database of all 6 Decorate a Cake workbench tabs (Frosting, Piping, Drizzle, Toppings, Crumbs, Cake), Borders, Christmas Free, and Daily Rewards.",
+      "h1": "Decorate a Cake Decorating Tools, 5-Star & Daily Quests",
+      "og_image": "/assets/decorate-a-cake/frames/workbench-frosting-panel.webp",
+      "plain": false,
+      "related": ["", "beginner-guide", "codes", "cash-rebirth-gamepasses"]
+    },
+    {
+      "slug": "cash-rebirth-gamepasses",
+      "url": "/decorate-a-cake/cash-rebirth-gamepasses/",
+      "format": "database",
+      "title": "Decorate a Cake Game Passes, Rebirth & Cash Calculator",
+      "description": "Compare all 6 active Decorate a Cake Roblox Game Passes (25–240 Robux), calculate stacked cash and Rebirth multipliers, and check Steal Cakes status.",
+      "h1": "Decorate a Cake Game Passes, Rebirth & Cash Calculator",
+      "og_image": "/assets/decorate-a-cake/frames/bakery-second-floor-hud.webp",
+      "plain": false,
+      "related": ["", "codes", "beginner-guide", "decorating-guide"]
+    },
+    {
+      "slug": "about",
+      "url": "/decorate-a-cake/about/",
+      "format": "other",
+      "title": "About This Decorate a Cake Guide Hub | Heartopia.Life",
+      "description": "Unofficial Decorate a Cake fan guide hub on Heartopia.Life: affiliation notice, Roblox API and gameplay frame verification workflow, and correction policy.",
+      "h1": "About This Decorate a Cake Guide Hub",
+      "og_image": "/assets/decorate-a-cake/promo/hero-piping.webp",
+      "plain": true,
+      "related": ["", "codes", "beginner-guide"]
+    },
+    {
+      "slug": "contact",
+      "url": "/decorate-a-cake/contact/",
+      "format": "other",
+      "title": "Contact the Decorate a Cake Guide Team | Heartopia.Life",
+      "description": "Report expired Decorate a Cake codes, new Bakery Progress unlocks, updated Game Pass prices, or decoration changes to the Heartopia.Life editorial team.",
+      "h1": "Contact the Decorate a Cake Guide Team",
+      "og_image": "/assets/decorate-a-cake/promo/hero-piping.webp",
+      "plain": true,
+      "related": ["", "codes", "beginner-guide"]
+    }
+  ]
+}
