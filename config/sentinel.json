@@ -254,6 +254,26 @@
         "/run-man-wash-the-dish/platforms-demo-faq/ (5 区售价、促销状态与无 Mac 核对)",
         "/run-man-wash-the-dish/ (专区首页价格与折扣截止提示)"
       ]
+    },
+    {
+      "id": "pull-a-seed-roblox-api",
+      "name": "Pull a Seed Roblox 官方体验描述与更新哨兵 (Universe 10780753471)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10780753471",
+      "fields": [
+        "data.0.description",
+        "data.0.updated"
+      ],
+      "optional_fields": [
+        "data.0.isContentRestricted"
+      ],
+      "note": "仅监测 Pull a Seed 官方体验简介（新兑换码与 5K Likes 里程碑变动）、客户端更新时间与公开可访问性状态，不自动改写页面。",
+      "affected": [
+        "/pull-a-seed/codes/ (活跃兑换码、5K 里程碑与过期码归档)",
+        "/pull-a-seed/ (专区首页活跃码预览与状态栏)",
+        "/pull-a-seed/beginner-guide/ (核心机制、12 层土壤与天气突变说明)",
+        "/pull-a-seed/game-passes/ (通行证核对日与官方元数据)"
+      ]
     }
   ]
 }
