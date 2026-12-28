@@ -1,0 +1,925 @@
+/* Garden Horizons Calculator GAME_HUB shared theme (02 §2.1, four-dimensional botanical workbench baseline) */
+@font-face {
+  font-family: "GH Display";
+  src: url("/assets/fonts/mplus-rounded-800-latin.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:where(body.garden-horizons-calculator-theme) {
+  --gh-canvas: #f4f6ee;
+  --gh-surface: #ffffff;
+  --gh-surface-alt: #eaf1e2;
+  --gh-deep: #132a24;
+  --gh-deep-2: #1b3d33;
+  --gh-deep-sky: #183649;
+  --gh-ink: #182920;
+  --gh-muted: #465a4f;
+  --gh-brand: #1c6638;
+  --gh-brand-dark: #134a28;
+  --gh-gold: #f2b12e;
+  --gh-gold-ink: #7d4700;
+  --gh-border: #2c4a3b;
+  --gh-border-soft: #b8c9bc;
+  --gh-input-border: #4e695a;
+  --gh-shadow: 2px 2px 0 rgba(19, 42, 36, 0.14);
+  --gh-radius: 8px;
+  --gh-radius-sm: 4px;
+
+  /* Map shared guide-article-layout variables */
+  --paper: var(--gh-canvas);
+  --ink: var(--gh-ink);
+  --line: var(--gh-border-soft);
+  --pale: var(--gh-surface-alt);
+  --muted: var(--gh-muted);
+
+  background-color: var(--gh-canvas);
+  color: var(--gh-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  overflow-x: clip;
+}
+
+body.garden-horizons-calculator-theme [hidden] {
+  display: none !important;
+}
+
+body.garden-horizons-calculator-theme *,
+body.garden-horizons-calculator-theme *::before,
+body.garden-horizons-calculator-theme *::after {
+  box-sizing: border-box;
+}
+
+/* Skip link */
+.gh-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--gh-deep);
+  color: #ffffff;
+  padding: 10px 16px;
+  font-weight: 700;
+  z-index: 999;
+}
+.gh-skip:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* Header */
+.gh-header {
+  background: var(--gh-deep);
+  color: #f4faf5;
+  border-bottom: 3px solid var(--gh-gold);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+.gh-header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.gh-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  min-width: 0;
+}
+.gh-brand:hover,
+.gh-brand:focus-visible {
+  color: var(--gh-gold);
+  text-decoration: none;
+}
+
+.gh-brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 2px solid var(--gh-gold);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.gh-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.gh-brand-title {
+  font-family: "GH Display", system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+
+.gh-brand-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b7d7c5;
+}
+
+.gh-nav-toggle {
+  display: none;
+  background: var(--gh-deep-2);
+  color: #ffffff;
+  border: 2px solid #7ca892;
+  border-radius: var(--gh-radius-sm);
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  min-height: 44px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.gh-nav-toggle:focus-visible {
+  outline: 3px solid var(--gh-gold);
+  outline-offset: 2px;
+}
+
+.gh-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.gh-nav a {
+  color: #e6f3ec;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: var(--gh-radius-sm);
+  white-space: nowrap;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid transparent;
+}
+
+.gh-nav a:hover,
+.gh-nav a:focus-visible {
+  background: var(--gh-deep-2);
+  border-color: #6b9e84;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.gh-nav a[aria-current="page"] {
+  background: var(--gh-gold);
+  color: #132a24;
+  font-weight: 800;
+  border-color: var(--gh-gold);
+}
+
+/* Main container for guide / trust pages */
+.gh-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 18px 48px;
+}
+
+body.garden-horizons-calculator-guide .gh-prose {
+  max-width: 78ch;
+}
+
+/* Breadcrumb */
+.gh-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--gh-muted);
+  margin: 0 0 14px;
+}
+.gh-crumb a {
+  color: var(--gh-brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+.gh-crumb a:hover {
+  text-decoration: underline;
+}
+
+/* Page header */
+.gh-page-head {
+  background: var(--gh-surface);
+  border: 2px solid var(--gh-border);
+  border-left: 6px solid var(--gh-brand);
+  border-radius: var(--gh-radius);
+  box-shadow: var(--gh-shadow);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+
+.gh-page-head h1 {
+  font-family: "GH Display", system-ui, sans-serif;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  line-height: 1.2;
+  color: var(--gh-deep);
+  margin: 0 0 8px;
+}
+
+.gh-byline {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--gh-muted);
+  margin: 0 0 12px;
+}
+
+.gh-lead {
+  margin: 0;
+  color: var(--gh-ink);
+  font-size: 1.02rem;
+}
+
+/* Short TOC */
+.gh-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 12px 14px;
+  background: var(--gh-surface-alt);
+  border: 1.5px solid var(--gh-border-soft);
+  border-radius: var(--gh-radius);
+}
+
+.gh-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 12px;
+  background: var(--gh-surface);
+  color: var(--gh-brand-dark);
+  border: 1.5px solid var(--gh-border-soft);
+  border-radius: var(--gh-radius-sm);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.gh-toc a:hover,
+.gh-toc a:focus-visible {
+  background: var(--gh-brand);
+  color: #ffffff;
+  border-color: var(--gh-brand);
+  text-decoration: none;
+}
+
+/* Section headings & cards */
+.gh-section {
+  background: var(--gh-surface);
+  border: 1.5px solid var(--gh-border-soft);
+  border-radius: var(--gh-radius);
+  padding: 20px 22px;
+  margin-bottom: 22px;
+  box-shadow: var(--gh-shadow);
+}
+
+.gh-section h2 {
+  font-family: "GH Display", system-ui, sans-serif;
+  font-size: clamp(1.22rem, 2.2vw, 1.5rem);
+  color: var(--gh-deep);
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--gh-surface-alt);
+}
+
+.gh-section h3 {
+  font-family: "GH Display", system-ui, sans-serif;
+  font-size: 1.06rem;
+  color: var(--gh-deep-2);
+  margin: 18px 0 8px;
+}
+
+.gh-section p {
+  margin: 0 0 12px;
+}
+
+.gh-section p a:not(.gh-btn),
+.gh-section li a:not(.gh-btn) {
+  color: var(--gh-brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.gh-section p a:not(.gh-btn):hover,
+.gh-section li a:not(.gh-btn):hover {
+  color: var(--gh-brand-dark);
+}
+
+/* Answer / Callout box */
+.gh-answer-box {
+  background: var(--gh-surface-alt);
+  border: 2px solid var(--gh-brand);
+  border-radius: var(--gh-radius);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.gh-answer-box strong {
+  color: var(--gh-deep);
+}
+
+/* Ordered steps */
+.gh-steps {
+  margin: 10px 0 16px;
+  padding-left: 22px;
+}
+.gh-steps li {
+  margin-bottom: 8px;
+}
+
+/* Buttons */
+.gh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: var(--gh-radius-sm);
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid var(--gh-brand);
+  background: var(--gh-brand);
+  color: #ffffff;
+}
+.gh-btn:hover,
+.gh-btn:focus-visible {
+  background: var(--gh-brand-dark);
+  border-color: var(--gh-brand-dark);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.gh-btn-gold {
+  background: var(--gh-gold);
+  border-color: #c58405;
+  color: #132a24;
+}
+.gh-btn-gold:hover,
+.gh-btn-gold:focus-visible {
+  background: #e09f18;
+  color: #132a24;
+}
+
+.gh-btn-ghost {
+  background: var(--gh-surface);
+  border-color: var(--gh-border);
+  color: var(--gh-deep);
+}
+.gh-btn-ghost:hover,
+.gh-btn-ghost:focus-visible {
+  background: var(--gh-surface-alt);
+  color: var(--gh-deep);
+}
+
+.gh-copy-btn {
+  min-height: 36px;
+  padding: 5px 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  border: 1.5px solid var(--gh-brand);
+  background: var(--gh-brand);
+  color: #ffffff;
+  border-radius: var(--gh-radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.gh-copy-btn:hover,
+.gh-copy-btn:focus-visible {
+  background: var(--gh-brand-dark);
+}
+
+/* Forms & Filter Bar (WCAG 1.4.11 >= 3:1 border contrast + 390px flex min-width: 0) */
+.gh-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 14px;
+  background: var(--gh-surface-alt);
+  border: 1.5px solid var(--gh-border-soft);
+  border-radius: var(--gh-radius);
+}
+
+.gh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.gh-field label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gh-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.gh-field input,
+.gh-field select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  color: var(--gh-ink);
+  background: #ffffff;
+  border: 2px solid var(--gh-input-border);
+  border-radius: var(--gh-radius-sm);
+}
+
+.gh-field input:focus-visible,
+.gh-field select:focus-visible {
+  outline: 3px solid var(--gh-gold);
+  outline-offset: 1px;
+  border-color: var(--gh-deep);
+}
+
+.gh-count-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gh-muted);
+  margin: 0 0 10px;
+}
+
+/* Tables */
+.gh-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1.5px solid var(--gh-border-soft);
+  border-radius: var(--gh-radius);
+  background: #ffffff;
+}
+
+.gh-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  min-width: 620px;
+}
+
+.gh-table th,
+.gh-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #d9e4d7;
+  vertical-align: middle;
+}
+
+.gh-table th {
+  background: var(--gh-deep);
+  color: #f4faf5;
+  font-weight: 700;
+  font-size: 0.84rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.gh-table tbody tr:nth-child(even) {
+  background: #f8fbf5;
+}
+
+.gh-table tbody tr:hover {
+  background: #edf5e7;
+}
+
+.gh-table td a {
+  color: var(--gh-brand-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+.gh-table td a:hover {
+  text-decoration: underline;
+}
+
+.gh-item-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  color: var(--gh-deep);
+}
+
+.gh-item-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  background: #eef4ea;
+  border: 1px solid #c4d5c4;
+  border-radius: 6px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+/* Rarity & Status Badges */
+.gh-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.gh-rarity-common { background: #e6ecf2; color: #2a3c52; }
+.gh-rarity-uncommon { background: #dff3e4; color: #16592d; }
+.gh-rarity-rare { background: #dcebfa; color: #12487c; }
+.gh-rarity-epic { background: #ece2f8; color: #522482; }
+.gh-rarity-legendary { background: #fcecd2; color: #7d4200; }
+.gh-rarity-mythic { background: #fbe0e6; color: #8c1937; }
+.gh-rarity-very-rare { background: #fde6d8; color: #8a3309; }
+.gh-rarity-extreme { background: #fbe0e6; color: #8c1937; }
+
+.gh-status-live { background: #dff3e4; color: #16592d; border: 1px solid #8ac59b; }
+.gh-status-warn { background: #fcecd2; color: #7d4200; border: 1px solid #dfad5c; }
+.gh-status-exp { background: #ebeef0; color: #47545c; border: 1px solid #c4ccd0; }
+
+/* Tier Grid (08 F3) */
+.tier-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.gh-tier-row {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  border: 2px solid var(--gh-border);
+  border-radius: var(--gh-radius);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.gh-tier-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "GH Display", system-ui, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #ffffff;
+  padding: 12px 6px;
+}
+.gh-tier-s { background: #9c1f3b; }
+.gh-tier-a { background: #9c5905; }
+.gh-tier-b { background: #1c6638; }
+.gh-tier-c { background: #1f5580; }
+.gh-tier-d { background: #4d5d53; }
+
+.gh-tier-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  align-items: center;
+}
+
+.gh-tier-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  background: var(--gh-canvas);
+  border: 1.5px solid var(--gh-border-soft);
+  border-radius: 6px;
+  color: var(--gh-deep);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  min-height: 40px;
+}
+.gh-tier-chip:hover,
+.gh-tier-chip:focus-visible {
+  background: var(--gh-surface-alt);
+  border-color: var(--gh-brand);
+  text-decoration: none;
+}
+
+/* Combo & Metric cards */
+.gh-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.gh-card {
+  background: var(--gh-canvas);
+  border: 1.5px solid var(--gh-border-soft);
+  border-radius: var(--gh-radius);
+  padding: 14px 16px;
+  min-width: 0;
+}
+.gh-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+.gh-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--gh-muted);
+}
+
+/* Figures & Screenshots (00 §3) */
+.gh-figure {
+  margin: 16px 0;
+  padding: 10px;
+  background: var(--gh-canvas);
+  border: 1.5px solid var(--gh-border-soft);
+  border-radius: var(--gh-radius);
+  text-align: center;
+}
+
+.gh-figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(65vh, 520px);
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 4px;
+}
+
+.gh-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--gh-muted);
+  text-align: left;
+}
+
+/* FAQ */
+.gh-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gh-faq-list details {
+  background: var(--gh-canvas);
+  border: 1.5px solid var(--gh-border-soft);
+  border-radius: var(--gh-radius);
+  padding: 12px 16px;
+}
+
+.gh-faq-list summary {
+  font-weight: 700;
+  color: var(--gh-deep);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+}
+.gh-faq-list summary::after {
+  content: "+";
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--gh-brand);
+  flex-shrink: 0;
+}
+.gh-faq-list details[open] summary::after {
+  content: "-";
+}
+.gh-faq-list details p {
+  margin: 10px 0 0;
+  color: var(--gh-ink);
+}
+
+/* Related tasks */
+.gh-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.gh-related-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--gh-canvas);
+  border: 1.5px solid var(--gh-border-soft);
+  border-radius: var(--gh-radius);
+  text-decoration: none;
+  color: var(--gh-deep);
+  min-width: 0;
+}
+.gh-related-card:hover,
+.gh-related-card:focus-visible {
+  border-color: var(--gh-brand);
+  background: var(--gh-surface-alt);
+  text-decoration: none;
+}
+.gh-related-card strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--gh-deep);
+}
+.gh-related-card span {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--gh-muted);
+}
+
+/* Inline ad container spacing */
+.gh-ad-slot {
+  margin: 18px auto;
+  text-align: center;
+  min-height: 0;
+}
+
+/* 5-block Footer (02 §5.2) */
+.site-footer {
+  background: var(--gh-deep);
+  color: #dcebe2;
+  border-top: 3px solid var(--gh-gold);
+  margin-top: 36px;
+}
+
+.footer-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 18px 22px;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.35fr) repeat(4, minmax(140px, 1fr));
+  gap: 24px;
+}
+
+.footer-brand strong {
+  display: block;
+  font-family: "GH Display", system-ui, sans-serif;
+  font-size: 1.12rem;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.footer-brand p {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  color: #c4ddd0;
+  line-height: 1.5;
+}
+
+.footer-col h2 {
+  font-family: "GH Display", system-ui, sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gh-gold);
+  margin: 0 0 10px;
+}
+
+.footer-col a {
+  display: block;
+  color: #e4f2ea;
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 4px 0;
+}
+.footer-col a:hover,
+.footer-col a:focus-visible {
+  color: var(--gh-gold);
+  text-decoration: underline;
+}
+
+.footer-version {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: #b4d1c1;
+}
+
+.footer-info {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 18px 24px;
+  border-top: 1px solid #2b5042;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.86rem;
+  color: #c4ddd0;
+}
+
+.footer-info-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-info a {
+  color: #f0f9f4;
+  text-decoration: none;
+  font-weight: 600;
+}
+.footer-info a:hover,
+.footer-info a:focus-visible {
+  color: var(--gh-gold);
+  text-decoration: underline;
+}
+
+/* Responsive Breakpoints (00 §3 Mobile-First) */
+@media (max-width: 920px) {
+  .gh-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gh-header-inner {
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 10px;
+  }
+  .gh-brand {
+    flex: 1 1 auto;
+  }
+  .gh-brand-sub {
+    display: none;
+  }
+  .gh-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 8px;
+    border-top: 1px solid #2c5244;
+  }
+  .gh-nav.is-open {
+    display: flex;
+  }
+  .gh-nav a {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 720px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 24px 16px 16px;
+  }
+  .gh-wrap {
+    padding: 16px 12px 36px;
+  }
+  .gh-section,
+  .gh-page-head {
+    padding: 16px 14px;
+  }
+  .gh-tier-row {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+  .gh-tier-label {
+    font-size: 1.2rem;
+  }
+  .gh-table {
+    min-width: 540px;
+    font-size: 0.86rem;
+  }
+  .gh-table th,
+  .gh-table td {
+    padding: 8px 9px;
+  }
+  .gh-related-card,
+  .gh-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
