@@ -324,6 +324,27 @@
         "/build-a-school/game-passes/ (5 枚官方通行证核对日与官方元数据)",
         "/build-a-school/beginner-guide/ (核心校长循环与 Sports/Anime/Royal/Sci-Fi 主题学校)"
       ]
+    },
+    {
+      "id": "decorate-a-cake-roblox-api",
+      "name": "Decorate a Cake Roblox 官方体验描述与更新哨兵 (Universe 10777317895)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10777317895",
+      "fields": [
+        "data.0.description",
+        "data.0.updated"
+      ],
+      "optional_fields": [
+        "data.0.isContentRestricted"
+      ],
+      "note": "仅监测 Decorate a Cake 官方体验简介（新兑换码与活动说明）、客户端更新时间与公开可访问性状态，不自动改写页面。",
+      "affected": [
+        "/decorate-a-cake/ (专区首页状态栏、活跃码预览与 FAQ)",
+        "/decorate-a-cake/codes/ (活跃兑换码、假码清单与开局花法)",
+        "/decorate-a-cake/beginner-guide/ (48 步面包店升级、地板倍率与二楼进度)",
+        "/decorate-a-cake/decorating-guide/ (6 大工作台工具、季节包与每日任务)",
+        "/decorate-a-cake/cash-rebirth-gamepasses/ (6 项在售通行证、Steal Cakes 状态与倍率计算器)"
+      ]
     }
   ]
 }
