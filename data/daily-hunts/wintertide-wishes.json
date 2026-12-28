@@ -21,7 +21,7 @@
     "Log in during the event window to unlock the next sequential Santa's Trail photo clue (8 targets total).",
     "Travel to the matching landmark in town and locate the Climbing Santa display shown in the clue.",
     "Aim your in-game Camera at Climbing Santa until the white recognition box and target name appear, then snap the photo.",
-    "Return to the Santa's Trail event page to claim that day's reward (Day 1 awards the Milu Turtleneck Sweater Dress; Day 2 awards the Xmas Partner Loose Socks; Day 3 awards 20 Wishing Stars; Day 4 awards the Inflatable Santa Ornament) and advance toward additional Wishing Stars."
+    "Return to the Santa's Trail event page to claim that day's reward (Day 1 awards the Milu Turtleneck Sweater Dress; Day 2 awards the Xmas Partner Loose Socks; Day 3 awards 20 Wishing Stars; Day 4 awards the Inflatable Santa Ornament; Day 5 awards 20 Wishing Stars) and advance toward additional Wishing Stars."
   ],
   "redditKeywords": [
     "santa's trail",
@@ -298,11 +298,11 @@
       "day": 5,
       "id": "day-5-santas-trail",
       "unlockDate": "2026-12-28",
-      "name": "Day 5 Climbing Santa",
-      "color": "Pending verification",
-      "status": "unlocked_pending",
-      "location": "",
-      "rewardBubble": ""
+      "name": "Day 5 Climbing Santa (Bob's Furniture Store)",
+      "color": "Central Square · Bob's Furniture Store",
+      "status": "verified",
+      "location": "Central Square (Town Center) — look up at the roof of Bob's Furniture Store (the blue-fronted building with yellow-and-white striped awnings; in-game clue: \"Asked the white-bearded man inside to climb the roof with him and was turned down\"). The pale blue Climbing Santa clings to the right side of the small rooftop turret.",
+      "rewardBubble": "Open your Camera from the street outside Bob's Furniture Store (adjust your angle or step closer if the focus box is stubborn) and aim specifically at the small Climbing Santa on the right side of the rooftop turret—not the large decorative red Santa above the shop sign—until the white focus frame and target label lock on, snap the photo, then claim 20 Wishing Stars on the Santa's Trail page."
     },
     {
       "day": 6,
