@@ -2,13 +2,30 @@
   "use strict";
 
   /* ==================== EXACT BIGINT / INTEGER MATH ENGINE (03 §8) ==================== */
-  var PASS_CATALOG = {
+  var DEFAULT_PASS_CATALOG = {
     "2x-money": { price: 199n, bonusPct: 100n, multNum: 2n, multDen: 1n, control: false },
     "head-teacher": { price: 249n, bonusPct: 0n, multNum: 1n, multDen: 1n, control: true },
     "megaphone": { price: 149n, bonusPct: 0n, multNum: 1n, multDen: 1n, control: true },
     "vip-principal": { price: 299n, bonusPct: 20n, multNum: 6n, multDen: 5n, control: false },
     "brain-o-meter": { price: 99n, bonusPct: 0n, multNum: 1n, multDen: 1n, control: false }
   };
+
+  function readCatalogFromInputs(inputs) {
+    var cat = {};
+    for (var i = 0; i < inputs.length; i++) {
+      var el = inputs[i];
+      var slug = el.getAttribute("data-wb-pass") || el.getAttribute("data-plan-pass") || "";
+      if (!slug) continue;
+      cat[slug] = {
+        price: BigInt(el.getAttribute("data-price") || "0"),
+        bonusPct: BigInt(el.getAttribute("data-bonus-pct") || "0"),
+        multNum: BigInt(el.getAttribute("data-mult-num") || "1"),
+        multDen: BigInt(el.getAttribute("data-mult-den") || "1"),
+        control: el.getAttribute("data-control") === "1"
+      };
+    }
+    return cat;
+  }
 
   function clampBaseIncome(raw) {
     var s = String(raw == null ? "" : raw).trim();
@@ -39,13 +56,14 @@
     return out;
   }
 
-  /* Exact rational evaluation for selected Build A School passes */
-  function evaluateSelection(slugs, baseIncomeRaw) {
+  /* Exact rational evaluation for selected Build A School passes (accepts dynamic catalog) */
+  function evaluateSelection(slugs, baseIncomeRaw, customCatalog) {
+    var catalog = customCatalog || DEFAULT_PASS_CATALOG;
     var seen = {};
     var unique = [];
     for (var i = 0; i < slugs.length; i++) {
       var slug = String(slugs[i] || "");
-      if (Object.prototype.hasOwnProperty.call(PASS_CATALOG, slug) && !seen[slug]) {
+      if (Object.prototype.hasOwnProperty.call(catalog, slug) && !seen[slug]) {
         seen[slug] = true;
         unique.push(slug);
       }
@@ -58,7 +76,7 @@
     var controlCount = 0;
 
     for (var j = 0; j < unique.length; j++) {
-      var p = PASS_CATALOG[unique[j]];
+      var p = catalog[unique[j]];
       totalRobux += p.price;
       addPct += p.bonusPct;
       mulNum *= p.multNum;
@@ -66,21 +84,18 @@
       if (p.control) controlCount += 1;
     }
 
-    // Additive multiplier scaled by 100 (e.g., 220 => 2.20x)
+    // Additive scenario scaled by 100 (e.g., 220 => 2.20x)
     var addMultScaled = addPct;
-    // Multiplicative multiplier scaled by 100 (exact integer half-up)
+    // Multiplicative scenario scaled by 100 (exact integer half-up)
     var mulMultScaled = (mulNum * 200n + mulDen) / (2n * mulDen);
 
     var base = clampBaseIncome(baseIncomeRaw);
-    // Income per second under additive vs multiplicative stacking (rounded half-up to integer)
     var addIncomePerSec = (base * addPct * 2n + 100n) / 200n;
     var mulIncomePerSec = (base * mulNum * 2n + mulDen) / (2n * mulDen);
 
-    // Bonus % per 100 Robux (scaled by 100 for 2 decimals): ((bonusPct * 100) / totalRobux)
     var addBonusPct = addPct - 100n;
     var bonusPer100R = 0n;
     if (totalRobux > 0n && addBonusPct > 0n) {
-      // (addBonusPct * 100 * 100) / totalRobux, rounded half-up
       bonusPer100R = (addBonusPct * 20000n + totalRobux) / (2n * totalRobux);
     }
 
@@ -98,7 +113,8 @@
   }
 
   window.__BAS_MATH__ = {
-    PASS_CATALOG: PASS_CATALOG,
+    PASS_CATALOG: DEFAULT_PASS_CATALOG,
+    readCatalogFromInputs: readCatalogFromInputs,
     clampBaseIncome: clampBaseIncome,
     formatFixed2: formatFixed2,
     formatWithCommas: formatWithCommas,
@@ -203,6 +219,7 @@
     var box = document.getElementById("bas-hub-workbench");
     if (!box) return;
     var checks = box.querySelectorAll("input[data-wb-pass]");
+    var catalog = readCatalogFromInputs(checks);
     var outCost = document.getElementById("bas-wb-cost");
     var outMult = document.getElementById("bas-wb-mult");
     var outNote = document.getElementById("bas-wb-note");
@@ -212,19 +229,25 @@
       for (var i = 0; i < checks.length; i++) {
         if (checks[i].checked) slugs.push(checks[i].getAttribute("data-wb-pass"));
       }
-      var res = evaluateSelection(slugs, "100");
+      var res = evaluateSelection(slugs, "100", catalog);
       if (outCost) outCost.textContent = "R$" + formatWithCommas(res.totalRobux);
       if (outMult) {
         outMult.textContent = res.sameModel
           ? res.addMultText
-          : res.addMultText + " - " + res.mulMultText;
+          : res.addMultText + " / " + res.mulMultText + " (hyp.)";
       }
       if (outNote) {
+        var msgs = [];
+        if (!res.sameModel) {
+          msgs.push("Illustrative scenarios: " + res.addMultText + " (additive) or " + res.mulMultText + " (multiplicative); actual in-game stacking is not confirmed by the Roblox Store.");
+        }
         if (res.hasControlOverlap) {
-          outNote.textContent = "Overlap alert: Head Teacher (R$249) and Megaphone (R$149) both handle noisy classrooms. Pick one first to save R$149-R$249.";
-          outNote.hidden = false;
-        } else if (slugs.indexOf("vip-principal") >= 0 && slugs.indexOf("2x-money") < 0) {
-          outNote.textContent = "Value tip: 2x Money (R$199) gives +100% cash for R$100 less than VIP Principal (+20% for R$299). Buy 2x Money first.";
+          msgs.push("Overlap alert: Head Teacher and Megaphone both handle noisy classrooms. Pick one first to avoid paying for overlapping control.");
+        } else if (slugs.indexOf("vip-principal") >= 0 && slugs.indexOf("2x-money") < 0 && Object.prototype.hasOwnProperty.call(catalog, "2x-money")) {
+          msgs.push("Value tip: 2x Money gives +100% cash for less than VIP Principal (+20%). Buy 2x Money first.");
+        }
+        if (msgs.length > 0) {
+          outNote.textContent = msgs.join(" ");
           outNote.hidden = false;
         } else {
           outNote.hidden = true;
@@ -263,7 +286,6 @@
       var countEl = document.getElementById("bas-pass-count");
       var totalCount = rows.length;
 
-      // Safe query parameter preselection (never build CSS attribute selectors from user input)
       try {
         var params = new URLSearchParams(window.location.search);
         if (params.has("category")) setSelectSafe(catSelect, params.get("category"));
@@ -292,7 +314,6 @@
           var r = rows[i];
           tbody.appendChild(r);
           var rowCat = r.getAttribute("data-category") || "";
-          // Join cell texts with spaces to prevent cross-column glue matches
           var cells = r.querySelectorAll("td");
           var parts = [];
           for (var c = 0; c < cells.length; c++) parts.push((cells[c].textContent || "").trim());
@@ -313,7 +334,6 @@
         }
       }
 
-      // Auto-unlock hidden row when jumping to #pass-* anchor (03 §8)
       function revealHashTarget() {
         var h = window.location.hash || "";
         if (h.indexOf("#pass-") !== 0) return;
@@ -350,6 +370,8 @@
     var clearBtn = document.getElementById("bas-planner-clear");
     var presetBtns = planner.querySelectorAll("[data-preset]");
     var checks = planner.querySelectorAll("input[data-plan-pass]");
+    var catalog = readCatalogFromInputs(checks);
+    var allActiveSlugs = Object.keys(catalog);
     var outRobux = document.getElementById("bas-out-robux");
     var outMult = document.getElementById("bas-out-mult");
     var outIncome = document.getElementById("bas-out-income");
@@ -362,7 +384,7 @@
       active: ["2x-money", "megaphone"],
       handsoff: ["2x-money", "head-teacher"],
       maxcash: ["2x-money", "vip-principal"],
-      all: ["2x-money", "head-teacher", "megaphone", "vip-principal", "brain-o-meter"]
+      all: allActiveSlugs
     };
 
     function updatePlanner() {
@@ -371,28 +393,31 @@
         if (checks[i].checked) slugs.push(checks[i].getAttribute("data-plan-pass"));
       }
       var baseVal = baseInput ? baseInput.value : "100";
-      var res = evaluateSelection(slugs, baseVal);
+      var res = evaluateSelection(slugs, baseVal, catalog);
 
       if (outRobux) outRobux.textContent = "R$" + formatWithCommas(res.totalRobux);
       if (outMult) {
         outMult.textContent = res.sameModel
           ? res.addMultText
-          : res.addMultText + " (add) / " + res.mulMultText + " (mult)";
+          : res.addMultText + " (add.) / " + res.mulMultText + " (mult.)";
       }
       if (outIncome) {
         outIncome.textContent = res.sameModel
           ? "$" + formatWithCommas(res.addIncomePerSec) + "/s"
-          : "$" + formatWithCommas(res.addIncomePerSec) + " - $" + formatWithCommas(res.mulIncomePerSec) + "/s";
+          : "$" + formatWithCommas(res.addIncomePerSec) + " or $" + formatWithCommas(res.mulIncomePerSec) + "/s";
       }
       if (outEff) outEff.textContent = res.bonusPer100RText;
 
       if (outWarn) {
         var msgs = [];
-        if (res.hasControlOverlap) {
-          msgs.push("Classroom control overlap: You selected both Head Teacher (R$249) and Megaphone (R$149). Both solve noisy classrooms—most players save R$149-R$249 by choosing Megaphone for active play or Head Teacher for automated calming.");
+        if (!res.sameModel) {
+          msgs.push("Unconfirmed stacking note: The Roblox Store does not publish how 2x Money and VIP Principal stack together, so " + res.addMultText + " (additive) and " + res.mulMultText + " (multiplicative) are illustrative planning hypotheses rather than verified in-game bounds.");
         }
-        if (slugs.indexOf("vip-principal") >= 0 && slugs.indexOf("2x-money") < 0) {
-          msgs.push("Better income order: 2x Money costs R$199 for +100% cash (+50.25% per 100 R$), whereas VIP Principal costs R$299 for +20% cash (+6.69% per 100 R$). Buy 2x Money before VIP Principal.");
+        if (res.hasControlOverlap) {
+          msgs.push("Classroom control overlap: You selected both Head Teacher and Megaphone. Both solve noisy classrooms—most players save Robux by choosing Megaphone for active play or Head Teacher for automated calming.");
+        }
+        if (slugs.indexOf("vip-principal") >= 0 && slugs.indexOf("2x-money") < 0 && Object.prototype.hasOwnProperty.call(catalog, "2x-money")) {
+          msgs.push("Better income order: 2x Money gives +100% cash (+50.25% per 100 R$), whereas VIP Principal gives +20% cash (+6.69% per 100 R$). Buy 2x Money before VIP Principal.");
         }
         if (msgs.length > 0) {
           outWarn.textContent = msgs.join(" ");

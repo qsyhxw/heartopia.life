@@ -248,7 +248,19 @@ eq(M.clampBaseIncome('0'), 1n, 'Clamp lower 0->1');
 eq(M.clampBaseIncome('999999999999999'), 10000000n, 'Clamp upper');
 eq(M.clampBaseIncome('abc'), 100n, 'Invalid string fallback 100');
 
-console.log('BAS_MATH_TRUTH_TABLE_PASS (18/18 assertions)');
+// 8. Dynamic catalog deletion parity (B04): removed slug ignored when custom catalog omits it
+const reducedCat = {
+  '2x-money': { price: 199n, bonusPct: 100n, multNum: 2n, multDen: 1n, control: false },
+  'head-teacher': { price: 249n, bonusPct: 0n, multNum: 1n, multDen: 1n, control: true },
+  'megaphone': { price: 149n, bonusPct: 0n, multNum: 1n, multDen: 1n, control: true },
+  'vip-principal': { price: 299n, bonusPct: 20n, multNum: 6n, multDen: 5n, control: false },
+};
+const r6 = M.evaluateSelection(['brain-o-meter'], '100', reducedCat);
+eq(r6.totalRobux, 0n, 'Removed pass ignored by customCatalog');
+const r7 = M.evaluateSelection(['2x-money', 'head-teacher', 'megaphone', 'vip-principal', 'brain-o-meter'], '100', reducedCat);
+eq(r7.totalRobux, 896n, 'Reduced 4-pass catalog sums to 896R');
+
+console.log('BAS_MATH_TRUTH_TABLE_PASS (20/20 assertions)');
 """
     res = subprocess.run(["node", "-e", js_test], cwd=str(ROOT), capture_output=True, text=True)
     if res.returncode != 0:

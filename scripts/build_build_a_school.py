@@ -139,21 +139,26 @@ def resolve_codes_state(codes_data: dict, as_of_dt: datetime) -> dict:
     if live:
         for item in codes_data.get("codes", []):
             added_raw = str(item.get("added", "")).strip()
+            added_utc_date = ""
             if added_raw:
+                added_dt = parse_iso_utc(added_raw)
+                added_utc_date = added_dt.date().isoformat()
                 if has_time_component(added_raw):
-                    if parse_iso_utc(added_raw) > as_of_utc:
+                    if added_dt > as_of_utc:
                         continue
                 else:
-                    if date.fromisoformat(added_raw[:10]) > as_of_date:
+                    if added_dt.date() > as_of_date:
                         continue
             exp_raw = item.get("expires_at")
             if exp_raw:
-                if parse_iso_utc(str(exp_raw)) <= as_of_utc:
+                exp_dt = parse_iso_utc(str(exp_raw))
+                if exp_dt <= as_of_utc:
+                    # Normalize archived expiration date to UTC calendar day (B06)
                     expired_from_live.append({
                         "code": item["code"],
                         "reward": item["reward"],
-                        "added": added_raw[:10],
-                        "expired_on": str(exp_raw)[:10],
+                        "added": added_utc_date,
+                        "expired_on": exp_dt.date().isoformat(),
                         "note": "Expired on scheduled UTC cutoff.",
                     })
                     continue
@@ -165,6 +170,8 @@ def resolve_codes_state(codes_data: dict, as_of_dt: datetime) -> dict:
                     past_review = True
                     needs_review_count += 1
             entry = dict(item)
+            if added_utc_date:
+                entry["added"] = added_utc_date
             entry["past_review"] = past_review
             active.append(entry)
 
@@ -173,23 +180,27 @@ def resolve_codes_state(codes_data: dict, as_of_dt: datetime) -> dict:
         for item in codes_data.get("expired_codes", []):
             added_raw = str(item.get("added", "")).strip()
             exp_on = str(item.get("expired_on", "")).strip()
-            added_d = date.fromisoformat(added_raw[:10]) if added_raw else None
-            exp_d = date.fromisoformat(exp_on[:10]) if exp_on else None
+            added_d = parse_iso_utc(added_raw).date() if added_raw else None
+            exp_d = parse_iso_utc(exp_on).date() if exp_on else None
             if added_d and added_d > as_of_date:
                 continue
             if exp_d and as_of_date < exp_d:
                 entry = {
                     "code": item["code"],
                     "reward": item["reward"],
-                    "added": added_raw[:10],
+                    "added": added_d.isoformat() if added_d else "",
                     "status_note": f"Listed by the developer on {fmt_long_date(added_d)}" if added_d else "Listed by the developer",
                     "past_review": False,
                 }
                 active.append(entry)
                 continue
-            expired_hist.append(dict(item))
+            arch = dict(item)
+            if added_d:
+                arch["added"] = added_d.isoformat()
+            if exp_d:
+                arch["expired_on"] = exp_d.isoformat()
+            expired_hist.append(arch)
 
-    # Top-level review_by check when no codes are live yet
     top_review_raw = codes_data.get("review_by")
     top_past_review = False
     if top_review_raw:
@@ -227,19 +238,23 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of_dt: datetime) -> dic
     # Three-state copy derivation (00 §0.2 #8 — zero conflict words across all 6 pages)
     if not cs["live"]:
         codes_card_title = "Codes Status & Tycoon Mix-Up Fix"
-        codes_card_desc = "No official Build A School promo codes are released yet—check live status and avoid old Build a School Tycoon codes."
+        codes_card_desc = "No public Build A School promo codes are listed yet—check status and avoid unrelated Build a School Tycoon codes."
         codes_card_badge = "Status Check"
-        codes_meta_short = "live codes status (no official promo codes released yet)"
-        codes_page_meta = f"Build A School Roblox codes status ({cs['month_year']}): no official codes released yet by Roleplay School Simulation, plus why Build a School Tycoon codes fail."
-        codes_update_note = "Verified no promo codes released yet for Place 99847975705743, plus entity chart separating old 2025 Tycoon codes."
-        codes_short_badge = "Codes: None released yet"
+        codes_meta_short = "public codes status (no official promo codes listed yet)"
+        codes_page_meta = f"Build A School Roblox codes status ({cs['month_year']}): no public promo codes listed yet by Roleplay School Simulation, plus why Build a School Tycoon codes fail."
+        codes_update_note = "Verified no public promo codes listed yet for Place 99847975705743, plus entity chart separating old 2025 Tycoon codes."
+        codes_short_badge = "Codes: None listed yet"
     elif cs["active_code_count"] == 0:
         codes_card_title = "Build A School Codes Tracker (0 Active)"
-        codes_card_desc = "0 active codes listed right now—check expired code history, developer channels, and old Tycoon disambiguation."
+        codes_card_desc = (
+            "0 active codes listed right now—check expired code archive, official channels, and old Tycoon disambiguation."
+            if cs["expired_code_count"] > 0
+            else "0 active codes listed right now—check official Roblox update channels and old Tycoon disambiguation."
+        )
         codes_card_badge = "0 Active"
         codes_meta_short = "0 active Roblox codes listed right now"
-        codes_page_meta = f"Build A School Roblox codes ({cs['month_year']}): 0 active codes listed right now. Check expired codes, official drop channels, and Tycoon disambiguation."
-        codes_update_note = "0 active developer-listed codes right now; expired archive and official drop checks updated."
+        codes_page_meta = f"Build A School Roblox codes ({cs['month_year']}): 0 active codes listed right now. Check status, official drop channels, and Tycoon disambiguation."
+        codes_update_note = "0 active developer-listed codes right now; official drop checks updated."
         codes_short_badge = "Codes: 0 active"
     else:
         n = cs["active_code_count"]
@@ -252,7 +267,6 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of_dt: datetime) -> dic
         codes_update_note = f"{n} active developer-listed {noun} available with one-click copy."
         codes_short_badge = f"Codes: {n} active"
 
-    # Integer bonus-per-100-Robux math for income passes
     income_math = {}
     for p in passes:
         pct = int(p.get("income_bonus_pct", 0))
@@ -286,6 +300,17 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of_dt: datetime) -> dic
 
 def fmt(template: str, st: dict) -> str:
     return template.format(**st)
+
+
+def pass_data_attrs(p: dict) -> str:
+    is_ctrl = "1" if p.get("category") == "Classroom Control" else "0"
+    return (
+        f' data-price="{int(p["price"])}"'
+        f' data-bonus-pct="{int(p.get("income_bonus_pct", 0))}"'
+        f' data-mult-num="{int(p.get("mult_num", 1))}"'
+        f' data-mult-den="{int(p.get("mult_den", 1))}"'
+        f' data-control="{is_ctrl}"'
+    )
 
 
 def render_ad_slot(slot_id: str) -> str:
@@ -515,7 +540,6 @@ def render_shell(
         "</body>\n"
         "</html>\n"
     )
-    # Strip trailing whitespace per line and enforce pure LF (00 §0.2 #9)
     lines = [line.rstrip() for line in html.replace("\r\n", "\n").split("\n")]
     return "\n".join(lines).rstrip("\n") + "\n"
 
@@ -530,7 +554,7 @@ def build_hub(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
         checked = " checked" if p["slug"] == "2x-money" else ""
         wb_items.append(
             '<label class="bas-wb-item">'
-            f'<input type="checkbox" data-wb-pass="{esc(p["slug"])}"{checked}>'
+            f'<input type="checkbox" data-wb-pass="{esc(p["slug"])}"{pass_data_attrs(p)}{checked}>'
             '<span class="bas-wb-item-text">'
             f'<strong>{esc(p["name"])}</strong>'
             f'<span>R${p["price"]:,} &middot; {esc(p["tier"])}-Tier</span>'
@@ -538,10 +562,15 @@ def build_hub(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
             '</label>'
         )
 
+    active_icons = {p["icon"] for p in passes}
+    fallback_icon = "/assets/build-a-school/icons/school-badge.webp"
     entry_cards = []
     for card in pages_data["hub_cards"]:
         feat = " is-featured" if card.get("featured") else ""
-        ic = img_tag(card["icon"], "", loading="eager" if card.get("featured") else "lazy", cls="bas-entry-icon")
+        ic_path = card["icon"]
+        if "/icons/pass-" in ic_path and ic_path not in active_icons:
+            ic_path = fallback_icon
+        ic = img_tag(ic_path, "", loading="eager" if card.get("featured") else "lazy", cls="bas-entry-icon")
         entry_cards.append(
             f'<a class="bas-entry-card{feat}" href="{esc(card["url"])}">'
             f'{ic}'
@@ -576,13 +605,13 @@ def build_hub(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
 
     if not st["live"]:
         faq_codes_a = (
-            f"No official promo codes have been published by Roleplay School Simulation as of {st['status_date_long']}. "
-            "Codes like Astronaut or BuggedOut belong to Split Second Studios' separate 2025 game Build a School Tycoon and do not work in Build A School (Place 99847975705743)."
+            f"No public promo codes were listed on the Build A School Roblox page or Roleplay School Simulation group as of {st['status_date_long']}. "
+            "Community-recorded codes like Astronaut or BuggedOut belong to Split Second Studios' separate 2025 game Build a School Tycoon (Place 94327763702131) and do not apply to Place 99847975705743."
         )
     elif st["active_code_count"] == 0:
         faq_codes_a = (
             f"There are 0 active developer-listed Build A School codes as of {st['status_date_long']}. "
-            "Do not use codes from Split Second Studios' Build a School Tycoon, which is a different Roblox experience."
+            "Do not use codes from Split Second Studios' Build a School Tycoon, which is a separate Roblox experience."
         )
     else:
         names = ", ".join(c["code"] for c in st["active"])
@@ -602,12 +631,12 @@ def build_hub(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
             "Pick one rather than both early on. Megaphone (R$149) lets active principals shout at every noisy classroom at once, while Head Teacher (R$249) puts all teachers at top level so they calm classes fastest automatically.",
         ),
         (
-            "How many themed schools can you unlock in Build A School?",
-            "The official Roblox description confirms progression from your starter campus into Sports, Anime, Royal, and Sci-Fi schools, with additional themes noted for updates.",
+            "Which themed schools are listed in Build A School?",
+            "The official Roblox description confirms Sports, Anime, Royal, and Sci-Fi schools (plus additional themes noted as 'and more'), without stating a fixed unlock order or public cash threshold.",
         ),
         (
             "How is Build A School different from Build a School Tycoon?",
-            "Build A School (Place ID 99847975705743, created December 2026 by Roleplay School Simulation) puts you in the Principal role disciplining naughty kids, hiring teachers, and unlocking themed schools. Build a School Tycoon (Place ID 94327763702131) is an older February 2025 Split Second Studios game with completely separate codes.",
+            "Build A School (Place ID 99847975705743, created December 2026 by Roleplay School Simulation) puts you in the Principal role disciplining naughty kids, hiring teachers, and unlocking themed schools. Build a School Tycoon (Place ID 94327763702131) is an older Split Second Studios experience with separate codes.",
         ),
         (
             "Does Build A School support private servers or more than 6 players per server?",
@@ -628,7 +657,7 @@ def build_hub(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
 
     hero_img = img_tag(
         "/assets/build-a-school/promo/hero-campus.webp",
-        "Official Build A School overhead campus view showing classrooms, water slide, basketball court, and themed build options",
+        "Official Build A School overhead campus artwork showing classrooms, water slide, basketball court, and themed build icons",
         loading="eager",
     )
 
@@ -644,7 +673,7 @@ def build_hub(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
         f'        <span>{esc(st["codes_short_badge"])}</span>\n'
         f'        <span>Updated {esc(st["status_date_iso"])}</span>\n'
         '      </div>\n'
-        f'      <p class="bas-hero-desc">Principal handbook for <strong>Build A School</strong> on Roblox: check real code status without falling for old Tycoon code lists, compare all {st["pass_count"]} official Game Passes ({st["total_robux_fmt"]} total), and scale from starter classrooms to Sports, Anime, Royal, and Sci-Fi schools.</p>\n'
+        f'      <p class="bas-hero-desc">Principal handbook for <strong>Build A School</strong> on Roblox: check public code status without falling for unrelated Tycoon code lists, compare all {st["pass_count"]} official Game Passes ({st["total_robux_fmt"]} total), and review Sports, Anime, Royal, and Sci-Fi school themes.</p>\n'
         '      <div class="bas-hero-actions">\n'
         '        <a class="bas-btn bas-btn-primary" href="/build-a-school/game-passes/">Open Pass Planner</a>\n'
         '        <a class="bas-btn bas-btn-dark-outline" href="/build-a-school/codes/">Check Codes Status</a>\n'
@@ -656,11 +685,11 @@ def build_hub(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
         f'        <h2>Quick Pass Value Checker ({st["pass_count"]} Passes)</h2>\n'
         f'        <span class="bas-wb-tag">{esc(st["total_robux_fmt"])} Full Store</span>\n'
         '      </div>\n'
-        '      <p class="bas-wb-sub">Toggle official passes below to preview Robux cost, income boost range, and overlap warnings before spending.</p>\n'
+        '      <p class="bas-wb-sub">Toggle official passes below to preview Robux cost, illustrative multiplier hypotheses (actual stacking unconfirmed), and overlap warnings.</p>\n'
         f'      <div class="bas-wb-list">{"".join(wb_items)}</div>\n'
         '      <div class="bas-wb-metrics">\n'
         '        <div class="bas-wb-metric"><span>Selected Robux</span><strong id="bas-wb-cost">R$199</strong></div>\n'
-        '        <div class="bas-wb-metric"><span>Income Multiplier</span><strong id="bas-wb-mult">2.00x</strong></div>\n'
+        '        <div class="bas-wb-metric"><span>Modeled Multiplier</span><strong id="bas-wb-mult">2.00x</strong></div>\n'
         '      </div>\n'
         '      <div id="bas-wb-note" class="bas-wb-note" role="status" aria-live="polite" hidden></div>\n'
         '      <div class="bas-wb-foot">\n'
@@ -678,10 +707,10 @@ def build_hub(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
         f'  <div class="bas-entries-grid" data-hub-entries>{"".join(entry_cards)}</div>\n'
         f'  {render_ad_slot("heartopia_in_content")}\n'
         '  <section class="bas-section">\n'
-        '    <h2>School Theme Unlock Path</h2>\n'
-        '    <p>Build A School expands beyond a single schoolhouse. As your teachers and classrooms raise your money-per-second rate, you unlock themed schools confirmed on the official Roblox experience page:</p>\n'
+        '    <h2>Official Listed School Themes</h2>\n'
+        '    <p>Build A School expands beyond a single starter campus. The official Roblox experience description lists four named themes (plus future additions) without publishing a fixed unlock order or cash threshold:</p>\n'
         f'    <div class="bas-themes-track">{"".join(theme_steps)}</div>\n'
-        '    <p style="margin-top:14px">See the full 5-step opening playbook in the <a href="/build-a-school/beginner-guide/">Beginner Principal Guide</a>.</p>\n'
+        '    <p style="margin-top:14px">See the opening playbook in the <a href="/build-a-school/beginner-guide/">Beginner Principal Guide</a>.</p>\n'
         '  </section>\n'
         '  <section class="bas-section">\n'
         '    <h2>Latest Build A School Updates</h2>\n'
@@ -690,7 +719,7 @@ def build_hub(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
         f'  {render_ad_slot("heartopia_in_content_2")}\n'
         '  <section class="bas-section">\n'
         '    <h2>Official Roblox Experience Snapshot</h2>\n'
-        f'    <p>Verified against Roblox Universe <code>{pages_data["universe_id"]}</code> (Place ID <code>{pages_data["place_id"]}</code>) at {esc(pages_data["snapshot_utc"])}: <strong>{stats["playing"]:,}</strong> active players in 6-player servers, <strong>{stats["visits"]:,}</strong> total visits, <strong>{stats["favorites"]:,}</strong> favorites, and <strong>{stats["welcome_badge_24h"]:,}</strong> new principals awarded the welcome badge in 24 hours ({stats["welcome_badge_total"]:,} total).</p>\n'
+        f'    <p>Verified against the archived Roblox API snapshot for Universe <code>{pages_data["universe_id"]}</code> (Place ID <code>{pages_data["place_id"]}</code>) captured at {esc(pages_data["snapshot_utc"])}: <strong>{stats["playing"]:,}</strong> concurrent players in 6-player servers, <strong>{stats["visits"]:,}</strong> total visits, <strong>{stats["favorites"]:,}</strong> favorites, and <strong>{stats["welcome_badge_24h"]:,}</strong> welcome badge awards in the past 24 hours ({stats["welcome_badge_total"]:,} total awards).</p>\n'
         f'    <p>Launch the game directly on the official <a href="{esc(pages_data["roblox_url"])}" rel="noopener noreferrer" target="_blank">Build A School Roblox page</a> or follow <a href="{esc(pages_data["group_url"])}" rel="noopener noreferrer" target="_blank">Roleplay School Simulation</a> for future update drops.</p>\n'
         '  </section>\n'
         f'  {faq_html}\n'
@@ -711,13 +740,12 @@ def build_hub(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
 def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
     crumb_html, crumb_schema = render_breadcrumb(page, pages_data)
 
-    # First-screen table (must sit before first H2 per 08 F1 gate)
     if not st["live"]:
         status_banner = (
             '<div class="bas-status-box">'
-            f'<strong>No official promo codes released yet ({esc(st["status_date_long"])}).</strong> '
-            'Roleplay School Simulation has not added a code list to the Build A School Roblox page or group yet. '
-            'If you tried entering <code>Astronaut</code> or <code>BuggedOut</code> and saw nothing happen, those belong to a different 2025 game called <em>Build a School Tycoon</em>.'
+            f'<strong>No public promo codes listed yet ({esc(st["status_date_long"])}).</strong> '
+            'No promo codes appear in the public Build A School Roblox description or the Roleplay School Simulation group page. '
+            'If you tried entering <code>Astronaut</code> or <code>BuggedOut</code>, those are community-recorded codes for a separate game called <em>Build a School Tycoon</em>.'
             '</div>'
         )
         if st["top_past_review"]:
@@ -727,7 +755,7 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
                 '</div>'
             )
         first_table = (
-            f'<p class="bas-status-line">Official code status: Not released yet &middot; Checked {esc(st["status_date_long"])}</p>\n'
+            f'<p class="bas-status-line">Public code status: None listed yet &middot; Checked {esc(st["status_date_long"])}</p>\n'
             '<div class="bas-table-wrap">\n'
             '  <table class="bas-table">\n'
             '    <thead><tr><th>Roblox Experience</th><th>Creator / Place ID</th><th>Code Status</th><th>Common Codes Seen Online</th></tr></thead>\n'
@@ -745,27 +773,27 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
         )
         redeem_section = (
             '  <section id="how-codes-work" class="bas-section">\n'
-            '    <h2>When Build A School Adds a Code Menu</h2>\n'
-            '    <p>As of the December 28, 2026 client update, the official Roblox description focuses on Likes and Favorites for future updates and does not advertise active promo codes. As soon as Roleplay School Simulation launches a code box and publishes a developer code, this page switches automatically to a live one-click copy table.</p>\n'
+            '    <h2>How We Track Future Build A School Code Drops</h2>\n'
+            '    <p>As of the December 28, 2026 client update, the public Roblox description encourages Likes and Favorites for updates and lists no promo codes. We monitor the official experience metadata for description changes; once Roleplay School Simulation publishes verified codes, we update this page with a one-click copy table and verified redemption steps.</p>\n'
             '    <ol>\n'
             '      <li>Confirm you joined <strong>Build A School</strong> by <strong>Roleplay School Simulation</strong> (Place ID <code>99847975705743</code>).</li>\n'
-            '      <li>Check the official <a href="' + esc(pages_data["roblox_url"]) + '" rel="noopener noreferrer" target="_blank">Build A School Roblox page</a> description after each update for milestone codes.</li>\n'
-            '      <li>Bookmark this tracker and check back after major school theme updates (Sports, Anime, Royal, and Sci-Fi milestones).</li>\n'
+            '      <li>Check the official <a href="' + esc(pages_data["roblox_url"]) + '" rel="noopener noreferrer" target="_blank">Build A School Roblox page</a> description after updates for milestone announcements.</li>\n'
+            '      <li>Bookmark this tracker and revisit after major campus updates.</li>\n'
             '    </ol>\n'
             '  </section>\n'
         )
         faq_list = [
             (
-                "Does Build A School have any active codes right now?",
-                f"No. As of {st['status_date_long']}, Roleplay School Simulation has not released any official promo codes for Build A School (Place ID 99847975705743).",
+                "Does Build A School have any public promo codes right now?",
+                f"No public promo codes were listed on the Build A School Roblox page or Roleplay School Simulation group as of {st['status_date_long']} (Place ID 99847975705743).",
             ),
             (
                 "Why do Astronaut, BuggedOut, Members500K, and TownTycoon not work?",
-                "Those four codes belong to Build a School Tycoon by Split Second Studios (Place ID 94327763702131), a separate game from February 2025. They cannot be redeemed in Roleplay School Simulation's Build A School.",
+                "Those four community-recorded codes belong to Build a School Tycoon by Split Second Studios (Place ID 94327763702131), a separate Roblox experience. They do not apply to Roleplay School Simulation's Build A School.",
             ),
             (
-                "Where will new Build A School codes be posted first?",
-                "Roblox developers normally publish first codes directly in the official Roblox game description or their linked community group (Roleplay School Simulation, Group ID 1106108993).",
+                "Where will new Build A School codes likely appear first?",
+                "Roblox creators typically post milestone codes directly in the official Roblox game description or their linked community group (Roleplay School Simulation, Group ID 1106108993).",
             ),
             (
                 "What is the fastest free way to earn cash without codes?",
@@ -773,25 +801,51 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
             ),
         ]
     elif st["active_code_count"] == 0:
-        status_banner = (
-            '<div class="bas-status-box">'
-            f'<strong>0 active codes listed right now ({esc(st["status_date_long"])}).</strong> '
-            'All previously listed developer codes have expired. Check the expired archive below and verify you are playing Place ID <code>99847975705743</code>.'
-            '</div>'
-        )
-        exp_rows = "".join(
-            f'<tr><td><code>{esc(c["code"])}</code></td><td>{esc(c["reward"])}</td><td>{esc(c.get("expired_on", "Expired"))}</td></tr>'
-            for c in st["expired"]
-        ) or '<tr><td colspan="3">No expired codes archived yet.</td></tr>'
-        first_table = (
-            f'<p class="bas-status-line">0 active codes listed right now &middot; Updated {esc(st["status_date_long"])}</p>\n'
-            '<div class="bas-table-wrap">\n'
-            '  <table class="bas-table">\n'
-            '    <thead><tr><th>Expired Code</th><th>Former Reward</th><th>Expired</th></tr></thead>\n'
-            f'    <tbody>{exp_rows}</tbody>\n'
-            '  </table>\n'
-            '</div>'
-        )
+        has_exp = st["expired_code_count"] > 0
+        if has_exp:
+            status_banner = (
+                '<div class="bas-status-box">'
+                f'<strong>0 active codes listed right now ({esc(st["status_date_long"])}).</strong> '
+                'All previously listed developer codes have expired. Check the expired archive below and verify you are playing Place ID <code>99847975705743</code>.'
+                '</div>'
+            )
+            exp_rows = "".join(
+                f'<tr><td><code>{esc(c["code"])}</code></td><td>{esc(c["reward"])}</td><td>{esc(c.get("expired_on", "Expired"))}</td></tr>'
+                for c in st["expired"]
+            )
+            first_table = (
+                f'<p class="bas-status-line">0 active codes listed right now &middot; Updated {esc(st["status_date_long"])}</p>\n'
+                '<div class="bas-table-wrap">\n'
+                '  <table class="bas-table">\n'
+                '    <thead><tr><th>Expired Code</th><th>Former Reward</th><th>Expired (UTC)</th></tr></thead>\n'
+                f'    <tbody>{exp_rows}</tbody>\n'
+                '  </table>\n'
+                '</div>'
+            )
+        else:
+            status_banner = (
+                '<div class="bas-status-box">'
+                f'<strong>0 active codes listed right now ({esc(st["status_date_long"])}).</strong> '
+                'No developer codes have been archived yet. Verify you are playing Place ID <code>99847975705743</code> and check official drop channels below.'
+                '</div>'
+            )
+            first_table = (
+                f'<p class="bas-status-line">0 active codes listed right now &middot; Updated {esc(st["status_date_long"])}</p>\n'
+                '<div class="bas-table-wrap">\n'
+                '  <table class="bas-table">\n'
+                '    <thead><tr><th>Roblox Experience</th><th>Creator / Place ID</th><th>Code Status</th><th>Notes</th></tr></thead>\n'
+                '    <tbody>'
+                + "".join(
+                    f'<tr><td><strong>{esc(row["game"])}</strong></td>'
+                    f'<td>{esc(row["creator"])}<br><code>{esc(row["place_id"])}</code></td>'
+                    f'<td>{esc(row["codes_status"])}</td>'
+                    f'<td>{esc(row["notes"])}</td></tr>'
+                    for row in codes_data["wrong_game_comparison"]
+                )
+                + '</tbody>\n'
+                '  </table>\n'
+                '</div>'
+            )
         redeem_section = (
             '  <section id="how-codes-work" class="bas-section">\n'
             '    <h2>How to Prepare for the Next Code Drop</h2>\n'
@@ -809,7 +863,7 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
             ),
             (
                 "Why do Astronaut and BuggedOut fail in Build A School?",
-                "Those codes are for Split Second Studios' Build a School Tycoon (Place ID 94327763702131), not Roleplay School Simulation's Build A School (99847975705743).",
+                "Those community-recorded codes are for Split Second Studios' Build a School Tycoon (Place ID 94327763702131), not Roleplay School Simulation's Build A School (99847975705743).",
             ),
             (
                 "How can I earn money fast while waiting for codes?",
@@ -840,7 +894,7 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
             f'<p class="bas-status-line">{n} active {noun} &middot; Updated {esc(st["status_date_long"])}</p>\n'
             '<div class="bas-table-wrap">\n'
             '  <table class="bas-table">\n'
-            '    <thead><tr><th>Code</th><th>Reward</th><th>Added</th><th>Copy</th></tr></thead>\n'
+            '    <thead><tr><th>Code</th><th>Reward</th><th>Added (UTC)</th><th>Copy</th></tr></thead>\n'
             f'    <tbody>{"".join(rows)}</tbody>\n'
             '  </table>\n'
             '</div>'
@@ -854,11 +908,11 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
             '    <h2>How to Redeem Codes in Build A School</h2>\n'
             '    <ol>\n'
             '      <li>Launch <a href="' + esc(pages_data["roblox_url"]) + '" rel="noopener noreferrer" target="_blank">Build A School on Roblox</a> (Place ID <code>99847975705743</code>).</li>\n'
-            '      <li>Open the in-game Codes or Shop menu from the main screen.</li>\n'
+            '      <li>Open the verified in-game Codes entry box from the main screen.</li>\n'
             '      <li>Paste one of the developer-listed codes above with exact capitalization and confirm.</li>\n'
             '    </ol>\n'
             '    <h3>Expired Codes Archive</h3>\n'
-            '    <div class="bas-table-wrap"><table class="bas-table"><thead><tr><th>Code</th><th>Former Reward</th><th>Expired</th></tr></thead><tbody>' + exp_rows + '</tbody></table></div>\n'
+            '    <div class="bas-table-wrap"><table class="bas-table"><thead><tr><th>Code</th><th>Former Reward</th><th>Expired (UTC)</th></tr></thead><tbody>' + exp_rows + '</tbody></table></div>\n'
             '  </section>\n'
         )
         faq_list = [
@@ -868,7 +922,7 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
             ),
             (
                 "Why did my code say invalid?",
-                "Check capitalization and make sure you are not entering codes from Split Second Studios' separate 2025 game Build a School Tycoon (Astronaut, BuggedOut, Members500K, TownTycoon).",
+                "Check capitalization and make sure you are not entering community-recorded codes from Split Second Studios' separate game Build a School Tycoon (Astronaut, BuggedOut, Members500K, TownTycoon).",
             ),
             (
                 "Where do new Build A School codes drop?",
@@ -879,12 +933,12 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
     faq_html, faq_schema = render_faq(faq_list)
     bus_img = img_tag(
         "/assets/build-a-school/frames/school-bus-arrival.webp",
-        "Official Build A School scene showing the yellow school bus delivering students to campus",
+        "Official Build A School visual showing a yellow school bus driving across a crosswalk with students waving inside",
         loading="lazy",
     )
     gates_img = img_tag(
         "/assets/build-a-school/frames/student-rush-gates.webp",
-        "Official Build A School scene showing students gathered outside the glass school entrance",
+        "Official Build A School visual showing students gathered outside glass school entrance doors",
         loading="lazy",
     )
 
@@ -894,7 +948,7 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
         '  <div class="bas-page-head">\n'
         f'    <h1>{esc(fmt(page["h1"], st))}</h1>\n'
         f'    <p class="bas-byline">Heartopia.Life &middot; Updated {esc(st["status_date_long"])} &middot; {esc(pages_data["version_label"])}</p>\n'
-        f'    <p class="bas-lead">Live promo code check for <strong>Build A School</strong> by Roleplay School Simulation (Place ID <code>{pages_data["place_id"]}</code>), plus a clear breakdown separating it from unrelated 2025 school tycoon code lists.</p>\n'
+        f'    <p class="bas-lead">Public promo code check for <strong>Build A School</strong> by Roleplay School Simulation (Place ID <code>{pages_data["place_id"]}</code>), plus a breakdown separating it from unrelated school tycoon code lists.</p>\n'
         '  </div>\n'
         f'  {status_banner}\n'
         f'  {first_table}\n'
@@ -907,23 +961,23 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
         f'  {render_ad_slot("heartopia_in_content")}\n'
         '  <section id="not-tycoon" class="bas-section">\n'
         '    <h2>Why Search Results Show Wrong Codes for Build A School</h2>\n'
-        '    <p>Most pages ranking for "Build a School Roblox codes" were written for <strong>Build a School Tycoon</strong> (developed by Split Second Studios in February 2025, Place ID <code>94327763702131</code>). That older game uses codes such as <code>Astronaut</code>, <code>BuggedOut</code>, <code>Members500K</code>, and <code>TownTycoon</code>. Because both titles share the words "Build a School", players routinely copy those codes into Roleplay School Simulation\'s December 2026 release (<code>99847975705743</code>), where they cannot work.</p>\n'
-        '    <p>Before testing any code you see on YouTube or social media, verify two markers: the creator name must read <strong>Roleplay School Simulation</strong>, and the game description must list <strong>Sports, Anime, Royal, and Sci-Fi</strong> school unlocks.</p>\n'
-        f'    <figure class="bas-figure">{bus_img}<figcaption>Official Build A School visual: verify you are in Roleplay School Simulation\'s Principal tycoon (Place 99847975705743).</figcaption></figure>\n'
+        '    <p>Most pages ranking for "Build a School Roblox codes" cover <strong>Build a School Tycoon</strong> (developed by Split Second Studios, Place ID <code>94327763702131</code>). Community sites commonly list codes such as <code>Astronaut</code>, <code>BuggedOut</code>, <code>Members500K</code>, and <code>TownTycoon</code> for that older experience. Because both titles share the words "Build a School", players routinely try those codes in Roleplay School Simulation\'s December 2026 release (<code>99847975705743</code>), where they do not apply.</p>\n'
+        '    <p>Before testing any code you see on YouTube or social media, verify two markers on the Roblox page: the creator name must read <strong>Roleplay School Simulation</strong>, and the description must list <strong>Sports, Anime, Royal, and Sci-Fi</strong> schools.</p>\n'
+        f'    <figure class="bas-figure">{bus_img}<figcaption>Official Build A School artwork: yellow school bus arriving with students (Roleplay School Simulation, Place 99847975705743).</figcaption></figure>\n'
         '  </section>\n'
         f'{redeem_section}'
         f'  {render_ad_slot("heartopia_in_content_2")}\n'
         '  <section id="free-boosts" class="bas-section">\n'
         '    <h2>Best Ways to Progress Fast Without Promo Codes</h2>\n'
-        '    <p>Because Build A School scales through continuous money-per-second generation rather than gacha pulls, you do not need promo codes to unlock new campuses quickly:</p>\n'
+        '    <p>Because Build A School scales through continuous money-per-second generation rather than gacha pulls, you can progress smoothly without promo codes:</p>\n'
         '    <ul>\n'
         '      <li><strong>Prioritize coin pads that expand income:</strong> Spend early cash on classrooms and staff upgrades before cosmetic extras so every second pays more.</li>\n'
-        '      <li><strong>Hire and upgrade teachers early:</strong> Better teachers calm noisy rooms faster and keep classroom earnings consistent.</li>\n'
-        '      <li><strong>Stay active as Principal:</strong> Telling off naughty kids and praising well-behaved students keeps disruption from stalling your campus flow.</li>\n'
+        '      <li><strong>Hire and upgrade teachers early:</strong> Official pass details confirm top-level teachers calm classes fastest, keeping classroom earnings steady.</li>\n'
+        '      <li><strong>Stay active as Principal:</strong> Telling off naughty kids and praising well-behaved students keeps campus order high.</li>\n'
         '      <li><strong>Skip low-efficiency Robux traps:</strong> If you ever decide to spend Robux, check our <a href="/build-a-school/game-passes/">Game Pass Value Planner</a> first—<strong>2x Money (R$199)</strong> beats VIP Principal (R$299) by 7.5x per Robux.</li>\n'
         '    </ul>\n'
-        f'    <figure class="bas-figure">{gates_img}<figcaption>Official Build A School visual: growing your campus brings larger waves of students to your front doors.</figcaption></figure>\n'
-        f'    <p>You can also join the official <a href="{esc(pages_data["group_url"])}" rel="noopener noreferrer" target="_blank">Roleplay School Simulation Roblox group</a> to watch for future update announcements and milestone rewards.</p>\n'
+        f'    <figure class="bas-figure">{gates_img}<figcaption>Official Build A School visual showing students gathered outside the glass school entrance doors.</figcaption></figure>\n'
+        f'    <p>You can also follow the official <a href="{esc(pages_data["group_url"])}" rel="noopener noreferrer" target="_blank">Roleplay School Simulation Roblox group</a> for future update announcements.</p>\n'
         '  </section>\n'
         f'  {faq_html}\n'
         f'  {render_related("codes", pages_data, st)}\n'
@@ -944,6 +998,7 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
 def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
     crumb_html, crumb_schema = render_breadcrumb(page, pages_data)
     passes = pages_data["game_passes"]
+    by_slug = {p["slug"]: p for p in passes}
     categories = sorted({p["category"] for p in passes})
     cat_options = '<option value="all" selected>All Categories</option>' + "".join(
         f'<option value="{esc(c)}">{esc(c)}</option>' for c in categories
@@ -967,7 +1022,7 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         checked = " checked" if p["slug"] == "2x-money" else ""
         planner_checks.append(
             '<label class="bas-check-card">'
-            f'<input type="checkbox" data-plan-pass="{esc(p["slug"])}"{checked}>'
+            f'<input type="checkbox" data-plan-pass="{esc(p["slug"])}"{pass_data_attrs(p)}{checked}>'
             '<span class="bas-check-meta">'
             f'<strong>{esc(p["name"])} (R${p["price"]:,})</strong>'
             f'<span>{esc(p["role"])}</span>'
@@ -985,8 +1040,8 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
             "Yes, by a wide margin. 2x Money costs R$199 for a permanent +100% cash boost (+50.25% bonus per 100 Robux), whereas VIP Principal costs R$299 for +20% cash (+6.69% per 100 Robux) plus a gold star next to your name. Always buy 2x Money first.",
         ),
         (
-            "Do 2x Money and VIP Principal stack to 2.2x or 2.4x?",
-            "The official Roblox Store descriptions confirm 2x Money doubles money forever and VIP Principal adds +20% money, without publishing the internal stacking formula. Our calculator shows both the additive (2.20x) and multiplicative (2.40x) planning bounds so you know the exact range.",
+            "Do 2x Money and VIP Principal stack to 2.20x or 2.40x?",
+            "The official Roblox Store descriptions confirm 2x Money doubles money forever and VIP Principal adds +20% money, but actual in-game stacking is not confirmed by the store text. Our calculator shows 2.20x (additive hypothesis) and 2.40x (multiplicative hypothesis) as illustrative scenarios only.",
         ),
         (
             "Should I buy Head Teacher or Megaphone first?",
@@ -1007,14 +1062,34 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
 
     teachers_img = img_tag(
         "/assets/build-a-school/frames/hire-teachers.webp",
-        "Official Build A School scene showing three teachers with different coin income tiers in front of a chalkboard",
+        "Official Build A School visual showing three teachers with different coin sizes in front of a chalkboard",
         loading="lazy",
     )
     iq_img = img_tag(
         "/assets/build-a-school/frames/brain-o-meter-iq.webp",
-        "Official Build A School scene showing the Brain-o-meter IQ testing machine attached to a seated student",
+        "Official Build A School visual showing the Brain-o-meter IQ testing helmet attached to a seated student",
         loading="lazy",
     )
+
+    overlap_cards = []
+    if "head-teacher" in by_slug and "megaphone" in by_slug:
+        ht_p = by_slug["head-teacher"]["price"]
+        mg_p = by_slug["megaphone"]["price"]
+        overlap_cards.append(
+            '      <div class="bas-scene-card">\n'
+            f'        {teachers_img}\n'
+            f'        <div class="bas-scene-body"><strong>Head Teacher (R${ht_p:,}) vs Megaphone (R${mg_p:,})</strong><p>Head Teacher keeps all teachers at top level so rooms calm automatically. Megaphone lets you shout at every noisy class at once. Buying both costs R${ht_p + mg_p:,} for overlapping crowd control—choose one based on whether you play passively or actively.</p></div>\n'
+            '      </div>\n'
+        )
+    if "brain-o-meter" in by_slug:
+        bm_p = by_slug["brain-o-meter"]["price"]
+        overlap_cards.append(
+            '      <div class="bas-scene-card">\n'
+            f'        {iq_img}\n'
+            f'        <div class="bas-scene-body"><strong>Brain-o-meter (R${bm_p:,})</strong><p>Official store description: "Test IQ right at the desk." It is the lowest-cost pass in the shop, but adds no direct cash multiplier, so prioritize 2x Money first if your goal is faster unlocks.</p></div>\n'
+            '      </div>\n'
+        )
+    utility_heading = "Head Teacher vs Megaphone &amp; Brain-o-meter Utility" if "brain-o-meter" in by_slug else "Head Teacher vs Megaphone Classroom Control"
 
     main_html = (
         '<div class="bas-wrap">\n'
@@ -1022,12 +1097,12 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         '  <div class="bas-page-head">\n'
         f'    <h1>{esc(fmt(page["h1"], st))}</h1>\n'
         f'    <p class="bas-byline">Heartopia.Life &middot; Updated {esc(st["updated_long"])} &middot; Official Roblox Store Prices ({st["pass_count"]} Passes)</p>\n'
-        f'    <p class="bas-lead">All {st["pass_count"]} Build A School passes total <strong>{st["total_robux_fmt"]}</strong>, but <strong>2x Money (R$199)</strong> delivers 7.5x more income per Robux than VIP Principal (R$299). Filter every official pass below or model your exact budget before spending.</p>\n'
+        f'    <p class="bas-lead">All {st["pass_count"]} Build A School passes total <strong>{st["total_robux_fmt"]}</strong>, and <strong>2x Money (R$199)</strong> delivers 7.5x more income per Robux than VIP Principal (R$299). Filter every official pass below or model your Robux budget before spending.</p>\n'
         '  </div>\n'
         '  <div class="bas-filter-bar" role="region" aria-label="Filter Build A School game passes">\n'
         '    <div class="bas-filter-field">\n'
         '      <label for="bas-pass-search">Search pass or effect</label>\n'
-        '      <input id="bas-pass-search" type="search" placeholder="e.g. money, calm, IQ, megaphone">\n'
+        '      <input id="bas-pass-search" type="search" placeholder="e.g. money, calm, megaphone">\n'
         '    </div>\n'
         '    <div class="bas-filter-field">\n'
         '      <label for="bas-pass-category">Category</label>\n'
@@ -1063,13 +1138,13 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         '  <section id="pass-planner" class="bas-section">\n'
         '    <h2>Interactive Robux Budget &amp; Income Planner</h2>\n'
         '    <div id="bas-planner-widget" class="bas-planner-box">\n'
-        '      <p style="margin-top:0">Choose a quick preset or toggle individual passes. Because the Roblox Store does not state whether 2x Money and VIP Principal combine additively (2.20x) or multiplicatively (2.40x), this planner displays both exact bounds using integer BigInt math.</p>\n'
+        '      <p style="margin-top:0">Choose a quick preset or toggle individual passes. Actual in-game stacking between 2x Money and VIP Principal is not confirmed by the Roblox Store, so this planner shows two illustrative hypotheses—additive (2.20x) and multiplicative (2.40x)—computed with exact integer BigInt math.</p>\n'
         '      <div class="bas-preset-row" role="group" aria-label="Quick Robux presets">\n'
         '        <button type="button" class="bas-preset-btn" data-preset="f2p">F2P (R$0)</button>\n'
         '        <button type="button" class="bas-preset-btn is-active" data-preset="starter">Best Starter (R$199)</button>\n'
         '        <button type="button" class="bas-preset-btn" data-preset="active">Active Control (R$348)</button>\n'
         '        <button type="button" class="bas-preset-btn" data-preset="handsoff">Hands-Off (R$448)</button>\n'
-        '        <button type="button" class="bas-preset-btn" data-preset="maxcash">Max Cash (R$498)</button>\n'
+        '        <button type="button" class="bas-preset-btn" data-preset="maxcash">Both Income Passes (R$498)</button>\n'
         f'        <button type="button" class="bas-preset-btn" data-preset="all">Full Store ({esc(st["total_robux_fmt"])})</button>\n'
         '      </div>\n'
         '      <div class="bas-filter-bar" style="margin:10px 0 12px;grid-template-columns:repeat(2,minmax(0,1fr))">\n'
@@ -1084,8 +1159,8 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         f'      <div class="bas-planner-grid">{"".join(planner_checks)}</div>\n'
         '      <div class="bas-planner-out">\n'
         '        <div class="bas-stat-card"><span>Selected Robux Total</span><strong id="bas-out-robux">R$199</strong></div>\n'
-        '        <div class="bas-stat-card"><span>Income Multiplier</span><strong id="bas-out-mult">2.00x</strong></div>\n'
-        '        <div class="bas-stat-card"><span>Projected Cash / Sec</span><strong id="bas-out-income">$200/s</strong></div>\n'
+        '        <div class="bas-stat-card"><span>Modeled Multiplier</span><strong id="bas-out-mult">2.00x</strong></div>\n'
+        '        <div class="bas-stat-card"><span>Modeled Cash / Sec</span><strong id="bas-out-income">$200/s</strong></div>\n'
         '      </div>\n'
         '      <p class="bas-status-line" style="margin-top:10px">Selected income efficiency: <strong id="bas-out-eff">+50.25% / 100 R$</strong></p>\n'
         '      <div id="bas-out-warn" class="bas-status-box" role="status" aria-live="polite" hidden></div>\n'
@@ -1100,24 +1175,15 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         '        <thead><tr><th>Income Pass</th><th>Price</th><th>Official Cash Boost</th><th>Boost per 100 R$</th><th>Verdict</th></tr></thead>\n'
         '        <tbody>\n'
         '          <tr><td><strong>2x Money</strong></td><td>R$199</td><td>+100% (2.00x forever)</td><td><strong>+50.25% / 100 R$</strong></td><td>Best pass in the store; buy first</td></tr>\n'
-        '          <tr><td><strong>VIP Principal</strong></td><td>R$299</td><td>+20% + Gold Star name tag</td><td>+6.69% / 100 R$</td><td>Cosmetic prestige + extra late-game stack only</td></tr>\n'
+        '          <tr><td><strong>VIP Principal</strong></td><td>R$299</td><td>+20% + Gold Star name tag</td><td>+6.69% / 100 R$</td><td>Cosmetic prestige + secondary income option only</td></tr>\n'
         '        </tbody>\n'
         '      </table>\n'
         '    </div>\n'
         '  </section>\n'
         '  <section id="overlap-guide" class="bas-section">\n'
-        '    <h2>Head Teacher vs Megaphone &amp; Brain-o-meter Utility</h2>\n'
-        '    <p>Three passes focus on classroom management and speed rather than raw cash multipliers:</p>\n'
-        '    <div class="bas-scene-grid">\n'
-        '      <div class="bas-scene-card">\n'
-        f'        {teachers_img}\n'
-        '        <div class="bas-scene-body"><strong>Head Teacher (R$249) vs Megaphone (R$149)</strong><p>Head Teacher keeps all teachers at top level so rooms calm automatically. Megaphone lets you shout at every noisy class at once. Buying both costs R$398 for overlapping crowd control—choose one based on whether you play passively or actively.</p></div>\n'
-        '      </div>\n'
-        '      <div class="bas-scene-card">\n'
-        f'        {iq_img}\n'
-        '        <div class="bas-scene-body"><strong>Brain-o-meter (R$99)</strong><p>The lowest-cost pass lets you test student IQ right at the desk. Treat it as a convenience upgrade after securing 2x Money rather than an income priority.</p></div>\n'
-        '      </div>\n'
-        '    </div>\n'
+        f'    <h2>{utility_heading}</h2>\n'
+        '    <p>Non-income passes focus on classroom management and desk tools rather than direct cash multipliers:</p>\n'
+        f'    <div class="bas-scene-grid">\n{"".join(overlap_cards)}    </div>\n'
         '  </section>\n'
         '  <section id="budget-tiers" class="bas-section">\n'
         '    <h2>Recommended Buy Order by Robux Budget</h2>\n'
@@ -1126,10 +1192,10 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         '        <thead><tr><th>Budget Tier</th><th>Recommended Passes</th><th>Total Cost</th><th>Why This Setup Works</th></tr></thead>\n'
         '        <tbody>\n'
         '          <tr><td><strong>Free-to-Play</strong></td><td>None</td><td>R$0</td><td>Reinvest coins into classrooms and teachers early; follow the <a href="/build-a-school/beginner-guide/">Beginner Principal Playbook</a>.</td></tr>\n'
-        '          <tr><td><strong>Best Starter (Under R$200)</strong></td><td>2x Money</td><td>R$199</td><td>Cuts every school theme unlock grind in half permanently at the highest income efficiency in the shop.</td></tr>\n'
-        '          <tr><td><strong>Active Principal (R$348)</strong></td><td>2x Money + Megaphone</td><td>R$348</td><td>Doubles cash while giving instant global shout control across every noisy classroom for R$100 less than Head Teacher.</td></tr>\n'
-        '          <tr><td><strong>Hands-Off Tycoon (R$448)</strong></td><td>2x Money + Head Teacher</td><td>R$448</td><td>Combines double cash with top-level teachers who calm classes fastest automatically.</td></tr>\n'
-        '          <tr><td><strong>All Cash Boosts (R$498)</strong></td><td>2x Money + VIP Principal</td><td>R$498</td><td>Stacks both permanent cash passes (2.20x additive / 2.40x multiplicative planning range) plus the gold star tag.</td></tr>\n'
+        '          <tr><td><strong>Best Starter (Under R$200)</strong></td><td>2x Money</td><td>R$199</td><td>Doubles cash permanently at the highest income efficiency in the shop.</td></tr>\n'
+        '          <tr><td><strong>Active Principal (R$348)</strong></td><td>2x Money + Megaphone</td><td>R$348</td><td>Pairs double cash with instant global shout control across every noisy classroom for R$100 less than Head Teacher.</td></tr>\n'
+        '          <tr><td><strong>Hands-Off Tycoon (R$448)</strong></td><td>2x Money + Head Teacher</td><td>R$448</td><td>Pairs double cash with top-level teachers who calm classes fastest automatically.</td></tr>\n'
+        '          <tr><td><strong>Both Income Passes (R$498)</strong></td><td>2x Money + VIP Principal</td><td>R$498</td><td>Combines both income passes (modeled at 2.20x additive or 2.40x multiplicative; actual in-game stacking is unconfirmed) plus the gold star tag.</td></tr>\n'
         '        </tbody>\n'
         '      </table>\n'
         '    </div>\n'
@@ -1153,35 +1219,40 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
 # ==================== PAGE 4: F8 BEGINNER GUIDE (/build-a-school/beginner-guide/) ====================
 def build_beginner(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
     crumb_html, crumb_schema = render_breadcrumb(page, pages_data)
+    by_slug = {p["slug"]: p for p in pages_data["game_passes"]}
 
     img_chalk = img_tag(
         "/assets/build-a-school/frames/chalkboard-discipline.webp",
-        "Official Build A School scene showing the principal catching a student drawing on the classroom chalkboard",
+        "Official Build A School visual showing the principal behind a student drawing on a green chalkboard",
         loading="eager",
     )
     img_campus = img_tag(
         "/assets/build-a-school/frames/campus-expansion.webp",
-        "Official Build A School aerial campus view with classrooms, water slide, basketball court, and build buttons",
+        "Official Build A School aerial campus visual with classrooms, water slide, basketball court, and build buttons",
         loading="lazy",
     )
     img_teachers = img_tag(
         "/assets/build-a-school/frames/hire-teachers.webp",
-        "Official Build A School scene comparing three teachers with rising coin tiers in front of a chalkboard",
+        "Official Build A School visual comparing three teachers with different coin sizes in front of a chalkboard",
         loading="lazy",
     )
     img_window = img_tag(
         "/assets/build-a-school/frames/catch-runaway-student.webp",
-        "Official Build A School scene showing a naughty student trying to escape through a classroom window",
+        "Official Build A School visual showing a naughty student climbing out a classroom window on a knotted cloth rope",
         loading="lazy",
     )
     img_office = img_tag(
         "/assets/build-a-school/frames/principal-office-desk.webp",
-        "Official Build A School scene showing the principal desk during student discipline",
+        "Official Build A School visual showing the principal at a wooden office desk with students",
         loading="lazy",
     )
     img_iq = img_tag(
         "/assets/build-a-school/frames/brain-o-meter-iq.webp",
-        "Official Build A School scene showing the Brain-o-meter desk IQ testing machine",
+        (
+            "Official Build A School visual showing a student under the Brain-o-meter IQ testing helmet"
+            if "brain-o-meter" in by_slug
+            else "Official Build A School visual showing a student under a classroom IQ testing helmet"
+        ),
         loading="lazy",
     )
 
@@ -1190,6 +1261,23 @@ def build_beginner(page: dict, pages_data: dict, codes_data: dict, st: dict) -> 
         for th in pages_data["school_themes"]
     )
 
+    tool_card_html = ""
+    if "brain-o-meter" in by_slug:
+        bm = by_slug["brain-o-meter"]
+        tool_card_html = (
+            '      <div class="bas-scene-card">\n'
+            f'        {img_iq}\n'
+            f'        <div class="bas-scene-body"><strong>Optional Desk Tool: {esc(bm["name"])} (R${bm["price"]:,})</strong><p>Official Roblox Store text lists <a href="/build-a-school/game-passes/#pass-brain-o-meter">{esc(bm["name"])} (R${bm["price"]:,})</a> as "{esc(bm["official_desc"])}" Check your in-game menu for default tools; for cash speed, 2x Money remains the stronger first upgrade.</p></div>\n'
+            '      </div>\n'
+        )
+    else:
+        tool_card_html = (
+            '      <div class="bas-scene-card">\n'
+            f'        {img_iq}\n'
+            '        <div class="bas-scene-body"><strong>Classroom Testing Artwork</strong><p>Official campus artwork highlights classroom evaluation themes alongside teacher hiring and student discipline.</p></div>\n'
+            '      </div>\n'
+        )
+
     faqs = [
         (
             "What is the main goal in Build A School on Roblox?",
@@ -1197,15 +1285,15 @@ def build_beginner(page: dict, pages_data: dict, codes_data: dict, st: dict) -> 
         ),
         (
             "How do you get the Build A School badge?",
-            "The official Build A School badge (ID 805792817852127, 'You joined Build A School! Welcome, Principal.') unlocks automatically with a 100% win rate the first time you join the experience.",
+            "The official Build A School badge (ID 805792817852127, 'You joined Build A School! Welcome, Principal.') unlocks automatically with a 100% win rate when you join the experience.",
         ),
         (
-            "Why are classrooms getting noisy and slowing me down?",
-            "Naughty students disrupt classes until either you tell them off as Principal or your hired teachers calm the room down. Upgrading teacher levels makes them calm classes faster.",
+            "Why are classrooms getting noisy and how do teachers help?",
+            "Official Game Pass descriptions confirm noisy classrooms require calming and that higher-level teachers calm classes faster, while the Megaphone pass lets you shout at every noisy class at once.",
         ),
         (
-            "What are the exact cash prices for Sports, Anime, Royal, and Sci-Fi schools?",
-            "Roleplay School Simulation confirms Sports, Anime, Royal, and Sci-Fi as unlockable schools on the official Roblox page, but exact cash thresholds can shift during active December 2026 updates and should be checked on your in-game unlock menu.",
+            "What are the exact unlock order and cash prices for Sports, Anime, Royal, and Sci-Fi schools?",
+            "Roleplay School Simulation lists Sports, Anime, Royal, and Sci-Fi as unlockable schools on the official Roblox page, but does not publish a fixed unlock order or cash threshold publicly. Check your in-game unlock menu for current prices.",
         ),
     ]
     faq_html, faq_schema = render_faq(faqs)
@@ -1216,22 +1304,22 @@ def build_beginner(page: dict, pages_data: dict, codes_data: dict, st: dict) -> 
         '  <div class="bas-page-head">\n'
         f'    <h1>{esc(fmt(page["h1"], st))}</h1>\n'
         f'    <p class="bas-byline">Heartopia.Life &middot; Updated {esc(st["updated_long"])} &middot; {esc(pages_data["version_label"])}</p>\n'
-        '    <p class="bas-lead">First 30 minutes in <strong>Build A School</strong> on Roblox (Roleplay School Simulation): follow this exact 6-step opening sequence to grow money per second fast and unlock Sports, Anime, Royal, and Sci-Fi schools.</p>\n'
+        '    <p class="bas-lead">First 30 minutes in <strong>Build A School</strong> on Roblox (Roleplay School Simulation): follow this 6-step opening sequence to scale money per second and work toward Sports, Anime, Royal, and Sci-Fi schools.</p>\n'
         '  </div>\n'
         '  <div class="bas-section" style="margin-top:0">\n'
         '    <p style="margin-top:0"><strong>Your First 30 Minutes — Do These 6 Things in Order:</strong></p>\n'
         '    <ol>\n'
         '      <li><strong>Confirm the right game and claim your welcome badge:</strong> Join Place ID <code>99847975705743</code> by Roleplay School Simulation to unlock the automatic <em>Build A School</em> Principal badge.</li>\n'
         '      <li><strong>Step on starter coin pads immediately:</strong> Convert your opening cash into active classrooms first instead of letting money sit idle.</li>\n'
-        '      <li><strong>Hire your first teachers early:</strong> Teachers keep classrooms running and calm noisy students automatically so you do not have to babysit every desk.</li>\n'
-        '      <li><strong>Patrol rooms — tell off naughty kids, praise good ones:</strong> Catch troublemakers (chalkboard doodles, window escapes, noisy rooms) and reward well-behaved students to keep campus flow moving.</li>\n'
-        '      <li><strong>Reinvest into teacher upgrades and campus attractions:</strong> Higher-level teachers calm classes faster and lift steady cash per second.</li>\n'
-        '      <li><strong>Save toward your next themed school:</strong> Once your starter layout earns steadily, push toward <strong>Sports</strong>, <strong>Anime</strong>, <strong>Royal</strong>, and <strong>Sci-Fi</strong> campus unlocks.</li>\n'
+        '      <li><strong>Hire your first teachers early:</strong> Teachers keep classrooms running and calm noisy classes automatically as you expand.</li>\n'
+        '      <li><strong>Patrol rooms — tell off naughty kids, praise good ones:</strong> Stay active as Principal between building pads so troublemakers do not leave rooms noisy.</li>\n'
+        '      <li><strong>Reinvest into teacher upgrades and campus expansion:</strong> Higher-level teachers calm classes faster while your passive money per second grows.</li>\n'
+        '      <li><strong>Work toward the official themed schools:</strong> Once your starter layout earns steadily, save toward the official themed campuses listed on Roblox (<strong>Sports</strong>, <strong>Anime</strong>, <strong>Royal</strong>, and <strong>Sci-Fi</strong>).</li>\n'
         '    </ol>\n'
         '  </div>\n'
         '  <nav class="bas-toc" aria-label="Page sections">\n'
-        '    <a href="#core-loop">5-Step Principal Loop</a>\n'
-        '    <a href="#discipline-teachers">Discipline &amp; Teachers</a>\n'
+        '    <a href="#core-loop">Core Principal Loop</a>\n'
+        '    <a href="#discipline-teachers">Discipline &amp; Tools</a>\n'
         '    <a href="#school-themes">Themed Schools</a>\n'
         '    <a href="#mistakes">Common Mistakes</a>\n'
         '    <a href="#faq">FAQ</a>\n'
@@ -1239,47 +1327,44 @@ def build_beginner(page: dict, pages_data: dict, codes_data: dict, st: dict) -> 
         f'  {render_ad_slot("heartopia_in_content")}\n'
         '  <section id="core-loop" class="bas-section">\n'
         '    <h2>The Core Principal Gameplay Loop</h2>\n'
-        '    <p>Build A School blends classic Roblox step-on-pad tycoon building with active Principal management. Every session revolves around keeping two engines running together: <strong>passive money per second</strong> from built classrooms and staff, and <strong>active classroom discipline</strong> so naughty kids do not derail lessons.</p>\n'
+        '    <p>Build A School blends step-on-pad Roblox tycoon building with active Principal duties. Your session balances two habits: growing <strong>passive money per second</strong> from classrooms and staff, and keeping <strong>classroom discipline</strong> under control by telling off naughty kids and praising good ones.</p>\n'
         '    <div class="bas-scene-grid">\n'
         '      <div class="bas-scene-card">\n'
         f'        {img_campus}\n'
-        '        <div class="bas-scene-body"><strong>1. Build &amp; Expand Campus Zones</strong><p>Step on coin pads to add classrooms, outdoor courts, slides, and themed attractions that expand your school footprint.</p></div>\n'
+        '        <div class="bas-scene-body"><strong>1. Step on Coins &amp; Expand Campus</strong><p>Use coin pads to build classrooms and campus facilities so your passive cash per second keeps rising.</p></div>\n'
         '      </div>\n'
         '      <div class="bas-scene-card">\n'
         f'        {img_chalk}\n'
-        '        <div class="bas-scene-body"><strong>2. Discipline Naughty Kids &amp; Praise Good Ones</strong><p>Watch for disruptive students acting out at the chalkboard or in class; scolding troublemakers and praising good students keeps order high.</p></div>\n'
+        '        <div class="bas-scene-body"><strong>2. Tell Off Naughty Kids, Praise Good Ones</strong><p>Respond to classroom mischief and reward good students as Principal to keep your school running smoothly.</p></div>\n'
         '      </div>\n'
         '    </div>\n'
         '  </section>\n'
         '  <section id="discipline-teachers" class="bas-section">\n'
-        '    <h2>Teachers, Discipline &amp; Desk IQ Checks</h2>\n'
-        '    <p>Hiring staff shifts you from manual micro-management into scalable tycoon growth. Official Game Pass details confirm two key classroom mechanics: <strong>higher teacher levels calm noisy classes faster</strong>, and you can <strong>test student IQ at desks</strong> (streamlined by the optional Brain-o-meter pass).</p>\n'
+        '    <h2>Teachers, Discipline &amp; Optional Classroom Tools</h2>\n'
+        '    <p>Official Roblox Game Pass descriptions confirm two core classroom mechanics: <strong>teachers can be leveled up so they calm noisy classes faster</strong>, and shouting across noisy rooms can be streamlined with the optional Megaphone pass.</p>\n'
         '    <div class="bas-scene-grid">\n'
         '      <div class="bas-scene-card">\n'
         f'        {img_teachers}\n'
-        '        <div class="bas-scene-body"><strong>Upgrade Teachers Before Decor</strong><p>Prioritize hiring and leveling teachers so noisy rooms settle faster while your coin income per second keeps climbing.</p></div>\n'
+        '        <div class="bas-scene-body"><strong>Hire &amp; Upgrade Teachers Early</strong><p>Investing in staff upgrades helps settle noisy classrooms faster while keeping steady coin output online.</p></div>\n'
         '      </div>\n'
         '      <div class="bas-scene-card">\n'
         f'        {img_window}\n'
-        '        <div class="bas-scene-body"><strong>Stop Campus Troublemakers</strong><p>Keep an eye on classrooms and hallways—ignoring noisy rooms slows down your active Principal bonus loop.</p></div>\n'
+        '        <div class="bas-scene-body"><strong>Keep Naughty Kids in Line</strong><p>Patrol your classrooms so unruly students do not leave rooms disruptive while you save for bigger pads.</p></div>\n'
         '      </div>\n'
         '      <div class="bas-scene-card">\n'
         f'        {img_office}\n'
-        '        <div class="bas-scene-body"><strong>Principal Office Duties</strong><p>Balance classroom walks with quick check-ins whenever multiple rooms flare up at once.</p></div>\n'
+        '        <div class="bas-scene-body"><strong>Principal Roleplay &amp; Control</strong><p>Switch cleanly between placing new rooms and stepping in whenever multiple classes get noisy.</p></div>\n'
         '      </div>\n'
-        '      <div class="bas-scene-card">\n'
-        f'        {img_iq}\n'
-        '        <div class="bas-scene-body"><strong>Student IQ Testing</strong><p>Check students directly at their desks as your school expands; spenders can speed this up with <a href="/build-a-school/game-passes/#pass-brain-o-meter">Brain-o-meter (R$99)</a>, though 2x Money remains the stronger first upgrade.</p></div>\n'
-        '      </div>\n'
+        f'{tool_card_html}'
         '    </div>\n'
         '  </section>\n'
         f'  {render_ad_slot("heartopia_in_content_2")}\n'
         '  <section id="school-themes" class="bas-section">\n'
-        '    <h2>Unlocking Sports, Anime, Royal &amp; Sci-Fi Schools</h2>\n'
-        '    <p>Rather than stopping after a single school building, Build A School lets you unlock distinct themed schools as your money per second grows. Below is the official progression roadmap confirmed on the Roblox experience page (exact cash thresholds are checked in-game as updates tune balancing):</p>\n'
+        '    <h2>Official Listed Schools: Sports, Anime, Royal &amp; Sci-Fi</h2>\n'
+        '    <p>Rather than stopping after a single school building, Build A School lists additional themed schools on its official Roblox page. Because Roleplay School Simulation has not published a fixed unlock order or public cash thresholds, check the in-game unlock menu for current prices:</p>\n'
         '    <div class="bas-table-wrap">\n'
         '      <table class="bas-table">\n'
-        '        <thead><tr><th>School Theme</th><th>Stage</th><th>Gameplay Focus</th><th>Official Status</th></tr></thead>\n'
+        '        <thead><tr><th>School Theme</th><th>Category</th><th>Verified Summary</th><th>Unlock Status</th></tr></thead>\n'
         f'        <tbody>{theme_rows}</tbody>\n'
         '      </table>\n'
         '    </div>\n'
@@ -1287,7 +1372,7 @@ def build_beginner(page: dict, pages_data: dict, codes_data: dict, st: dict) -> 
         '  <section id="mistakes" class="bas-section">\n'
         '    <h2>4 Common Beginner Mistakes to Avoid</h2>\n'
         '    <ul>\n'
-        '      <li><strong>Wasting time on Build a School Tycoon codes:</strong> Old codes like <code>Astronaut</code> and <code>BuggedOut</code> belong to a different 2025 Roblox game. Check our <a href="/build-a-school/codes/">Build A School Codes Tracker</a> for real status updates.</li>\n'
+        '      <li><strong>Wasting time on Build a School Tycoon codes:</strong> Community-recorded codes like <code>Astronaut</code> and <code>BuggedOut</code> belong to a separate Roblox game (Place 94327763702131). Check our <a href="/build-a-school/codes/">Build A School Codes Tracker</a> for real status updates.</li>\n'
         '      <li><strong>Buying VIP Principal before 2x Money:</strong> VIP Principal costs R$299 for +20% cash, while <strong>2x Money costs R$199 for +100% cash</strong>. Compare every option in the <a href="/build-a-school/game-passes/">Game Passes Planner</a>.</li>\n'
         '      <li><strong>Buying both Head Teacher and Megaphone on a tight budget:</strong> Both target noisy classrooms—picking one first saves R$149–R$249.</li>\n'
         '      <li><strong>Leaving cash unspent between waves:</strong> Because income ticks every second, buying the next classroom or teacher pad right away compounds faster than hoarding cash early.</li>\n'
@@ -1323,7 +1408,7 @@ def build_about(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
         '    <p>Heartopia.Life is an independent gaming guide website and is not affiliated with, endorsed by, or sponsored by Roleplay School Simulation or Roblox Corporation. All game titles, icons, thumbnails, and in-game mechanics belong to their respective owners.</p>\n'
         '    <h2>How We Verify Build A School Data</h2>\n'
         f'    <p>Every figure in this section is checked directly against official Roblox API endpoints for Place ID <code>{pages_data["place_id"]}</code> (Universe <code>{pages_data["universe_id"]}</code>), covering all {st["pass_count"]} official Game Passes ({st["total_robux_fmt"]} combined store pricing), the official welcome badge (ID <code>{pages_data["snapshot_stats"]["welcome_badge_id"]}</code>), and official experience descriptions.</p>\n'
-        '    <p>Where exact internal formulas or shifting cash thresholds are not published by the developer (such as whether 2x Money and VIP Principal combine additively or multiplicatively, or exact themed school unlock prices), we display transparent planning bounds instead of inventing unverified numbers.</p>\n'
+        '    <p>Where exact internal formulas or shifting cash thresholds are not published by the developer (such as whether 2x Money and VIP Principal combine additively or multiplicatively, or themed school unlock order and prices), we show clearly labeled planning hypotheses instead of inventing unverified numbers.</p>\n'
         '    <h2>Section Coverage &amp; Corrections</h2>\n'
         '    <p>Browse the <a href="/build-a-school/">Build A School Guide Hub</a>, <a href="/build-a-school/codes/">Codes Status &amp; Disambiguation</a>, <a href="/build-a-school/game-passes/">Game Passes &amp; Value Planner</a>, and <a href="/build-a-school/beginner-guide/">Beginner Principal Guide</a>. Spot a newly dropped developer code or game update? Reach us on the <a href="/build-a-school/contact/">Contact page</a>.</p>\n'
         '  </section>\n'
@@ -1354,7 +1439,7 @@ def build_contact(page: dict, pages_data: dict, codes_data: dict, st: dict) -> s
         '    <h2>Helpful Details to Include</h2>\n'
         '    <ul>\n'
         '      <li><strong>New promo codes:</strong> Exact spelling/capitalization, in-game reward text, and date posted on Roblox Place ID <code>99847975705743</code>.</li>\n'
-        '      <li><strong>Themed school thresholds:</strong> Exact cash cost shown in-game for Sports, Anime, Royal, Sci-Fi, or newly added schools.</li>\n'
+        '      <li><strong>Themed school thresholds:</strong> Exact unlock order and cash cost shown in-game for Sports, Anime, Royal, Sci-Fi, or newly added schools.</li>\n'
         '      <li><strong>Game Pass updates:</strong> New passes added to the store, Robux price changes, or confirmed stacking tests between 2x Money and VIP Principal.</li>\n'
         '    </ul>\n'
         '    <p>Review site-wide data handling in the <a href="/privacy/#build-a-school">Heartopia.Life Privacy Policy</a>, or return to the <a href="/build-a-school/">Build A School Guide Hub</a>.</p>\n'
@@ -1400,9 +1485,11 @@ def run_self_test() -> None:
     if st["income_math"]["2x-money"] != "+50.25%" or st["income_math"]["vip-principal"] != "+6.69%":
         raise RuntimeError(f"Income efficiency math mismatch: {st['income_math']}")
 
-    # 2. Mutation test: delete 1 Game Pass in memory & verify dynamic counts across Hub, Game Passes, About, Footer
+    # 2. Mutation test (B04): delete Brain-o-meter in memory & verify ZERO leftover references across ALL 6 pages
     mut_pages = copy.deepcopy(PAGES_DATA)
     removed = mut_pages["game_passes"].pop()
+    if removed["slug"] != "brain-o-meter":
+        raise RuntimeError(f"Expected last pass brain-o-meter, got {removed['slug']}")
     mut_html = render_all_in_memory(mut_pages, CODES_DATA, as_of_updated)
     expect_total = f"R${995 - removed['price']:,}"
     for slug, expect_piece in [
@@ -1415,16 +1502,19 @@ def run_self_test() -> None:
     ]:
         if expect_piece not in mut_html[slug]:
             raise RuntimeError(f"Mutation test failed: missing {expect_piece!r} in slug={slug!r}")
+    for slug, doc in mut_html.items():
+        if "pass-brain-o-meter" in doc or "R$99" in doc or "Brain-o-meter" in doc:
+            raise RuntimeError(f"Mutation test failed (B04): deleted pass leaked into slug={slug!r}")
 
-    # 3. Dual-clock timezone parity, timestamped added lower bound, expires_at <= as_of, review_by, historical replay
+    # 3. Dual-clock timezone parity, cross-day UTC archive date (B06), added lower bound, expires_at <= as_of, review_by, replay
     ts_codes = copy.deepcopy(CODES_DATA)
     ts_codes["live"] = True
     ts_codes["codes"] = [
         {
             "code": "PRINCIPAL100",
             "reward": "500 Cash",
-            "added": "2026-12-29T10:00:00+02:00",  # 08:00Z
-            "expires_at": "2026-12-30T02:00:00+02:00",  # 00:00Z
+            "added": "2026-12-29T10:00:00+02:00",  # 2026-12-29T08:00:00Z
+            "expires_at": "2026-12-30T00:30:00+02:00",  # 2026-12-29T22:30:00Z (cross-day UTC!)
             "review_by": "2027-01-05",
         }
     ]
@@ -1438,7 +1528,7 @@ def run_self_test() -> None:
     ]
     r_before = resolve_codes_state(ts_codes, parse_iso_utc("2026-12-29T07:59:59Z"))
     r_at_add = resolve_codes_state(ts_codes, parse_iso_utc("2026-12-29T08:00:00Z"))
-    r_at_exp = resolve_codes_state(ts_codes, parse_iso_utc("2026-12-30T00:00:00Z"))
+    r_at_exp = resolve_codes_state(ts_codes, parse_iso_utc("2026-12-29T22:30:00Z"))
     r_hist_25 = resolve_codes_state(ts_codes, parse_iso_utc("2026-12-25T12:00:00Z"))
     r_hist_27 = resolve_codes_state(ts_codes, parse_iso_utc("2026-12-27T12:00:00Z"))
     r_past_rev = resolve_codes_state(
@@ -1451,6 +1541,10 @@ def run_self_test() -> None:
         raise RuntimeError("Timestamped code missing at exact UTC added instant")
     if any(c["code"] == "PRINCIPAL100" for c in r_at_exp["active"]):
         raise RuntimeError("Expired code stayed active at expires_at <= as_of boundary")
+    # B06 cross-day UTC expiration archive date assertion
+    exp_match = [e for e in r_at_exp["expired"] if e["code"] == "PRINCIPAL100"]
+    if len(exp_match) != 1 or exp_match[0]["expired_on"] != "2026-12-29":
+        raise RuntimeError(f"Cross-day UTC expired_on mismatch (B06): {exp_match}")
     if r_hist_25["active_code_count"] != 0 or r_hist_25["expired_code_count"] != 0:
         raise RuntimeError("Historical replay 2026-12-25 leaked future archived codes")
     if [c["code"] for c in r_hist_27["active"]] != ["LAUNCH50"] or r_hist_27["expired_code_count"] != 0:
@@ -1458,35 +1552,54 @@ def run_self_test() -> None:
     if r_past_rev["needs_review_count"] != 1:
         raise RuntimeError("Past review_by failed to flag needs_review_count=1")
 
-    # 4. Three-state full-site conflict scan across ALL 6 pages (00 §0.2 #8 / v3.103)
-    # State A: live=False (current production state)
+    # 4. Three-state (plus B05 empty-history vs expired-history) full-site conflict scan across ALL 6 pages
+    # State A: live=False
     html_not_live = render_all_in_memory(PAGES_DATA, CODES_DATA, as_of_updated)
     for slug, doc in html_not_live.items():
         low = doc.lower()
         for bad in ("data-copy-code=", "1 active code", "1 active developer-listed", "how to redeem codes in build a school"):
             if bad in low:
                 raise RuntimeError(f"live=False leaked '{bad}' in slug={slug!r}")
-    if "no official promo codes released yet" not in html_not_live["codes"].lower():
+    if "no public promo codes listed yet" not in html_not_live["codes"].lower():
         raise RuntimeError("live=False missing expected unreleased wording")
 
-    # State B: live=True + 0 active codes
-    s_zero = copy.deepcopy(CODES_DATA)
-    s_zero["live"] = True
-    s_zero["codes"] = []
-    html_zero = render_all_in_memory(PAGES_DATA, s_zero, as_of_updated)
-    for slug, doc in html_zero.items():
+    # State B1 (B05): live=True + 0 active + 0 expired (empty history)
+    s_zero_empty = copy.deepcopy(CODES_DATA)
+    s_zero_empty["live"] = True
+    s_zero_empty["codes"] = []
+    s_zero_empty["expired_codes"] = []
+    html_zero_empty = render_all_in_memory(PAGES_DATA, s_zero_empty, as_of_updated)
+    for slug, doc in html_zero_empty.items():
         low = doc.lower()
-        for bad in ("data-copy-code=", "no official promo codes released yet", "1 active code", "how to redeem codes in build a school"):
+        for bad in (
+            "data-copy-code=",
+            "no public promo codes listed yet",
+            "all previously listed developer codes have expired",
+            "1 active code",
+            "how to redeem codes in build a school",
+        ):
             if bad in low:
-                raise RuntimeError(f"live=True+0 leaked '{bad}' in slug={slug!r}")
-    if "0 active codes listed right now" not in html_zero["codes"].lower():
-        raise RuntimeError("live=True+0 missing expected zero-active wording")
+                raise RuntimeError(f"live=True+0(empty) leaked '{bad}' in slug={slug!r}")
+    if "no developer codes have been archived yet" not in html_zero_empty["codes"].lower():
+        raise RuntimeError("live=True+0(empty) missing expected empty-archive wording")
+
+    # State B2 (B05): live=True + 0 active + >=1 expired (archived history)
+    s_zero_exp = copy.deepcopy(s_zero_empty)
+    s_zero_exp["expired_codes"] = [{"code": "LAUNCH50", "reward": "250 Cash", "added": "2026-12-26", "expired_on": "2026-12-28"}]
+    html_zero_exp = render_all_in_memory(PAGES_DATA, s_zero_exp, as_of_updated)
+    for slug, doc in html_zero_exp.items():
+        low = doc.lower()
+        for bad in ("data-copy-code=", "no developer codes have been archived yet", "no expired codes archived yet"):
+            if bad in low:
+                raise RuntimeError(f"live=True+0(expired) leaked '{bad}' in slug={slug!r}")
+    if "all previously listed developer codes have expired" not in html_zero_exp["codes"].lower() or ">LAUNCH50<" not in html_zero_exp["codes"]:
+        raise RuntimeError("live=True+0(expired) missing expired archive banner or LAUNCH50 row")
 
     # State C: live=True + >=1 active code
     html_active = render_all_in_memory(PAGES_DATA, ts_codes, parse_iso_utc("2026-12-29T12:00:00Z"))
     for slug, doc in html_active.items():
         low = doc.lower()
-        for bad in ("no official promo codes released yet", "0 active codes listed right now", "codes: none released yet"):
+        for bad in ("no public promo codes listed yet", "0 active codes listed right now", "codes: none listed yet"):
             if bad in low:
                 raise RuntimeError(f"live=True+active leaked '{bad}' in slug={slug!r}")
     if 'data-copy-code="PRINCIPAL100"' not in html_active["codes"] or ">LAUNCH50<" not in html_active["codes"]:
@@ -1494,7 +1607,7 @@ def run_self_test() -> None:
 
     print(
         f"SELF-TEST PASS: {st['pass_count']} passes ({st['total_robux_fmt']}), "
-        "single-source mutation, dual-clock UTC replay & 3-state conflict scans verified."
+        "B04 full-page deletion, B05 empty/expired zero states, B06 cross-day UTC & 3-state scans verified."
     )
 
 

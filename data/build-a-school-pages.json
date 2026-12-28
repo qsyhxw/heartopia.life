@@ -13,14 +13,14 @@
   "privacy_anchor": "/privacy/#build-a-school",
   "updated": "2026-12-29",
   "version_label": "Dec 28, 2026 Update",
-  "snapshot_utc": "2026-12-28 22:47 UTC",
+  "snapshot_utc": "2026-12-28 22:49 UTC",
   "snapshot_stats": {
-    "playing": 1139,
-    "visits": 352102,
-    "favorites": 2072,
+    "playing": 1161,
+    "visits": 352235,
+    "favorites": 2073,
     "max_players": 6,
     "welcome_badge_24h": 56610,
-    "welcome_badge_total": 257071,
+    "welcome_badge_total": 257228,
     "welcome_badge_id": 805792817852127,
     "welcome_badge_name": "Build A School",
     "welcome_badge_desc": "You joined Build A School! Welcome, Principal."
@@ -29,37 +29,37 @@
     {
       "id": "starter",
       "name": "Starter Campus",
-      "stage": "Starting School",
-      "focus": "Step on coin tiles, build first classrooms, hire basic teachers, and keep noisy kids in line.",
-      "unlock_note": "Unlocked automatically on first join (awards the Build A School welcome badge)."
+      "stage": "Starting Campus",
+      "focus": "Step on coins to build classrooms, hire teachers and staff, discipline naughty kids, and earn money every second.",
+      "unlock_note": "Default starting school when you join (awards the Build A School welcome badge)."
     },
     {
       "id": "sports",
       "name": "Sports School",
-      "stage": "Themed Unlock #1",
-      "focus": "Athletic campus track featuring outdoor courts, active recess zones, and higher-tier expansion.",
-      "unlock_note": "Confirmed in the official Roblox description; exact cash threshold is verified in-game."
+      "stage": "Official Listed Theme",
+      "focus": "Confirmed by name on the official Roblox page as one of the unlockable school themes.",
+      "unlock_note": "Unlock order and exact in-game cash cost are not published on the Roblox page; check in-game."
     },
     {
       "id": "anime",
       "name": "Anime School",
-      "stage": "Themed Unlock #2",
-      "focus": "Stylized anime campus theme built by scaling passive money-per-second income.",
-      "unlock_note": "Confirmed in the official Roblox description; exact cash threshold is verified in-game."
+      "stage": "Official Listed Theme",
+      "focus": "Confirmed by name on the official Roblox page as one of the unlockable school themes.",
+      "unlock_note": "Unlock order and exact in-game cash cost are not published on the Roblox page; check in-game."
     },
     {
       "id": "royal",
       "name": "Royal School",
-      "stage": "Themed Unlock #3",
-      "focus": "Regal academy campus for late-game principals reinvesting high classroom revenue.",
-      "unlock_note": "Confirmed in the official Roblox description; exact cash threshold is verified in-game."
+      "stage": "Official Listed Theme",
+      "focus": "Confirmed by name on the official Roblox page as one of the unlockable school themes.",
+      "unlock_note": "Unlock order and exact in-game cash cost are not published on the Roblox page; check in-game."
     },
     {
       "id": "sci-fi",
       "name": "Sci-Fi School",
-      "stage": "Themed Unlock #4+",
-      "focus": "Futuristic campus featuring rocket and sci-fi attractions shown in official expansion artwork.",
-      "unlock_note": "Confirmed in the official Roblox description (plus additional future themed schools)."
+      "stage": "Official Listed Theme",
+      "focus": "Confirmed by name on the official Roblox page (listed alongside Sports, Anime, Royal, and more).",
+      "unlock_note": "Unlock order and exact in-game cash cost are not published on the Roblox page; check in-game."
     }
   ],
   "game_passes": [
@@ -124,7 +124,7 @@
       "mult_num": 6,
       "mult_den": 5,
       "role": "Permanent +20% money plus gold star nameplate",
-      "best_for": "Late-game spenders who already own 2x Money and want an extra stacked boost plus the gold star badge.",
+      "best_for": "Spenders who already own 2x Money and want the gold star badge plus an extra modeled cash boost.",
       "verdict": "Buy After 2x Money"
     },
     {
@@ -139,9 +139,9 @@
       "income_bonus_pct": 0,
       "mult_num": 1,
       "mult_den": 1,
-      "role": "Instant desk-side student IQ testing tool",
-      "best_for": "Cheapest pass (R$99) for players who want faster desk IQ checks without extra walking.",
-      "verdict": "Optional Convenience"
+      "role": "Desk-side IQ testing tool (official store perk)",
+      "best_for": "Cheapest pass (R$99) for players who want the desk-side IQ test feature; provides no direct cash multiplier.",
+      "verdict": "Optional Utility"
     }
   ],
   "nav": [
@@ -177,15 +177,15 @@
     },
     {
       "title": "Sports, Anime, Royal & Sci-Fi Schools",
-      "desc": "How themed school progression works and what campus expansions to prioritize before switching schools.",
+      "desc": "Overview of the four themed schools confirmed on the official Roblox page and how passive cash funds campus unlocks.",
       "url": "/build-a-school/beginner-guide/#school-themes",
       "icon": "/assets/build-a-school/icons/pass-vip-principal.webp",
-      "badge": "Progression",
+      "badge": "Themes",
       "featured": false
     },
     {
       "title": "Head Teacher vs Megaphone Control",
-      "desc": "Avoid overlapping R$398 in crowd-control passes—compare automatic top-level teachers against global megaphone shouts.",
+      "desc": "Avoid overlapping crowd-control passes—compare automatic top-level teachers against global megaphone shouts.",
       "url": "/build-a-school/game-passes/#overlap-guide",
       "icon": "/assets/build-a-school/icons/pass-megaphone.webp",
       "badge": "Save Robux",
@@ -205,7 +205,7 @@
       "date": "2026-12-29",
       "title": "All {pass_count} Official Game Passes & Interactive Robux Planner",
       "url": "/build-a-school/game-passes/",
-      "note": "Exact official store pricing ({total_robux_fmt} total), BigInt income comparison, and Head Teacher vs Megaphone overlap check."
+      "note": "Exact official store pricing ({total_robux_fmt} total), BigInt scenario math, and Head Teacher vs Megaphone overlap check."
     },
     {
       "date": "2026-12-29",
@@ -215,9 +215,9 @@
     },
     {
       "date": "2026-12-29",
-      "title": "Beginner Principal Playbook & Themed Schools Roadmap",
+      "title": "Beginner Principal Playbook & Themed Schools Overview",
       "url": "/build-a-school/beginner-guide/",
-      "note": "Core 5-step campus loop, teacher hiring priorities, naughty-kid discipline, and Sports/Anime/Royal/Sci-Fi themes."
+      "note": "Core campus loop, teacher hiring priorities, naughty-kid discipline, and Sports/Anime/Royal/Sci-Fi themes."
     }
   ],
   "pages": [
