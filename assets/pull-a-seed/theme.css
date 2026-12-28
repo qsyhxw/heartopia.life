@@ -1,0 +1,1010 @@
+/* Pull a Seed — Shared Section Theme (Voxel Strata Design Grammar, 02 §2.1) */
+@font-face {
+  font-family: "PAS Display";
+  src: url("/assets/fonts/mplus-rounded-800-latin.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:where(body.pull-a-seed-theme) {
+  --paper: #faf6ef;
+  --surface: #ffffff;
+  --surface-alt: #f3ece0;
+  --ink: #1f1a24;
+  --muted: #574f5e;
+  --line: #d5c9bc;
+  --line-strong: #2b2238;
+  --accent: #135d6e;
+  --accent-dark: #0c4452;
+  --accent-warm: #9a3b1c;
+  --accent-warm-dark: #782b12;
+  --turf: #3ea635;
+  --gold: #f5b82e;
+  --strata-deep: #1a1130;
+  --strata-mid: #2b1a4d;
+  --strata-crystal: #142b3c;
+  --pale: #edf5f7;
+  --border-input: #6e6278;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --shadow-voxel: 3px 3px 0 #2b2238;
+  --shadow-soft: 0 2px 0 rgba(43, 34, 56, 0.12);
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(body.pull-a-seed-theme) *,
+:where(body.pull-a-seed-theme) *::before,
+:where(body.pull-a-seed-theme) *::after {
+  box-sizing: border-box;
+}
+
+:where(body.pull-a-seed-theme) h1,
+:where(body.pull-a-seed-theme) h2,
+:where(body.pull-a-seed-theme) h3 {
+  font-family: "PAS Display", system-ui, -apple-system, sans-serif;
+  line-height: 1.24;
+  color: var(--ink);
+  margin-top: 0;
+}
+
+:where(body.pull-a-seed-theme) a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:where(body.pull-a-seed-theme) a:hover {
+  color: var(--accent-dark);
+}
+
+:where(body.pull-a-seed-theme) a:focus-visible,
+:where(body.pull-a-seed-theme) button:focus-visible,
+:where(body.pull-a-seed-theme) input:focus-visible,
+:where(body.pull-a-seed-theme) select:focus-visible,
+:where(body.pull-a-seed-theme) summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pas-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--strata-deep);
+  color: #ffffff;
+  padding: 10px 14px;
+  z-index: 999;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.pas-skip:focus {
+  left: 8px;
+  top: 8px;
+}
+
+/* Header: deep underground strata bar with topsoil turf top edge */
+.pas-header {
+  background: var(--strata-deep);
+  border-top: 5px solid var(--turf);
+  border-bottom: 2px solid #0e081c;
+  color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.pas-header-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pas-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.pas-brand:hover {
+  color: var(--gold);
+}
+
+.pas-brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--gold);
+  background: #0e081c;
+  flex-shrink: 0;
+  display: block;
+}
+
+.pas-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pas-brand-title {
+  font-family: "PAS Display", system-ui, sans-serif;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.pas-brand-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #d6cde8;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.pas-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pas-nav a {
+  color: #f3effa;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.94rem;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.pas-nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.pas-nav a[aria-current="page"] {
+  background: var(--gold);
+  color: #181028;
+  border-color: #181028;
+}
+
+.pas-nav-toggle {
+  display: none;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: #2b1a4d;
+  color: #ffffff;
+  border: 2px solid #b8a8d8;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Content container */
+.pas-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 18px 44px;
+}
+
+.pas-prose {
+  max-width: 820px;
+}
+
+.pas-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.pas-crumb a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.pas-crumb a:hover {
+  text-decoration: underline;
+}
+
+.pas-page-head {
+  margin-bottom: 18px;
+}
+
+.pas-page-head h1 {
+  font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+  margin-bottom: 8px;
+}
+
+.pas-byline {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.pas-lead {
+  font-size: 1.04rem;
+  margin: 0;
+  max-width: 72ch;
+}
+
+/* Answer box (voxel border style) */
+.pas-answer-box {
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-left: 6px solid var(--turf);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-voxel);
+  padding: 18px 20px;
+  margin: 18px 0 22px;
+}
+
+.pas-answer-box p:last-child,
+.pas-answer-box ol:last-child,
+.pas-answer-box ul:last-child {
+  margin-bottom: 0;
+}
+
+.pas-kicker {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: #e9f5e8;
+  color: #164e12;
+  border: 1px solid #96cb92;
+  margin-bottom: 8px;
+}
+
+/* Horizontal TOC bar */
+.pas-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.pas-toc a {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 6px 11px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pas-toc a:hover {
+  background: var(--strata-deep);
+  color: #ffffff;
+}
+
+/* Sections */
+.pas-section {
+  margin: 28px 0;
+}
+
+.pas-section h2 {
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--line-strong);
+  margin-bottom: 14px;
+}
+
+.pas-section h3 {
+  font-size: 1.08rem;
+  margin: 16px 0 8px;
+}
+
+.pas-steps {
+  padding-left: 22px;
+  margin: 10px 0 14px;
+}
+
+.pas-steps li {
+  margin-bottom: 8px;
+}
+
+/* Tables (wide scroll wrapper, high readability) */
+.pas-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  margin: 14px 0 18px;
+}
+
+.pas-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.pas-table thead th {
+  background: var(--strata-deep);
+  color: #ffffff;
+  text-align: left;
+  padding: 11px 12px;
+  font-weight: 700;
+  border-bottom: 2px solid var(--turf);
+  white-space: nowrap;
+}
+
+.pas-table tbody td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  min-width: 96px;
+}
+
+.pas-table tbody tr:nth-child(even) {
+  background: #fcfaf5;
+}
+
+.pas-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.pas-item-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 165px;
+}
+
+.pas-item-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-alt);
+  flex-shrink: 0;
+  display: block;
+}
+
+.pas-code-pill {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  background: #f4ecdb;
+  color: #1f1a24;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  display: inline-block;
+}
+
+/* Badges & tier pills */
+.pas-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.pas-badge-active {
+  background: #e1f5df;
+  color: #144d11;
+  border: 1px solid #75b870;
+}
+
+.pas-badge-expired {
+  background: #f3e4e1;
+  color: #7c2414;
+  border: 1px solid #cfa097;
+}
+
+.pas-tier-S {
+  background: #fff1cc;
+  color: #6b4300;
+  border: 1px solid #d49617;
+}
+
+.pas-tier-A {
+  background: #dff3f7;
+  color: #0d4b59;
+  border: 1px solid #68aebc;
+}
+
+.pas-tier-B {
+  background: #ede9f2;
+  color: #3d314d;
+  border: 1px solid #a899bd;
+}
+
+/* Buttons */
+.pas-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-decoration: none;
+  border: 2px solid var(--line-strong);
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.pas-btn-primary {
+  background: var(--gold);
+  color: #1a1130;
+  box-shadow: 2px 2px 0 #0e081c;
+}
+
+.pas-btn-primary:hover {
+  background: #ffca47;
+  color: #1a1130;
+}
+
+.pas-btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--line-strong);
+}
+
+.pas-btn-secondary:hover {
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.pas-btn-copy {
+  min-height: 40px;
+  padding: 6px 14px;
+  background: var(--accent);
+  color: #ffffff;
+  border: 2px solid #093540;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pas-btn-copy:hover {
+  background: var(--accent-dark);
+}
+
+.pas-btn-copy.is-copied {
+  background: #1f6f19;
+  border-color: #11450e;
+}
+
+/* Milestone progress bar */
+.pas-milestone {
+  background: var(--surface-alt);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+
+.pas-milestone-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.pas-bar-track {
+  height: 14px;
+  background: #ddd3c5;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.pas-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--turf), #6fd147);
+}
+
+/* Filter bar & planner widgets */
+.pas-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  background: var(--surface-alt);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin: 14px 0;
+}
+
+.pas-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.pas-filter-field label {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.pas-filter-field input,
+.pas-filter-field select,
+.pas-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--border-input);
+  border-radius: var(--radius-sm);
+}
+
+.pas-status-line {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+
+.pas-planner-box {
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-voxel);
+  padding: 18px;
+  margin: 16px 0 22px;
+}
+
+.pas-planner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.pas-pass-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  min-height: 54px;
+  min-width: 0;
+}
+
+.pas-pass-toggle:has(input:checked) {
+  background: #e6f3f6;
+  border-color: var(--accent);
+}
+
+.pas-pass-toggle input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+.pas-pass-toggle-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pas-pass-toggle-text strong {
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+.pas-pass-toggle-text span {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.pas-planner-out {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.pas-stat-card {
+  background: var(--strata-deep);
+  color: #ffffff;
+  border: 2px solid #0e081c;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.pas-stat-card span {
+  display: block;
+  font-size: 0.78rem;
+  color: #d6cde8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.pas-stat-card strong {
+  display: block;
+  font-family: "PAS Display", system-ui, sans-serif;
+  font-size: 1.28rem;
+  color: var(--gold);
+  margin-top: 3px;
+}
+
+.pas-warn-box {
+  background: #fdf2e6;
+  border: 2px solid #c96b27;
+  color: #632806;
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* Callout grid (uses divs/articles, never nested <section> in grid per v3.92) */
+.pas-cards-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.pas-card {
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-soft);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pas-card h3 {
+  margin-bottom: 6px;
+}
+
+.pas-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* Gameplay figures (keep 480x270 crisp 1:1 with zero upscaling blur) */
+.pas-figure {
+  margin: 18px 0;
+  padding: 10px;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.pas-figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(70vh, 520px);
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 3px;
+}
+
+.pas-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+/* FAQ accordion */
+.pas-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pas-faq-item {
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 0;
+}
+
+.pas-faq-item summary {
+  cursor: pointer;
+  padding: 13px 16px;
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.pas-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.pas-faq-item summary::after {
+  content: "+";
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.pas-faq-item[open] summary::after {
+  content: "-";
+}
+
+.pas-faq-item > p {
+  margin: 0;
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* Related tasks strip */
+.pas-related {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 2px solid var(--line-strong);
+}
+
+.pas-related h2 {
+  font-size: 1.25rem;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 12px;
+}
+
+.pas-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.pas-related-link {
+  display: block;
+  text-decoration: none;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 13px 15px;
+  box-shadow: 2px 2px 0 var(--line-strong);
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pas-related-link:hover {
+  background: var(--pale);
+  color: var(--ink);
+}
+
+.pas-related-link strong {
+  display: block;
+  color: var(--accent-dark);
+  margin-bottom: 4px;
+}
+
+.pas-related-link span {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Ad slots */
+.pas-ad-wrap {
+  margin: 20px 0;
+  min-height: 20px;
+}
+
+/* 5-block unified footer (matches register_page.py classes per 02 §5.2) */
+.site-footer {
+  background: var(--strata-deep);
+  color: #e9e3f4;
+  border-top: 5px solid var(--turf);
+  padding: 34px 18px 24px;
+  margin-top: 40px;
+}
+
+.site-footer .footer-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(140px, 1fr));
+  gap: 24px;
+}
+
+.site-footer .footer-brand strong {
+  font-family: "PAS Display", system-ui, sans-serif;
+  font-size: 1.15rem;
+  color: #ffffff;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.site-footer .footer-brand p {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: #d6cde8;
+}
+
+.site-footer .footer-version {
+  font-size: 0.8rem;
+  color: #f5b82e;
+  font-weight: 700;
+}
+
+.site-footer .footer-col h2 {
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  margin: 0 0 10px;
+  border: none;
+  padding: 0;
+}
+
+.site-footer .footer-col a {
+  display: block;
+  color: #f3effa;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 4px 0;
+}
+
+.site-footer .footer-col a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.site-footer .footer-info {
+  max-width: 1120px;
+  margin: 24px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid #3c2e5e;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.86rem;
+  color: #cfc5e2;
+}
+
+.site-footer .footer-info-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.site-footer .footer-info a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.site-footer .footer-info a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+/* Mobile-first responsive breakpoints (00 §3, 02 §2.1) */
+@media (max-width: 900px) {
+  .pas-header-inner {
+    flex-wrap: wrap;
+  }
+
+  .pas-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pas-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 8px;
+    border-top: 1px solid #3a2a5e;
+  }
+
+  .pas-nav.is-open {
+    display: flex;
+  }
+
+  .pas-nav a {
+    width: 100%;
+  }
+
+  .pas-planner-out {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .pas-cards-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .pas-wrap {
+    padding: 18px 14px 36px;
+  }
+}

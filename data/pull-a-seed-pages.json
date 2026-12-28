@@ -1,0 +1,352 @@
+{
+  "game": "Pull a Seed",
+  "slug": "pull-a-seed",
+  "hub_url": "/pull-a-seed/",
+  "brand_title": "Pull a Seed",
+  "subtitle": "CODES, SOIL & GUIDE",
+  "developer": "Grows Underground",
+  "group_id": "528251375",
+  "group_url": "https://www.roblox.com/communities/528251375/Grows-Underground",
+  "roblox_url": "https://www.roblox.com/games/102393510184784/Pull-a-Seed",
+  "place_id": "102393510184784",
+  "universe_id": "10780753471",
+  "platform": "Roblox (PC, Mobile, Console)",
+  "price": "Free-to-Play",
+  "updated": "2026-12-28",
+  "updated_long": "December 28, 2026",
+  "contact_email": "contact@heartopia.life",
+  "stats_snapshot": {
+    "soil_layers": 12,
+    "rarities": 7,
+    "max_luck": "x10,000",
+    "manual_water_mult": "5x",
+    "index_luck_bonus": "+10%",
+    "max_server_players": 6,
+    "playing": 7202,
+    "visits": "2.25M+",
+    "group_members": "79K+"
+  },
+  "nav": [
+    {"slug": "", "label": "Home", "href": "/pull-a-seed/"},
+    {"slug": "codes", "label": "Codes", "href": "/pull-a-seed/codes/"},
+    {"slug": "beginner-guide", "label": "Beginner Guide", "href": "/pull-a-seed/beginner-guide/"},
+    {"slug": "game-passes", "label": "Game Passes", "href": "/pull-a-seed/game-passes/"}
+  ],
+  "hub_cards": [
+    {
+      "id": "card-codes",
+      "title": "Active Codes & 5K Milestone",
+      "href": "/pull-a-seed/codes/",
+      "icon": "/assets/pull-a-seed/icons/lucky-gloves.webp",
+      "badge": "F1 Codes",
+      "desc": "{active_code_count} active developer code ({latest_code_label}), 5K likes progress tracker, and exact Shop redeem path.",
+      "featured": true
+    },
+    {
+      "id": "card-beginner",
+      "title": "Beginner 30-Minute Playbook",
+      "href": "/pull-a-seed/beginner-guide/",
+      "icon": "/assets/pull-a-seed/icons/green-thumb.webp",
+      "badge": "F8 Guide",
+      "desc": "Step-by-step opening route covering Barlow's Sell stand, 3-step PULL luck timing, offline growth, and 12 soil layers.",
+      "featured": true
+    },
+    {
+      "id": "card-rewards",
+      "title": "Free Lucky Seed & 7-Day Rewards",
+      "href": "/pull-a-seed/codes/#daily-rewards",
+      "icon": "/assets/pull-a-seed/icons/vip-gardener.webp",
+      "badge": "Freebies",
+      "desc": "Complete 7-day login table ($1K to Lucky Seed) plus the two-step Grows Underground group Lucky Seed claim.",
+      "featured": false
+    },
+    {
+      "id": "card-weather",
+      "title": "Weather Events & Mutations",
+      "href": "/pull-a-seed/beginner-guide/#weather-mutations",
+      "icon": "/assets/pull-a-seed/icons/sprinkler.webp",
+      "badge": "Mutations",
+      "desc": "How Sunflare (Sunkissed) and Ember Shower (Scorched) weather timers multiply your harvest value.",
+      "featured": false
+    },
+    {
+      "id": "card-passes",
+      "title": "All {pass_count} Game Passes Ranked",
+      "href": "/pull-a-seed/game-passes/",
+      "icon": "/assets/pull-a-seed/icons/rainbow-bucket.webp",
+      "badge": "Database",
+      "desc": "Filterable table of all {pass_count} official passes ({total_robux_fmt} total), sorted by value tier and Robux efficiency.",
+      "featured": false
+    },
+    {
+      "id": "card-planner",
+      "title": "Bucket & Sprinkler Speed Planner",
+      "href": "/pull-a-seed/game-passes/#pass-planner",
+      "icon": "/assets/pull-a-seed/icons/gold-bucket.webp",
+      "badge": "Tool",
+      "desc": "Compare manual 5x, Sprinkler 5x AFK, Green Thumb +25%, and Gold/Diamond/Rainbow Buckets without double-buying.",
+      "featured": false
+    }
+  ],
+  "latest_updates": [
+    {
+      "date": "2026-12-28",
+      "title": "Pull a Seed Codes & 7-Day Free Rewards",
+      "href": "/pull-a-seed/codes/",
+      "summary": "Tracks active code status, the 5,000-like milestone countdown, and the full 7-day Daily Rewards table."
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Beginner Guide, Soil Layers & Weather Mutations",
+      "href": "/pull-a-seed/beginner-guide/",
+      "summary": "In-game HUD walkthrough with Sunflare (Sunkissed) and Ember Shower (Scorched) mutation timing."
+    },
+    {
+      "date": "2026-12-28",
+      "title": "All 8 Game Passes & Growth Speed Planner",
+      "href": "/pull-a-seed/game-passes/",
+      "summary": "Official Robux pricing, per-Robux bucket math, and interactive budget planner with overlap warnings."
+    }
+  ],
+  "weather_events": [
+    {
+      "name": "Clear skies",
+      "mutation": "None (Standard pull)",
+      "hud_prompt": "Clear skies · countdown until the next weather",
+      "strategy": "Ideal window to plant fresh mystery seeds, water plots, or let high-value roots sit offline until the timer hits zero."
+    },
+    {
+      "name": "Sunflare",
+      "mutation": "Sunkissed",
+      "hud_prompt": "Sunflare · Pull now: Sunkissed chance",
+      "strategy": "Pull mature high-luck seeds during the active Sunflare window to roll the Sunkissed value multiplier."
+    },
+    {
+      "name": "Ember Shower",
+      "mutation": "Scorched",
+      "hud_prompt": "Ember Shower · Pull now: Scorched chance",
+      "strategy": "Wait for the fiery Ember Shower sky effect and pull stocked roots before the timer expires to target Scorched mutations."
+    }
+  ],
+  "game_passes": [
+    {
+      "id": "green-thumb",
+      "pass_id": 2107656191,
+      "name": "Green Thumb",
+      "price": 99,
+      "category": "Growth",
+      "tier": "S",
+      "is_bucket": false,
+      "speed_mult_num": 5,
+      "speed_mult_den": 4,
+      "official_effect": "Your roots grow 25% faster!",
+      "playstyle": "Everyone (Active & AFK)",
+      "icon": "/assets/pull-a-seed/icons/green-thumb.webp",
+      "verdict": "Best entry-level pass under R$100. Permanent +25% root growth stacks cleanly with every bucket or Sprinkler."
+    },
+    {
+      "id": "gold-bucket",
+      "pass_id": 2118204497,
+      "name": "Gold Bucket",
+      "price": 199,
+      "category": "Watering",
+      "tier": "S",
+      "is_bucket": true,
+      "bucket_mult": 40,
+      "official_effect": "A golden Water Bucket: plants grow 40x faster while you water them!",
+      "playstyle": "Active Watering (Budget)",
+      "icon": "/assets/pull-a-seed/icons/gold-bucket.webp",
+      "verdict": "Highest active speed-per-Robux of all three buckets (0.201x per R$, 8x faster than the free 5x watering rate). Skip if you plan to buy Rainbow Bucket immediately."
+    },
+    {
+      "id": "vip-gardener",
+      "pass_id": 2109065227,
+      "name": "VIP Gardener",
+      "price": 249,
+      "category": "Economy",
+      "tier": "A",
+      "is_bucket": false,
+      "official_effect": "+2 spots in your Garden, +10% sell value and a VIP tag!",
+      "playstyle": "Mid-Game Scaling",
+      "icon": "/assets/pull-a-seed/icons/vip-gardener.webp",
+      "verdict": "Two extra garden slots let you keep more top passive-cash plants on display while raising every Barlow sale by +10%."
+    },
+    {
+      "id": "lucky-gloves",
+      "pass_id": 2103894569,
+      "name": "Lucky Gloves",
+      "price": 349,
+      "category": "Luck",
+      "tier": "S",
+      "is_bucket": false,
+      "official_effect": "x2 luck on every pull!",
+      "playstyle": "Rarity & Secret Hunting",
+      "icon": "/assets/pull-a-seed/icons/lucky-gloves.webp",
+      "verdict": "Permanent 2x pull luck beats paying Robux for one-off Double This Pull prompts after just a few dozen pulls."
+    },
+    {
+      "id": "sprinkler",
+      "pass_id": 2108232103,
+      "name": "Sprinkler",
+      "price": 449,
+      "category": "Automation",
+      "tier": "S",
+      "is_bucket": false,
+      "afk_mult": 5,
+      "official_effect": "Waters all your plants for you, always: 5x growth, even while you're away!",
+      "playstyle": "Offline & AFK Players",
+      "icon": "/assets/pull-a-seed/icons/sprinkler.webp",
+      "verdict": "Top overall pass for offline progression. Turns every overnight session into 5x continuous watered growth with zero clicking."
+    },
+    {
+      "id": "diamond-bucket",
+      "pass_id": 2117502548,
+      "name": "Diamond Bucket",
+      "price": 449,
+      "category": "Watering",
+      "tier": "B",
+      "is_bucket": true,
+      "bucket_mult": 70,
+      "official_effect": "A diamond Water Bucket: plants grow 70x faster while you water them!",
+      "playstyle": "Active Watering (Mid)",
+      "icon": "/assets/pull-a-seed/icons/diamond-bucket.webp",
+      "verdict": "Lowest speed-per-Robux of the three buckets (0.156x per R$). Most players get better value sticking with Gold Bucket (R$199) or jumping straight to Rainbow Bucket (R$629)."
+    },
+    {
+      "id": "rainbow-bucket",
+      "pass_id": 2118108518,
+      "name": "Rainbow Bucket",
+      "price": 629,
+      "category": "Watering",
+      "tier": "A",
+      "is_bucket": true,
+      "bucket_mult": 100,
+      "official_effect": "A rainbow Water Bucket: plants grow 100x faster while you water them!",
+      "playstyle": "Heavy Active Grinders",
+      "icon": "/assets/pull-a-seed/icons/rainbow-bucket.webp",
+      "verdict": "Fastest manual watering in the game (20x faster than free watering). Buy directly without purchasing Gold or Diamond Bucket first."
+    },
+    {
+      "id": "2x-cash",
+      "pass_id": 2129858999,
+      "name": "2x Cash",
+      "price": 799,
+      "category": "Economy",
+      "tier": "A",
+      "is_bucket": false,
+      "official_effect": "x2 cash from selling and from your garden, forever!",
+      "playstyle": "Fast Soil-Layer Unlocks",
+      "icon": "/assets/pull-a-seed/icons/2x-cash.webp",
+      "verdict": "Doubles both Barlow sales and passive garden income permanently. Most expensive pass, so prioritize Sprinkler or Lucky Gloves first unless rushing deeper soil layers."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "url": "/pull-a-seed/",
+      "format": "hub",
+      "title": "Pull a Seed Guide: Codes, Soil & Pass Tips",
+      "h1": "Pull a Seed Guide & Wiki",
+      "description": "Pull a Seed Roblox guide: {active_code_count} active code ({latest_code_label}), 7-day rewards, weather mutations, 12 soil layers & all {pass_count} game passes.",
+      "section": "Hub",
+      "plain": false,
+      "updated": "2026-12-28",
+      "related": ["codes", "beginner-guide", "game-passes"]
+    },
+    {
+      "slug": "codes",
+      "url": "/pull-a-seed/codes/",
+      "format": "codes",
+      "title": "Pull a Seed Codes ({month_year}) & Free Lucky Seed",
+      "h1": "Pull a Seed Codes ({month_year})",
+      "description": "Active Pull a Seed Roblox codes ({active_code_count} live: {latest_code_label}), 5K likes tracker, exact Shop redeem steps, 7-day daily rewards & free Lucky Seed.",
+      "section": "Codes",
+      "plain": false,
+      "updated": "2026-12-28",
+      "related": ["beginner-guide", "game-passes", ""]
+    },
+    {
+      "slug": "beginner-guide",
+      "url": "/pull-a-seed/beginner-guide/",
+      "format": "beginner",
+      "title": "Pull a Seed Beginner Guide: Soil, Luck & Weather",
+      "h1": "Pull a Seed Beginner Guide: Soil, Luck & Weather Mutations",
+      "description": "First-30-minute Pull a Seed Roblox guide: Barlow sell strategy, x10,000 luck timing, 12 soil layers, Sunflare & Ember Shower mutations, and Index bonus.",
+      "section": "Guides",
+      "plain": false,
+      "updated": "2026-12-28",
+      "related": ["codes", "game-passes", ""]
+    },
+    {
+      "slug": "game-passes",
+      "url": "/pull-a-seed/game-passes/",
+      "format": "database",
+      "title": "Pull a Seed Game Passes: All {pass_count} Ranked & Planner",
+      "h1": "Pull a Seed Game Passes & Growth Speed Planner",
+      "description": "Compare all {pass_count} Pull a Seed Roblox game passes ({total_robux_fmt} total): per-Robux bucket math, Sprinkler vs Rainbow Bucket & interactive budget planner.",
+      "section": "Database",
+      "plain": false,
+      "updated": "2026-12-28",
+      "related": ["beginner-guide", "codes", ""]
+    },
+    {
+      "slug": "about",
+      "url": "/pull-a-seed/about/",
+      "format": "other",
+      "title": "About the Pull a Seed Guide Section",
+      "h1": "About the Pull a Seed Guide Section",
+      "description": "How Heartopia.Life verifies Pull a Seed Roblox codes, official game pass pricing, and in-game HUD mechanics from Grows Underground.",
+      "section": "Info",
+      "plain": true,
+      "updated": "2026-12-28",
+      "related": []
+    },
+    {
+      "slug": "contact",
+      "url": "/pull-a-seed/contact/",
+      "format": "other",
+      "title": "Contact the Pull a Seed Guide Team",
+      "h1": "Contact the Pull a Seed Guide Team",
+      "description": "Report newly dropped Pull a Seed codes, 5K likes milestone rewards, weather mutations, or soil layer details to Heartopia.Life.",
+      "section": "Info",
+      "plain": true,
+      "updated": "2026-12-28",
+      "related": []
+    }
+  ],
+  "footer": {
+    "tagline": "Independent Roblox reference for Pull a Seed: verified codes, 7-day rewards, weather mutations, and official game pass math.",
+    "disclaimer": "Unofficial fan guide on Heartopia.Life. Not affiliated with or endorsed by Grows Underground or Roblox Corporation.",
+    "version": "Verified Dec 28, 2026 · Place 102393510184784",
+    "columns": [
+      {
+        "title": "Core Guides",
+        "links": [
+          {"label": "Pull a Seed Home", "href": "/pull-a-seed/"},
+          {"label": "Active Codes & Freebies", "href": "/pull-a-seed/codes/"},
+          {"label": "Beginner & Weather Guide", "href": "/pull-a-seed/beginner-guide/"},
+          {"label": "All 8 Game Passes", "href": "/pull-a-seed/game-passes/"}
+        ]
+      },
+      {
+        "title": "Quick Jump",
+        "links": [
+          {"label": "7-Day Daily Rewards", "href": "/pull-a-seed/codes/#daily-rewards"},
+          {"label": "Free Group Lucky Seed", "href": "/pull-a-seed/codes/#free-lucky-seed"},
+          {"label": "Sunflare & Ember Shower", "href": "/pull-a-seed/beginner-guide/#weather-mutations"},
+          {"label": "Bucket & Budget Planner", "href": "/pull-a-seed/game-passes/#pass-planner"}
+        ]
+      }
+    ],
+    "official": [
+      {"label": "Play on Roblox", "href": "https://www.roblox.com/games/102393510184784/Pull-a-Seed"},
+      {"label": "Grows Underground Group", "href": "https://www.roblox.com/communities/528251375/Grows-Underground"}
+    ],
+    "info": [
+      {"label": "About", "href": "/pull-a-seed/about/"},
+      {"label": "Contact", "href": "/pull-a-seed/contact/"},
+      {"label": "Privacy", "href": "/privacy/#pull-a-seed"},
+      {"label": "More games", "href": "/#more-games"}
+    ]
+  }
+}

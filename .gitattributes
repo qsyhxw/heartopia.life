@@ -32,3 +32,7 @@ garden-horizons-calculator/** text eol=lf
 assets/garden-horizons-calculator/*.css text eol=lf
 assets/garden-horizons-calculator/*.js text eol=lf
 data/garden-horizons-calculator-pages.json text eol=lf
+pull-a-seed/** text eol=lf
+assets/pull-a-seed/*.css text eol=lf
+assets/pull-a-seed/*.js text eol=lf
+data/pull-a-seed-*.json text eol=lf

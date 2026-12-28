@@ -1,0 +1,62 @@
+{
+  "game": "Pull a Seed",
+  "place_id": "102393510184784",
+  "universe_id": "10780753471",
+  "live": true,
+  "updated": "2026-12-28",
+  "updated_long": "December 28, 2026",
+  "next_milestone": {
+    "target_likes": 5000,
+    "current_likes": 2408,
+    "down_votes": 387,
+    "like_ratio_pct": 86,
+    "label": "NEXT CODE AT 5k LIKES!",
+    "snapshot_date": "2026-12-28"
+  },
+  "codes": [
+    {
+      "code": "PULL",
+      "reward": "1x Lucky Pull",
+      "reward_type": "Lucky Pull",
+      "quantity": 1,
+      "category": "milestone",
+      "added": "2026-12-27",
+      "expires_at": null,
+      "review_by": "2027-01-04",
+      "status_note": "Listed by the developer on Dec 27, 2026 (1k likes milestone)"
+    }
+  ],
+  "expired_codes": [
+    {
+      "code": "LUCKY",
+      "reward": "1x Lucky Seed",
+      "added": "2026-12-26",
+      "expired_on": "2026-12-27",
+      "note": "Marked as 'Old code: LUCKY' in the official Roblox description on Dec 27, 2026"
+    }
+  ],
+  "daily_rewards": [
+    {"day": 1, "reward": "$1,000 Cash", "display": "$1K", "notes": "Immediate seed budget for your first plot fill"},
+    {"day": 2, "reward": "+30 Min Growth Boost", "display": "+30 MIN", "notes": "Accelerates underground luck accumulation"},
+    {"day": 3, "reward": "$3,000 Cash", "display": "$3K", "notes": "Funds mid-early seed upgrades and deeper digging"},
+    {"day": 4, "reward": "3 Lucky Pulls", "display": "3 LUCKY PULLS", "notes": "Save for deeper soil layers or active weather windows"},
+    {"day": 5, "reward": "+2 Hours Growth Boost", "display": "+2 HOURS", "notes": "Best combined with high-tier mystery seeds"},
+    {"day": 6, "reward": "$10,000 Cash", "display": "$10K", "notes": "Major bankroll jump toward deeper soil tiers"},
+    {"day": 7, "reward": "Free Lucky Seed", "display": "LUCKY SEED", "notes": "Weekly finale reward from the 7-day track"}
+  ],
+  "free_group_reward": {
+    "reward": "1x Free Lucky Seed",
+    "panel": "REWARDS (right-side Day 1/7 gift icon)",
+    "steps": [
+      "Like and favorite Pull a Seed on its official Roblox experience page.",
+      "Join the official Grows Underground Roblox community group (Group ID 528251375).",
+      "Rejoin or open the right-side REWARDS menu and click CLAIM under Free Lucky Seed."
+    ]
+  },
+  "wrong_game_codes": [
+    {"code": "FROSTY", "game": "Throw a Seed"},
+    {"code": "STARFALL", "game": "Throw a Seed"},
+    {"code": "HARVEST", "game": "Throw a Seed"},
+    {"code": "Worldtree", "game": "Throw a Seed"}
+  ]
+}

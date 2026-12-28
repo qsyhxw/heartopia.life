@@ -1,0 +1,446 @@
+/* Pull a Seed — Hub-Only Breakout Strata Layout (02 §2.1 / 08 F9) */
+
+.pas-hero-band {
+  background: linear-gradient(135deg, #1a1130 0%, #2b1a4d 54%, #142b3c 100%);
+  color: #ffffff;
+  border-bottom: 5px solid var(--turf);
+  padding: 26px 18px 30px;
+}
+
+.pas-hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.pas-hero-copy {
+  min-width: 0;
+}
+
+.pas-hero-eyebrow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #e6ddf7;
+  margin-bottom: 10px;
+}
+
+.pas-hero-pill {
+  background: #2f2057;
+  border: 1px solid #8a73bd;
+  color: var(--gold);
+  padding: 2px 9px;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.pas-hero-date {
+  white-space: nowrap;
+}
+
+.pas-hero-band h1 {
+  color: #ffffff;
+  font-size: clamp(1.8rem, 3.6vw, 2.55rem);
+  margin: 0 0 10px;
+}
+
+.pas-hero-lead {
+  color: #ebe4f8;
+  font-size: 1rem;
+  margin: 0 0 16px;
+  max-width: 58ch;
+}
+
+/* Live Code Preview Strip inside Hero */
+.pas-live-code-box {
+  background: rgba(13, 8, 28, 0.86);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.pas-live-code-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pas-live-code-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: #f3effa;
+}
+
+.pas-live-code-tag {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-weight: 800;
+  font-size: 1.08rem;
+  background: var(--gold);
+  color: #181028;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.05em;
+}
+
+.pas-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pas-hero-band .pas-btn-secondary {
+  background: #231742;
+  color: #ffffff;
+  border-color: #b7a4de;
+  box-shadow: 2px 2px 0 #0c0718;
+}
+
+.pas-hero-band .pas-btn-secondary:hover {
+  background: #33225e;
+  color: #ffffff;
+}
+
+/* Right column: strata visual + compact interactive growth preview */
+.pas-hero-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.pas-strata-frame {
+  border: 2px solid #8a73bd;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0d081c;
+  box-shadow: 4px 4px 0 #0a0616;
+}
+
+.pas-strata-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: cover;
+}
+
+.pas-quick-calc {
+  background: var(--strata-deep);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-voxel);
+  padding: 16px;
+  color: #f3effa;
+}
+
+.pas-quick-calc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.pas-quick-calc label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #dfd6f2;
+  margin-bottom: 4px;
+}
+
+.pas-quick-calc input,
+.pas-quick-calc select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 2px solid #9681c7;
+  background: #ffffff;
+  color: #1f1a24;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pas-quick-calc-result {
+  background: #221642;
+  border: 1px solid #6e59a6;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  color: #ffffff;
+}
+
+.pas-quick-calc-result strong {
+  color: var(--gold);
+}
+
+/* Asymmetric 2 + 4 Hub Task Entries (breaks uniform 3x2 template per 08 F9 v3.48) */
+.pas-entries-wrap {
+  margin-top: 20px;
+}
+
+.pas-entries-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.pas-entries-head h2 {
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+
+.pas-entries-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pas-entry-card {
+  grid-column: span 6;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-voxel);
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pas-entry-card.is-featured {
+  grid-column: span 6;
+  border-left: 6px solid var(--turf);
+  background: #fffdf8;
+}
+
+.pas-entry-card:not(.is-featured) {
+  grid-column: span 3;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pas-entry-card:hover {
+  background: var(--pale);
+  color: var(--ink);
+}
+
+.pas-entry-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--line-strong);
+  background: var(--surface-alt);
+  flex-shrink: 0;
+  display: block;
+}
+
+.pas-entry-body {
+  min-width: 0;
+}
+
+.pas-entry-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-warm);
+  margin-bottom: 3px;
+}
+
+.pas-entry-title {
+  display: block;
+  font-family: "PAS Display", system-ui, sans-serif;
+  font-size: 1.02rem;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.pas-entry-desc {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+/* Snapshot stats strip */
+.pas-facts-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 6px;
+}
+
+.pas-fact-tile {
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.pas-fact-tile span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pas-fact-tile strong {
+  display: block;
+  font-family: "PAS Display", system-ui, sans-serif;
+  font-size: 1.18rem;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+/* Latest updates list */
+.pas-updates-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pas-update-card {
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pas-update-date {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent-warm);
+  margin-bottom: 4px;
+}
+
+.pas-update-card a {
+  display: block;
+  font-family: "PAS Display", system-ui, sans-serif;
+  font-size: 1rem;
+  color: var(--accent-dark);
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+
+.pas-update-card a:hover {
+  text-decoration: underline;
+}
+
+.pas-update-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .pas-hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .pas-entry-card:not(.is-featured) {
+    grid-column: span 6;
+  }
+
+  .pas-facts-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pas-updates-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .pas-hero-band {
+    padding: 14px 14px 16px;
+  }
+
+  .pas-hero-eyebrow {
+    font-size: 0.78rem;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .pas-hero-band h1 {
+    font-size: 1.65rem;
+    margin-bottom: 6px;
+  }
+
+  .pas-hero-lead {
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+
+  .pas-live-code-box {
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  .pas-live-code-top {
+    margin-bottom: 6px;
+  }
+
+  .pas-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .pas-hero-actions a:last-child {
+    grid-column: span 2;
+  }
+
+  .pas-strata-frame img {
+    max-height: 130px;
+  }
+
+  .pas-quick-calc-row {
+    grid-template-columns: 1fr;
+  }
+
+  .pas-entries-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .pas-entry-card,
+  .pas-entry-card.is-featured,
+  .pas-entry-card:not(.is-featured) {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
