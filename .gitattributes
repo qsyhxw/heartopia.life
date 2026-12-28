@@ -28,3 +28,7 @@ guides/dog-question-mark/index.html text eol=lf
 guides/questionnaire-survey/index.html text eol=lf
 guides/picasso-moth/index.html text eol=lf
 witchbrook/**/*.html text eol=lf
+garden-horizons-calculator/** text eol=lf
+assets/garden-horizons-calculator/*.css text eol=lf
+assets/garden-horizons-calculator/*.js text eol=lf
+data/garden-horizons-calculator-pages.json text eol=lf

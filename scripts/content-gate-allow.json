@@ -18,5 +18,9 @@
   "/loftia/": {
     "max_external": 4,
     "reason": "Action entries (official site, store, download, support); evidence links removed (v3.20 review 2026-11-12)"
+  },
+  "/garden-horizons-calculator/mutations/": {
+    "skip_row_icons": true,
+    "reason": "Garden Horizons weather mutations are in-game visual particle/shader states without standalone inventory item icons; page includes real gameplay weather frame instead of substituting unrelated plant icons."
   }
 }
