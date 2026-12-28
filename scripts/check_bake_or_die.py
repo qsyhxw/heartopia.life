@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import html as html_lib
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -139,10 +140,13 @@ def verify_pages() -> None:
             if obj.get("@type") == "FAQPage":
                 faq_m = re.search(r'<section id="faq"[\s\S]*?</section>', html)
                 require(faq_m is not None, f"FAQPage schema without visible #faq section in {rel}")
-                vis_q = re.findall(r"<summary>(.*?)</summary>", faq_m.group(0), re.S)
-                vis_a = re.findall(r"</summary><p>(.*?)</p>", faq_m.group(0), re.S)
+                vis_q = [html_lib.unescape(x).strip() for x in re.findall(r"<summary>(.*?)</summary>", faq_m.group(0), re.S)]
+                vis_a = [html_lib.unescape(x).strip() for x in re.findall(r"</summary><p>(.*?)</p>", faq_m.group(0), re.S)]
                 ent = obj.get("mainEntity", [])
                 require(len(vis_q) == len(ent) == len(vis_a), f"FAQ count mismatch in {rel}")
+                for idx_q, (q_txt, a_txt, ld_item) in enumerate(zip(vis_q, vis_a, ent)):
+                    require(q_txt == ld_item.get("name"), f"FAQ Q#{idx_q} mismatch in {rel}")
+                    require(a_txt == ld_item.get("acceptedAnswer", {}).get("text"), f"FAQ A#{idx_q} mismatch in {rel}")
 
         # All local <img> exist and have width/height
         for tag in re.findall(r"<img\b[^>]*>", html):

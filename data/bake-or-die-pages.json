@@ -68,7 +68,7 @@
       "href": "/bake-or-die/recipes/",
       "icon": "/assets/bake-or-die/icons/badge-five-star-flavor.webp",
       "badge": "F4 Database",
-      "desc": "Search {recipe_count} pie and ingredient entries, 6-slot Divine pie setups ($1,872-$1,952), and Conveyor-Auto Mixer automation.",
+      "desc": "Search {recipe_count} pie and ingredient entries, 6-slot Divine pie setups ($1,675-$1,622), and Conveyor-Auto Mixer automation.",
       "featured": false
     },
     {
@@ -472,24 +472,24 @@
   ],
   "recipes": [
     {
-      "id": "spicy-green-pea-pie",
-      "name": "Spicy Green Pea Pie",
-      "category": "Divine Pie",
-      "source": "6-Slot Mixer + Variant Crops",
-      "slots": "6 slots",
-      "payout": "$1,952 (Divine best price)",
-      "icon": "/assets/bake-or-die/icons/badge-five-star-flavor.webp",
-      "notes": "Confirmed in-game Recipe Book Divine tier pie; combine Pea Zombie, spicy/fire ingredients, and high-tier fillers inside a 6-slot Mixer."
-    },
-    {
       "id": "inferno-grape-pie",
       "name": "Inferno Grape Pie",
       "category": "Divine Pie",
       "source": "6-Slot Mixer + Grape/Fire Zombies",
       "slots": "6 slots",
-      "payout": "$1,872 (Divine best price)",
+      "payout": "$1,675 (Divine best price)",
       "icon": "/assets/bake-or-die/icons/badge-master-baker.webp",
-      "notes": "Confirmed in-game Recipe Book Divine tier pie combining Grape Zombie drops with Fire/Explosive and filler ingredients."
+      "notes": "Confirmed in-game Recipe Book Divine tier pie combining Grape Zombie drops with meat, pea, and high-tier fillers."
+    },
+    {
+      "id": "spicy-green-pea-pie",
+      "name": "Spicy Green Pea Pie",
+      "category": "Divine Pie",
+      "source": "6-Slot Mixer + Variant Crops",
+      "slots": "6 slots",
+      "payout": "$1,622 (Divine best price)",
+      "icon": "/assets/bake-or-die/icons/badge-five-star-flavor.webp",
+      "notes": "Confirmed in-game Recipe Book Divine tier pie; combine Pea Zombie, spicy/pepper, and meat fillers inside a 6-slot Mixer."
     },
     {
       "id": "doomberry-pie",
@@ -731,7 +731,7 @@
     },
     {
       "q": "How do you get the Five Star Flavor badge and best pies?",
-      "a": "Upgrade your Mixer to 6 slots and bake one pie using six unique ingredients such as Zombie Meat, Carrot, Yeast, Cheese, Egg, and Fruit drops. Six-slot Divine pies like Inferno Grape Pie ($1,872) and Spicy Green Pea Pie ($1,952) produce the fastest cash.",
+      "a": "Upgrade your Mixer to 6 slots and bake one pie using six unique ingredients such as Zombie Meat, Carrot, Yeast, Cheese, Egg, and Fruit drops. Six-slot Divine pies like Inferno Grape Pie ($1,675) and Spicy Green Pea Pie ($1,622) produce the fastest cash.",
       "link_label": "Open the Pie Recipes & Automation Database",
       "link_href": "/bake-or-die/recipes/"
     },
@@ -825,7 +825,7 @@
       "url": "/bake-or-die/recipes/",
       "title": "Bake or Die Recipes, Ingredients & Auto Bakery Guide",
       "h1": "Bake or Die Pie Recipes & Ingredients Database",
-      "description": "Searchable Bake or Die recipes table: Divine Inferno Grape ($1,872) & Spicy Green Pea ($1,952) pies, 6-slot Five Star Flavor tips, and Auto-Mixer.",
+      "description": "Searchable Bake or Die recipes table: Divine Inferno Grape ($1,675) & Spicy Green Pea ($1,622) pies, 6-slot Five Star Flavor tips, and Auto-Mixer.",
       "format": "database",
       "og_image": "/assets/bake-or-die/frames/recipe-spicy-green-pea-pie.webp",
       "plain": false,

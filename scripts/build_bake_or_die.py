@@ -354,7 +354,30 @@ def render_hub_body(pages_data: dict, codes_data: dict, st: dict) -> tuple[str, 
             '<p><a class="bod-btn bod-btn-primary" href="/bake-or-die/codes/">Codes &amp; Free Rewards</a></p>'
         )
 
-    faq_html, faq_ld = render_faq_section(pages_data["home_faq"], "Bake or Die Quick Answers (FAQ)")
+    if not cs["live"]:
+        home_faq_list = list(pages_data["home_faq"])
+    elif cs["active"]:
+        home_faq_list = [
+            {
+                "q": "Are there any working Bake or Die codes right now?",
+                "a": f"Yes. There are {cs['active_count']} active developer-listed code(s) available right now, starting with {cs['active'][0]['code']}. Check our Codes page to copy active entries and review expired codes.",
+                "link_label": "Copy active codes on the Codes page",
+                "link_href": "/bake-or-die/codes/"
+            },
+            *pages_data["home_faq"][1:],
+        ]
+    else:
+        home_faq_list = [
+            {
+                "q": "Are there any working Bake or Die codes right now?",
+                "a": "There are 0 active promo codes listed right now. Use Day 15 and Day 30 login classes, Lobby Daily Quests, Roblox badges, and the Christmas Jingle Bells shop until new codes drop.",
+                "link_label": "Check Codes status & facility door routes",
+                "link_href": "/bake-or-die/codes/"
+            },
+            *pages_data["home_faq"][1:],
+        ]
+
+    faq_html, faq_ld = render_faq_section(home_faq_list, "Bake or Die Quick Answers (FAQ)")
 
     body = (
         '<main id="main" class="bod-hub-main">\n'
@@ -702,15 +725,28 @@ def render_codes_page(pages_data: dict, codes_data: dict, page: dict, st: dict) 
         for fc in codes_data["facility_codes"]
     )
 
-    fig_lobby = img_tag("/assets/bake-or-die/frames/lobby-classes-nuggets.webp", "Bake or Die lobby booths for Classes and Gold Nuggets showing no promo code redemption stall", loading="eager")
-    fig_under = img_tag("/assets/bake-or-die/frames/underground-facility.webp", "Green-lit Underground Facility corridor leading to Doomberry and the Evergreen 4-digit code", loading="lazy")
-    fig_hosp = img_tag("/assets/bake-or-die/frames/hospital-medkits.webp", "Stacked medical kits inside the Bake or Die medical supply path", loading="lazy")
+    fig_lobby = img_tag("/assets/bake-or-die/frames/lobby-classes-nuggets.webp", "Bake or Die lobby view showing the Classes and Gold Nuggets booths with no promo code kiosk visible in this area", loading="eager")
+    fig_under = img_tag("/assets/bake-or-die/frames/underground-facility.webp", "Green-lit Underground Facility brick corridor inside Bake or Die", loading="lazy")
+    fig_hosp = img_tag("/assets/bake-or-die/frames/hospital-medkits.webp", "First-person gameplay view holding stacked white medical kits on the town street in Bake or Die", loading="lazy")
 
-    faqs = [
-        {
+    if not cs["live"]:
+        faq_first = {
             "q": "Why do some websites list working Bake or Die promo codes?",
             "a": "Because Big Bakers has not added a promo code redemption box to Bake or Die, any third-party list claiming free Gold Nugget text codes is unverified or confusing in-game keypad puzzles with social promo codes."
-        },
+        }
+    elif cs["active"]:
+        faq_first = {
+            "q": "How do I use active Bake or Die promo codes?",
+            "a": f"Copy an active developer-listed code from the top table (currently {cs['active_count']} active) and enter it exactly as listed inside the in-game redemption prompt before it expires."
+        }
+    else:
+        faq_first = {
+            "q": "Why are there 0 active Bake or Die codes right now?",
+            "a": "There are 0 active developer-listed promo codes at the moment. Use free daily login classes, Lobby Daily Quests, Roblox badges, and event shops while waiting for Big Bakers to post new codes."
+        }
+
+    faqs = [
+        faq_first,
         {
             "q": "Can I reuse a friend's Evergreen 4-digit keypad code?",
             "a": "Only inside the exact same live server run. Every fresh match generates a new randomized 4-digit Evergreen code beside the elevator at the back of the Doomberry boss arena."
@@ -733,9 +769,9 @@ def render_codes_page(pages_data: dict, codes_data: dict, page: dict, st: dict) 
 
     inner = (
         f'<p><strong>{summary_line}</strong></p>\n'
-        '<div class="bod-table-wrap"><table class="bod-table"><thead><tr><th>Status / Code</th><th>State / Reward</th><th>Verified Details</th></tr></thead><tbody>'
+        '<div class="bod-table-wrap"><table class="bod-table bod-table-compact"><thead><tr><th>Status / Code</th><th>State / Reward</th><th>Verified Details</th></tr></thead><tbody>'
         f'{code_status_row}</tbody></table></div>\n'
-        f'<figure class="bod-figure">{fig_lobby}<figcaption>Bake or Die lobby booths: Classes and Gold Nuggets stands are active, with no promo code redemption kiosk implemented yet.</figcaption></figure>\n'
+        f'<figure class="bod-figure">{fig_lobby}<figcaption>Lobby view showing the Classes and Gold Nuggets booths; no promo code redemption kiosk appears in this lobby hub.</figcaption></figure>\n'
         f'{ad_slot("heartopia_in_content", False)}\n'
         '<h2 id="free-rewards">4 Legitimate Free Reward Routes (No Codes Needed)</h2>\n'
         '<p>Instead of chasing fake code lists, collect these guaranteed free rewards already active in-game:</p>\n'
@@ -755,8 +791,8 @@ def render_codes_page(pages_data: dict, codes_data: dict, page: dict, st: dict) 
         '  <li>Ride the elevator up into the <strong>Hospital</strong>, clear every zombie on the second floor to permanently open the ground-floor doors, step outside to the Evergreen gate, and type your 4 digits into the keypad.</li>\n'
         '</ol>\n'
         '<div class="bod-fig-grid">\n'
-        f'  <figure class="bod-figure">{fig_under}<figcaption>Progress through the Underground Facility behind the diner to reach Doomberry and the rear elevator keypad clue.</figcaption></figure>\n'
-        f'  <figure class="bod-figure">{fig_hosp}<figcaption>The elevator behind Doomberry drops you directly inside the Hospital where medkits and blueprints spawn.</figcaption></figure>\n'
+        f'  <figure class="bod-figure">{fig_under}<figcaption>Inside the green-lit Underground Facility brick corridor on the walkthrough route toward the Doomberry arena.</figcaption></figure>\n'
+        f'  <figure class="bod-figure">{fig_hosp}<figcaption>Stock medical kits before entering late-game facilities like the Hospital and Evergreen Science Facility.</figcaption></figure>\n'
         '</div>\n'
         '<h2 id="factory-steps">How to Get the Food Factory Keycard</h2>\n'
         '<ol>\n'
@@ -767,7 +803,7 @@ def render_codes_page(pages_data: dict, codes_data: dict, page: dict, st: dict) 
         '  <li>Carry the Keycard to the far left side of the map and swipe the card reader at the Food Factory entrance.</li>\n'
         '</ol>\n'
         '<h2 id="official-channels">Where Official Codes Will Appear First</h2>\n'
-        f'<p>If Big Bakers adds a promo code box in a future patch, verified codes will post on the <a href="{esc(pages_data["roblox_url"])}" target="_blank" rel="noopener noreferrer">official Bake or Die Roblox page</a> and the <a href="{esc(pages_data["group_url"])}" target="_blank" rel="noopener noreferrer">Big Bakers Roblox Group</a>. Bookmark this page—we monitor the Roblox API daily.</p>\n'
+        f'<p>If Big Bakers adds a promo code box in a future patch, verified codes will post on the <a href="{esc(pages_data["roblox_url"])}" target="_blank" rel="noopener noreferrer">official Bake or Die Roblox page</a> and the <a href="{esc(pages_data["group_url"])}" target="_blank" rel="noopener noreferrer">Big Bakers Roblox Group</a>. Check back after major updates for refreshed status.</p>\n'
         f'{ad_slot("heartopia_in_content_3", False)}\n'
         f'{faq_html}'
     )
@@ -790,8 +826,8 @@ def render_recipes_page(pages_data: dict, page: dict, st: dict) -> tuple[str, li
             f'<td>{esc(r["notes"])}</td></tr>'
         )
 
-    fig_pea = img_tag("/assets/bake-or-die/frames/recipe-spicy-green-pea-pie.webp", "In-game Recipe Book showing Divine Spicy Green Pea Pie with Best Price $1,952 and 6-slot recipe", loading="eager")
-    fig_grape = img_tag("/assets/bake-or-die/frames/recipe-inferno-grape-pie.webp", "In-game Recipe Book showing Divine Inferno Grape Pie with Best Price $1,872 and 6-slot recipe", loading="lazy")
+    fig_grape = img_tag("/assets/bake-or-die/frames/recipe-inferno-grape-pie.webp", "In-game Recipe Book showing Divine Inferno Grape Pie with Best Price $1,675 and 6-slot recipe", loading="eager")
+    fig_pea = img_tag("/assets/bake-or-die/frames/recipe-spicy-green-pea-pie.webp", "In-game Recipe Book showing Divine Spicy Green Pea Pie with Best Price $1,622 and 6-slot recipe", loading="lazy")
     fig_mixer = img_tag("/assets/bake-or-die/frames/mixer-machine.webp", "In-game 0/6 slot Mixer station with side ingredient storage bin", loading="lazy")
     fig_oven = img_tag("/assets/bake-or-die/frames/oven-machine.webp", "Red Oven machine connected to Conveyor Belts on the diner floor", loading="lazy")
 
@@ -821,7 +857,7 @@ def render_recipes_page(pages_data: dict, page: dict, st: dict) -> tuple[str, li
 
     inner = (
         '<div class="bod-answer-box">\n'
-        '  <p><strong>Best Pie Strategy:</strong> Stop baking single-meat pies after Night 1. Upgrade your Mixer from 3 to 6 slots and mix variant, Sewer, and boss drops—6-slot Divine pies like <strong>Spicy Green Pea Pie ($1,952)</strong> and <strong>Inferno Grape Pie ($1,872)</strong> fund endgame guns far faster than plain Zombie Meat.</p>\n'
+        '  <p><strong>Best Pie Strategy:</strong> Stop baking single-meat pies after Night 1. Upgrade your Mixer from 3 to 6 slots and mix variant, Sewer, and boss drops—6-slot Divine pies like <strong>Inferno Grape Pie ($1,675)</strong> and <strong>Spicy Green Pea Pie ($1,622)</strong> fund endgame guns far faster than plain Zombie Meat.</p>\n'
         '</div>\n'
         '<h2 id="recipe-db">Searchable Pie &amp; Ingredient Table</h2>\n'
         '<div class="bod-filter-bar" role="region" aria-label="Filter Bake or Die recipes and ingredients">\n'
@@ -839,10 +875,10 @@ def render_recipes_page(pages_data: dict, page: dict, st: dict) -> tuple[str, li
         '</tbody></table></div>\n'
         f'{ad_slot("heartopia_in_content", False)}\n'
         '<h2 id="divine-examples">In-Game 6-Slot Divine Pie Payouts</h2>\n'
-        '<p>Filling all six Mixer slots with elemental/variant ingredients unlocks Divine-tier Recipe Book entries that break past $1,800 per pie:</p>\n'
+        '<p>Filling all six Mixer slots with elemental/variant ingredients unlocks Divine-tier Recipe Book entries that break past $1,600 per pie:</p>\n'
         '<div class="bod-fig-grid">\n'
-        f'  <figure class="bod-figure">{fig_pea}<figcaption>Divine Spicy Green Pea Pie: in-game Recipe Book best price $1,952 across 6 ingredient slots.</figcaption></figure>\n'
-        f'  <figure class="bod-figure">{fig_grape}<figcaption>Divine Inferno Grape Pie: in-game Recipe Book best price $1,872 across 6 ingredient slots.</figcaption></figure>\n'
+        f'  <figure class="bod-figure">{fig_grape}<figcaption>Divine Inferno Grape Pie: in-game Recipe Book Best Price $1,675 across 6 ingredient slots.</figcaption></figure>\n'
+        f'  <figure class="bod-figure">{fig_pea}<figcaption>Divine Spicy Green Pea Pie: in-game Recipe Book Best Price $1,622 across 6 ingredient slots.</figcaption></figure>\n'
         '</div>\n'
         '<h2 id="five-star">How to Unlock the Five Star Flavor Badge</h2>\n'
         '<p>The official <strong>Five Star Flavor</strong> Roblox badge requires baking a single pie with <strong>6 unique ingredients</strong>. Follow this reliable mid-game mix:</p>\n'
@@ -971,7 +1007,7 @@ def render_about_page(pages_data: dict, page: dict, st: dict) -> tuple[str, list
         '<h2>How We Verify Facts</h2>\n'
         '<ul>\n'
         '  <li><strong>Official Roblox APIs:</strong> Experience metadata, player counts, visit totals, update timestamps, and all 6 Roblox badge descriptions are pulled directly from Roblox public game and badge endpoints (Place ID 86479448397834, Universe ID 7488668004).</li>\n'
-        '  <li><strong>In-Game Visual Verification:</strong> Recipe prices (such as Divine Inferno Grape Pie at $1,872 and Spicy Green Pea Pie at $1,952), lobby shop layouts, class skill panels, and boss sequences are checked against real gameplay screenshots and patch footage.</li>\n'
+        '  <li><strong>In-Game Visual Verification:</strong> Recipe prices (such as Divine Inferno Grape Pie at $1,675 and Spicy Green Pea Pie at $1,622), lobby shop layouts, class skill panels, and boss sequences are checked against real gameplay screenshots and patch footage.</li>\n'
         '  <li><strong>Clear Separation of Community Meta:</strong> Class tier rankings and strategy tips are explicitly labeled as community-reported meta rather than official developer rankings, and updated when seasonal patches such as the December 19 Christmas Update land.</li>\n'
         '</ul>\n'
         '<h2>Corrections &amp; Privacy</h2>\n'
@@ -1063,7 +1099,7 @@ def render_page_html(pages_data: dict, codes_data: dict, page: dict, st: dict,
     tail_ad_script = "" if is_plain else ("\n" + AD_UNITS)
     body_cls = "bake-or-die-theme bake-or-die-hub" if is_hub else "bake-or-die-theme bake-or-die-guide"
 
-    return (
+    raw_html = (
         '<!doctype html>\n'
         '<html lang="en">\n'
         '<head>\n'
@@ -1101,6 +1137,7 @@ def render_page_html(pages_data: dict, codes_data: dict, page: dict, st: dict,
         '</body>\n'
         '</html>\n'
     )
+    return "\n".join(line.rstrip(" \t") for line in raw_html.splitlines()) + "\n"
 
 
 def render_all_in_memory(pages_data: dict, codes_data: dict, as_of: datetime) -> dict[str, str]:
@@ -1120,15 +1157,18 @@ def run_self_test() -> None:
     if st["class_count"] != 28 or st["badge_count"] != 6 or st["boss_count"] != 8 or st["perk_count"] != 5:
         raise RuntimeError(f"Unexpected baseline counts: {st}")
 
-    # 1. Dynamic count mutation test (00 §0.2 #5)
+    # 1. Dynamic count mutation test across classes, recipes & badges (00 §0.2 #5)
     mut_pages = copy.deepcopy(PAGES_DATA)
     mut_pages["classes"].pop()
+    mut_pages["recipes"].pop()
+    mut_pages["badges"].pop()
     mut_html = render_all_in_memory(mut_pages, CODES_DATA, as_of_updated)
     if "All 27 Classes" not in mut_html[""] or "Showing 27 of 27 classes" not in mut_html["classes-tier-list"]:
         raise RuntimeError("Dynamic class count mutation test failed")
+    if "Showing 12 of 12 pies" not in mut_html["recipes"] or "All 5 Official Roblox Badges" not in mut_html["beginner-guide"]:
+        raise RuntimeError("Dynamic recipes/badges count mutation test failed")
 
-    # 2. Three-state codes regression scan (08 F1)
-    # State A: live=False (current production state)
+    # 2. Three-state codes full-site conflict scan across ALL 8 pages incl. FAQ & JSON-LD (08 F1)
     h_not_live = render_all_in_memory(PAGES_DATA, CODES_DATA, as_of_updated)
     for slug, doc in h_not_live.items():
         if "data-copy-code=" in doc:
@@ -1136,18 +1176,17 @@ def run_self_test() -> None:
     if "not live yet" not in h_not_live["codes"].lower():
         raise RuntimeError("live=False missing unlaunched code phrasing")
 
-    # State B: live=True + 0 active codes
     s_zero = copy.deepcopy(CODES_DATA)
     s_zero["live"] = True
     s_zero["codes"] = []
     h_zero = render_all_in_memory(PAGES_DATA, s_zero, as_of_updated)
     for slug, doc in h_zero.items():
-        if "data-copy-code=" in doc:
-            raise RuntimeError(f"live=True+0 leaked copy button into slug={slug!r}")
+        low = doc.lower()
+        if "data-copy-code=" in doc or "has not added a promo code redemption box" in low or "does not have an in-game promo code box" in low:
+            raise RuntimeError(f"live=True+0 leaked unlaunched/copy text into slug={slug!r}")
     if "0 active codes listed right now" not in h_zero["codes"].lower():
         raise RuntimeError("live=True+0 missing zero-active phrasing")
 
-    # State C: live=True + timed code (dual-clock UTC boundary check)
     s_active = copy.deepcopy(CODES_DATA)
     s_active["live"] = True
     s_active["codes"] = [{
@@ -1163,6 +1202,10 @@ def run_self_test() -> None:
     if before_add["active_count"] != 0 or at_add["active_count"] != 1 or at_exp["active_count"] != 0:
         raise RuntimeError("Dual-clock UTC boundary check failed")
     h_active = render_all_in_memory(PAGES_DATA, s_active, parse_iso_utc("2026-12-28T12:00:00Z"))
+    for slug, doc in h_active.items():
+        low = doc.lower()
+        if "has not added a promo code redemption box" in low or "does not have an in-game promo code box" in low or "0 active codes" in low:
+            raise RuntimeError(f"live=True+active leaked zero/unlaunched text into slug={slug!r}")
     if 'data-copy-code="BAKEMAS"' not in h_active["codes"] or 'data-copy-code="BAKEMAS"' not in h_active[""]:
         raise RuntimeError("live=True+active missing copy button")
 
