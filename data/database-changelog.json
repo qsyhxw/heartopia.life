@@ -69,21 +69,175 @@
     }
   ],
   "totals": {
-    "fish": 130,
-    "birds": 114,
+    "fish": 140,
+    "birds": 124,
     "insects": 116,
     "wildlife": 11,
-    "crops": 21,
+    "crops": 26,
     "flowers": 10,
-    "recipes": 227,
+    "recipes": 255,
     "achievements": 70,
     "items": 23,
-    "ingredients": 34,
+    "ingredients": 36,
     "collectibles": 41,
     "npcs": 19,
     "events": 21
   },
   "entries": [
+    {
+      "id": "2026-12-28-1856a98cc4e75c1d",
+      "timestamp": "2026-12-28T12:12:01.480Z",
+      "date": "2026-12-28",
+      "title": "New Fish added",
+      "summary": "+10 Fish · +10 Birds · +5 Crops · +4 more",
+      "signature": "1856a98cc4e75c1d",
+      "changes": [
+        {
+          "category": "Fish",
+          "singular": "Fish",
+          "categoryId": "fish",
+          "action": "added",
+          "count": 10,
+          "items": [
+            "Arapaima",
+            "Golden Bristlenose Pleco",
+            "Golden Pink Guppy",
+            "Longhorn Cowfish",
+            "Manta Ray",
+            "Marsh Crab",
+            "Medaka",
+            "Sea Star",
+            "Sea Urchin",
+            "Sky Blue Ribbon Guppy"
+          ],
+          "truncated": false,
+          "url": "/database/fish/"
+        },
+        {
+          "category": "Birds",
+          "singular": "Bird",
+          "categoryId": "birds",
+          "action": "added",
+          "count": 10,
+          "items": [
+            "apple green opaline lovebird",
+            "black-crested titmouse",
+            "fairy pitta",
+            "keel-billed toucan",
+            "rosy-faced lovebird",
+            "sulphur-crested cockatoo",
+            "toco toucan",
+            "turquoise isa lovebird",
+            "victoria crowned pigeon",
+            "yellow peach-faced lovebird"
+          ],
+          "truncated": false,
+          "url": "/database/birds/"
+        },
+        {
+          "category": "Crops",
+          "singular": "Crop",
+          "categoryId": "crops",
+          "action": "added",
+          "count": 5,
+          "items": [
+            "Broccoli",
+            "Cherry",
+            "Cucumber",
+            "Lemon",
+            "Onion"
+          ],
+          "truncated": false,
+          "url": "/database/crops/"
+        },
+        {
+          "category": "Crops",
+          "singular": "Crop",
+          "categoryId": "crops",
+          "action": "updated",
+          "count": 10,
+          "items": [
+            "Cacao Bean",
+            "Carrot",
+            "Corn",
+            "Grape",
+            "Lettuce",
+            "Pineapple",
+            "Pumpkin",
+            "Strawberry",
+            "Tomato",
+            "Wheat"
+          ],
+          "truncated": false,
+          "url": "/database/crops/"
+        },
+        {
+          "category": "Recipes",
+          "singular": "Recipe",
+          "categoryId": "recipes",
+          "action": "added",
+          "count": 28,
+          "items": [
+            "Applejack Cupcake",
+            "Beef Bourguignon",
+            "Caprese Salad",
+            "Chocolate Crepe",
+            "Chocolate Sauce Churro",
+            "Classic Churro",
+            "Classic Crepe",
+            "Fluttershy Cupcake",
+            "Grape Sauce Churro",
+            "Hot Apple Black Tea",
+            "Hot Berry Black Tea",
+            "Hot Fruit Black Tea",
+            "Hot Mandarin Black Tea",
+            "Mandarin Crepe",
+            "Matcha Churro",
+            "Matcha Crepe",
+            "Pineapple Sauce Churro",
+            "Pinkie Pie Cupcake",
+            "Pumpkin Mont Blanc",
+            "Rainbow Dash Cupcake"
+          ],
+          "truncated": true,
+          "url": "/database/recipes/"
+        },
+        {
+          "category": "Ingredients",
+          "singular": "Ingredient",
+          "categoryId": "ingredients",
+          "action": "added",
+          "count": 2,
+          "items": [
+            "Premium Chicken",
+            "Premium Olive Oil"
+          ],
+          "truncated": false,
+          "url": "/database/ingredients/"
+        },
+        {
+          "category": "Ingredients",
+          "singular": "Ingredient",
+          "categoryId": "ingredients",
+          "action": "updated",
+          "count": 10,
+          "items": [
+            "Cooking Oil",
+            "Meat",
+            "Coffee Beans",
+            "Rice Flour",
+            "Egg",
+            "Pasteurized Egg",
+            "Milk",
+            "Butter",
+            "Cheese",
+            "Tea Leaves"
+          ],
+          "truncated": false,
+          "url": "/database/ingredients/"
+        }
+      ]
+    },
     {
       "id": "2026-12-28-3c38493605240894",
       "timestamp": "2026-12-28T07:57:53.327Z",

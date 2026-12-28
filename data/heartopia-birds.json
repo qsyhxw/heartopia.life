@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12",
-  "count": 114,
+  "generatedAt": "2026-12-28",
+  "count": 124,
   "birds": [
     {
       "name": "mallard",
@@ -1027,6 +1027,96 @@
       "location": "Check in game",
       "category": "Auto-synced (location pending)",
       "img": "Truffle-Raven.webp"
+    },
+    {
+      "name": "apple green opaline lovebird",
+      "level": 1,
+      "weather": "Rainbow, Sunny, Rainy",
+      "time": "Day, Dawn, Dusk, Night",
+      "location": "Forest Island",
+      "category": "Whimsy Business Wave season",
+      "img": "Apple-Green-Opaline-Lovebird.webp"
+    },
+    {
+      "name": "black-crested titmouse",
+      "level": 7,
+      "weather": "Rainbow, Sunny, Rainy",
+      "time": "Day, Dawn, Dusk, Night",
+      "location": "Crater Lake",
+      "category": "Common",
+      "img": "Black-crested-Titmouse.webp"
+    },
+    {
+      "name": "fairy pitta",
+      "level": 15,
+      "weather": "Rainbow, Rainy",
+      "time": "Day, Dusk",
+      "location": "Deer Tower",
+      "category": "Common",
+      "img": "Fairy-Pitta.webp"
+    },
+    {
+      "name": "keel-billed toucan",
+      "level": 15,
+      "weather": "Rainbow, Sunny, Rainy",
+      "time": "Day, Dusk",
+      "location": "Ruins",
+      "category": "Common",
+      "img": "Keel-billed-Toucan.webp"
+    },
+    {
+      "name": "rosy-faced lovebird",
+      "level": 1,
+      "weather": "Rainbow, Sunny, Rainy",
+      "time": "Day, Dawn, Dusk, Night",
+      "location": "Forest Jump Puzzle",
+      "category": "Whimsy Business Wave season",
+      "img": "Rosy-Faced-Lovebird.webp"
+    },
+    {
+      "name": "sulphur-crested cockatoo",
+      "level": 1,
+      "weather": "Rainbow, Sunny, Rainy",
+      "time": "Day, Dawn, Dusk, Night",
+      "location": "Colorful Parrot Event",
+      "category": "Whimsy Business Wave season",
+      "img": "Sulphur-Crested-Cockatoo.webp"
+    },
+    {
+      "name": "toco toucan",
+      "level": 6,
+      "weather": "Rainbow, Sunny, Rainy",
+      "time": "Day, Dawn, Dusk, Night",
+      "location": "Amethyst Beach",
+      "category": "Common",
+      "img": "Toco-Toucan.webp"
+    },
+    {
+      "name": "turquoise isa lovebird",
+      "level": 1,
+      "weather": "Rainbow, Sunny, Rainy",
+      "time": "Day, Dawn, Dusk, Night",
+      "location": "Spirit-Oak Pine Forest",
+      "category": "Whimsy Business Wave season",
+      "img": "Turquoise-Isa-Lovebird.webp"
+    },
+    {
+      "name": "victoria crowned pigeon",
+      "level": 5,
+      "weather": "Rainbow, Sunny, Rainy",
+      "time": "Day, Dawn, Dusk, Night",
+      "location": "Deer Tower",
+      "category": "Common",
+      "img": "Victoria-Crowned-Pigeon.webp"
+    },
+    {
+      "name": "yellow peach-faced lovebird",
+      "level": 1,
+      "weather": "Rainbow, Sunny, Rainy",
+      "time": "Day, Dawn, Dusk, Night",
+      "location": "Deer Tower",
+      "category": "Whimsy Business Wave season",
+      "img": "Yellow-Peach-Faced-Lovebird.webp"
     }
   ]
 }

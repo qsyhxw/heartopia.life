@@ -724,6 +724,66 @@ window.heartopiaProgressCatalog = {
         "detail": "Old Sea · Lv. 1 · Medium shadow"
       },
       {
+        "id": "arapaima",
+        "name": "Arapaima",
+        "image": "/img/fish/Arapaima.webp",
+        "detail": "Suburban Lake · Lv. 15 · Large shadow"
+      },
+      {
+        "id": "golden bristlenose pleco",
+        "name": "Golden Bristlenose Pleco",
+        "image": "/img/fish/Golden-Bristlenose-Pleco.webp",
+        "detail": "Rainbow Fish Event, Onsen Mountain Lake · Lv. 1 · Medium shadow"
+      },
+      {
+        "id": "golden pink guppy",
+        "name": "Golden Pink Guppy",
+        "image": "/img/fish/Golden-Pink-Guppy.webp",
+        "detail": "Rainbow Fish Event, Onsen Mountain Lake · Lv. 1 · Small shadow"
+      },
+      {
+        "id": "longhorn cowfish",
+        "name": "Longhorn Cowfish",
+        "image": "/img/fish/Longhorn-Cowfish.webp",
+        "detail": "Rainbow Fish Event · Lv. 1 · Small shadow"
+      },
+      {
+        "id": "manta ray",
+        "name": "Manta Ray",
+        "image": "/img/fish/Manta-Ray.webp",
+        "detail": "Zephyr Sea · Lv. 15 · Large shadow"
+      },
+      {
+        "id": "marsh crab",
+        "name": "Marsh Crab",
+        "image": "/img/fish/Marsh-Crab.webp",
+        "detail": "Suburban Lake · Lv. 7 · Small shadow"
+      },
+      {
+        "id": "medaka",
+        "name": "Medaka",
+        "image": "/img/fish/Medaka.webp",
+        "detail": "Rainbow Fish Event, Onsen Mountain Lake · Lv. 1 · Small shadow"
+      },
+      {
+        "id": "sea star",
+        "name": "Sea Star",
+        "image": "/img/fish/Sea-Star.webp",
+        "detail": "Zephyr Sea, [EVENT] Sea Fishing · Lv. 6 · Small shadow"
+      },
+      {
+        "id": "sea urchin",
+        "name": "Sea Urchin",
+        "image": "/img/fish/Sea-Urchin.webp",
+        "detail": "Old Sea · Lv. 5 · Small shadow"
+      },
+      {
+        "id": "sky blue ribbon guppy",
+        "name": "Sky Blue Ribbon Guppy",
+        "image": "/img/fish/Sky-Blue-Ribbon-Guppy.webp",
+        "detail": "Rainbow Fish Event, Onsen Mountain Lake · Lv. 1 · Small shadow"
+      },
+      {
         "id": "blue brick clownfish",
         "name": "Blue Brick Clownfish",
         "image": "/img/fish/Blue-Brick-Clownfish.webp",
@@ -2170,6 +2230,66 @@ window.heartopiaProgressCatalog = {
         "name": "Truffle Raven",
         "image": "/img/birds/Truffle-Raven.webp",
         "detail": "Check in game · Lv. 1 · Rainbow, Sunny, Rainy"
+      },
+      {
+        "id": "apple green opaline lovebird",
+        "name": "Apple Green Opaline Lovebird",
+        "image": "/img/birds/Apple-Green-Opaline-Lovebird.webp",
+        "detail": "Forest Island · Lv. 1 · Rainbow, Sunny, Rainy"
+      },
+      {
+        "id": "black-crested titmouse",
+        "name": "Black-Crested Titmouse",
+        "image": "/img/birds/Black-crested-Titmouse.webp",
+        "detail": "Crater Lake · Lv. 7 · Rainbow, Sunny, Rainy"
+      },
+      {
+        "id": "fairy pitta",
+        "name": "Fairy Pitta",
+        "image": "/img/birds/Fairy-Pitta.webp",
+        "detail": "Deer Tower · Lv. 15 · Rainbow, Rainy"
+      },
+      {
+        "id": "keel-billed toucan",
+        "name": "Keel-Billed Toucan",
+        "image": "/img/birds/Keel-billed-Toucan.webp",
+        "detail": "Ruins · Lv. 15 · Rainbow, Sunny, Rainy"
+      },
+      {
+        "id": "rosy-faced lovebird",
+        "name": "Rosy-Faced Lovebird",
+        "image": "/img/birds/Rosy-Faced-Lovebird.webp",
+        "detail": "Forest Jump Puzzle · Lv. 1 · Rainbow, Sunny, Rainy"
+      },
+      {
+        "id": "sulphur-crested cockatoo",
+        "name": "Sulphur-Crested Cockatoo",
+        "image": "/img/birds/Sulphur-Crested-Cockatoo.webp",
+        "detail": "Colorful Parrot Event · Lv. 1 · Rainbow, Sunny, Rainy"
+      },
+      {
+        "id": "toco toucan",
+        "name": "Toco Toucan",
+        "image": "/img/birds/Toco-Toucan.webp",
+        "detail": "Amethyst Beach · Lv. 6 · Rainbow, Sunny, Rainy"
+      },
+      {
+        "id": "turquoise isa lovebird",
+        "name": "Turquoise Isa Lovebird",
+        "image": "/img/birds/Turquoise-Isa-Lovebird.webp",
+        "detail": "Spirit-Oak Pine Forest · Lv. 1 · Rainbow, Sunny, Rainy"
+      },
+      {
+        "id": "victoria crowned pigeon",
+        "name": "Victoria Crowned Pigeon",
+        "image": "/img/birds/Victoria-Crowned-Pigeon.webp",
+        "detail": "Deer Tower · Lv. 5 · Rainbow, Sunny, Rainy"
+      },
+      {
+        "id": "yellow peach-faced lovebird",
+        "name": "Yellow Peach-Faced Lovebird",
+        "image": "/img/birds/Yellow-Peach-Faced-Lovebird.webp",
+        "detail": "Deer Tower · Lv. 1 · Rainbow, Sunny, Rainy"
       }
     ]
   },
@@ -2252,6 +2372,12 @@ window.heartopiaProgressCatalog = {
         "detail": "13h · 180 G seed"
       },
       {
+        "id": "broccoli",
+        "name": "Broccoli",
+        "image": "/img/crops/Broccoli.webp",
+        "detail": "15m · 10 G seed"
+      },
+      {
         "id": "cacao bean",
         "name": "Cacao Bean",
         "image": "/img/crops/Cacao-Bean.webp",
@@ -2270,10 +2396,22 @@ window.heartopiaProgressCatalog = {
         "detail": "2h · 50 G seed"
       },
       {
+        "id": "cherry",
+        "name": "Cherry",
+        "image": "/img/crops/Cherry.webp",
+        "detail": "13h · 175 G seed"
+      },
+      {
         "id": "corn",
         "name": "Corn",
         "image": "/img/crops/Corn.webp",
         "detail": "12h · 170 G seed"
+      },
+      {
+        "id": "cucumber",
+        "name": "Cucumber",
+        "image": "/img/crops/Cucumber.webp",
+        "detail": "3h · 75 G seed"
       },
       {
         "id": "eggplant",
@@ -2288,6 +2426,12 @@ window.heartopiaProgressCatalog = {
         "detail": "10h · 160 G seed"
       },
       {
+        "id": "lemon",
+        "name": "Lemon",
+        "image": "/img/crops/Lemon.webp",
+        "detail": "9h · 150 G seed"
+      },
+      {
         "id": "lemon verbena",
         "name": "Lemon Verbena",
         "image": "/img/crops/Lemon-Verbena.webp",
@@ -2298,6 +2442,12 @@ window.heartopiaProgressCatalog = {
         "name": "Lettuce",
         "image": "/img/crops/Lettuce.webp",
         "detail": "8h · 145 G seed"
+      },
+      {
+        "id": "onion",
+        "name": "Onion",
+        "image": "/img/crops/Onion.webp",
+        "detail": "11h · 165 G seed"
       },
       {
         "id": "paddy",
@@ -2482,6 +2632,12 @@ window.heartopiaProgressCatalog = {
         "detail": "Lv. 1 · Modular Streets · up to 1560 G"
       },
       {
+        "id": "Applejack Cupcake",
+        "name": "Applejack Cupcake",
+        "image": "/img/recipes/applejack-cupcake.webp",
+        "detail": "Lv. 1 · My Little Pony · up to 2360 G"
+      },
+      {
         "id": "Aurora Banquet",
         "name": "Aurora Banquet",
         "image": "/img/recipes/Aurora-Banquet.webp",
@@ -2492,6 +2648,12 @@ window.heartopiaProgressCatalog = {
         "name": "Baked Eggplant w/ Meat",
         "image": "/img/recipes/Baked-Eggplant-w-Meat.webp",
         "detail": "Lv. 9 · Base Game · up to 4920 G"
+      },
+      {
+        "id": "Beef Bourguignon",
+        "name": "Beef Bourguignon",
+        "image": "/img/recipes/beef-bourguignon.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 2240 G"
       },
       {
         "id": "Bizarre Food",
@@ -2710,6 +2872,12 @@ window.heartopiaProgressCatalog = {
         "detail": "Lv. 1 · Night of Divination · up to 960 G"
       },
       {
+        "id": "Caprese Salad",
+        "name": "Caprese Salad",
+        "image": "/img/recipes/caprese-salad.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 1360 G"
+      },
+      {
         "id": "Caramel Popcorn Bucket",
         "name": "Caramel Popcorn Bucket",
         "image": "/img/recipes/Caramel-Popcorn-Bucket.webp",
@@ -2734,6 +2902,12 @@ window.heartopiaProgressCatalog = {
         "detail": "Lv. 13 · Base Game · up to 5760 G"
       },
       {
+        "id": "Chocolate Crepe",
+        "name": "Chocolate Crepe",
+        "image": "/img/recipes/chocolate-crepe.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 3680 G"
+      },
+      {
         "id": "Chocolate Mooncake",
         "name": "Chocolate Mooncake",
         "image": "/img/recipes/chocolate-mooncake.webp",
@@ -2746,10 +2920,28 @@ window.heartopiaProgressCatalog = {
         "detail": "Lv. 1 · Base Game · up to 5600 G"
       },
       {
+        "id": "Chocolate Sauce Churro",
+        "name": "Chocolate Sauce Churro",
+        "image": "/img/recipes/chocolate-sauce-churro.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 7480 G"
+      },
+      {
         "id": "Cinnamoroll Crepe",
         "name": "Cinnamoroll Crepe",
         "image": "/img/recipes/cinnamoroll-crepe.webp",
         "detail": "Lv. 1 · SANRIO CHARACTERS · up to 2680 G"
+      },
+      {
+        "id": "Classic Churro",
+        "name": "Classic Churro",
+        "image": "/img/recipes/classic-churro.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 2960 G"
+      },
+      {
+        "id": "Classic Crepe",
+        "name": "Classic Crepe",
+        "image": "/img/recipes/classic-crepe.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 2560 G"
       },
       {
         "id": "Cocoa Milk Tea",
@@ -2890,6 +3082,12 @@ window.heartopiaProgressCatalog = {
         "detail": "Lv. 2 · Base Game · up to 370 G"
       },
       {
+        "id": "Fluttershy Cupcake",
+        "name": "Fluttershy Cupcake",
+        "image": "/img/recipes/fluttershy-cupcake.webp",
+        "detail": "Lv. 1 · My Little Pony · up to 2360 G"
+      },
+      {
         "id": "Fried Shrimp Sushi (Bancho's Pick)",
         "name": "Fried Shrimp Sushi (Bancho's Pick)",
         "image": "/img/recipes/fried-shrimp-sushi-banchos-pick.webp",
@@ -2924,6 +3122,12 @@ window.heartopiaProgressCatalog = {
         "name": "Grape Milkshake",
         "image": "/img/recipes/Grape-Milkshake.webp",
         "detail": "Lv. 11 · Base Game · up to 5200 G"
+      },
+      {
+        "id": "Grape Sauce Churro",
+        "name": "Grape Sauce Churro",
+        "image": "/img/recipes/grape-sauce-churro.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 9960 G"
       },
       {
         "id": "Grape Verbena Pie",
@@ -3070,6 +3274,30 @@ window.heartopiaProgressCatalog = {
         "detail": "Lv. 1 · Maltese · up to 4880 G"
       },
       {
+        "id": "Hot Apple Black Tea",
+        "name": "Hot Apple Black Tea",
+        "image": "/img/recipes/hot-apple-black-tea.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 2760 G"
+      },
+      {
+        "id": "Hot Berry Black Tea",
+        "name": "Hot Berry Black Tea",
+        "image": "/img/recipes/hot-berry-black-tea.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 2640 G"
+      },
+      {
+        "id": "Hot Fruit Black Tea",
+        "name": "Hot Fruit Black Tea",
+        "image": "/img/recipes/hot-fruit-black-tea.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 2560 G"
+      },
+      {
+        "id": "Hot Mandarin Black Tea",
+        "name": "Hot Mandarin Black Tea",
+        "image": "/img/recipes/hot-mandarin-black-tea.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 2760 G"
+      },
+      {
         "id": "House Salad",
         "name": "House Salad",
         "image": "/img/recipes/House-Salad.webp",
@@ -3130,6 +3358,12 @@ window.heartopiaProgressCatalog = {
         "detail": "Lv. 1 · Maltese · up to 2080 G"
       },
       {
+        "id": "Mandarin Crepe",
+        "name": "Mandarin Crepe",
+        "image": "/img/recipes/mandarin-crepe.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 2560 G"
+      },
+      {
         "id": "Mandarin Frosted Pancake",
         "name": "Mandarin Frosted Pancake",
         "image": "/img/recipes/Mandarin-Frosted-Pancake.webp",
@@ -3158,6 +3392,18 @@ window.heartopiaProgressCatalog = {
         "name": "Mandarin Verbena Pie",
         "image": "/img/recipes/Mandarin-Verbena-Pie.webp",
         "detail": "Lv. 1 · Modular Streets · up to 1440 G"
+      },
+      {
+        "id": "Matcha Churro",
+        "name": "Matcha Churro",
+        "image": "/img/recipes/matcha-churro.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 2960 G"
+      },
+      {
+        "id": "Matcha Crepe",
+        "name": "Matcha Crepe",
+        "image": "/img/recipes/matcha-crepe.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 3360 G"
       },
       {
         "id": "Matcha Green Milk Tea",
@@ -3334,10 +3580,22 @@ window.heartopiaProgressCatalog = {
         "detail": "Lv. 11 · Base Game · up to 1760 G"
       },
       {
+        "id": "Pineapple Sauce Churro",
+        "name": "Pineapple Sauce Churro",
+        "image": "/img/recipes/pineapple-sauce-churro.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 3000 G"
+      },
+      {
         "id": "Pineapple Verbena Pie",
         "name": "Pineapple Verbena Pie",
         "image": "/img/recipes/Pineapple-Verbena-Pie.webp",
         "detail": "Lv. 1 · Modular Streets · up to 1520 G"
+      },
+      {
+        "id": "Pinkie Pie Cupcake",
+        "name": "Pinkie Pie Cupcake",
+        "image": "/img/recipes/pinkie-pie-cupcake.webp",
+        "detail": "Lv. 1 · My Little Pony · up to 2360 G"
       },
       {
         "id": "Prickly Pear & Apple Juice",
@@ -3430,6 +3688,12 @@ window.heartopiaProgressCatalog = {
         "detail": "Lv. 1 · Echo of Ancients · up to 5200 G"
       },
       {
+        "id": "Pumpkin Mont Blanc",
+        "name": "Pumpkin Mont Blanc",
+        "image": "/img/recipes/pumpkin-mont-blanc.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 1640 G"
+      },
+      {
         "id": "Purple Egg",
         "name": "Purple Egg",
         "image": "/img/recipes/Purple-Egg.webp",
@@ -3442,6 +3706,12 @@ window.heartopiaProgressCatalog = {
         "detail": "Lv. 1 · Qixi Fair · up to 3320 G"
       },
       {
+        "id": "Rainbow Dash Cupcake",
+        "name": "Rainbow Dash Cupcake",
+        "image": "/img/recipes/rainbow-dash-cupcake.webp",
+        "detail": "Lv. 1 · My Little Pony · up to 2280 G"
+      },
+      {
         "id": "Rainbow Heart",
         "name": "Rainbow Heart",
         "image": "/img/recipes/Rainbow-Heart.webp",
@@ -3452,6 +3722,12 @@ window.heartopiaProgressCatalog = {
         "name": "Rainbow Spark",
         "image": "/img/recipes/Rainbow-Spark.webp",
         "detail": "Lv. 1 · Rainbow Verse · up to 680 G"
+      },
+      {
+        "id": "Rarity Cupcake",
+        "name": "Rarity Cupcake",
+        "image": "/img/recipes/rarity-cupcake.webp",
+        "detail": "Lv. 1 · My Little Pony · up to 2360 G"
       },
       {
         "id": "Raspberry Frosted Pancake",
@@ -3500,6 +3776,12 @@ window.heartopiaProgressCatalog = {
         "name": "Retriever Con Panna",
         "image": "/img/recipes/Retriever-Con-Panna.webp",
         "detail": "Lv. 1 · Maltese · up to 2080 G"
+      },
+      {
+        "id": "Roast Chicken",
+        "name": "Roast Chicken",
+        "image": "/img/recipes/roast-chicken.webp",
+        "detail": "Lv. 1 · Xmas Gift · up to 5240 G"
       },
       {
         "id": "Romaine Lettuce Taco",
@@ -3578,6 +3860,12 @@ window.heartopiaProgressCatalog = {
         "name": "Shiitake Pie",
         "image": "/img/recipes/Shiitake-Pie.webp",
         "detail": "Lv. 1 · Base Game · up to 2000 G"
+      },
+      {
+        "id": "Small Xmas Cake",
+        "name": "Small Xmas Cake",
+        "image": "/img/recipes/small-xmas-cake.webp",
+        "detail": "Lv. 1 · Xmas Gift · up to 3640 G"
       },
       {
         "id": "Smoked Fish Bagel",
@@ -3664,6 +3952,12 @@ window.heartopiaProgressCatalog = {
         "detail": "Lv. 10 · Base Game · up to 7960 G"
       },
       {
+        "id": "Strawberry Crepe",
+        "name": "Strawberry Crepe",
+        "image": "/img/recipes/strawberry-crepe.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 3840 G"
+      },
+      {
         "id": "Strawberry Jam",
         "name": "Strawberry Jam",
         "image": "/img/recipes/Strawberry-Jam.webp",
@@ -3674,6 +3968,18 @@ window.heartopiaProgressCatalog = {
         "name": "Strawberry Milkshake",
         "image": "/img/recipes/Strawberry-Milkshake.webp",
         "detail": "Lv. 11 · Base Game · up to 4360 G"
+      },
+      {
+        "id": "Strawberry Santa Claus",
+        "name": "Strawberry Santa Claus",
+        "image": "/img/recipes/strawberry-santa-claus.webp",
+        "detail": "Lv. 1 · Xmas Gift · up to 4200 G"
+      },
+      {
+        "id": "Strawberry Sauce Churro",
+        "name": "Strawberry Sauce Churro",
+        "image": "/img/recipes/strawberry-sauce-churro.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 8200 G"
       },
       {
         "id": "Strawberry Verbena Pie",
@@ -3754,6 +4060,12 @@ window.heartopiaProgressCatalog = {
         "detail": "Lv. 1 · Midsummer Rhyme · up to 1040 G"
       },
       {
+        "id": "Twilight Sparkle Cupcake",
+        "name": "Twilight Sparkle Cupcake",
+        "image": "/img/recipes/twilight-sparkle-cupcake.webp",
+        "detail": "Lv. 1 · My Little Pony · up to 4080 G"
+      },
+      {
         "id": "Violet Roll Cake",
         "name": "Violet Roll Cake",
         "image": "/img/recipes/Violet-Roll-Cake.webp",
@@ -3794,6 +4106,12 @@ window.heartopiaProgressCatalog = {
         "name": "Wild Vegetable Celtuce Taco",
         "image": "/img/recipes/Wild-Vegetable-Celtuce-Taco.webp",
         "detail": "Lv. 1 · Dreamlight Cinematics · up to 1320 G"
+      },
+      {
+        "id": "Wonderful Holiday Combo",
+        "name": "Wonderful Holiday Combo",
+        "image": "/img/recipes/wonderful-holiday-combo.webp",
+        "detail": "Lv. 1 · Whimsy Business Wave season · up to 8120 G"
       },
       {
         "id": "Yellow Roll Cake",
@@ -4824,6 +5142,18 @@ window.heartopiaProgressCatalog = {
         "name": "Concentrated Date Paste",
         "image": "/img/ingredients/Concentrated-Date-Paste.webp",
         "detail": "Echo of Ancients · 50 G"
+      },
+      {
+        "id": "Premium Chicken",
+        "name": "Premium Chicken",
+        "image": "/img/ingredients/Premium-Chicken.webp",
+        "detail": "Xmas Gift · 100 G"
+      },
+      {
+        "id": "Premium Olive Oil",
+        "name": "Premium Olive Oil",
+        "image": "/img/ingredients/Premium-Olive-Oil.webp",
+        "detail": "Whimsy Business Wave season · 100 G"
       }
     ]
   },

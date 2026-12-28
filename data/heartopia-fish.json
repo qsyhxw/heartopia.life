@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27",
-  "count": 130,
+  "generatedAt": "2026-12-28",
+  "count": 140,
   "fish": [
     {
       "name": "Barbel",
@@ -1321,6 +1321,116 @@
       "value": "155 / 232 / 310 / 620 / 1,240",
       "image": "/img/fish/Pharaoh-Cuttlefish.webp",
       "maxValue": 1240
+    },
+    {
+      "name": "Arapaima",
+      "location": "Suburban Lake",
+      "level": 15,
+      "shadow": "Large",
+      "category": "Common",
+      "schedule": "Rainbow, Sunny; Day, Dawn",
+      "value": "850 / 1,275 / 1,700 / 3,400 / 6,800",
+      "image": "/img/fish/Arapaima.webp",
+      "maxValue": 6800
+    },
+    {
+      "name": "Golden Bristlenose Pleco",
+      "location": "Rainbow Fish Event, Onsen Mountain Lake",
+      "level": 1,
+      "shadow": "Medium",
+      "category": "Whimsy Business Wave season",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "155 / 232 / 310 / 620 / 1,240",
+      "image": "/img/fish/Golden-Bristlenose-Pleco.webp",
+      "maxValue": 1240
+    },
+    {
+      "name": "Golden Pink Guppy",
+      "location": "Rainbow Fish Event, Onsen Mountain Lake",
+      "level": 1,
+      "shadow": "Small",
+      "category": "Whimsy Business Wave season",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "100 / 150 / 200 / 400 / 800",
+      "image": "/img/fish/Golden-Pink-Guppy.webp",
+      "maxValue": 800
+    },
+    {
+      "name": "Longhorn Cowfish",
+      "location": "Rainbow Fish Event",
+      "level": 1,
+      "shadow": "Small",
+      "category": "Whimsy Business Wave season",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "150 / 225 / 300 / 600 / 1,200",
+      "image": "/img/fish/Longhorn-Cowfish.webp",
+      "maxValue": 1200
+    },
+    {
+      "name": "Manta Ray",
+      "location": "Zephyr Sea",
+      "level": 15,
+      "shadow": "Large",
+      "category": "Common",
+      "schedule": "Rainbow, Sunny; Day, Dusk",
+      "value": "850 / 1,275 / 1,700 / 3,400 / 6,800",
+      "image": "/img/fish/Manta-Ray.webp",
+      "maxValue": 6800
+    },
+    {
+      "name": "Marsh Crab",
+      "location": "Suburban Lake",
+      "level": 7,
+      "shadow": "Small",
+      "category": "Common",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "250 / 375 / 500 / 1,000 / 2,000",
+      "image": "/img/fish/Marsh-Crab.webp",
+      "maxValue": 2000
+    },
+    {
+      "name": "Medaka",
+      "location": "Rainbow Fish Event, Onsen Mountain Lake",
+      "level": 1,
+      "shadow": "Small",
+      "category": "Whimsy Business Wave season",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "100 / 150 / 200 / 400 / 800",
+      "image": "/img/fish/Medaka.webp",
+      "maxValue": 800
+    },
+    {
+      "name": "Sea Star",
+      "location": "Zephyr Sea, [EVENT] Sea Fishing",
+      "level": 6,
+      "shadow": "Small",
+      "category": "Common",
+      "schedule": "Rainbow, Rainy; Day, Dawn, Dusk, Night",
+      "value": "150 / 225 / 300 / 600 / 1,200",
+      "image": "/img/fish/Sea-Star.webp",
+      "maxValue": 1200
+    },
+    {
+      "name": "Sea Urchin",
+      "location": "Old Sea",
+      "level": 5,
+      "shadow": "Small",
+      "category": "Common",
+      "schedule": "Rainbow, Rainy; Day, Dawn, Dusk, Night",
+      "value": "150 / 225 / 300 / 600 / 1,200",
+      "image": "/img/fish/Sea-Urchin.webp",
+      "maxValue": 1200
+    },
+    {
+      "name": "Sky Blue Ribbon Guppy",
+      "location": "Rainbow Fish Event, Onsen Mountain Lake",
+      "level": 1,
+      "shadow": "Small",
+      "category": "Whimsy Business Wave season",
+      "schedule": "Rainbow, Sunny, Rainy; Day, Dawn, Dusk, Night",
+      "value": "100 / 150 / 200 / 400 / 800",
+      "image": "/img/fish/Sky-Blue-Ribbon-Guppy.webp",
+      "maxValue": 800
     },
     {
       "name": "Blue Brick Clownfish",

@@ -6,7 +6,7 @@
       "image": "/img/ingredients/Cooking-Oil.webp",
       "buyPrice": 100,
       "availability": "Available",
-      "recipeCount": 1,
+      "recipeCount": 10,
       "sourceSlug": "cooking-oil"
     },
     {
@@ -24,7 +24,7 @@
       "image": "/img/ingredients/Meat.webp",
       "buyPrice": 200,
       "availability": "Available",
-      "recipeCount": 7,
+      "recipeCount": 14,
       "sourceSlug": "meat"
     },
     {
@@ -105,7 +105,7 @@
       "image": "/img/ingredients/Coffee-Beans.webp",
       "buyPrice": 50,
       "availability": "Available",
-      "recipeCount": 7,
+      "recipeCount": 8,
       "sourceSlug": "coffee-beans"
     },
     {
@@ -123,7 +123,7 @@
       "image": "/img/ingredients/Rice-Flour.webp",
       "buyPrice": 50,
       "availability": "Available",
-      "recipeCount": 0,
+      "recipeCount": 2,
       "sourceSlug": "rice-flour"
     },
     {
@@ -150,7 +150,7 @@
       "image": "/img/ingredients/Egg.webp",
       "buyPrice": 100,
       "availability": "Available",
-      "recipeCount": 39,
+      "recipeCount": 53,
       "sourceSlug": "egg"
     },
     {
@@ -159,7 +159,7 @@
       "image": "/img/ingredients/Pasteurized-Egg.webp",
       "buyPrice": 100,
       "availability": "Available",
-      "recipeCount": 2,
+      "recipeCount": 3,
       "sourceSlug": "pasteurized-egg"
     },
     {
@@ -168,7 +168,7 @@
       "image": "/img/ingredients/Milk.webp",
       "buyPrice": 50,
       "availability": "Available",
-      "recipeCount": 48,
+      "recipeCount": 92,
       "sourceSlug": "milk"
     },
     {
@@ -186,7 +186,7 @@
       "image": "/img/ingredients/Butter.webp",
       "buyPrice": 150,
       "availability": "Available",
-      "recipeCount": 16,
+      "recipeCount": 26,
       "sourceSlug": "butter"
     },
     {
@@ -213,7 +213,7 @@
       "image": "/img/ingredients/Cheese.webp",
       "buyPrice": 100,
       "availability": "Available",
-      "recipeCount": 5,
+      "recipeCount": 7,
       "sourceSlug": "cheese"
     },
     {
@@ -231,7 +231,7 @@
       "image": "/img/ingredients/Tea-Leaves.webp",
       "buyPrice": 250,
       "availability": "Available",
-      "recipeCount": 11,
+      "recipeCount": 16,
       "sourceSlug": "tea-leaves"
     },
     {
@@ -305,6 +305,24 @@
       "sourceSlug": "concentrated-date-paste",
       "buyPrice": 50,
       "recipeCount": 6
+    },
+    {
+      "name": "Premium Chicken",
+      "category": "Xmas Gift",
+      "image": "/img/ingredients/Premium-Chicken.webp",
+      "buyPrice": 100,
+      "availability": "Available",
+      "recipeCount": 1,
+      "sourceSlug": "premium-chicken"
+    },
+    {
+      "name": "Premium Olive Oil",
+      "category": "Whimsy Business Wave season",
+      "image": "/img/ingredients/Premium-Olive-Oil.webp",
+      "buyPrice": 100,
+      "availability": "Available",
+      "recipeCount": 2,
+      "sourceSlug": "premium-olive-oil"
     }
   ]
 }

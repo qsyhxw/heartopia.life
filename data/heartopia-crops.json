@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12",
-  "count": 21,
+  "generatedAt": "2026-12-28",
+  "count": 26,
   "crops": [
     {
       "name": "Avocado",
@@ -17,6 +17,21 @@
       "image": "/img/crops/Avocado.webp"
     },
     {
+      "name": "Broccoli",
+      "id": "broccoli",
+      "type": "Whimsy Business Wave season",
+      "seedPrice": 10,
+      "growthTime": "15m",
+      "growthMinutes": 15,
+      "plantingWindow": "Quick: up to 1 hour",
+      "recipeCount": 2,
+      "recipes": [
+        "Beef Bourguignon",
+        "Caprese Salad"
+      ],
+      "image": "/img/crops/Broccoli.webp"
+    },
+    {
       "name": "Cacao Bean",
       "id": "cacao-bean",
       "type": "Specialty",
@@ -24,8 +39,9 @@
       "growthTime": "5h",
       "growthMinutes": 300,
       "plantingWindow": "Medium: 2 to 6 hours",
-      "recipeCount": 6,
+      "recipeCount": 7,
       "recipes": [
+        "Chocolate Crepe",
         "Chocolate Mooncake",
         "Chocolate Sauce",
         "Cocoa Milk Tea",
@@ -64,15 +80,29 @@
       "growthTime": "2h",
       "growthMinutes": 120,
       "plantingWindow": "Medium: 2 to 6 hours",
-      "recipeCount": 5,
+      "recipeCount": 7,
       "recipes": [
+        "Beef Bourguignon",
         "Carrot Cake",
         "Creamy Pumpkin Carrot Soup",
         "Grilled Meat & Carrots",
         "House Salad",
+        "Roast Chicken",
         "Smoked Fish Bagel"
       ],
       "image": "/img/crops/Carrot.webp"
+    },
+    {
+      "name": "Cherry",
+      "id": "cherry",
+      "type": "Fruit",
+      "seedPrice": 175,
+      "growthTime": "13h",
+      "growthMinutes": 780,
+      "plantingWindow": "Long: 8 hours or more",
+      "recipeCount": 0,
+      "recipes": [],
+      "image": "/img/crops/Cherry.webp"
     },
     {
       "name": "Corn",
@@ -82,16 +112,29 @@
       "growthTime": "12h",
       "growthMinutes": 720,
       "plantingWindow": "Long: 8 hours or more",
-      "recipeCount": 6,
+      "recipeCount": 7,
       "recipes": [
         "Caramel Popcorn Bucket",
         "Corn Soup",
         "Creamy Pumpkin Corn Soup",
         "Grilled Meat & Corn",
         "House Salad",
+        "Roast Chicken",
         "Savory Popcorn Bucket"
       ],
       "image": "/img/crops/Corn.webp"
+    },
+    {
+      "name": "Cucumber",
+      "id": "cucumber",
+      "type": "Vegetable",
+      "seedPrice": 75,
+      "growthTime": "3h",
+      "growthMinutes": 180,
+      "plantingWindow": "Medium: 2 to 6 hours",
+      "recipeCount": 0,
+      "recipes": [],
+      "image": "/img/crops/Cucumber.webp"
     },
     {
       "name": "Eggplant",
@@ -119,7 +162,7 @@
       "growthTime": "10h",
       "growthMinutes": 600,
       "plantingWindow": "Long: 8 hours or more",
-      "recipeCount": 17,
+      "recipeCount": 18,
       "recipes": [
         "Afternoon Tea",
         "Brick Bowl Fruit Shaved Ice",
@@ -137,9 +180,22 @@
         "Rainbow Heart",
         "Rainbow Spark",
         "Springday Fruit Black Tea",
-        "Springday Grape Black Tea"
+        "Springday Grape Black Tea",
+        "Twilight Sparkle Cupcake"
       ],
       "image": "/img/crops/Grape.webp"
+    },
+    {
+      "name": "Lemon",
+      "id": "lemon",
+      "type": "Fruit",
+      "seedPrice": 150,
+      "growthTime": "9h",
+      "growthMinutes": 540,
+      "plantingWindow": "Long: 8 hours or more",
+      "recipeCount": 0,
+      "recipes": [],
+      "image": "/img/crops/Lemon.webp"
     },
     {
       "name": "Lemon Verbena",
@@ -170,7 +226,7 @@
       "growthTime": "8h",
       "growthMinutes": 480,
       "plantingWindow": "Long: 8 hours or more",
-      "recipeCount": 9,
+      "recipeCount": 10,
       "recipes": [
         "Blue European Crayfish Sashimi",
         "Crayfish Sashimi",
@@ -178,11 +234,24 @@
         "Green Egg",
         "House Salad",
         "Meat Burger",
+        "Roast Chicken",
         "Rustic Ratatouille",
         "Septuple King Burger",
         "Smoked Fish Bagel"
       ],
       "image": "/img/crops/Lettuce.webp"
+    },
+    {
+      "name": "Onion",
+      "id": "onion",
+      "type": "Vegetable",
+      "seedPrice": 165,
+      "growthTime": "11h",
+      "growthMinutes": 660,
+      "plantingWindow": "Long: 8 hours or more",
+      "recipeCount": 0,
+      "recipes": [],
+      "image": "/img/crops/Onion.webp"
     },
     {
       "name": "Paddy",
@@ -214,12 +283,13 @@
       "growthTime": "30m",
       "growthMinutes": 30,
       "plantingWindow": "Quick: up to 1 hour",
-      "recipeCount": 16,
+      "recipeCount": 17,
       "recipes": [
         "Afternoon Tea",
         "Brick Bowl Fruit Shaved Ice",
         "Brick Bowl Pineapple Shaved Ice",
         "Cape Gooseberry & Pineapple Hot Cocoa",
+        "Fluttershy Cupcake",
         "Fruit Verbena Pie",
         "Milkshake",
         "Mixed Jam",
@@ -290,7 +360,7 @@
       "growthTime": "15m",
       "growthMinutes": 15,
       "plantingWindow": "Quick: up to 1 hour",
-      "recipeCount": 10,
+      "recipeCount": 11,
       "recipes": [
         "Creamy Pumpkin Carrot Soup",
         "Creamy Pumpkin Corn Soup",
@@ -298,6 +368,7 @@
         "Creamy Pumpkin Mushroom Soup",
         "Creamy Pumpkin Potato Soup",
         "Creamy Pumpkin Tomato Soup",
+        "Pumpkin Mont Blanc",
         "Tom Yum Cuttlefish Noodles",
         "Tom Yum Golden Cuttlefish Noodles",
         "Tom Yum Pharaoh Cuttlefish Noodles",
@@ -343,7 +414,7 @@
       "growthTime": "6h",
       "growthMinutes": 360,
       "plantingWindow": "Medium: 2 to 6 hours",
-      "recipeCount": 17,
+      "recipeCount": 20,
       "recipes": [
         "Afternoon Tea",
         "Brick Bowl Fruit Shaved Ice",
@@ -357,10 +428,13 @@
         "Prickly Pear & Strawberry Juice",
         "Rainbow Heart",
         "Rainbow Spark",
+        "Small Xmas Cake",
         "Springday Fruit Black Tea",
         "Springday Strawberry Black Tea",
+        "Strawberry Crepe",
         "Strawberry Jam",
         "Strawberry Milkshake",
+        "Strawberry Santa Claus",
         "Strawberry Verbena Pie"
       ],
       "image": "/img/crops/Strawberry.webp"
@@ -391,9 +465,10 @@
       "growthTime": "15m",
       "growthMinutes": 15,
       "plantingWindow": "Quick: up to 1 hour",
-      "recipeCount": 11,
+      "recipeCount": 12,
       "recipes": [
         "Afternoon Tea",
+        "Caprese Salad",
         "Creamy Pumpkin Tomato Soup",
         "Grilled Meat & Tomatoes",
         "House Salad",
@@ -415,10 +490,11 @@
       "growthTime": "4h",
       "growthMinutes": 240,
       "plantingWindow": "Medium: 2 to 6 hours",
-      "recipeCount": 40,
+      "recipeCount": 58,
       "recipes": [
         "Apple Pearl Cake",
         "Apple Pie",
+        "Applejack Cupcake",
         "Black Truffle Cream Pasta",
         "Black Truffle Pie",
         "Blueberry Pearl Cake",
@@ -431,14 +507,23 @@
         "Button Mushroom Pie",
         "Carrot Cake",
         "Cheese Cake",
+        "Chocolate Crepe",
         "Chocolate Mooncake",
+        "Chocolate Sauce Churro",
         "Cinnamoroll Crepe",
+        "Classic Churro",
+        "Classic Crepe",
         "Double Chicken Burger",
+        "Fluttershy Cupcake",
+        "Grape Sauce Churro",
         "Grass Cake",
         "House Salad",
         "Kuromi Crepe",
         "Maltese Canelé",
+        "Mandarin Crepe",
         "Mandarin Pearl Cake",
+        "Matcha Churro",
+        "Matcha Crepe",
         "Meat Burger",
         "Meat Sauce Pasta",
         "Mooncake",
@@ -446,7 +531,11 @@
         "My Melody Crepe",
         "Oyster Mushroom Pie",
         "Penny Bun Pie",
+        "Pineapple Sauce Churro",
+        "Pinkie Pie Cupcake",
         "Qiaogou",
+        "Rainbow Dash Cupcake",
+        "Rarity Cupcake",
         "Raspberry Pearl Cake",
         "Retriever Canelé",
         "Seafood Pizza",
@@ -454,9 +543,13 @@
         "Seashell Pearl Cake",
         "Septuple King Burger",
         "Shiitake Pie",
+        "Small Xmas Cake",
         "Smoked Fish Bagel",
         "Starfruit Pearl Cake",
-        "Tomato Seafood Soup"
+        "Strawberry Crepe",
+        "Strawberry Sauce Churro",
+        "Tomato Seafood Soup",
+        "Twilight Sparkle Cupcake"
       ],
       "image": "/img/crops/Wheat.webp"
     },

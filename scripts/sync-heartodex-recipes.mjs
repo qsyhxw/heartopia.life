@@ -36,7 +36,7 @@ function section(html, start, end) { const a = html.indexOf(start); if (a < 0) r
 async function detail(recipe) {
   const html = await (await request(`${base}/en/recipes/${recipe.slug}`)).text();
   const ingredientsBlock = section(html, 'Required Ingredients', '</main>');
-  const ingredients = [...ingredientsBlock.matchAll(/<a href="\/en\/(?:crops|ingredients|collectibles|items|fish|wild-animals)\/[^"?#]+"[\s\S]{0,2500}?<h4[^>]*>\s*([^<]+?)\s*<\/h4>[\s\S]{0,1000}?>\s*x(\d+)\s*</gi)].map((match) => ({ name: clean(match[1]), amount: Number(match[2]) }));
+  const ingredients = [...ingredientsBlock.matchAll(/<a href="\/en\/(?:crops|ingredients|collectibles|items|fish|wild-animals|recipes)\/[^"?#]+"[\s\S]{0,2500}?<h4[^>]*>\s*([^<]+?)\s*<\/h4>[\s\S]{0,1000}?>\s*x(\d+)\s*</gi)].map((match) => ({ name: clean(match[1]), amount: Number(match[2]) }));
   const marketBlock = section(html, 'Module: Market', 'Module:');
   const energyBlock = section(html, 'Energy &amp; Buffs', 'Module: Market');
   const market = numberList(marketBlock, /class="text-sm text-\[var\(--dark\)\]">\s*([\d.]+)\s*<\/span>/gi);
@@ -50,7 +50,7 @@ async function detail(recipe) {
 }
 
 function replaceData(html, list, details, count, date) {
-  html = html.replace(/Heartopia Recipes List: \d+ Cooking Recipes/g, `Heartopia Recipes List: ${count} Cooking Recipes`)
+  html = html.replace(/Heartopia Recipes List: (?:All )?\d+ Cooking Recipes/g, (m) => m.replace(/\d+/, String(count)))
     .replace(/A searchable collection of \d+ Heartopia recipes/g, `A searchable collection of ${count} Heartopia recipes`);
   const groups = [...new Set(list.map(item => item.category))].sort();
   html = html.replace(/const order=\[.*?\];const links=/s, () => 'const order=' + JSON.stringify(groups) + ';const links=');

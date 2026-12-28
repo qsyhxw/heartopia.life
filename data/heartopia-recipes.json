@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12",
-  "count": 227,
+  "generatedAt": "2026-12-28",
+  "count": 255,
   "recipes": [
     {
       "name": "Afternoon Tea",
@@ -224,6 +224,45 @@
       "eventTokens": []
     },
     {
+      "name": "Applejack Cupcake",
+      "level": 1,
+      "category": "My Little Pony",
+      "availability": "Finished Event",
+      "image": "/img/recipes/applejack-cupcake.webp",
+      "slug": "applejack-cupcake",
+      "ingredients": [
+        {
+          "name": "Apple",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Egg",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 1
+        }
+      ],
+      "market": [
+        590,
+        885,
+        1180,
+        2360
+      ],
+      "energy": [
+        60,
+        72,
+        84,
+        96
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Aurora Banquet",
       "level": 1,
       "category": "Winter Frost Season",
@@ -277,6 +316,45 @@
         90,
         105,
         120
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Beef Bourguignon",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/beef-bourguignon.webp",
+      "slug": "beef-bourguignon",
+      "ingredients": [
+        {
+          "name": "Meat",
+          "amount": 1
+        },
+        {
+          "name": "Premium Olive Oil",
+          "amount": 1
+        },
+        {
+          "name": "Carrot",
+          "amount": 1
+        },
+        {
+          "name": "Broccoli",
+          "amount": 1
+        }
+      ],
+      "market": [
+        560,
+        840,
+        1120,
+        2240
+      ],
+      "energy": [
+        55,
+        66,
+        77,
+        88
       ],
       "eventTokens": []
     },
@@ -1358,6 +1436,45 @@
       "eventTokens": []
     },
     {
+      "name": "Caprese Salad",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/caprese-salad.webp",
+      "slug": "caprese-salad",
+      "ingredients": [
+        {
+          "name": "Cheese",
+          "amount": 1
+        },
+        {
+          "name": "Broccoli",
+          "amount": 1
+        },
+        {
+          "name": "Premium Olive Oil",
+          "amount": 1
+        },
+        {
+          "name": "Tomato",
+          "amount": 1
+        }
+      ],
+      "market": [
+        340,
+        510,
+        680,
+        1360
+      ],
+      "energy": [
+        35,
+        42,
+        49,
+        56
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Caramel Popcorn Bucket",
       "level": 1,
       "category": "Dreamlight Cinematics",
@@ -1482,6 +1599,45 @@
       "eventTokens": []
     },
     {
+      "name": "Chocolate Crepe",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/chocolate-crepe.webp",
+      "slug": "chocolate-crepe",
+      "ingredients": [
+        {
+          "name": "Butter",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Cacao Bean",
+          "amount": 1
+        }
+      ],
+      "market": [
+        920,
+        1380,
+        1840,
+        3680
+      ],
+      "energy": [
+        90,
+        108,
+        126,
+        144
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Chocolate Mooncake",
       "level": 1,
       "category": "Autumn Moon Treasury",
@@ -1539,6 +1695,41 @@
       "eventTokens": []
     },
     {
+      "name": "Chocolate Sauce Churro",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/chocolate-sauce-churro.webp",
+      "slug": "chocolate-sauce-churro",
+      "ingredients": [
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Cooking Oil",
+          "amount": 1
+        }
+      ],
+      "market": [
+        1870,
+        2805,
+        3740,
+        7480
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Cinnamoroll Crepe",
       "level": 1,
       "category": "SANRIO CHARACTERS",
@@ -1570,6 +1761,76 @@
         2680
       ],
       "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Classic Churro",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/classic-churro.webp",
+      "slug": "classic-churro",
+      "ingredients": [
+        {
+          "name": "Cooking Oil",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        740,
+        1110,
+        1480,
+        2960
+      ],
+      "energy": [
+        75,
+        90,
+        105,
+        120
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Classic Crepe",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/classic-crepe.webp",
+      "slug": "classic-crepe",
+      "ingredients": [
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Butter",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 1
+        }
+      ],
+      "market": [
+        640,
+        960,
+        1280,
+        2560
+      ],
+      "energy": [
+        65,
+        78,
+        91,
+        104
+      ],
       "eventTokens": []
     },
     {
@@ -2254,6 +2515,45 @@
       "eventTokens": []
     },
     {
+      "name": "Fluttershy Cupcake",
+      "level": 1,
+      "category": "My Little Pony",
+      "availability": "Finished Event",
+      "image": "/img/recipes/fluttershy-cupcake.webp",
+      "slug": "fluttershy-cupcake",
+      "ingredients": [
+        {
+          "name": "Pineapple",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Egg",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        590,
+        885,
+        1180,
+        2360
+      ],
+      "energy": [
+        60,
+        72,
+        84,
+        96
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Fried Shrimp Sushi (Bancho's Pick)",
       "level": 1,
       "category": "Dave the Diver",
@@ -2417,6 +2717,41 @@
         5200
       ],
       "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Grape Sauce Churro",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/grape-sauce-churro.webp",
+      "slug": "grape-sauce-churro",
+      "ingredients": [
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Cooking Oil",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        2490,
+        3735,
+        4980,
+        9960
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
       "eventTokens": []
     },
     {
@@ -3150,6 +3485,130 @@
       "eventTokens": []
     },
     {
+      "name": "Hot Apple Black Tea",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/hot-apple-black-tea.webp",
+      "slug": "hot-apple-black-tea",
+      "ingredients": [
+        {
+          "name": "Apple",
+          "amount": 2
+        },
+        {
+          "name": "Tea Leaves",
+          "amount": 2
+        }
+      ],
+      "market": [
+        690,
+        1035,
+        1380,
+        2760
+      ],
+      "energy": [
+        70,
+        84,
+        98,
+        112
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Hot Berry Black Tea",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/hot-berry-black-tea.webp",
+      "slug": "hot-berry-black-tea",
+      "ingredients": [
+        {
+          "name": "Tea Leaves",
+          "amount": 2
+        },
+        {
+          "name": "Blueberry",
+          "amount": 1
+        },
+        {
+          "name": "Raspberry",
+          "amount": 1
+        }
+      ],
+      "market": [
+        660,
+        990,
+        1320,
+        2640
+      ],
+      "energy": [
+        65,
+        78,
+        91,
+        104
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Hot Fruit Black Tea",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/hot-fruit-black-tea.webp",
+      "slug": "hot-fruit-black-tea",
+      "ingredients": [
+        {
+          "name": "Tea Leaves",
+          "amount": 2
+        }
+      ],
+      "market": [
+        640,
+        960,
+        1280,
+        2560
+      ],
+      "energy": [
+        65,
+        78,
+        91,
+        104
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Hot Mandarin Black Tea",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/hot-mandarin-black-tea.webp",
+      "slug": "hot-mandarin-black-tea",
+      "ingredients": [
+        {
+          "name": "Mandarin",
+          "amount": 2
+        },
+        {
+          "name": "Tea Leaves",
+          "amount": 2
+        }
+      ],
+      "market": [
+        690,
+        1035,
+        1380,
+        2760
+      ],
+      "energy": [
+        70,
+        84,
+        98,
+        112
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "House Salad",
       "level": 1,
       "category": "Base Game",
@@ -3436,6 +3895,45 @@
       "eventTokens": []
     },
     {
+      "name": "Mandarin Crepe",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/mandarin-crepe.webp",
+      "slug": "mandarin-crepe",
+      "ingredients": [
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Mandarin",
+          "amount": 1
+        },
+        {
+          "name": "Butter",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        640,
+        960,
+        1280,
+        2560
+      ],
+      "energy": [
+        65,
+        78,
+        91,
+        104
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Mandarin Frosted Pancake",
       "level": 1,
       "category": "Winter Frost Season",
@@ -3593,6 +4091,84 @@
         1440
       ],
       "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Matcha Churro",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/matcha-churro.webp",
+      "slug": "matcha-churro",
+      "ingredients": [
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Matcha Powder",
+          "amount": 1
+        },
+        {
+          "name": "Cooking Oil",
+          "amount": 1
+        }
+      ],
+      "market": [
+        740,
+        1110,
+        1480,
+        2960
+      ],
+      "energy": [
+        75,
+        90,
+        105,
+        120
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Matcha Crepe",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/matcha-crepe.webp",
+      "slug": "matcha-crepe",
+      "ingredients": [
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Matcha Powder",
+          "amount": 1
+        },
+        {
+          "name": "Butter",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        840,
+        1260,
+        1680,
+        3360
+      ],
+      "energy": [
+        85,
+        102,
+        119,
+        136
+      ],
       "eventTokens": []
     },
     {
@@ -4451,6 +5027,41 @@
       "eventTokens": []
     },
     {
+      "name": "Pineapple Sauce Churro",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/pineapple-sauce-churro.webp",
+      "slug": "pineapple-sauce-churro",
+      "ingredients": [
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Cooking Oil",
+          "amount": 1
+        }
+      ],
+      "market": [
+        750,
+        1125,
+        1500,
+        3000
+      ],
+      "energy": [
+        75,
+        90,
+        105,
+        120
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Pineapple Verbena Pie",
       "level": 1,
       "category": "Modular Streets",
@@ -4482,6 +5093,45 @@
         1520
       ],
       "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Pinkie Pie Cupcake",
+      "level": 1,
+      "category": "My Little Pony",
+      "availability": "Finished Event",
+      "image": "/img/recipes/pinkie-pie-cupcake.webp",
+      "slug": "pinkie-pie-cupcake",
+      "ingredients": [
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Egg",
+          "amount": 1
+        },
+        {
+          "name": "Raspberry",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        590,
+        885,
+        1180,
+        2360
+      ],
+      "energy": [
+        60,
+        72,
+        84,
+        96
+      ],
       "eventTokens": []
     },
     {
@@ -4963,6 +5613,41 @@
       "eventTokens": []
     },
     {
+      "name": "Pumpkin Mont Blanc",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/pumpkin-mont-blanc.webp",
+      "slug": "pumpkin-mont-blanc",
+      "ingredients": [
+        {
+          "name": "Pumpkin",
+          "amount": 2
+        },
+        {
+          "name": "Cheese",
+          "amount": 1
+        },
+        {
+          "name": "Butter",
+          "amount": 1
+        }
+      ],
+      "market": [
+        410,
+        615,
+        820,
+        1640
+      ],
+      "energy": [
+        40,
+        48,
+        56,
+        64
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Purple Egg",
       "level": 1,
       "category": "Base Game",
@@ -5026,6 +5711,45 @@
       "eventTokens": []
     },
     {
+      "name": "Rainbow Dash Cupcake",
+      "level": 1,
+      "category": "My Little Pony",
+      "availability": "Finished Event",
+      "image": "/img/recipes/rainbow-dash-cupcake.webp",
+      "slug": "rainbow-dash-cupcake",
+      "ingredients": [
+        {
+          "name": "Egg",
+          "amount": 1
+        },
+        {
+          "name": "Blueberry",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        570,
+        855,
+        1140,
+        2280
+      ],
+      "energy": [
+        55,
+        66,
+        77,
+        88
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Rainbow Heart",
       "level": 1,
       "category": "Rainbow Verse",
@@ -5066,6 +5790,41 @@
         24,
         28,
         32
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Rarity Cupcake",
+      "level": 1,
+      "category": "My Little Pony",
+      "availability": "Finished Event",
+      "image": "/img/recipes/rarity-cupcake.webp",
+      "slug": "rarity-cupcake",
+      "ingredients": [
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 2
+        },
+        {
+          "name": "Egg",
+          "amount": 1
+        }
+      ],
+      "market": [
+        590,
+        885,
+        1180,
+        2360
+      ],
+      "energy": [
+        60,
+        72,
+        84,
+        96
       ],
       "eventTokens": []
     },
@@ -5327,6 +6086,45 @@
         54,
         63,
         72
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Roast Chicken",
+      "level": 1,
+      "category": "Xmas Gift",
+      "availability": "Active Event",
+      "image": "/img/recipes/roast-chicken.webp",
+      "slug": "roast-chicken",
+      "ingredients": [
+        {
+          "name": "Carrot",
+          "amount": 1
+        },
+        {
+          "name": "Corn",
+          "amount": 1
+        },
+        {
+          "name": "Lettuce",
+          "amount": 1
+        },
+        {
+          "name": "Premium Chicken",
+          "amount": 1
+        }
+      ],
+      "market": [
+        1310,
+        1965,
+        2620,
+        5240
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
       ],
       "eventTokens": []
     },
@@ -5726,6 +6524,45 @@
         42,
         49,
         56
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Small Xmas Cake",
+      "level": 1,
+      "category": "Xmas Gift",
+      "availability": "Active Event",
+      "image": "/img/recipes/small-xmas-cake.webp",
+      "slug": "small-xmas-cake",
+      "ingredients": [
+        {
+          "name": "Egg",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Strawberry",
+          "amount": 1
+        }
+      ],
+      "market": [
+        910,
+        1365,
+        1820,
+        3640
+      ],
+      "energy": [
+        45,
+        54,
+        63,
+        72
       ],
       "eventTokens": []
     },
@@ -6190,6 +7027,45 @@
       "eventTokens": []
     },
     {
+      "name": "Strawberry Crepe",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/strawberry-crepe.webp",
+      "slug": "strawberry-crepe",
+      "ingredients": [
+        {
+          "name": "Butter",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Strawberry",
+          "amount": 1
+        }
+      ],
+      "market": [
+        960,
+        1440,
+        1920,
+        3840
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Strawberry Jam",
       "level": 1,
       "category": "Base Game",
@@ -6240,6 +7116,76 @@
         4360
       ],
       "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Strawberry Santa Claus",
+      "level": 1,
+      "category": "Xmas Gift",
+      "availability": "Active Event",
+      "image": "/img/recipes/strawberry-santa-claus.webp",
+      "slug": "strawberry-santa-claus",
+      "ingredients": [
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Strawberry",
+          "amount": 2
+        },
+        {
+          "name": "Butter",
+          "amount": 1
+        }
+      ],
+      "market": [
+        1050,
+        1575,
+        2100,
+        4200
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Strawberry Sauce Churro",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/strawberry-sauce-churro.webp",
+      "slug": "strawberry-sauce-churro",
+      "ingredients": [
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Cooking Oil",
+          "amount": 1
+        }
+      ],
+      "market": [
+        2050,
+        3075,
+        4100,
+        8200
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
       "eventTokens": []
     },
     {
@@ -6642,6 +7588,45 @@
       "eventTokens": []
     },
     {
+      "name": "Twilight Sparkle Cupcake",
+      "level": 1,
+      "category": "My Little Pony",
+      "availability": "Finished Event",
+      "image": "/img/recipes/twilight-sparkle-cupcake.webp",
+      "slug": "twilight-sparkle-cupcake",
+      "ingredients": [
+        {
+          "name": "Egg",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Grape",
+          "amount": 1
+        }
+      ],
+      "market": [
+        1020,
+        1530,
+        2040,
+        4080
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Violet Roll Cake",
       "level": 1,
       "category": "Base Game",
@@ -6829,6 +7814,41 @@
         42,
         49,
         56
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Wonderful Holiday Combo",
+      "level": 1,
+      "category": "Whimsy Business Wave season",
+      "availability": "Active Event",
+      "image": "/img/recipes/wonderful-holiday-combo.webp",
+      "slug": "wonderful-holiday-combo",
+      "ingredients": [
+        {
+          "name": "Caprese Salad",
+          "amount": 1
+        },
+        {
+          "name": "Pumpkin Mont Blanc",
+          "amount": 1
+        },
+        {
+          "name": "Beef Bourguignon",
+          "amount": 1
+        }
+      ],
+      "market": [
+        2030,
+        3045,
+        4060,
+        8120
+      ],
+      "energy": [
+        60,
+        72,
+        84,
+        96
       ],
       "eventTokens": []
     },

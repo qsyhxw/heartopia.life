@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27",
-  "count": 705,
+  "generatedAt": "2026-12-28",
+  "count": 760,
   "typeOrder": [
     "fish",
     "insects",
@@ -43,6 +43,21 @@
       "listingHref": "/database/fish/?search=Anglerfish",
       "meta": "[EVENT] Sea Fishing | Lv. 2 | Sea Fishing | 2,560 G",
       "searchText": "anglerfish fish event sea fishing lv 2 sea fishing 2 560 g anglerfish rainbow sunny rainy day dawn dusk night golden 320 480 640 1 280 2 560"
+    },
+    {
+      "id": "fish:arapaima",
+      "name": "Arapaima",
+      "normalized": "arapaima",
+      "aliases": [
+        "Arapaima"
+      ],
+      "type": "Fish",
+      "typeKey": "fish",
+      "image": "/img/fish/Arapaima.webp",
+      "href": "/database/fish/?search=Arapaima",
+      "listingHref": "/database/fish/?search=Arapaima",
+      "meta": "Suburban Lake | Lv. 15 | Common | 6,800 G",
+      "searchText": "arapaima fish suburban lake lv 15 common 6 800 g arapaima rainbow sunny day dawn large 850 1 275 1 700 3 400 6 800"
     },
     {
       "id": "fish:arctic-char",
@@ -885,6 +900,21 @@
       "searchText": "goby fish east sea lv 4 common 1 200 g goby rainbow sunny rainy day dawn small 150 225 300 600 1 200"
     },
     {
+      "id": "fish:golden-bristlenose-pleco",
+      "name": "Golden Bristlenose Pleco",
+      "normalized": "golden bristlenose pleco",
+      "aliases": [
+        "Golden Bristlenose Pleco"
+      ],
+      "type": "Fish",
+      "typeKey": "fish",
+      "image": "/img/fish/Golden-Bristlenose-Pleco.webp",
+      "href": "/database/fish/?search=Golden%20Bristlenose%20Pleco",
+      "listingHref": "/database/fish/?search=Golden%20Bristlenose%20Pleco",
+      "meta": "Rainbow Fish Event, Onsen Mountain Lake | Lv. 1 | Whimsy Business Wave season | 1,240 G",
+      "searchText": "golden bristlenose pleco fish rainbow fish event onsen mountain lake lv 1 whimsy business wave season 1 240 g golden bristlenose pleco rainbow sunny rainy day dawn dusk night medium 155 232 310 620 1 240"
+    },
+    {
       "id": "fish:golden-cuttlefish",
       "name": "Golden Cuttlefish",
       "normalized": "golden cuttlefish",
@@ -928,6 +958,21 @@
       "listingHref": "/database/fish/?search=Golden%20King%20Crab",
       "meta": "[EVENT] Sea Fishing | Lv. 8 | Sea Fishing | 6,800 G",
       "searchText": "golden king crab fish event sea fishing lv 8 sea fishing 6 800 g golden king crab rainbow day dawn dusk night golden 850 1 275 1 700 3 400 6 800"
+    },
+    {
+      "id": "fish:golden-pink-guppy",
+      "name": "Golden Pink Guppy",
+      "normalized": "golden pink guppy",
+      "aliases": [
+        "Golden Pink Guppy"
+      ],
+      "type": "Fish",
+      "typeKey": "fish",
+      "image": "/img/fish/Golden-Pink-Guppy.webp",
+      "href": "/database/fish/?search=Golden%20Pink%20Guppy",
+      "listingHref": "/database/fish/?search=Golden%20Pink%20Guppy",
+      "meta": "Rainbow Fish Event, Onsen Mountain Lake | Lv. 1 | Whimsy Business Wave season | 800 G",
+      "searchText": "golden pink guppy fish rainbow fish event onsen mountain lake lv 1 whimsy business wave season 800 g golden pink guppy rainbow sunny rainy day dawn dusk night small 100 150 200 400 800"
     },
     {
       "id": "fish:goldfish",
@@ -1141,6 +1186,21 @@
       "searchText": "lionhead fish onsen mountain lake lv 11 common lionhead rainbow day dawn dusk night small check in game"
     },
     {
+      "id": "fish:longhorn-cowfish",
+      "name": "Longhorn Cowfish",
+      "normalized": "longhorn cowfish",
+      "aliases": [
+        "Longhorn Cowfish"
+      ],
+      "type": "Fish",
+      "typeKey": "fish",
+      "image": "/img/fish/Longhorn-Cowfish.webp",
+      "href": "/database/fish/?search=Longhorn%20Cowfish",
+      "listingHref": "/database/fish/?search=Longhorn%20Cowfish",
+      "meta": "Rainbow Fish Event | Lv. 1 | Whimsy Business Wave season | 1,200 G",
+      "searchText": "longhorn cowfish fish rainbow fish event lv 1 whimsy business wave season 1 200 g longhorn cowfish rainbow sunny rainy day dawn dusk night small 150 225 300 600 1 200"
+    },
+    {
       "id": "fish:mahi-mahi",
       "name": "Mahi-Mahi",
       "normalized": "mahi mahi",
@@ -1169,6 +1229,51 @@
       "listingHref": "/database/fish/?search=Mandarin%20Fish",
       "meta": "[EVENT] Call of Whales, Whale Sea | Lv. 1 | Call of Whales",
       "searchText": "mandarin fish fish event call of whales whale sea lv 1 call of whales mandarin fish rainbow sunny rainy day dawn dusk night and mdash and mdash"
+    },
+    {
+      "id": "fish:manta-ray",
+      "name": "Manta Ray",
+      "normalized": "manta ray",
+      "aliases": [
+        "Manta Ray"
+      ],
+      "type": "Fish",
+      "typeKey": "fish",
+      "image": "/img/fish/Manta-Ray.webp",
+      "href": "/database/fish/?search=Manta%20Ray",
+      "listingHref": "/database/fish/?search=Manta%20Ray",
+      "meta": "Zephyr Sea | Lv. 15 | Common | 6,800 G",
+      "searchText": "manta ray fish zephyr sea lv 15 common 6 800 g manta ray rainbow sunny day dusk large 850 1 275 1 700 3 400 6 800"
+    },
+    {
+      "id": "fish:marsh-crab",
+      "name": "Marsh Crab",
+      "normalized": "marsh crab",
+      "aliases": [
+        "Marsh Crab"
+      ],
+      "type": "Fish",
+      "typeKey": "fish",
+      "image": "/img/fish/Marsh-Crab.webp",
+      "href": "/database/fish/?search=Marsh%20Crab",
+      "listingHref": "/database/fish/?search=Marsh%20Crab",
+      "meta": "Suburban Lake | Lv. 7 | Common | 2,000 G",
+      "searchText": "marsh crab fish suburban lake lv 7 common 2 000 g marsh crab rainbow sunny rainy day dawn dusk night small 250 375 500 1 000 2 000"
+    },
+    {
+      "id": "fish:medaka",
+      "name": "Medaka",
+      "normalized": "medaka",
+      "aliases": [
+        "Medaka"
+      ],
+      "type": "Fish",
+      "typeKey": "fish",
+      "image": "/img/fish/Medaka.webp",
+      "href": "/database/fish/?search=Medaka",
+      "listingHref": "/database/fish/?search=Medaka",
+      "meta": "Rainbow Fish Event, Onsen Mountain Lake | Lv. 1 | Whimsy Business Wave season | 800 G",
+      "searchText": "medaka fish rainbow fish event onsen mountain lake lv 1 whimsy business wave season 800 g medaka rainbow sunny rainy day dawn dusk night small 100 150 200 400 800"
     },
     {
       "id": "fish:mediterranean-killifish",
@@ -1625,6 +1730,21 @@
       "searchText": "sea slug fish event call of whales neritic shoal event lv 1 call of whales sea slug rainbow sunny rainy day dawn dusk night and mdash and mdash"
     },
     {
+      "id": "fish:sea-star",
+      "name": "Sea Star",
+      "normalized": "sea star",
+      "aliases": [
+        "Sea Star"
+      ],
+      "type": "Fish",
+      "typeKey": "fish",
+      "image": "/img/fish/Sea-Star.webp",
+      "href": "/database/fish/?search=Sea%20Star",
+      "listingHref": "/database/fish/?search=Sea%20Star",
+      "meta": "Zephyr Sea, [EVENT] Sea Fishing | Lv. 6 | Common | 1,200 G",
+      "searchText": "sea star fish zephyr sea event sea fishing lv 6 common 1 200 g sea star rainbow rainy day dawn dusk night small 150 225 300 600 1 200"
+    },
+    {
       "id": "fish:sea-stickleback",
       "name": "Sea Stickleback",
       "normalized": "sea stickleback",
@@ -1638,6 +1758,21 @@
       "listingHref": "/database/fish/?search=Sea%20Stickleback",
       "meta": "Old Sea | Lv. 1 | Common | 400 G",
       "searchText": "sea stickleback fish old sea lv 1 common 400 g sea stickleback rainbow sunny rainy day dawn dusk night small 50 75 100 200 400"
+    },
+    {
+      "id": "fish:sea-urchin",
+      "name": "Sea Urchin",
+      "normalized": "sea urchin",
+      "aliases": [
+        "Sea Urchin"
+      ],
+      "type": "Fish",
+      "typeKey": "fish",
+      "image": "/img/fish/Sea-Urchin.webp",
+      "href": "/database/fish/?search=Sea%20Urchin",
+      "listingHref": "/database/fish/?search=Sea%20Urchin",
+      "meta": "Old Sea | Lv. 5 | Common | 1,200 G",
+      "searchText": "sea urchin fish old sea lv 5 common 1 200 g sea urchin rainbow rainy day dawn dusk night small 150 225 300 600 1 200"
     },
     {
       "id": "fish:seahorse",
@@ -1698,6 +1833,21 @@
       "listingHref": "/database/fish/?search=Skipjack%20Tuna",
       "meta": "Ocean | Lv. 1 | Common | 1,680 G",
       "searchText": "skipjack tuna fish ocean lv 1 common 1 680 g skipjack tuna rainbow sunny rainy day dawn dusk night large 210 315 420 840 1 680"
+    },
+    {
+      "id": "fish:sky-blue-ribbon-guppy",
+      "name": "Sky Blue Ribbon Guppy",
+      "normalized": "sky blue ribbon guppy",
+      "aliases": [
+        "Sky Blue Ribbon Guppy"
+      ],
+      "type": "Fish",
+      "typeKey": "fish",
+      "image": "/img/fish/Sky-Blue-Ribbon-Guppy.webp",
+      "href": "/database/fish/?search=Sky%20Blue%20Ribbon%20Guppy",
+      "listingHref": "/database/fish/?search=Sky%20Blue%20Ribbon%20Guppy",
+      "meta": "Rainbow Fish Event, Onsen Mountain Lake | Lv. 1 | Whimsy Business Wave season | 800 G",
+      "searchText": "sky blue ribbon guppy fish rainbow fish event onsen mountain lake lv 1 whimsy business wave season 800 g sky blue ribbon guppy rainbow sunny rainy day dawn dusk night small 100 150 200 400 800"
     },
     {
       "id": "fish:smooth-hammerhead",
@@ -3770,6 +3920,21 @@
       "searchText": "amur falcon bird crater lake ruins lv 10 common amur falcon rainbow sunny rainy day dawn dusk night"
     },
     {
+      "id": "birds:apple-green-opaline-lovebird",
+      "name": "Apple Green Opaline Lovebird",
+      "normalized": "apple green opaline lovebird",
+      "aliases": [
+        "Apple Green Opaline Lovebird"
+      ],
+      "type": "Bird",
+      "typeKey": "birds",
+      "image": "/img/birds/Apple-Green-Opaline-Lovebird.webp",
+      "href": "/database/birds/?search=Apple%20Green%20Opaline%20Lovebird",
+      "listingHref": "/database/birds/?search=Apple%20Green%20Opaline%20Lovebird",
+      "meta": "Forest Island | Lv. 1 | Whimsy Business Wave season",
+      "searchText": "apple green opaline lovebird bird forest island lv 1 whimsy business wave season apple green opaline lovebird rainbow sunny rainy day dawn dusk night"
+    },
+    {
       "id": "birds:apple-raven",
       "name": "Apple Raven",
       "normalized": "apple raven",
@@ -3919,6 +4084,21 @@
       "listingHref": "/database/birds/?search=Black%20Swan",
       "meta": "Suburban Lake | Lv. 13 | Common",
       "searchText": "black swan bird suburban lake lv 13 common black swan rainbow rainy day dawn dusk night"
+    },
+    {
+      "id": "birds:black-crested-titmouse",
+      "name": "Black-Crested Titmouse",
+      "normalized": "black crested titmouse",
+      "aliases": [
+        "Black-Crested Titmouse"
+      ],
+      "type": "Bird",
+      "typeKey": "birds",
+      "image": "/img/birds/Black-crested-Titmouse.webp",
+      "href": "/database/birds/?search=Black-Crested%20Titmouse",
+      "listingHref": "/database/birds/?search=Black-Crested%20Titmouse",
+      "meta": "Crater Lake | Lv. 7 | Common",
+      "searchText": "black crested titmouse bird crater lake lv 7 common black crested titmouse rainbow sunny rainy day dawn dusk night"
     },
     {
       "id": "birds:blue-brick-sparrow",
@@ -4311,6 +4491,21 @@
       "searchText": "european shag bird forest island lv 3 common european shag rainbow sunny rainy day dawn dusk night"
     },
     {
+      "id": "birds:fairy-pitta",
+      "name": "Fairy Pitta",
+      "normalized": "fairy pitta",
+      "aliases": [
+        "Fairy Pitta"
+      ],
+      "type": "Bird",
+      "typeKey": "birds",
+      "image": "/img/birds/Fairy-Pitta.webp",
+      "href": "/database/birds/?search=Fairy%20Pitta",
+      "listingHref": "/database/birds/?search=Fairy%20Pitta",
+      "meta": "Deer Tower | Lv. 15 | Common",
+      "searchText": "fairy pitta bird deer tower lv 15 common fairy pitta rainbow rainy day dusk"
+    },
+    {
       "id": "birds:gray-suit-dove",
       "name": "Gray Suit Dove",
       "normalized": "gray suit dove",
@@ -4519,6 +4714,21 @@
       "listingHref": "/database/birds/?search=Jambu%20Fruit%20Dove",
       "meta": "Suburbs | Lv. 7 | Common",
       "searchText": "jambu fruit dove bird suburbs lv 7 common jambu fruit dove rainbow sunny rainy day dawn dusk night"
+    },
+    {
+      "id": "birds:keel-billed-toucan",
+      "name": "Keel-Billed Toucan",
+      "normalized": "keel billed toucan",
+      "aliases": [
+        "Keel-Billed Toucan"
+      ],
+      "type": "Bird",
+      "typeKey": "birds",
+      "image": "/img/birds/Keel-billed-Toucan.webp",
+      "href": "/database/birds/?search=Keel-Billed%20Toucan",
+      "listingHref": "/database/birds/?search=Keel-Billed%20Toucan",
+      "meta": "Ruins | Lv. 15 | Common",
+      "searchText": "keel billed toucan bird ruins lv 15 common keel billed toucan rainbow sunny rainy day dusk"
     },
     {
       "id": "birds:king-eider",
@@ -4988,6 +5198,21 @@
       "searchText": "roseate spoonbill bird check in game lv 1 auto synced location pending roseate spoonbill rainbow sunny rainy check in game"
     },
     {
+      "id": "birds:rosy-faced-lovebird",
+      "name": "Rosy-Faced Lovebird",
+      "normalized": "rosy faced lovebird",
+      "aliases": [
+        "Rosy-Faced Lovebird"
+      ],
+      "type": "Bird",
+      "typeKey": "birds",
+      "image": "/img/birds/Rosy-Faced-Lovebird.webp",
+      "href": "/database/birds/?search=Rosy-Faced%20Lovebird",
+      "listingHref": "/database/birds/?search=Rosy-Faced%20Lovebird",
+      "meta": "Forest Jump Puzzle | Lv. 1 | Whimsy Business Wave season",
+      "searchText": "rosy faced lovebird bird forest jump puzzle lv 1 whimsy business wave season rosy faced lovebird rainbow sunny rainy day dawn dusk night"
+    },
+    {
       "id": "birds:ruddy-shelduck",
       "name": "Ruddy Shelduck",
       "normalized": "ruddy shelduck",
@@ -5123,6 +5348,21 @@
       "searchText": "striped suit dove bird event actor dove lv 1 dreamlight cinematics striped suit dove rainbow sunny rainy day dawn dusk night"
     },
     {
+      "id": "birds:sulphur-crested-cockatoo",
+      "name": "Sulphur-Crested Cockatoo",
+      "normalized": "sulphur crested cockatoo",
+      "aliases": [
+        "Sulphur-Crested Cockatoo"
+      ],
+      "type": "Bird",
+      "typeKey": "birds",
+      "image": "/img/birds/Sulphur-Crested-Cockatoo.webp",
+      "href": "/database/birds/?search=Sulphur-Crested%20Cockatoo",
+      "listingHref": "/database/birds/?search=Sulphur-Crested%20Cockatoo",
+      "meta": "Colorful Parrot Event | Lv. 1 | Whimsy Business Wave season",
+      "searchText": "sulphur crested cockatoo bird colorful parrot event lv 1 whimsy business wave season sulphur crested cockatoo rainbow sunny rainy day dawn dusk night"
+    },
+    {
       "id": "birds:tanzanian-woolly-bat",
       "name": "Tanzanian Woolly Bat",
       "normalized": "tanzanian woolly bat",
@@ -5153,6 +5393,21 @@
       "searchText": "tern bird east sea seaside lv 7 common tern rainbow day dawn dusk night"
     },
     {
+      "id": "birds:toco-toucan",
+      "name": "Toco Toucan",
+      "normalized": "toco toucan",
+      "aliases": [
+        "Toco Toucan"
+      ],
+      "type": "Bird",
+      "typeKey": "birds",
+      "image": "/img/birds/Toco-Toucan.webp",
+      "href": "/database/birds/?search=Toco%20Toucan",
+      "listingHref": "/database/birds/?search=Toco%20Toucan",
+      "meta": "Amethyst Beach | Lv. 6 | Common",
+      "searchText": "toco toucan bird amethyst beach lv 6 common toco toucan rainbow sunny rainy day dawn dusk night"
+    },
+    {
       "id": "birds:truffle-raven",
       "name": "Truffle Raven",
       "normalized": "truffle raven",
@@ -5168,6 +5423,21 @@
       "searchText": "truffle raven bird check in game lv 1 auto synced location pending truffle raven rainbow sunny rainy check in game"
     },
     {
+      "id": "birds:turquoise-isa-lovebird",
+      "name": "Turquoise Isa Lovebird",
+      "normalized": "turquoise isa lovebird",
+      "aliases": [
+        "Turquoise Isa Lovebird"
+      ],
+      "type": "Bird",
+      "typeKey": "birds",
+      "image": "/img/birds/Turquoise-Isa-Lovebird.webp",
+      "href": "/database/birds/?search=Turquoise%20Isa%20Lovebird",
+      "listingHref": "/database/birds/?search=Turquoise%20Isa%20Lovebird",
+      "meta": "Spirit-Oak Pine Forest | Lv. 1 | Whimsy Business Wave season",
+      "searchText": "turquoise isa lovebird bird spirit oak pine forest lv 1 whimsy business wave season turquoise isa lovebird rainbow sunny rainy day dawn dusk night"
+    },
+    {
       "id": "birds:verditer-flycatcher",
       "name": "Verditer Flycatcher",
       "normalized": "verditer flycatcher",
@@ -5181,6 +5451,21 @@
       "listingHref": "/database/birds/?search=Verditer%20Flycatcher",
       "meta": "Forest Jump Puzzle | Lv. 10 | Common",
       "searchText": "verditer flycatcher bird forest jump puzzle lv 10 common verditer flycatcher rainbow day dawn dusk night"
+    },
+    {
+      "id": "birds:victoria-crowned-pigeon",
+      "name": "Victoria Crowned Pigeon",
+      "normalized": "victoria crowned pigeon",
+      "aliases": [
+        "Victoria Crowned Pigeon"
+      ],
+      "type": "Bird",
+      "typeKey": "birds",
+      "image": "/img/birds/Victoria-Crowned-Pigeon.webp",
+      "href": "/database/birds/?search=Victoria%20Crowned%20Pigeon",
+      "listingHref": "/database/birds/?search=Victoria%20Crowned%20Pigeon",
+      "meta": "Deer Tower | Lv. 5 | Common",
+      "searchText": "victoria crowned pigeon bird deer tower lv 5 common victoria crowned pigeon rainbow sunny rainy day dawn dusk night"
     },
     {
       "id": "birds:violet-backed-starling",
@@ -5440,6 +5725,21 @@
       "searchText": "yellow bellied flycatcher bird fishing village square wharf lv 5 common yellow bellied flycatcher rainbow sunny rainy day dawn dusk night"
     },
     {
+      "id": "birds:yellow-peach-faced-lovebird",
+      "name": "Yellow Peach-Faced Lovebird",
+      "normalized": "yellow peach faced lovebird",
+      "aliases": [
+        "Yellow Peach-Faced Lovebird"
+      ],
+      "type": "Bird",
+      "typeKey": "birds",
+      "image": "/img/birds/Yellow-Peach-Faced-Lovebird.webp",
+      "href": "/database/birds/?search=Yellow%20Peach-Faced%20Lovebird",
+      "listingHref": "/database/birds/?search=Yellow%20Peach-Faced%20Lovebird",
+      "meta": "Deer Tower | Lv. 1 | Whimsy Business Wave season",
+      "searchText": "yellow peach faced lovebird bird deer tower lv 1 whimsy business wave season yellow peach faced lovebird rainbow sunny rainy day dawn dusk night"
+    },
+    {
       "id": "recipes:afternoon-tea",
       "name": "Afternoon Tea",
       "normalized": "afternoon tea",
@@ -5545,6 +5845,21 @@
       "searchText": "apple verbena pie recipe modular streets lv 1 1 560 g apple verbena pie finished event object object object object object object object object"
     },
     {
+      "id": "recipes:applejack-cupcake",
+      "name": "Applejack Cupcake",
+      "normalized": "applejack cupcake",
+      "aliases": [
+        "Applejack Cupcake"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/applejack-cupcake.webp",
+      "href": "/database/recipes/?search=Applejack%20Cupcake",
+      "listingHref": "/database/recipes/?search=Applejack%20Cupcake",
+      "meta": "My Little Pony | Lv. 1 | 2,360 G",
+      "searchText": "applejack cupcake recipe my little pony lv 1 2 360 g applejack cupcake finished event object object object object object object object object"
+    },
+    {
       "id": "recipes:aurora-banquet",
       "name": "Aurora Banquet",
       "normalized": "aurora banquet",
@@ -5573,6 +5888,21 @@
       "listingHref": "/database/recipes/?search=Baked%20Eggplant%20w%2F%20Meat",
       "meta": "Base Game | Lv. 9 | 4,920 G",
       "searchText": "baked eggplant w meat recipe base game lv 9 4 920 g baked eggplant w meat permanent object object object object object object"
+    },
+    {
+      "id": "recipes:beef-bourguignon",
+      "name": "Beef Bourguignon",
+      "normalized": "beef bourguignon",
+      "aliases": [
+        "Beef Bourguignon"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/beef-bourguignon.webp",
+      "href": "/database/recipes/?search=Beef%20Bourguignon",
+      "listingHref": "/database/recipes/?search=Beef%20Bourguignon",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 2,240 G",
+      "searchText": "beef bourguignon recipe whimsy business wave season lv 1 2 240 g beef bourguignon active event object object object object object object object object"
     },
     {
       "id": "recipes:bizarre-food",
@@ -6115,6 +6445,21 @@
       "searchText": "cape gooseberry hot cocoa recipe night of divination lv 1 960 g cape gooseberry hot cocoa finished event object object object object object object"
     },
     {
+      "id": "recipes:caprese-salad",
+      "name": "Caprese Salad",
+      "normalized": "caprese salad",
+      "aliases": [
+        "Caprese Salad"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/caprese-salad.webp",
+      "href": "/database/recipes/?search=Caprese%20Salad",
+      "listingHref": "/database/recipes/?search=Caprese%20Salad",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 1,360 G",
+      "searchText": "caprese salad recipe whimsy business wave season lv 1 1 360 g caprese salad active event object object object object object object object object"
+    },
+    {
       "id": "recipes:caramel-popcorn-bucket",
       "name": "Caramel Popcorn Bucket",
       "normalized": "caramel popcorn bucket",
@@ -6175,6 +6520,21 @@
       "searchText": "cheese crayfish stuffed crab claws recipe base game lv 13 5 760 g cheese crayfish stuffed crab claws permanent"
     },
     {
+      "id": "recipes:chocolate-crepe",
+      "name": "Chocolate Crepe",
+      "normalized": "chocolate crepe",
+      "aliases": [
+        "Chocolate Crepe"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/chocolate-crepe.webp",
+      "href": "/database/recipes/?search=Chocolate%20Crepe",
+      "listingHref": "/database/recipes/?search=Chocolate%20Crepe",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 3,680 G",
+      "searchText": "chocolate crepe recipe whimsy business wave season lv 1 3 680 g chocolate crepe active event object object object object object object object object"
+    },
+    {
       "id": "recipes:chocolate-mooncake",
       "name": "Chocolate Mooncake",
       "normalized": "chocolate mooncake",
@@ -6205,6 +6565,21 @@
       "searchText": "chocolate sauce recipe base game lv 1 5 600 g chocolate sauce permanent object object"
     },
     {
+      "id": "recipes:chocolate-sauce-churro",
+      "name": "Chocolate Sauce Churro",
+      "normalized": "chocolate sauce churro",
+      "aliases": [
+        "Chocolate Sauce Churro"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/chocolate-sauce-churro.webp",
+      "href": "/database/recipes/?search=Chocolate%20Sauce%20Churro",
+      "listingHref": "/database/recipes/?search=Chocolate%20Sauce%20Churro",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 7,480 G",
+      "searchText": "chocolate sauce churro recipe whimsy business wave season lv 1 7 480 g chocolate sauce churro active event object object object object object object"
+    },
+    {
       "id": "recipes:cinnamoroll-crepe",
       "name": "Cinnamoroll Crepe",
       "normalized": "cinnamoroll crepe",
@@ -6218,6 +6593,36 @@
       "listingHref": "/database/recipes/?search=Cinnamoroll%20Crepe",
       "meta": "SANRIO CHARACTERS | Lv. 1 | 2,680 G",
       "searchText": "cinnamoroll crepe recipe sanrio characters lv 1 2 680 g cinnamoroll crepe finished event object object object object object object object object"
+    },
+    {
+      "id": "recipes:classic-churro",
+      "name": "Classic Churro",
+      "normalized": "classic churro",
+      "aliases": [
+        "Classic Churro"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/classic-churro.webp",
+      "href": "/database/recipes/?search=Classic%20Churro",
+      "listingHref": "/database/recipes/?search=Classic%20Churro",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 2,960 G",
+      "searchText": "classic churro recipe whimsy business wave season lv 1 2 960 g classic churro active event object object object object object object"
+    },
+    {
+      "id": "recipes:classic-crepe",
+      "name": "Classic Crepe",
+      "normalized": "classic crepe",
+      "aliases": [
+        "Classic Crepe"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/classic-crepe.webp",
+      "href": "/database/recipes/?search=Classic%20Crepe",
+      "listingHref": "/database/recipes/?search=Classic%20Crepe",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 2,560 G",
+      "searchText": "classic crepe recipe whimsy business wave season lv 1 2 560 g classic crepe active event object object object object object object"
     },
     {
       "id": "recipes:cocoa-milk-tea",
@@ -6566,6 +6971,21 @@
       "searchText": "fish and chips recipe base game lv 2 370 g fish and chips permanent object object"
     },
     {
+      "id": "recipes:fluttershy-cupcake",
+      "name": "Fluttershy Cupcake",
+      "normalized": "fluttershy cupcake",
+      "aliases": [
+        "Fluttershy Cupcake"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/fluttershy-cupcake.webp",
+      "href": "/database/recipes/?search=Fluttershy%20Cupcake",
+      "listingHref": "/database/recipes/?search=Fluttershy%20Cupcake",
+      "meta": "My Little Pony | Lv. 1 | 2,360 G",
+      "searchText": "fluttershy cupcake recipe my little pony lv 1 2 360 g fluttershy cupcake finished event object object object object object object object object"
+    },
+    {
       "id": "recipes:fried-shrimp-sushi-bancho-s-pick",
       "name": "Fried Shrimp Sushi (Bancho's Pick)",
       "normalized": "fried shrimp sushi bancho s pick",
@@ -6655,6 +7075,21 @@
       "listingHref": "/database/recipes/?search=Grape%20Milkshake",
       "meta": "Base Game | Lv. 11 | 5,200 G",
       "searchText": "grape milkshake recipe base game lv 11 5 200 g grape milkshake permanent object object object object"
+    },
+    {
+      "id": "recipes:grape-sauce-churro",
+      "name": "Grape Sauce Churro",
+      "normalized": "grape sauce churro",
+      "aliases": [
+        "Grape Sauce Churro"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/grape-sauce-churro.webp",
+      "href": "/database/recipes/?search=Grape%20Sauce%20Churro",
+      "listingHref": "/database/recipes/?search=Grape%20Sauce%20Churro",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 9,960 G",
+      "searchText": "grape sauce churro recipe whimsy business wave season lv 1 9 960 g grape sauce churro active event object object object object object object"
     },
     {
       "id": "recipes:grape-verbena-pie",
@@ -7017,6 +7452,66 @@
       "searchText": "heart puppies con panna recipe maltese lv 1 4 880 g heart puppies con panna finished event object object"
     },
     {
+      "id": "recipes:hot-apple-black-tea",
+      "name": "Hot Apple Black Tea",
+      "normalized": "hot apple black tea",
+      "aliases": [
+        "Hot Apple Black Tea"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/hot-apple-black-tea.webp",
+      "href": "/database/recipes/?search=Hot%20Apple%20Black%20Tea",
+      "listingHref": "/database/recipes/?search=Hot%20Apple%20Black%20Tea",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 2,760 G",
+      "searchText": "hot apple black tea recipe whimsy business wave season lv 1 2 760 g hot apple black tea active event object object object object"
+    },
+    {
+      "id": "recipes:hot-berry-black-tea",
+      "name": "Hot Berry Black Tea",
+      "normalized": "hot berry black tea",
+      "aliases": [
+        "Hot Berry Black Tea"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/hot-berry-black-tea.webp",
+      "href": "/database/recipes/?search=Hot%20Berry%20Black%20Tea",
+      "listingHref": "/database/recipes/?search=Hot%20Berry%20Black%20Tea",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 2,640 G",
+      "searchText": "hot berry black tea recipe whimsy business wave season lv 1 2 640 g hot berry black tea active event object object object object object object"
+    },
+    {
+      "id": "recipes:hot-fruit-black-tea",
+      "name": "Hot Fruit Black Tea",
+      "normalized": "hot fruit black tea",
+      "aliases": [
+        "Hot Fruit Black Tea"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/hot-fruit-black-tea.webp",
+      "href": "/database/recipes/?search=Hot%20Fruit%20Black%20Tea",
+      "listingHref": "/database/recipes/?search=Hot%20Fruit%20Black%20Tea",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 2,560 G",
+      "searchText": "hot fruit black tea recipe whimsy business wave season lv 1 2 560 g hot fruit black tea active event object object"
+    },
+    {
+      "id": "recipes:hot-mandarin-black-tea",
+      "name": "Hot Mandarin Black Tea",
+      "normalized": "hot mandarin black tea",
+      "aliases": [
+        "Hot Mandarin Black Tea"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/hot-mandarin-black-tea.webp",
+      "href": "/database/recipes/?search=Hot%20Mandarin%20Black%20Tea",
+      "listingHref": "/database/recipes/?search=Hot%20Mandarin%20Black%20Tea",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 2,760 G",
+      "searchText": "hot mandarin black tea recipe whimsy business wave season lv 1 2 760 g hot mandarin black tea active event object object object object"
+    },
+    {
       "id": "recipes:house-salad",
       "name": "House Salad",
       "normalized": "house salad",
@@ -7167,6 +7662,21 @@
       "searchText": "maltese con panna recipe maltese lv 1 2 080 g maltese con panna finished event object object"
     },
     {
+      "id": "recipes:mandarin-crepe",
+      "name": "Mandarin Crepe",
+      "normalized": "mandarin crepe",
+      "aliases": [
+        "Mandarin Crepe"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/mandarin-crepe.webp",
+      "href": "/database/recipes/?search=Mandarin%20Crepe",
+      "listingHref": "/database/recipes/?search=Mandarin%20Crepe",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 2,560 G",
+      "searchText": "mandarin crepe recipe whimsy business wave season lv 1 2 560 g mandarin crepe active event object object object object object object object object"
+    },
+    {
       "id": "recipes:mandarin-frosted-pancake",
       "name": "Mandarin Frosted Pancake",
       "normalized": "mandarin frosted pancake",
@@ -7240,6 +7750,36 @@
       "listingHref": "/database/recipes/?search=Mandarin%20Verbena%20Pie",
       "meta": "Modular Streets | Lv. 1 | 1,440 G",
       "searchText": "mandarin verbena pie recipe modular streets lv 1 1 440 g mandarin verbena pie finished event object object object object object object object object"
+    },
+    {
+      "id": "recipes:matcha-churro",
+      "name": "Matcha Churro",
+      "normalized": "matcha churro",
+      "aliases": [
+        "Matcha Churro"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/matcha-churro.webp",
+      "href": "/database/recipes/?search=Matcha%20Churro",
+      "listingHref": "/database/recipes/?search=Matcha%20Churro",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 2,960 G",
+      "searchText": "matcha churro recipe whimsy business wave season lv 1 2 960 g matcha churro active event object object object object object object object object"
+    },
+    {
+      "id": "recipes:matcha-crepe",
+      "name": "Matcha Crepe",
+      "normalized": "matcha crepe",
+      "aliases": [
+        "Matcha Crepe"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/matcha-crepe.webp",
+      "href": "/database/recipes/?search=Matcha%20Crepe",
+      "listingHref": "/database/recipes/?search=Matcha%20Crepe",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 3,360 G",
+      "searchText": "matcha crepe recipe whimsy business wave season lv 1 3 360 g matcha crepe active event object object object object object object object object"
     },
     {
       "id": "recipes:matcha-green-milk-tea",
@@ -7679,6 +8219,21 @@
       "searchText": "pineapple milkshake recipe base game lv 11 1 760 g pineapple milkshake permanent object object object object"
     },
     {
+      "id": "recipes:pineapple-sauce-churro",
+      "name": "Pineapple Sauce Churro",
+      "normalized": "pineapple sauce churro",
+      "aliases": [
+        "Pineapple Sauce Churro"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/pineapple-sauce-churro.webp",
+      "href": "/database/recipes/?search=Pineapple%20Sauce%20Churro",
+      "listingHref": "/database/recipes/?search=Pineapple%20Sauce%20Churro",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 3,000 G",
+      "searchText": "pineapple sauce churro recipe whimsy business wave season lv 1 3 000 g pineapple sauce churro active event object object object object object object"
+    },
+    {
       "id": "recipes:pineapple-verbena-pie",
       "name": "Pineapple Verbena Pie",
       "normalized": "pineapple verbena pie",
@@ -7692,6 +8247,21 @@
       "listingHref": "/database/recipes/?search=Pineapple%20Verbena%20Pie",
       "meta": "Modular Streets | Lv. 1 | 1,520 G",
       "searchText": "pineapple verbena pie recipe modular streets lv 1 1 520 g pineapple verbena pie finished event object object object object object object object object"
+    },
+    {
+      "id": "recipes:pinkie-pie-cupcake",
+      "name": "Pinkie Pie Cupcake",
+      "normalized": "pinkie pie cupcake",
+      "aliases": [
+        "Pinkie Pie Cupcake"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/pinkie-pie-cupcake.webp",
+      "href": "/database/recipes/?search=Pinkie%20Pie%20Cupcake",
+      "listingHref": "/database/recipes/?search=Pinkie%20Pie%20Cupcake",
+      "meta": "My Little Pony | Lv. 1 | 2,360 G",
+      "searchText": "pinkie pie cupcake recipe my little pony lv 1 2 360 g pinkie pie cupcake finished event object object object object object object object object"
     },
     {
       "id": "recipes:prickly-pear-and-apple-juice",
@@ -7919,6 +8489,21 @@
       "searchText": "primitive feast combo recipe echo of ancients lv 1 5 200 g primitive feast combo finished event"
     },
     {
+      "id": "recipes:pumpkin-mont-blanc",
+      "name": "Pumpkin Mont Blanc",
+      "normalized": "pumpkin mont blanc",
+      "aliases": [
+        "Pumpkin Mont Blanc"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/pumpkin-mont-blanc.webp",
+      "href": "/database/recipes/?search=Pumpkin%20Mont%20Blanc",
+      "listingHref": "/database/recipes/?search=Pumpkin%20Mont%20Blanc",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 1,640 G",
+      "searchText": "pumpkin mont blanc recipe whimsy business wave season lv 1 1 640 g pumpkin mont blanc active event object object object object object object"
+    },
+    {
       "id": "recipes:purple-egg",
       "name": "Purple Egg",
       "normalized": "purple egg",
@@ -7949,6 +8534,21 @@
       "searchText": "qiaogou recipe qixi fair lv 1 3 320 g qiaogou finished event object object object object object object"
     },
     {
+      "id": "recipes:rainbow-dash-cupcake",
+      "name": "Rainbow Dash Cupcake",
+      "normalized": "rainbow dash cupcake",
+      "aliases": [
+        "Rainbow Dash Cupcake"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/rainbow-dash-cupcake.webp",
+      "href": "/database/recipes/?search=Rainbow%20Dash%20Cupcake",
+      "listingHref": "/database/recipes/?search=Rainbow%20Dash%20Cupcake",
+      "meta": "My Little Pony | Lv. 1 | 2,280 G",
+      "searchText": "rainbow dash cupcake recipe my little pony lv 1 2 280 g rainbow dash cupcake finished event object object object object object object object object"
+    },
+    {
       "id": "recipes:rainbow-heart",
       "name": "Rainbow Heart",
       "normalized": "rainbow heart",
@@ -7977,6 +8577,21 @@
       "listingHref": "/database/recipes/?search=Rainbow%20Spark",
       "meta": "Rainbow Verse | Lv. 1 | 680 G",
       "searchText": "rainbow spark recipe rainbow verse lv 1 680 g rainbow spark finished event"
+    },
+    {
+      "id": "recipes:rarity-cupcake",
+      "name": "Rarity Cupcake",
+      "normalized": "rarity cupcake",
+      "aliases": [
+        "Rarity Cupcake"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/rarity-cupcake.webp",
+      "href": "/database/recipes/?search=Rarity%20Cupcake",
+      "listingHref": "/database/recipes/?search=Rarity%20Cupcake",
+      "meta": "My Little Pony | Lv. 1 | 2,360 G",
+      "searchText": "rarity cupcake recipe my little pony lv 1 2 360 g rarity cupcake finished event object object object object object object"
     },
     {
       "id": "recipes:raspberry-frosted-pancake",
@@ -8097,6 +8712,21 @@
       "listingHref": "/database/recipes/?search=Retriever%20Con%20Panna",
       "meta": "Maltese | Lv. 1 | 2,080 G",
       "searchText": "retriever con panna recipe maltese lv 1 2 080 g retriever con panna finished event object object object object"
+    },
+    {
+      "id": "recipes:roast-chicken",
+      "name": "Roast Chicken",
+      "normalized": "roast chicken",
+      "aliases": [
+        "Roast Chicken"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/roast-chicken.webp",
+      "href": "/database/recipes/?search=Roast%20Chicken",
+      "listingHref": "/database/recipes/?search=Roast%20Chicken",
+      "meta": "Xmas Gift | Lv. 1 | 5,240 G",
+      "searchText": "roast chicken recipe xmas gift lv 1 5 240 g roast chicken active event object object object object object object object object"
     },
     {
       "id": "recipes:romaine-lettuce-taco",
@@ -8292,6 +8922,21 @@
       "listingHref": "/database/recipes/?search=Shiitake%20Pie",
       "meta": "Base Game | Lv. 1 | 2,000 G",
       "searchText": "shiitake pie recipe base game lv 1 2 000 g shiitake pie permanent object object object object object object"
+    },
+    {
+      "id": "recipes:small-xmas-cake",
+      "name": "Small Xmas Cake",
+      "normalized": "small xmas cake",
+      "aliases": [
+        "Small Xmas Cake"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/small-xmas-cake.webp",
+      "href": "/database/recipes/?search=Small%20Xmas%20Cake",
+      "listingHref": "/database/recipes/?search=Small%20Xmas%20Cake",
+      "meta": "Xmas Gift | Lv. 1 | 3,640 G",
+      "searchText": "small xmas cake recipe xmas gift lv 1 3 640 g small xmas cake active event object object object object object object object object"
     },
     {
       "id": "recipes:smoked-fish-bagel",
@@ -8504,6 +9149,21 @@
       "searchText": "steamed king crab recipe base game lv 10 7 960 g steamed king crab permanent object object object object"
     },
     {
+      "id": "recipes:strawberry-crepe",
+      "name": "Strawberry Crepe",
+      "normalized": "strawberry crepe",
+      "aliases": [
+        "Strawberry Crepe"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/strawberry-crepe.webp",
+      "href": "/database/recipes/?search=Strawberry%20Crepe",
+      "listingHref": "/database/recipes/?search=Strawberry%20Crepe",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 3,840 G",
+      "searchText": "strawberry crepe recipe whimsy business wave season lv 1 3 840 g strawberry crepe active event object object object object object object object object"
+    },
+    {
       "id": "recipes:strawberry-jam",
       "name": "Strawberry Jam",
       "normalized": "strawberry jam",
@@ -8532,6 +9192,36 @@
       "listingHref": "/database/recipes/?search=Strawberry%20Milkshake",
       "meta": "Base Game | Lv. 11 | 4,360 G",
       "searchText": "strawberry milkshake recipe base game lv 11 4 360 g strawberry milkshake permanent object object object object"
+    },
+    {
+      "id": "recipes:strawberry-santa-claus",
+      "name": "Strawberry Santa Claus",
+      "normalized": "strawberry santa claus",
+      "aliases": [
+        "Strawberry Santa Claus"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/strawberry-santa-claus.webp",
+      "href": "/database/recipes/?search=Strawberry%20Santa%20Claus",
+      "listingHref": "/database/recipes/?search=Strawberry%20Santa%20Claus",
+      "meta": "Xmas Gift | Lv. 1 | 4,200 G",
+      "searchText": "strawberry santa claus recipe xmas gift lv 1 4 200 g strawberry santa claus active event object object object object object object"
+    },
+    {
+      "id": "recipes:strawberry-sauce-churro",
+      "name": "Strawberry Sauce Churro",
+      "normalized": "strawberry sauce churro",
+      "aliases": [
+        "Strawberry Sauce Churro"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/strawberry-sauce-churro.webp",
+      "href": "/database/recipes/?search=Strawberry%20Sauce%20Churro",
+      "listingHref": "/database/recipes/?search=Strawberry%20Sauce%20Churro",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 8,200 G",
+      "searchText": "strawberry sauce churro recipe whimsy business wave season lv 1 8 200 g strawberry sauce churro active event object object object object object object"
     },
     {
       "id": "recipes:strawberry-verbena-pie",
@@ -8729,6 +9419,21 @@
       "searchText": "triangle red bean zongzi recipe midsummer rhyme lv 1 1 040 g triangle red bean zongzi finished event object object object object object object"
     },
     {
+      "id": "recipes:twilight-sparkle-cupcake",
+      "name": "Twilight Sparkle Cupcake",
+      "normalized": "twilight sparkle cupcake",
+      "aliases": [
+        "Twilight Sparkle Cupcake"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/twilight-sparkle-cupcake.webp",
+      "href": "/database/recipes/?search=Twilight%20Sparkle%20Cupcake",
+      "listingHref": "/database/recipes/?search=Twilight%20Sparkle%20Cupcake",
+      "meta": "My Little Pony | Lv. 1 | 4,080 G",
+      "searchText": "twilight sparkle cupcake recipe my little pony lv 1 4 080 g twilight sparkle cupcake finished event object object object object object object object object"
+    },
+    {
       "id": "recipes:violet-roll-cake",
       "name": "Violet Roll Cake",
       "normalized": "violet roll cake",
@@ -8832,6 +9537,21 @@
       "listingHref": "/database/recipes/?search=Wild%20Vegetable%20Celtuce%20Taco",
       "meta": "Dreamlight Cinematics | Lv. 1 | 1,320 G",
       "searchText": "wild vegetable celtuce taco recipe dreamlight cinematics lv 1 1 320 g wild vegetable celtuce taco finished event"
+    },
+    {
+      "id": "recipes:wonderful-holiday-combo",
+      "name": "Wonderful Holiday Combo",
+      "normalized": "wonderful holiday combo",
+      "aliases": [
+        "Wonderful Holiday Combo"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/wonderful-holiday-combo.webp",
+      "href": "/database/recipes/?search=Wonderful%20Holiday%20Combo",
+      "listingHref": "/database/recipes/?search=Wonderful%20Holiday%20Combo",
+      "meta": "Whimsy Business Wave season | Lv. 1 | 8,120 G",
+      "searchText": "wonderful holiday combo recipe whimsy business wave season lv 1 8 120 g wonderful holiday combo active event object object object object object object"
     },
     {
       "id": "recipes:yellow-roll-cake",
@@ -8950,8 +9670,8 @@
       "image": "/img/ingredients/Butter.webp",
       "href": "/database/ingredients/?search=Butter",
       "listingHref": "/database/ingredients/?search=Butter",
-      "meta": "Common | 150 G | 16 recipes",
-      "searchText": "butter ingredient common 150 g 16 recipes butter available"
+      "meta": "Common | 150 G | 26 recipes",
+      "searchText": "butter ingredient common 150 g 26 recipes butter available"
     },
     {
       "id": "ingredients:cheese",
@@ -8965,8 +9685,8 @@
       "image": "/img/ingredients/Cheese.webp",
       "href": "/database/ingredients/?search=Cheese",
       "listingHref": "/database/ingredients/?search=Cheese",
-      "meta": "Common | 100 G | 5 recipes",
-      "searchText": "cheese ingredient common 100 g 5 recipes cheese available"
+      "meta": "Common | 100 G | 7 recipes",
+      "searchText": "cheese ingredient common 100 g 7 recipes cheese available"
     },
     {
       "id": "ingredients:cinnamon-cocoa-powder",
@@ -8995,8 +9715,8 @@
       "image": "/img/ingredients/Coffee-Beans.webp",
       "href": "/database/ingredients/?search=Coffee%20Beans",
       "listingHref": "/database/ingredients/?search=Coffee%20Beans",
-      "meta": "Common | 50 G | 7 recipes",
-      "searchText": "coffee beans ingredient common 50 g 7 recipes coffee beans available"
+      "meta": "Common | 50 G | 8 recipes",
+      "searchText": "coffee beans ingredient common 50 g 8 recipes coffee beans available"
     },
     {
       "id": "ingredients:concentrated-date-paste",
@@ -9040,8 +9760,8 @@
       "image": "/img/ingredients/Cooking-Oil.webp",
       "href": "/database/ingredients/?search=Cooking%20Oil",
       "listingHref": "/database/ingredients/?search=Cooking%20Oil",
-      "meta": "Common | 100 G | 1 recipe",
-      "searchText": "cooking oil ingredient common 100 g 1 recipe cooking oil available"
+      "meta": "Common | 100 G | 10 recipes",
+      "searchText": "cooking oil ingredient common 100 g 10 recipes cooking oil available"
     },
     {
       "id": "ingredients:egg",
@@ -9055,8 +9775,8 @@
       "image": "/img/ingredients/Egg.webp",
       "href": "/database/ingredients/?search=Egg",
       "listingHref": "/database/ingredients/?search=Egg",
-      "meta": "Common | 100 G | 39 recipes",
-      "searchText": "egg ingredient common 100 g 39 recipes egg available"
+      "meta": "Common | 100 G | 53 recipes",
+      "searchText": "egg ingredient common 100 g 53 recipes egg available"
     },
     {
       "id": "ingredients:frosted",
@@ -9145,8 +9865,8 @@
       "image": "/img/ingredients/Meat.webp",
       "href": "/database/ingredients/?search=Meat",
       "listingHref": "/database/ingredients/?search=Meat",
-      "meta": "Common | 200 G | 7 recipes",
-      "searchText": "meat ingredient common 200 g 7 recipes meat available"
+      "meta": "Common | 200 G | 14 recipes",
+      "searchText": "meat ingredient common 200 g 14 recipes meat available"
     },
     {
       "id": "ingredients:milk",
@@ -9160,8 +9880,8 @@
       "image": "/img/ingredients/Milk.webp",
       "href": "/database/ingredients/?search=Milk",
       "listingHref": "/database/ingredients/?search=Milk",
-      "meta": "Common | 50 G | 48 recipes",
-      "searchText": "milk ingredient common 50 g 48 recipes milk available"
+      "meta": "Common | 50 G | 92 recipes",
+      "searchText": "milk ingredient common 50 g 92 recipes milk available"
     },
     {
       "id": "ingredients:orange-sugar",
@@ -9205,8 +9925,38 @@
       "image": "/img/ingredients/Pasteurized-Egg.webp",
       "href": "/database/ingredients/?search=Pasteurized%20Egg",
       "listingHref": "/database/ingredients/?search=Pasteurized%20Egg",
-      "meta": "Winter Frost Season | 100 G | 2 recipes",
-      "searchText": "pasteurized egg ingredient winter frost season 100 g 2 recipes pasteurized egg available"
+      "meta": "Winter Frost Season | 100 G | 3 recipes",
+      "searchText": "pasteurized egg ingredient winter frost season 100 g 3 recipes pasteurized egg available"
+    },
+    {
+      "id": "ingredients:premium-chicken",
+      "name": "Premium Chicken",
+      "normalized": "premium chicken",
+      "aliases": [
+        "Premium Chicken"
+      ],
+      "type": "Ingredient",
+      "typeKey": "ingredients",
+      "image": "/img/ingredients/Premium-Chicken.webp",
+      "href": "/database/ingredients/?search=Premium%20Chicken",
+      "listingHref": "/database/ingredients/?search=Premium%20Chicken",
+      "meta": "Xmas Gift | 100 G | 1 recipe",
+      "searchText": "premium chicken ingredient xmas gift 100 g 1 recipe premium chicken available"
+    },
+    {
+      "id": "ingredients:premium-olive-oil",
+      "name": "Premium Olive Oil",
+      "normalized": "premium olive oil",
+      "aliases": [
+        "Premium Olive Oil"
+      ],
+      "type": "Ingredient",
+      "typeKey": "ingredients",
+      "image": "/img/ingredients/Premium-Olive-Oil.webp",
+      "href": "/database/ingredients/?search=Premium%20Olive%20Oil",
+      "listingHref": "/database/ingredients/?search=Premium%20Olive%20Oil",
+      "meta": "Whimsy Business Wave season | 100 G | 2 recipes",
+      "searchText": "premium olive oil ingredient whimsy business wave season 100 g 2 recipes premium olive oil available"
     },
     {
       "id": "ingredients:red-bean",
@@ -9250,8 +10000,8 @@
       "image": "/img/ingredients/Rice-Flour.webp",
       "href": "/database/ingredients/?search=Rice%20Flour",
       "listingHref": "/database/ingredients/?search=Rice%20Flour",
-      "meta": "Common | 50 G",
-      "searchText": "rice flour ingredient common 50 g rice flour available"
+      "meta": "Common | 50 G | 2 recipes",
+      "searchText": "rice flour ingredient common 50 g 2 recipes rice flour available"
     },
     {
       "id": "ingredients:salsa-sauce",
@@ -9310,8 +10060,8 @@
       "image": "/img/ingredients/Tea-Leaves.webp",
       "href": "/database/ingredients/?search=Tea%20Leaves",
       "listingHref": "/database/ingredients/?search=Tea%20Leaves",
-      "meta": "Common | 250 G | 11 recipes",
-      "searchText": "tea leaves ingredient common 250 g 11 recipes tea leaves available"
+      "meta": "Common | 250 G | 16 recipes",
+      "searchText": "tea leaves ingredient common 250 g 16 recipes tea leaves available"
     },
     {
       "id": "ingredients:tom-yum-paste",
@@ -10173,6 +10923,21 @@
       "searchText": "avocado crop fruit 180 g 13h avocado long 8 hours or more crayfish avocado cup"
     },
     {
+      "id": "crops:broccoli",
+      "name": "Broccoli",
+      "normalized": "broccoli",
+      "aliases": [
+        "Broccoli"
+      ],
+      "type": "Crop",
+      "typeKey": "crops",
+      "image": "/img/crops/Broccoli.webp",
+      "href": "/database/crops/?search=Broccoli",
+      "listingHref": "/database/crops/?search=Broccoli",
+      "meta": "Whimsy Business Wave season | 10 G | 15m",
+      "searchText": "broccoli crop whimsy business wave season 10 g 15m broccoli quick up to 1 hour beef bourguignon caprese salad"
+    },
+    {
       "id": "crops:cacao-bean",
       "name": "Cacao Bean",
       "normalized": "cacao bean",
@@ -10185,7 +10950,7 @@
       "href": "/database/crops/?search=Cacao%20Bean",
       "listingHref": "/database/crops/?search=Cacao%20Bean",
       "meta": "Specialty | 110 G | 5h",
-      "searchText": "cacao bean crop specialty 110 g 5h cacao bean medium 2 to 6 hours chocolate mooncake chocolate sauce cocoa milk tea cocoa milkshake mellow black tea milkshake"
+      "searchText": "cacao bean crop specialty 110 g 5h cacao bean medium 2 to 6 hours chocolate crepe chocolate mooncake chocolate sauce cocoa milk tea cocoa milkshake mellow black tea milkshake"
     },
     {
       "id": "crops:cape-gooseberry",
@@ -10215,7 +10980,22 @@
       "href": "/database/crops/?search=Carrot",
       "listingHref": "/database/crops/?search=Carrot",
       "meta": "Vegetable | 50 G | 2h",
-      "searchText": "carrot crop vegetable 50 g 2h carrot medium 2 to 6 hours carrot cake creamy pumpkin carrot soup grilled meat and carrots house salad smoked fish bagel"
+      "searchText": "carrot crop vegetable 50 g 2h carrot medium 2 to 6 hours beef bourguignon carrot cake creamy pumpkin carrot soup grilled meat and carrots house salad roast chicken smoked fish bagel"
+    },
+    {
+      "id": "crops:cherry",
+      "name": "Cherry",
+      "normalized": "cherry",
+      "aliases": [
+        "Cherry"
+      ],
+      "type": "Crop",
+      "typeKey": "crops",
+      "image": "/img/crops/Cherry.webp",
+      "href": "/database/crops/?search=Cherry",
+      "listingHref": "/database/crops/?search=Cherry",
+      "meta": "Fruit | 175 G | 13h",
+      "searchText": "cherry crop fruit 175 g 13h cherry long 8 hours or more"
     },
     {
       "id": "crops:corn",
@@ -10230,7 +11010,22 @@
       "href": "/database/crops/corn/",
       "listingHref": "/database/crops/?search=Corn",
       "meta": "Grain | 170 G | 12h",
-      "searchText": "corn crop grain 170 g 12h corn long 8 hours or more caramel popcorn bucket corn soup creamy pumpkin corn soup grilled meat and corn house salad savory popcorn bucket"
+      "searchText": "corn crop grain 170 g 12h corn long 8 hours or more caramel popcorn bucket corn soup creamy pumpkin corn soup grilled meat and corn house salad roast chicken savory popcorn bucket"
+    },
+    {
+      "id": "crops:cucumber",
+      "name": "Cucumber",
+      "normalized": "cucumber",
+      "aliases": [
+        "Cucumber"
+      ],
+      "type": "Crop",
+      "typeKey": "crops",
+      "image": "/img/crops/Cucumber.webp",
+      "href": "/database/crops/?search=Cucumber",
+      "listingHref": "/database/crops/?search=Cucumber",
+      "meta": "Vegetable | 75 G | 3h",
+      "searchText": "cucumber crop vegetable 75 g 3h cucumber medium 2 to 6 hours"
     },
     {
       "id": "crops:eggplant",
@@ -10260,7 +11055,22 @@
       "href": "/database/crops/grape/",
       "listingHref": "/database/crops/?search=Grape",
       "meta": "Fruit | 160 G | 10h",
-      "searchText": "grape crop fruit 160 g 10h grape long 8 hours or more afternoon tea brick bowl fruit shaved ice brick bowl grape shaved ice cape gooseberry and grape hot cocoa fruit verbena pie grape jam grape milkshake grape verbena pie milkshake mixed jam original frosted pancake prickly pear and grape juice purple egg rainbow heart rainbow spark springday fruit black tea springday grape black tea"
+      "searchText": "grape crop fruit 160 g 10h grape long 8 hours or more afternoon tea brick bowl fruit shaved ice brick bowl grape shaved ice cape gooseberry and grape hot cocoa fruit verbena pie grape jam grape milkshake grape verbena pie milkshake mixed jam original frosted pancake prickly pear and grape juice purple egg rainbow heart rainbow spark springday fruit black tea springday grape black tea twilight sparkle cupcake"
+    },
+    {
+      "id": "crops:lemon",
+      "name": "Lemon",
+      "normalized": "lemon",
+      "aliases": [
+        "Lemon"
+      ],
+      "type": "Crop",
+      "typeKey": "crops",
+      "image": "/img/crops/Lemon.webp",
+      "href": "/database/crops/?search=Lemon",
+      "listingHref": "/database/crops/?search=Lemon",
+      "meta": "Fruit | 150 G | 9h",
+      "searchText": "lemon crop fruit 150 g 9h lemon long 8 hours or more"
     },
     {
       "id": "crops:lemon-verbena",
@@ -10290,7 +11100,22 @@
       "href": "/database/crops/?search=Lettuce",
       "listingHref": "/database/crops/?search=Lettuce",
       "meta": "Vegetable | 145 G | 8h",
-      "searchText": "lettuce crop vegetable 145 g 8h lettuce long 8 hours or more blue european crayfish sashimi crayfish sashimi double chicken burger green egg house salad meat burger rustic ratatouille septuple king burger smoked fish bagel"
+      "searchText": "lettuce crop vegetable 145 g 8h lettuce long 8 hours or more blue european crayfish sashimi crayfish sashimi double chicken burger green egg house salad meat burger roast chicken rustic ratatouille septuple king burger smoked fish bagel"
+    },
+    {
+      "id": "crops:onion",
+      "name": "Onion",
+      "normalized": "onion",
+      "aliases": [
+        "Onion"
+      ],
+      "type": "Crop",
+      "typeKey": "crops",
+      "image": "/img/crops/Onion.webp",
+      "href": "/database/crops/?search=Onion",
+      "listingHref": "/database/crops/?search=Onion",
+      "meta": "Vegetable | 165 G | 11h",
+      "searchText": "onion crop vegetable 165 g 11h onion long 8 hours or more"
     },
     {
       "id": "crops:paddy",
@@ -10320,7 +11145,7 @@
       "href": "/database/crops/?search=Pineapple",
       "listingHref": "/database/crops/?search=Pineapple",
       "meta": "Fruit | 15 G | 30m",
-      "searchText": "pineapple crop fruit 15 g 30m pineapple quick up to 1 hour afternoon tea brick bowl fruit shaved ice brick bowl pineapple shaved ice cape gooseberry and pineapple hot cocoa fruit verbena pie milkshake mixed jam original frosted pancake pineapple jam pineapple milkshake pineapple verbena pie prickly pear and pineapple juice rainbow heart rainbow spark springday fruit black tea springday pineapple black tea"
+      "searchText": "pineapple crop fruit 15 g 30m pineapple quick up to 1 hour afternoon tea brick bowl fruit shaved ice brick bowl pineapple shaved ice cape gooseberry and pineapple hot cocoa fluttershy cupcake fruit verbena pie milkshake mixed jam original frosted pancake pineapple jam pineapple milkshake pineapple verbena pie prickly pear and pineapple juice rainbow heart rainbow spark springday fruit black tea springday pineapple black tea"
     },
     {
       "id": "crops:potatoes",
@@ -10365,7 +11190,7 @@
       "href": "/database/crops/?search=Pumpkin",
       "listingHref": "/database/crops/?search=Pumpkin",
       "meta": "Common | 10 G | 15m",
-      "searchText": "pumpkin crop common 10 g 15m pumpkin quick up to 1 hour creamy pumpkin carrot soup creamy pumpkin corn soup creamy pumpkin eggplant soup creamy pumpkin mushroom soup creamy pumpkin potato soup creamy pumpkin tomato soup tom yum cuttlefish noodles tom yum golden cuttlefish noodles tom yum pharaoh cuttlefish noodles tom yum spineless cuttlefish noodles"
+      "searchText": "pumpkin crop common 10 g 15m pumpkin quick up to 1 hour creamy pumpkin carrot soup creamy pumpkin corn soup creamy pumpkin eggplant soup creamy pumpkin mushroom soup creamy pumpkin potato soup creamy pumpkin tomato soup pumpkin mont blanc tom yum cuttlefish noodles tom yum golden cuttlefish noodles tom yum pharaoh cuttlefish noodles tom yum spineless cuttlefish noodles"
     },
     {
       "id": "crops:romaine-lettuce",
@@ -10410,7 +11235,7 @@
       "href": "/database/crops/?search=Strawberry",
       "listingHref": "/database/crops/?search=Strawberry",
       "meta": "Fruit | 125 G | 6h",
-      "searchText": "strawberry crop fruit 125 g 6h strawberry medium 2 to 6 hours afternoon tea brick bowl fruit shaved ice brick bowl strawberry shaved ice cape gooseberry and strawberry hot cocoa fruit verbena pie maltese canele milkshake mixed jam original frosted pancake prickly pear and strawberry juice rainbow heart rainbow spark springday fruit black tea springday strawberry black tea strawberry jam strawberry milkshake strawberry verbena pie"
+      "searchText": "strawberry crop fruit 125 g 6h strawberry medium 2 to 6 hours afternoon tea brick bowl fruit shaved ice brick bowl strawberry shaved ice cape gooseberry and strawberry hot cocoa fruit verbena pie maltese canele milkshake mixed jam original frosted pancake prickly pear and strawberry juice rainbow heart rainbow spark small xmas cake springday fruit black tea springday strawberry black tea strawberry crepe strawberry jam strawberry milkshake strawberry santa claus strawberry verbena pie"
     },
     {
       "id": "crops:tea-leaf",
@@ -10440,7 +11265,7 @@
       "href": "/database/crops/?search=Tomato",
       "listingHref": "/database/crops/?search=Tomato",
       "meta": "Vegetable | 10 G | 15m",
-      "searchText": "tomato crop vegetable 10 g 15m tomato quick up to 1 hour afternoon tea creamy pumpkin tomato soup grilled meat and tomatoes house salad meat sauce pasta mixed jam rustic ratatouille seafood risotto smoked fish bagel tomato sauce tomato seafood soup"
+      "searchText": "tomato crop vegetable 10 g 15m tomato quick up to 1 hour afternoon tea caprese salad creamy pumpkin tomato soup grilled meat and tomatoes house salad meat sauce pasta mixed jam rustic ratatouille seafood risotto smoked fish bagel tomato sauce tomato seafood soup"
     },
     {
       "id": "crops:wheat",
@@ -10455,7 +11280,7 @@
       "href": "/database/crops/wheat/",
       "listingHref": "/database/crops/?search=Wheat",
       "meta": "Grain | 95 G | 4h",
-      "searchText": "wheat crop grain 95 g 4h wheat medium 2 to 6 hours apple pearl cake apple pie black truffle cream pasta black truffle pie blueberry pearl cake brick black truffle patty burger brick button mushroom patty burger brick mushroom patty burger brick oyster mushroom patty burger brick penny bun patty burger brick shiitake patty burger button mushroom pie carrot cake cheese cake chocolate mooncake cinnamoroll crepe double chicken burger grass cake house salad kuromi crepe maltese canele mandarin pearl cake meat burger meat sauce pasta mooncake mushroom pie my melody crepe oyster mushroom pie penny bun pie qiaogou raspberry pearl cake retriever canele seafood pizza seafood risotto seashell pearl cake septuple king burger shiitake pie smoked fish bagel starfruit pearl cake tomato seafood soup"
+      "searchText": "wheat crop grain 95 g 4h wheat medium 2 to 6 hours apple pearl cake apple pie applejack cupcake black truffle cream pasta black truffle pie blueberry pearl cake brick black truffle patty burger brick button mushroom patty burger brick mushroom patty burger brick oyster mushroom patty burger brick penny bun patty burger brick shiitake patty burger button mushroom pie carrot cake cheese cake chocolate crepe chocolate mooncake chocolate sauce churro cinnamoroll crepe classic churro classic crepe double chicken burger fluttershy cupcake grape sauce churro grass cake house salad kuromi crepe maltese canele mandarin crepe mandarin pearl cake matcha churro matcha crepe meat burger meat sauce pasta mooncake mushroom pie my melody crepe oyster mushroom pie penny bun pie pineapple sauce churro pinkie pie cupcake qiaogou rainbow dash cupcake rarity cupcake raspberry pearl cake retriever canele seafood pizza seafood risotto seashell pearl cake septuple king burger shiitake pie small xmas cake smoked fish bagel starfruit pearl cake strawberry crepe strawberry sauce churro tomato seafood soup twilight sparkle cupcake"
     },
     {
       "id": "crops:white-radish",
