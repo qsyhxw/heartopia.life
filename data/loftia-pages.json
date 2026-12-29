@@ -7,8 +7,8 @@
   "theme_css": "/assets/loftia/theme.css",
   "hub_css": "/assets/loftia/hub.css",
   "brand_icon": "/assets/loftia/icons/propeller.webp",
-  "updated": "2026-12-28",
-  "updated_label": "December 28, 2026",
+  "updated": "2026-12-29",
+  "updated_label": "December 29, 2026",
   "version": "Frosted Skies Update",
   "contact_email": "contact@heartopia.life",
   "nav": [
@@ -50,6 +50,13 @@
   ],
   "latest_updates": [
     {
+      "slug": "housing",
+      "title": "Loftia Housing Guide: House Build, Walls & {{HOUSING_PERMITS_COUNT}} Permits",
+      "date": "2026-12-29",
+      "note": "200 placeables cap (15k/20k Dew), Second Island Presets, Architect Board HEX colors, Dome House & selling furniture",
+      "icon": "estella-cozy-couch"
+    },
+    {
       "slug": "urbex",
       "title": "Loftia Urbex Locations: All {{URBEX_DOORS_COUNT}} Gridfall Doors & 20 Artifacts",
       "date": "2026-12-28",
@@ -62,13 +69,6 @@
       "date": "2026-12-28",
       "note": "15/30/50 fragment tiers, Frosted Skies 5 winter sets, best farming routes & Lv.3 Shiny fusion recipe",
       "icon": "estella-dreamy-snowflakes"
-    },
-    {
-      "slug": "daily-checklist",
-      "title": "Loftia Daily Checklist: 03:00 UTC Reset, 120+ Sols/Day & Hourly Events",
-      "date": "2026-12-28",
-      "note": "15-min vs 30-min routine, all 9 Contribution Bins, Kassim's Wishing Well tiers & :00/:30 timers",
-      "icon": "rainbow-trout"
     }
   ],
   "hub_groups": [
@@ -131,6 +131,12 @@
           "title": "Daily Checklist & Reset",
           "summary": "15-min routine, 03:00 UTC reset, 9 bins (90 Sols), Wishing Well & :00/:30 events.",
           "icon": "rainbow-trout"
+        },
+        {
+          "slug": "housing",
+          "title": "Housing & Island Permits",
+          "summary": "All {{HOUSING_PERMITS_COUNT}} Permits (200 cap), Second Island Presets, walls, Dome House & selling furniture.",
+          "icon": "estella-cozy-couch"
         }
       ]
     },
@@ -303,7 +309,8 @@
           "carbon-fiber",
           "money-making",
           "pets",
-          "pineapple"
+          "pineapple",
+          "housing"
         ]
       },
       {
@@ -364,7 +371,7 @@
       "card": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
     },
     {
       "slug": "fishing",
@@ -624,7 +631,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-27",
+      "updated": "2026-12-29",
       "related": [
         "questline",
         "tools-upgrades",
@@ -643,7 +650,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "related": [
         "trading",
         "buying-checklist",
@@ -999,6 +1006,25 @@
       "footer": false,
       "plain": true,
       "updated": "2026-12-16"
+    },
+    {
+      "slug": "housing",
+      "title": "Loftia Housing: House Build, Walls & Island Permits",
+      "shortTitle": "Housing & Island Guide",
+      "section": "Databases",
+      "format": "database",
+      "icon": "estella-cozy-couch",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-29",
+      "related": [
+        "beginner-guide",
+        "frosted-skies",
+        "trading",
+        "money-making"
+      ]
     }
   ]
 }

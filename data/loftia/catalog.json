@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-28",
-  "updatedLabel": "December 28, 2026",
+  "updated": "2026-12-29",
+  "updatedLabel": "December 29, 2026",
   "patch": "Frosted Skies Update",
   "priceUsd": "$29.99",
   "saleStatusLabel": "$23.99 (20% off; reg. $29.99)",
@@ -1129,7 +1129,7 @@
       "tier1": "75 (175 Dew)",
       "tier2": "100 (2,500 Dew)",
       "tier3": "125 (5,000 Dew + 5 Bloom)",
-      "tier4": "150 (10,000 Dew + 10 Bloom); +2 Frosted Skies tiers up to 200"
+      "tier4": "150 (10,000 Dew + 10 Bloom); Tier 5: 175 (15,000 Dew + 30 Bloom); Tier 6: 200 (20,000 Dew + 50 Bloom)"
     },
     {
       "category": "Mannequins",
@@ -1388,7 +1388,7 @@
       "available": "Not announced",
       "price": "N/A",
       "onlineSub": "N/A",
-      "crossplay": "No mobile release announced as of Dec 2026"
+      "crossplay": "No iOS/Android release announced as of Dec 2026 (no official APK; PC/Mac only)"
     }
   ],
   "mapZones": [
@@ -5040,6 +5040,201 @@
       "setting": "Photo Album & Local Folder (HDR)",
       "what": "Full-screen viewer, favorites, batch delete, open saved folder",
       "tip": "Photos save locally per character on your device and support HDR displays."
+    }
+  ],
+  "housingPermits": [
+    {
+      "category": "Other Placeables",
+      "icon": "estella-cozy-couch",
+      "cat": "decor",
+      "start": "50 (Free)",
+      "maxCap": 200,
+      "maxLabel": "200 (Tier 6)",
+      "fullPath": "T1: 75 (175 Dew) · T2: 100 (2,500 Dew) · T3: 125 (5,000 Dew + 5 Bloom) · T4: 150 (10,000 Dew + 10 Bloom) · T5: 175 (15,000 Dew + 30 Bloom) · T6: 200 (20,000 Dew + 50 Bloom)",
+      "priority": "Core furniture & clutter cap; going 150 to 200 costs 35,000 Dew + 80 Bloom."
+    },
+    {
+      "category": "Structural Items",
+      "icon": "adobe",
+      "cat": "decor",
+      "start": "10 (Free)",
+      "maxCap": 30,
+      "maxLabel": "30 (Tier 4)",
+      "fullPath": "T1: 15 (500 Dew) · T2: 20 (1,000 Dew) · T3: 25 (5,000 Dew + 5 Bloom) · T4: 30 (10,000 Dew + 10 Bloom)",
+      "priority": "Controls interior full walls, half walls, arched doorways, columns & ceiling beams."
+    },
+    {
+      "category": "Island Presets (Second Island)",
+      "icon": "propeller",
+      "cat": "decor",
+      "start": "1 (Free)",
+      "maxCap": 3,
+      "maxLabel": "3 Slots (Tier 2)",
+      "fullPath": "T1: 2 Presets (10,000 Dew + 10 Bloom) · T2: 3 Presets (20,000 Dew + 25 Bloom)",
+      "priority": "Adds separate switchable layouts on the Architect Board; furniture does not transfer automatically."
+    },
+    {
+      "category": "Mannequins",
+      "icon": "estella-books",
+      "cat": "decor",
+      "start": "1 (Free)",
+      "maxCap": 4,
+      "maxLabel": "4 (Tier 3)",
+      "fullPath": "T1: 2 (1,000 Dew) · T2: 3 (2,500 Dew + 10 Bloom) · T3: 4 (5,000 Dew + 25 Bloom)",
+      "priority": "Display completed outfit fragment sets inside your home or showcase build."
+    },
+    {
+      "category": "Garden Beds",
+      "icon": "tomato",
+      "cat": "farming",
+      "start": "1 (Free)",
+      "maxCap": 6,
+      "maxLabel": "6 (Tier 4)",
+      "fullPath": "T1: 2 (25 Dew) · T2: 3 (500 Dew) · T3: 4 (5,000 Dew + 10 Bloom) · T4: 6 (15,000 Dew + 25 Bloom)",
+      "priority": "Best early Dew investment—buy Tier 1 (25 Dew) and Tier 2 (500 Dew) immediately."
+    },
+    {
+      "category": "Hydrofarms",
+      "icon": "blue-cap-mushroom",
+      "cat": "farming",
+      "start": "1 (Free)",
+      "maxCap": 5,
+      "maxLabel": "5 (Tier 4)",
+      "fullPath": "T1: 2 (2,500 Dew) · T2: 3 (5,000 Dew + 10 Bloom) · T3: 4 (10,000 Dew + 25 Bloom) · T4: 5 (20,000 Dew + 50 Bloom)",
+      "priority": "Late-game automated Blue Cap Mushroom & crop profit engine."
+    },
+    {
+      "category": "Tree Plots",
+      "icon": "banana",
+      "cat": "farming",
+      "start": "2 (Free)",
+      "maxCap": 6,
+      "maxLabel": "6 (Tier 4)",
+      "fullPath": "T1: 3 (500 Dew) · T2: 4 (2,500 Dew) · T3: 5 (5,000 Dew + 10 Bloom) · T4: 6 (10,000 Dew + 25 Bloom)",
+      "priority": "Needed for Banana Leather (Bounce Shoes), Cacao, and Coconut trees."
+    },
+    {
+      "category": "Trellises",
+      "icon": "grape",
+      "cat": "farming",
+      "start": "2 (Free)",
+      "maxCap": 6,
+      "maxLabel": "6 (Tier 4)",
+      "fullPath": "T1: 3 (1,000 Dew) · T2: 4 (2,500 Dew) · T3: 5 (5,000 Dew + 10 Bloom) · T4: 6 (10,000 Dew + 25 Bloom)",
+      "priority": "Low-maintenance multi-harvest Grape plots along yard borders."
+    },
+    {
+      "category": "Processing Stations",
+      "icon": "gears",
+      "cat": "utility",
+      "start": "1 (Free)",
+      "maxCap": 8,
+      "maxLabel": "8 (Tier 4)",
+      "fullPath": "T1: 2 (300 Dew) · T2: 4 (2,500 Dew) · T3: 6 (5,000 Dew + 5 Bloom) · T4: 8 (10,000 Dew + 10 Bloom)",
+      "priority": "Lets you run Refining, Cooking, Recycling, and Particle Accelerator stations side by side."
+    },
+    {
+      "category": "Energy Stations",
+      "icon": "circuit-boards",
+      "cat": "utility",
+      "start": "1 (Free)",
+      "maxCap": 5,
+      "maxLabel": "5 (Tier 4)",
+      "fullPath": "T1: 2 (125 Dew) · T2: 3 (1,000 Dew) · T3: 4 (2,500 Dew + 5 Bloom) · T4: 5 (5,000 Dew + 10 Bloom)",
+      "priority": "Powers stations outdoors; keep space around Solar Panels and Wind Turbines."
+    },
+    {
+      "category": "Pet Habitats",
+      "icon": "carrot",
+      "cat": "utility",
+      "start": "1 (Free)",
+      "maxCap": 4,
+      "maxLabel": "4 (Tier 3)",
+      "fullPath": "T1: 2 (500 Dew) · T2: 3 (2,500 Dew + 10 Bloom) · T3: 4 (5,000 Dew + 25 Bloom)",
+      "priority": "Houses up to 4 active pet companions simultaneously on your floating island."
+    }
+  ],
+  "housingOptions": [
+    {
+      "option": "Starter House & Free Renovation",
+      "icon": "scrap-wood",
+      "source": "Milo's quest (It's On the House)",
+      "cost": "Free",
+      "notes": "Introduces the Architect Board outside your home and awards your first structural upgrade and starter wall/column parts."
+    },
+    {
+      "option": "Interior Walls, Arches & Flooring",
+      "icon": "adobe",
+      "source": "Milo's Renovation Shop (Loftia City)",
+      "cost": "Bloom (varies by style)",
+      "notes": "Buy full walls, half walls, arched doorways, columns, Exposed Brick, Half Tiled, Glass Walls, and ceiling beams."
+    },
+    {
+      "option": "Autumn Island Variant",
+      "icon": "estella-snowy-pine-tree",
+      "source": "Milo's Renovation Shop (Lv.2)",
+      "cost": "75 Bloom",
+      "notes": "Replaces the default Grassy Island look with autumn foliage and a roomier layout footprint reported by players."
+    },
+    {
+      "option": "Snowy Player Island Variant",
+      "icon": "estella-dreamy-snowflakes",
+      "source": "Kindwood Tree World Project (Frosted Skies)",
+      "cost": "Sols (post-decor phase)",
+      "notes": "Winter island terrain unlocked through the Frosted Skies Kindwood Tree community progression."
+    },
+    {
+      "option": "Dome House Preset",
+      "icon": "glass",
+      "source": "Build the Dome Project Bot (Page 3)",
+      "cost": "200 Sols + Paid Community Pass",
+      "notes": "Requires Stage 3 + paid Community Pass (passes never expire); glass dome layout adds usable upper/loft build space."
+    },
+    {
+      "option": "Estella's Furniture & Holiday Shop",
+      "icon": "estella-fireplace",
+      "source": "Estella's Shop (Loftia City)",
+      "cost": "Dew ({{ESTELLA_TOTAL_DEW}} for all {{ESTELLA_COUNT}} holiday items)",
+      "notes": "Core furniture catalog plus 23 seasonal Frosted Skies items (available through Jan 26, 2027); unlocks after Home Decor Crisis."
+    },
+    {
+      "option": "Project Station & Backer Boutique",
+      "icon": "hammer-lv-2",
+      "source": "Island Crafting / Optional Cosmetic Shop",
+      "cost": "Salvaged Materials / $2-$4 USD optional",
+      "notes": "Craft utility & themed furniture from Gridfall/Gardens materials, or browse strictly cosmetic non-gacha decor in the Boutique."
+    }
+  ],
+  "furnitureDisposal": [
+    {
+      "channel": "Neighborhood Vending Machine",
+      "icon": "estella-cozy-coffee-table",
+      "works": "Yes (Dew)",
+      "notes": "Best way to sell surplus crafted furniture or decor for Dew while offline; set your own price in your neighborhood."
+    },
+    {
+      "channel": "Player Trading (/trade)",
+      "icon": "scrambled-coordinates",
+      "works": "Yes (Dew / Swaps)",
+      "notes": "Trade up to 4 eligible items plus Dew directly with any player in the same world within 100 meters."
+    },
+    {
+      "channel": "Recycler Station",
+      "icon": "gears",
+      "works": "Salvage Materials",
+      "notes": "Processes unwanted furniture in ~30 seconds per piece to recover basic crafting materials back into your inventory."
+    },
+    {
+      "channel": "Share Box",
+      "icon": "estella-log-bench",
+      "works": "Free Gift",
+      "notes": "Drop extra early furniture or old Solar Panels for neighbors; Frosted Skies allows direct Personal Storage to Share Box transfers."
+    },
+    {
+      "channel": "Shipping Bin & NPC Shops",
+      "icon": "estella-rocking-chair",
+      "works": "No",
+      "notes": "Shipping Bins only accept crops, dishes, and eligible resources, and NPC vendors like Estella do not buy used furniture back."
     }
   ]
 }

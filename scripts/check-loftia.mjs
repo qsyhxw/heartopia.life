@@ -332,10 +332,19 @@ if (!Array.isArray(catalog.chestDistricts) || catalog.chestDistricts.length !== 
 if (!Array.isArray(catalog.dailyTasks) || catalog.dailyTasks.length < 7) {
   throw new Error(`catalog.json expected >=7 dailyTasks entries, got ${catalog.dailyTasks?.length}`);
 }
+if (!Array.isArray(catalog.housingPermits) || catalog.housingPermits.length !== 11) {
+  throw new Error(`catalog.json expected 11 housingPermits entries, got ${catalog.housingPermits?.length}`);
+}
+if (!Array.isArray(catalog.housingOptions) || catalog.housingOptions.length < 6) {
+  throw new Error(`catalog.json expected >=6 housingOptions entries, got ${catalog.housingOptions?.length}`);
+}
+if (!Array.isArray(catalog.furnitureDisposal) || catalog.furnitureDisposal.length < 5) {
+  throw new Error(`catalog.json expected >=5 furnitureDisposal entries, got ${catalog.furnitureDisposal?.length}`);
+}
 if (!Array.isArray(catalog.petStyleBundles) || catalog.petStyleBundles.length !== 7) {
   throw new Error(`catalog.json expected 7 petStyleBundles entries, got ${catalog.petStyleBundles?.length}`);
 }
-for (const arr of [catalog.urbexThemes, catalog.urbexArtifacts, catalog.gauntlets, catalog.fragmentOutfits, catalog.chestTypes, catalog.chestDistricts, catalog.tradingChannels, catalog.tradingBenchmarks, catalog.dailyTasks, catalog.wishingWellTiers, catalog.petStyleBundles]) {
+for (const arr of [catalog.urbexThemes, catalog.urbexArtifacts, catalog.gauntlets, catalog.fragmentOutfits, catalog.chestTypes, catalog.chestDistricts, catalog.tradingChannels, catalog.tradingBenchmarks, catalog.dailyTasks, catalog.wishingWellTiers, catalog.petStyleBundles, catalog.housingPermits, catalog.housingOptions, catalog.furnitureDisposal]) {
   for (const row of arr || []) {
     if (row.icon && !fs.existsSync(`assets/loftia/icons/${row.icon}.webp`)) {
       throw new Error(`Missing catalog icon file: assets/loftia/icons/${row.icon}.webp`);
@@ -505,7 +514,7 @@ for (const entry of allEntries) {
   if (slug === 'map') {
     if (!html.includes(estellaTotalText)) throw new Error(`${file} missing dynamic Estella total (${estellaTotalText})`);
   }
-  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{ROADMAP_MILESTONES_') || html.includes('{{PATCH_HISTORY_TABLE}}') || html.includes('{{PATCH_CHANGES_') || html.includes('{{MAINTENANCE_TABLE}}') || html.includes('{{EA_PATCH_COUNT}}') || html.includes('{{MONEY_METHODS_TABLE}}') || html.includes('{{SELLING_CHANNELS_TABLE}}') || html.includes('{{MONEY_STATIONS_TABLE}}') || html.includes('{{CARBON_') || html.includes('{{SALVAGE_NODES_TABLE}}') || html.includes('{{REFINING_LV3_TABLE}}') || html.includes('{{MATERIALS_COUNT}}') || html.includes('{{TOOLS_COUNT}}') || html.includes('{{QUESTLINE_') || html.includes('{{MAIN_QUESTS_COUNT}}') || html.includes('{{SIDE_QUESTS_COUNT}}') || html.includes('{{REVIEW_') || html.includes('{{URBEX_') || html.includes('{{GAUNTLETS_') || html.includes('{{FRAGMENT_') || html.includes('{{PET_FRAGMENTS') || html.includes('{{CHEST_') || html.includes('{{TRADING_') || html.includes('{{DAILY_') || html.includes('{{RESET_SCHEDULE') || html.includes('{{WISHING_WELL') || html.includes('{{PET_STYLE') || html.includes('{{PENGUIN_LEVELS') || html.includes('{{PHOTO_MODE')) {
+  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{ROADMAP_MILESTONES_') || html.includes('{{PATCH_HISTORY_TABLE}}') || html.includes('{{PATCH_CHANGES_') || html.includes('{{MAINTENANCE_TABLE}}') || html.includes('{{EA_PATCH_COUNT}}') || html.includes('{{MONEY_METHODS_TABLE}}') || html.includes('{{SELLING_CHANNELS_TABLE}}') || html.includes('{{MONEY_STATIONS_TABLE}}') || html.includes('{{CARBON_') || html.includes('{{SALVAGE_NODES_TABLE}}') || html.includes('{{REFINING_LV3_TABLE}}') || html.includes('{{MATERIALS_COUNT}}') || html.includes('{{TOOLS_COUNT}}') || html.includes('{{QUESTLINE_') || html.includes('{{MAIN_QUESTS_COUNT}}') || html.includes('{{SIDE_QUESTS_COUNT}}') || html.includes('{{REVIEW_') || html.includes('{{URBEX_') || html.includes('{{GAUNTLETS_') || html.includes('{{FRAGMENT_') || html.includes('{{PET_FRAGMENTS') || html.includes('{{CHEST_') || html.includes('{{TRADING_') || html.includes('{{DAILY_') || html.includes('{{RESET_SCHEDULE') || html.includes('{{WISHING_WELL') || html.includes('{{PET_STYLE') || html.includes('{{PENGUIN_LEVELS') || html.includes('{{PHOTO_MODE') || html.includes('{{HOUSING_') || html.includes('{{FURNITURE_DISPOSAL')) {
     throw new Error(`Unexpanded dynamic token in ${file}`);
   }
   if (slug === 'urbex') {
@@ -546,6 +555,14 @@ for (const entry of allEntries) {
     }
     if (!html.includes('"@type":"FAQPage"') || !html.includes('/trade') || !html.includes('100 meters')) {
       throw new Error(`${file} missing FAQPage or official trading rules`);
+    }
+  }
+  if (slug === 'housing') {
+    for (const secId of ['second-island', 'walls-architect', 'dome-house-shops', 'sell-furniture', 'house-showcase', 'faq']) {
+      if (!html.includes(`id="${secId}"`)) throw new Error(`${file} missing required section #${secId}`);
+    }
+    if (!html.includes('"@type":"FAQPage"') || !html.includes('20,000 Dew + 50 Bloom') || !html.includes('200 Sols') || !html.includes('75 Bloom')) {
+      throw new Error(`${file} missing FAQPage or verified housing facts`);
     }
   }
   if (slug === 'daily-checklist') {

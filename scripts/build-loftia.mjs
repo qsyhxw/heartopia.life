@@ -627,6 +627,43 @@ function renderPhotoModeTable() {
   return `<div class="table-wrap"><table><thead><tr><th>Photo Mode Tool</th><th>What It Controls</th><th>Best Use</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+
+function renderHousingPermitsTable() {
+  const items = catalog.housingPermits || [];
+  const decorCount = items.filter(p => p.cat === 'decor').length;
+  const farmCount = items.filter(p => p.cat === 'farming').length;
+  const utilCount = items.filter(p => p.cat === 'utility').length;
+  const rows = items.map((p, idx) => `<tr data-idx="${idx}" data-num="${assertFiniteNum(p.maxCap, `${p.category}.maxCap`)}" data-cat="${esc(p.cat)}"><td>${iconHtml(p.icon, p.category)}</td><td>${esc(p.start)}</td><td><strong>${esc(p.maxLabel)}</strong></td><td>${esc(p.fullPath)}</td><td>${esc(p.priority)}</td></tr>`).join('');
+  return `
+  <div class="lf-filter-bar filter-bar" data-table="lf-housing-permits-table">
+    <input type="search" placeholder="Search all ${items.length} Island Permits (e.g., Other Placeables, Structural, Presets, Hydrofarms, Pet)..." aria-label="Search Loftia Island Permits">
+    <select data-sort aria-label="Sort Island Permits"><option value="default">Sort: Housing priority</option><option value="num-desc">Sort: Highest cap first</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <div class="lf-filter-btns">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${items.length})</button>
+      <button type="button" data-filter="decor" aria-pressed="false">Housing &amp; Decor (${decorCount})</button>
+      <button type="button" data-filter="farming" aria-pressed="false">Farming (${farmCount})</button>
+      <button type="button" data-filter="utility" aria-pressed="false">Utility &amp; Pets (${utilCount})</button>
+    </div>
+    <span class="lf-filter-count" data-count aria-live="polite">${items.length} of ${items.length} entries</span>
+  </div>
+  <div class="table-wrap"><table id="lf-housing-permits-table"><thead><tr><th>Permit Category</th><th>Start</th><th>Max Cap</th><th>Exact Tier Costs (Amani)</th><th>Housing &amp; Island Role</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderHousingOptionsTable() {
+  const items = catalog.housingOptions || [];
+  const rows = items.map(o => `<tr><td>${iconHtml(o.icon, o.option)}</td><td>${esc(o.source)}</td><td><strong>${esc(expandDynamicText(o.cost))}</strong></td><td>${esc(o.notes)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>House Style / Upgrade</th><th>Where to Unlock / Buy</th><th>Cost / Requirement</th><th>Key Benefits &amp; Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderFurnitureDisposalTable() {
+  const items = catalog.furnitureDisposal || [];
+  const rows = items.map(d => {
+    const cls = d.works === 'No' ? 'rare' : d.works.startsWith('Yes') ? '' : 'uncommon';
+    return `<tr><td>${iconHtml(d.icon, d.channel)}</td><td><span class="lf-badge ${cls}">${esc(d.works)}</span></td><td>${esc(d.notes)}</td></tr>`;
+  }).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Method / Channel</th><th>Works for Furniture?</th><th>How It Works &amp; Best Use</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 const estellaItems = catalog.estellaHolidayShop || [];
 const estellaCountStr = String(estellaItems.length);
 const estellaTotalDewStr = `${estellaItems.reduce((sum, item) => sum + assertFiniteNum(item.priceDew, `${item.name}.priceDew`), 0).toLocaleString('en-US')} Dew`;
@@ -651,6 +688,7 @@ const gauntletsCountStr = String((catalog.gauntlets || []).length);
 const fragmentOutfitsCountStr = String((catalog.fragmentOutfits || []).length);
 const dailyTasksCountStr = String((catalog.dailyTasks || []).length);
 const petStyleBundlesCountStr = String((catalog.petStyleBundles || []).length);
+const housingPermitsCountStr = String((catalog.housingPermits || []).length);
 
 function expandDynamicText(str) {
   return String(str ?? '')
@@ -674,7 +712,8 @@ function expandDynamicText(str) {
     .replaceAll('{{GAUNTLETS_COUNT}}', gauntletsCountStr)
     .replaceAll('{{FRAGMENT_OUTFITS_COUNT}}', fragmentOutfitsCountStr)
     .replaceAll('{{DAILY_TASKS_COUNT}}', dailyTasksCountStr)
-    .replaceAll('{{PET_STYLES_COUNT}}', petStyleBundlesCountStr);
+    .replaceAll('{{PET_STYLES_COUNT}}', petStyleBundlesCountStr)
+    .replaceAll('{{HOUSING_PERMITS_COUNT}}', housingPermitsCountStr);
 }
 
 function expandTokens(html) {
@@ -726,7 +765,10 @@ function expandTokens(html) {
     .replaceAll('{{WISHING_WELL_TABLE}}', renderWishingWellTable)
     .replaceAll('{{PET_STYLE_BUNDLES_TABLE}}', renderPetStyleBundlesTable)
     .replaceAll('{{PENGUIN_LEVELS_TABLE}}', renderPenguinLevelsTable)
-    .replaceAll('{{PHOTO_MODE_TABLE}}', renderPhotoModeTable);
+    .replaceAll('{{PHOTO_MODE_TABLE}}', renderPhotoModeTable)
+    .replaceAll('{{HOUSING_PERMITS_TABLE}}', renderHousingPermitsTable)
+    .replaceAll('{{HOUSING_OPTIONS_TABLE}}', renderHousingOptionsTable)
+    .replaceAll('{{FURNITURE_DISPOSAL_TABLE}}', renderFurnitureDisposalTable);
 }
 
 const pageBySlug = new Map(pages.map(p => [p.slug, p]));
