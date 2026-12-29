@@ -1,0 +1,498 @@
+{
+  "game": "Build a Power Grid",
+  "slug": "build-a-power-grid",
+  "hub_url": "/build-a-power-grid/",
+  "brand_title": "Build a Power Grid",
+  "subtitle": "WIRING, NIGHT REPORT & PASSES",
+  "developer": "Garage Startup",
+  "owner": "Kolvin",
+  "group_id": "864786640",
+  "group_url": "https://www.roblox.com/communities/864786640/Garage-Startup",
+  "roblox_url": "https://www.roblox.com/games/121110271775177/Build-a-Power-Grid",
+  "place_id": "121110271775177",
+  "universe_id": "10783460454",
+  "platform": "Roblox (PC, Mobile, Console)",
+  "price": "Free-to-Play",
+  "patch_label": "Dec 29, 2026 Build",
+  "updated": "2026-12-29",
+  "updated_long": "December 29, 2026",
+  "contact_email": "contact@heartopia.life",
+  "stats_snapshot": {
+    "snapshot_utc": "2026-12-29 09:01 UTC",
+    "playing": 3045,
+    "visits": "1.33M+",
+    "favorites": "8.6K+",
+    "approval_pct": "80.1%",
+    "max_players": 6,
+    "group_members": "105K+",
+    "created": "Dec 10, 2026",
+    "last_game_update": "Dec 29, 2026"
+  },
+  "nav": [
+    {"slug": "", "label": "Home", "href": "/build-a-power-grid/"},
+    {"slug": "codes", "label": "Codes", "href": "/build-a-power-grid/codes/"},
+    {"slug": "beginner-wiring-guide", "label": "Beginner & Wiring", "href": "/build-a-power-grid/beginner-wiring-guide/"},
+    {"slug": "night-report-contracts", "label": "Night Report & Badges", "href": "/build-a-power-grid/night-report-contracts/"},
+    {"slug": "gamepasses-profit-calculator", "label": "Passes & Calculator", "href": "/build-a-power-grid/gamepasses-profit-calculator/"}
+  ],
+  "hub_cards": [
+    {
+      "id": "card-beginner",
+      "title": "Beginner & Wiring Guide (Levels 1-5)",
+      "href": "/build-a-power-grid/beginner-wiring-guide/",
+      "icon": "/assets/build-a-power-grid/icons/badge-first-spark.webp",
+      "badge": "F8 Walkthrough",
+      "desc": "Wire your Hand Crank to the Car Battery, place Flex Panels clear of the driveway, run the 1kW Outdoor Cord from C1 to the blue house meter, and unlock Medium Cable at Level 4.",
+      "featured": true
+    },
+    {
+      "id": "card-night-report",
+      "title": "Night Report S Rank, Contracts & {badge_count} Badges",
+      "href": "/build-a-power-grid/night-report-contracts/",
+      "icon": "/assets/build-a-power-grid/icons/badge-first-s.webp",
+      "badge": "F4 Database",
+      "desc": "Filter all {badge_count} official badges from First Spark to S Streak 10 (784 winners), pass Clean Night, handle Hospital Emergency contracts, and sell to the City Grid.",
+      "featured": true
+    },
+    {
+      "id": "card-codes",
+      "title": "Codes Status & Free Daily Crates",
+      "href": "/build-a-power-grid/codes/",
+      "icon": "/assets/build-a-power-grid/icons/badge-sold-to-the-city.webp",
+      "badge": "F1 Codes",
+      "desc": "{codes_card_desc}",
+      "featured": false
+    },
+    {
+      "id": "card-passes",
+      "title": "All {pass_count} Game Passes & Profit Calculator",
+      "href": "/build-a-power-grid/gamepasses-profit-calculator/",
+      "icon": "/assets/build-a-power-grid/icons/gp-2x-cash.webp",
+      "badge": "F4 + Tool",
+      "desc": "Compare every official pass (69-249 R$, {total_robux} R$ total) with buy priority, plus model Watt surplus, overnight battery runtime, and $/kWh charger revenue.",
+      "featured": false
+    },
+    {
+      "id": "card-endgame-badges",
+      "title": "Hardest Badges: S Streak 10 & City Grid",
+      "href": "/build-a-power-grid/night-report-contracts/?stage=Endgame#badges-table",
+      "icon": "/assets/build-a-power-grid/icons/badge-s-streak-10.webp",
+      "badge": "Quick Filter",
+      "desc": "Jump straight to the 3 rarest milestones (1 MWh Delivered, Sold to the City, and S Streak 10) plus maintenance and Workshop upgrade steps.",
+      "featured": false
+    },
+    {
+      "id": "card-profit-calc",
+      "title": "Overnight Battery & Charger Calculator",
+      "href": "/build-a-power-grid/gamepasses-profit-calculator/#grid-calculator",
+      "icon": "/assets/build-a-power-grid/icons/gp-helper-bot.webp",
+      "badge": "Calculator",
+      "desc": "Test your daytime generation, load draw, Battery Charger $/kWh rate, and 2x Cash multiplier before nightfall hits.",
+      "featured": false
+    }
+  ],
+  "latest_updates": [
+    {
+      "date": "2026-12-29",
+      "title": "Beginner Wiring & C1 House Meter Guide",
+      "href": "/build-a-power-grid/beginner-wiring-guide/",
+      "summary": "Step-by-step wiring from Hand Crank and Car Battery to Flex Panel, 1kW Outdoor Cord, Breaker Panel (C1-C4), Sunlight Sensor, and full PC/console controls."
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Night Report S Rank, Contracts & All 10 Badges",
+      "href": "/build-a-power-grid/night-report-contracts/",
+      "summary": "Complete filterable database of all 10 official badges with live award counts, Clean Night rules, Hospital Emergency uptime tips, and Workshop maintenance."
+    },
+    {
+      "date": "2026-12-29",
+      "title": "All 7 Game Passes Ranked + Live Grid Profit Calculator",
+      "href": "/build-a-power-grid/gamepasses-profit-calculator/",
+      "summary": "Official Robux pricing for Cable Colors (69 R$) through Helper Bot (249 R$), best buy order, and an interactive net-Watt, night-battery, and $/kWh calculator."
+    }
+  ],
+  "badges": [
+    {
+      "slug": "first-spark",
+      "id": "1797174918279199",
+      "name": "First Spark",
+      "stage": "Early",
+      "awarded": 715130,
+      "win_rate_pct": 100.0,
+      "icon": "/assets/build-a-power-grid/icons/badge-first-spark.webp",
+      "official_desc": "Make your first power.",
+      "how_to_unlock": "Complete the FIRST POWER tutorial by running a Thin Cable from the Hand Crank socket into your starter Car Battery and cranking power."
+    },
+    {
+      "slug": "first-night-survived",
+      "id": "4413457082929428",
+      "name": "First Night Survived",
+      "stage": "Early",
+      "awarded": 484454,
+      "win_rate_pct": 100.0,
+      "icon": "/assets/build-a-power-grid/icons/badge-first-night-survived.webp",
+      "official_desc": "Get through your first night.",
+      "how_to_unlock": "Build battery charge during daylight with your Flex Panel and Hand Crank, check Phone -> Forecast, and keep power available until sunrise."
+    },
+    {
+      "slug": "first-s",
+      "id": "688720578733814",
+      "name": "First S",
+      "stage": "Early",
+      "awarded": 466074,
+      "win_rate_pct": 100.0,
+      "icon": "/assets/build-a-power-grid/icons/badge-first-s.webp",
+      "official_desc": "Get an S on a Night Report.",
+      "how_to_unlock": "Maintain steady overnight supply without running your batteries empty (0%) and keep connected customers powered through the full night cycle."
+    },
+    {
+      "slug": "clean-night",
+      "id": "378887881424439",
+      "name": "Clean Night",
+      "stage": "Early",
+      "awarded": 460865,
+      "win_rate_pct": 100.0,
+      "icon": "/assets/build-a-power-grid/icons/badge-clean-night.webp",
+      "official_desc": "Power your customers all night on 100% clean power.",
+      "how_to_unlock": "Run exclusively on clean generation (Hand Crank, Flex Panel solar, Helix Turbine wind) and stored clean battery power all night without fossil fuel generators."
+    },
+    {
+      "slug": "first-fix",
+      "id": "2448139983404437",
+      "name": "First Fix",
+      "stage": "Mid",
+      "awarded": 97501,
+      "win_rate_pct": 32.5,
+      "icon": "/assets/build-a-power-grid/icons/badge-first-fix.webp",
+      "official_desc": "Fix your first problem.",
+      "how_to_unlock": "Equip the Tester (key 1) to inspect faulted or dusty equipment, clear dust off panels (for example, Clean the Flex Panel prompts), or repair broken connections."
+    },
+    {
+      "slug": "first-contract",
+      "id": "1454508058603070",
+      "name": "First Contract",
+      "stage": "Mid",
+      "awarded": 82874,
+      "win_rate_pct": 27.9,
+      "icon": "/assets/build-a-power-grid/icons/badge-first-contract.webp",
+      "official_desc": "Finish a contract.",
+      "how_to_unlock": "Reach Grid Level 5 to unlock Contracts (key N / alert popups such as Hospital Emergency), accept an offer your spare wattage can cover, and meet the uptime target."
+    },
+    {
+      "slug": "first-upgrade",
+      "id": "4300899347221286",
+      "name": "First Upgrade",
+      "stage": "Mid",
+      "awarded": 35867,
+      "win_rate_pct": 12.6,
+      "icon": "/assets/build-a-power-grid/icons/badge-first-upgrade.webp",
+      "official_desc": "Upgrade a part at the Workshop.",
+      "how_to_unlock": "Accumulate meter and charging cash, bring or select an eligible grid component at the Workshop station, and purchase your first part upgrade."
+    },
+    {
+      "slug": "1-mwh-delivered",
+      "id": "1214096602865102",
+      "name": "1 MWh Delivered",
+      "stage": "Endgame",
+      "awarded": 2432,
+      "win_rate_pct": 1.2,
+      "icon": "/assets/build-a-power-grid/icons/badge-1-mwh-delivered.webp",
+      "official_desc": "Deliver 1 MWh to your customers.",
+      "how_to_unlock": "Scale past starter 120 W battery charging into multi-kW Medium Cable / upgraded breaker lines and keep customer chargers and grid sales running continuously until cumulative delivery hits 1,000 kWh (1 MWh)."
+    },
+    {
+      "slug": "sold-to-the-city",
+      "id": "4004679184622417",
+      "name": "Sold to the City",
+      "stage": "Endgame",
+      "awarded": 1584,
+      "win_rate_pct": 0.7,
+      "icon": "/assets/build-a-power-grid/icons/badge-sold-to-the-city.webp",
+      "official_desc": "Sell power to the City Grid.",
+      "how_to_unlock": "Expand from the backyard house meter to full-scale plant capacity and export surplus electricity directly onto the City Grid connection."
+    },
+    {
+      "slug": "s-streak-10",
+      "id": "1313226551155607",
+      "name": "S Streak 10",
+      "stage": "Endgame",
+      "awarded": 784,
+      "win_rate_pct": 0.3,
+      "icon": "/assets/build-a-power-grid/icons/badge-s-streak-10.webp",
+      "official_desc": "Get S 10 nights in a row.",
+      "how_to_unlock": "Keep heavy battery headroom, clean and maintain generators before dusk, check Phone -> Forecast every day, and dismiss risky emergency contracts if your reserve margin is tight."
+    }
+  ],
+  "game_passes": [
+    {
+      "slug": "2x-cash",
+      "id": "2118421567",
+      "name": "2x Cash",
+      "price": 179,
+      "category": "Income",
+      "priority": "S - Best First Buy",
+      "priority_rank": 1,
+      "icon": "/assets/build-a-power-grid/icons/gp-2x-cash.webp",
+      "official_desc": "Customers pay double",
+      "verdict": "Highest compounding progression value. Doubles customer payouts at Battery Chargers, EV bays, and drone pads so you reach Level 4 cables, Workshop upgrades, and new sites in half the time.",
+      "free_alternative": "Raise your $/kWh price slightly while keeping demand steady and watch for limited-time FREE 2x Cash boosts on the top-left HUD."
+    },
+    {
+      "slug": "helper-bot",
+      "id": "2117785544",
+      "name": "Helper Bot",
+      "price": 249,
+      "category": "Automation",
+      "priority": "A - Best Mid/Late QoL",
+      "priority_rank": 2,
+      "icon": "/assets/build-a-power-grid/icons/gp-helper-bot.webp",
+      "official_desc": "Cleans, greases and tops up your parts",
+      "verdict": "Most expensive pass (249 R$), but pays off massively once your lot has multiple Flex Panels, turbines, and fuel generators. Stops dust and wear from tanking Night Report S streaks.",
+      "free_alternative": "Check the yellow Next Goal sticky note and walk the lot with Tester (key 1) before sunset to clean dusty panels manually."
+    },
+    {
+      "slug": "auto-collect",
+      "id": "2117341530",
+      "name": "Auto Collect",
+      "price": 119,
+      "category": "Automation",
+      "priority": "A - Great Value",
+      "priority_rank": 3,
+      "icon": "/assets/build-a-power-grid/icons/gp-auto-collect.webp",
+      "official_desc": "Meter cash goes straight to you",
+      "verdict": "Removes repetitive trips to the house meter so you can stay focused on wiring, customer plugs, and emergency contracts during peak daylight.",
+      "free_alternative": "Collect from the driveway meter right after unloading delivery vans to combine trips."
+    },
+    {
+      "slug": "bigger-lot",
+      "id": "2117185601",
+      "name": "Bigger Lot",
+      "price": 199,
+      "category": "Expansion",
+      "priority": "B - Strong Endgame",
+      "priority_rank": 4,
+      "icon": "/assets/build-a-power-grid/icons/gp-bigger-lot.webp",
+      "official_desc": "More land at every site",
+      "verdict": "Not needed in your first 20 minutes, but valuable when stacking solar arrays, wind turbines, and extra battery banks for 1 MWh Delivered and City Grid exports.",
+      "free_alternative": "Keep rows tight along the shed wall, keep the driveway clear, and upgrade individual parts at the Workshop instead of spamming low-watt panels."
+    },
+    {
+      "slug": "express-delivery",
+      "id": "2116819632",
+      "name": "Express Delivery",
+      "price": 79,
+      "category": "Convenience",
+      "priority": "B - Cheap Time Saver",
+      "priority_rank": 5,
+      "icon": "/assets/build-a-power-grid/icons/gp-express-delivery.webp",
+      "official_desc": "A drone brings parts at once",
+      "verdict": "Low 79 R$ entry cost. Skips the white delivery van wait timer when ordering parts from Browser (key B), handy during rapid rebuilds.",
+      "free_alternative": "Order your next batch of gear early in the day while tending customer batteries so the van arrives while you are already busy."
+    },
+    {
+      "slug": "vip",
+      "id": "2118217460",
+      "name": "VIP",
+      "price": 199,
+      "category": "Utility & Cosmetic",
+      "priority": "C - Optional Builder Perk",
+      "priority_rank": 6,
+      "icon": "/assets/build-a-power-grid/icons/gp-vip.webp",
+      "official_desc": "Gold name, gold cable glow, VIP seat, +1 blueprint slot",
+      "verdict": "Mostly cosmetic (gold name, glowing cables, VIP seat), with one practical utility bonus: +1 blueprint slot for saving alternate grid layouts.",
+      "free_alternative": "Use your default blueprint slot (key H) to save your cleanest verified layout before experimenting."
+    },
+    {
+      "slug": "cable-colors",
+      "id": "2118181720",
+      "name": "Cable Colors",
+      "price": 69,
+      "category": "Cosmetic",
+      "priority": "C - Pure Cosmetic / Visual Aid",
+      "priority_rank": 7,
+      "icon": "/assets/build-a-power-grid/icons/gp-cable-colors.webp",
+      "official_desc": "Cable colors, panel frames and turbine paints",
+      "verdict": "Cheapest pass (69 R$). Gives zero wattage or cash boost, though color-coding solar inputs, battery buses, and C1-C4 outputs helps organize crowded breaker rooms.",
+      "free_alternative": "Separate generation cables on one side of the shed and C1-C4 output cords along the floor so lines stay traceable for free."
+    }
+  ],
+  "controls": [
+    {"key": "T", "action": "Open Shop", "notes": "Buy upgrades, Game Passes, and special store items."},
+    {"key": "B", "action": "Open Browser", "notes": "Order new power parts, batteries, sensors, and cables for delivery."},
+    {"key": "M", "action": "Open Phone", "notes": "Check the weather Forecast to plan overnight battery storage before dusk."},
+    {"key": "P", "action": "Open Grid Menu", "notes": "Inspect Grid Level, progression unlocks (Level 4 Medium Cable, Level 5 Contracts), and network summary."},
+    {"key": "1", "action": "Equip Tester", "notes": "Aim at any placed part to check output, faults, or maintenance status (essential for First Fix)."},
+    {"key": "4", "action": "Equip Flashlight", "notes": "Light up your shed, breaker panel, and yard when wiring after sunset."},
+    {"key": "Click / R2", "action": "Place Part", "notes": "Drop selected panels, turbines, or sensors onto valid green tiles (keep the driveway clear)."},
+    {"key": "R / L1", "action": "Rotate Part", "notes": "Align sockets toward the breaker panel to shorten cable runs."},
+    {"key": "Hold Click", "action": "Pick Up Placed Part", "notes": "Reposition placed Car Batteries or hardware without recycling them."},
+    {"key": "G / Triangle", "action": "Drop Held Item", "notes": "Set down crates, cables, or parts currently in your hands."},
+    {"key": "Y / H / K / N / J", "action": "Top-Right Tools", "notes": "Y = Highlight/Build assist, H = Save/Blueprints, K = Settings, N = Contracts/Reports, J = Feedback."},
+    {"key": "Hold Alt", "action": "Free Mouse Cursor", "notes": "Unlock cursor on PC to click HUD buttons, price controls, or contract Accept/Dismiss popups."}
+  ],
+  "equipment_observed": [
+    {"name": "Hand Crank", "role": "Starter Generator", "unlock": "Level 1 (Starter)", "notes": "Your initial manual generator in FIRST POWER; wire directly into the Car Battery with a Thin Cable."},
+    {"name": "Car Battery", "role": "Energy Storage", "unlock": "Level 1 (Starter)", "notes": "Stores surplus daytime watts for nightfall. Watch the front percentage display; hitting 0% triggers Empty warnings."},
+    {"name": "Flex Panel", "role": "Solar Generator", "unlock": "Level 1 (GO SOLAR)", "notes": "Passive clean daytime power placed outside the shed. Accumulates dust over time (e.g., 85% clean) and must be cleaned to maintain output."},
+    {"name": "Helix Turbine", "role": "Wind Generator", "unlock": "Crates / Early-Mid", "notes": "Clean wind generation that complements solar when daylight drops or cloudy weather hits."},
+    {"name": "Sunlight Sensor", "role": "Automation / Data", "unlock": "Level 3+ / Browser", "notes": "Features a dedicated DATA port and SOLAR housing to coordinate solar/grid automation with the Breaker Panel."},
+    {"name": "Breaker Panel (IN / DATA / C1-C4)", "role": "Distribution Hub", "unlock": "Starter Shed Wall", "notes": "Routes incoming generation (IN) and sensor signals (DATA) across four switched circuits (C1-C4) to meters and chargers."},
+    {"name": "Thin Cable & Outdoor Cord (1kW)", "role": "Early Cabling", "unlock": "Level 1 (x5 Thin / x1 Outdoor)", "notes": "Thin Cables handle interior starter connections; the orange 1kW Outdoor Cord links breaker output C1 to the blue house meter outside."},
+    {"name": "Medium Cable", "role": "Mid-Tier Cabling", "unlock": "Grid Level 4", "notes": "Unlocks automatically at Grid Level 4 to carry heavier power loads as your charging pads and generators grow."},
+    {"name": "Battery Charger (120 W)", "role": "Customer Station", "unlock": "Grid Level 2 (Station Crate)", "notes": "Delivered in a green crate at Level 2. Set custom $/kWh rates (e.g., $40-$55/kWh seen in live runs) and plug in waiting customer batteries."}
+  ],
+  "home_faq": [
+    {
+      "q": "Are there any active Build a Power Grid codes right now?",
+      "a": "No. As of December 29, 2026, Garage Startup has not released any promo codes for Build a Power Grid, and the in-game HUD has no Codes button. Avoid codes like UPDATE, CITY, or CITY13, which belong to Backyard Power Tycoon and Power a City."
+    },
+    {
+      "q": "How do I start selling power to the house meter?",
+      "a": "Finish the GO SOLAR steps, wait for your Browser delivery van, pick up the orange 1kW Outdoor Cord, and connect output socket C1 on your shed Breaker Panel to the blue meter socket on the driveway side of the house."
+    },
+    {
+      "q": "How do you get an S on the Night Report?",
+      "a": "Keep your batteries charged above zero until sunrise, serve active customer demand without blackouts, clean dusty solar panels before dusk, and check Phone (M) -> Forecast so your stored power matches overnight weather."
+    },
+    {
+      "q": "When do Medium Cables and Contracts unlock?",
+      "a": "Medium Cable unlocks at Grid Level 4, and Contracts (including timed challenges like Hospital Emergency) unlock at Grid Level 5. Your first Battery Charger crate arrives earlier at Grid Level 2."
+    },
+    {
+      "q": "Which Build a Power Grid Game Pass is worth buying first?",
+      "a": "2x Cash (179 Robux) is the strongest first buy because it doubles customer payments from Level 2 onward. Helper Bot (249 Robux) is the top mid-to-late pick once cleaning, greasing, and topping up parts becomes time-consuming."
+    },
+    {
+      "q": "Is Build a Power Grid free to play and how many players fit per server?",
+      "a": "Yes. Build a Power Grid is free on Roblox across PC, mobile, and console with up to 6 players per server, plus 7 optional Game Passes ranging from 69 to 249 Robux."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "url": "/build-a-power-grid/",
+      "format": "hub",
+      "title": "Build a Power Grid Guide & Wiki: Wiring, Badges & Passes",
+      "h1": "Build a Power Grid Guide & Wiki",
+      "description": "Build a Power Grid Roblox guide (Garage Startup): wiring steps, Night Report S rank, all 10 badges, 7 Game Passes, codes status, and live profit calculator.",
+      "section": "Hub",
+      "og_image": "/assets/build-a-power-grid/promo/hero-main.webp",
+      "footer": false,
+      "plain": false,
+      "related": ["beginner-wiring-guide", "night-report-contracts", "codes", "gamepasses-profit-calculator"]
+    },
+    {
+      "slug": "codes",
+      "url": "/build-a-power-grid/codes/",
+      "format": "codes",
+      "title": "Build a Power Grid Codes (Dec 2026) & Free Daily Crates",
+      "h1": "Build a Power Grid Codes & Free Crates",
+      "description": "Verified Build a Power Grid codes status for Dec 2026: no active codes or code menu yet, fake codes to skip (UPDATE/CITY13), and free Daily Crate rewards.",
+      "section": "Codes",
+      "og_image": "/assets/build-a-power-grid/frames/hud-crates-free.webp",
+      "footer": true,
+      "plain": false,
+      "related": ["beginner-wiring-guide", "gamepasses-profit-calculator", "night-report-contracts", ""]
+    },
+    {
+      "slug": "beginner-wiring-guide",
+      "url": "/build-a-power-grid/beginner-wiring-guide/",
+      "format": "beginner",
+      "title": "Build a Power Grid Beginner & Wiring Guide (C1 Meter)",
+      "h1": "Build a Power Grid Beginner & Wiring Guide",
+      "description": "Complete Build a Power Grid starter guide: Hand Crank to Flex Panel, C1 Outdoor Cord to house meter, Level 2 Battery Charger, Level 4 cables, and controls.",
+      "section": "Guides",
+      "og_image": "/assets/build-a-power-grid/frames/outdoor-cord-meter.webp",
+      "footer": true,
+      "plain": false,
+      "related": ["night-report-contracts", "gamepasses-profit-calculator", "codes", ""]
+    },
+    {
+      "slug": "night-report-contracts",
+      "url": "/build-a-power-grid/night-report-contracts/",
+      "format": "database",
+      "title": "Build a Power Grid Night Report S, Contracts & 10 Badges",
+      "h1": "Night Report S Rank, Contracts & All 10 Badges",
+      "description": "Filter all 10 Build a Power Grid badges, learn Clean Night and S Streak 10 setups, pass Hospital Emergency contracts, fix dusty panels, and reach City Grid.",
+      "section": "Database",
+      "og_image": "/assets/build-a-power-grid/frames/hospital-emergency-contract.webp",
+      "footer": true,
+      "plain": false,
+      "related": ["beginner-wiring-guide", "gamepasses-profit-calculator", "codes", ""]
+    },
+    {
+      "slug": "gamepasses-profit-calculator",
+      "url": "/build-a-power-grid/gamepasses-profit-calculator/",
+      "format": "database",
+      "title": "Build a Power Grid Game Passes & Grid Profit Calculator",
+      "h1": "All 7 Game Passes & Grid Profit Calculator",
+      "description": "Compare all 7 Build a Power Grid Game Passes (69-249 R$), buy order, and free alternatives, plus a live Watt surplus, night battery, and $/kWh calculator.",
+      "section": "Tools",
+      "og_image": "/assets/build-a-power-grid/frames/charger-clean-panel.webp",
+      "footer": true,
+      "plain": false,
+      "related": ["night-report-contracts", "beginner-wiring-guide", "codes", ""]
+    },
+    {
+      "slug": "about",
+      "url": "/build-a-power-grid/about/",
+      "format": "other",
+      "title": "About the Build a Power Grid Guide Hub",
+      "h1": "About This Build a Power Grid Guide Hub",
+      "description": "How Heartopia.Life compiles and updates unofficial Build a Power Grid guides, official Roblox API snapshots, gameplay frames, and calculator formulas.",
+      "section": "Info",
+      "og_image": "/assets/build-a-power-grid/promo/hero-main.webp",
+      "footer": false,
+      "plain": true,
+      "related": []
+    },
+    {
+      "slug": "contact",
+      "url": "/build-a-power-grid/contact/",
+      "format": "other",
+      "title": "Contact the Build a Power Grid Guide Team",
+      "h1": "Contact & Corrections for Build a Power Grid",
+      "description": "Report newly released Build a Power Grid codes, patch changes, part wattage updates, or Night Report adjustments to the Heartopia.Life editorial team.",
+      "section": "Info",
+      "og_image": "/assets/build-a-power-grid/promo/hero-main.webp",
+      "footer": false,
+      "plain": true,
+      "related": []
+    }
+  ],
+  "footer": {
+    "tagline": "Independent Roblox guide hub covering Build a Power Grid wiring, Night Report S streaks, contracts, badges, and Game Pass value.",
+    "disclaimer": "Unofficial fan guide hosted on Heartopia.Life. Not affiliated with, endorsed by, or sponsored by Garage Startup, Kolvin, or Roblox Corporation.",
+    "version": "Checked Dec 29, 2026 · Place 121110271775177",
+    "columns": [
+      {
+        "title": "Core Guides",
+        "links": [
+          {"label": "Guide Hub Home", "href": "/build-a-power-grid/"},
+          {"label": "Beginner & Wiring Guide", "href": "/build-a-power-grid/beginner-wiring-guide/"},
+          {"label": "Codes & Free Daily Crates", "href": "/build-a-power-grid/codes/"},
+          {"label": "Breaker Panel & C1 Meter", "href": "/build-a-power-grid/beginner-wiring-guide/#breaker-wiring"}
+        ]
+      },
+      {
+        "title": "Databases & Tools",
+        "links": [
+          {"label": "Night Report S & 10 Badges", "href": "/build-a-power-grid/night-report-contracts/"},
+          {"label": "All 7 Game Passes", "href": "/build-a-power-grid/gamepasses-profit-calculator/"},
+          {"label": "Grid Profit Calculator", "href": "/build-a-power-grid/gamepasses-profit-calculator/#grid-calculator"},
+          {"label": "Endgame Badges Filter", "href": "/build-a-power-grid/night-report-contracts/?stage=Endgame#badges-table"}
+        ]
+      }
+    ],
+    "official": [
+      {"label": "Play on Roblox", "href": "https://www.roblox.com/games/121110271775177/Build-a-Power-Grid"},
+      {"label": "Garage Startup Group", "href": "https://www.roblox.com/communities/864786640/Garage-Startup"}
+    ],
+    "info": [
+      {"label": "About", "href": "/build-a-power-grid/about/"},
+      {"label": "Contact", "href": "/build-a-power-grid/contact/"},
+      {"label": "Privacy", "href": "/privacy/#build-a-power-grid"},
+      {"label": "More games", "href": "/#more-games"}
+    ]
+  }
+}
