@@ -1,0 +1,932 @@
+/* My Ramen Factory Theme — Japanese Noren & Washi Craft (Style Archive #06 Grammar)
+ * Palette extracted from official My Ramen Factory art & in-game kitchen UI:
+ * Canvas: #f7f1e5 (warm washi paper) | Surface: #fffdf8 (porcelain bowl white)
+ * Header/Hero/Footer: #152536 (deep indigo noren) | Ink: #1e1915 (sumi black)
+ * Primary Action: #a62219 (vermilion ramen bowl red) | Dark-surface Accent: #f5b942 (tonkotsu broth gold)
+ * Positive Accent: #1d6b43 (nori green)
+ */
+
+@font-face {
+  font-family: "MRF Display";
+  src: url("/assets/fonts/mplus-rounded-800-latin.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body.mrf-theme {
+  --paper: #f7f1e5;
+  --surface: #fffdf8;
+  --surface-alt: #f0e6d5;
+  --ink: #1e1915;
+  --muted: #54493f;
+  --line: #d5c7b2;
+  --line-strong: #6e5f4d;
+  --indigo: #152536;
+  --indigo-deep: #0e1a27;
+  --indigo-soft: #21374f;
+  --vermilion: #a62219;
+  --vermilion-hover: #871912;
+  --vermilion-soft: #fdecea;
+  --gold: #f5b942;
+  --gold-ink: #7a4b06;
+  --nori: #1d6b43;
+  --nori-soft: #e6f4ec;
+  --shadow-stamp: 3px 3px 0 rgba(21, 37, 54, 0.14);
+  --radius: 6px;
+  --radius-sm: 4px;
+
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.mrf-theme *,
+body.mrf-theme *::before,
+body.mrf-theme *::after {
+  box-sizing: border-box;
+}
+
+:where(body.mrf-theme) a {
+  color: var(--vermilion);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:where(body.mrf-theme) a:hover {
+  color: var(--vermilion-hover);
+}
+
+body.mrf-theme :focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.mrf-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--vermilion);
+  color: #fffdf8;
+  padding: 10px 16px;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 999;
+}
+
+.mrf-skip:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* Header — Deep Indigo Noren Bar */
+.mrf-header {
+  background: var(--indigo);
+  color: #fbf6ec;
+  border-bottom: 4px solid var(--vermilion);
+  position: sticky;
+  top: 0;
+  z-index: 80;
+}
+
+.mrf-header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mrf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fbf6ec;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.mrf-brand:hover {
+  color: var(--gold);
+}
+
+.mrf-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--gold);
+  background: var(--indigo-deep);
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.mrf-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.mrf-brand-name {
+  font-family: "MRF Display", system-ui, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #fbf6ec;
+}
+
+.mrf-brand-sub {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d7e2ec;
+}
+
+.mrf-nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--indigo-soft);
+  color: #fbf6ec;
+  border: 1.5px solid #8ea6bd;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mrf-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mrf-nav-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  color: #f4efe4;
+  text-decoration: none;
+  font-size: 0.93rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.mrf-nav-list a:hover {
+  background: var(--indigo-soft);
+  color: var(--gold);
+}
+
+.mrf-nav-list a[aria-current="page"] {
+  background: var(--vermilion);
+  color: #fffdf8;
+}
+
+/* Main Content Shell for Inner Guides */
+.mrf-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.mrf-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.mrf-crumb a {
+  color: var(--vermilion);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.mrf-crumb a:hover {
+  text-decoration: underline;
+}
+
+.mrf-page-head {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-left: 5px solid var(--vermilion);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-stamp);
+  margin-bottom: 22px;
+}
+
+.mrf-page-head h1 {
+  font-family: "MRF Display", system-ui, sans-serif;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  line-height: 1.2;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.mrf-meta-line {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.mrf-lead {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--ink);
+  max-width: 72ch;
+}
+
+/* Anchor TOC bar */
+.mrf-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 24px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.mrf-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.mrf-toc a:hover {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+
+/* Sections & Typography */
+.mrf-section {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-stamp);
+}
+
+.mrf-section h2 {
+  font-family: "MRF Display", system-ui, sans-serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--line);
+  color: var(--ink);
+}
+
+.mrf-section h3 {
+  font-family: "MRF Display", system-ui, sans-serif;
+  font-size: 1.08rem;
+  margin: 18px 0 8px;
+  color: var(--indigo);
+}
+
+.mrf-section p {
+  margin: 0 0 12px;
+  max-width: 72ch;
+}
+
+.mrf-section p:last-child {
+  margin-bottom: 0;
+}
+
+/* Callout / Stamp Answer Box */
+.mrf-answer-box {
+  background: var(--surface);
+  border: 2px solid var(--indigo);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-stamp);
+}
+
+.mrf-stamp {
+  display: inline-block;
+  padding: 3px 9px;
+  background: var(--vermilion);
+  color: #fffdf8;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+}
+
+.mrf-stamp--nori {
+  background: var(--nori);
+}
+
+.mrf-stamp--indigo {
+  background: var(--indigo);
+}
+
+/* Ordered Steps */
+.mrf-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.mrf-steps li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.mrf-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--vermilion);
+  color: #fffdf8;
+  font-family: "MRF Display", system-ui, sans-serif;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tables */
+.mrf-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  margin: 12px 0;
+}
+
+.mrf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  min-width: 560px;
+}
+
+.mrf-table th {
+  background: var(--indigo);
+  color: #fbf6ec;
+  text-align: left;
+  padding: 11px 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.mrf-table td {
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.mrf-table tbody tr:nth-child(even) {
+  background: #faf5ec;
+}
+
+.mrf-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mrf-entity-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 165px;
+}
+
+.mrf-icon-slot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--indigo);
+  border: 1.5px solid var(--gold);
+  padding: 2px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.mrf-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.mrf-pill--top {
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+  border-color: #e6a8a3;
+}
+
+.mrf-pill--nori {
+  background: var(--nori-soft);
+  color: var(--nori);
+  border-color: #a9d5bc;
+}
+
+/* Filter Bar & Calculator Forms */
+.mrf-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  padding: 14px;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  margin: 12px 0 14px;
+}
+
+.mrf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.mrf-field label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mrf-field input,
+.mrf-field select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.mrf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--vermilion);
+  background: var(--vermilion);
+  color: #fffdf8;
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mrf-btn:hover {
+  background: var(--vermilion-hover);
+  border-color: var(--vermilion-hover);
+  color: #fffdf8;
+}
+
+.mrf-btn--secondary {
+  background: var(--surface);
+  color: var(--indigo);
+  border-color: var(--indigo);
+}
+
+.mrf-btn--secondary:hover {
+  background: var(--indigo);
+  color: #fffdf8;
+}
+
+.mrf-copy-btn {
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--indigo);
+  background: var(--surface);
+  color: var(--indigo);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mrf-copy-btn:hover {
+  background: var(--indigo);
+  color: #fffdf8;
+}
+
+.mrf-count-line {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+/* Calculator Panel */
+.mrf-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  padding: 16px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+}
+
+.mrf-calc-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.mrf-stat-card {
+  background: var(--indigo);
+  color: #fbf6ec;
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  border-top: 3px solid var(--gold);
+}
+
+.mrf-stat-label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #d7e2ec;
+}
+
+.mrf-stat-val {
+  display: block;
+  margin-top: 4px;
+  font-family: "MRF Display", system-ui, sans-serif;
+  font-size: 1.38rem;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.mrf-check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.mrf-check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.mrf-check-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--vermilion);
+  flex-shrink: 0;
+}
+
+/* Gameplay Figures */
+.mrf-figure {
+  margin: 16px 0;
+  padding: 10px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.mrf-figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(70vh, 520px);
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+}
+
+.mrf-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+/* Two-column cards (never wrap <section> inside grid) */
+.mrf-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mrf-info-card {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mrf-info-card h3 {
+  margin-top: 0;
+}
+
+/* FAQ Accordion */
+.mrf-faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+.mrf-faq-item {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+}
+
+.mrf-faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.mrf-faq-item p {
+  margin: 10px 0 0;
+  color: var(--ink);
+}
+
+/* Related Tasks */
+.mrf-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.mrf-related-card {
+  display: block;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-left: 4px solid var(--indigo);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.mrf-related-card:hover {
+  border-left-color: var(--vermilion);
+  background: var(--surface);
+}
+
+.mrf-related-card strong {
+  display: block;
+  color: var(--indigo);
+  margin-bottom: 4px;
+}
+
+.mrf-related-card span {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Ad Slots */
+.mrf-ad-slot {
+  margin: 20px auto;
+  text-align: center;
+  min-height: 1px;
+}
+
+/* Footer — 5-Block Deep Indigo Noren Footer */
+.site-footer {
+  background: var(--indigo-deep);
+  color: #e7edf3;
+  border-top: 4px solid var(--vermilion);
+  padding: 36px 20px 24px;
+  margin-top: 32px;
+}
+
+.site-footer-grid {
+  max-width: 1180px;
+  margin: 0 auto 24px;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1.15fr;
+  gap: 24px;
+}
+
+.site-footer h2 {
+  font-family: "MRF Display", system-ui, sans-serif;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  margin: 0 0 10px;
+}
+
+.site-footer p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: #d7e2ec;
+}
+
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.footer-col a {
+  display: block;
+  padding: 3px 0;
+  color: #f4efe4;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-col a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.footer-version {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #c5d4e2;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-footer-bottom {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-top: 16px;
+  border-top: 1px solid #2b425c;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+}
+
+.footer-trust-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.footer-trust-links a {
+  color: #f4efe4;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-trust-links a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+/* Mobile-First Responsive Breakpoints */
+@media (max-width: 900px) {
+  .mrf-nav-toggle {
+    display: inline-flex;
+  }
+
+  .mrf-nav {
+    position: relative;
+  }
+
+  .mrf-nav-list {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    min-width: 220px;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--indigo-deep);
+    border: 1.5px solid #516d89;
+    border-radius: var(--radius);
+    padding: 8px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    z-index: 120;
+  }
+
+  .mrf-nav-list.is-open {
+    display: flex;
+  }
+
+  .mrf-nav-list a {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  .mrf-filter-bar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .site-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .mrf-container {
+    padding: 16px 14px 36px;
+  }
+
+  .mrf-page-head,
+  .mrf-section {
+    padding: 16px 14px;
+  }
+
+  .mrf-filter-bar,
+  .mrf-card-grid,
+  .site-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mrf-table {
+    min-width: 480px;
+    font-size: 0.88rem;
+  }
+
+  .mrf-table th,
+  .mrf-table td {
+    padding: 8px 9px;
+  }
+
+  .mrf-crumb .mrf-crumb-mid {
+    display: none;
+  }
+}

@@ -1,0 +1,527 @@
+/* My Ramen Factory Hub Layout — Full-Bleed Indigo Noren Hero + Asymmetric Menu Board */
+
+.mrf-hub-main {
+  padding: 0 0 40px;
+}
+
+/* Full-Bleed Edge-to-Edge Noren Hero */
+.mrf-hero {
+  background:
+    linear-gradient(135deg, #101e2d 0%, #172b40 58%, #24384e 100%);
+  color: #fbf6ec;
+  border-bottom: 4px solid var(--gold);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle traditional 5-panel noren curtain top seam */
+.mrf-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    #a62219 0 18%,
+    #0e1a27 18% 20%
+  );
+  opacity: 0.92;
+}
+
+.mrf-hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 34px 20px 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.mrf-hero-stamp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mrf-hero-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--vermilion);
+  color: #fffdf8;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+}
+
+.mrf-hero-status {
+  font-size: 0.86rem;
+  color: #d7e2ec;
+  font-weight: 600;
+}
+
+.mrf-hero-status span {
+  white-space: nowrap;
+}
+
+.mrf-hero h1 {
+  font-family: "MRF Display", system-ui, sans-serif;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  line-height: 1.14;
+  margin: 0 0 10px;
+  color: #fbf6ec;
+}
+
+.mrf-hero-sub {
+  margin: 0 0 16px;
+  font-size: 1.03rem;
+  color: #e4ebf2;
+  max-width: 56ch;
+}
+
+/* Telemetry Strip */
+.mrf-telemetry {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.mrf-tele-cell {
+  background: rgba(14, 26, 39, 0.75);
+  border: 1px solid #3c5673;
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  min-width: 0;
+}
+
+.mrf-tele-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #c5d4e2;
+}
+
+.mrf-tele-val {
+  display: block;
+  margin-top: 2px;
+  font-family: "MRF Display", system-ui, sans-serif;
+  font-size: 1.02rem;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.mrf-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mrf-hero-actions .mrf-btn--ghost {
+  background: transparent;
+  border: 1.5px solid #f5b942;
+  color: #fbf6ec;
+}
+
+.mrf-hero-actions .mrf-btn--ghost:hover {
+  background: #f5b942;
+  color: #152536;
+}
+
+/* Right Hero Visual + Live Kitchen Snapshot Card */
+.mrf-hero-visual {
+  display: grid;
+  gap: 12px;
+}
+
+.mrf-hero-frame {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 2px solid #f5b942;
+  background: var(--indigo-deep);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+.mrf-hero-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: cover;
+}
+
+.mrf-snapshot-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mrf-snap-box {
+  background: rgba(14, 26, 39, 0.86);
+  border: 1px solid #3c5673;
+  border-left: 3px solid var(--vermilion);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.mrf-snap-box strong {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mrf-snap-box span {
+  display: block;
+  font-size: 0.86rem;
+  color: #fbf6ec;
+  margin-top: 2px;
+}
+
+/* Hub Content Wrapper */
+.mrf-hub-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 26px 20px 0;
+}
+
+/* Asymmetric 2 + 4 Ramen Menu Board Entries */
+.mrf-board-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.mrf-board-head h2 {
+  font-family: "MRF Display", system-ui, sans-serif;
+  font-size: clamp(1.32rem, 2.3vw, 1.65rem);
+  margin: 0;
+  color: var(--ink);
+}
+
+.mrf-board-head p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.mrf-menu-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.mrf-featured-col {
+  display: grid;
+  gap: 14px;
+  align-content: stretch;
+  grid-template-rows: 1fr 1fr;
+}
+
+.mrf-compact-col {
+  display: grid;
+  gap: 10px;
+}
+
+.mrf-entry-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-left: 5px solid var(--vermilion);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: var(--shadow-stamp);
+  min-width: 0;
+}
+
+.mrf-entry-card:hover {
+  border-color: var(--vermilion);
+  background: #fffaf0;
+}
+
+.mrf-entry-card--compact {
+  padding: 13px 15px;
+  border-left-color: var(--indigo);
+  align-items: center;
+}
+
+.mrf-entry-card--compact:hover {
+  border-left-color: var(--vermilion);
+}
+
+.mrf-entry-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--indigo);
+  border: 2px solid var(--gold);
+  padding: 2px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.mrf-entry-card--compact .mrf-entry-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.mrf-entry-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mrf-entry-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+  margin-bottom: 5px;
+}
+
+.mrf-entry-card--compact .mrf-entry-badge {
+  background: var(--surface-alt);
+  color: var(--indigo);
+}
+
+.mrf-entry-title {
+  display: block;
+  font-family: "MRF Display", system-ui, sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.mrf-entry-desc {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+/* Live Data Preview Split */
+.mrf-preview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.mrf-preview-box {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-stamp);
+  min-width: 0;
+}
+
+.mrf-preview-box h2 {
+  font-family: "MRF Display", system-ui, sans-serif;
+  font-size: 1.22rem;
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--line);
+  color: var(--ink);
+}
+
+.mrf-update-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.mrf-update-list li {
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.mrf-update-date {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--vermilion);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.mrf-update-list a {
+  display: block;
+  font-weight: 700;
+  color: var(--indigo);
+  text-decoration: none;
+  margin: 2px 0;
+}
+
+.mrf-update-list a:hover {
+  color: var(--vermilion);
+  text-decoration: underline;
+}
+
+.mrf-update-list p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.mrf-mini-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.mrf-mini-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 11px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.mrf-mini-links a:hover {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+
+@media (max-width: 960px) {
+  .mrf-hero-inner,
+  .mrf-menu-board,
+  .mrf-preview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mrf-hero-inner {
+    padding: 24px 16px 22px;
+    gap: 18px;
+  }
+
+  .mrf-telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .mrf-hero-inner {
+    padding: 16px 14px 14px;
+    gap: 12px;
+  }
+
+  .mrf-hero-stamp-row {
+    margin-bottom: 6px;
+    gap: 6px;
+  }
+
+  .mrf-hero-status {
+    font-size: 0.78rem;
+  }
+
+  .mrf-hero h1 {
+    font-size: 1.52rem;
+    margin-bottom: 6px;
+  }
+
+  .mrf-hero-sub {
+    font-size: 0.88rem;
+    line-height: 1.42;
+    margin-bottom: 10px;
+  }
+
+  .mrf-telemetry {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .mrf-tele-cell {
+    padding: 6px 8px;
+  }
+
+  .mrf-tele-label {
+    font-size: 0.66rem;
+  }
+
+  .mrf-tele-val {
+    font-size: 0.9rem;
+  }
+
+  .mrf-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mrf-hero-actions .mrf-btn {
+    padding: 8px 8px;
+    font-size: 0.8rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .mrf-hero-visual {
+    gap: 8px;
+  }
+
+  .mrf-hero-frame img {
+    max-height: 148px;
+    object-position: center 22%;
+  }
+
+  .mrf-snapshot-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .mrf-snap-box {
+    padding: 6px 7px;
+  }
+
+  .mrf-snap-box strong {
+    font-size: 0.66rem;
+  }
+
+  .mrf-snap-box span {
+    font-size: 0.76rem;
+    line-height: 1.25;
+  }
+
+  .mrf-hub-wrap {
+    padding: 16px 14px 0;
+  }
+
+  .mrf-featured-col {
+    grid-template-rows: auto;
+  }
+
+  .mrf-entry-card {
+    padding: 13px;
+  }
+}
