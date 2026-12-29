@@ -1,0 +1,616 @@
+{
+  "updated": "2026-12-29",
+  "updatedDisplay": "December 29, 2026",
+  "pages": [
+    {
+      "id": "negative-heart-diamonds-muted",
+      "route": "/troubleshooting/negative-heart-diamonds-muted/",
+      "dataFormat": "troubleshooting",
+      "breadcrumbParent": "Guides",
+      "breadcrumbParentHref": "/guides/",
+      "breadcrumbCurrent": "Negative Heart Diamonds & Mute Fix",
+      "title": "Heartopia Negative Heart Diamonds & Muted Fix Guide",
+      "h1": "Heartopia Negative Heart Diamonds & Muted After Refund: How to Fix",
+      "description": "Have negative Heart Diamonds or a chat mute after a Heartopia refund? Learn why balances turn negative, how restrictions work, and safe fix steps.",
+      "heroImage": "/img/events/rosa-time-pv-hero.webp",
+      "heroAlt": "Heartopia seasonal storefront and exhibition showcase representing Heart Diamonds and currency balance checks",
+      "heroCaption": "Refunding a store purchase after spending the credited Heart Diamonds triggers an automatic negative balance deduction.",
+      "quickAnswer": "A negative Heart Diamonds (or Red Hearts) balance happens when Apple, Google Play, Steam, or your card issuer refunds a purchase whose diamonds were already spent in-game. Heartopia automatically deducts the refunded amount, which can place your account in a negative balance and trigger chat mutes or feature restrictions until the balance returns to 0 or above.",
+      "quickSteps": [
+        "Stop initiating additional bank or store chargebacks—extra disputes can escalate a chat mute into a full account suspension.",
+        "Check your exact negative balance in-game and compare it against your Apple, Google Play, or Steam refund receipt.",
+        "If the refund was accidental or unauthorized, open Watch > Settings > General > Account Management > Support Center before buying anything.",
+        "To clear a valid negative balance yourself, bring the Heart Diamonds total back to 0 or higher through an official payment channel."
+      ],
+      "symptomRows": [
+        {
+          "symptom": "Negative balance (for example, -317 Heart Diamonds)",
+          "cause": "A store refund was approved after part or all of the pack's diamonds were already spent on gacha or shop items.",
+          "action": "Verify the refunded order ID; top up the exact deficit via the official store or ask XD Support to review billing errors."
+        },
+        {
+          "symptom": "Account muted in chat / unable to send messages",
+          "cause": "Automatic anti-chargeback restriction tied to an unresolved negative paid-currency balance.",
+          "action": "Resolve the negative balance first, then relog; if the mute persists after reaching 0+, send a support ticket with receipts."
+        },
+        {
+          "symptom": "Cannot use certain shop or social actions",
+          "cause": "Spending and gifting locks remain active while Heart Diamonds stay below zero.",
+          "action": "Avoid third-party grey-market top-ups; clear the balance only through official channels and keep confirmation emails."
+        },
+        {
+          "symptom": "Accidental refund requested by mistake",
+          "cause": "Storefronts process self-service refunds independently of XD's live inventory rollback.",
+          "action": "Do not file a second dispute; explain the mistake in Support Center with order timestamps and screenshots."
+        }
+      ],
+      "fixSteps": [
+        {
+          "title": "1. Confirm Which Purchase Triggered the Deduction",
+          "body": "Open your Apple Purchase History, Google Play Budget & Order History, or Steam Account Purchases and locate the refunded transaction. Note the exact pack size (e.g., 300 or 1,280 Heart Diamonds) and order number so you can verify the negative number shown in-game matches."
+        },
+        {
+          "title": "2. Do Not Spend More or Trigger Another Chargeback",
+          "body": "Requesting repeated store refunds or bank chargebacks is the fastest way to turn a temporary mute or currency lock into a long-term suspension. Wait until you have confirmed the exact deficit before making any payment decision."
+        },
+        {
+          "title": "3. Bring Your Balance Back to Zero Through Official Checkout",
+          "body": "Because XD Entertainment cannot manually delete cosmetics you already rolled or unlocked, standard policy requires clearing the negative Heart Diamonds balance back to 0 or positive. Use the official in-game store or official web checkout—never unverified discount resellers."
+        },
+        {
+          "title": "4. Contact Official Support If the Balance or Mute Looks Wrong",
+          "body": "If you never requested a refund (for example, a bank declined the payment after delivery) or your chat mute stays active after your balance returns to 0+, open Watch menu > Settings > General > Account Management > Support Center (or email enquiry@xd.com) with your UID, server, screenshot of the negative balance, and store receipt."
+        }
+      ],
+      "supportChecklist": [
+        "Your exact Heartopia UID and server region (Global, SEA, America, Europe, Asia)",
+        "Screenshot of the negative Heart Diamonds balance and any mute or restriction banner",
+        "Official Apple, Google Play, Steam, or card refund receipt showing the Order ID and date",
+        "Clear note on whether the refund was accidental, bank-reversed, or already repaid"
+      ],
+      "officialLink": {
+        "href": "https://discord.gg/heartopia",
+        "label": "Official Heartopia Discord Server"
+      },
+      "faqs": [
+        {
+          "q": "Can I clear negative Heart Diamonds in Heartopia without spending money?",
+          "a": "Generally no. Free event currencies such as Gold, Wishing Stars, or Moonlight Crystals are separate from paid Heart Diamonds and do not offset a negative paid-currency refund deficit. Only official Heart Diamonds top-ups—or an official XD Support billing correction if a charge failed in error—restore the balance."
+        },
+        {
+          "q": "Why was my Heartopia account muted after a refund?",
+          "a": "Heartopia applies automatic account restrictions—often including chat mutes and feature locks—when a refunded purchase drops your Heart Diamonds below zero. Once the balance is cleared back to 0 or higher, restart the game; if the mute remains, submit a ticket through the in-game Support Center."
+        },
+        {
+          "q": "Will a negative Heart Diamonds balance get my account permanently banned?",
+          "a": "An unresolved negative balance can lead to escalating restrictions or suspension if ignored or combined with repeated chargebacks. Check your balance promptly and contact official XD Support early if the refund happened by mistake."
+        },
+        {
+          "q": "Can Heartopia.Life remove a negative balance or unmute my account?",
+          "a": "No. Heartopia.Life is an unofficial fan guide site with no access to XD Entertainment accounts or billing tools. Always submit billing appeals through the in-game Support Center or enquiry@xd.com."
+        }
+      ],
+      "related": [
+        {
+          "href": "/troubleshooting/top-up-not-received-order-error/",
+          "label": "Top-Up Not Received & Order Error Fix",
+          "desc": "Troubleshoot missing diamonds, failed checkouts, and payment receipts."
+        },
+        {
+          "href": "/guides/top-up/",
+          "label": "Heartopia Top-Up Comparison Guide",
+          "desc": "Check safe checkout terms, server rules, and refund policies before paying."
+        },
+        {
+          "href": "/guides/is-heartopia-pay-to-win/",
+          "label": "Is Heartopia Pay-to-Win?",
+          "desc": "Compare F2P currency sources, pass value, and gacha spending rules."
+        },
+        {
+          "href": "/guides/gacha/",
+          "label": "Gacha Rates & Cost Calculator",
+          "desc": "Calculate worst-case pull costs before buying currency packs."
+        },
+        {
+          "href": "/contact/",
+          "label": "Official Heartopia Support Directory",
+          "desc": "Direct XD Entertainment support channels for billing and account issues."
+        },
+        {
+          "href": "/troubleshooting/account-binding-steam-mobile-link/",
+          "label": "Account Binding & Steam-Mobile Fix",
+          "desc": "Resolve email binding conflicts and cross-device login issues safely."
+        }
+      ]
+    },
+    {
+      "id": "account-binding-steam-mobile-link",
+      "route": "/troubleshooting/account-binding-steam-mobile-link/",
+      "dataFormat": "troubleshooting",
+      "breadcrumbParent": "Guides",
+      "breadcrumbParentHref": "/guides/",
+      "breadcrumbCurrent": "Account Binding & Steam-Mobile Link",
+      "title": "Heartopia Cannot Bind Email & Steam-Mobile Link Fix",
+      "h1": "Heartopia Cannot Bind Email, Unbind Account & Steam-to-Mobile Link Fix",
+      "description": "Fix Heartopia email binding errors, Steam-to-mobile cross-save conflicts, lost email access, and safe unbind requests without wiping your progress.",
+      "heroImage": "/img/guides/dg-member-survey-intro.webp",
+      "heroAlt": "Heartopia in-game account and system interface preview",
+      "heroCaption": "Always check which login provider (XD Email, Google, Apple, or Steam) owns your primary UID before binding a second method.",
+      "quickAnswer": "When Heartopia refuses to bind your email—especially one that matches your Steam or Google email—it almost always means that email already created a separate blank Heartopia UID on another login attempt. Never delete your main account to free up an email; bind from inside your active primary account using an unused email or request official XD Support help if you lost access to your old login.",
+      "quickSteps": [
+        "Write down your primary UID and server region (found on the title screen and Smartwatch settings) before changing any linked account.",
+        "If 'email already bound' appears, do not overwrite your main save—bind your Steam/PC save to a clean, unused email or Google/Apple ID first.",
+        "On PC Steam, link inside the running game's Account Management menu rather than logging into a new mobile account first.",
+        "If your original email or Facebook is disabled, or your PC broke before binding Steam, submit an official ownership recovery ticket to XD Support."
+      ],
+      "symptomRows": [
+        {
+          "symptom": "Cannot bind the same email used on my Steam account",
+          "cause": "Logging in via Email or Google on mobile created a separate empty Heartopia UID under that address.",
+          "action": "Bind your active Steam save to a different unused email, or log into the empty duplicate only if you are 100% sure it has zero progress."
+        },
+        {
+          "symptom": "Linked Google on Steam, says success, but mobile starts fresh",
+          "cause": "Mobile selected a different server region or signed in with a different Google account / Apple ID.",
+          "action": "Verify the exact server region on the title screen and confirm both devices show the same linked email inside Account Management."
+        },
+        {
+          "symptom": "Steam-only account, PC broke, cannot log in on iPad/phone",
+          "cause": "Mobile apps do not offer a direct Steam login button unless an email, Google, or Apple login was linked first.",
+          "action": "Borrow a trusted PC to open Steam and link an email inside Heartopia, or contact XD Support with Steam purchase receipts and UID."
+        },
+        {
+          "symptom": "Lost access to old email / disabled Facebook / need unbind",
+          "cause": "Self-service unbinding requires verification from the original provider for anti-theft protection.",
+          "action": "Submit an official unbind/change-email request via Support Center or enquiry@xd.com with UID, creation date, device model, and receipts."
+        }
+      ],
+      "fixSteps": [
+        {
+          "title": "1. Always Start Linking Inside the Account That Has Your Progress",
+          "body": "Open Heartopia on the device where your real character and house already load (for example, your Steam PC client). Go to Watch menu > Settings > General > Account Management and check which providers are currently bound."
+        },
+        {
+          "title": "2. Avoid the 'Duplicate Email' Trap Between Steam and Mobile",
+          "body": "If you previously installed Heartopia on mobile and signed in with Google or Email before launching on Steam, that email is already tied to a separate Level 1 UID. Instead of deleting anything hastily, bind your active Steam character to a fresh email address you control, then sign in with that email on mobile."
+        },
+        {
+          "title": "3. Double-Check Server Region After Switching Devices",
+          "body": "Even when cross-save binding succeeds, Heartopia stores characters per server region. If mobile drops you into the opening cutscene, return to the title screen and verify you picked the exact same region (Global, SEA, America, Europe, or Asia) as your PC."
+        },
+        {
+          "title": "4. Request Official Unbind or Lost-Email Migration Safely",
+          "body": "If your linked email is permanently inaccessible, your Facebook account was disabled, or an ex-partner still has access to a shared login, contact XD Entertainment via in-game Support Center or enquiry@xd.com. Never share passwords—only provide ownership proof such as UID, server, first login date, and past purchase receipts."
+        }
+      ],
+      "supportChecklist": [
+        "Primary Heartopia UID, in-game nickname, D.G. Member Level, and server region",
+        "Current login method (Steam, Apple ID, Google, Facebook, or XD Email)",
+        "Exact error message or screenshot shown when tapping Bind / Link",
+        "2–3 official purchase receipts (if any) and approximate account creation date for ownership verification"
+      ],
+      "officialLink": {
+        "href": "https://discord.gg/heartopia",
+        "label": "Official Heartopia Discord Server"
+      },
+      "faqs": [
+        {
+          "q": "Why can I not bind my Steam email to my Heartopia account?",
+          "a": "In most cases, that email address was already used to start a separate Heartopia account via direct Email or Google sign-in. Heartopia will not merge two existing UIDs onto one email—use a separate unused email to bind your primary save, or ask official XD Support for assistance."
+        },
+        {
+          "q": "Can I move my Steam Heartopia progress to iPhone, iPad, or Android?",
+          "a": "Yes, as long as you bind an email, Google, or Apple login inside Account Management while logged into your Steam save first, then sign in with that same bound method and select the same server region on mobile."
+        },
+        {
+          "q": "What if my PC broke and my Heartopia account was only linked to Steam?",
+          "a": "Because mobile clients require an email, Google, or Apple login rather than direct Steam sign-in, either log into Steam on another trusted PC temporarily to bind an email inside the game, or contact XD Support (enquiry@xd.com) with your UID and Steam receipts."
+        },
+        {
+          "q": "Can I recover an account scheduled for pending deletion?",
+          "a": "If your account is still inside its pending-deletion grace window, log back in immediately to cancel deletion if the prompt appears, or email enquiry@xd.com with your UID and server before the scheduled deletion date passes."
+        }
+      ],
+      "related": [
+        {
+          "href": "/troubleshooting/lost-progress-new-uid-wrong-server/",
+          "label": "Lost Progress & New UID Fix",
+          "desc": "Recover your real character when Heartopia loads a brand-new tutorial save."
+        },
+        {
+          "href": "/troubleshooting/login-glitch-overlapping/",
+          "label": "Login Glitch & Startup Fix",
+          "desc": "Fix login timeouts, stuck screens, and PC client sign-in issues."
+        },
+        {
+          "href": "/faq/global-vs-na-server-region/",
+          "label": "Global vs NA Server Regions",
+          "desc": "Understand how server selection affects cross-device character progress."
+        },
+        {
+          "href": "/download/",
+          "label": "Heartopia Download & Platforms",
+          "desc": "Official Steam, iOS, and Android client links and OS requirements."
+        },
+        {
+          "href": "/contact/",
+          "label": "Official XD Support Contact",
+          "desc": "Send account unbind or lost-email migration requests to XD directly."
+        },
+        {
+          "href": "/troubleshooting/negative-heart-diamonds-muted/",
+          "label": "Negative Heart Diamonds Fix",
+          "desc": "Resolve refund currency deficits and chat mute restrictions."
+        }
+      ]
+    },
+    {
+      "id": "lost-progress-new-uid-wrong-server",
+      "route": "/troubleshooting/lost-progress-new-uid-wrong-server/",
+      "dataFormat": "troubleshooting",
+      "breadcrumbParent": "Guides",
+      "breadcrumbParentHref": "/guides/",
+      "breadcrumbCurrent": "Lost Progress & New UID Fix",
+      "title": "Heartopia Lost Progress, New UID & Wrong Server Fix",
+      "h1": "Heartopia Account Reset, Brand-New UID or Progress Gone: Recovery Guide",
+      "description": "Logged into Heartopia and got a brand-new UID or tutorial reset? Check login methods, server regions, and official account recovery steps first.",
+      "heroImage": "/img/map-guide-for-npcs.webp",
+      "heroAlt": "Heartopia seaside town neighborhoods and server world map overview",
+      "heroCaption": "Heartopia keeps character data separated by both login provider and server region—a fresh tutorial usually means a mismatch, not a wiped account.",
+      "quickAnswer": "XD Entertainment does not delete inactive Heartopia accounts just because you took a break for a few months. When returning players suddenly see a brand-new UID and the opening tutorial, over 90% of cases come from signing in with a different login provider (for example, Google instead of Apple ID or XD Email) or loading into the wrong server region.",
+      "quickSteps": [
+        "Do not panic and do not delete the app or request account deletion—your original character is almost certainly still stored on XD's servers.",
+        "Check the server selector on the title screen and test your original region (Global, SEA, America, Europe, or Asia).",
+        "Sign out completely and test every login button you might have used originally (Apple ID, Google, Steam, Facebook, or manual email/password).",
+        "If you switched phones (Android to iPhone or a new Apple ID) and still cannot find your old UID, contact XD Support with your old UID and receipts."
+      ],
+      "symptomRows": [
+        {
+          "symptom": "Returned after months away; game starts at tutorial with a new UID",
+          "cause": "Auto-login picked a different Google/Apple account or defaulted to a different regional server after reinstalling.",
+          "action": "Log out to the title screen, switch server regions first, then try each login method one by one."
+        },
+        {
+          "symptom": "Switched from Android to iPhone (or borrowed a family Apple ID)",
+          "cause": "Apple Sign-In creates an isolated Apple-bound UID separate from your original Google-bound Android save.",
+          "action": "Sign out of Apple Sign-In inside Heartopia and log in using the exact Google or XD Email method you used on Android."
+        },
+        {
+          "symptom": "Logged in with Google on PC and old character + MLP/event items vanished",
+          "cause": "The original mobile character was bound to Apple/Guest/Email rather than Google, or PC defaulted to another server.",
+          "action": "Verify your original mobile device's Account Management screen, or compare the UID in old screenshots against your current UID."
+        },
+        {
+          "symptom": "Forgot which server my old UID belonged to",
+          "cause": "Each regional server stores independent save slots under the same login credentials.",
+          "action": "Check each server region on the title screen, or ask XD Support to look up the server tied to your old UID."
+        }
+      ],
+      "fixSteps": [
+        {
+          "title": "1. Compare Your Current UID Against Old Screenshots or Receipts",
+          "body": "Open your Smartwatch or title screen and check the UID currently displayed. If it differs from the UID in your old screenshots, Discord posts, or top-up receipts, you are signed into a brand-new account rather than a wiped old one."
+        },
+        {
+          "title": "2. Test Server Regions Before Changing Accounts",
+          "body": "Return to the Heartopia title screen and tap the server selector. Returning players frequently load into a default recommended server after a major patch instead of their original Global, SEA, Europe, or America server."
+        },
+        {
+          "title": "3. Sign Out and Test Every Login Provider Separately",
+          "body": "Google Sign-In, Sign in with Apple, Steam, Facebook, and typing the exact same Gmail address into the manual Email login box can map to different accounts if they were never bound together. Log out completely and test each provider."
+        },
+        {
+          "title": "4. Submit an Official Account Lookup Request If You Lost Your Old Device",
+          "body": "If you cannot remember which login method or server held your character, contact XD Entertainment via Support Center or enquiry@xd.com. Providing your old UID, exact nickname, approximate last login date, and any payment receipt lets support identify the bound provider and region."
+        }
+      ],
+      "supportChecklist": [
+        "Your original Heartopia UID (from screenshots, friend lists, or past emails) and in-game nickname",
+        "The new accidental UID currently loading on your device",
+        "Previous device type (Android, iPhone/iPad, or Steam PC) and original login method",
+        "Purchase receipts (Apple, Google Play, Steam, or third-party checkout) if you ever spent on the lost account"
+      ],
+      "officialLink": {
+        "href": "https://discord.gg/heartopia",
+        "label": "Official Heartopia Discord Server"
+      },
+      "faqs": [
+        {
+          "q": "Does Heartopia delete my account if I stop playing for a few months?",
+          "a": "No. Taking a break for weeks or months does not erase your Heartopia character. Seeing a fresh tutorial almost always means you signed in with a different login method or selected a different server region."
+        },
+        {
+          "q": "Why did I lose my progress after switching from Android to iPhone?",
+          "a": "If you tapped Sign in with Apple on your new iPhone instead of the Google or XD Email account you used on Android, Heartopia creates a brand-new UID. Log out and sign in using your original Android login method."
+        },
+        {
+          "q": "How do I find out which Heartopia server my old UID is on?",
+          "a": "Check each region from the title-screen server picker while logged into your original account. If none of them show your character, email enquiry@xd.com with your old UID and nickname so XD Support can confirm the server and bound login type."
+        },
+        {
+          "q": "What if I only lost my house furniture, not my entire UID?",
+          "a": "If your level, friends, and UID are still intact but your house disappeared after editing or switching layouts, follow our Blueprint Recovery & Recycle Bin guide instead of account recovery."
+        }
+      ],
+      "related": [
+        {
+          "href": "/troubleshooting/account-binding-steam-mobile-link/",
+          "label": "Account Binding & Steam-Mobile Fix",
+          "desc": "Link Steam, email, Google, and Apple accounts safely across devices."
+        },
+        {
+          "href": "/troubleshooting/lost-house-switched-blueprint/",
+          "label": "Lost House & Blueprint Recovery",
+          "desc": "Restore a missing build using the 30-day Blueprint Recycle Bin."
+        },
+        {
+          "href": "/faq/global-vs-na-server-region/",
+          "label": "Global vs NA Server Regions",
+          "desc": "Check how Heartopia separates character saves across regional servers."
+        },
+        {
+          "href": "/troubleshooting/login-glitch-overlapping/",
+          "label": "Login Glitch & Startup Fix",
+          "desc": "Fix login screen freezes, timeouts, and update mismatches."
+        },
+        {
+          "href": "/contact/",
+          "label": "Official XD Support Directory",
+          "desc": "Official Support Center path and XD email for account recovery."
+        },
+        {
+          "href": "/guides/player-feedback-wishlist/",
+          "label": "Player Feedback Wishlist",
+          "desc": "See the latest community improvement requests and live patch status."
+        }
+      ]
+    },
+    {
+      "id": "lost-house-switched-blueprint",
+      "route": "/troubleshooting/lost-house-switched-blueprint/",
+      "dataFormat": "troubleshooting",
+      "breadcrumbParent": "Guides",
+      "breadcrumbParentHref": "/guides/",
+      "breadcrumbCurrent": "Lost House & Blueprint Recovery",
+      "title": "Heartopia Lost House After Switching Blueprint: Fix",
+      "h1": "Heartopia Lost House After Switching Blueprint: Recovery & Recycle Bin Guide",
+      "description": "Accidentally switched Heartopia blueprints without saving your house? Use the 30-day Blueprint Recycle Bin, warehouse checks, and backup steps.",
+      "heroImage": "/img/events/modular-streets.webp",
+      "heroAlt": "Heartopia custom multi-story house architecture and street building showcase",
+      "heroCaption": "Switching blueprints removes unplaced structures back into storage, while deleted blueprints stay recoverable for 30 days after the Dec 23 patch.",
+      "quickAnswer": "First, do not panic about losing paid furniture—switching blueprints returns owned furniture and decor to your Warehouse/Inventory rather than deleting the items permanently. For the house structure itself, check the 30-day Blueprint Recycle Bin added in the December 23, 2026 patch, review all saved blueprint slots, and avoid overwriting more slots before checking.",
+      "quickSteps": [
+        "Open Build Mode and inspect every saved Blueprint slot plus the 30-day Blueprint Recycle Bin (added in the Dec 23, 2026 update).",
+        "Check your Warehouse and Backpack—owned furniture, gacha decor, and paintings return to storage when a plot layout changes.",
+        "If you were editing in Co-Build mode, use the Co-Build undo option before exiting the session.",
+        "If an older unsaved house was overwritten before saving a blueprint, submit an official ticket with date/time details—and set up a two-slot backup habit going forward."
+      ],
+      "symptomRows": [
+        {
+          "symptom": "Accidentally switched blueprints without saving current house",
+          "cause": "Loading another blueprint replaces the active plot with that slot's saved state.",
+          "action": "Check all blueprint slots and the 30-day Blueprint Recycle Bin immediately before making new edits."
+        },
+        {
+          "symptom": "All house furniture, gacha decor, or paintings look gone",
+          "cause": "Clearing or swapping a plot packs placed furniture back into your Warehouse/Inventory categories.",
+          "action": "Open Warehouse in Build Mode and check both All Items and specific category tabs (decor, wall art, exhibition items)."
+        },
+        {
+          "symptom": "Deleted a blueprint slot by mistake",
+          "cause": "Manual slot deletion during house reorganization.",
+          "action": "Open the Blueprint Recycle Bin (added Dec 23, 2026) within 30 days to restore the deleted blueprint."
+        },
+        {
+          "symptom": "Submitted a home evaluation / challenge and recent changes vanished",
+          "cause": "Sync conflict or loading an outdated blueprint snapshot after event submission.",
+          "action": "Relog once to resync server state, check Warehouse for recent purchases, and report missing paid items via Support Center."
+        }
+      ],
+      "fixSteps": [
+        {
+          "title": "1. Open the 30-Day Blueprint Recycle Bin (Dec 23 Patch Feature)",
+          "body": "After updating to the December 23, 2026 client, open Build Mode and enter your Blueprint management panel. Look for the Blueprint Recycle Bin—any blueprint deleted within the past 30 days can be restored directly without waiting for customer support."
+        },
+        {
+          "title": "2. Audit Your Warehouse for Furniture, Paintings & Gacha Pieces",
+          "body": "Even when a house layout is wiped, your actual owned items are normally packed away rather than destroyed. Open Build Mode > Warehouse, clear any active search filters, and check category tabs (including outdoor decor, wall paintings, and exhibition pieces) to confirm your inventory is intact."
+        },
+        {
+          "title": "3. Relog and Check Server Sync Before Rebuilding",
+          "body": "If furniture or recently purchased items disappeared right after a crash, home evaluation submission, or Co-Build session, close Heartopia completely and log back in. Server resyncs occasionally restore items stuck in transition between your plot and warehouse."
+        },
+        {
+          "title": "4. Contact Official Support for Missing Paid Items & Set Up Backup Slots",
+          "body": "If an unsaved build was overwritten before being saved as a blueprint, XD Support may not be able to roll back custom placement—but they can investigate truly missing purchased items if you send your UID, server, exact date/time, and item names. Going forward, always save a duplicate backup into a spare Blueprint slot before testing new layouts or terrain sculpting."
+        }
+      ],
+      "supportChecklist": [
+        "Your Heartopia UID, server region, and device platform",
+        "Exact date and approximate server time when the blueprint swap or loss happened",
+        "Names of any missing paid, gacha, or event furniture items not found in Warehouse",
+        "Screenshots of your empty plot, current Blueprint list, and Recycle Bin"
+      ],
+      "officialLink": {
+        "href": "https://discord.gg/heartopia",
+        "label": "Official Heartopia Discord Server"
+      },
+      "faqs": [
+        {
+          "q": "Can I recover my Heartopia house if I switched blueprints without saving?",
+          "a": "If you previously saved that house in any blueprint slot—or deleted that blueprint within the last 30 days—check your Blueprint list and the 30-day Blueprint Recycle Bin (added Dec 23, 2026). If the layout was never saved to any blueprint slot, the arrangement itself may not be recoverable, though your owned furniture returns to your Warehouse."
+        },
+        {
+          "q": "Did switching blueprints permanently delete my gacha furniture and paintings?",
+          "a": "No. Switching or clearing a blueprint normally packs placed furniture, decor, and paintings back into your Warehouse or Backpack. Clear any category filters in Build Mode to locate them; if paid items are genuinely missing after relogging, submit a ticket through the in-game Support Center."
+        },
+        {
+          "q": "How long do deleted blueprints stay in the Heartopia Recycle Bin?",
+          "a": "According to the December 23, 2026 official patch notes, the Blueprint Recycle Bin keeps deleted blueprints for 30 days so builders can recover accidental deletions."
+        },
+        {
+          "q": "Does the new Terrain Building save inside Blueprints?",
+          "a": "Yes. Hillsides, cliffs, and valleys sculpted with the December 23 Terrain Building update save into Blueprints alongside your house structure and Self-Service Lab locks."
+        }
+      ],
+      "related": [
+        {
+          "href": "/events/wintertide-wishes/terrain-building/",
+          "label": "Terrain Building & Recycle Bin Guide",
+          "desc": "Full breakdown of Dec 23 terrain sculpting, 9 new pieces, and the 30-day Recycle Bin."
+        },
+        {
+          "href": "/guides/building/",
+          "label": "Heartopia Building Guide",
+          "desc": "Core Build Mode controls, blueprint saving habits, and structural tips."
+        },
+        {
+          "href": "/guides/buying-plot/",
+          "label": "How to Buy Home Plots",
+          "desc": "Expand your land plots cleanly without disrupting existing builds."
+        },
+        {
+          "href": "/guides/build-ideas/",
+          "label": "Heartopia Build Ideas",
+          "desc": "Inspiring layouts and creative designs if you decide to rebuild."
+        },
+        {
+          "href": "/guides/player-feedback-wishlist/",
+          "label": "Player Feedback Wishlist",
+          "desc": "See why builders are asking for larger plots and taller castle height caps."
+        },
+        {
+          "href": "/contact/",
+          "label": "Official XD Support Directory",
+          "desc": "Report genuinely missing purchased furniture or sync bugs to XD."
+        }
+      ]
+    },
+    {
+      "id": "top-up-not-received-order-error",
+      "route": "/troubleshooting/top-up-not-received-order-error/",
+      "dataFormat": "troubleshooting",
+      "breadcrumbParent": "Guides",
+      "breadcrumbParentHref": "/guides/",
+      "breadcrumbCurrent": "Top-Up Not Received & Order Error",
+      "title": "Heartopia Top-Up Not Received & Order Error Fix",
+      "h1": "Heartopia Top-Up Not Received, Order Error & Missing Pass Items: Fix Guide",
+      "description": "Paid for Heartopia Heart Diamonds or a 30-day pass but did not receive items? Fix order errors, payment delays, and submit clean XD support proofs.",
+      "heroImage": "/img/guides/dg-member-survey-mailbox.webp",
+      "heroAlt": "Heartopia Smartwatch mailbox and reward claim screen",
+      "heroCaption": "Always check your in-game Mailbox, active server region, and official store receipt before retrying a payment or requesting a refund.",
+      "quickAnswer": "If your payment was deducted for Heartopia Heart Diamonds, an Acorn Pack, or a 30-day membership pass but nothing arrived, do not immediately file a store refund—charging back a delayed delivery can leave your account with negative Heart Diamonds and a chat mute. Restart the client, verify your server and Mailbox, wait 15–30 minutes for payment gateway settlement, and then send your receipt to official XD Support.",
+      "quickSteps": [
+        "Restart Heartopia fully and check both your currency bar and Smartwatch > Mailbox (some packs and friend gifts deliver via mail).",
+        "Confirm you bought on the exact same UID and server region you are currently logged into.",
+        "Do not keep tapping Buy after an 'order error' or chargeback immediately—duplicate charges or premature refunds create bigger account locks.",
+        "If items still have not arrived after 30 minutes, submit your store receipt and UID through Watch > Settings > General > Account Management > Support Center."
+      ],
+      "symptomRows": [
+        {
+          "symptom": "Paid via GCash, Touch 'n Go, BCA, Apple, or Google Play; diamonds still 0",
+          "cause": "Local e-wallet or bank settlement lag, or client session needs a fresh relog to sync.",
+          "action": "Restart the game, check Mailbox, wait up to 30 minutes, then send the transaction receipt to XD Support."
+        },
+        {
+          "symptom": "Repeated 'order error' or payment failed while card was still charged",
+          "cause": "Gateway timeout or pending bank pre-authorization hold rather than completed delivery.",
+          "action": "Stop retrying immediately; check whether the charge is Pending (auto-reverses in 1–5 business days) or Posted, then contact support."
+        },
+        {
+          "symptom": "Google Play balance shows £0 / $0 inside Heartopia despite having credit",
+          "cause": "Google Play account mismatch on the device, wrong country profile, or Play Store region lock.",
+          "action": "Ensure only the Google account holding the balance is active in Play Store and matches Heartopia's store region before relaunching."
+        },
+        {
+          "symptom": "Bought 30-day membership or gifted pass, missing bonus pink diamonds / rewards",
+          "cause": "Pass perks split between instant mail/claimable tab and daily login claims—or the gift went to the wrong UID/server.",
+          "action": "Check the Membership/Pass claim tab and Mailbox first; verify the exact recipient UID and server on the receipt."
+        },
+        {
+          "symptom": "Accidentally topped up on the wrong server",
+          "cause": "Web checkout or store defaulted to another server slot under the same login.",
+          "action": "Do not spend the diamonds on the wrong server; contact XD Support immediately with the Order ID to ask for transfer or official refund handling."
+        }
+      ],
+      "fixSteps": [
+        {
+          "title": "1. Relog, Check Mailbox & Inspect the Pass Claim Screen",
+          "body": "Close Heartopia completely and sign back in to force a fresh server balance query. Check Smartwatch > Mailbox and the specific Festival/Membership Pass screen—several packs require tapping Claim manually instead of auto-crediting your top bar."
+        },
+        {
+          "title": "2. Fix Google Play Balance Showing Zero or Repeated 'Order Error'",
+          "body": "When Google Play displays $0/£0 despite available gift credit, Android usually attached the in-game purchase overlay to a secondary Google account on your phone. Remove extra Google profiles temporarily or reinstall Heartopia directly from the Google account that holds the balance, and make sure your Play Store country matches your payment currency."
+        },
+        {
+          "title": "3. Never Rush Into an Unilateral Store Refund",
+          "body": "If your payment settled late and then gets refunded through Apple or Google Play after the diamonds finally arrive, Heartopia's automated system can deduct the diamonds into a negative balance and mute your account. Give gateway delays 30 minutes and open an official XD ticket first."
+        },
+        {
+          "title": "4. Send a Complete Missing-Order Ticket to Official XD Support",
+          "body": "Open Watch menu > Settings > General > Account Management > Support Center (or email enquiry@xd.com) and attach the full uncropped receipt showing Transaction/Order ID, amount, timestamp, payment method (Apple, Google Play, Steam, GCash, Touch 'n Go, BCA, etc.), and your UID + server."
+        }
+      ],
+      "supportChecklist": [
+        "Your exact Heartopia UID, in-game nickname, and server region",
+        "Exact pack or pass name purchased and the amount charged",
+        "Uncropped receipt screenshot showing Order / Transaction ID, date, time, and payment provider",
+        "Confirmation of whether the charge is Pending or Posted on your bank/e-wallet statement"
+      ],
+      "officialLink": {
+        "href": "https://discord.gg/heartopia",
+        "label": "Official Heartopia Discord Server"
+      },
+      "faqs": [
+        {
+          "q": "How long should I wait if my Heartopia diamonds have not arrived?",
+          "a": "Restart Heartopia, check your Mailbox and server region, and allow 15 to 30 minutes for e-wallet or app-store confirmation callbacks (such as GCash, Touch 'n Go, BCA, Apple, or Google Play). If the balance still has not updated after 30 minutes, submit a ticket with your receipt in the in-game Support Center."
+        },
+        {
+          "q": "Why does Heartopia say my Google Play balance is 0 when I have credit?",
+          "a": "This happens when Android links the in-app purchase sheet to a different Google account logged in on the same device, or when your Google Play country profile does not match the currency of your gift card balance."
+        },
+        {
+          "q": "What should I do if I bought a Heartopia pack on the wrong server?",
+          "a": "Do not spend any of the credited diamonds or open the pack on the wrong server. Contact XD Support immediately via the in-game Support Center or enquiry@xd.com with your Order ID, both server names, and your UID."
+        },
+        {
+          "q": "Should I ask Apple or Google for a refund if my Heartopia top-up is missing?",
+          "a": "Contact official XD Support first whenever possible. Filing a refund directly through Apple or Google Play while a delayed delivery is still processing can trigger an automated negative Heart Diamonds balance and chat mute."
+        }
+      ],
+      "related": [
+        {
+          "href": "/troubleshooting/negative-heart-diamonds-muted/",
+          "label": "Negative Heart Diamonds & Mute Fix",
+          "desc": "What to do if a store refund already dropped your balance below zero."
+        },
+        {
+          "href": "/guides/top-up/",
+          "label": "Heartopia Top-Up Guide",
+          "desc": "Verify official checkout rules, pack delivery, and regional terms before buying."
+        },
+        {
+          "href": "/guides/is-heartopia-pay-to-win/",
+          "label": "Is Heartopia Pay-to-Win?",
+          "desc": "Compare F2P pull sources and which passes offer the best value."
+        },
+        {
+          "href": "/troubleshooting/lost-progress-new-uid-wrong-server/",
+          "label": "Wrong Server & Lost Progress Fix",
+          "desc": "Check if your purchase landed on a different regional server slot."
+        },
+        {
+          "href": "/guides/gacha/",
+          "label": "Gacha Rates & Cost Calculator",
+          "desc": "Calculate exact pack shortages before opening checkout."
+        },
+        {
+          "href": "/contact/",
+          "label": "Official XD Support Directory",
+          "desc": "Direct Support Center and XD email links for payment tickets."
+        }
+      ]
+    }
+  ]
+}
