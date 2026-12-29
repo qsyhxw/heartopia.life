@@ -1464,6 +1464,7 @@ def build_vs_heartopia() -> tuple[str, list[tuple[str, str]], list[str]]:
         ("Are Petit Planet and Heartopia made by the same company?", "No. Petit Planet is developed and published by HoYoverse (COGNOSPHERE), while Heartopia is developed by XD Entertainment. They use completely separate accounts, currencies, and servers."),
         ("Which game is better for house building: Petit Planet or Heartopia?", "Heartopia offers deeper traditional house construction (cottages to multi-story mansions with blueprint sharing), while Petit Planet focuses on sculpting an entire floating planet's terrain, coastline, and sky."),
         ("Which game is on Steam and which is on Nintendo Switch 2?", "Heartopia is available on Steam, iOS, and Android with no announced Switch version. Petit Planet is on HoYoPlay, Epic Games Store, iOS, and Android, with a Nintendo Switch 2 version confirmed for 2027."),
+        ("Why do some long-time Heartopia players also try Petit Planet?", "Community discussions frequently point to four contrasts: Petit Planet's 10 movable animal Neighbors build quick emotional attachment, Heartopia's lulls between major seasonal events leave veterans looking for a second cozy sim, Heartopia's gacha furniture feels harder for F2P accounts to chase, and builders who want giant full-scale castle plots look for wider terrain freedom."),
     ]
     body = f"""
     <div class="answer-box">
@@ -1481,7 +1482,7 @@ def build_vs_heartopia() -> tuple[str, list[tuple[str, str]], list[str]]:
           <tr><td><strong>NPCs &amp; Companions</strong></td><td>{NEIGHBORS_COUNT} free animal-like Neighbors moving onto your planet + {STAFF_COUNT} coordinators</td><td>Town NPCs (Doris, hobby mentors) + adoptable cats &amp; pets</td></tr>
           <tr><td><strong>Multiplayer Style</strong></td><td>Visit friends' planets (up to 7 guests, offline Star Codes) + Galactic Bazaar</td><td>Shared open town neighborhoods, watering groups, and town events</td></tr>
           <tr><td><strong>Core Hobbies</strong></td><td>Farming, flower crossbreeding, fishing, bugs, cooking, StarDash deliveries</td><td>Fishing, cooking, gardening, birdwatching, insect catching, music</td></tr>
-          <tr><td><strong>Monetization</strong></td><td>Cosmetic Starsea Call gacha (4 banner groups, 10-pull pity, non-expiring Curio Cloth/Blocks/Yarn/Blocks), 30-day Planet Nurturing Pass, Solo/Duo Travel Passes</td><td>Free-to-play with cosmetic fashion/housing gacha, passes, and daily progression cadence</td></tr>
+          <tr><td><strong>Monetization</strong></td><td>Cosmetic Starsea Call gacha (4 banner groups, 10-pull pity, non-expiring Curio Cloth/Blocks/Yarn), 30-day Planet Nurturing Pass, Solo/Duo Travel Passes</td><td>Free-to-play with high-value passes, cosmetic fashion/housing gacha, and seasonal event passes</td></tr>
           <tr><td><strong>Daily Reset</strong></td><td>06:00 server time ({esc(SERVER_NAMES_TEXT)} — {len(SERVERS)} independent servers)</td><td>Daily server schedule + rotating weather events (Rainbow/Snow)</td></tr>
           <tr><td><strong>Account Link</strong></td><td>HoYoverse Account (separate from Heartopia)</td><td>XD / Steam Account (separate from Petit Planet)</td></tr>
         </tbody>
@@ -1498,7 +1499,30 @@ def build_vs_heartopia() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section id="gameplay-monetization">
       <h2>Building, Multiplayer &amp; Monetization Differences</h2>
       <p class="pp-prose"><strong>World &amp; Social Feel:</strong> Heartopia feels closer to a bustling shared coastal town where you run into other players naturally while pursuing hobbies like birdwatching or rainbow-weather fishing. Petit Planet feels closer to <em>Animal Crossing</em> in space—your planet stays completely private until you invite friends via <a href="/petit-planet/multiplayer/">YooHoo or Star Codes</a>, while public socializing happens at the Galactic Bazaar.</p>
-      <p class="pp-prose"><strong>Gacha &amp; F2P Clarity:</strong> Both titles are free-to-play and monetize cosmetics rather than combat power. Petit Planet publishes full Starsea Call drop tables and permanent Curio Cloth/Yarn carryover (see our <a href="/petit-planet/monetization/">monetization breakdown</a>) and keeps all {NEIGHBORS_COUNT} Neighbors free.</p>
+      <p class="pp-prose"><strong>Gacha &amp; F2P Clarity:</strong> Both titles are free-to-play and monetize cosmetics rather than combat power. Petit Planet publishes full Starsea Call drop tables and permanent Curio Cloth/Yarn carryover (see our <a href="/petit-planet/monetization/">monetization breakdown</a>) and keeps all {NEIGHBORS_COUNT} Neighbors free. In Heartopia, paid passes are widely praised for strong furniture value, while limited gacha sets feel tighter for free-to-play collectors (read our <a href="/guides/is-heartopia-pay-to-win/">Heartopia F2P &amp; pass value guide</a>).</p>
+    </section>
+
+    <section id="player-experience-gaps">
+      <h2>What Long-Time Players Notice After Playing Both</h2>
+      <p class="pp-prose">Since Petit Planet launched in December 2026, many early Heartopia players have tested both cozy sims side by side. Across community feedback, four everyday differences stand out more than spec sheets alone:</p>
+      <div class="card-grid">
+        <div class="info-card">
+          <h3>NPC Depth &amp; Emotional Attachment</h3>
+          <p>Petit Planet's {NEIGHBORS_COUNT} movable animal Neighbors have distinct personalities, gift loops, and daily chores that make your planet feel lived-in within the first two weeks (<a href="/petit-planet/neighbors/">full roster</a>). Heartopia's town is large and scenic, but town NPCs offer fewer deep relationship moments outside hobbies and pets.</p>
+        </div>
+        <div class="info-card">
+          <h3>Event Pacing &amp; Between-Update Lulls</h3>
+          <p>Heartopia's seasonal celebrations and paid passes create exciting spikes, yet players often report quiet lulls once a major event wraps up (check the <a href="/guides/updates/">Heartopia update schedule</a>). Many cozy players rotate Petit Planet's 06:00 daily loop and Starsea voyages during those quieter weeks.</p>
+        </div>
+        <div class="info-card">
+          <h3>House Architecture vs. Full-Scale Space</h3>
+          <p>Heartopia remains unmatched for detailed multi-story cottages, interiors, and shareable blueprints, though ambitious builders hoping for a giant, full-scale castle frequently run into plot size and height limits. Petit Planet trades intricate indoor architecture for open <a href="/petit-planet/map/">120x120 planet terraforming</a> and sky customization.</p>
+        </div>
+        <div class="info-card">
+          <h3>F2P Cosmetics &amp; Progression Feel</h3>
+          <p>Even paying Heartopia fans note that chasing limited gacha furniture purely through gameplay can feel restrictive outside occasional free pass waves. Petit Planet separates core gameplay progression and all {NEIGHBORS_COUNT} Neighbors from Starsea Call banners. See what veterans want changed next in our <a href="/guides/player-feedback-wishlist/">Heartopia player feedback wishlist</a>.</p>
+        </div>
+      </div>
     </section>
 
     <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
@@ -1509,7 +1533,7 @@ def build_vs_heartopia() -> tuple[str, list[tuple[str, str]], list[str]]:
         <div class="info-card">
           <h3>Start With Petit Planet If You Want…</h3>
           <ul>
-            <li>Complete terraforming control over a private floating planet.</li>
+            <li>Complete terraforming control over a private floating planet (<a href="/petit-planet/map/">map planner</a>).</li>
             <li>Animal Neighbors who move in, help water crops, and gift keepsakes (<a href="/petit-planet/neighbors/">roster</a>).</li>
             <li>Planned Nintendo Switch 2 support alongside PC and mobile (<a href="/petit-planet/platforms/">specs</a>).</li>
           </ul>
