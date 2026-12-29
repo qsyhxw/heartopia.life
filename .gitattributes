@@ -40,3 +40,7 @@ build-a-school/** text eol=lf
 assets/build-a-school/*.css text eol=lf
 assets/build-a-school/*.js text eol=lf
 data/build-a-school-*.json text eol=lf
+my-ramen-factory/**/*.html text eol=lf
+assets/my-ramen-factory/*.css text eol=lf
+assets/my-ramen-factory/*.js text eol=lf
+data/my-ramen-factory-*.json text eol=lf
