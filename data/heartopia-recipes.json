@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28",
-  "count": 255,
+  "generatedAt": "2026-12-29",
+  "count": 286,
   "recipes": [
     {
       "name": "Afternoon Tea",
@@ -9,7 +9,12 @@
       "availability": "Permanent",
       "image": "/img/recipes/Afternoon-Tea.webp",
       "slug": "afternoon-tea",
-      "ingredients": [],
+      "ingredients": [
+        {
+          "name": "Tiramisu",
+          "amount": 1
+        }
+      ],
       "market": [
         710,
         1065,
@@ -269,7 +274,16 @@
       "availability": "Finished Event",
       "image": "/img/recipes/Aurora-Banquet.webp",
       "slug": "aurora-banquet",
-      "ingredients": [],
+      "ingredients": [
+        {
+          "name": "Creamy White Radish Soup",
+          "amount": 1
+        },
+        {
+          "name": "Steak w/ Mashed White Radish",
+          "amount": 1
+        }
+      ],
       "market": [
         1630,
         2445,
@@ -302,6 +316,10 @@
         },
         {
           "name": "Cooking Oil",
+          "amount": 1
+        },
+        {
+          "name": "Tomato Sauce",
           "amount": 1
         }
       ],
@@ -359,6 +377,45 @@
       "eventTokens": []
     },
     {
+      "name": "Beef Wellington",
+      "level": 14,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/beef-wellington.webp",
+      "slug": "beef-wellington",
+      "ingredients": [
+        {
+          "name": "Onion",
+          "amount": 1
+        },
+        {
+          "name": "Lemon",
+          "amount": 1
+        },
+        {
+          "name": "Meat",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 1
+        }
+      ],
+      "market": [
+        1790,
+        2685,
+        3580,
+        7160
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Bizarre Food",
       "level": 1,
       "category": "Base Game",
@@ -387,6 +444,37 @@
       ],
       "energy": [
         10
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Black Bandage Grimkin Drink",
+      "level": 1,
+      "category": "Trick or Treat",
+      "availability": "Finished Event",
+      "image": "/img/recipes/black-bandage-grimkin-drink.webp",
+      "slug": "black-bandage-grimkin-drink",
+      "ingredients": [
+        {
+          "name": "Violet Sugar",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        280,
+        420,
+        560,
+        1120
+      ],
+      "energy": [
+        20,
+        24,
+        28,
+        32
       ],
       "eventTokens": []
     },
@@ -588,6 +676,72 @@
       "eventTokens": []
     },
     {
+      "name": "Blueberry Macaron",
+      "level": 15,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/blueberry-macaron.webp",
+      "slug": "blueberry-macaron",
+      "ingredients": [
+        {
+          "name": "Pasteurized Egg",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Blueberry",
+          "amount": 1
+        },
+        {
+          "name": "Butter",
+          "amount": 1
+        }
+      ],
+      "market": [
+        680,
+        1020,
+        1360,
+        2720
+      ],
+      "energy": [
+        60,
+        72,
+        84,
+        96
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Blueberry Macaron Tower",
+      "level": 15,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/blueberry-macaron-tower.webp",
+      "slug": "blueberry-macaron-tower",
+      "ingredients": [
+        {
+          "name": "Blueberry Macaron",
+          "amount": 3
+        }
+      ],
+      "market": [
+        2300,
+        3450,
+        4600,
+        9200
+      ],
+      "energy": [
+        70,
+        84,
+        98,
+        112
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Blueberry Milkshake",
       "level": 11,
       "category": "Base Game",
@@ -645,6 +799,41 @@
         2280
       ],
       "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Blueberry Toast",
+      "level": 4,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/blueberry-toast.webp",
+      "slug": "blueberry-toast",
+      "ingredients": [
+        {
+          "name": "Wheat",
+          "amount": 2
+        },
+        {
+          "name": "Blueberry",
+          "amount": 1
+        },
+        {
+          "name": "Butter",
+          "amount": 1
+        }
+      ],
+      "market": [
+        910,
+        1365,
+        1820,
+        3640
+      ],
+      "energy": [
+        90,
+        108,
+        126,
+        144
+      ],
       "eventTokens": []
     },
     {
@@ -1152,7 +1341,24 @@
       "availability": "Permanent",
       "image": "/img/recipes/Candlelight-Dinner.webp",
       "slug": "candlelight-dinner",
-      "ingredients": [],
+      "ingredients": [
+        {
+          "name": "House Salad",
+          "amount": 1
+        },
+        {
+          "name": "Tiramisu",
+          "amount": 1
+        },
+        {
+          "name": "Seafood Risotto",
+          "amount": 1
+        },
+        {
+          "name": "Smoked Fish Bagel",
+          "amount": 1
+        }
+      ],
       "market": [
         1760,
         2640,
@@ -1414,11 +1620,11 @@
       "slug": "cape-gooseberry-hot-cocoa",
       "ingredients": [
         {
-          "name": "Cape Gooseberry",
+          "name": "Milk",
           "amount": 1
         },
         {
-          "name": "Milk",
+          "name": "Cape Gooseberry",
           "amount": 1
         },
         {
@@ -1553,15 +1759,15 @@
       "slug": "cheese-cake",
       "ingredients": [
         {
-          "name": "Milk",
-          "amount": 1
-        },
-        {
           "name": "Wheat",
           "amount": 1
         },
         {
           "name": "Cheese",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
           "amount": 1
         }
       ],
@@ -1595,6 +1801,99 @@
       ],
       "energy": [
         80
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Cherry Jam",
+      "level": 1,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/cherry-jam.webp",
+      "slug": "cherry-jam",
+      "ingredients": [
+        {
+          "name": "Cherry",
+          "amount": 4
+        }
+      ],
+      "market": [
+        2210,
+        3315,
+        4420,
+        8840
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Cherry Macaron",
+      "level": 15,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/cherry-macaron.webp",
+      "slug": "cherry-macaron",
+      "ingredients": [
+        {
+          "name": "Butter",
+          "amount": 1
+        },
+        {
+          "name": "Pasteurized Egg",
+          "amount": 1
+        },
+        {
+          "name": "Cherry",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        1180,
+        1770,
+        2360,
+        4720
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Cherry Macaron Tower",
+      "level": 15,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/cherry-macaron-tower.webp",
+      "slug": "cherry-macaron-tower",
+      "ingredients": [
+        {
+          "name": "Cherry Macaron",
+          "amount": 3
+        }
+      ],
+      "market": [
+        3800,
+        5700,
+        7600,
+        15200
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
       ],
       "eventTokens": []
     },
@@ -1712,6 +2011,10 @@
         },
         {
           "name": "Cooking Oil",
+          "amount": 1
+        },
+        {
+          "name": "Chocolate Sauce",
           "amount": 1
         }
       ],
@@ -1948,13 +2251,65 @@
       "eventTokens": []
     },
     {
+      "name": "Coffee Toast",
+      "level": 4,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/coffee-toast.webp",
+      "slug": "coffee-toast",
+      "ingredients": [
+        {
+          "name": "Butter",
+          "amount": 1
+        },
+        {
+          "name": "Coffee Beans",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 2
+        }
+      ],
+      "market": [
+        930,
+        1395,
+        1860,
+        3720
+      ],
+      "energy": [
+        90,
+        108,
+        126,
+        144
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Colorful Egg Feast",
       "level": 1,
       "category": "Base Game",
       "availability": "Permanent",
       "image": "/img/recipes/Colorful-Egg-Feast.webp",
       "slug": "colorful-egg-feast",
-      "ingredients": [],
+      "ingredients": [
+        {
+          "name": "Egg",
+          "amount": 1
+        },
+        {
+          "name": "Purple Egg",
+          "amount": 1
+        },
+        {
+          "name": "Orange Egg",
+          "amount": 1
+        },
+        {
+          "name": "Green Egg",
+          "amount": 1
+        }
+      ],
       "market": [
         1650,
         2475,
@@ -1976,7 +2331,12 @@
       "availability": "Finished Event",
       "image": "/img/recipes/Colorful-Movie-Combo.webp",
       "slug": "colorful-movie-combo",
-      "ingredients": [],
+      "ingredients": [
+        {
+          "name": "Sweet Duo Bucket",
+          "amount": 1
+        }
+      ],
       "market": [
         1960,
         2940,
@@ -2477,7 +2837,16 @@
       "availability": "Permanent",
       "image": "/img/recipes/Exquisite-Afternoon-Tea.webp",
       "slug": "exquisite-afternoon-tea",
-      "ingredients": [],
+      "ingredients": [
+        {
+          "name": "Cheese Cake",
+          "amount": 2
+        },
+        {
+          "name": "Mellow Black Tea",
+          "amount": 2
+        }
+      ],
       "market": [
         2970,
         4455,
@@ -2620,6 +2989,76 @@
       "eventTokens": []
     },
     {
+      "name": "Ghost Cheesy Pumpkin Noodles",
+      "level": 1,
+      "category": "Trick or Treat",
+      "availability": "Finished Event",
+      "image": "/img/recipes/ghost-cheesy-pumpkin-noodles.webp",
+      "slug": "ghost-cheesy-pumpkin-noodles",
+      "ingredients": [
+        {
+          "name": "Pumpkin",
+          "amount": 2
+        },
+        {
+          "name": "Cheese",
+          "amount": 1
+        },
+        {
+          "name": "Cooking Oil",
+          "amount": 1
+        }
+      ],
+      "market": [
+        310,
+        465,
+        620,
+        1240
+      ],
+      "energy": [
+        35,
+        42,
+        49,
+        56
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Ghost Pumpkin Chocolate",
+      "level": 1,
+      "category": "Trick or Treat",
+      "availability": "Finished Event",
+      "image": "/img/recipes/ghost-pumpkin-chocolate.webp",
+      "slug": "ghost-pumpkin-chocolate",
+      "ingredients": [
+        {
+          "name": "Pumpkin",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 2
+        },
+        {
+          "name": "Chocolate Sauce",
+          "amount": 1
+        }
+      ],
+      "market": [
+        1610,
+        2415,
+        3220,
+        6440
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Glasswort & Shrimp Fried Rice",
       "level": 1,
       "category": "Base Game",
@@ -2694,6 +3133,72 @@
       "eventTokens": []
     },
     {
+      "name": "Grape Macaron",
+      "level": 15,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/grape-macaron.webp",
+      "slug": "grape-macaron",
+      "ingredients": [
+        {
+          "name": "Pasteurized Egg",
+          "amount": 1
+        },
+        {
+          "name": "Grape",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Butter",
+          "amount": 1
+        }
+      ],
+      "market": [
+        1120,
+        1680,
+        2240,
+        4480
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Grape Macaron Tower",
+      "level": 15,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/grape-macaron-tower.webp",
+      "slug": "grape-macaron-tower",
+      "ingredients": [
+        {
+          "name": "Grape Macaron",
+          "amount": 3
+        }
+      ],
+      "market": [
+        3620,
+        5430,
+        7240,
+        14480
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Grape Milkshake",
       "level": 11,
       "category": "Base Game",
@@ -2729,6 +3234,10 @@
       "ingredients": [
         {
           "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Grape Jam",
           "amount": 1
         },
         {
@@ -3296,6 +3805,10 @@
         {
           "name": "Sea Grape",
           "amount": 1
+        },
+        {
+          "name": "Apple Jam",
+          "amount": 1
         }
       ],
       "market": [
@@ -3315,6 +3828,10 @@
       "image": "/img/recipes/grilled-squid-w-blueberry-jam.webp",
       "slug": "grilled-squid-w-blueberry-jam",
       "ingredients": [
+        {
+          "name": "Blueberry Jam",
+          "amount": 1
+        },
         {
           "name": "Japanese Flying Squid",
           "amount": 1
@@ -3384,6 +3901,10 @@
           "amount": 1
         },
         {
+          "name": "Pineapple Jam",
+          "amount": 1
+        },
+        {
           "name": "Japanese Flying Squid",
           "amount": 1
         }
@@ -3407,6 +3928,10 @@
       "ingredients": [
         {
           "name": "Wakame",
+          "amount": 1
+        },
+        {
+          "name": "Starfruit Jam",
           "amount": 1
         },
         {
@@ -3440,6 +3965,10 @@
           "amount": 1
         },
         {
+          "name": "Strawberry Jam",
+          "amount": 1
+        },
+        {
           "name": "Japanese Flying Squid",
           "amount": 1
         },
@@ -3467,6 +3996,10 @@
       "ingredients": [
         {
           "name": "Milk",
+          "amount": 2
+        },
+        {
+          "name": "Coffee",
           "amount": 2
         }
       ],
@@ -3776,6 +4309,10 @@
       "slug": "large-chocolate-mooncake",
       "ingredients": [
         {
+          "name": "Chocolate Mooncake",
+          "amount": 3
+        },
+        {
           "name": "Milk",
           "amount": 1
         }
@@ -3798,6 +4335,10 @@
       "slug": "large-egg-yolk-mooncake",
       "ingredients": [
         {
+          "name": "Mooncake",
+          "amount": 3
+        },
+        {
           "name": "Milk",
           "amount": 1
         }
@@ -3818,7 +4359,12 @@
       "availability": "Finished Event",
       "image": "/img/recipes/large-moon-rabbit-snow-skin-mooncake.webp",
       "slug": "large-moon-rabbit-snow-skin-mooncake",
-      "ingredients": [],
+      "ingredients": [
+        {
+          "name": "Moon Rabbit Snow Skin Mooncake",
+          "amount": 4
+        }
+      ],
       "market": [
         1100,
         1650,
@@ -3826,6 +4372,99 @@
         4400
       ],
       "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Lemon Jam",
+      "level": 1,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/lemon-jam.webp",
+      "slug": "lemon-jam",
+      "ingredients": [
+        {
+          "name": "Lemon",
+          "amount": 4
+        }
+      ],
+      "market": [
+        1910,
+        2865,
+        3820,
+        7640
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Lemon Macaron",
+      "level": 15,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/lemon-macaron.webp",
+      "slug": "lemon-macaron",
+      "ingredients": [
+        {
+          "name": "Lemon",
+          "amount": 1
+        },
+        {
+          "name": "Pasteurized Egg",
+          "amount": 1
+        },
+        {
+          "name": "Butter",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        1100,
+        1650,
+        2200,
+        4400
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Lemon Macaron Tower",
+      "level": 15,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/lemon-macaron-tower.webp",
+      "slug": "lemon-macaron-tower",
+      "ingredients": [
+        {
+          "name": "Lemon Macaron",
+          "amount": 3
+        }
+      ],
+      "market": [
+        3560,
+        5340,
+        7120,
+        14240
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
       "eventTokens": []
     },
     {
@@ -3878,6 +4517,10 @@
         {
           "name": "Milk",
           "amount": 3
+        },
+        {
+          "name": "Coffee",
+          "amount": 1
         }
       ],
       "market": [
@@ -3996,6 +4639,72 @@
         42,
         49,
         56
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Mandarin Macaron",
+      "level": 15,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/mandarin-macaron.webp",
+      "slug": "mandarin-macaron",
+      "ingredients": [
+        {
+          "name": "Pasteurized Egg",
+          "amount": 1
+        },
+        {
+          "name": "Butter",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Mandarin",
+          "amount": 1
+        }
+      ],
+      "market": [
+        700,
+        1050,
+        1400,
+        2800
+      ],
+      "energy": [
+        65,
+        78,
+        91,
+        104
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Mandarin Macaron Tower",
+      "level": 15,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/mandarin-macaron-tower.webp",
+      "slug": "mandarin-macaron-tower",
+      "ingredients": [
+        {
+          "name": "Mandarin Macaron",
+          "amount": 3
+        }
+      ],
+      "market": [
+        2360,
+        3540,
+        4720,
+        9440
+      ],
+      "energy": [
+        70,
+        84,
+        98,
+        112
       ],
       "eventTokens": []
     },
@@ -4202,6 +4911,72 @@
       "eventTokens": []
     },
     {
+      "name": "Matcha Macaron",
+      "level": 15,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/matcha-macaron.webp",
+      "slug": "matcha-macaron",
+      "ingredients": [
+        {
+          "name": "Pasteurized Egg",
+          "amount": 1
+        },
+        {
+          "name": "Matcha Powder",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Butter",
+          "amount": 1
+        }
+      ],
+      "market": [
+        890,
+        1335,
+        1780,
+        3560
+      ],
+      "energy": [
+        85,
+        102,
+        119,
+        136
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Matcha Macaron Tower",
+      "level": 15,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/matcha-macaron-tower.webp",
+      "slug": "matcha-macaron-tower",
+      "ingredients": [
+        {
+          "name": "Matcha Macaron",
+          "amount": 3
+        }
+      ],
+      "market": [
+        2930,
+        4395,
+        5860,
+        11720
+      ],
+      "energy": [
+        90,
+        108,
+        126,
+        144
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Matcha Milkshake",
       "level": 11,
       "category": "Base Game",
@@ -4245,6 +5020,10 @@
         },
         {
           "name": "Meat",
+          "amount": 1
+        },
+        {
+          "name": "Tomato Sauce",
           "amount": 1
         }
       ],
@@ -4347,6 +5126,41 @@
         3360
       ],
       "energy": [],
+      "eventTokens": []
+    },
+    {
+      "name": "Milk Toast",
+      "level": 4,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/milk-toast.webp",
+      "slug": "milk-toast",
+      "ingredients": [
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 2
+        },
+        {
+          "name": "Butter",
+          "amount": 1
+        }
+      ],
+      "market": [
+        930,
+        1395,
+        1860,
+        3720
+      ],
+      "energy": [
+        90,
+        108,
+        126,
+        144
+      ],
       "eventTokens": []
     },
     {
@@ -4480,6 +5294,37 @@
       "eventTokens": []
     },
     {
+      "name": "Mummy Cat Drink",
+      "level": 1,
+      "category": "Trick or Treat",
+      "availability": "Finished Event",
+      "image": "/img/recipes/mummy-cat-drink.webp",
+      "slug": "mummy-cat-drink",
+      "ingredients": [
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Yellow Sugar",
+          "amount": 1
+        }
+      ],
+      "market": [
+        330,
+        495,
+        660,
+        1320
+      ],
+      "energy": [
+        26,
+        31,
+        36,
+        42
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Mushroom Pie",
       "level": 1,
       "category": "Base Game",
@@ -4551,7 +5396,16 @@
       "availability": "Finished Event",
       "image": "/img/recipes/ocean-feast.webp",
       "slug": "ocean-feast",
-      "ingredients": [],
+      "ingredients": [
+        {
+          "name": "Corn Soup",
+          "amount": 1
+        },
+        {
+          "name": "Ocean Iced Drink",
+          "amount": 1
+        }
+      ],
       "market": [
         1700,
         2550,
@@ -4747,6 +5601,37 @@
       "eventTokens": []
     },
     {
+      "name": "Original Toast",
+      "level": 4,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/original-toast.webp",
+      "slug": "original-toast",
+      "ingredients": [
+        {
+          "name": "Butter",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 2
+        }
+      ],
+      "market": [
+        850,
+        1275,
+        1700,
+        3400
+      ],
+      "energy": [
+        80,
+        96,
+        112,
+        128
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Osmanthus Roasted Milk Tea",
       "level": 1,
       "category": "Autumn Moon Treasury",
@@ -4853,7 +5738,20 @@
       "availability": "Permanent",
       "image": "/img/recipes/Picnic-Set.webp",
       "slug": "picnic-set",
-      "ingredients": [],
+      "ingredients": [
+        {
+          "name": "Fish and Chips",
+          "amount": 1
+        },
+        {
+          "name": "Apple Pie",
+          "amount": 1
+        },
+        {
+          "name": "Seafood Pizza",
+          "amount": 1
+        }
+      ],
       "market": [
         2260,
         3390,
@@ -5036,6 +5934,10 @@
       "ingredients": [
         {
           "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Pineapple Jam",
           "amount": 1
         },
         {
@@ -5568,11 +6470,11 @@
       "slug": "prickly-pear-fruit-juice",
       "ingredients": [
         {
-          "name": "Prickly Pear",
+          "name": "Milk",
           "amount": 1
         },
         {
-          "name": "Milk",
+          "name": "Prickly Pear",
           "amount": 1
         }
       ],
@@ -5609,6 +6511,45 @@
         42,
         49,
         56
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Pumpkin Cat Cookie",
+      "level": 1,
+      "category": "Trick or Treat",
+      "availability": "Finished Event",
+      "image": "/img/recipes/pumpkin-cat-cookie.webp",
+      "slug": "pumpkin-cat-cookie",
+      "ingredients": [
+        {
+          "name": "Pumpkin",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 1
+        },
+        {
+          "name": "Butter",
+          "amount": 1
+        },
+        {
+          "name": "Cheese",
+          "amount": 1
+        }
+      ],
+      "market": [
+        670,
+        1005,
+        1340,
+        2680
+      ],
+      "energy": [
+        60,
+        72,
+        84,
+        96
       ],
       "eventTokens": []
     },
@@ -5768,6 +6709,63 @@
         24,
         28,
         32
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Rainbow Macaron",
+      "level": 15,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/rainbow-macaron.webp",
+      "slug": "rainbow-macaron",
+      "ingredients": [
+        {
+          "name": "Pasteurized Egg",
+          "amount": 1
+        },
+        {
+          "name": "Butter",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        680,
+        1020,
+        1360,
+        2720
+      ],
+      "energy": [
+        60,
+        72,
+        84,
+        96
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Rainbow Macaron Tower",
+      "level": 15,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/rainbow-macaron-tower.webp",
+      "slug": "rainbow-macaron-tower",
+      "ingredients": [],
+      "market": [
+        2300,
+        3450,
+        4600,
+        9200
+      ],
+      "energy": [
+        70,
+        84,
+        98,
+        112
       ],
       "eventTokens": []
     },
@@ -5951,6 +6949,41 @@
       "eventTokens": []
     },
     {
+      "name": "Raspberry Toast",
+      "level": 4,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/raspberry-toast.webp",
+      "slug": "raspberry-toast",
+      "ingredients": [
+        {
+          "name": "Butter",
+          "amount": 1
+        },
+        {
+          "name": "Raspberry",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 2
+        }
+      ],
+      "market": [
+        930,
+        1395,
+        1860,
+        3720
+      ],
+      "energy": [
+        90,
+        108,
+        126,
+        144
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Raspberry Verbena Pie",
       "level": 1,
       "category": "Modular Streets",
@@ -6068,6 +7101,10 @@
       "ingredients": [
         {
           "name": "Coffee Beans",
+          "amount": 1
+        },
+        {
+          "name": "Coffee",
           "amount": 1
         },
         {
@@ -6289,7 +7326,16 @@
       "availability": "Finished Event",
       "image": "/img/recipes/Savory-Double-Combo-Bucket.webp",
       "slug": "savory-double-combo-bucket",
-      "ingredients": [],
+      "ingredients": [
+        {
+          "name": "Salsa Wavy Potato Chips",
+          "amount": 1
+        },
+        {
+          "name": "Savory Popcorn Bucket",
+          "amount": 1
+        }
+      ],
       "market": [
         1230,
         1845,
@@ -6380,6 +7426,10 @@
         {
           "name": "Wheat",
           "amount": 1
+        },
+        {
+          "name": "Tomato Sauce",
+          "amount": 1
         }
       ],
       "market": [
@@ -6424,6 +7474,37 @@
         48,
         56,
         64
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Seafood Sashimi Platter",
+      "level": 14,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/seafood-sashimi-platter.webp",
+      "slug": "seafood-sashimi-platter",
+      "ingredients": [
+        {
+          "name": "Cucumber",
+          "amount": 1
+        },
+        {
+          "name": "Lemon",
+          "amount": 1
+        }
+      ],
+      "market": [
+        1040,
+        1560,
+        2080,
+        4160
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
       ],
       "eventTokens": []
     },
@@ -6594,6 +7675,45 @@
         60,
         70,
         80
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Spooky Pumpkin Tart",
+      "level": 1,
+      "category": "Trick or Treat",
+      "availability": "Finished Event",
+      "image": "/img/recipes/spooky-pumpkin-tart.webp",
+      "slug": "spooky-pumpkin-tart",
+      "ingredients": [
+        {
+          "name": "Pumpkin",
+          "amount": 1
+        },
+        {
+          "name": "Milk",
+          "amount": 1
+        },
+        {
+          "name": "Butter",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 1
+        }
+      ],
+      "market": [
+        620,
+        930,
+        1240,
+        2480
+      ],
+      "energy": [
+        60,
+        72,
+        84,
+        96
       ],
       "eventTokens": []
     },
@@ -7004,12 +8124,12 @@
       "slug": "steamed-king-crab",
       "ingredients": [
         {
-          "name": "King Crab",
-          "amount": 3
-        },
-        {
           "name": "Butter",
           "amount": 1
+        },
+        {
+          "name": "King Crab",
+          "amount": 3
         }
       ],
       "market": [
@@ -7170,6 +8290,10 @@
           "amount": 1
         },
         {
+          "name": "Grape Jam",
+          "amount": 1
+        },
+        {
           "name": "Cooking Oil",
           "amount": 1
         }
@@ -7229,7 +8353,16 @@
       "availability": "Finished Event",
       "image": "/img/recipes/Supreme-Movie-Meal.webp",
       "slug": "supreme-movie-meal",
-      "ingredients": [],
+      "ingredients": [
+        {
+          "name": "Savory Double Combo Bucket",
+          "amount": 1
+        },
+        {
+          "name": "Springday Blueberry Black Tea",
+          "amount": 1
+        }
+      ],
       "market": [
         2370,
         3555,
@@ -7251,7 +8384,16 @@
       "availability": "Finished Event",
       "image": "/img/recipes/Sweet-Duo-Bucket.webp",
       "slug": "sweet-duo-bucket",
-      "ingredients": [],
+      "ingredients": [
+        {
+          "name": "Salsa Wavy Potato Chips",
+          "amount": 1
+        },
+        {
+          "name": "Caramel Popcorn Bucket",
+          "amount": 1
+        }
+      ],
       "market": [
         1150,
         1725,
@@ -7688,6 +8830,64 @@
       "eventTokens": []
     },
     {
+      "name": "White Bandage Grimkin Drink",
+      "level": 1,
+      "category": "Trick or Treat",
+      "availability": "Finished Event",
+      "image": "/img/recipes/white-bandage-grimkin-drink.webp",
+      "slug": "white-bandage-grimkin-drink",
+      "ingredients": [
+        {
+          "name": "Milk",
+          "amount": 1
+        }
+      ],
+      "market": [
+        280,
+        420,
+        560,
+        1120
+      ],
+      "energy": [
+        20,
+        24,
+        28,
+        32
+      ],
+      "eventTokens": []
+    },
+    {
+      "name": "Whole Wheat Toast",
+      "level": 4,
+      "category": "Base Game",
+      "availability": "Permanent",
+      "image": "/img/recipes/whole-wheat-toast.webp",
+      "slug": "whole-wheat-toast",
+      "ingredients": [
+        {
+          "name": "Butter",
+          "amount": 1
+        },
+        {
+          "name": "Wheat",
+          "amount": 1
+        }
+      ],
+      "market": [
+        1170,
+        1755,
+        2340,
+        4680
+      ],
+      "energy": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "eventTokens": []
+    },
+    {
       "name": "Wild Bracken Celtuce Taco",
       "level": 1,
       "category": "Dreamlight Cinematics",
@@ -7695,6 +8895,10 @@
       "image": "/img/recipes/Wild-Bracken-Celtuce-Taco.webp",
       "slug": "wild-bracken-celtuce-taco",
       "ingredients": [
+        {
+          "name": "Romaine Lettuce Taco",
+          "amount": 1
+        },
         {
           "name": "Fiddlehead",
           "amount": 2
@@ -7725,6 +8929,10 @@
         {
           "name": "Burdock",
           "amount": 2
+        },
+        {
+          "name": "Romaine Lettuce Taco",
+          "amount": 1
         }
       ],
       "market": [
@@ -7749,6 +8957,10 @@
       "image": "/img/recipes/Wild-Garlic-Mustard-Celtuce-Taco.webp",
       "slug": "wild-garlic-mustard-celtuce-taco",
       "ingredients": [
+        {
+          "name": "Romaine Lettuce Taco",
+          "amount": 1
+        },
         {
           "name": "Tall Mustard",
           "amount": 2
@@ -7779,6 +8991,10 @@
         {
           "name": "Mustard Greens",
           "amount": 2
+        },
+        {
+          "name": "Romaine Lettuce Taco",
+          "amount": 1
         }
       ],
       "market": [
@@ -7802,7 +9018,12 @@
       "availability": "Finished Event",
       "image": "/img/recipes/Wild-Vegetable-Celtuce-Taco.webp",
       "slug": "wild-vegetable-celtuce-taco",
-      "ingredients": [],
+      "ingredients": [
+        {
+          "name": "Romaine Lettuce Taco",
+          "amount": 1
+        }
+      ],
       "market": [
         330,
         495,

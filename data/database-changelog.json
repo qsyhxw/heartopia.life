@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "trackedCategories": [
     {
       "id": "fish",
@@ -75,7 +75,7 @@
     "wildlife": 11,
     "crops": 26,
     "flowers": 10,
-    "recipes": 255,
+    "recipes": 286,
     "achievements": 70,
     "items": 23,
     "ingredients": 36,
@@ -84,6 +84,78 @@
     "events": 21
   },
   "entries": [
+    {
+      "id": "2026-12-29-e84e637f0ca3e0db",
+      "timestamp": "2026-12-29T08:03:34.106Z",
+      "date": "2026-12-29",
+      "title": "New Recipes added",
+      "summary": "+31 Recipes · 38 Recipes updated",
+      "signature": "e84e637f0ca3e0db",
+      "changes": [
+        {
+          "category": "Recipes",
+          "singular": "Recipe",
+          "categoryId": "recipes",
+          "action": "added",
+          "count": 31,
+          "items": [
+            "Beef Wellington",
+            "Black Bandage Grimkin Drink",
+            "Blueberry Macaron",
+            "Blueberry Macaron Tower",
+            "Blueberry Toast",
+            "Cherry Jam",
+            "Cherry Macaron",
+            "Cherry Macaron Tower",
+            "Coffee Toast",
+            "Ghost Cheesy Pumpkin Noodles",
+            "Ghost Pumpkin Chocolate",
+            "Grape Macaron",
+            "Grape Macaron Tower",
+            "Lemon Jam",
+            "Lemon Macaron",
+            "Lemon Macaron Tower",
+            "Mandarin Macaron",
+            "Mandarin Macaron Tower",
+            "Matcha Macaron",
+            "Matcha Macaron Tower"
+          ],
+          "truncated": true,
+          "url": "/database/recipes/"
+        },
+        {
+          "category": "Recipes",
+          "singular": "Recipe",
+          "categoryId": "recipes",
+          "action": "updated",
+          "count": 38,
+          "items": [
+            "Afternoon Tea",
+            "Aurora Banquet",
+            "Baked Eggplant w/ Meat",
+            "Candlelight Dinner",
+            "Cape Gooseberry Hot Cocoa",
+            "Cheese Cake",
+            "Chocolate Sauce Churro",
+            "Colorful Egg Feast",
+            "Colorful Movie Combo",
+            "Exquisite Afternoon Tea",
+            "Grape Sauce Churro",
+            "Grilled Squid w/ Apple Jam",
+            "Grilled Squid w/ Blueberry Jam",
+            "Grilled Squid w/ Pineapple Jam",
+            "Grilled Squid w/ Starfruit Jam",
+            "Grilled Squid w/ Strawberry Jam",
+            "Heart Puppies Con Panna",
+            "Large Chocolate Mooncake",
+            "Large Egg Yolk Mooncake",
+            "Large Moon Rabbit Snow Skin Mooncake"
+          ],
+          "truncated": true,
+          "url": "/database/recipes/"
+        }
+      ]
+    },
     {
       "id": "2026-12-28-1856a98cc4e75c1d",
       "timestamp": "2026-12-28T12:12:01.480Z",

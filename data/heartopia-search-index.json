@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28",
-  "count": 760,
+  "generatedAt": "2026-12-29",
+  "count": 791,
   "typeOrder": [
     "fish",
     "insects",
@@ -5752,7 +5752,7 @@
       "href": "/database/recipes/?search=Afternoon%20Tea",
       "listingHref": "/database/recipes/?search=Afternoon%20Tea",
       "meta": "Base Game | Lv. 7 | 2,840 G",
-      "searchText": "afternoon tea recipe base game lv 7 2 840 g afternoon tea permanent"
+      "searchText": "afternoon tea recipe base game lv 7 2 840 g afternoon tea permanent object object"
     },
     {
       "id": "recipes:apple-frosted-pancake",
@@ -5872,7 +5872,7 @@
       "href": "/database/recipes/?search=Aurora%20Banquet",
       "listingHref": "/database/recipes/?search=Aurora%20Banquet",
       "meta": "Winter Frost Season | Lv. 1 | 6,520 G",
-      "searchText": "aurora banquet recipe winter frost season lv 1 6 520 g aurora banquet finished event"
+      "searchText": "aurora banquet recipe winter frost season lv 1 6 520 g aurora banquet finished event object object object object"
     },
     {
       "id": "recipes:baked-eggplant-w-meat",
@@ -5887,7 +5887,7 @@
       "href": "/database/recipes/?search=Baked%20Eggplant%20w%2F%20Meat",
       "listingHref": "/database/recipes/?search=Baked%20Eggplant%20w%2F%20Meat",
       "meta": "Base Game | Lv. 9 | 4,920 G",
-      "searchText": "baked eggplant w meat recipe base game lv 9 4 920 g baked eggplant w meat permanent object object object object object object"
+      "searchText": "baked eggplant w meat recipe base game lv 9 4 920 g baked eggplant w meat permanent object object object object object object object object"
     },
     {
       "id": "recipes:beef-bourguignon",
@@ -5903,6 +5903,21 @@
       "listingHref": "/database/recipes/?search=Beef%20Bourguignon",
       "meta": "Whimsy Business Wave season | Lv. 1 | 2,240 G",
       "searchText": "beef bourguignon recipe whimsy business wave season lv 1 2 240 g beef bourguignon active event object object object object object object object object"
+    },
+    {
+      "id": "recipes:beef-wellington",
+      "name": "Beef Wellington",
+      "normalized": "beef wellington",
+      "aliases": [
+        "Beef Wellington"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/beef-wellington.webp",
+      "href": "/database/recipes/?search=Beef%20Wellington",
+      "listingHref": "/database/recipes/?search=Beef%20Wellington",
+      "meta": "Base Game | Lv. 14 | 7,160 G",
+      "searchText": "beef wellington recipe base game lv 14 7 160 g beef wellington permanent object object object object object object object object"
     },
     {
       "id": "recipes:bizarre-food",
@@ -5933,6 +5948,21 @@
       "listingHref": "/database/recipes/?search=Bizzare%20Drink",
       "meta": "Base Game | Lv. 1 | 30 G",
       "searchText": "bizzare drink recipe base game lv 1 30 g bizzare drink permanent"
+    },
+    {
+      "id": "recipes:black-bandage-grimkin-drink",
+      "name": "Black Bandage Grimkin Drink",
+      "normalized": "black bandage grimkin drink",
+      "aliases": [
+        "Black Bandage Grimkin Drink"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/black-bandage-grimkin-drink.webp",
+      "href": "/database/recipes/?search=Black%20Bandage%20Grimkin%20Drink",
+      "listingHref": "/database/recipes/?search=Black%20Bandage%20Grimkin%20Drink",
+      "meta": "Trick or Treat | Lv. 1 | 1,120 G",
+      "searchText": "black bandage grimkin drink recipe trick or treat lv 1 1 120 g black bandage grimkin drink finished event object object object object"
     },
     {
       "id": "recipes:black-truffle-cream-pasta",
@@ -6025,6 +6055,36 @@
       "searchText": "blueberry jam recipe base game lv 1 680 g blueberry jam permanent object object"
     },
     {
+      "id": "recipes:blueberry-macaron",
+      "name": "Blueberry Macaron",
+      "normalized": "blueberry macaron",
+      "aliases": [
+        "Blueberry Macaron"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/blueberry-macaron.webp",
+      "href": "/database/recipes/?search=Blueberry%20Macaron",
+      "listingHref": "/database/recipes/?search=Blueberry%20Macaron",
+      "meta": "Base Game | Lv. 15 | 2,720 G",
+      "searchText": "blueberry macaron recipe base game lv 15 2 720 g blueberry macaron permanent object object object object object object object object"
+    },
+    {
+      "id": "recipes:blueberry-macaron-tower",
+      "name": "Blueberry Macaron Tower",
+      "normalized": "blueberry macaron tower",
+      "aliases": [
+        "Blueberry Macaron Tower"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/blueberry-macaron-tower.webp",
+      "href": "/database/recipes/?search=Blueberry%20Macaron%20Tower",
+      "listingHref": "/database/recipes/?search=Blueberry%20Macaron%20Tower",
+      "meta": "Base Game | Lv. 15 | 9,200 G",
+      "searchText": "blueberry macaron tower recipe base game lv 15 9 200 g blueberry macaron tower permanent object object"
+    },
+    {
       "id": "recipes:blueberry-milkshake",
       "name": "Blueberry Milkshake",
       "normalized": "blueberry milkshake",
@@ -6053,6 +6113,21 @@
       "listingHref": "/database/recipes/?search=Blueberry%20Pearl%20Cake",
       "meta": "Call of Whales | Lv. 1 | 2,280 G",
       "searchText": "blueberry pearl cake recipe call of whales lv 1 2 280 g blueberry pearl cake finished event object object object object object object object object"
+    },
+    {
+      "id": "recipes:blueberry-toast",
+      "name": "Blueberry Toast",
+      "normalized": "blueberry toast",
+      "aliases": [
+        "Blueberry Toast"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/blueberry-toast.webp",
+      "href": "/database/recipes/?search=Blueberry%20Toast",
+      "listingHref": "/database/recipes/?search=Blueberry%20Toast",
+      "meta": "Base Game | Lv. 4 | 3,640 G",
+      "searchText": "blueberry toast recipe base game lv 4 3 640 g blueberry toast permanent object object object object object object"
     },
     {
       "id": "recipes:blueberry-verbena-pie",
@@ -6322,7 +6397,7 @@
       "href": "/database/recipes/?search=Candlelight%20Dinner",
       "listingHref": "/database/recipes/?search=Candlelight%20Dinner",
       "meta": "Base Game | Lv. 9 | 7,040 G",
-      "searchText": "candlelight dinner recipe base game lv 9 7 040 g candlelight dinner permanent"
+      "searchText": "candlelight dinner recipe base game lv 9 7 040 g candlelight dinner permanent object object object object object object object object"
     },
     {
       "id": "recipes:cape-gooseberry-and-apple-hot-cocoa",
@@ -6520,6 +6595,51 @@
       "searchText": "cheese crayfish stuffed crab claws recipe base game lv 13 5 760 g cheese crayfish stuffed crab claws permanent"
     },
     {
+      "id": "recipes:cherry-jam",
+      "name": "Cherry Jam",
+      "normalized": "cherry jam",
+      "aliases": [
+        "Cherry Jam"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/cherry-jam.webp",
+      "href": "/database/recipes/?search=Cherry%20Jam",
+      "listingHref": "/database/recipes/?search=Cherry%20Jam",
+      "meta": "Base Game | Lv. 1 | 8,840 G",
+      "searchText": "cherry jam recipe base game lv 1 8 840 g cherry jam permanent object object"
+    },
+    {
+      "id": "recipes:cherry-macaron",
+      "name": "Cherry Macaron",
+      "normalized": "cherry macaron",
+      "aliases": [
+        "Cherry Macaron"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/cherry-macaron.webp",
+      "href": "/database/recipes/?search=Cherry%20Macaron",
+      "listingHref": "/database/recipes/?search=Cherry%20Macaron",
+      "meta": "Base Game | Lv. 15 | 4,720 G",
+      "searchText": "cherry macaron recipe base game lv 15 4 720 g cherry macaron permanent object object object object object object object object"
+    },
+    {
+      "id": "recipes:cherry-macaron-tower",
+      "name": "Cherry Macaron Tower",
+      "normalized": "cherry macaron tower",
+      "aliases": [
+        "Cherry Macaron Tower"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/cherry-macaron-tower.webp",
+      "href": "/database/recipes/?search=Cherry%20Macaron%20Tower",
+      "listingHref": "/database/recipes/?search=Cherry%20Macaron%20Tower",
+      "meta": "Base Game | Lv. 15 | 15,200 G",
+      "searchText": "cherry macaron tower recipe base game lv 15 15 200 g cherry macaron tower permanent object object"
+    },
+    {
       "id": "recipes:chocolate-crepe",
       "name": "Chocolate Crepe",
       "normalized": "chocolate crepe",
@@ -6577,7 +6697,7 @@
       "href": "/database/recipes/?search=Chocolate%20Sauce%20Churro",
       "listingHref": "/database/recipes/?search=Chocolate%20Sauce%20Churro",
       "meta": "Whimsy Business Wave season | Lv. 1 | 7,480 G",
-      "searchText": "chocolate sauce churro recipe whimsy business wave season lv 1 7 480 g chocolate sauce churro active event object object object object object object"
+      "searchText": "chocolate sauce churro recipe whimsy business wave season lv 1 7 480 g chocolate sauce churro active event object object object object object object object object"
     },
     {
       "id": "recipes:cinnamoroll-crepe",
@@ -6685,6 +6805,21 @@
       "searchText": "coffee latte recipe base game lv 1 1 200 g coffee latte permanent object object object object"
     },
     {
+      "id": "recipes:coffee-toast",
+      "name": "Coffee Toast",
+      "normalized": "coffee toast",
+      "aliases": [
+        "Coffee Toast"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/coffee-toast.webp",
+      "href": "/database/recipes/?search=Coffee%20Toast",
+      "listingHref": "/database/recipes/?search=Coffee%20Toast",
+      "meta": "Base Game | Lv. 4 | 3,720 G",
+      "searchText": "coffee toast recipe base game lv 4 3 720 g coffee toast permanent object object object object object object"
+    },
+    {
       "id": "recipes:colorful-egg-feast",
       "name": "Colorful Egg Feast",
       "normalized": "colorful egg feast",
@@ -6697,7 +6832,7 @@
       "href": "/database/recipes/?search=Colorful%20Egg%20Feast",
       "listingHref": "/database/recipes/?search=Colorful%20Egg%20Feast",
       "meta": "Base Game | Lv. 1 | 6,600 G",
-      "searchText": "colorful egg feast recipe base game lv 1 6 600 g colorful egg feast permanent"
+      "searchText": "colorful egg feast recipe base game lv 1 6 600 g colorful egg feast permanent object object object object object object object object"
     },
     {
       "id": "recipes:colorful-movie-combo",
@@ -6712,7 +6847,7 @@
       "href": "/database/recipes/?search=Colorful%20Movie%20Combo",
       "listingHref": "/database/recipes/?search=Colorful%20Movie%20Combo",
       "meta": "Dreamlight Cinematics | Lv. 1 | 7,840 G",
-      "searchText": "colorful movie combo recipe dreamlight cinematics lv 1 7 840 g colorful movie combo finished event"
+      "searchText": "colorful movie combo recipe dreamlight cinematics lv 1 7 840 g colorful movie combo finished event object object"
     },
     {
       "id": "recipes:corn-soup",
@@ -6953,7 +7088,7 @@
       "href": "/database/recipes/?search=Exquisite%20Afternoon%20Tea",
       "listingHref": "/database/recipes/?search=Exquisite%20Afternoon%20Tea",
       "meta": "Base Game | Lv. 12 | 11,880 G",
-      "searchText": "exquisite afternoon tea recipe base game lv 12 11 880 g exquisite afternoon tea permanent"
+      "searchText": "exquisite afternoon tea recipe base game lv 12 11 880 g exquisite afternoon tea permanent object object object object"
     },
     {
       "id": "recipes:fish-and-chips",
@@ -7017,6 +7152,36 @@
       "searchText": "fruit verbena pie recipe modular streets lv 1 1 440 g fruit verbena pie finished event object object object object object object"
     },
     {
+      "id": "recipes:ghost-cheesy-pumpkin-noodles",
+      "name": "Ghost Cheesy Pumpkin Noodles",
+      "normalized": "ghost cheesy pumpkin noodles",
+      "aliases": [
+        "Ghost Cheesy Pumpkin Noodles"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/ghost-cheesy-pumpkin-noodles.webp",
+      "href": "/database/recipes/?search=Ghost%20Cheesy%20Pumpkin%20Noodles",
+      "listingHref": "/database/recipes/?search=Ghost%20Cheesy%20Pumpkin%20Noodles",
+      "meta": "Trick or Treat | Lv. 1 | 1,240 G",
+      "searchText": "ghost cheesy pumpkin noodles recipe trick or treat lv 1 1 240 g ghost cheesy pumpkin noodles finished event object object object object object object"
+    },
+    {
+      "id": "recipes:ghost-pumpkin-chocolate",
+      "name": "Ghost Pumpkin Chocolate",
+      "normalized": "ghost pumpkin chocolate",
+      "aliases": [
+        "Ghost Pumpkin Chocolate"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/ghost-pumpkin-chocolate.webp",
+      "href": "/database/recipes/?search=Ghost%20Pumpkin%20Chocolate",
+      "listingHref": "/database/recipes/?search=Ghost%20Pumpkin%20Chocolate",
+      "meta": "Trick or Treat | Lv. 1 | 6,440 G",
+      "searchText": "ghost pumpkin chocolate recipe trick or treat lv 1 6 440 g ghost pumpkin chocolate finished event object object object object object object"
+    },
+    {
       "id": "recipes:glasswort-and-shrimp-fried-rice",
       "name": "Glasswort & Shrimp Fried Rice",
       "normalized": "glasswort and shrimp fried rice",
@@ -7062,6 +7227,36 @@
       "searchText": "grape jam recipe base game lv 1 8 080 g grape jam permanent object object"
     },
     {
+      "id": "recipes:grape-macaron",
+      "name": "Grape Macaron",
+      "normalized": "grape macaron",
+      "aliases": [
+        "Grape Macaron"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/grape-macaron.webp",
+      "href": "/database/recipes/?search=Grape%20Macaron",
+      "listingHref": "/database/recipes/?search=Grape%20Macaron",
+      "meta": "Base Game | Lv. 15 | 4,480 G",
+      "searchText": "grape macaron recipe base game lv 15 4 480 g grape macaron permanent object object object object object object object object"
+    },
+    {
+      "id": "recipes:grape-macaron-tower",
+      "name": "Grape Macaron Tower",
+      "normalized": "grape macaron tower",
+      "aliases": [
+        "Grape Macaron Tower"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/grape-macaron-tower.webp",
+      "href": "/database/recipes/?search=Grape%20Macaron%20Tower",
+      "listingHref": "/database/recipes/?search=Grape%20Macaron%20Tower",
+      "meta": "Base Game | Lv. 15 | 14,480 G",
+      "searchText": "grape macaron tower recipe base game lv 15 14 480 g grape macaron tower permanent object object"
+    },
+    {
       "id": "recipes:grape-milkshake",
       "name": "Grape Milkshake",
       "normalized": "grape milkshake",
@@ -7089,7 +7284,7 @@
       "href": "/database/recipes/?search=Grape%20Sauce%20Churro",
       "listingHref": "/database/recipes/?search=Grape%20Sauce%20Churro",
       "meta": "Whimsy Business Wave season | Lv. 1 | 9,960 G",
-      "searchText": "grape sauce churro recipe whimsy business wave season lv 1 9 960 g grape sauce churro active event object object object object object object"
+      "searchText": "grape sauce churro recipe whimsy business wave season lv 1 9 960 g grape sauce churro active event object object object object object object object object"
     },
     {
       "id": "recipes:grape-verbena-pie",
@@ -7359,7 +7554,7 @@
       "href": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Apple%20Jam",
       "listingHref": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Apple%20Jam",
       "meta": "Call of Whales | Lv. 1 | 2,200 G",
-      "searchText": "grilled squid w apple jam recipe call of whales lv 1 2 200 g grilled squid w apple jam finished event object object object object object object"
+      "searchText": "grilled squid w apple jam recipe call of whales lv 1 2 200 g grilled squid w apple jam finished event object object object object object object object object"
     },
     {
       "id": "recipes:grilled-squid-w-blueberry-jam",
@@ -7374,7 +7569,7 @@
       "href": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Blueberry%20Jam",
       "listingHref": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Blueberry%20Jam",
       "meta": "Call of Whales | Lv. 1 | 1,800 G",
-      "searchText": "grilled squid w blueberry jam recipe call of whales lv 1 1 800 g grilled squid w blueberry jam finished event object object object object object object"
+      "searchText": "grilled squid w blueberry jam recipe call of whales lv 1 1 800 g grilled squid w blueberry jam finished event object object object object object object object object"
     },
     {
       "id": "recipes:grilled-squid-w-fruit-jam",
@@ -7404,7 +7599,7 @@
       "href": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Pineapple%20Jam",
       "listingHref": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Pineapple%20Jam",
       "meta": "Call of Whales | Lv. 1 | 2,240 G",
-      "searchText": "grilled squid w pineapple jam recipe call of whales lv 1 2 240 g grilled squid w pineapple jam finished event object object object object object object"
+      "searchText": "grilled squid w pineapple jam recipe call of whales lv 1 2 240 g grilled squid w pineapple jam finished event object object object object object object object object"
     },
     {
       "id": "recipes:grilled-squid-w-starfruit-jam",
@@ -7419,7 +7614,7 @@
       "href": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Starfruit%20Jam",
       "listingHref": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Starfruit%20Jam",
       "meta": "Call of Whales | Lv. 1 | 1,920 G",
-      "searchText": "grilled squid w starfruit jam recipe call of whales lv 1 1 920 g grilled squid w starfruit jam finished event object object object object object object"
+      "searchText": "grilled squid w starfruit jam recipe call of whales lv 1 1 920 g grilled squid w starfruit jam finished event object object object object object object object object"
     },
     {
       "id": "recipes:grilled-squid-w-strawberry-jam",
@@ -7434,7 +7629,7 @@
       "href": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Strawberry%20Jam",
       "listingHref": "/database/recipes/?search=Grilled%20Squid%20w%2F%20Strawberry%20Jam",
       "meta": "Call of Whales | Lv. 1 | 7,440 G",
-      "searchText": "grilled squid w strawberry jam recipe call of whales lv 1 7 440 g grilled squid w strawberry jam finished event object object object object object object"
+      "searchText": "grilled squid w strawberry jam recipe call of whales lv 1 7 440 g grilled squid w strawberry jam finished event object object object object object object object object"
     },
     {
       "id": "recipes:heart-puppies-con-panna",
@@ -7449,7 +7644,7 @@
       "href": "/database/recipes/?search=Heart%20Puppies%20Con%20Panna",
       "listingHref": "/database/recipes/?search=Heart%20Puppies%20Con%20Panna",
       "meta": "Maltese | Lv. 1 | 4,880 G",
-      "searchText": "heart puppies con panna recipe maltese lv 1 4 880 g heart puppies con panna finished event object object"
+      "searchText": "heart puppies con panna recipe maltese lv 1 4 880 g heart puppies con panna finished event object object object object"
     },
     {
       "id": "recipes:hot-apple-black-tea",
@@ -7599,7 +7794,7 @@
       "href": "/database/recipes/?search=Large%20Chocolate%20Mooncake",
       "listingHref": "/database/recipes/?search=Large%20Chocolate%20Mooncake",
       "meta": "Autumn Moon Treasury | Lv. 1 | 13,200 G",
-      "searchText": "large chocolate mooncake recipe autumn moon treasury lv 1 13 200 g large chocolate mooncake finished event object object"
+      "searchText": "large chocolate mooncake recipe autumn moon treasury lv 1 13 200 g large chocolate mooncake finished event object object object object"
     },
     {
       "id": "recipes:large-egg-yolk-mooncake",
@@ -7614,7 +7809,7 @@
       "href": "/database/recipes/?search=Large%20Egg%20Yolk%20Mooncake",
       "listingHref": "/database/recipes/?search=Large%20Egg%20Yolk%20Mooncake",
       "meta": "Autumn Moon Treasury | Lv. 1 | 10,440 G",
-      "searchText": "large egg yolk mooncake recipe autumn moon treasury lv 1 10 440 g large egg yolk mooncake finished event object object"
+      "searchText": "large egg yolk mooncake recipe autumn moon treasury lv 1 10 440 g large egg yolk mooncake finished event object object object object"
     },
     {
       "id": "recipes:large-moon-rabbit-snow-skin-mooncake",
@@ -7629,7 +7824,52 @@
       "href": "/database/recipes/?search=Large%20Moon%20Rabbit%20Snow%20Skin%20Mooncake",
       "listingHref": "/database/recipes/?search=Large%20Moon%20Rabbit%20Snow%20Skin%20Mooncake",
       "meta": "Autumn Moon Treasury | Lv. 1 | 4,400 G",
-      "searchText": "large moon rabbit snow skin mooncake recipe autumn moon treasury lv 1 4 400 g large moon rabbit snow skin mooncake finished event"
+      "searchText": "large moon rabbit snow skin mooncake recipe autumn moon treasury lv 1 4 400 g large moon rabbit snow skin mooncake finished event object object"
+    },
+    {
+      "id": "recipes:lemon-jam",
+      "name": "Lemon Jam",
+      "normalized": "lemon jam",
+      "aliases": [
+        "Lemon Jam"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/lemon-jam.webp",
+      "href": "/database/recipes/?search=Lemon%20Jam",
+      "listingHref": "/database/recipes/?search=Lemon%20Jam",
+      "meta": "Base Game | Lv. 1 | 7,640 G",
+      "searchText": "lemon jam recipe base game lv 1 7 640 g lemon jam permanent object object"
+    },
+    {
+      "id": "recipes:lemon-macaron",
+      "name": "Lemon Macaron",
+      "normalized": "lemon macaron",
+      "aliases": [
+        "Lemon Macaron"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/lemon-macaron.webp",
+      "href": "/database/recipes/?search=Lemon%20Macaron",
+      "listingHref": "/database/recipes/?search=Lemon%20Macaron",
+      "meta": "Base Game | Lv. 15 | 4,400 G",
+      "searchText": "lemon macaron recipe base game lv 15 4 400 g lemon macaron permanent object object object object object object object object"
+    },
+    {
+      "id": "recipes:lemon-macaron-tower",
+      "name": "Lemon Macaron Tower",
+      "normalized": "lemon macaron tower",
+      "aliases": [
+        "Lemon Macaron Tower"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/lemon-macaron-tower.webp",
+      "href": "/database/recipes/?search=Lemon%20Macaron%20Tower",
+      "listingHref": "/database/recipes/?search=Lemon%20Macaron%20Tower",
+      "meta": "Base Game | Lv. 15 | 14,240 G",
+      "searchText": "lemon macaron tower recipe base game lv 15 14 240 g lemon macaron tower permanent object object"
     },
     {
       "id": "recipes:maltese-canele",
@@ -7659,7 +7899,7 @@
       "href": "/database/recipes/?search=Maltese%20Con%20Panna",
       "listingHref": "/database/recipes/?search=Maltese%20Con%20Panna",
       "meta": "Maltese | Lv. 1 | 2,080 G",
-      "searchText": "maltese con panna recipe maltese lv 1 2 080 g maltese con panna finished event object object"
+      "searchText": "maltese con panna recipe maltese lv 1 2 080 g maltese con panna finished event object object object object"
     },
     {
       "id": "recipes:mandarin-crepe",
@@ -7705,6 +7945,36 @@
       "listingHref": "/database/recipes/?search=Mandarin%20Jam",
       "meta": "Base Game | Lv. 1 | 1,080 G",
       "searchText": "mandarin jam recipe base game lv 1 1 080 g mandarin jam permanent object object"
+    },
+    {
+      "id": "recipes:mandarin-macaron",
+      "name": "Mandarin Macaron",
+      "normalized": "mandarin macaron",
+      "aliases": [
+        "Mandarin Macaron"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/mandarin-macaron.webp",
+      "href": "/database/recipes/?search=Mandarin%20Macaron",
+      "listingHref": "/database/recipes/?search=Mandarin%20Macaron",
+      "meta": "Base Game | Lv. 15 | 2,800 G",
+      "searchText": "mandarin macaron recipe base game lv 15 2 800 g mandarin macaron permanent object object object object object object object object"
+    },
+    {
+      "id": "recipes:mandarin-macaron-tower",
+      "name": "Mandarin Macaron Tower",
+      "normalized": "mandarin macaron tower",
+      "aliases": [
+        "Mandarin Macaron Tower"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/mandarin-macaron-tower.webp",
+      "href": "/database/recipes/?search=Mandarin%20Macaron%20Tower",
+      "listingHref": "/database/recipes/?search=Mandarin%20Macaron%20Tower",
+      "meta": "Base Game | Lv. 15 | 9,440 G",
+      "searchText": "mandarin macaron tower recipe base game lv 15 9 440 g mandarin macaron tower permanent object object"
     },
     {
       "id": "recipes:mandarin-milkshake",
@@ -7797,6 +8067,36 @@
       "searchText": "matcha green milk tea recipe base game lv 12 2 800 g matcha green milk tea permanent object object object object object object"
     },
     {
+      "id": "recipes:matcha-macaron",
+      "name": "Matcha Macaron",
+      "normalized": "matcha macaron",
+      "aliases": [
+        "Matcha Macaron"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/matcha-macaron.webp",
+      "href": "/database/recipes/?search=Matcha%20Macaron",
+      "listingHref": "/database/recipes/?search=Matcha%20Macaron",
+      "meta": "Base Game | Lv. 15 | 3,560 G",
+      "searchText": "matcha macaron recipe base game lv 15 3 560 g matcha macaron permanent object object object object object object object object"
+    },
+    {
+      "id": "recipes:matcha-macaron-tower",
+      "name": "Matcha Macaron Tower",
+      "normalized": "matcha macaron tower",
+      "aliases": [
+        "Matcha Macaron Tower"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/matcha-macaron-tower.webp",
+      "href": "/database/recipes/?search=Matcha%20Macaron%20Tower",
+      "listingHref": "/database/recipes/?search=Matcha%20Macaron%20Tower",
+      "meta": "Base Game | Lv. 15 | 11,720 G",
+      "searchText": "matcha macaron tower recipe base game lv 15 11 720 g matcha macaron tower permanent object object"
+    },
+    {
       "id": "recipes:matcha-milkshake",
       "name": "Matcha Milkshake",
       "normalized": "matcha milkshake",
@@ -7824,7 +8124,7 @@
       "href": "/database/recipes/?search=Meat%20Burger",
       "listingHref": "/database/recipes/?search=Meat%20Burger",
       "meta": "Base Game | Lv. 8 | 5,400 G",
-      "searchText": "meat burger recipe base game lv 8 5 400 g meat burger permanent object object object object object object"
+      "searchText": "meat burger recipe base game lv 8 5 400 g meat burger permanent object object object object object object object object"
     },
     {
       "id": "recipes:meat-sauce-pasta",
@@ -7870,6 +8170,21 @@
       "listingHref": "/database/recipes/?search=Mellow%20Milk%20Tea",
       "meta": "Base Game | Lv. 11 | 3,360 G",
       "searchText": "mellow milk tea recipe base game lv 11 3 360 g mellow milk tea permanent object object object object"
+    },
+    {
+      "id": "recipes:milk-toast",
+      "name": "Milk Toast",
+      "normalized": "milk toast",
+      "aliases": [
+        "Milk Toast"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/milk-toast.webp",
+      "href": "/database/recipes/?search=Milk%20Toast",
+      "listingHref": "/database/recipes/?search=Milk%20Toast",
+      "meta": "Base Game | Lv. 4 | 3,720 G",
+      "searchText": "milk toast recipe base game lv 4 3 720 g milk toast permanent object object object object object object"
     },
     {
       "id": "recipes:milkshake",
@@ -7947,6 +8262,21 @@
       "searchText": "mooncake recipe autumn moon treasury lv 1 3 280 g mooncake finished event object object object object"
     },
     {
+      "id": "recipes:mummy-cat-drink",
+      "name": "Mummy Cat Drink",
+      "normalized": "mummy cat drink",
+      "aliases": [
+        "Mummy Cat Drink"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/mummy-cat-drink.webp",
+      "href": "/database/recipes/?search=Mummy%20Cat%20Drink",
+      "listingHref": "/database/recipes/?search=Mummy%20Cat%20Drink",
+      "meta": "Trick or Treat | Lv. 1 | 1,320 G",
+      "searchText": "mummy cat drink recipe trick or treat lv 1 1 320 g mummy cat drink finished event object object object object"
+    },
+    {
       "id": "recipes:mushroom-pie",
       "name": "Mushroom Pie",
       "normalized": "mushroom pie",
@@ -7989,7 +8319,7 @@
       "href": "/database/recipes/?search=Ocean%20Feast",
       "listingHref": "/database/recipes/?search=Ocean%20Feast",
       "meta": "Call of Whales | Lv. 1 | 6,800 G",
-      "searchText": "ocean feast recipe call of whales lv 1 6 800 g ocean feast finished event"
+      "searchText": "ocean feast recipe call of whales lv 1 6 800 g ocean feast finished event object object object object"
     },
     {
       "id": "recipes:ocean-iced-drink",
@@ -8084,6 +8414,21 @@
       "searchText": "original roll cake recipe base game lv 1 2 200 g original roll cake permanent object object object object"
     },
     {
+      "id": "recipes:original-toast",
+      "name": "Original Toast",
+      "normalized": "original toast",
+      "aliases": [
+        "Original Toast"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/original-toast.webp",
+      "href": "/database/recipes/?search=Original%20Toast",
+      "listingHref": "/database/recipes/?search=Original%20Toast",
+      "meta": "Base Game | Lv. 4 | 3,400 G",
+      "searchText": "original toast recipe base game lv 4 3 400 g original toast permanent object object object object"
+    },
+    {
       "id": "recipes:osmanthus-roasted-milk-tea",
       "name": "Osmanthus Roasted Milk Tea",
       "normalized": "osmanthus roasted milk tea",
@@ -8141,7 +8486,7 @@
       "href": "/database/recipes/?search=Picnic%20Set",
       "listingHref": "/database/recipes/?search=Picnic%20Set",
       "meta": "Base Game | Lv. 7 | 9,040 G",
-      "searchText": "picnic set recipe base game lv 7 9 040 g picnic set permanent"
+      "searchText": "picnic set recipe base game lv 7 9 040 g picnic set permanent object object object object object object"
     },
     {
       "id": "recipes:pillow-shaped-egg-yolk-and-pork-zongzi",
@@ -8231,7 +8576,7 @@
       "href": "/database/recipes/?search=Pineapple%20Sauce%20Churro",
       "listingHref": "/database/recipes/?search=Pineapple%20Sauce%20Churro",
       "meta": "Whimsy Business Wave season | Lv. 1 | 3,000 G",
-      "searchText": "pineapple sauce churro recipe whimsy business wave season lv 1 3 000 g pineapple sauce churro active event object object object object object object"
+      "searchText": "pineapple sauce churro recipe whimsy business wave season lv 1 3 000 g pineapple sauce churro active event object object object object object object object object"
     },
     {
       "id": "recipes:pineapple-verbena-pie",
@@ -8489,6 +8834,21 @@
       "searchText": "primitive feast combo recipe echo of ancients lv 1 5 200 g primitive feast combo finished event"
     },
     {
+      "id": "recipes:pumpkin-cat-cookie",
+      "name": "Pumpkin Cat Cookie",
+      "normalized": "pumpkin cat cookie",
+      "aliases": [
+        "Pumpkin Cat Cookie"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/pumpkin-cat-cookie.webp",
+      "href": "/database/recipes/?search=Pumpkin%20Cat%20Cookie",
+      "listingHref": "/database/recipes/?search=Pumpkin%20Cat%20Cookie",
+      "meta": "Trick or Treat | Lv. 1 | 2,680 G",
+      "searchText": "pumpkin cat cookie recipe trick or treat lv 1 2 680 g pumpkin cat cookie finished event object object object object object object object object"
+    },
+    {
       "id": "recipes:pumpkin-mont-blanc",
       "name": "Pumpkin Mont Blanc",
       "normalized": "pumpkin mont blanc",
@@ -8562,6 +8922,36 @@
       "listingHref": "/database/recipes/?search=Rainbow%20Heart",
       "meta": "Rainbow Verse | Lv. 1 | 680 G",
       "searchText": "rainbow heart recipe rainbow verse lv 1 680 g rainbow heart finished event"
+    },
+    {
+      "id": "recipes:rainbow-macaron",
+      "name": "Rainbow Macaron",
+      "normalized": "rainbow macaron",
+      "aliases": [
+        "Rainbow Macaron"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/rainbow-macaron.webp",
+      "href": "/database/recipes/?search=Rainbow%20Macaron",
+      "listingHref": "/database/recipes/?search=Rainbow%20Macaron",
+      "meta": "Base Game | Lv. 15 | 2,720 G",
+      "searchText": "rainbow macaron recipe base game lv 15 2 720 g rainbow macaron permanent object object object object object object"
+    },
+    {
+      "id": "recipes:rainbow-macaron-tower",
+      "name": "Rainbow Macaron Tower",
+      "normalized": "rainbow macaron tower",
+      "aliases": [
+        "Rainbow Macaron Tower"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/rainbow-macaron-tower.webp",
+      "href": "/database/recipes/?search=Rainbow%20Macaron%20Tower",
+      "listingHref": "/database/recipes/?search=Rainbow%20Macaron%20Tower",
+      "meta": "Base Game | Lv. 15 | 9,200 G",
+      "searchText": "rainbow macaron tower recipe base game lv 15 9 200 g rainbow macaron tower permanent"
     },
     {
       "id": "recipes:rainbow-spark",
@@ -8654,6 +9044,21 @@
       "searchText": "raspberry pearl cake recipe call of whales lv 1 2 360 g raspberry pearl cake finished event object object object object object object object object"
     },
     {
+      "id": "recipes:raspberry-toast",
+      "name": "Raspberry Toast",
+      "normalized": "raspberry toast",
+      "aliases": [
+        "Raspberry Toast"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/raspberry-toast.webp",
+      "href": "/database/recipes/?search=Raspberry%20Toast",
+      "listingHref": "/database/recipes/?search=Raspberry%20Toast",
+      "meta": "Base Game | Lv. 4 | 3,720 G",
+      "searchText": "raspberry toast recipe base game lv 4 3 720 g raspberry toast permanent object object object object object object"
+    },
+    {
       "id": "recipes:raspberry-verbena-pie",
       "name": "Raspberry Verbena Pie",
       "normalized": "raspberry verbena pie",
@@ -8711,7 +9116,7 @@
       "href": "/database/recipes/?search=Retriever%20Con%20Panna",
       "listingHref": "/database/recipes/?search=Retriever%20Con%20Panna",
       "meta": "Maltese | Lv. 1 | 2,080 G",
-      "searchText": "retriever con panna recipe maltese lv 1 2 080 g retriever con panna finished event object object object object"
+      "searchText": "retriever con panna recipe maltese lv 1 2 080 g retriever con panna finished event object object object object object object"
     },
     {
       "id": "recipes:roast-chicken",
@@ -8816,7 +9221,7 @@
       "href": "/database/recipes/?search=Savory%20Double%20Combo%20Bucket",
       "listingHref": "/database/recipes/?search=Savory%20Double%20Combo%20Bucket",
       "meta": "Dreamlight Cinematics | Lv. 1 | 4,920 G",
-      "searchText": "savory double combo bucket recipe dreamlight cinematics lv 1 4 920 g savory double combo bucket finished event"
+      "searchText": "savory double combo bucket recipe dreamlight cinematics lv 1 4 920 g savory double combo bucket finished event object object object object"
     },
     {
       "id": "recipes:savory-popcorn-bucket",
@@ -8861,7 +9266,7 @@
       "href": "/database/recipes/?search=Seafood%20Pizza",
       "listingHref": "/database/recipes/?search=Seafood%20Pizza",
       "meta": "Base Game | Lv. 4 | 3,120 G",
-      "searchText": "seafood pizza recipe base game lv 4 3 120 g seafood pizza permanent object object object object"
+      "searchText": "seafood pizza recipe base game lv 4 3 120 g seafood pizza permanent object object object object object object"
     },
     {
       "id": "recipes:seafood-risotto",
@@ -8877,6 +9282,21 @@
       "listingHref": "/database/recipes/?search=Seafood%20Risotto",
       "meta": "Base Game | Lv. 3 | 1,960 G",
       "searchText": "seafood risotto recipe base game lv 3 1 960 g seafood risotto permanent object object object object"
+    },
+    {
+      "id": "recipes:seafood-sashimi-platter",
+      "name": "Seafood Sashimi Platter",
+      "normalized": "seafood sashimi platter",
+      "aliases": [
+        "Seafood Sashimi Platter"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/seafood-sashimi-platter.webp",
+      "href": "/database/recipes/?search=Seafood%20Sashimi%20Platter",
+      "listingHref": "/database/recipes/?search=Seafood%20Sashimi%20Platter",
+      "meta": "Base Game | Lv. 14 | 4,160 G",
+      "searchText": "seafood sashimi platter recipe base game lv 14 4 160 g seafood sashimi platter permanent object object object object"
     },
     {
       "id": "recipes:seashell-pearl-cake",
@@ -8952,6 +9372,21 @@
       "listingHref": "/database/recipes/?search=Smoked%20Fish%20Bagel",
       "meta": "Base Game | Lv. 2 | 2,080 G",
       "searchText": "smoked fish bagel recipe base game lv 2 2 080 g smoked fish bagel permanent object object object object"
+    },
+    {
+      "id": "recipes:spooky-pumpkin-tart",
+      "name": "Spooky Pumpkin Tart",
+      "normalized": "spooky pumpkin tart",
+      "aliases": [
+        "Spooky Pumpkin Tart"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/spooky-pumpkin-tart.webp",
+      "href": "/database/recipes/?search=Spooky%20Pumpkin%20Tart",
+      "listingHref": "/database/recipes/?search=Spooky%20Pumpkin%20Tart",
+      "meta": "Trick or Treat | Lv. 1 | 2,480 G",
+      "searchText": "spooky pumpkin tart recipe trick or treat lv 1 2 480 g spooky pumpkin tart finished event object object object object object object object object"
     },
     {
       "id": "recipes:springdag-raspberry-black-tea",
@@ -9221,7 +9656,7 @@
       "href": "/database/recipes/?search=Strawberry%20Sauce%20Churro",
       "listingHref": "/database/recipes/?search=Strawberry%20Sauce%20Churro",
       "meta": "Whimsy Business Wave season | Lv. 1 | 8,200 G",
-      "searchText": "strawberry sauce churro recipe whimsy business wave season lv 1 8 200 g strawberry sauce churro active event object object object object object object"
+      "searchText": "strawberry sauce churro recipe whimsy business wave season lv 1 8 200 g strawberry sauce churro active event object object object object object object object object"
     },
     {
       "id": "recipes:strawberry-verbena-pie",
@@ -9251,7 +9686,7 @@
       "href": "/database/recipes/?search=Supreme%20Movie%20Meal",
       "listingHref": "/database/recipes/?search=Supreme%20Movie%20Meal",
       "meta": "Dreamlight Cinematics | Lv. 1 | 9,480 G",
-      "searchText": "supreme movie meal recipe dreamlight cinematics lv 1 9 480 g supreme movie meal finished event"
+      "searchText": "supreme movie meal recipe dreamlight cinematics lv 1 9 480 g supreme movie meal finished event object object object object"
     },
     {
       "id": "recipes:sweet-duo-bucket",
@@ -9266,7 +9701,7 @@
       "href": "/database/recipes/?search=Sweet%20Duo%20Bucket",
       "listingHref": "/database/recipes/?search=Sweet%20Duo%20Bucket",
       "meta": "Dreamlight Cinematics | Lv. 1 | 4,600 G",
-      "searchText": "sweet duo bucket recipe dreamlight cinematics lv 1 4 600 g sweet duo bucket finished event"
+      "searchText": "sweet duo bucket recipe dreamlight cinematics lv 1 4 600 g sweet duo bucket finished event object object object object"
     },
     {
       "id": "recipes:tiramisu",
@@ -9464,6 +9899,36 @@
       "searchText": "wakame meatball soup recipe base game lv 1 2 000 g wakame meatball soup permanent object object object object"
     },
     {
+      "id": "recipes:white-bandage-grimkin-drink",
+      "name": "White Bandage Grimkin Drink",
+      "normalized": "white bandage grimkin drink",
+      "aliases": [
+        "White Bandage Grimkin Drink"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/white-bandage-grimkin-drink.webp",
+      "href": "/database/recipes/?search=White%20Bandage%20Grimkin%20Drink",
+      "listingHref": "/database/recipes/?search=White%20Bandage%20Grimkin%20Drink",
+      "meta": "Trick or Treat | Lv. 1 | 1,120 G",
+      "searchText": "white bandage grimkin drink recipe trick or treat lv 1 1 120 g white bandage grimkin drink finished event object object"
+    },
+    {
+      "id": "recipes:whole-wheat-toast",
+      "name": "Whole Wheat Toast",
+      "normalized": "whole wheat toast",
+      "aliases": [
+        "Whole Wheat Toast"
+      ],
+      "type": "Recipe",
+      "typeKey": "recipes",
+      "image": "/img/recipes/whole-wheat-toast.webp",
+      "href": "/database/recipes/?search=Whole%20Wheat%20Toast",
+      "listingHref": "/database/recipes/?search=Whole%20Wheat%20Toast",
+      "meta": "Base Game | Lv. 4 | 4,680 G",
+      "searchText": "whole wheat toast recipe base game lv 4 4 680 g whole wheat toast permanent object object object object"
+    },
+    {
       "id": "recipes:wild-bracken-celtuce-taco",
       "name": "Wild Bracken Celtuce Taco",
       "normalized": "wild bracken celtuce taco",
@@ -9476,7 +9941,7 @@
       "href": "/database/recipes/?search=Wild%20Bracken%20Celtuce%20Taco",
       "listingHref": "/database/recipes/?search=Wild%20Bracken%20Celtuce%20Taco",
       "meta": "Dreamlight Cinematics | Lv. 1 | 1,320 G",
-      "searchText": "wild bracken celtuce taco recipe dreamlight cinematics lv 1 1 320 g wild bracken celtuce taco finished event object object"
+      "searchText": "wild bracken celtuce taco recipe dreamlight cinematics lv 1 1 320 g wild bracken celtuce taco finished event object object object object"
     },
     {
       "id": "recipes:wild-burdock-celtuce-taco",
@@ -9491,7 +9956,7 @@
       "href": "/database/recipes/?search=Wild%20Burdock%20Celtuce%20Taco",
       "listingHref": "/database/recipes/?search=Wild%20Burdock%20Celtuce%20Taco",
       "meta": "Dreamlight Cinematics | Lv. 1 | 1,320 G",
-      "searchText": "wild burdock celtuce taco recipe dreamlight cinematics lv 1 1 320 g wild burdock celtuce taco finished event object object"
+      "searchText": "wild burdock celtuce taco recipe dreamlight cinematics lv 1 1 320 g wild burdock celtuce taco finished event object object object object"
     },
     {
       "id": "recipes:wild-garlic-mustard-celtuce-taco",
@@ -9506,7 +9971,7 @@
       "href": "/database/recipes/?search=Wild%20Garlic%20Mustard%20Celtuce%20Taco",
       "listingHref": "/database/recipes/?search=Wild%20Garlic%20Mustard%20Celtuce%20Taco",
       "meta": "Dreamlight Cinematics | Lv. 1 | 1,320 G",
-      "searchText": "wild garlic mustard celtuce taco recipe dreamlight cinematics lv 1 1 320 g wild garlic mustard celtuce taco finished event object object"
+      "searchText": "wild garlic mustard celtuce taco recipe dreamlight cinematics lv 1 1 320 g wild garlic mustard celtuce taco finished event object object object object"
     },
     {
       "id": "recipes:wild-mustard-greens-celtuce-taco",
@@ -9521,7 +9986,7 @@
       "href": "/database/recipes/?search=Wild%20Mustard%20Greens%20Celtuce%20Taco",
       "listingHref": "/database/recipes/?search=Wild%20Mustard%20Greens%20Celtuce%20Taco",
       "meta": "Dreamlight Cinematics | Lv. 1 | 1,320 G",
-      "searchText": "wild mustard greens celtuce taco recipe dreamlight cinematics lv 1 1 320 g wild mustard greens celtuce taco finished event object object"
+      "searchText": "wild mustard greens celtuce taco recipe dreamlight cinematics lv 1 1 320 g wild mustard greens celtuce taco finished event object object object object"
     },
     {
       "id": "recipes:wild-vegetable-celtuce-taco",
@@ -9536,7 +10001,7 @@
       "href": "/database/recipes/?search=Wild%20Vegetable%20Celtuce%20Taco",
       "listingHref": "/database/recipes/?search=Wild%20Vegetable%20Celtuce%20Taco",
       "meta": "Dreamlight Cinematics | Lv. 1 | 1,320 G",
-      "searchText": "wild vegetable celtuce taco recipe dreamlight cinematics lv 1 1 320 g wild vegetable celtuce taco finished event"
+      "searchText": "wild vegetable celtuce taco recipe dreamlight cinematics lv 1 1 320 g wild vegetable celtuce taco finished event object object"
     },
     {
       "id": "recipes:wonderful-holiday-combo",
