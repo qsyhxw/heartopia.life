@@ -603,12 +603,21 @@ def render_classes_page(pages_data: dict, page: dict, st: dict) -> tuple[str, li
         )
 
     table_rows = []
+    entity_class_urls = {
+        "santa": "/bake-or-die/santa-class-build/",
+        "mad-scientist": "/bake-or-die/mad-scientist-build/",
+    }
     for c in classes:
         ic = img_tag(c["icon"], "", loading="lazy", cls="bod-item-icon")
         unlock_cls = "bod-tag bod-tag-free" if c["unlock"] == "Daily Login" else "bod-tag"
+        name_html = (
+            f'<a href="{entity_class_urls[c["slug"]]}"><strong>{esc(c["name"])}</strong></a>'
+            if c["slug"] in entity_class_urls
+            else f'<strong>{esc(c["name"])}</strong>'
+        )
         table_rows.append(
             f'<tr id="class-{esc(c["slug"])}" data-slug="{esc(c["slug"])}" data-tier="{esc(c["tier"])}" data-unlock="{esc(c["unlock"])}">'
-            f'<td><div class="bod-cell-item">{ic}<strong>{esc(c["name"])}</strong></div></td>'
+            f'<td><div class="bod-cell-item">{ic}{name_html}</div></td>'
             f'<td><span class="bod-tag bod-tag-tier-{esc(c["tier"])}">{esc(c["tier"])}-Tier</span></td>'
             f'<td><span class="{unlock_cls}">{esc(c["unlock"])}</span><br><small>{esc(c["cost"])}</small></td>'
             f'<td>{esc(c["role"])}<br><small>{esc(c["weapon"])}</small></td>'
@@ -649,8 +658,8 @@ def render_classes_page(pages_data: dict, page: dict, st: dict) -> tuple[str, li
         f'{ad_slot("heartopia_in_content", False)}\n'
         '<h2 id="best-by-goal">Best Class by Playstyle &amp; Budget</h2>\n'
         '<div class="bod-table-wrap"><table class="bod-table"><thead><tr><th>Goal</th><th>Top Pick</th><th>Why It Wins</th><th>Main Trade-Off</th></tr></thead><tbody>\n'
-        '  <tr><td><strong>Best Overall / Event</strong></td><td><strong>Santa</strong> (2,000 Jingle Bells)</td><td>Blizzard freeze, Christmas Cheer heal +30% speed, and 10 Snowmen at Lv.3 carry solo and squad runs.</td><td>Time-limited to the Christmas Shop (through Jan 16).</td></tr>\n'
-        '  <tr><td><strong>Best 100% Free</strong></td><td><strong>Mad Scientist</strong> (Day 30 Login)</td><td>Zero Nuggets needed; Level 5 Hand Cannon + Crawler minions rival top paid classes.</td><td>Requires 30 daily logins to unlock.</td></tr>\n'
+        '  <tr><td><strong>Best Overall / Event</strong></td><td><a href="/bake-or-die/santa-class-build/"><strong>Santa</strong></a> (2,000 Jingle Bells)</td><td>Blizzard freeze, Christmas Cheer heal +30% speed, and 10 Snowmen at Lv.3 carry solo and squad runs.</td><td>Time-limited to the Christmas Shop (through Jan 16).</td></tr>\n'
+        '  <tr><td><strong>Best 100% Free</strong></td><td><a href="/bake-or-die/mad-scientist-build/"><strong>Mad Scientist</strong></a> (Day 30 Login)</td><td>Zero Nuggets needed; Level 5 Hand Cannon + Crawler minions rival top paid classes.</td><td>Requires 30 daily logins to unlock.</td></tr>\n'
         '  <tr><td><strong>Best Permanent Solo</strong></td><td><strong>Wizard</strong> or <strong>Angel</strong></td><td>Wizard brings free healing + Illusion/Lightning AoE; Angel gives 3 self-revives at Level 3.</td><td>Higher lobby unlock tier than starter classes.</td></tr>\n'
         '  <tr><td><strong>Best Gunner</strong></td><td><strong>Bounty Hunter</strong></td><td>+30% gun damage, -35% recoil, Pump Shotgun start, and $2,500 cash per boss kill.</td><td>More expensive than early Gunslinger (65 Nuggets).</td></tr>\n'
         '  <tr><td><strong>Best Budget Starter</strong></td><td><strong>Gunslinger (65)</strong> / <strong>Doctor (75)</strong></td><td>Gunslinger boosts early gunplay; Doctor Lv.3 gives a free Revive Kit for squad runs.</td><td>Outscaled by S-tier summon/magic kits in Food Factory.</td></tr>\n'
@@ -1011,6 +1020,125 @@ def render_bosses_page(pages_data: dict, page: dict, st: dict) -> tuple[str, lis
     return render_inner_shell(pages_data, page, inner, toc), [faq_ld]
 
 
+def render_class_entity_page(pages_data: dict, page: dict, st: dict, class_slug: str) -> tuple[str, list[dict]]:
+    cls_item = next((c for c in pages_data["classes"] if c["slug"] == class_slug), pages_data["classes"][0])
+    s_a_peers = [c for c in pages_data["classes"] if c["tier"] in ("S", "A") and c["slug"] != class_slug][:6]
+    perks = pages_data["perks"]
+    bosses = pages_data["bosses"]
+
+    peer_rows = []
+    entity_urls = {"santa": "/bake-or-die/santa-class-build/", "mad-scientist": "/bake-or-die/mad-scientist-build/"}
+    for c in s_a_peers:
+        ic = img_tag(c["icon"], "", loading="lazy", cls="bod-item-icon")
+        href = entity_urls.get(c["slug"], f'/bake-or-die/classes-tier-list/?class={esc(c["slug"])}#class-{esc(c["slug"])}')
+        peer_rows.append(
+            f'<tr><td><div class="bod-cell-item">{ic}<a href="{href}"><strong>{esc(c["name"])}</strong></a></div></td>'
+            f'<td><span class="bod-tag bod-tag-tier-{esc(c["tier"])}">{esc(c["tier"])}-Tier</span></td>'
+            f'<td>{esc(c["unlock"])}<br><small>{esc(c["cost"])}</small></td>'
+            f'<td>{esc(c["role"])}<br><small>{esc(c["weapon"])}</small></td>'
+            f'<td>{esc(c["summary"])}</td></tr>'
+        )
+
+    perk_rows = "".join(
+        f'<tr><td><strong>{esc(p["name"])}</strong></td><td>{esc(p.get("cost_note", ""))}</td><td>{esc(p["location"])}</td><td>{esc(p["effect"])}</td></tr>'
+        for p in perks
+    )
+    boss_rows = "".join(
+        f'<tr><td><strong>#{b["order"]} {esc(b["name"])}</strong></td><td>{esc(b["location"])}</td><td>{esc(b["unlocks"])}</td><td>{esc(b["tip"])}</td></tr>'
+        for b in bosses
+    )
+
+    if class_slug == "santa":
+        hero_fig = img_tag("/assets/bake-or-die/frames/class-shop-santa.webp", "Bake or Die class menu highlighting Santa's North Pole Staff, Blizzard freeze, and Snowman summons", loading="eager")
+        boss_fig = img_tag("/assets/bake-or-die/frames/boss-christmas-train.webp", "Neo Snowman boss encounter at the Christmas Train event in Bake or Die", loading="lazy")
+        playstyle_bullets = (
+            '<li><strong>Freeze-first wave control:</strong> Open heavy zombie nights and boss adds with Blizzard so melee swarms stall before reaching the diner door.</li>\n'
+            '<li><strong>Christmas Cheer tempo:</strong> Trigger Christmas Cheer whenever teammates drop below 60% HP to restore full health and gain the +30% speed burst for kiting bosses.</li>\n'
+            '<li><strong>Snowman wall at Level 3+:</strong> Keep your North Pole Staff upgrading early—fielding up to 10 Snowmen absorbs boss aggro while you haul corpses into the Grinder and bake high-tier pies.</li>\n'
+        )
+        other_link = '<a href="/bake-or-die/mad-scientist-build/">Mad Scientist (Free Day 30 S-Tier)</a>'
+        faqs = [
+            {
+                "q": "How do you unlock the Santa class in Bake or Die?",
+                "a": "Santa costs 2,000 Jingle Bells in the seasonal Christmas Shop (available during the December 19 Christmas Update event window). Farm Jingle Bells through winter rounds and the Christmas Train encounter.",
+            },
+            {
+                "q": "Why is Santa ranked S-Tier in Bake or Die?",
+                "a": "Santa combines crowd control, squad sustain, and summons in one starter kit: Blizzard freezes incoming waves, Christmas Cheer restores full HP with +30% ally speed, and Level 3 summons up to 10 Snowmen.",
+            },
+            {
+                "q": "Which Perk Juices pair best with Santa?",
+                "a": "Prioritize speed, stamina, and durability juices from the Bosses & Perks locations guide so you can kite late bosses like The Fermented One and Neo Snowman while your Snowmen hold aggro.",
+            },
+            {
+                "q": "How does Santa compare to free Mad Scientist?",
+                "a": "Santa brings superior squad healing and wave freezing during the Christmas event, while Mad Scientist costs zero event currency (free at Day 30 daily login) and scales explosive Hand Cannon DPS with Crawler summons.",
+            },
+        ]
+    else:
+        hero_fig = img_tag("/assets/bake-or-die/frames/boss-fermented-one.webp", "Endgame boss encounter with Dr. Vincent Green / The Fermented One in Bake or Die", loading="eager")
+        boss_fig = img_tag("/assets/bake-or-die/frames/gunsmith-shop.webp", "Bake or Die Gunsmith Shop for pairing endgame firearms and upgrades alongside Mad Scientist", loading="lazy")
+        playstyle_bullets = (
+            '<li><strong>Zero-cost S-tier unlock:</strong> Claim 30 daily logins to unlock Mad Scientist without spending Gold Nuggets, Rainbow Pies, or seasonal Jingle Bells.</li>\n'
+            '<li><strong>Rush Hand Cannon Level 5:</strong> Every upgrade level spikes explosive AoE damage; hitting Level 5 adds summoned Crawler minions that draw boss aggro in tight corridors.</li>\n'
+            '<li><strong>Solo boss clearing loop:</strong> Pair Hand Cannon + Crawlers with high-payout Divine pies (<a href="/bake-or-die/recipes/">Recipes Database</a>) to afford Perk Juices and the $40,000 Minigun earlier.</li>\n'
+        )
+        other_link = '<a href="/bake-or-die/santa-class-build/">Santa (Christmas Event S-Tier)</a>'
+        faqs = [
+            {
+                "q": "How do you unlock Mad Scientist for free in Bake or Die?",
+                "a": "Mad Scientist unlocks automatically for free on your Day 30 daily login reward—no Gold Nuggets, Rainbow Pies, or seasonal currency required.",
+            },
+            {
+                "q": "What makes Mad Scientist's Level 5 Hand Cannon S-Tier?",
+                "a": "Upgrading the Hand Cannon to Level 5 combines heavy explosive damage with summoned Crawler minions, letting solo players clear mobs and distract bosses at the same time.",
+            },
+            {
+                "q": "Which class should I use before reaching Day 30 for Mad Scientist?",
+                "a": "Use Juggernaut (30 Gold Nuggets) or Gunslinger (65 Gold Nuggets) during early logins, claim Scavenger free at Day 15 for base upgrades, and transition directly into Mad Scientist on Day 30.",
+            },
+            {
+                "q": "Can Mad Scientist solo all 8 bosses including Food Factory?",
+                "a": "Yes. Once the Hand Cannon reaches Level 5 and you stock Perk Juices plus Divine pie cash for late firearms, Mad Scientist comfortably clears every boss through Dr. Vincent Green / The Fermented One.",
+            },
+        ]
+
+    faq_html, faq_ld = render_faq_section(faqs, f"{cls_item['name']} Build FAQ")
+    toc = [
+        ("overview", f"{cls_item['name']} Kit & Unlock"),
+        ("perks", f"Best Perk Juices ({len(perks)})"),
+        ("boss-route", f"Boss Routing ({len(bosses)} Bosses)"),
+        ("compare", "Compare Top S & A-Tier Classes"),
+        ("faq", "FAQ"),
+    ]
+    ic_big = img_tag(cls_item["icon"], "", loading="eager", cls="bod-item-icon")
+    inner = (
+        f'<div class="bod-callout" id="overview"><div class="bod-cell-item" style="margin-bottom:8px;">{ic_big}<strong>{esc(cls_item["name"])}</strong> '
+        f'<span class="bod-tag bod-tag-tier-{esc(cls_item["tier"])}">{esc(cls_item["tier"])}-Tier</span> '
+        f'<span class="bod-tag">{esc(cls_item["unlock"])}</span></div>'
+        f'<p><strong>Cost:</strong> {esc(cls_item["cost"])} &middot; <strong>Role:</strong> {esc(cls_item["role"])} &middot; <strong>Starter Weapon:</strong> {esc(cls_item["weapon"])}</p>'
+        f'<p>{esc(cls_item["summary"])}</p>'
+        f'<p><a class="bod-btn" href="/bake-or-die/classes-tier-list/?class={esc(class_slug)}#class-{esc(class_slug)}">Filter {esc(cls_item["name"])} in All {st["class_count"]} Classes</a> '
+        f'&middot; Compare with {other_link}</p></div>\n'
+        f'<figure class="bod-figure">{hero_fig}<figcaption>{esc(cls_item["name"])} ({esc(cls_item["weapon"])}) overview in Bake or Die.</figcaption></figure>\n'
+        f'<ul>{playstyle_bullets}</ul>\n'
+        f'{ad_slot("heartopia_in_content", False)}\n'
+        f'<h2 id="perks">Best Perk Juices to Pair With {esc(cls_item["name"])}</h2>\n'
+        '<p>Invest early Divine pie profits (<a href="/bake-or-die/recipes/">Pie Recipes &amp; Auto Bakery</a>) into these five permanent-run Perk Juices:</p>\n'
+        f'<div class="bod-table-wrap"><table class="bod-table"><thead><tr><th>Perk Juice</th><th>Cost</th><th>Location</th><th>Effect</th></tr></thead><tbody>{perk_rows}</tbody></table></div>\n'
+        f'{ad_slot("heartopia_in_content_2", False)}\n'
+        f'<h2 id="boss-route">{esc(cls_item["name"])} Boss Order &amp; Facility Routing ({len(bosses)} Bosses)</h2>\n'
+        f'<figure class="bod-figure">{boss_fig}<figcaption>Prepare weapon upgrades and Perk Juices before pushing late-game bosses and event encounters.</figcaption></figure>\n'
+        f'<div class="bod-table-wrap"><table class="bod-table"><thead><tr><th>Boss</th><th>Location</th><th>Unlocks</th><th>Combat Tip</th></tr></thead><tbody>{boss_rows}</tbody></table></div>\n'
+        f'<h2 id="compare">How {esc(cls_item["name"])} Compares to Other S &amp; A-Tier Classes</h2>\n'
+        f'<div class="bod-table-wrap"><table class="bod-table"><thead><tr><th>Class</th><th>Tier</th><th>Unlock &amp; Cost</th><th>Role &amp; Starter</th><th>Verdict</th></tr></thead><tbody>{"".join(peer_rows)}</tbody></table></div>\n'
+        f'{ad_slot("heartopia_in_content_3", False)}\n'
+        f'{faq_html}'
+    )
+    byline_extra = f'<span class="bod-badge-pill">{esc(cls_item["tier"])}-Tier Class Build</span>'
+    return render_inner_shell(pages_data, page, inner, toc, byline_extra), [faq_ld]
+
+
 def render_about_page(pages_data: dict, page: dict, st: dict) -> tuple[str, list[dict]]:
     inner = (
         '<div class="bod-answer-box">\n'
@@ -1071,6 +1199,10 @@ def render_page_html(pages_data: dict, codes_data: dict, page: dict, st: dict,
         main_html, extra_ld = render_recipes_page(pages_data, page, st)
     elif slug == "bosses-locations":
         main_html, extra_ld = render_bosses_page(pages_data, page, st)
+    elif slug == "santa-class-build":
+        main_html, extra_ld = render_class_entity_page(pages_data, page, st, "santa")
+    elif slug == "mad-scientist-build":
+        main_html, extra_ld = render_class_entity_page(pages_data, page, st, "mad-scientist")
     elif slug == "about":
         main_html, extra_ld = render_about_page(pages_data, page, st)
     elif slug == "contact":

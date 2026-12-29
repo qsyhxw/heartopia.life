@@ -157,6 +157,8 @@ def render_footer(st: dict) -> str:
             "plants-tier-list": f"Plants Tier List ({st['plant_count']})",
             "codes": "Codes & Redeem Steps",
             "money-sprinkler-guide": "Money & Sprinkler Method",
+            "watermelon-value-guide": "Watermelon Value Guide",
+            "cabbage-sprinkler-guide": "Cabbage Sprinkler Guide",
         }.get(p["slug"], p["h1"])
         link = f'<a href="{esc(p["url"])}">{esc(label)}</a>'
         if p["slug"] in {"", "mutations", "plants-tier-list"}:
@@ -224,6 +226,8 @@ def render_related(current_slug: str, st: dict) -> str:
         ("plants-tier-list", f"Plants Tier List & {st['plant_count']}-Crop Table", "S-D rankings with seed costs, base weights, Lush prices, and ROI.", "/assets/garden-horizons-calculator/icons/dawn-blossom.webp"),
         ("codes", "Garden Horizons Codes", "Recently listed codes, expired drops, and Settings gear steps.", "/assets/garden-horizons-calculator/icons/cherry.webp"),
         ("money-sprinkler-guide", "Money & Sprinkler Method", "Budget crop breakpoints, 4-tier sprinkler math, and Forgotten Isle.", "/assets/garden-horizons-calculator/icons/cabbage.webp"),
+        ("watermelon-value-guide", "Watermelon Value & Sprinkler Profit", "Weight-squared profit tables and best mutations for $2M Mythic Watermelon seeds.", "/assets/garden-horizons-calculator/icons/watermelon.webp"),
+        ("cabbage-sprinkler-guide", "Cabbage Sprinkler Farming Guide", "Positive +20% Lush ROI breakpoints and Cabbage vs Bamboo vs Watermelon math.", "/assets/garden-horizons-calculator/icons/cabbage.webp"),
     ]
     cards = []
     for slug, title, desc, icon in items:
@@ -765,15 +769,21 @@ def build_plants_tier(page: dict, st: dict) -> str:
         )
 
     db_rows = []
+    entity_pages = {"watermelon": "/garden-horizons-calculator/watermelon-value-guide/", "cabbage": "/garden-horizons-calculator/cabbage-sprinkler-guide/"}
     for idx, p in enumerate(DATA["plants"], start=1):
         seed_str = f"${p['buy_price']:,}" if p["buy_price"] > 0 else p["source"]
         roi_str = f"{p['roi_pct']:+.1f}%" if p["roi_pct"] is not None else "0 seed cost"
+        name_cell = (
+            f'<a href="{entity_pages[p["id"]]}"><strong>{esc(p["name"])}</strong></a>'
+            if p["id"] in entity_pages
+            else f'<span>{esc(p["name"])}</span>'
+        )
         db_rows.append(
             f'<tr id="crop-{esc(p["id"])}" data-slug="{esc(p["id"])}" data-order="{idx}" '
             f'data-name="{esc(p["name"])}" data-val="{p["lush_price"]}" data-cost="{p["buy_price"]}" '
             f'data-rarity="{esc(p["rarity"])}" data-harvest="{esc(p["harvest_type"])}" '
             f'data-currency="{esc(p["currency"])}" data-tier="{esc(p["tier"])}">'
-            f'<td><span class="gh-item-cell">{img_tag(p["icon"], "", cls="gh-item-icon")}<span>{esc(p["name"])}</span></span></td>'
+            f'<td><span class="gh-item-cell">{img_tag(p["icon"], "", cls="gh-item-icon")}{name_cell}</span></td>'
             f'<td><strong>{esc(p["tier"])}</strong></td>'
             f'<td><span class="gh-badge gh-rarity-{esc(p["rarity"])}">{esc(p["rarity"])}</span></td>'
             f'<td>{esc(p["harvest_type"].title())}</td>'
@@ -1066,7 +1076,7 @@ def build_money_guide(page: dict, st: dict) -> str:
         '  <div class="gh-page-head">\n'
         f'    <h1>{esc(fmt(page["h1"], st))}</h1>\n'
         f'    <p class="gh-byline">Heartopia.Life &middot; Updated {esc(DATA["updated_long"])} &middot; Complete Progression &amp; {st["gear_count"]}-Tool Reference</p>\n'
-        '    <p class="gh-lead">Follow this first-30-minute route to snowball Shillings fast, stack four sprinkler tiers to exploit weight-squared payouts, and unlock Forgotten Isle Pearl tools without wasting currency.</p>\n'
+        '    <p class="gh-lead">Follow this first-30-minute route to snowball Shillings fast, stack four sprinkler tiers to exploit weight-squared payouts, and unlock Forgotten Isle Pearl tools without wasting currency. Jump directly into crop-specific profit breakdowns for <a href="/garden-horizons-calculator/cabbage-sprinkler-guide/">Cabbage ($150k seed)</a> and <a href="/garden-horizons-calculator/watermelon-value-guide/">Watermelon ($2M seed)</a>, or preload combos in the <a href="/garden-horizons-calculator/?crop=cabbage&amp;mut=shocked,starstruck#workbench">Crop Calculator</a>.</p>\n'
         '  </div>\n'
         '  <div class="gh-answer-box">\n'
         '    <strong>First 30 Minutes Action Plan:</strong>\n'
@@ -1138,6 +1148,188 @@ def build_money_guide(page: dict, st: dict) -> str:
         ""
         f'  {faq_html}\n'
         f'  {render_related("money-sprinkler-guide", st)}\n'
+        '</div>'
+    )
+    return render_shell(
+        page,
+        main_html,
+        st,
+        og_image="/assets/garden-horizons-calculator/frames/molly-gear-shop.webp",
+        schemas=[crumb_schema, faq_schema],
+    )
+
+
+# ==================== SINGLE-ENTITY CROP PROFIT GUIDES (WATERMELON / CABBAGE) ====================
+def build_crop_entity_page(page: dict, st: dict, crop_id: str) -> str:
+    crumb_html, crumb_schema = render_breadcrumb(page, st)
+    pmap = {p["id"]: p for p in DATA["plants"]}
+    crop = pmap[crop_id]
+    peers = [pmap[pid] for pid in ("watermelon", "bamboo", "cabbage", "pineapple", "dawn-blossom") if pid in pmap]
+    base_p = int(crop["base_price"])
+    buy_p = int(crop["buy_price"])
+    lush_p = int(crop["lush_price"])
+    bw = float(crop["base_weight"])
+    grow_min = int(crop["grow_seconds"]) // 60
+
+    # Exact integer-floored weight x multiplier profit table (matches app.js BigInt math)
+    wt_multipliers = [
+        ("1.0x (Average)", 1.0),
+        ("1.5x (Basic + Turbo)", 1.5),
+        ("2.0x (Stacked Sprinklers)", 2.0),
+        ("2.5x (Heavy Sprinkler Roll)", 2.5),
+        ("3.0x (Huge Sprinkler Roll)", 3.0),
+    ]
+    wt_rows = []
+    for lbl, wm in wt_multipliers:
+        wt_kg = round(bw * wm, 3)
+        wf = wm * wm
+        lush_val = int(base_p * wf * 3)
+        gold_lush_val = int(base_p * wf * 15)
+        shock_star_val = int(base_p * wf * 3 * 10)
+        meteor_fog_val = int(base_p * wf * 3 * 10.25)
+        net_lush = lush_val - buy_p
+        net_str = f"+${net_lush:,}" if net_lush >= 0 else f"-${abs(net_lush):,}"
+        wt_rows.append(
+            f'<tr><td><strong>{esc(lbl)}</strong> ({wt_kg:g} kg)</td>'
+            f'<td>{wf:g}x</td>'
+            f'<td><strong>${lush_val:,}</strong> ({esc(net_str)})</td>'
+            f'<td>${gold_lush_val:,}</td>'
+            f'<td>${shock_star_val:,}</td>'
+            f'<td>${meteor_fog_val:,}</td></tr>'
+        )
+
+    combo_presets = [
+        ("Shocked + Starstruck (10.0x)", "shocked,starstruck", 10.0),
+        ("Meteoric + Foggy (10.25x)", "meteoric,foggy", 10.25),
+        ("Muddy + Shocked + Starstruck (14.0x)", "muddy,shocked,starstruck", 14.0),
+        ("Party + Meteoric (20.5x)", "party,meteoric", 20.5),
+    ]
+    combo_rows = []
+    for cname, mut_q, mmult in combo_presets:
+        avg_lush = int(base_p * 3 * mmult)
+        wt2_lush = int(base_p * 4 * 3 * mmult)
+        wt2_gold = int(base_p * 4 * 15 * mmult)
+        combo_rows.append(
+            f'<tr><td><strong>{esc(cname)}</strong></td>'
+            f'<td>${avg_lush:,}</td>'
+            f'<td><strong>${wt2_lush:,}</strong></td>'
+            f'<td>${wt2_gold:,}</td>'
+            f'<td><a href="/garden-horizons-calculator/?crop={esc(crop_id)}&amp;mut={esc(mut_q)}#workbench">Load in Calc</a></td></tr>'
+        )
+
+    peer_rows = []
+    for pr in peers:
+        seed_txt = f"${pr['buy_price']:,}" if pr["buy_price"] > 0 else pr["source"]
+        roi_txt = f"{pr['roi_pct']:+.1f}%" if pr["roi_pct"] is not None else "0 seed cost"
+        peer_rows.append(
+            f'<tr><td><span class="gh-item-cell">{img_tag(pr["icon"], "", cls="gh-item-icon")}<strong>{esc(pr["name"])}</strong></span></td>'
+            f'<td>{esc(pr["rarity"].title())}</td>'
+            f'<td>{esc(pr["harvest_type"].title())}</td>'
+            f'<td>{esc(seed_txt)}</td>'
+            f'<td><strong>${pr["lush_price"]:,}</strong></td>'
+            f'<td>{pr["base_weight"]} kg</td>'
+            f'<td>{esc(roi_txt)}</td>'
+            f'<td><a href="/garden-horizons-calculator/?crop={esc(pr["id"])}#workbench">Calc</a></td></tr>'
+        )
+
+    other_slug = "cabbage-sprinkler-guide" if crop_id == "watermelon" else "watermelon-value-guide"
+    other_label = "Cabbage Sprinkler Guide" if crop_id == "watermelon" else "Watermelon Value Guide"
+
+    if crop_id == "watermelon":
+        strategy_note = (
+            f"At average weight ({bw} kg) with zero mutations, Watermelon sells for ${lush_p:,} Lush against its ${buy_p:,} seed cost ({crop['roi_pct']:+.1f}% ROI). "
+            "Never plant Watermelon bare without Sprinklers: because weight scales quadratically, a 2.0x Sprinkler weight roll alone lifts Lush sell value to $3,000,000 (+$1,000,000 net before any weather mutation), and stacking Shocked + Starstruck (10x) pushes a 2x-weight Lush fruit to $30,000,000."
+        )
+    else:
+        strategy_note = (
+            f"Cabbage is the safest entry point into Sprinkler flipping because even an unmutated average-weight ({bw} kg) Lush harvest sells for ${lush_p:,} against a ${buy_p:,} seed cost ({crop['roi_pct']:+.1f}% ROI). "
+            "Once Basic + Turbo + Super Sprinklers double its weight to 2.2 kg, Lush value jumps 4x to $720,000 (+$570,000 net), and holding through Shocked + Starstruck (10x) turns a single bed into $7,200,000."
+        )
+
+    faqs = [
+        (
+            f"What is the exact base and Lush sell price of {crop['name']} in Garden Horizons?",
+            f"{crop['name']} has a base (Unripe) value of ${base_p:,} and a Lush (3x) value of ${lush_p:,} at its {bw} kg average weight, with a seed price of ${buy_p:,} at {crop['source']}.",
+        ),
+        (
+            f"Why do Sprinklers matter so much for {crop['name']} profit?",
+            f"Sell price scales with (weight / {bw})^2. Doubling {crop['name']} weight to {round(bw * 2, 3):g} kg multiplies its payout by 4x (to ${base_p * 12:,} Lush), and tripling weight multiplies payout by 9x (to ${base_p * 27:,} Lush) before weather mutations.",
+        ),
+        (
+            f"Which weather mutations pay the most on {crop['name']}?",
+            f"Among regular weather events, Meteoric (10x) + Foggy (1.25x) yields 10.25x (${int(base_p * 3 * 10.25):,} at average weight Lush), while Shocked (4.5x) + Starstruck (6.5x) yields 10.0x (${base_p * 30:,} average Lush) and stacks cleanly with Muddy (5x) to 14.0x.",
+        ),
+        (
+            f"How do I price my exact {crop['name']} weight in kg?",
+            f"Click any Load in Calc link on this page to open the Garden Horizons Calculator preloaded with {crop['name']}, then enter your exact 2-decimal in-game kg weight and toggle active mutations or Gold/Silver variant.",
+        ),
+    ]
+    faq_html, faq_schema = render_faq(faqs)
+
+    molly_img = img_tag(
+        "/assets/garden-horizons-calculator/frames/molly-gear-shop.webp",
+        "Molly's Gear Shop in Garden Horizons selling Basic, Turbo, and Super Sprinklers for weight-squared crop farming",
+        loading="lazy",
+    )
+    weather_img = img_tag(
+        "/assets/garden-horizons-calculator/frames/weather-mutation-garden.webp",
+        f"Garden Horizons farm beds absorbing weather mutations to multiply {crop['name']} Lush sell prices",
+        loading="lazy",
+    )
+
+    main_html = (
+        '<div class="gh-wrap">\n'
+        f'  {crumb_html}\n'
+        '  <div class="gh-page-head">\n'
+        f'    <h1>{esc(fmt(page["h1"], st))}</h1>\n'
+        f'    <p class="gh-byline">Heartopia.Life &middot; Updated {esc(DATA["updated_long"])} &middot; {esc(crop["rarity"].title())} Single-Harvest &middot; Tier {esc(crop["tier"])}</p>\n'
+        f'    <div class="gh-answer-box"><span class="gh-item-cell" style="margin-bottom:8px;">{img_tag(crop["icon"], "", cls="gh-item-icon")}<strong>{esc(crop["name"])} Snapshot:</strong> Seed ${buy_p:,} &middot; Base ${base_p:,} &middot; Lush (3x) ${lush_p:,} &middot; Avg Weight {bw} kg &middot; Grow Time {grow_min} min</span>'
+        f'<p style="margin:6px 0 0;">{esc(strategy_note)}</p>'
+        f'<p style="margin:10px 0 0;"><a class="gh-btn" href="/garden-horizons-calculator/?crop={esc(crop_id)}&amp;mut=shocked,starstruck#workbench">Open {esc(crop["name"])} in Calculator</a> '
+        f'<a class="gh-mini-btn" href="/garden-horizons-calculator/{other_slug}/">Compare: {esc(other_label)}</a> '
+        f'<a class="gh-mini-btn" href="/garden-horizons-calculator/plants-tier-list/#crop-{esc(crop_id)}">View in {st["plant_count"]}-Crop Table</a></p></div>\n'
+        '  </div>\n'
+        '  <nav class="gh-toc" aria-label="Page sections">'
+        '    <a href="#weight-table">Weight-Squared Profit Table</a>'
+        '    <a href="#mutation-combos">Best Mutation Combos</a>'
+        '    <a href="#crop-compare">Compare S-Tier Crops</a>'
+        '    <a href="#faq">FAQ</a>'
+        '  </nav>\n'
+        f'  {render_ad_slot("heartopia_in_content")}\n'
+        '  <section id="weight-table" class="gh-section">\n'
+        f'    <h2>{esc(crop["name"])} Weight-Squared Payout &amp; Net Profit Table</h2>\n'
+        f'    <p>Every value below follows the exact integer-floored formula <code>Base (${base_p:,}) x (Weight / {bw})^2 x Ripening x Variant x Mutations</code>. Net profit subtracts the ${buy_p:,} seed cost:</p>\n'
+        '    <div class="gh-table-wrap">\n'
+        '      <table class="gh-table">\n'
+        '        <thead><tr><th>Weight Roll</th><th>Weight Factor</th><th>Lush 3x (Net vs Seed)</th><th>Gold Lush (15x)</th><th>Lush + Shocked/Star (30x)</th><th>Lush + Meteor/Fog (30.75x)</th></tr></thead>\n'
+        f'        <tbody>{"".join(wt_rows)}</tbody>\n'
+        '      </table>\n'
+        '    </div>\n'
+        f'    <figure class="gh-figure">{molly_img}<figcaption>Stack different sprinkler tiers (Basic + Turbo + Super) on {esc(crop["name"])} beds to push fruit weight past 2.0x before harvesting.</figcaption></figure>\n'
+        '  </section>\n'
+        f'  {render_ad_slot("heartopia_in_content_2")}\n'
+        '  <section id="mutation-combos" class="gh-section">\n'
+        f'    <h2>Best Weather Mutation Combos for {esc(crop["name"])}</h2>\n'
+        f'    <p>Protect mature {esc(crop["name"])} fruits with the Favoriting Tool while waiting for Thunderstorm, Starfall, or Meteor Shower cycles. Click <strong>Load in Calc</strong> on any combo to test custom weights live:</p>\n'
+        '    <div class="gh-table-wrap">\n'
+        '      <table class="gh-table">\n'
+        '        <thead><tr><th>Mutation Stack</th><th>Avg Weight Lush</th><th>2.0x Weight Lush</th><th>2.0x Weight Gold Lush</th><th>Calculator Preset</th></tr></thead>\n'
+        f'        <tbody>{"".join(combo_rows)}</tbody>\n'
+        '      </table>\n'
+        '    </div>\n'
+        f'    <figure class="gh-figure">{weather_img}<figcaption>Hold Lush {esc(crop["name"])} through overlapping weather events so additive multipliers compound with Sprinkler weight scaling.</figcaption></figure>\n'
+        '  </section>\n'
+        '  <section id="crop-compare" class="gh-section">\n'
+        f'    <h2>{esc(crop["name"])} vs Top S-Tier Money Crops</h2>\n'
+        '    <div class="gh-table-wrap">\n'
+        '      <table class="gh-table">\n'
+        '        <thead><tr><th>Crop</th><th>Rarity</th><th>Harvest</th><th>Seed Cost</th><th>Lush (3x)</th><th>Avg Wt</th><th>Bare Lush ROI</th><th>Tool</th></tr></thead>\n'
+        f'        <tbody>{"".join(peer_rows)}</tbody>\n'
+        '      </table>\n'
+        '    </div>\n'
+        '  </section>\n'
+        f'  {faq_html}\n'
+        f'  {render_related(page["slug"], st)}\n'
         '</div>'
     )
     return render_shell(
@@ -1246,6 +1438,8 @@ def build_all() -> None:
         "plants-tier-list": build_plants_tier,
         "codes": build_codes,
         "money-sprinkler-guide": build_money_guide,
+        "watermelon-value-guide": lambda p, s: build_crop_entity_page(p, s, "watermelon"),
+        "cabbage-sprinkler-guide": lambda p, s: build_crop_entity_page(p, s, "cabbage"),
         "about": build_about,
         "contact": build_contact,
     }

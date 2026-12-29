@@ -406,10 +406,10 @@
       setSelectSafe(elCmpB, "cabbage");
     }
 
-    // Parse URL query params safely (?crop=...&mut=a,b)
+    // Parse URL query params safely (?crop=... or ?plant=..., &mut=a,b or &mutation=a,b)
     var params = new URLSearchParams(window.location.search);
-    var qCrop = params.get("crop");
-    var qMut = params.get("mut");
+    var qCrop = params.get("crop") || params.get("plant");
+    var qMut = params.get("mut") || params.get("mutation");
     if (qCrop && plantMap[qCrop]) {
       state.cropId = qCrop;
       state.weight = plantMap[qCrop].base_weight;

@@ -44,7 +44,7 @@ def verify_pages() -> None:
     plant_count = len(DATA["plants"])
     mut_count = len(DATA["mutations"])
     pages = DATA["pages"]
-    require(len(pages) == 7, f"Expected 7 pages, got {len(pages)}")
+    require(len(pages) == 9, f"Expected 9 pages, got {len(pages)}")
 
     seen_titles = set()
     seen_descs = set()
@@ -218,4 +218,4 @@ if __name__ == "__main__":
     verify_pages()
     verify_shared_wiring()
     verify_calc_truth_table()
-    print("Garden Horizons Calculator check PASS (7/7 pages, shared wiring, BigInt truth table)")
+    print("Garden Horizons Calculator check PASS (9/9 pages, shared wiring, BigInt truth table)")

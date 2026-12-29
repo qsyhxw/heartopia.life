@@ -72,7 +72,18 @@
     "2026-12-27: Added /guides/dog-question-mark/ and /guides/questionnaire-survey/ inheriting exact beginner-guide Umami + GA4 G-FRJ91G3VRR + NitroPay 2368 + Tailwind integration signature.",
     "2026-12-28: Added /guides/picasso-moth/ inheriting exact beginner-guide Umami + GA4 G-FRJ91G3VRR + NitroPay 2368 + Tailwind integration signature.",
     "2026-12-28: Added /garden-horizons-calculator/ 7-page GAME_HUB (5 regular calculator/guide pages inheriting exact Loftia/fishing Umami + GA4 G-FRJ91G3VRR + NitroPay 2368 + local app.js, plus 2 zero-ad trust pages about/contact).",
-    "2026-12-29: Added /build-a-school/ 6-page GAME_HUB (4 regular guide/codes/game-passes pages inheriting exact Loftia/fishing Umami + GA4 G-FRJ91G3VRR + NitroPay 2368 + local app.js, plus 2 zero-ad trust pages about/contact)."
+    "2026-12-29: Added /build-a-school/ 6-page GAME_HUB (4 regular guide/codes/game-passes pages inheriting exact Loftia/fishing Umami + GA4 G-FRJ91G3VRR + NitroPay 2368 + local app.js, plus 2 zero-ad trust pages about/contact).",
+    "bake-or-die/mad-scientist-build/index.html",
+    "bake-or-die/santa-class-build/index.html",
+    "garden-horizons-calculator/about/index.html",
+    "garden-horizons-calculator/cabbage-sprinkler-guide/index.html",
+    "garden-horizons-calculator/codes/index.html",
+    "garden-horizons-calculator/contact/index.html",
+    "garden-horizons-calculator/index.html",
+    "garden-horizons-calculator/money-sprinkler-guide/index.html",
+    "garden-horizons-calculator/mutations/index.html",
+    "garden-horizons-calculator/plants-tier-list/index.html",
+    "garden-horizons-calculator/watermelon-value-guide/index.html"
   ],
   "dataException": "Recipe array is content data; ad/functional executable code remains fingerprinted.",
   "pages": {
@@ -8067,7 +8078,7 @@
           "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
         },
         {
-          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d3e20838\" defer",
+          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d5f71359\" defer",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         }
       ],
@@ -8096,7 +8107,7 @@
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d3e20838\" defer",
+          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d5f71359\" defer",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -8124,7 +8135,7 @@
           "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
         },
         {
-          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d3e20838\" defer",
+          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d5f71359\" defer",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         }
       ],
@@ -8157,7 +8168,7 @@
           "sha256": "2cd4b0a15f029bc5611387d8faada10fc09d9df70f1eabbe51b01b358447a685"
         },
         {
-          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d3e20838\" defer",
+          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d5f71359\" defer",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -8193,7 +8204,7 @@
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d3e20838\" defer",
+          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d5f71359\" defer",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -8229,7 +8240,7 @@
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d3e20838\" defer",
+          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d5f71359\" defer",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -8265,7 +8276,7 @@
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d3e20838\" defer",
+          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d5f71359\" defer",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -21960,6 +21971,150 @@
         }
       ],
       "containers": []
+    },
+    "bake-or-die/mad-scientist-build/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/bake-or-die/app.js?v=fe8869eb\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "bake-or-die/santa-class-build/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/bake-or-die/app.js?v=fe8869eb\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "garden-horizons-calculator/cabbage-sprinkler-guide/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d5f71359\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "garden-horizons-calculator/watermelon-value-guide/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d5f71359\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
     }
   }
 }

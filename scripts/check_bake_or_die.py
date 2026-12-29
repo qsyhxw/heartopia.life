@@ -40,7 +40,7 @@ def require(cond: bool, msg: str) -> None:
 
 def verify_pages() -> None:
     pages = PAGES_DATA["pages"]
-    require(len(pages) == 8, f"Expected 8 pages, got {len(pages)}")
+    require(len(pages) == 10, f"Expected 10 pages, got {len(pages)}")
 
     seen_titles = set()
     seen_descs = set()

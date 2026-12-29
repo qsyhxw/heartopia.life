@@ -751,6 +751,8 @@
           {"label": "Bake or Die Home", "href": "/bake-or-die/"},
           {"label": "Beginner Guide & Save Rules", "href": "/bake-or-die/beginner-guide/"},
           {"label": "All 28 Classes Tier List", "href": "/bake-or-die/classes-tier-list/"},
+          {"label": "Santa Class Build Guide", "href": "/bake-or-die/santa-class-build/"},
+          {"label": "Mad Scientist Build Guide", "href": "/bake-or-die/mad-scientist-build/"},
           {"label": "Codes & Facility Doors", "href": "/bake-or-die/codes/"}
         ]
       },
@@ -841,6 +843,28 @@
       "og_image": "/assets/bake-or-die/frames/world-map-overview.webp",
       "plain": false,
       "related": ["codes", "classes-tier-list", "recipes", "beginner-guide", ""]
+    },
+    {
+      "slug": "santa-class-build",
+      "url": "/bake-or-die/santa-class-build/",
+      "title": "Bake or Die Santa Class Build Guide (S-Tier Unlock & Route)",
+      "h1": "Bake or Die Santa Class Build, Abilities & Christmas Boss Route",
+      "description": "How to unlock Santa (2,000 Jingle Bells) in Bake or Die, North Pole Staff Lv.1-5 scaling, Blizzard + 10 Snowmen strategy, best Perk Juices, and boss routing.",
+      "format": "other",
+      "og_image": "/assets/bake-or-die/frames/class-shop-santa.webp",
+      "plain": false,
+      "related": ["classes-tier-list", "mad-scientist-build", "bosses-locations", "recipes", ""]
+    },
+    {
+      "slug": "mad-scientist-build",
+      "url": "/bake-or-die/mad-scientist-build/",
+      "title": "Bake or Die Mad Scientist Build Guide (Free Day 30 S-Tier)",
+      "h1": "Bake or Die Mad Scientist Build, Hand Cannon Lv.5 & Solo Boss Route",
+      "description": "Why Mad Scientist (free Day 30 daily login) is Bake or Die's top zero-cost S-tier class: Hand Cannon Lv.5 Crawler summons, Perk Juices, and endgame boss route.",
+      "format": "other",
+      "og_image": "/assets/bake-or-die/frames/boss-fermented-one.webp",
+      "plain": false,
+      "related": ["classes-tier-list", "santa-class-build", "bosses-locations", "beginner-guide", ""]
     },
     {
       "slug": "about",
