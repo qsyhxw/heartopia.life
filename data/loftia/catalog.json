@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-29",
-  "updatedLabel": "December 29, 2026",
-  "patch": "Frosted Skies Update",
+  "updated": "2026-12-30",
+  "updatedLabel": "December 30, 2026",
+  "patch": "Frosted Skies · Patch #6",
   "priceUsd": "$29.99",
   "saleStatusLabel": "$23.99 (20% off; reg. $29.99)",
   "saleDetail": "currently 20% off at $23.99 USD on Steam through January 4, 2027 at 1:00 PM EST",
   "launchDate": "November 3, 2026",
-  "upcomingUpdate": "Frosted Skies winter update is live (released December 17, 2026): Kindwood Tree World Project, Pet Penguin, Player Trading, Photo Mode, Kassim's Wishing Well daily fish Dew requests, and 20% off Steam Winter Sale ($23.99 through Jan 4, 2027).",
+  "upcomingUpdate": "Early Access Patch #6 is live (December 29, 2026) with 8 QoL improvements and 18 bug fixes on top of Frosted Skies: Personal Storage support for Permits and Hydrofarms, offline Island Perks, reworked Compass icons, improved tool aiming, Rail Boots quest gating fix, Atlantic Sturgeon habitat fix, and 20% off Steam Winter Sale ($23.99 through Jan 4, 2027).",
   "upcomingMilestone": {
     "badge": "FROSTED SKIES LIVE · 20% OFF",
     "headline": "Winter update, Estella's Shop & $23.99 sale.",
@@ -84,10 +84,10 @@
       "name": "Atlantic Sturgeon",
       "icon": "atlantic-sturgeon",
       "region": "The Hanging Gardens",
-      "habitat": "Lake, Deep Lake",
+      "habitat": "Central Lake (Lake, Deep Lake)",
       "tier": "Uncommon",
       "cat": "lake",
-      "notes": "Needed for Anadromous Odyssey and Heavy-Weight Titans research."
+      "notes": "Needed for Anadromous Odyssey and Heavy-Weight Titans research; Patch #6 updated its in-game location listing to Central Lake."
     },
     {
       "name": "Giant Sea Bass",
@@ -1646,7 +1646,7 @@
     ],
     [
       "Is there a Loftia update coming soon, and what is on the 2027 roadmap?",
-      "Early Access Patch #6 is officially scheduled for Tuesday, December 29, 2026 at 3:00 PM EST / 8:00 PM UTC (up to 1 hour of server downtime) for bug fixes and improvements. For 2027, Qloud Games has not published a dated public roadmap calendar yet, but Steam Early Access listings confirm Study Cafe, Clubs, NPC Friendships, new islands and regions, extra questlines, and a 2027 Nintendo Switch port as free content updates."
+      "Early Access Patch #6 shipped on December 29, 2026 as the final update of 2026 (8 QoL improvements and 18 bug fixes, including Personal Storage support for Permits and Hydrofarms, offline Island Perks, reworked Compass icons, and Rail Boots quest fixes). Qloud Games teased its first big 2027 announcement after a brief holiday break; Steam Early Access listings confirm Study Cafe, Clubs, NPC Friendships, new islands and regions, extra questlines, and a 2027 Nintendo Switch port as free content updates."
     ],
     [
       "What is the best way to make money (Dew) in Loftia?",
@@ -2213,7 +2213,7 @@
       "feature": "Public 2027 Roadmap Calendar",
       "status": "No dated schedule yet",
       "badge": "uncommon",
-      "details": "Official loftia.gg/roadmap returns 404 as of Dec 25, 2026 (live patch notes and known issues post on loftia.gg/news and Steam News); Patch #6 is scheduled for Tue, Dec 29 (3pm EST / 8pm UTC) while Qloud Games gathers 2027 priorities via Discord feedback threads.",
+      "details": "Official loftia.gg/roadmap returns 404 as of Dec 30, 2026 (live patch notes and known issues post on loftia.gg/news and Steam News); Patch #6 shipped Dec 29 as the final 2026 update, with Qloud Games taking a brief holiday break and teasing its first big 2027 announcement soon.",
       "takeaway": "Do not expect fixed month-by-month dates yet—watch official Steam News for the first dated 2027 milestone drop."
     },
     {
@@ -2268,6 +2268,11 @@
   ],
   "patchHistory": [
     {
+      "date": "Dec 29, 2026",
+      "release": "Early Access Patch #6",
+      "highlights": "Final 2026 patch (8 improvements, 18 fixes): Personal Storage usable directly for Permits and Hydrofarms, offline Island Perks for crops, Compass icon rework, improved watering/tool aiming, 4-tier Reduce Flashing Effects, full-inventory trade warning, Slip, Zip, Hooray! Rail Boots quest gating fix, Atlantic Sturgeon Central Lake listing, mining/pruning XP on every node, and Chocolate cat style removal."
+    },
+    {
       "date": "Dec 17, 2026",
       "release": "Frosted Skies (Content Update #1)",
       "highlights": "First major free content update: Kindwood Tree World Project, Snowy Player Island, Player Trading, Photo Mode & Album, Pet Penguin, Joanna's 7 Pet Styles, Kassim's Wishing Well, Estella's 23-item Holiday Shop, Holiday Chests (through Jan 26, 2027), plus Traditional Chinese and Polish."
@@ -2304,6 +2309,60 @@
     }
   ],
   "patchChanges": [
+    {
+      "change": "Personal Storage for Permits & Hydrofarms",
+      "icon": "blue-cap-mushroom",
+      "patch": "Patch #6",
+      "date": "Dec 29, 2026",
+      "type": "QoL",
+      "cat": "patch6",
+      "impact": "You can now spend items directly from Personal Storage when purchasing Island Permits at Amani's office and when refilling Hydrofarms."
+    },
+    {
+      "change": "Offline Island Perks & Crop Harvest Fix",
+      "icon": "tomato",
+      "patch": "Patch #6",
+      "date": "Dec 29, 2026",
+      "type": "Fix",
+      "cat": "patch6",
+      "impact": "Island perks (Faster Crop Growth, Longer Watering for rain, and Hydroponics perks) now apply while your island is offline; fixed crops failing to harvest after their growth timer hit zero."
+    },
+    {
+      "change": "Compass Rework, Tool Aiming & Reduce Flashing",
+      "icon": "propeller",
+      "patch": "Patch #6",
+      "date": "Dec 29, 2026",
+      "type": "QoL",
+      "cat": "patch6",
+      "impact": "NPC compass icons now show quest status with updated travel/group/pin icons (hidden during Community Farm and Treasure Hunts); watering cans and tools prioritize crops/resources over players or pets; Reduce Flashing Effects adds 4 modes and dims snow pile/snowball/snowman sparkles; Toggle Sprint HUD reworked."
+    },
+    {
+      "change": "Rail Boots Quest Gate & Atlantic Sturgeon Fix",
+      "icon": "rail-boots",
+      "patch": "Patch #6",
+      "date": "Dec 29, 2026",
+      "type": "Fix",
+      "cat": "patch6",
+      "impact": "Leela's Slip, Zip, Hooray! now unlocks only after Atlas' quest introducing the Gridfall research station, and Get the rail boots recipe points directly to it; Atlantic Sturgeon now lists Central Lake as its location."
+    },
+    {
+      "change": "Mining/Pruning XP, Trading Warning & Shop Fixes",
+      "icon": "hammer-lv-2",
+      "patch": "Patch #6",
+      "date": "Dec 29, 2026",
+      "type": "Fix",
+      "cat": "patch6",
+      "impact": "Mining and pruning now grant proficiency XP on every resource node; full-inventory trades warn before sending overflow to storage and fragment trade backgrounds are fixed; shops clear stuck error messages and show Carry Limit Reached!; Wishing Well gained sound effects."
+    },
+    {
+      "change": "Pet Styles, Gauntlet Wind, Ziplines & Visual Fixes",
+      "icon": "carrot",
+      "patch": "Patch #6",
+      "date": "Dec 29, 2026",
+      "type": "Fix",
+      "cat": "patch6",
+      "impact": "Removed duplicate Chocolate cat style and fixed pet level-up notifications; fixed gauntlet wind currents, Treasure Hunt launch failures, dropped Blooms counting for Bloom Boost, zipline tilt, mannequin poses/clothes, Solar Energy Station bars, Balloon district labels, Hanging Gardens Airtram reverb, and Robot Dance emote."
+    },
     {
       "change": "Kindwood Tree World Project & Snowy Island",
       "icon": "estella-large-snowy-pine-tree",
@@ -2527,14 +2586,14 @@
       "release": "Early Access Patch #6",
       "window": "Tue, Dec 29 · 3:00 PM EST / 8:00 PM UTC",
       "downtime": "Up to 1 hour",
-      "status": "Scheduled (next patch; announced Dec 24)"
+      "status": "Completed (latest live build as of Dec 29, 2026)"
     },
     {
       "date": "Dec 17, 2026",
       "release": "Frosted Skies (Content Update #1)",
       "window": "Thu, Dec 17 · 11:00 AM EST / 4:00 PM UTC",
       "downtime": "1 hour",
-      "status": "Live (latest build as of Dec 25, 2026)"
+      "status": "Completed"
     },
     {
       "date": "Dec 9, 2026 (Dec 10 AEDT)",
@@ -2897,11 +2956,11 @@
     {
       "milestone": "Early Access Patch #6 (Bug Fixes & QoL)",
       "icon": "hammer-lv-2",
-      "window": "Tue, Dec 29, 2026 · 3pm EST / 8pm UTC",
-      "status": "Scheduled",
+      "window": "Dec 29, 2026",
+      "status": "Live Now",
       "badge": "default",
-      "cat": "next",
-      "details": "Up to 1-hour server downtime announced Dec 24 on Steam News; community-feedback fixes and improvements with full patch notes posted on Steam News and loftia.gg/news after maintenance."
+      "cat": "live",
+      "details": "Completed 1-hour maintenance on Dec 29, 2026: shipped 8 QoL improvements (Personal Storage for Permits & Hydrofarms, Compass rework, tool aiming, 4-tier Reduce Flashing) and 18 bug fixes (offline Island Perks, crop harvest fix, Slip, Zip, Hooray! Rail Boots quest gate, Atlantic Sturgeon habitat, mining/pruning XP, and gauntlet wind)."
     },
     {
       "milestone": "Steam Winter Sale (20% Off — $23.99)",
@@ -3663,8 +3722,8 @@
       "cat": "side",
       "district": "The Gridfall",
       "npc": "Leela",
-      "prereq": "Dance Class (S22)",
-      "unlocks": "Craft Rail Boots, find Striker/Lighter/Breaker on Air Rails; awards Conga emote.",
+      "prereq": "Dance Class (S22) + Meet Atlas at the Museum (M21)",
+      "unlocks": "Craft Rail Boots (recipe task points to Museum Research Station as of Patch #6), find Striker/Lighter/Breaker on Air Rails; awards Conga emote.",
       "icon": "rail-boots"
     },
     {
@@ -4943,11 +5002,11 @@
       "notes": "Best value bundle per crop (5 colors in one turn-in)."
     },
     {
-      "bundle": "Cat Styles 2 (5 colors)",
+      "bundle": "Cat Styles 2 (4 colors)",
       "icon": "rice",
       "materials": "30 Rice, 40 Cardboard",
-      "colors": "Chocolate, Tuxedo, Tabby, Tortoiseshell, Orange Van",
-      "notes": "Gather Cardboard from Gridfall Office Urbex runs while farming Magnets."
+      "colors": "Tuxedo, Tabby, Tortoiseshell, Orange Van",
+      "notes": "Gather Cardboard from Gridfall Office Urbex runs while farming Magnets. Patch #6 (Dec 29, 2026) removed the Chocolate cat style because it looked identical to the base cat."
     },
     {
       "bundle": "Alpaca Styles (3 colors)",

@@ -140,7 +140,7 @@ for (const item of catalog.patchChanges) {
   }
   seenPatchChangeCats.add(item.cat);
 }
-for (const reqCat of ['frosted', 'patch5', 'patch4-3', 'patch2-1']) {
+for (const reqCat of ['patch6', 'frosted', 'patch5', 'patch4-3', 'patch2-1']) {
   if (!seenPatchChangeCats.has(reqCat)) throw new Error(`Missing patchChanges category: ${reqCat}`);
 }
 if (!Array.isArray(catalog.maintenanceWindows) || catalog.maintenanceWindows.length < 6) {

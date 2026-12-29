@@ -298,6 +298,7 @@ function renderPatchHistoryTable() {
 
 function renderPatchChangesTable() {
   const items = catalog.patchChanges || [];
+  const patch6Count = items.filter(x => x.cat === 'patch6').length;
   const frostedCount = items.filter(x => x.cat === 'frosted').length;
   const patch5Count = items.filter(x => x.cat === 'patch5').length;
   const midCount = items.filter(x => x.cat === 'patch4-3').length;
@@ -308,10 +309,11 @@ function renderPatchChangesTable() {
   }).join('');
   return `
   <div class="lf-filter-bar filter-bar" data-table="lf-updates-table">
-    <input type="search" placeholder="Search ${items.length} key patch changes (e.g., Trading, Balloon, Permit, Golden Chest, Penguin)..." aria-label="Search Loftia patch notes">
+    <input type="search" placeholder="Search ${items.length} key patch changes (e.g., Patch #6, Compass, Hydrofarm, Trading, Balloon)..." aria-label="Search Loftia patch notes">
     <select data-sort aria-label="Sort patch changes"><option value="default">Sort: Newest patch first</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
     <div class="lf-filter-btns">
       <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${items.length})</button>
+      <button type="button" data-filter="patch6" aria-pressed="false">Patch #6 (${patch6Count})</button>
       <button type="button" data-filter="frosted" aria-pressed="false">Frosted Skies (${frostedCount})</button>
       <button type="button" data-filter="patch5" aria-pressed="false">Patch #5 (${patch5Count})</button>
       <button type="button" data-filter="patch4-3" aria-pressed="false">Patches #3–#4 (${midCount})</button>
