@@ -1,0 +1,64 @@
+{
+  "game": "Evolve A Pet",
+  "slug": "evolve-a-pet",
+  "updated_date": "2026-12-29",
+  "updated_long": "December 29, 2026",
+  "updated_utc": "2026-12-29T13:05:00Z",
+  "live": false,
+  "redeem_ui_present": false,
+  "checked_sources": [
+    "Official Roblox experience description (Place 87702110422798 / Universe 10772162465)",
+    "Progression Addicts Roblox group (ID 367702314, shout null)",
+    "Live in-game HUD captures (left: Shop and Index; right: pet panel and Slow Mode; no Codes button)"
+  ],
+  "codes": [],
+  "expired": [],
+  "lookalike_warnings": [
+    {
+      "title": "Evolve It!",
+      "platform": "Roblox",
+      "why_confused": "Shares the 'Evolve' naming style and runs its own promo code system.",
+      "works_in_eap": "No"
+    },
+    {
+      "title": "Pet Evolution Simulator",
+      "platform": "Roblox",
+      "why_confused": "Older hatching-and-merging pet simulator with separate Twitter codes.",
+      "works_in_eap": "No"
+    },
+    {
+      "title": "Animal Evolution Simulator",
+      "platform": "Roblox",
+      "why_confused": "Combat-focused animal growth simulator that redeems codes inside a backpack tab.",
+      "works_in_eap": "No"
+    },
+    {
+      "title": "Steal to Evolve a Pet",
+      "platform": "Roblox",
+      "why_confused": "Lookalike clone featuring up to Level 12 evolutions; different creator and servers.",
+      "works_in_eap": "No"
+    }
+  ],
+  "free_alternatives": [
+    {
+      "source": "Free Starter & Spawn Baby Rolls",
+      "reward": "First Baby Chicken for $2 (1 in 1) from $50 starting cash, plus continuous luck-boosted rolls",
+      "how": "Press the green SPAWN BABY pad on your plot and invest spare cash into the Luck Upgrade board beside Trail Shop."
+    },
+    {
+      "source": "Floating Speed Rings & 2x/3x Pickups",
+      "reward": "Temporary Speed multipliers while running the map or treadmill",
+      "how": "Pass through glowing yellow/orange speed rings spawned on the field to accelerate fruit steals and treadmill ticks."
+    },
+    {
+      "source": "Night & Moon Cycle Events",
+      "reward": "Special fruit spawns such as Frozen (Frost) or Bloodlit (Blood Moon) XP boosts",
+      "how": "Track the bottom-right moon countdown timer so you are positioned at your highest reachable picnic zone when weather shifts."
+    },
+    {
+      "source": "Treadmill Upgrades & +1 Equip Slot",
+      "reward": "Permanent per-step Speed scaling (+2 to +5/step at $1K) and extra active income slot ($100K)",
+      "how": "Reinvest passive pet $/s directly into your treadmill and pen upgrades rather than buying temporary Robux boosts."
+    }
+  ]
+}

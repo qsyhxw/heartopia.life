@@ -1,0 +1,1052 @@
+/* Evolve A Pet — Scoped Theme CSS (Voxel Lab + Electric Violet / Lawn Green / Carrot Orange) */
+@font-face {
+  font-family: "EAP Display";
+  src: url("/assets/fonts/mplus-rounded-800-latin.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+body.eap-theme {
+  --eap-bg: #f4f2fa;
+  --eap-surface: #ffffff;
+  --eap-surface-alt: #ece6fb;
+  --eap-ink: #1a1036;
+  --eap-muted: #4b4166;
+  --eap-line: #1a1036;
+  --eap-line-soft: #5a4b82;
+  --eap-purple: #5b21b6;
+  --eap-purple-deep: #1c0f3a;
+  --eap-purple-mid: #2b175c;
+  --eap-green: #1b6e1d;
+  --eap-green-soft: #e6f6e7;
+  --eap-orange: #b83b0a;
+  --eap-orange-soft: #fff0e6;
+  --eap-gold: #fcd34d;
+  --eap-radius: 4px;
+  --eap-shadow: 4px 4px 0 #1a1036;
+  --eap-shadow-sm: 2px 2px 0 #1a1036;
+
+  /* Map shared skeleton variables */
+  --paper: #f4f2fa;
+  --ink: #1a1036;
+  --line: #5a4b82;
+  --pale: #ece6fb;
+  --muted: #4b4166;
+
+  margin: 0;
+  background-color: var(--eap-bg);
+  background-image:
+    linear-gradient(to right, rgba(91, 33, 182, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(91, 33, 182, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--eap-ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.eap-theme *,
+body.eap-theme *::before,
+body.eap-theme *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.eap-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--eap-purple-deep);
+  color: #ffffff;
+  padding: 10px 16px;
+  font-weight: 700;
+  z-index: 999;
+  text-decoration: none;
+}
+
+.eap-skip:focus {
+  left: 12px;
+  top: 12px;
+}
+
+:where(body.eap-theme) a {
+  color: var(--eap-purple);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:where(body.eap-theme) a:hover {
+  color: var(--eap-orange);
+}
+
+body.eap-theme :focus-visible {
+  outline: 3px solid var(--eap-orange);
+  outline-offset: 2px;
+}
+
+/* Header */
+.eap-header {
+  background: var(--eap-purple-deep);
+  color: #ffffff;
+  border-bottom: 3px solid #7c3aed;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+.eap-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.eap-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.eap-brand:hover {
+  color: var(--eap-gold);
+}
+
+.eap-brand img {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  border: 2px solid #c4b5fd;
+  flex-shrink: 0;
+  display: block;
+}
+
+.eap-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.eap-brand-name {
+  font-family: "EAP Display", system-ui, sans-serif;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+
+.eap-brand-sub {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ddd6fe;
+  text-transform: uppercase;
+}
+
+.eap-menu-btn {
+  display: none;
+  background: #ffffff;
+  color: var(--eap-purple-deep);
+  border: 2px solid #c4b5fd;
+  border-radius: var(--eap-radius);
+  padding: 8px 14px;
+  min-height: 44px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.eap-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.eap-nav a {
+  color: #f3efff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 8px 12px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--eap-radius);
+  border: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.eap-nav a:hover {
+  background: rgba(196, 181, 253, 0.16);
+  border-color: #c4b5fd;
+  color: #ffffff;
+}
+
+.eap-nav a[aria-current="page"] {
+  background: var(--eap-gold);
+  color: #1a1036;
+  border-color: #1a1036;
+}
+
+/* Main container for inner guide & trust pages */
+.eap-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 22px 16px 48px;
+}
+
+.eap-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--eap-muted);
+  margin: 0 0 14px;
+}
+
+.eap-breadcrumb a {
+  color: var(--eap-purple);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.eap-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.eap-page-head {
+  background: var(--eap-surface);
+  border: 2px solid var(--eap-line);
+  border-radius: var(--eap-radius);
+  box-shadow: var(--eap-shadow);
+  padding: 22px 24px;
+  margin-bottom: 22px;
+}
+
+.eap-page-head h1 {
+  font-family: "EAP Display", system-ui, sans-serif;
+  font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+  line-height: 1.18;
+  margin: 0 0 8px;
+  color: var(--eap-ink);
+}
+
+.eap-byline {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--eap-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.eap-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: var(--eap-radius);
+  border: 1.5px solid var(--eap-line);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--eap-surface-alt);
+  color: var(--eap-ink);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.eap-pill--green {
+  background: var(--eap-green-soft);
+  color: var(--eap-green);
+  border-color: var(--eap-green);
+}
+
+.eap-pill--orange {
+  background: var(--eap-orange-soft);
+  color: var(--eap-orange);
+  border-color: var(--eap-orange);
+}
+
+.eap-pill--purple {
+  background: var(--eap-purple);
+  color: #ffffff;
+  border-color: var(--eap-line);
+}
+
+.eap-lead {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--eap-ink);
+  max-width: 72ch;
+}
+
+/* Top TOC */
+.eap-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 12px 14px;
+  background: var(--eap-surface-alt);
+  border: 2px solid var(--eap-line);
+  border-radius: var(--eap-radius);
+}
+
+.eap-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  background: var(--eap-surface);
+  color: var(--eap-ink);
+  border: 1.5px solid var(--eap-line-soft);
+  border-radius: var(--eap-radius);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.eap-toc a:hover {
+  background: var(--eap-purple);
+  color: #ffffff;
+  border-color: var(--eap-line);
+}
+
+/* Sections & Cards */
+.eap-section {
+  background: var(--eap-surface);
+  border: 2px solid var(--eap-line);
+  border-radius: var(--eap-radius);
+  box-shadow: var(--eap-shadow);
+  padding: 22px 24px;
+  margin-bottom: 24px;
+}
+
+.eap-section h2 {
+  font-family: "EAP Display", system-ui, sans-serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  line-height: 1.25;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--eap-surface-alt);
+  color: var(--eap-ink);
+}
+
+.eap-section h3 {
+  font-family: "EAP Display", system-ui, sans-serif;
+  font-size: 1.08rem;
+  margin: 18px 0 8px;
+  color: var(--eap-ink);
+}
+
+.eap-section p {
+  margin: 0 0 12px;
+  max-width: 72ch;
+}
+
+.eap-section p:last-child {
+  margin-bottom: 0;
+}
+
+.eap-answer-box {
+  background: var(--eap-surface-alt);
+  border: 2px solid var(--eap-line);
+  border-left: 6px solid var(--eap-purple);
+  border-radius: var(--eap-radius);
+  padding: 16px 18px;
+  margin: 16px 0;
+}
+
+.eap-answer-box--green {
+  background: var(--eap-green-soft);
+  border-left-color: var(--eap-green);
+}
+
+.eap-answer-box--orange {
+  background: var(--eap-orange-soft);
+  border-left-color: var(--eap-orange);
+}
+
+.eap-answer-box strong {
+  color: var(--eap-ink);
+}
+
+/* Numbered & Bulleted Lists */
+.eap-steps {
+  margin: 12px 0;
+  padding-left: 22px;
+  max-width: 72ch;
+}
+
+.eap-steps li {
+  margin-bottom: 10px;
+}
+
+.eap-list {
+  margin: 12px 0;
+  padding-left: 20px;
+  max-width: 72ch;
+}
+
+.eap-list li {
+  margin-bottom: 8px;
+}
+
+/* Multi-column Grids (only div/article inside, never section) */
+.eap-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.eap-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.eap-card {
+  background: var(--eap-surface);
+  border: 2px solid var(--eap-line);
+  border-radius: var(--eap-radius);
+  box-shadow: var(--eap-shadow-sm);
+  padding: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.eap-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.eap-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 4px;
+  border: 2px solid var(--eap-line);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.eap-card h3 {
+  margin: 0;
+  font-size: 1.04rem;
+}
+
+/* Buttons */
+.eap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--eap-radius);
+  border: 2px solid var(--eap-line);
+  box-shadow: var(--eap-shadow-sm);
+  font-weight: 800;
+  font-size: 0.94rem;
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--eap-purple);
+  color: #ffffff;
+}
+
+.eap-btn:hover {
+  background: #4c1d95;
+  color: #ffffff;
+}
+
+.eap-btn--orange {
+  background: var(--eap-orange);
+  color: #ffffff;
+}
+
+.eap-btn--orange:hover {
+  background: #9a3412;
+  color: #ffffff;
+}
+
+.eap-btn--light {
+  background: #ffffff;
+  color: var(--eap-ink);
+}
+
+.eap-btn--light:hover {
+  background: var(--eap-surface-alt);
+  color: var(--eap-ink);
+}
+
+.eap-copy-btn {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: var(--eap-radius);
+  border: 2px solid var(--eap-line);
+  background: var(--eap-green);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.eap-copy-btn:hover {
+  background: #14532d;
+}
+
+/* Figures & Gameplay Screenshots (00 §3 framing rules) */
+.eap-figure {
+  margin: 18px 0;
+  padding: 10px;
+  background: var(--eap-surface-alt);
+  border: 2px solid var(--eap-line);
+  border-radius: var(--eap-radius);
+}
+
+.eap-figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(62vh, 520px);
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 2px;
+  border: 1.5px solid var(--eap-line-soft);
+}
+
+.eap-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  color: var(--eap-muted);
+  text-align: center;
+}
+
+/* Tables (mobile-safe horizontal scroll, no text squeeze) */
+.eap-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0;
+  border: 2px solid var(--eap-line);
+  border-radius: var(--eap-radius);
+  background: var(--eap-surface);
+}
+
+.eap-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+  font-size: 0.94rem;
+}
+
+.eap-table th {
+  background: var(--eap-purple-deep);
+  color: #ffffff;
+  text-align: left;
+  padding: 11px 12px;
+  font-weight: 800;
+  border-bottom: 2px solid var(--eap-line);
+}
+
+.eap-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #d7cef0;
+  vertical-align: middle;
+  color: var(--eap-ink);
+}
+
+.eap-table tbody tr:nth-child(even) {
+  background: #faf8fe;
+}
+
+.eap-table tbody tr.is-highlighted {
+  background: #fef3c7;
+  outline: 2px solid var(--eap-orange);
+}
+
+.eap-cell-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 140px;
+}
+
+.eap-cell-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  border: 1.5px solid var(--eap-line);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+/* Filter Controls & Calculator Form (WCAG 1.4.11 >=3.0:1 borders & 390px anti-overflow) */
+.eap-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  padding: 14px;
+  background: var(--eap-surface-alt);
+  border: 2px solid var(--eap-line);
+  border-radius: var(--eap-radius);
+  margin: 14px 0;
+}
+
+.eap-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.eap-field label {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--eap-ink);
+}
+
+.eap-field input,
+.eap-field select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  color: var(--eap-ink);
+  background: #ffffff;
+  border: 2px solid var(--eap-line-soft);
+  border-radius: var(--eap-radius);
+}
+
+.eap-status-line {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--eap-muted);
+  margin: 8px 0 10px;
+}
+
+.eap-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.eap-calc-results {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.eap-stat-box {
+  background: var(--eap-purple-deep);
+  color: #ffffff;
+  border: 2px solid var(--eap-line);
+  border-radius: var(--eap-radius);
+  padding: 14px;
+  min-width: 0;
+}
+
+.eap-stat-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #ddd6fe;
+  display: block;
+}
+
+.eap-stat-val {
+  font-family: "EAP Display", system-ui, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--eap-gold);
+  margin-top: 4px;
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.eap-stat-sub {
+  font-size: 0.8rem;
+  color: #e9e3ff;
+  margin-top: 4px;
+  display: block;
+}
+
+/* FAQ Accordion */
+.eap-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eap-faq-item {
+  border: 2px solid var(--eap-line);
+  border-radius: var(--eap-radius);
+  background: var(--eap-surface);
+}
+
+.eap-faq-item summary {
+  padding: 13px 16px;
+  font-weight: 800;
+  cursor: pointer;
+  color: var(--eap-ink);
+  min-height: 44px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.eap-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.eap-faq-item summary::after {
+  content: "+";
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--eap-purple);
+  flex-shrink: 0;
+}
+
+.eap-faq-item[open] summary::after {
+  content: "-";
+}
+
+.eap-faq-item p {
+  margin: 0;
+  padding: 0 16px 14px;
+  color: var(--eap-ink);
+  border-top: 1px solid var(--eap-surface-alt);
+  padding-top: 10px;
+}
+
+/* Related Tasks */
+.eap-related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.eap-related-card {
+  display: block;
+  padding: 14px 16px;
+  background: var(--eap-surface-alt);
+  border: 2px solid var(--eap-line);
+  border-radius: var(--eap-radius);
+  box-shadow: var(--eap-shadow-sm);
+  text-decoration: none;
+  color: var(--eap-ink);
+  min-width: 0;
+}
+
+.eap-related-card:hover {
+  background: #ffffff;
+  color: var(--eap-purple);
+}
+
+.eap-related-card strong {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 4px;
+  color: var(--eap-ink);
+}
+
+.eap-related-card span {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--eap-muted);
+}
+
+/* 5-Block Footer (02 §5.2 contract) */
+.site-footer {
+  background: var(--eap-purple-deep);
+  color: #f3efff;
+  border-top: 4px solid #7c3aed;
+  margin-top: 32px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.footer-brand strong {
+  display: block;
+  font-family: "EAP Display", system-ui, sans-serif;
+  font-size: 1.18rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.footer-brand p {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  color: #ddd6fe;
+  line-height: 1.5;
+}
+
+.footer-col h2 {
+  font-family: "EAP Display", system-ui, sans-serif;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--eap-gold);
+  margin: 0 0 10px;
+}
+
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-col li {
+  margin-bottom: 6px;
+}
+
+.footer-col a {
+  display: block;
+  color: #f3efff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 3px 0;
+}
+
+.footer-col a:hover {
+  color: var(--eap-gold);
+  text-decoration: underline;
+}
+
+.footer-version {
+  font-size: 0.82rem;
+  color: #c4b5fd;
+  margin-top: 10px;
+}
+
+.footer-info {
+  border-top: 1px solid rgba(196, 181, 253, 0.28);
+  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+}
+
+.footer-info-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-info a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.footer-info a:hover {
+  color: var(--eap-gold);
+  text-decoration: underline;
+}
+
+/* Mobile Breakpoints (390px-first verified) */
+@media (max-width: 900px) {
+  .eap-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .eap-header-inner {
+    flex-wrap: wrap;
+  }
+
+  .eap-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 8px;
+    border-top: 1px solid rgba(196, 181, 253, 0.25);
+  }
+
+  .eap-nav.is-open {
+    display: flex;
+  }
+
+  .eap-nav a {
+    width: 100%;
+  }
+
+  .eap-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eap-calc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eap-calc-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .eap-main {
+    padding: 12px 12px 32px;
+  }
+
+  .eap-breadcrumb {
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+  }
+
+  .eap-page-head {
+    padding: 12px 12px;
+    margin-bottom: 10px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .eap-page-head h1 {
+    font-size: 1.38rem;
+    margin-bottom: 5px;
+  }
+
+  .eap-byline {
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+    gap: 5px;
+  }
+
+  .eap-lead {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .eap-answer-box {
+    padding: 9px 11px;
+    margin: 8px 0;
+    font-size: 0.9rem;
+    line-height: 1.42;
+  }
+
+  .eap-page-head .eap-figure {
+    margin: 8px 0 0;
+    padding: 6px;
+  }
+
+  .eap-page-head .eap-figure img {
+    max-height: 126px;
+  }
+
+  .eap-page-head .eap-figure figcaption {
+    margin-top: 4px;
+    font-size: 0.76rem;
+    line-height: 1.3;
+  }
+
+  .eap-toc {
+    padding: 6px 8px;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+
+  .eap-toc a {
+    min-height: 36px;
+    padding: 5px 9px;
+    font-size: 0.82rem;
+  }
+
+  .eap-section {
+    padding: 16px 14px;
+  }
+
+  .eap-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+    margin: 10px 0;
+  }
+
+  .eap-field label {
+    font-size: 0.78rem;
+  }
+
+  .eap-field input,
+  .eap-field select {
+    min-height: 40px;
+    padding: 6px 8px;
+    font-size: 0.88rem;
+  }
+
+  .eap-grid-2,
+  .eap-grid-3,
+  .eap-related-grid,
+  .eap-calc-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .eap-calc-results {
+    grid-template-columns: 1fr;
+  }
+
+  .eap-table {
+    min-width: 620px;
+    font-size: 0.88rem;
+  }
+
+  #catalog-table {
+    min-width: 820px;
+  }
+
+  #catalog-table th,
+  #catalog-table td {
+    min-width: 110px;
+  }
+}

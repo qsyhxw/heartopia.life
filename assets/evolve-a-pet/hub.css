@@ -1,0 +1,534 @@
+/* Evolve A Pet — Hub-only Full-Bleed Breakout Layout (F9) */
+
+.eap-hub-main {
+  width: 100%;
+  padding-bottom: 36px;
+}
+
+/* Full-bleed dark violet evolution lab hero (breaks out of boxed 1080px container) */
+.eap-hero-band {
+  width: 100%;
+  background: linear-gradient(135deg, #170a33 0%, #2a145c 58%, #1d3a24 100%);
+  color: #ffffff;
+  border-bottom: 4px solid #1a1036;
+  padding: 26px 16px 30px;
+}
+
+.eap-hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.eap-hero-copy {
+  min-width: 0;
+}
+
+.eap-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(252, 211, 77, 0.16);
+  border: 1.5px solid #fcd34d;
+  color: #fde68a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.eap-hero-copy h1 {
+  font-family: "EAP Display", system-ui, sans-serif;
+  font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+  line-height: 1.12;
+  margin: 0 0 10px;
+  color: #ffffff;
+}
+
+.eap-hero-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #e4dcff;
+  margin: 0 0 14px;
+}
+
+.eap-hero-status span {
+  white-space: nowrap;
+}
+
+.eap-hero-lead {
+  margin: 0 0 16px;
+  color: #f3efff;
+  font-size: 1rem;
+  max-width: 58ch;
+}
+
+.eap-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.eap-hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  background: #fcd34d;
+  color: #1a1036;
+  border: 2px solid #1a1036;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #1a1036;
+  font-weight: 800;
+  font-size: 0.94rem;
+  text-decoration: none;
+}
+
+.eap-hero-btn-primary:hover {
+  background: #fde68a;
+  color: #1a1036;
+}
+
+.eap-hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  background: #1c0f3a;
+  color: #ffffff;
+  border: 2px solid #c4b5fd;
+  border-radius: 4px;
+  font-weight: 800;
+  font-size: 0.94rem;
+  text-decoration: none;
+}
+
+.eap-hero-btn-secondary:hover {
+  background: #3b1d7a;
+  color: #ffffff;
+}
+
+/* Signature Fuse Formula Strip inside Hero */
+.eap-formula-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.eap-formula-step {
+  background: rgba(15, 8, 34, 0.72);
+  border: 1.5px solid #a78bfa;
+  border-radius: 4px;
+  padding: 9px 10px;
+  min-width: 0;
+}
+
+.eap-formula-step strong {
+  display: block;
+  font-size: 0.78rem;
+  color: #fcd34d;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.eap-formula-step span {
+  display: block;
+  font-size: 0.84rem;
+  color: #f3efff;
+  margin-top: 2px;
+}
+
+.eap-hero-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.eap-hero-art {
+  background: #0f0724;
+  border: 3px solid #c4b5fd;
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 #090316;
+  overflow: hidden;
+}
+
+.eap-hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 310px;
+  object-fit: cover;
+}
+
+.eap-hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.eap-metric-chip {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(196, 181, 253, 0.45);
+  border-radius: 4px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.eap-metric-chip strong {
+  display: block;
+  font-family: "EAP Display", system-ui, sans-serif;
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.eap-metric-chip span {
+  display: block;
+  font-size: 0.75rem;
+  color: #ddd6fe;
+}
+
+/* Hub Content Wrapper */
+.eap-hub-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 0;
+}
+
+/* Quick Jump Grid (6 links: 6 cols desktop, 2x3 even grid on mobile) */
+.eap-quick-jump {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+.eap-quick-jump a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  background: #ffffff;
+  color: #1a1036;
+  border: 2px solid #1a1036;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 #1a1036;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.eap-quick-jump a:hover {
+  background: #5b21b6;
+  color: #ffffff;
+}
+
+/* Asymmetric Front-Page Task Hub Entries */
+.eap-hub-entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.eap-hub-entries-sub {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.eap-entry-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: #ffffff;
+  border: 2px solid #1a1036;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 #1a1036;
+  text-decoration: none;
+  color: #1a1036;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.eap-entry-card:hover {
+  background: #f3ecff;
+  color: #1a1036;
+}
+
+.eap-entry-card--featured {
+  background: #fffdf7;
+  border-left: 6px solid #5b21b6;
+}
+
+.eap-entry-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eap-entry-top img {
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  border: 2px solid #1a1036;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.eap-entry-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #5b21b6;
+  margin-bottom: 2px;
+}
+
+.eap-entry-title {
+  display: block;
+  font-family: "EAP Display", system-ui, sans-serif;
+  font-size: 1.06rem;
+  line-height: 1.25;
+  color: #1a1036;
+}
+
+.eap-entry-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #4b4166;
+  line-height: 1.5;
+}
+
+/* Live Data Preview Band */
+.eap-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.eap-preview-card {
+  background: #ece6fb;
+  border: 2px solid #1a1036;
+  border-radius: 4px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.eap-preview-card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: #1a1036;
+}
+
+.eap-preview-card p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: #1a1036;
+}
+
+.eap-preview-link {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: #5b21b6;
+  text-decoration: none;
+}
+
+.eap-preview-link:hover {
+  color: #b83b0a;
+  text-decoration: underline;
+}
+
+/* Updates Strip */
+.eap-updates-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.eap-update-item {
+  background: #ffffff;
+  border: 2px solid #1a1036;
+  border-radius: 4px;
+  padding: 14px;
+  min-width: 0;
+}
+
+.eap-update-date {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #1b6e1d;
+  background: #e6f6e7;
+  border: 1px solid #1b6e1d;
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-bottom: 6px;
+}
+
+.eap-update-item a {
+  display: block;
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: #1a1036;
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+
+.eap-update-item a:hover {
+  color: #5b21b6;
+  text-decoration: underline;
+}
+
+.eap-update-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #4b4166;
+}
+
+@media (max-width: 960px) {
+  .eap-hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .eap-hub-entries-sub {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eap-quick-jump {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .eap-preview-grid,
+  .eap-updates-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .eap-hero-band {
+    padding: 12px 12px 14px;
+  }
+
+  .eap-hero-inner {
+    gap: 12px;
+  }
+
+  .eap-hero-kicker {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    margin-bottom: 6px;
+  }
+
+  .eap-hero-copy h1 {
+    font-size: 1.52rem;
+    margin-bottom: 6px;
+  }
+
+  .eap-hero-status {
+    font-size: 0.78rem;
+    gap: 4px 10px;
+    margin-bottom: 8px;
+  }
+
+  .eap-hero-lead {
+    font-size: 0.9rem;
+    line-height: 1.42;
+    margin-bottom: 10px;
+  }
+
+  .eap-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .eap-hero-btn-primary,
+  .eap-hero-btn-secondary {
+    padding: 8px 10px;
+    font-size: 0.84rem;
+    text-align: center;
+  }
+
+  .eap-formula-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .eap-formula-step {
+    padding: 6px 7px;
+  }
+
+  .eap-formula-step strong {
+    font-size: 0.68rem;
+  }
+
+  .eap-formula-step span {
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  .eap-hero-visual {
+    gap: 8px;
+  }
+
+  .eap-hero-art img {
+    max-height: 138px;
+  }
+
+  .eap-metric-chip {
+    padding: 5px 6px;
+  }
+
+  .eap-metric-chip strong {
+    font-size: 0.88rem;
+  }
+
+  .eap-metric-chip span {
+    font-size: 0.68rem;
+  }
+
+  .eap-quick-jump {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .eap-quick-jump a {
+    min-height: 40px;
+    padding: 6px 8px;
+    font-size: 0.82rem;
+  }
+
+  .eap-hub-entries,
+  .eap-hub-entries-sub {
+    grid-template-columns: 1fr;
+  }
+
+  .eap-hub-wrap {
+    padding: 12px 12px 0;
+  }
+}

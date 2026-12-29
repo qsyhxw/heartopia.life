@@ -1,0 +1,607 @@
+{
+  "game": "Evolve A Pet",
+  "slug": "evolve-a-pet",
+  "hub_url": "/evolve-a-pet/",
+  "brand_title": "Evolve A Pet",
+  "subtitle": "FUSE MACHINE, ZONES & CODES",
+  "developer": "Progression Addicts",
+  "owner": "Kangaloo",
+  "group_id": "367702314",
+  "group_url": "https://www.roblox.com/communities/367702314/Progression-Addicts",
+  "roblox_url": "https://www.roblox.com/games/87702110422798/Evolve-A-Pet",
+  "place_id": "87702110422798",
+  "universe_id": "10772162465",
+  "platform": "Roblox (PC, Console, Mobile, Tablet)",
+  "price": "Free-to-Play",
+  "patch_label": "Dec 21, 2026 Build",
+  "updated": "2026-12-29",
+  "updated_long": "December 29, 2026",
+  "contact_email": "contact@heartopia.life",
+  "stats_snapshot": {
+    "snapshot_utc": "2026-12-29 12:52 UTC",
+    "playing": 2720,
+    "visits": "15.45M+",
+    "favorites": "51.2K+",
+    "approval_pct": "93.4%",
+    "max_players": 6,
+    "group_members": "60.2K+",
+    "created": "Oct 21, 2026",
+    "last_game_update": "Dec 21, 2026"
+  },
+  "nav": [
+    {"slug": "", "label": "Home", "href": "/evolve-a-pet/"},
+    {"slug": "codes", "label": "Codes", "href": "/evolve-a-pet/codes/"},
+    {"slug": "how-to-fuse-and-evolve", "label": "Fuse & Evolve", "href": "/evolve-a-pet/how-to-fuse-and-evolve/"},
+    {"slug": "beginner-guide", "label": "Beginner Guide", "href": "/evolve-a-pet/beginner-guide/"},
+    {"slug": "zones-pets-calculator", "label": "Zones, Pets & Calc", "href": "/evolve-a-pet/zones-pets-calculator/"}
+  ],
+  "hub_cards": [
+    {
+      "id": "card-fuse",
+      "title": "How to Fuse & Reach Evolution 7",
+      "href": "/evolve-a-pet/how-to-fuse-and-evolve/",
+      "icon": "/assets/evolve-a-pet/icons/icon-fuse-machine.webp",
+      "badge": "F5 Fuse Guide",
+      "desc": "Confirmed Fuse Machine rule: place 3 identical Evolution 6 pets into the purple hexagon slots to trigger Evolution 7, plus feeding XP and Hydra/Chicken income jumps.",
+      "featured": true
+    },
+    {
+      "id": "card-codes",
+      "title": "Evolve A Pet Codes & Free Boosts",
+      "href": "/evolve-a-pet/codes/",
+      "icon": "/assets/evolve-a-pet/icons/icon-hud-shop.webp",
+      "badge": "F1 Codes",
+      "desc": "{codes_card_desc}",
+      "featured": true
+    },
+    {
+      "id": "card-beginner",
+      "title": "Beginner Guide: First 30 Minutes & Treadmill",
+      "href": "/evolve-a-pet/beginner-guide/",
+      "icon": "/assets/evolve-a-pet/icons/icon-treadmill.webp",
+      "badge": "F8 Walkthrough",
+      "desc": "Step-by-step route from your $2 Baby Chicken and Giant Pink Pig strawberry steal (+508 XP) to treadmill upgrades, Luck Upgrade signs, Slow Mode, and the $100K +1 Equip slot.",
+      "featured": false
+    },
+    {
+      "id": "card-zones-db",
+      "title": "All {zone_count} Zones, {pet_count} Pet Samples & Mutations",
+      "href": "/evolve-a-pet/zones-pets-calculator/",
+      "icon": "/assets/evolve-a-pet/icons/icon-pink-pig-guard.webp",
+      "badge": "F4 Database",
+      "desc": "Search and filter all {zone_count} reported biomes from Grass (Any) to Ocean (1M) and Galaxy, compare {pet_count} pet rarity samples, fruit mutations, and guard bosses.",
+      "featured": false
+    },
+    {
+      "id": "card-gamepasses",
+      "title": "Official Game Passes ({pass_count} Passes, {total_robux} R$)",
+      "href": "/evolve-a-pet/zones-pets-calculator/?category=GamePass#catalog-table",
+      "icon": "/assets/evolve-a-pet/icons/gp-x2-cash.webp",
+      "badge": "Quick Filter",
+      "desc": "Jump straight to the 2 official Progression Addicts Game Passes — x2 Cash (249 R$) and x10 XP/s (349 R$) — and see which pays off first.",
+      "featured": false
+    },
+    {
+      "id": "card-calc",
+      "title": "Pet Income & Upgrade Time Calculator",
+      "href": "/evolve-a-pet/zones-pets-calculator/#income-calculator",
+      "icon": "/assets/evolve-a-pet/icons/gp-x10-xp.webp",
+      "badge": "Live Tool",
+      "desc": "Model your active pet slots (5 to 12), x2 Cash pass, and fruit XP runs to calculate exact minutes to +1 Equip ($100K) or Treadmill milestones.",
+      "featured": false
+    }
+  ],
+  "latest_updates": [
+    {
+      "date": "2026-12-29",
+      "title": "Fuse Machine UI Verified: 3 Same Evolution 6 Pets",
+      "href": "/evolve-a-pet/how-to-fuse-and-evolve/",
+      "summary": "Confirmed directly from dual in-game captures that the purple Fuse Machine requires three identical Evolution 6 pets to create Evolution 7."
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Codes Status Audit & Lookalike Game Warnings",
+      "href": "/evolve-a-pet/codes/",
+      "summary": "Verified no active codes and no Codes HUD button in the Dec 21 build, separated fake lookalike lists, and mapped 4 free progression boosts."
+    },
+    {
+      "date": "2026-12-29",
+      "title": "8 Zones, Pet Samples, 2 Game Passes & Profit Planner",
+      "href": "/evolve-a-pet/zones-pets-calculator/",
+      "summary": "Filterable database separating verified in-game captures from community-reported samples, plus an exact integer income and upgrade calculator."
+    }
+  ],
+  "game_passes": [
+    {
+      "slug": "x2-cash",
+      "id": "2094429017",
+      "name": "x2 Cash",
+      "price": 249,
+      "icon": "/assets/evolve-a-pet/icons/gp-x2-cash.webp",
+      "tier": "Best Value First",
+      "effect": "Doubles all passive cash income generated by active pets in your plot.",
+      "recommendation": "Buy first if you spend Robux; cash bottlenecks treadmill tiers, Luck Upgrades, and the $100K +1 Equip slot."
+    },
+    {
+      "slug": "x10-xp-per-sec",
+      "id": "2093450986",
+      "name": "x10 XP/s",
+      "price": 349,
+      "icon": "/assets/evolve-a-pet/icons/gp-x10-xp.webp",
+      "tier": "Endgame Fuse Prep",
+      "effect": "Multiplies passive XP per second by 10x to speed up raising multiple Evolution 6 duplicates.",
+      "recommendation": "Strongest once you farm high-tier pets and need 3 identical Evolution 6 copies ready for the Fuse Machine."
+    }
+  ],
+  "zones": [
+    {
+      "slug": "grass",
+      "name": "Grass",
+      "speed_req": "Any",
+      "speed_num": 0,
+      "guard": "Giant Pink Pig",
+      "status": "In-Game Verified",
+      "icon": "/assets/evolve-a-pet/icons/icon-pink-pig-guard.webp",
+      "fruit_notes": "Starter strawberries (+508 XP observed sample), apples, and pears on checkered picnic blankets right outside base."
+    },
+    {
+      "slug": "desert",
+      "name": "Desert",
+      "speed_req": "1K",
+      "speed_num": 1000,
+      "guard": "Pharaoh Creature (Community-Reported)",
+      "status": "Community-Reported",
+      "icon": "/assets/evolve-a-pet/icons/icon-run-escape.webp",
+      "fruit_notes": "Figs, Dates, and Cactus Pears; step up here as soon as your treadmill passes 1,000 Speed."
+    },
+    {
+      "slug": "jungle",
+      "name": "Jungle",
+      "speed_req": "10K",
+      "speed_num": 10000,
+      "guard": "Giant Lion / Zone Guard",
+      "status": "Community-Reported",
+      "icon": "/assets/evolve-a-pet/icons/icon-lion-guard.webp",
+      "fruit_notes": "Mid-game fruit runs; higher-zone picnic piles show +3,845 XP to +29,376 XP purple fruit samples in gameplay captures."
+    },
+    {
+      "slug": "ice",
+      "name": "Ice",
+      "speed_req": "100K (Reported)",
+      "speed_num": 100000,
+      "guard": "Giant Yeti (Community-Reported)",
+      "status": "Community-Reported",
+      "icon": "/assets/evolve-a-pet/icons/icon-fruit-berry.webp",
+      "fruit_notes": "Glacier Guava samples and Frost weather frozen fruit variants; one event capture omitted the Speed sign."
+    },
+    {
+      "slug": "heaven",
+      "name": "Heaven",
+      "speed_req": "Sign Unverified",
+      "speed_num": 250000,
+      "guard": "Unverified",
+      "status": "Community-Reported",
+      "icon": "/assets/evolve-a-pet/icons/gp-x10-xp.webp",
+      "fruit_notes": "Late-game biome listed in Frost Event guides; upgrade treadmill past +30/step before attempting steals."
+    },
+    {
+      "slug": "volcano",
+      "name": "Volcano",
+      "speed_req": "Sign Unverified",
+      "speed_num": 500000,
+      "guard": "Unverified",
+      "status": "Community-Reported",
+      "icon": "/assets/evolve-a-pet/icons/icon-salamander-pet.webp",
+      "fruit_notes": "High-XP volcanic fruits; toggle Slow Mode off before grabbing and dash straight back across the safe line."
+    },
+    {
+      "slug": "ocean",
+      "name": "Ocean",
+      "speed_req": "1M (Reported)",
+      "speed_num": 1000000,
+      "guard": "Giant Narwhal (Community-Reported)",
+      "status": "Community-Reported",
+      "icon": "/assets/evolve-a-pet/icons/icon-hydra-evo.webp",
+      "fruit_notes": "Endgame 1M Speed zone reported for late-stage fruit farming toward Evolution 6 duplicates."
+    },
+    {
+      "slug": "galaxy",
+      "name": "Galaxy",
+      "speed_req": "Sign Unverified",
+      "speed_num": 2000000,
+      "guard": "Unverified",
+      "status": "Community-Reported",
+      "icon": "/assets/evolve-a-pet/icons/brand-evo-pulse.webp",
+      "fruit_notes": "Deepest reported biome in current community listings; pair high treadmill tiers with floating speed rings."
+    }
+  ],
+  "catalog_entries": [
+    {
+      "slug": "chicken",
+      "name": "Chicken",
+      "category": "Pet",
+      "tier_label": "Common (Starter)",
+      "odds_or_req": "1 in 1 ($2 starter)",
+      "sample_stat": "$1/s Evo 1 -> $45/s evolved sample",
+      "source_tier": "In-Game Verified",
+      "icon": "/assets/evolve-a-pet/icons/icon-chicken-evo.webp",
+      "notes": "Guaranteed first Buy The Baby Chicken roll ($2); evolves rapidly off starter Grass strawberries (+508 XP)."
+    },
+    {
+      "slug": "pig",
+      "name": "Pig",
+      "category": "Pet",
+      "tier_label": "Common",
+      "odds_or_req": "1 in 30 (Reported)",
+      "sample_stat": "$56/s Stage 1 -> $1,562/s evolved sample",
+      "source_tier": "In-Game Verified",
+      "icon": "/assets/evolve-a-pet/icons/icon-pink-pig-guard.webp",
+      "notes": "Early staple common pet; easy to accumulate three identical Evolution 6 copies for your first Fuse test."
+    },
+    {
+      "slug": "cat",
+      "name": "Cat",
+      "category": "Pet",
+      "tier_label": "Common",
+      "odds_or_req": "1 in 15 (Reported)",
+      "sample_stat": "$23/s Stage 1 -> $736/s Stage 5 (Reported)",
+      "source_tier": "Community-Reported",
+      "icon": "/assets/evolve-a-pet/icons/icon-spawn-baby.webp",
+      "notes": "High-frequency early Spawn Baby roll useful for filling all five starter plot slots immediately."
+    },
+    {
+      "slug": "frog",
+      "name": "Frog",
+      "category": "Pet",
+      "tier_label": "Rare",
+      "odds_or_req": "1 in 300 (Reported)",
+      "sample_stat": "$17/s Stage 1 -> $177/s Stage 3 ($348 buy)",
+      "source_tier": "Community-Reported",
+      "icon": "/assets/evolve-a-pet/icons/icon-fruit-berry.webp",
+      "notes": "First Rare bracket jump once you put cash into the Luck Upgrade board."
+    },
+    {
+      "slug": "bunny",
+      "name": "Bunny",
+      "category": "Pet",
+      "tier_label": "Rare",
+      "odds_or_req": "1 in 500 (In-Game)",
+      "sample_stat": "$46/s baby ($1,140 buy) -> $366/s evolved sample",
+      "source_tier": "In-Game Verified",
+      "icon": "/assets/evolve-a-pet/icons/icon-bunny-pet.webp",
+      "notes": "Directly observed at 1 in 500 beside the Luck Upgrade sign; strong early-mid passive earner."
+    },
+    {
+      "slug": "turtle",
+      "name": "Turtle",
+      "category": "Pet",
+      "tier_label": "Rare",
+      "odds_or_req": "1 in 700 (Reported)",
+      "sample_stat": "$37/s Stage 1 -> $1,577/s Stage 6 (Reported)",
+      "source_tier": "Community-Reported",
+      "icon": "/assets/evolve-a-pet/icons/icon-treadmill.webp",
+      "notes": "Mid-rare pet with recorded Stage 6 evolution jump ($1,059/s to $1,577/s in reported samples)."
+    },
+    {
+      "slug": "axolotl",
+      "name": "Axolotl",
+      "category": "Pet",
+      "tier_label": "Rare",
+      "odds_or_req": "1 in 3K (Reported)",
+      "sample_stat": "$42/s Stage 1 -> $730/s Stage 4 (Reported)",
+      "source_tier": "Community-Reported",
+      "icon": "/assets/evolve-a-pet/icons/icon-spawn-baby.webp",
+      "notes": "Upper Rare bracket spawn; worth evolving while pushing past Desert into Jungle."
+    },
+    {
+      "slug": "wolf",
+      "name": "Wolf",
+      "category": "Pet",
+      "tier_label": "Epic",
+      "odds_or_req": "Mid-Luck Roll",
+      "sample_stat": "$423/s evolved sample",
+      "source_tier": "In-Game Verified",
+      "icon": "/assets/evolve-a-pet/icons/icon-wolf-pet.webp",
+      "notes": "Observed in evolved plot pens alongside high-stage Lions and Pigs."
+    },
+    {
+      "slug": "lion",
+      "name": "Lion",
+      "category": "Pet",
+      "tier_label": "Epic / High Tier",
+      "odds_or_req": "High-Luck Roll",
+      "sample_stat": "$275/s Stage 2 -> $7,037/s evolved sample",
+      "source_tier": "In-Game Verified",
+      "icon": "/assets/evolve-a-pet/icons/icon-lion-guard.webp",
+      "notes": "Strong mid-to-late income anchor; steep income jump across stages 2 through 6."
+    },
+    {
+      "slug": "salamander",
+      "name": "Salamander",
+      "category": "Pet",
+      "tier_label": "Legendary",
+      "odds_or_req": "High-Luck Roll",
+      "sample_stat": "$8,478/s evolved sample",
+      "source_tier": "In-Game Verified",
+      "icon": "/assets/evolve-a-pet/icons/icon-salamander-pet.webp",
+      "notes": "Observed Legendary tier pet generating $8,478/s; prime target to triple-stack for Evo 7 fusing."
+    },
+    {
+      "slug": "hydra",
+      "name": "Hydra",
+      "category": "Pet",
+      "tier_label": "Endgame / Secret",
+      "odds_or_req": "Endgame Evolution / Fuse",
+      "sample_stat": "$199,038/s -> $318,313/s evolution jump",
+      "source_tier": "In-Game Verified",
+      "icon": "/assets/evolve-a-pet/icons/icon-hydra-evo.webp",
+      "notes": "Observed late-game multi-headed dragon evolution leaping over $318K/s on a single slot."
+    },
+    {
+      "slug": "mutation-golden",
+      "name": "Golden Fruit",
+      "category": "Mutation",
+      "tier_label": "Fruit Variant",
+      "odds_or_req": "0.1% sample chance",
+      "sample_stat": "Golden Date 6,074 kg / 1,542 XP sample",
+      "source_tier": "Community-Reported",
+      "icon": "/assets/evolve-a-pet/icons/icon-fruit-berry.webp",
+      "notes": "Rare fruit modifier that multiplies XP gained when fed to a pet."
+    },
+    {
+      "slug": "mutation-diamond",
+      "name": "Diamond Fruit",
+      "category": "Mutation",
+      "tier_label": "Fruit Variant",
+      "odds_or_req": "0.2% general / 0.4% Glacier Guava sample",
+      "sample_stat": "Diamond Cactus Pear 2,072 XP sample",
+      "source_tier": "Community-Reported",
+      "icon": "/assets/evolve-a-pet/icons/gp-x10-xp.webp",
+      "notes": "High-XP variant; community reports also note a rare 0.2% pet mutation roll when feeding mutated fruit."
+    },
+    {
+      "slug": "mutation-frozen",
+      "name": "Frozen (Frost Weather)",
+      "category": "Mutation",
+      "tier_label": "Weather Variant",
+      "odds_or_req": "0.1% / Frost Event",
+      "sample_stat": "Frozen Fig 517 kg / 2,515 XP sample",
+      "source_tier": "Community-Reported",
+      "icon": "/assets/evolve-a-pet/icons/icon-fruit-berry.webp",
+      "notes": "Triggered during Frost weather shifts; prioritize stealing frozen fruits in your highest unlocked biome."
+    },
+    {
+      "slug": "mutation-bloodlit",
+      "name": "Bloodlit (Blood Moon)",
+      "category": "Mutation",
+      "tier_label": "Weather Variant",
+      "odds_or_req": "Blood Moon Cycle",
+      "sample_stat": "Bonus XP during night cycle",
+      "source_tier": "Community-Reported",
+      "icon": "/assets/evolve-a-pet/icons/icon-run-escape.webp",
+      "notes": "Watch the bottom-right moon timer to catch Blood Moon fruit spawns as soon as night starts."
+    },
+    {
+      "slug": "gp-x2-cash",
+      "name": "x2 Cash Game Pass",
+      "category": "GamePass",
+      "tier_label": "Official Pass",
+      "odds_or_req": "249 Robux (ID 2094429017)",
+      "sample_stat": "Permanent 2x passive cash multiplier",
+      "source_tier": "Official API",
+      "icon": "/assets/evolve-a-pet/icons/gp-x2-cash.webp",
+      "notes": "Best first Robux purchase; halves wait time for every treadmill tier, Luck Upgrade, and +1 Equip ($100K)."
+    },
+    {
+      "slug": "gp-x10-xp",
+      "name": "x10 XP/s Game Pass",
+      "category": "GamePass",
+      "tier_label": "Official Pass",
+      "odds_or_req": "349 Robux (ID 2093450986)",
+      "sample_stat": "Permanent 10x passive XP/s multiplier",
+      "source_tier": "Official API",
+      "icon": "/assets/evolve-a-pet/icons/gp-x10-xp.webp",
+      "notes": "Accelerates raising 3 identical Evolution 6 pets for the Fuse Machine without non-stop fruit runs."
+    }
+  ],
+  "evolution_samples": [
+    {
+      "pet": "Chicken (Starter)",
+      "stage": "Evo 1 -> Evo 2",
+      "before": "$1/s",
+      "after": "$16/s",
+      "source": "In-Game Verified"
+    },
+    {
+      "pet": "Chicken (4,811 kg)",
+      "stage": "Mid Evolution Jump",
+      "before": "$33/s",
+      "after": "$45/s",
+      "source": "In-Game Verified"
+    },
+    {
+      "pet": "Lion",
+      "stage": "Stage 2/7 -> 3/7",
+      "before": "$275/s",
+      "after": "$1,108/s",
+      "source": "Community-Reported"
+    },
+    {
+      "pet": "Lion",
+      "stage": "Stage 3/7 -> 4/7",
+      "before": "$1,108/s",
+      "after": "$2,514/s",
+      "source": "Community-Reported"
+    },
+    {
+      "pet": "Raccoon",
+      "stage": "Stage 5/7 -> 6/7",
+      "before": "$3,333/s",
+      "after": "$5,264/s",
+      "source": "Community-Reported"
+    },
+    {
+      "pet": "Turtle",
+      "stage": "Stage 6/7 sample",
+      "before": "$1,059/s",
+      "after": "$1,577/s",
+      "source": "Community-Reported"
+    },
+    {
+      "pet": "Hydra",
+      "stage": "Late Evolution Jump",
+      "before": "$199,038/s",
+      "after": "$318,313/s",
+      "source": "In-Game Verified"
+    }
+  ],
+  "treadmill_samples": [
+    {
+      "step": "Level 1 -> Level 2",
+      "gain": "+2/step -> +5/step",
+      "cost": "$1,000",
+      "source": "In-Game / Community-Reported"
+    },
+    {
+      "step": "Level 2 -> Level 3",
+      "gain": "Higher per-step gain",
+      "cost": "$50,000",
+      "source": "Community-Reported"
+    },
+    {
+      "step": "Level 4 -> Level 5",
+      "gain": "+30/step tier jump",
+      "cost": "$25,000,000 (or 69 Robux)",
+      "source": "Community-Reported"
+    },
+    {
+      "step": "High-Tier Glowing Treadmill",
+      "gain": "+80/step (+51.2K boosted ticks observed)",
+      "cost": "Endgame Cash",
+      "source": "In-Game Verified"
+    }
+  ],
+  "home_faq": [
+    {
+      "q": "How do you fuse pets in Evolve A Pet?",
+      "a": "Open the purple Fuse Machine and place 3 identical Evolution 6 pets into the three hexagon input slots, then press FUSE to create an Evolution 7 pet. Mixed species or pets below Evolution 6 will not complete the recipe."
+    },
+    {
+      "q": "Are there any active Evolve A Pet codes right now?",
+      "a": "{codes_home_faq_a}"
+    },
+    {
+      "q": "What is the best first upgrade for beginners in Evolve A Pet?",
+      "a": "Buy the $2 Baby Chicken on the SPAWN BABY pad, feed it a Grass strawberry (+508 XP observed) to trigger your first evolution, then put your first $1,000 into Treadmill Level 2 (+5/step) before investing heavily in Luck Upgrades."
+    },
+    {
+      "q": "How much does an extra pet equip slot cost?",
+      "a": "Your plot starts with 5 active pet slots (1/5 Active up to 5/5 Active). The red +1 EQUIP button at the top of the right-hand pet panel unlocks an additional active slot for $100K cash."
+    },
+    {
+      "q": "Which Evolve A Pet Game Pass is better: x2 Cash or x10 XP/s?",
+      "a": "x2 Cash (249 Robux) is the better first pick because cash gates treadmills, Luck Upgrades, and the $100K +1 Equip slot. x10 XP/s (349 Robux) pays off later when raising 3 identical Evolution 6 pets for the Fuse Machine."
+    },
+    {
+      "q": "Why did I lose my stolen fruit while running back from a zone?",
+      "a": "Each zone's giant sleeping animal wakes up when you steal fruit from its picnic blanket, triggering the RUN!! alert. You must cross back over the safe-zone boundary before the guard catches you, so upgrade Speed on your treadmill first and turn off Slow Mode while escaping."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "url": "/evolve-a-pet/",
+      "title": "Evolve A Pet Guide & Wiki: Fuse, Zones, Codes (2026)",
+      "h1": "Evolve A Pet Guide & Wiki",
+      "description": "Evolve A Pet Roblox guide: confirmed Fuse Machine rule (3 same Evo 6 pets), codes status, beginner treadmill route, 8 zones, pet samples, and profit calculator.",
+      "format": "hub",
+      "plain": false,
+      "section": "Hub",
+      "updated": "2026-12-29",
+      "og_image": "/assets/evolve-a-pet/promo/hero-dragon-evolution.webp",
+      "footer_col": "guides"
+    },
+    {
+      "slug": "codes",
+      "url": "/evolve-a-pet/codes/",
+      "title": "Evolve A Pet Codes (Dec 2026): Active Status & Freebies",
+      "h1": "Evolve A Pet Codes",
+      "description": "Evolve A Pet codes status for December 2026: confirmed 0 active codes, in-game HUD verification, lookalike game warnings, and 4 free ways to boost cash and XP.",
+      "format": "codes",
+      "plain": false,
+      "section": "Codes",
+      "updated": "2026-12-29",
+      "og_image": "/assets/evolve-a-pet/frames/hud-no-codes-button.webp",
+      "footer_col": "guides",
+      "related": ["how-to-fuse-and-evolve", "beginner-guide", "zones-pets-calculator", ""]
+    },
+    {
+      "slug": "how-to-fuse-and-evolve",
+      "url": "/evolve-a-pet/how-to-fuse-and-evolve/",
+      "title": "How to Fuse in Evolve A Pet: 7th Evolution Guide",
+      "h1": "How to Fuse & Evolve Pets in Evolve A Pet",
+      "description": "How to fuse in Evolve A Pet on Roblox: place 3 identical Evolution 6 pets in the Fuse Machine for Evolution 7, plus feeding XP steps and income jump samples.",
+      "format": "location",
+      "plain": false,
+      "section": "Evolution",
+      "updated": "2026-12-29",
+      "og_image": "/assets/evolve-a-pet/frames/fuse-machine-ui.webp",
+      "footer_col": "guides",
+      "related": ["beginner-guide", "zones-pets-calculator", "codes", ""]
+    },
+    {
+      "slug": "beginner-guide",
+      "url": "/evolve-a-pet/beginner-guide/",
+      "title": "Evolve A Pet Beginner Guide: Treadmill, Luck & Slots",
+      "h1": "Evolve A Pet Beginner Guide",
+      "description": "Evolve A Pet beginner guide for your first 30 minutes: buy the $2 Baby Chicken, steal Grass fruit, upgrade your treadmill, raise Luck, and unlock +1 Equip.",
+      "format": "beginner",
+      "plain": false,
+      "section": "Progression",
+      "updated": "2026-12-29",
+      "og_image": "/assets/evolve-a-pet/frames/steal-fruit-active-panel.webp",
+      "footer_col": "tools",
+      "related": ["how-to-fuse-and-evolve", "zones-pets-calculator", "codes", ""]
+    },
+    {
+      "slug": "zones-pets-calculator",
+      "url": "/evolve-a-pet/zones-pets-calculator/",
+      "title": "Evolve A Pet Zones, Pets, Mutations & Income Calculator",
+      "h1": "Evolve A Pet Zones, Pets & Income Calculator",
+      "description": "Filter Evolve A Pet's 8 zones, 11 pet samples, fruit mutations, and 2 official Game Passes (249-349 R$), then calculate exact minutes to your next upgrade.",
+      "format": "database",
+      "plain": false,
+      "section": "Database",
+      "updated": "2026-12-29",
+      "og_image": "/assets/evolve-a-pet/frames/guard-lion-high-xp.webp",
+      "footer_col": "tools",
+      "related": ["how-to-fuse-and-evolve", "beginner-guide", "codes", ""]
+    },
+    {
+      "slug": "about",
+      "url": "/evolve-a-pet/about/",
+      "title": "About the Evolve A Pet Guide Section",
+      "h1": "About This Evolve A Pet Guide Section",
+      "description": "Editorial scope, official Roblox API verification method, gameplay frame standards, and update schedule for the Evolve A Pet section on Heartopia.Life.",
+      "format": "other",
+      "plain": true,
+      "section": "Info",
+      "updated": "2026-12-29",
+      "og_image": "/assets/evolve-a-pet/promo/hero-dragon-evolution.webp",
+      "footer_col": "info"
+    },
+    {
+      "slug": "contact",
+      "url": "/evolve-a-pet/contact/",
+      "title": "Contact the Evolve A Pet Guide Team",
+      "h1": "Contact & Corrections for Evolve A Pet",
+      "description": "Report new Evolve A Pet promo codes, zone Speed sign updates, Fuse Machine changes, or pet rarity corrections to the Heartopia.Life editorial team.",
+      "format": "other",
+      "plain": true,
+      "section": "Info",
+      "updated": "2026-12-29",
+      "og_image": "/assets/evolve-a-pet/promo/hero-dragon-evolution.webp",
+      "footer_col": "info"
+    }
+  ]
+}
