@@ -265,8 +265,11 @@
     var outFuse = document.getElementById("out-fuse-xp");
 
     function clampInt(val, min, max, fallback) {
-      var n = parseInt(String(val || "").replace(/[^0-9-]/g, ""), 10);
-      if (!isFinite(n)) return fallback;
+      var raw = String(val == null ? "" : val).trim().replace(/,/g, "");
+      if (!raw) return fallback;
+      var num = Number(raw);
+      if (!isFinite(num)) return fallback;
+      var n = Math.trunc(num);
       if (n < min) return min;
       if (n > max) return max;
       return n;
@@ -282,9 +285,11 @@
       var mins = Math.floor(seconds / 60);
       var remS = seconds % 60;
       if (mins < 60) return mins + "m " + remS + "s";
-      var hrs = Math.floor(mins / 60);
-      var remM = mins % 60;
-      return hrs + "h " + remM + "m";
+      var hrs = Math.floor(seconds / 3600);
+      var remAfterH = seconds % 3600;
+      var remM = Math.floor(remAfterH / 60);
+      var remSec = remAfterH % 60;
+      return hrs + "h " + remM + "m " + remSec + "s";
     }
 
     function computePlanner() {

@@ -268,9 +268,14 @@ body.eap-theme :focus-visible {
   letter-spacing: 0.04em;
   background: var(--eap-surface-alt);
   color: var(--eap-ink);
-  white-space: normal;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
   max-width: 100%;
+}
+
+.eap-pill--wrap {
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .eap-pill--green {
@@ -543,6 +548,14 @@ body.eap-theme :focus-visible {
   font-size: 0.86rem;
   color: var(--eap-muted);
   text-align: center;
+}
+
+.eap-scroll-hint {
+  display: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--eap-muted);
+  margin: 0 0 6px;
 }
 
 /* Tables (mobile-safe horizontal scroll, no text squeeze) */
@@ -1034,6 +1047,10 @@ body.eap-theme :focus-visible {
 
   .eap-calc-results {
     grid-template-columns: 1fr;
+  }
+
+  .eap-scroll-hint {
+    display: block;
   }
 
   .eap-table {

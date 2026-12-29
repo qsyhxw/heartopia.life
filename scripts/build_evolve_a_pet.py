@@ -138,22 +138,22 @@ def resolve_codes_state(codes_data: dict, as_of: datetime) -> dict:
     if not live:
         badge = "Codes (0 Active)"
         card_desc = (
-            f"Verified on {updated_long}: Evolve A Pet has not released promo codes yet "
-            "and has no in-game Codes button. Check lookalike game warnings and 4 free boosts."
+            f"As of {updated_long}, no active Evolve A Pet promo codes appear in official "
+            "listings, and reviewed Dec 11-19 gameplay captures show no Codes button. Check free boosts."
         )
         home_faq_a = (
-            f"No. As of {updated_long}, Evolve A Pet has not released any promo codes and its "
-            "in-game HUD only shows Shop, Index, your pet panel, and Slow Mode without a Codes menu."
+            f"No. Official Roblox listings and the Progression Addicts group checked on {updated_long} "
+            "list no promo codes, and reviewed Dec 11-19 gameplay captures show Shop, Index, your pet panel, and Slow Mode without a Codes icon."
         )
         meta_desc = (
-            f"Evolve A Pet codes status ({updated_long}): 0 active codes, verified HUD with no "
-            "Codes button, lookalike warnings, and 4 free progression boosts."
+            f"Evolve A Pet codes status ({updated_long}): 0 active codes in official listings, "
+            "reviewed HUD captures, lookalike warnings, and 4 free progression boosts."
         )
         lead = (
-            f"No active promo codes released yet as of {updated_long}. The live Evolve A Pet HUD "
-            "has no Codes icon on desktop or mobile, so skip fake lookalike lists and use the free boosts below."
+            f"No active promo codes are listed in official Roblox sources as of {updated_long}, and "
+            "reviewed Dec 11-19 gameplay captures show no Codes icon on screen. Skip fake lookalike lists and use the free boosts below."
         )
-        status_banner = f"0 active codes · no code menu yet · as of {updated_date}"
+        status_banner = f"0 active codes · no codes listed · as of {updated_date}"
     elif active_count > 0:
         first_code = active[0]["code"]
         badge = f"Codes ({active_count} Active)"
@@ -194,7 +194,8 @@ def resolve_codes_state(codes_data: dict, as_of: datetime) -> dict:
         status_banner = f"{active_count} active code(s) · updated {updated_date}"
     else:
         badge = "Codes (0 Active)"
-        if redeem_ui_present:
+        has_expired = len(expired) > 0
+        if has_expired and redeem_ui_present:
             card_desc = (
                 f"No active promo codes right now as of {updated_long}; all previous Evolve A Pet codes "
                 "have expired. Check the expired log and free progression boosts."
@@ -211,7 +212,7 @@ def resolve_codes_state(codes_data: dict, as_of: datetime) -> dict:
                 f"No active promo codes right now as of {updated_long}. All previously listed codes have "
                 "moved to the expired table below while we wait for the next Progression Addicts drop."
             )
-        else:
+        elif has_expired and not redeem_ui_present:
             card_desc = (
                 f"No active promo codes right now as of {updated_long}. Past announced codes are archived "
                 "below; watch for the in-game Codes menu rollout alongside new drops."
@@ -228,7 +229,28 @@ def resolve_codes_state(codes_data: dict, as_of: datetime) -> dict:
                 f"No active promo codes right now as of {updated_long}. Previously listed codes are "
                 "archived below; watch for the in-game Codes menu rollout on future updates."
             )
-        status_banner = f"0 active codes · {len(expired)} expired · updated {updated_date}"
+        else:
+            card_desc = (
+                f"No active promo codes right now as of {updated_long}. Check back when scheduled drops "
+                "go live, and use the 4 free boosts below."
+            )
+            home_faq_a = (
+                f"No active promo codes right now as of {updated_long}. No scheduled codes are live yet "
+                "and no expired codes are archived; use the free boosts below while waiting."
+            )
+            meta_desc = (
+                f"Evolve A Pet codes ({updated_long}): no active promo codes right now, live status "
+                "tracker, lookalike warnings, and free progression tips."
+            )
+            lead = (
+                f"No active promo codes right now as of {updated_long}. Check back once scheduled drops "
+                "activate, and use the free progression boosts below in the meantime."
+            )
+        status_banner = (
+            f"0 active codes · {len(expired)} expired · updated {updated_date}"
+            if has_expired
+            else f"0 active codes · updated {updated_date}"
+        )
 
     return {
         "live": live,
@@ -530,12 +552,26 @@ def render_hub_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
             sub_cards.append(card_html)
 
     updates_html = []
+    codes_update_summary = (
+        f"{codes_state['active_count']} active code(s) listed as of {codes_state['updated_long']} with copy buttons and redeem notes."
+        if codes_state["active_count"] > 0
+        else (
+            f"Checked Dec 29 official listings (0 active codes) and Dec 11-19 gameplay captures (no Codes button shown), separated lookalike lists, and mapped 4 free boosts."
+            if not codes_state["live"]
+            else (
+                f"No active promo codes right now as of {codes_state['updated_long']}; archived expired codes and mapped 4 free progression boosts."
+                if len(codes_state["expired"]) > 0
+                else f"No scheduled promo codes active yet as of {codes_state['updated_long']}; separated lookalike lists and mapped 4 free boosts."
+            )
+        )
+    )
     for u in PAGES_DATA["latest_updates"]:
+        summary_txt = u["summary"].replace("{codes_update_summary}", codes_update_summary)
         updates_html.append(
             f'<article class="eap-update-item">'
             f'<span class="eap-update-date">{esc(u["date"])}</span>'
             f'<a href="{esc(u["href"])}">{esc(u["title"])}</a>'
-            f'<p>{esc(u["summary"])}</p></article>'
+            f'<p>{esc(summary_txt)}</p></article>'
         )
 
     faq_items = [
@@ -558,9 +594,13 @@ def render_hub_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
             f'Top code: <strong>{esc(codes_state["active"][0]["code"])}</strong> ({esc(codes_state["active"][0]["reward"])}).'
             if codes_state["active_count"] > 0
             else (
-                "No promo codes have launched yet; check lookalike game warnings and free boosts."
+                "No promo codes appear in official listings yet; check lookalike game warnings and free boosts."
                 if not codes_state["live"]
-                else "All prior codes have expired; check the archive and free progression boosts."
+                else (
+                    "All prior codes have expired; check the archive and free progression boosts."
+                    if len(codes_state["expired"]) > 0
+                    else "No scheduled promo codes are live yet; check back soon and use the free boosts."
+                )
             )
         )
     )
@@ -673,16 +713,23 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
     elif not codes_state["live"]:
         active_tbody = (
             '<tr><td><code>No active codes yet</code></td>'
-            '<td>Progression Addicts has not released any promo codes as of December 29, 2026.</td>'
+            f'<td>No promo codes appear in official Roblox listings or the Progression Addicts group as of {esc(codes_state["updated_long"])}.</td>'
             f'<td>{esc(codes_state["updated_date"])}</td>'
             '<td><span class="eap-pill">Waiting</span></td></tr>'
         )
-    else:
+    elif len(codes_state["expired"]) > 0:
         active_tbody = (
             '<tr><td><code>No active codes right now</code></td>'
             '<td>All previously released Evolve A Pet codes have expired.</td>'
             f'<td>{esc(codes_state["updated_date"])}</td>'
             '<td><span class="eap-pill">Expired</span></td></tr>'
+        )
+    else:
+        active_tbody = (
+            '<tr><td><code>No active codes right now</code></td>'
+            '<td>No scheduled promo codes are active at this timestamp yet.</td>'
+            f'<td>{esc(codes_state["updated_date"])}</td>'
+            '<td><span class="eap-pill">Pending</span></td></tr>'
         )
 
     if codes_state["expired"]:
@@ -690,10 +737,16 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
             f'<tr><td><code>{esc(e["code"])}</code></td><td>{esc(e["reward"])}</td><td>{esc(e.get("note", "Expired"))}</td></tr>'
             for e in codes_state["expired"]
         )
+    elif not codes_state["live"]:
+        exp_rows = (
+            '<tr><td><code>None recorded</code></td>'
+            '<td>No expired codes yet because no official promo code drop has been listed.</td>'
+            f'<td>As of {esc(codes_state["updated_date"])}</td></tr>'
+        )
     else:
         exp_rows = (
             '<tr><td><code>None recorded</code></td>'
-            '<td>No expired codes yet because Evolve A Pet has not run a promo code drop.</td>'
+            '<td>No expired codes recorded yet.</td>'
             f'<td>As of {esc(codes_state["updated_date"])}</td></tr>'
         )
 
@@ -717,7 +770,7 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         faq_items = [
             {
                 "q": "Where is the Codes button in Evolve A Pet?",
-                "a": "There is no Codes button in the December 21, 2026 build. The live HUD displays Shop and Index on the left, Speed and Cash at the bottom left, your active pet panel and Slow Mode on the right, and the moon cycle timer at the bottom right.",
+                "a": "Reviewed Dec 11-19 gameplay captures show no Codes button on screen — only Shop and Index on the left, Speed and Cash at the bottom left, the active pet panel and Slow Mode on the right, and the moon timer at the bottom right. Official Roblox listings checked on December 29, 2026 also list no codes.",
             },
             {
                 "q": "Why do some websites list Evolve A Pet codes that fail?",
@@ -789,7 +842,11 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         faq_items = [
             {
                 "q": "Are any Evolve A Pet codes active right now?",
-                "a": f"No active promo codes right now as of {codes_state['updated_long']}. All earlier codes have expired and are archived in the table above.",
+                "a": (
+                    f"No active promo codes right now as of {codes_state['updated_long']}. All earlier codes have expired and are archived in the table above."
+                    if len(codes_state["expired"]) > 0
+                    else f"No active promo codes right now as of {codes_state['updated_long']}. Check back once scheduled drops go live."
+                ),
             },
             {
                 "q": "Do codes from similarly named Roblox pet games work in Evolve A Pet?",
@@ -805,8 +862,8 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         hud_alt = "Live Evolve A Pet gameplay screen showing the main left Shop and Index column, right Slow Mode toggle, and GRASS Recommended Speed Any sign"
         hud_cap = "Main gameplay HUD reference: check the left and right HUD edges alongside Shop and Index when opening the in-game Codes menu."
     else:
-        hud_alt = "Live Evolve A Pet gameplay screen showing Shop and Index on the left, Slow Mode on the right, GRASS Recommended Speed Any sign ahead, and no Codes button"
-        hud_cap = "Full live gameplay HUD: Shop and Index sit on the left, Slow Mode on the right, and no Codes icon appears on screen."
+        hud_alt = "Reviewed Evolve A Pet gameplay screen showing Shop and Index on the left, Slow Mode on the right, GRASS Recommended Speed Any sign ahead, and no Codes button"
+        hud_cap = "Reviewed gameplay HUD capture (Dec 2026): Shop and Index sit on the left, Slow Mode on the right, and no Codes icon appears on screen."
 
     hud_img = img_tag(
         "/assets/evolve-a-pet/frames/hud-no-codes-button.webp",
@@ -823,7 +880,7 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
     <h1>{esc(page["h1"])}</h1>
     <p class="eap-byline">
       <span>Heartopia.Life · Updated {esc(codes_state["updated_date"])} · {esc(PAGES_DATA["patch_label"])}</span>
-      <span class="eap-pill eap-pill--purple">{esc(codes_state["status_banner"])}</span>
+      <span class="eap-pill eap-pill--purple eap-pill--wrap">{esc(codes_state["status_banner"])}</span>
     </p>
     <p class="eap-lead">{esc(codes_state["lead"])}</p>
 
@@ -918,12 +975,12 @@ def render_fuse_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
     )
     chicken_img = img_tag(
         "/assets/evolve-a-pet/frames/evolve-chicken-upgrade.webp",
-        "Evolved 4,811 kg white Chicken in plot showing top banner Chicken Evolved: $33/s to $45/s and Unlock Your Treadmill prompt",
+        "Evolved 4,811 kg white Chicken in plot showing top banner Chicken Evolved: $13/s to $45/s and Unlock Your Treadmill prompt",
         loading="lazy",
     )
     hydra_img = img_tag(
         "/assets/evolve-a-pet/frames/hydra-evolution-jump.webp",
-        "Large green multi-headed Hydra pet showing evolution income jump banner Hydra Evolved: $199,038/s to $318,313/s",
+        "Large green multi-headed Hydra pet showing evolution income jump banner Hydra Evolved: $179,038/s to $318,313/s",
         loading="lazy",
     )
 
@@ -993,7 +1050,7 @@ def render_fuse_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
     </ol>
     <figure class="eap-figure">
       {chicken_img}
-      <figcaption>Mid-evolution banner in plot: Chicken Evolved jumps from $33/s to $45/s at 4,811 kg while growing visually larger.</figcaption>
+      <figcaption>Mid-evolution banner in plot: Chicken Evolved jumps from $13/s to $45/s at 4,811 kg while growing visually larger.</figcaption>
     </figure>
   </section>
 
@@ -1028,7 +1085,7 @@ def render_fuse_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
     </div>
     <figure class="eap-figure">
       {hydra_img}
-      <figcaption>Late-game Hydra evolution banner jumping from $199,038/s to $318,313/s on a single active slot.</figcaption>
+      <figcaption>Late-game Hydra evolution banner jumping from $179,038/s to $318,313/s on a single active slot.</figcaption>
     </figure>
   </section>
 
@@ -1358,6 +1415,7 @@ def render_database_calc_page(page: dict, codes_state: dict) -> tuple[str, list[
       <button type="button" class="eap-btn eap-btn--light" id="catalog-reset">Reset Filters</button>
     </div>
 
+    <p class="eap-scroll-hint">Swipe table sideways to view verification tier and notes.</p>
     <div class="eap-table-wrap">
       <table class="eap-table" id="catalog-table">
         <thead>
@@ -1621,10 +1679,10 @@ def run_self_test() -> None:
     h0_html = render_shell(hub_page, h0_m, h0_f)
     c0_m, c0_f = render_codes_page({**codes_page, "description": st0["meta_desc"]}, st0)
     c0_html = render_shell({**codes_page, "description": st0["meta_desc"]}, c0_m, c0_f)
-    assert "Codes (0 Active)" in h0_html and "has not released any promo codes" in h0_html
-    assert "No active promo codes released yet" in c0_html and "no Codes icon" in c0_html
+    assert "Codes (0 Active)" in h0_html and "list no promo codes" in h0_html
+    assert "No active promo codes are listed" in c0_html and "no Codes icon" in c0_html
 
-    # State 2a: live + active + redeem_ui_present=True
+    # State 2a: live + active + expired=[] + redeem_ui_present=True
     h1_m, h1_f = render_hub_page(hub_page, st_active)
     h1_html = render_shell(hub_page, h1_m, h1_f)
     c1_m, c1_f = render_codes_page({**codes_page, "description": st_active["meta_desc"]}, st_active)
@@ -1632,14 +1690,23 @@ def run_self_test() -> None:
     f1_m, _ = render_fuse_page(fuse_page, st_active)
     b1_m, _ = render_beginner_page(beg_page, st_active)
     d1_m, _, _ = render_database_calc_page(db_page, st_active)
-    for bad in ("Codes (0 Active)", "has not released any promo codes", "no Codes icon", "No active promo codes released yet", "no code menu yet"):
+    for bad in (
+        "Codes (0 Active)",
+        "list no promo codes",
+        "no official promo code drop has been listed",
+        "has not run a promo code drop",
+        "no Codes icon",
+        "No active promo codes are listed",
+        "no codes listed",
+    ):
         assert bad not in h1_html, f"Active hub HTML conflict: {bad}"
         assert bad not in c1_html, f"Active codes HTML conflict: {bad}"
         assert bad not in f1_m and bad not in b1_m and bad not in d1_m, f"Active related guide conflict: {bad}"
     assert "EVO7FREE" in h1_html and "EVO7FREE" in c1_html and 'data-copy-code="EVO7FREE"' in c1_html
+    assert "No expired codes recorded yet." in c1_html
     assert esc(st_active["meta_desc"]) in f1_m and esc(st_active["meta_desc"]) in b1_m and esc(st_active["meta_desc"]) in d1_m
 
-    # State 2b: live + active + redeem_ui_present=False
+    # State 2b: live + active + expired=[] + redeem_ui_present=False
     sim_no_ui = copy.deepcopy(sim)
     sim_no_ui["redeem_ui_present"] = False
     st_no_ui = resolve_codes_state(sim_no_ui, parse_iso_utc("2027-01-02T12:00:00Z"))
@@ -1647,28 +1714,44 @@ def run_self_test() -> None:
     h_nu_html = render_shell(hub_page, h_nu_m, h_nu_f)
     c_nu_m, c_nu_f = render_codes_page({**codes_page, "description": st_no_ui["meta_desc"]}, st_no_ui)
     c_nu_html = render_shell({**codes_page, "description": st_no_ui["meta_desc"]}, c_nu_m, c_nu_f)
-    for bad_ui in ("Open the in-game Codes menu", "redeem them in the in-game Codes menu"):
+    for bad_ui in (
+        "Open the in-game Codes menu",
+        "redeem them in the in-game Codes menu",
+        "no official promo code drop has been listed",
+        "has not run a promo code drop",
+    ):
         assert bad_ui not in h_nu_html and bad_ui not in c_nu_html, f"No-UI active conflict: {bad_ui}"
     assert "Watch for the in-game Codes box rollout" in h_nu_html
     assert "watch for the in-game Codes menu rollout" in c_nu_html
+    assert "No expired codes recorded yet." in c_nu_html
+
+    # State 2c: live + 0 active + 0 expired (scheduled future added date; must NOT claim all previous codes expired)
+    h_pre_m, h_pre_f = render_hub_page(hub_page, st_pre)
+    h_pre_html = render_shell(hub_page, h_pre_m, h_pre_f)
+    c_pre_m, c_pre_f = render_codes_page({**codes_page, "description": st_pre["meta_desc"]}, st_pre)
+    c_pre_html = render_shell({**codes_page, "description": st_pre["meta_desc"]}, c_pre_m, c_pre_f)
+    for bad_pre in ("all previous", "All previously", "have expired", "no official promo code drop"):
+        assert bad_pre not in h_pre_html and bad_pre not in c_pre_html, f"Pre-scheduled conflict: {bad_pre}"
+    assert "No expired codes recorded yet." in c_pre_html
 
     # State 3: live + expired
     h2_m, h2_f = render_hub_page(hub_page, st_expired)
     h2_html = render_shell(hub_page, h2_m, h2_f)
     c2_m, c2_f = render_codes_page({**codes_page, "description": st_expired["meta_desc"]}, st_expired)
     c2_html = render_shell({**codes_page, "description": st_expired["meta_desc"]}, c2_m, c2_f)
-    for bad in ("No active promo codes released yet", "has not released any promo codes", "no Codes icon", "no code menu yet"):
+    for bad in ("No active promo codes are listed", "list no promo codes", "no Codes icon", "no codes listed"):
         assert bad not in h2_html and bad not in c2_html, f"Expired HTML conflict: {bad}"
     assert "EVO7FREE" in c2_html and "No active promo codes right now" in c2_html
 
-    # 3. Exact integer calculator assertions
+    # 3. Exact integer calculator assertions (including B04 multi-hour exact seconds)
     m1 = compute_planner(45, 5, False, 100000, 508, 500, False)
     assert m1["cash_per_sec"] == 225 and m1["cash_per_min"] == 13500 and m1["sec_to_goal"] == 445 and m1["fruits_one"] == 1 and m1["fruits_three"] == 3, m1
     m2 = compute_planner(45, 5, True, 100000, 508, 1500, True)
     assert m2["cash_per_sec"] == 450 and m2["sec_to_goal"] == 223 and m2["fruits_one"] == 3 and m2["fruits_three"] == 9 and m2["passive_xp_mult"] == 10, m2
-    # Exact divisibility boundary
     m3 = compute_planner(100, 5, True, 1000, 250, 500, False)
     assert m3["cash_per_sec"] == 1000 and m3["sec_to_goal"] == 1 and m3["fruits_one"] == 2, m3
+    m4 = compute_planner(12, 1, False, 100000, 508, 500, False)
+    assert m4["sec_to_goal"] == 8334, m4  # 2h 18m 54s exact
 
     # 4. Data integrity checks
     assert len(PAGES_DATA["pages"]) == 7

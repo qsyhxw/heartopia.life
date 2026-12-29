@@ -102,7 +102,7 @@
       "date": "2026-12-29",
       "title": "Codes Status Audit & Lookalike Game Warnings",
       "href": "/evolve-a-pet/codes/",
-      "summary": "Verified no active codes and no Codes HUD button in the Dec 21 build, separated fake lookalike lists, and mapped 4 free progression boosts."
+      "summary": "{codes_update_summary}"
     },
     {
       "date": "2026-12-29",
@@ -147,7 +147,7 @@
     {
       "slug": "desert",
       "name": "Desert",
-      "speed_req": "1K",
+      "speed_req": "1K (Reported)",
       "speed_num": 1000,
       "guard": "Pharaoh Creature (Community-Reported)",
       "status": "Community-Reported",
@@ -157,7 +157,7 @@
     {
       "slug": "jungle",
       "name": "Jungle",
-      "speed_req": "10K",
+      "speed_req": "10K (Reported)",
       "speed_num": 10000,
       "guard": "Giant Lion / Zone Guard",
       "status": "Community-Reported",
@@ -178,17 +178,17 @@
       "slug": "heaven",
       "name": "Heaven",
       "speed_req": "Sign Unverified",
-      "speed_num": 250000,
+      "speed_num": null,
       "guard": "Unverified",
       "status": "Community-Reported",
-      "icon": "/assets/evolve-a-pet/icons/gp-x10-xp.webp",
+      "icon": "/assets/evolve-a-pet/icons/brand-evo-pulse.webp",
       "fruit_notes": "Late-game biome listed in Frost Event guides; upgrade treadmill past +30/step before attempting steals."
     },
     {
       "slug": "volcano",
       "name": "Volcano",
       "speed_req": "Sign Unverified",
-      "speed_num": 500000,
+      "speed_num": null,
       "guard": "Unverified",
       "status": "Community-Reported",
       "icon": "/assets/evolve-a-pet/icons/icon-salamander-pet.webp",
@@ -208,7 +208,7 @@
       "slug": "galaxy",
       "name": "Galaxy",
       "speed_req": "Sign Unverified",
-      "speed_num": 2000000,
+      "speed_num": null,
       "guard": "Unverified",
       "status": "Community-Reported",
       "icon": "/assets/evolve-a-pet/icons/brand-evo-pulse.webp",
@@ -332,7 +332,7 @@
       "category": "Pet",
       "tier_label": "Endgame / Secret",
       "odds_or_req": "Endgame Evolution / Fuse",
-      "sample_stat": "$199,038/s -> $318,313/s evolution jump",
+      "sample_stat": "$179,038/s -> $318,313/s evolution jump",
       "source_tier": "In-Game Verified",
       "icon": "/assets/evolve-a-pet/icons/icon-hydra-evo.webp",
       "notes": "Observed late-game multi-headed dragon evolution leaping over $318K/s on a single slot."
@@ -356,7 +356,7 @@
       "odds_or_req": "0.2% general / 0.4% Glacier Guava sample",
       "sample_stat": "Diamond Cactus Pear 2,072 XP sample",
       "source_tier": "Community-Reported",
-      "icon": "/assets/evolve-a-pet/icons/gp-x10-xp.webp",
+      "icon": "/assets/evolve-a-pet/icons/icon-fruit-berry.webp",
       "notes": "High-XP variant; community reports also note a rare 0.2% pet mutation roll when feeding mutated fruit."
     },
     {
@@ -415,7 +415,7 @@
     {
       "pet": "Chicken (4,811 kg)",
       "stage": "Mid Evolution Jump",
-      "before": "$33/s",
+      "before": "$13/s",
       "after": "$45/s",
       "source": "In-Game Verified"
     },
@@ -450,7 +450,7 @@
     {
       "pet": "Hydra",
       "stage": "Late Evolution Jump",
-      "before": "$199,038/s",
+      "before": "$179,038/s",
       "after": "$318,313/s",
       "source": "In-Game Verified"
     }

@@ -496,7 +496,9 @@
   }
 
   .eap-hero-art img {
-    max-height: 138px;
+    max-height: 156px;
+    object-fit: contain;
+    background: #1ea4f0;
   }
 
   .eap-metric-chip {
