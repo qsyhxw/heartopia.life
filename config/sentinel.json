@@ -367,6 +367,27 @@
         "/build-a-power-grid/night-report-contracts/ (10 枚官方徽章数据库、Night Report S 与紧急合约)",
         "/build-a-power-grid/gamepasses-profit-calculator/ (7 项官方通行证核对与电网收益计算器)"
       ]
+    },
+    {
+      "id": "my-ramen-factory-roblox-api",
+      "name": "My Ramen Factory Roblox 官方体验描述与更新哨兵 (Universe 10788662216)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10788662216",
+      "fields": [
+        "data.0.description",
+        "data.0.updated"
+      ],
+      "optional_fields": [
+        "data.0.isContentRestricted"
+      ],
+      "note": "仅监测 My Ramen Factory 官方体验简介（新兑换码与新房间解锁变动）、客户端更新时间与公开可访问性状态，不自动改写页面。",
+      "affected": [
+        "/my-ramen-factory/ (专区首页状态栏、实时快照与 FAQ)",
+        "/my-ramen-factory/codes/ (兑换码上线状态、HUD 核查与假码排雷)",
+        "/my-ramen-factory/beginner-guide/ (Classic Shoyu 6 步厨房流程、4 雇员与 Expand #2 路线)",
+        "/my-ramen-factory/game-passes/ (23 项官方通行证核对与 Robux 预算规划器)",
+        "/my-ramen-factory/upgrades-profit-calculator/ (11 项厨房升级与拉面筹资/回本计算器)"
+      ]
     }
   ]
 }
