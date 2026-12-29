@@ -628,6 +628,7 @@ def render_codes_body(pages_data: dict, codes_data: dict, page: dict, st: dict) 
         faq_case_a = "Yes. Whenever a new official code is live, enter it in exact uppercase with no extra spaces before clicking REDEEM."
     else:
         first_c = cs["active"][0]
+        joined_codes = ", ".join(c["code"] for c in cs["active"])
         plural = "s" if cs["active_count"] > 1 else ""
         status_line = f"{cs['active_count']} active code{plural} · {cs['expired_count']} expired · Updated {cs['updated_long']}{review_suffix}"
         rows = []
@@ -642,13 +643,19 @@ def render_codes_body(pages_data: dict, codes_data: dict, page: dict, st: dict) 
                 '</tr>'
             )
         table_rows = "\n".join(rows)
-        codes_lead = f"Copy every confirmed BrickSand Cakes promo code (currently {first_c['code']} for {first_c['reward']}), locate the top-left Ticket button, and spend your starter cash on the +900% Bakery Floor first."
-        redeem_step4 = f'Type or paste <code>{esc(first_c["code"])}</code> in all caps into the white input field inside the Codes popup.'
-        redeem_step5 = f'Press the green <strong>REDEEM</strong> button; the game confirms with <code>Code {esc(first_c["code"])} redeemed!</code> and adds {esc(first_c["reward"])} straight to your green cash bar.'
+        if cs["active_count"] == 1:
+            codes_lead = f"Copy every confirmed BrickSand Cakes promo code (currently {first_c['code']} for {first_c['reward']}), locate the top-left Ticket button, and spend your starter cash on the +900% Bakery Floor first."
+            redeem_step4 = f'Type or paste <code>{esc(first_c["code"])}</code> in all caps into the white input field inside the Codes popup.'
+            redeem_step5 = f'Press the green <strong>REDEEM</strong> button; the game confirms with <code>Code {esc(first_c["code"])} redeemed!</code> and adds {esc(first_c["reward"])} straight to your green cash bar.'
+            faq_case_a = f'Yes. Enter {first_c["code"]} in all capital letters with no leading or trailing spaces, then click REDEEM until the green confirmation message appears under the box.'
+        else:
+            codes_lead = f"Copy all {cs['active_count']} confirmed BrickSand Cakes promo codes ({joined_codes}), locate the top-left Ticket button, and spend your starter cash on the +900% Bakery Floor first."
+            redeem_step4 = f'Type or paste each active code (such as <code>{esc(first_c["code"])}</code>) in all caps into the white input field inside the Codes popup.'
+            redeem_step5 = f'Press the green <strong>REDEEM</strong> button; each valid code confirms under the box and credits its reward (for example, <code>{esc(first_c["code"])}</code> adds {esc(first_c["reward"])}).'
+            faq_case_a = f'Yes. Enter each active code ({joined_codes}) in all capital letters with no leading or trailing spaces, then click REDEEM until the confirmation message appears under the box.'
         modal_caption = f'The in-game Codes popup window: type {first_c["code"]} in all caps and press REDEEM for {first_c["reward"]}.'
         spend_heading = f'Best Way to Spend Your {first_c["reward"]} Starter Boost'
         spend_intro = "You spawn with $0 and a free green Decorating Station. Do not waste your starter cash on cosmetic extras before unlocking your core bakery multipliers:"
-        faq_case_a = f'Yes. Enter {first_c["code"]} in all capital letters with no leading or trailing spaces, then click REDEEM until the green confirmation message appears under the box.'
 
     expired_html = (
         '<p>There are currently <strong>0 expired Decorate a Cake codes</strong> recorded. Once BrickSand Cakes retires a code, it moves into this archive so you do not waste time re-typing it.</p>'
@@ -1367,7 +1374,8 @@ def render_all_in_memory(pages_data: dict, codes_data: dict, as_of: datetime) ->
 def run_self_test() -> None:
     as_of_updated = parse_iso_utc(CODES_DATA["updated"] + "T12:00:00Z")
     st = compute_stats(PAGES_DATA, CODES_DATA, as_of_updated)
-    if st["tool_count"] != 24 or st["active_pass_count"] != 6 or st["codes"]["active_count"] != 1:
+    expected_active = len(CODES_DATA["codes"])
+    if st["tool_count"] != 24 or st["active_pass_count"] != 6 or st["codes"]["active_count"] != expected_active:
         raise RuntimeError(f"Unexpected baseline stats: {st}")
 
     # 1. Dynamic count + top-3 for_sale toggle mutation test (00 §0.2 #5, A03)
@@ -1384,8 +1392,9 @@ def run_self_test() -> None:
 
     # 2. Three-state codes & full-7-page zero-residue scans (08 F1, B03, A03)
     h_active = render_all_in_memory(PAGES_DATA, CODES_DATA, as_of_updated)
-    if 'data-copy-code="RELEASE"' not in h_active["codes"] or 'data-copy-code="RELEASE"' not in h_active[""]:
-        raise RuntimeError("Active RELEASE copy button missing")
+    for c in CODES_DATA["codes"]:
+        if f'data-copy-code="{c["code"]}"' not in h_active["codes"] or f'data-copy-code="{c["code"]}"' not in h_active[""]:
+            raise RuntimeError(f"Active {c['code']} copy button missing")
 
     s_zero = copy.deepcopy(CODES_DATA)
     s_zero["codes"] = []

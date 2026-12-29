@@ -12,20 +12,20 @@
   "universe_id": "10777317895",
   "platform": "Roblox (PC, Mobile, Console)",
   "price": "Free-to-Play",
-  "patch_label": "Dec 24, 2026 Update",
-  "updated": "2026-12-29",
-  "updated_long": "December 29, 2026",
+  "patch_label": "Dec 29, 2026 (Goodbye Christmas)",
+  "updated": "2026-12-30",
+  "updated_long": "December 30, 2026",
   "contact_email": "contact@heartopia.life",
   "bakery_total_steps": 48,
   "stats_snapshot": {
-    "snapshot_utc": "2026-12-28 22:54 UTC",
-    "playing": 3707,
-    "visits": "9.08M+",
-    "favorites": "228K+",
-    "approval_pct": "85.7%",
+    "snapshot_utc": "2026-12-29 22:02 UTC",
+    "playing": 4354,
+    "visits": "9.61M+",
+    "favorites": "229K+",
+    "approval_pct": "85.8%",
     "max_players": 6,
-    "group_members": "494K+",
-    "last_game_update": "Dec 24, 2026"
+    "group_members": "522K+",
+    "last_game_update": "Dec 29, 2026"
   },
   "nav": [
     {"slug": "", "label": "Home", "href": "/decorate-a-cake/"},
@@ -92,10 +92,10 @@
   ],
   "latest_updates": [
     {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "title": "Decorate a Cake Codes & First-$1,000 Spend Plan",
       "href": "/decorate-a-cake/codes/",
-      "summary": "Verified active RELEASE code ($1,000 Cash), Ticket menu location, fake code warnings (25KLIKES, Cake Off strings), and immediate Bakery Floor spend."
+      "summary": "Verified active RELEASE ($1,000 Cash) and GOODBYE CHRISTMAS! event code RUDOLPH, plus XMAS event archive and Bakery Floor spend."
     },
     {
       "date": "2026-12-29",
@@ -284,7 +284,7 @@
     },
     {
       "q": "Where do I redeem codes in Decorate a Cake?",
-      "a": "Skip the opening cutscene or finish your first cake, then click the Ticket icon in the top-left row between the Settings gear and feedback speech bubble. Enter RELEASE in all caps and press REDEEM."
+      "a": "Skip the opening cutscene or finish your first cake, then click the Ticket icon in the top-left row between the Settings gear and feedback speech bubble. Enter each active code (such as RELEASE or RUDOLPH) in all caps and press REDEEM."
     },
     {
       "q": "What should I buy first with the $1,000 RELEASE cash?",

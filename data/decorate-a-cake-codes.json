@@ -1,8 +1,8 @@
 {
   "game": "Decorate a Cake",
   "slug": "decorate-a-cake",
-  "updated": "2026-12-29",
-  "updated_long": "December 29, 2026",
+  "updated": "2026-12-30",
+  "updated_long": "December 30, 2026",
   "live": true,
   "redeem_button_location": "Top-left Ticket icon between the Settings gear and feedback speech bubble (available after skipping the opening cutscene or selling your first cake)",
   "official_channel": {
@@ -14,19 +14,35 @@
       "code": "RELEASE",
       "reward": "$1,000 Cash",
       "cash_value": 1000,
-      "source_note": "Confirmed on BrickSand Cakes' official Roblox experience description (verified Dec 29, 2026)",
+      "source_note": "Confirmed on BrickSand Cakes' official Roblox experience description (verified Dec 30, 2026)",
       "added": "2026-11-17T09:41:32Z",
       "listed_label": "Confirmed Dec 2026",
       "expires_at": null,
       "review_by": "2027-01-12"
+    },
+    {
+      "code": "RUDOLPH",
+      "reward": "Goodbye Christmas Event Reward",
+      "cash_value": null,
+      "source_note": "Listed by BrickSand Cakes in the official Roblox GOODBYE CHRISTMAS! virtual event (Dec 29–31, 2026 UTC; reward details shown in-game)",
+      "added": "2026-12-29T20:00:59Z",
+      "listed_label": "Event Dec 29–31",
+      "expires_at": null,
+      "review_by": "2027-01-01"
     }
   ],
-  "expired": [],
+  "expired": [
+    {
+      "code": "XMAS",
+      "reward": "LIMITED Christmas Party Event Reward",
+      "expired_on": "2026-12-27"
+    }
+  ],
   "unverified_rumors": [
     {
       "code": "25KLIKES",
       "status": "Unverified / Not official",
-      "note": "Circulates in clickbait code videos but is not listed on BrickSand Cakes' official Roblox page as of December 29, 2026."
+      "note": "Circulates in clickbait code videos but is not listed on BrickSand Cakes' official Roblox page as of December 30, 2026."
     },
     {
       "code": "STRAWBERRYSHORTCAKE",
