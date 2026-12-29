@@ -572,7 +572,11 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
                 f'<td><button type="button" class="bapg-copy-btn" data-copy-code="{esc(c["code"])}">Copy</button></td></tr>'
             )
         active_tbody = "".join(code_rows)
-        lead_text = f'{codes_state["active_count"]} active Build a Power Grid promo code(s) verified as of {CODES_DATA["updated"]}. Copy a code above and redeem it in-game, then claim your free yard Daily Crate.'
+        lead_text = (
+            f'{codes_state["active_count"]} active Build a Power Grid promo code(s) verified as of {CODES_DATA["updated"]}. Copy a code above and redeem it in-game, then claim your free yard Daily Crate.'
+            if ui_present else
+            f'{codes_state["active_count"]} active Build a Power Grid promo code(s) verified as of {CODES_DATA["updated"]}; watch for the in-game Codes menu rollout on fresh servers and claim your free yard Daily Crate meanwhile.'
+        )
         redeem_heading = "How to Redeem Codes" if ui_present else "How to Redeem Codes (Menu Rollout Pending)"
         redeem_intro = (
             'Follow these steps to claim active Build a Power Grid promo codes in the latest build:'
@@ -1299,6 +1303,8 @@ def run_self_test() -> None:
 
     # State 2: live=True + 1 active code (zero "no codes / no button" conflicts across Hub, Codes, AND related guides)
     beg_page = next(p for p in PAGES_DATA["pages"] if p["slug"] == "beginner-wiring-guide")
+    nr_page = next(p for p in PAGES_DATA["pages"] if p["slug"] == "night-report-contracts")
+    gp_page = next(p for p in PAGES_DATA["pages"] if p["slug"] == "gamepasses-profit-calculator")
     h1_main, h1_faq = render_hub_page(hub_page, st_active)
     h1_html = render_shell(hub_page, h1_main, h1_faq)
     c1_eff = {**codes_page, "description": st_active["meta_desc"]}
@@ -1306,21 +1312,33 @@ def run_self_test() -> None:
     c1_html = render_shell(c1_eff, c1_main, c1_faq)
     b1_main, b1_faq = render_beginner_page(beg_page, st_active)
     b1_html = render_shell(beg_page, b1_main, b1_faq)
+    n1_main, _ = render_night_report_page(nr_page, st_active)
+    g1_main, _ = render_passes_calc_page(gp_page, st_active)
     for bad in ("Codes (0 Active)", "has not released any promo codes", "no Codes HUD button", "no Codes button", "no Codes icon", "No active promo codes released yet", "no code menu yet"):
         assert bad not in h1_html, f"Active hub HTML conflict: {bad}"
         assert bad not in c1_html, f"Active codes HTML conflict: {bad}"
         assert bad not in b1_html, f"Active related guide HTML conflict: {bad}"
     assert "GRID100" in h1_html and "GRID100" in c1_html and 'data-copy-code="GRID100"' in c1_html
+    assert esc(st_active["meta_desc"]) in b1_html and esc(st_active["meta_desc"]) in n1_main and esc(st_active["meta_desc"]) in g1_main
 
-    # State 2c: live=True + redeem_ui_present=False must NOT tell players to open the in-game Codes panel
+    # State 2c: live=True + redeem_ui_present=False must NOT tell players to open/redeem in the in-game Codes panel (lead, steps, FAQ, Hub FAQ)
     sim_no_ui = copy.deepcopy(sim)
     sim_no_ui["redeem_ui_present"] = False
     st_act_no_ui = resolve_codes_state(sim_no_ui, parse_iso_utc("2027-01-02T12:00:00Z"))
-    c_no_ui_main, c_no_ui_faq = render_codes_page({**codes_page, "description": st_act_no_ui["meta_desc"]}, st_act_no_ui)
-    assert "Open the in-game Codes panel" not in c_no_ui_main and "open the in-game Codes box" not in c_no_ui_faq[0]["a"]
+    h_no_ui_main, h_no_ui_faq = render_hub_page(hub_page, st_act_no_ui)
+    h_no_ui_html = render_shell(hub_page, h_no_ui_main, h_no_ui_faq)
+    c_no_ui_eff = {**codes_page, "description": st_act_no_ui["meta_desc"]}
+    c_no_ui_main, c_no_ui_faq = render_codes_page(c_no_ui_eff, st_act_no_ui)
+    c_no_ui_html = render_shell(c_no_ui_eff, c_no_ui_main, c_no_ui_faq)
+    for bad_ui in ("Open the in-game Codes panel", "open the in-game Codes box", "Redeem them in the in-game Codes panel", "redeem it in-game"):
+        assert bad_ui not in h_no_ui_html, f"No-UI active hub conflict: {bad_ui}"
+        assert bad_ui not in c_no_ui_html, f"No-UI active codes conflict: {bad_ui}"
+    assert "Watch for the in-game Codes box rollout" in h_no_ui_html
+    assert "watch for the in-game Codes menu rollout" in c_no_ui_html
+
     st_exp_no_ui = resolve_codes_state(sim_no_ui, parse_iso_utc("2027-01-11T00:00:00Z"))
     ce_no_ui_main, _ = render_codes_page({**codes_page, "description": st_exp_no_ui["meta_desc"]}, st_exp_no_ui)
-    assert "Open the in-game Codes panel" not in ce_no_ui_main
+    assert "Open the in-game Codes panel" not in ce_no_ui_main and "redeem it in-game" not in ce_no_ui_main
 
     # State 3: live=True + 0 active (all expired; zero "not released yet / no code system launched" conflicts)
     h2_main, h2_faq = render_hub_page(hub_page, st_expired)
@@ -1335,6 +1353,7 @@ def run_self_test() -> None:
         assert bad not in c2_html, f"Expired codes HTML conflict: {bad}"
         assert bad not in b2_html, f"Expired related guide HTML conflict: {bad}"
     assert "GRID100" in c2_html and "No active promo codes right now" in c2_html
+    assert esc(st_expired["meta_desc"]) in b2_html
 
     # 3. Calculator formula parity assertions (including B01 exact shortfall & 98.5% -> 99% half-up parity)
     m1 = compute_grid_model(360, 60, 200, 5, 1, 50, True)
