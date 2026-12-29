@@ -288,7 +288,12 @@
 
       var nightHours = nightMin / 60;
       var nightNeedWh = totalLoadW * nightHours;
-      var coveragePct = nightNeedWh > 0 ? Math.min(999, Math.round((battWh / nightNeedWh) * 100)) : 100;
+      var isShortfall = nightNeedWh > 0 && battWh < nightNeedWh;
+      var rawPct = nightNeedWh > 0 ? (battWh / nightNeedWh) * 100 : 100;
+      var coveragePct = isShortfall
+        ? Math.min(99, Math.floor(rawPct))
+        : Math.min(999, Math.floor(rawPct + 0.5));
+      var isSafeMargin = !isShortfall && (nightNeedWh === 0 || battWh >= nightNeedWh * 1.2);
 
       // Theoretical continuous 120 W charger output converted to kWh/hour * $/kWh * multiplier
       var kwhPerHour = chargerLoadW / 1000;
@@ -296,15 +301,15 @@
       var revPerHour = kwhPerHour * rate * mult;
 
       if (outNet) {
-        outNet.textContent = (netW >= 0 ? "+" : "") + Math.round(netW) + " W";
+        outNet.textContent = (netW >= 0 ? "+" : "") + Math.floor(netW + 0.5) + " W";
       }
       if (outNightNeed) {
         outNightNeed.textContent = nightNeedWh.toFixed(1) + " Wh needed";
       }
       if (outRuntime) {
-        if (coveragePct >= 120) {
+        if (isSafeMargin) {
           outRuntime.textContent = "Safe (" + coveragePct + "% reserve)";
-        } else if (coveragePct >= 100) {
+        } else if (!isShortfall) {
           outRuntime.textContent = "Tight (" + coveragePct + "% reserve)";
         } else {
           outRuntime.textContent = "Blackout Risk (" + coveragePct + "% covered)";
@@ -319,15 +324,16 @@
       if (outVerdict) {
         var advice = "";
         if (netW < 0) {
-          advice = "Daytime deficit (" + Math.round(netW) + " W): add Flex Panels or Helix Turbines before adding another 120 W charger.";
-        } else if (coveragePct < 100) {
-          advice = "Daytime surplus is positive, but overnight storage is short by " + Math.max(0, nightNeedWh - battWh).toFixed(1) + " Wh. Add Car Batteries before chasing S Streak 10.";
+          advice = "Modeled daytime deficit (" + Math.round(netW) + " W): add Flex Panels or Helix Turbines before adding another 120 W charger.";
+        } else if (isShortfall) {
+          var deficitWh = Math.max(0.1, nightNeedWh - battWh);
+          advice = "Modeled daytime surplus is positive, but overnight storage is short by " + deficitWh.toFixed(1) + " Wh under these inputs. Add Car Batteries before chasing S Streak 10.";
         } else if (!has2x) {
-          advice = "Grid balance is safe for Night Report S runs. Adding 2x Cash (179 R$) doubles your modeled charger payout to $" + (revPerHour * 2).toFixed(2) + "/hr.";
+          advice = "Under these inputs, battery reserve covers the modeled night load. Adding 2x Cash (179 R$) doubles modeled charger payout to $" + (revPerHour * 2).toFixed(2) + "/hr.";
         } else if (!hasBot) {
-          advice = "Grid balance and 2x Cash are online. Helper Bot (249 R$) is the next efficiency upgrade once cleaning Flex Panels slows down your day.";
+          advice = "Under these inputs, battery reserve covers the modeled night load with 2x Cash active. Helper Bot (249 R$) is the next efficiency pick once cleaning Flex Panels slows down your day.";
         } else {
-          advice = "Balanced grid with 2x Cash and Helper Bot selected: ready to scale into Medium Cable, Workshop upgrades, and City Grid exports.";
+          advice = "Under these inputs, battery reserve covers the modeled night load with 2x Cash and Helper Bot selected: ready to scale into Medium Cable, Workshop upgrades, and City Grid exports.";
         }
         outVerdict.textContent = advice;
       }

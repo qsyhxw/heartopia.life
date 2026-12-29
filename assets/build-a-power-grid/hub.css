@@ -402,12 +402,18 @@
   }
 
   .bapg-hero-art-frame {
-    max-height: 118px;
+    max-height: 152px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   .bapg-hero-art-frame img {
-    max-height: 118px;
-    object-fit: cover;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 148px;
+    object-fit: contain;
   }
 
   .bapg-telemetry-strip {
