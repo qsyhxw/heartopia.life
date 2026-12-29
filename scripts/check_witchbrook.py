@@ -124,6 +124,7 @@ def main() -> None:
     oracle_count = len(DATA["oracle_issues"])
     lang_count = len(DATA["languages"])
     store_count = len(DATA["storefronts"])
+    regional_price_count = len(DATA["regional_eshop_prices"])
     subject_count = len(DATA["magic_subjects"])
     npc_count = len(DATA["non_romance_npcs"])
     similar_games = DATA["similar_games"]
@@ -140,6 +141,7 @@ def main() -> None:
     require(updates_count == official_blog_count + steam_only_count == 12, f"expected 12 merged updates, got {updates_count}")
     require(oracle_count == 5, f"expected 5 Witchbrook Oracle issues, got {oracle_count}")
     require(store_count == 5, f"expected 5 storefronts, got {store_count}")
+    require(regional_price_count >= 9, f"expected >= 9 verified regional eShop prices, got {regional_price_count}")
     require(subject_count == 4, f"expected 4 magic subjects, got {subject_count}")
     require(npc_count == 4, f"expected 4 non-romance NPCs, got {npc_count}")
 
@@ -166,6 +168,8 @@ def main() -> None:
         require("manufacturing and certification" not in raw_low, f"{rel}: 12-23 B02 regression - do not invent physical delay reasons")
         require("spend merits to pass" not in raw_low, f"{rel}: 12-23 B03 regression - Merits allow entry to exams, not passing")
         require("boosts honey output" not in raw_low, f"{rel}: 12-23 B03 regression - official blog says sweeter honey, not higher output")
+        require("only the $24.99 usd digital baseline is confirmed" not in raw_low, f"{rel}: 12-29 regression - 9 Nintendo eShop regional prices are now live")
+        require("such as gbp, eur, and jpy) have not been published" not in raw_low, f"{rel}: 12-29 regression - JPY (¥2,980) is live on Nintendo Japan eShop")
 
         # 1. Brand return & no host domain in header
         header = dom.find_one(lambda n: n.tag == "header")
@@ -277,6 +281,11 @@ def main() -> None:
             require("Xbox Play Anywhere" in raw and "120 Hz" in raw and "1.2 GB" in raw, f"{rel}: missing verified storefront facts")
             require("on the US PlayStation Store only" in raw, f"{rel}: US PS Store release hour must keep single-store qualifier")
             require("PC Game Pass" in raw and "Xbox Game Pass Ultimate" in raw, f"{rel}: missing exact Game Pass tier distinction")
+            reg_sec = dom.find_one(lambda n: n.get("id") == "regional-pricing")
+            reg_rows = reg_sec.find_all(lambda n: n.tag == "tr" and n.parent and n.parent.tag == "tbody") if reg_sec else []
+            require(len(reg_rows) == regional_price_count, f"{rel}: regional eShop price rows {len(reg_rows)} != {regional_price_count}")
+            for marker in ("$29.99", "MX$422.00", "2,980", "R$ 83,99"):
+                require(marker in raw, f"{rel}: missing verified regional eShop price {marker}")
         elif slug == "gameplay-classes":
             mc_sec = dom.find_one(lambda n: n.get("id") == "magic-curriculum")
             subj_rows = mc_sec.find_all(lambda n: n.tag == "tr" and n.parent and n.parent.tag == "tbody") if mc_sec else []
