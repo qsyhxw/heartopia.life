@@ -21,7 +21,7 @@
     "Log in during the event window to unlock the next sequential Santa's Trail photo clue (8 targets total).",
     "Travel to the matching landmark in town and locate the Climbing Santa display shown in the clue.",
     "Aim your in-game Camera at Climbing Santa until the white recognition box and target name appear, then snap the photo.",
-    "Return to the Santa's Trail event page to claim that day's reward (Day 1 awards the Milu Turtleneck Sweater Dress; Day 2 awards the Xmas Partner Loose Socks; Day 3 awards 20 Wishing Stars; Day 4 awards the Inflatable Santa Ornament; Day 5 awards 20 Wishing Stars) and advance toward additional Wishing Stars."
+    "Return to the Santa's Trail event page to claim that day's reward (Day 1 awards the Milu Turtleneck Sweater Dress; Day 2 awards the Xmas Partner Loose Socks; Day 3 awards 20 Wishing Stars; Day 4 awards the Inflatable Santa Ornament; Day 5 awards 20 Wishing Stars; Day 6 awards the Inflatable Santa Ornament) and advance toward additional Wishing Stars."
   ],
   "redditKeywords": [
     "santa's trail",
@@ -308,11 +308,11 @@
       "day": 6,
       "id": "day-6-santas-trail",
       "unlockDate": "2026-12-29",
-      "name": "Day 6 Climbing Santa",
-      "color": "Pending verification",
-      "status": "unlocked_pending",
-      "location": "",
-      "rewardBubble": ""
+      "name": "Day 6 Climbing Santa (Science Lab)",
+      "color": "Central Square · Science Lab",
+      "status": "verified",
+      "location": "Central Square (Town Center) — head to the Science Lab (Research Lab) building and look up along its exterior wall to spot the red Climbing Santa clinging high on the outside of the building.",
+      "rewardBubble": "Open your Camera from outside the Science Lab (step back or adjust your angle from a slightly elevated spot if the focus frame is stubborn) and aim directly at the red Climbing Santa on the exterior wall until the white focus frame and target label lock on, snap the photo, then claim the Inflatable Santa Ornament on the Santa's Trail page."
     },
     {
       "day": 7,
