@@ -448,7 +448,7 @@ def render_hub_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         '          <a class="bapg-btn bapg-btn-ghost" href="/build-a-power-grid/gamepasses-profit-calculator/#grid-calculator">Open Profit Calculator</a>\n'
         '        </div>\n'
         '        <div class="bapg-quick-jump" aria-label="Quick section links">\n'
-        '          <a href="/build-a-power-grid/codes/">Codes (0 Active)</a>\n'
+        f'          <a href="/build-a-power-grid/codes/">Codes ({codes_state["active_count"]} Active)</a>\n'
         '          <a href="/build-a-power-grid/beginner-wiring-guide/#breaker-wiring">C1 Meter Wiring</a>\n'
         '          <a href="/build-a-power-grid/beginner-wiring-guide/#controls-table">PC Controls</a>\n'
         '          <a href="/build-a-power-grid/night-report-contracts/#badges-table">All 10 Badges</a>\n'
@@ -507,7 +507,8 @@ def render_hub_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
 
 
 def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
-    if codes_state["active_count"] > 0:
+    has_active = codes_state["active_count"] > 0
+    if has_active:
         code_rows = []
         for c in codes_state["active"]:
             code_rows.append(
@@ -517,11 +518,37 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
                 f'<td><button type="button" class="bapg-copy-btn" data-copy-code="{esc(c["code"])}">Copy</button></td></tr>'
             )
         active_tbody = "".join(code_rows)
+        lead_text = f'{codes_state["active_count"]} active Build a Power Grid promo code(s) verified as of {CODES_DATA["updated"]}. Copy a code above and redeem it in-game, then claim your free yard Daily Crate.'
+        redeem_intro = (
+            'Follow these steps to claim active Build a Power Grid promo codes in the latest build:'
+        )
+        redeem_steps = (
+            '      <li>Launch <a href="https://www.roblox.com/games/121110271775177/Build-a-Power-Grid" target="_blank" rel="noopener noreferrer">Build a Power Grid on Roblox</a> and verify the developer reads <strong>Garage Startup</strong>.</li>\n'
+            '      <li>Open the in-game Codes panel (inside Shop [T] or Settings [K]) and paste an active string from the table above.</li>\n'
+            '      <li>Confirm redemption and also grab the free yard <strong>Daily Crate</strong> for bonus starter parts.</li>\n'
+        )
+        faq_first = {
+            "q": "How do I redeem active Build a Power Grid codes?",
+            "a": "Launch Build a Power Grid by Garage Startup, open the in-game Codes box inside Shop (T) or Settings (K), enter an active code exactly as listed above, and submit to claim rewards."
+        }
     else:
         active_tbody = (
             '<tr><td colspan="4"><strong>No active promo codes released yet</strong> (checked Dec 29, 2026). '
             'The current game HUD does not include a Codes redemption button; claim the free in-yard <strong>Daily Crate</strong> and <strong>Present</strong> box below instead.</td></tr>'
         )
+        lead_text = CODES_DATA["status_note"]
+        redeem_intro = (
+            'Before wasting time hunting inside menus, check the real in-game interface below. The Dec 29, 2026 build includes four main left-hand icons (<strong>Shop [T]</strong>, <strong>Browser [B]</strong>, <strong>Phone [M]</strong>, and <strong>Grid [P]</strong>) plus five top-right utility buttons. None of them open a promo code box.'
+        )
+        redeem_steps = (
+            '      <li>Launch <a href="https://www.roblox.com/games/121110271775177/Build-a-Power-Grid" target="_blank" rel="noopener noreferrer">Build a Power Grid on Roblox</a> and verify the developer reads <strong>Garage Startup</strong>.</li>\n'
+            '      <li>Watch the left-side <strong>Shop (T)</strong> and top-right <strong>Settings (K)</strong> panels after major patches, as Roblox tycoons normally place newly added code boxes inside one of those two menus.</li>\n'
+            '      <li>Until a code box ships, walk to your backyard crate rack to open the free <strong>Daily Crate</strong> immediately instead.</li>\n'
+        )
+        faq_first = {
+            "q": "Why can I not find a Codes button in Build a Power Grid?",
+            "a": "Garage Startup has not added a code redemption menu to Build a Power Grid yet. The left sidebar only contains Shop (T), Browser (B), Phone (M), and Grid (P), while top-right buttons handle build tools, saves, settings, contracts, and feedback."
+        }
 
     fake_rows = "".join(
         f'<tr><td><span class="bapg-code-str">{esc(f["code"])}</span></td><td>{esc(f["wrong_game"])}</td><td>{esc(f["reason"])}</td></tr>'
@@ -545,10 +572,7 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
     )
 
     faq = [
-        {
-            "q": "Why can I not find a Codes button in Build a Power Grid?",
-            "a": "Garage Startup has not added a code redemption menu to Build a Power Grid yet. The left sidebar only contains Shop (T), Browser (B), Phone (M), and Grid (P), while top-right buttons handle build tools, saves, settings, contracts, and feedback."
-        },
+        faq_first,
         {
             "q": "Do codes like UPDATE, CITY, CITY13, or RELEASE work in Build a Power Grid?",
             "a": "No. UPDATE and CITY belong to Backyard Power Tycoon, while CITY13, RELEASE, and 2MVISITS belong to Power a City. Scraped lists often mix these three Roblox electricity games together."
@@ -569,7 +593,7 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         '  <div class="bapg-page-head">\n'
         f'    <h1>{esc(page["h1"])}</h1>\n'
         f'    <div class="bapg-meta-line"><span>Heartopia.Life</span><span>Updated {esc(CODES_DATA["updated"])}</span><span>{esc(PAGES_DATA["patch_label"])}</span></div>\n'
-        f'    <p class="bapg-lead">{esc(CODES_DATA["status_note"])}</p>\n'
+        f'    <p class="bapg-lead">{esc(lead_text)}</p>\n'
         '  </div>\n'
         '  <div class="bapg-answer-box">\n'
         f'    <div class="bapg-answer-kicker">{esc(codes_state["status_banner"])}</div>\n'
@@ -587,11 +611,9 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         '  </nav>\n'
         '  <section class="bapg-section bapg-prose" id="how-to-redeem">\n'
         '    <h2>How to Redeem Codes (Current HUD Verification)</h2>\n'
-        '    <p>Before wasting time hunting inside menus, check the real in-game interface below. The Dec 29, 2026 build includes four main left-hand icons (<strong>Shop [T]</strong>, <strong>Browser [B]</strong>, <strong>Phone [M]</strong>, and <strong>Grid [P]</strong>) plus five top-right utility buttons. None of them open a promo code box.</p>\n'
+        f'    <p>{redeem_intro}</p>\n'
         '    <ol>\n'
-        '      <li>Launch <a href="https://www.roblox.com/games/121110271775177/Build-a-Power-Grid" target="_blank" rel="noopener noreferrer">Build a Power Grid on Roblox</a> and verify the developer reads <strong>Garage Startup</strong>.</li>\n'
-        '      <li>Watch the left-side <strong>Shop (T)</strong> and top-right <strong>Settings (K)</strong> panels after major patches, as Roblox tycoons normally place newly added code boxes inside one of those two menus.</li>\n'
-        '      <li>Until a code box ships, walk to your backyard crate rack to open the free <strong>Daily Crate</strong> immediately instead.</li>\n'
+        f'{redeem_steps}'
         '    </ol>\n'
         f'    <figure class="bapg-figure">{hud_img}<figcaption>Live Build a Power Grid HUD confirming the four left buttons (Shop, Browser, Phone, Grid) with no Codes icon, next to the free Daily Crate and Helix Turbine shelf.</figcaption></figure>\n'
         '  </section>\n'
@@ -816,7 +838,7 @@ def render_night_report_page(page: dict) -> tuple[str, list[dict]]:
         '  <div class="bapg-page-head">\n'
         f'    <h1>{esc(page["h1"])}</h1>\n'
         f'    <div class="bapg-meta-line"><span>Heartopia.Life</span><span>Updated {esc(PAGES_DATA["updated"])}</span><span>Data: Official Roblox Badges API (10 Badges)</span></div>\n'
-        '    <p class="bapg-lead">Search and filter all 10 official Build a Power Grid badges with live completion counts, then follow verified strategies for Night Report S streaks, Clean Night, Contracts, First Fix maintenance, Workshop upgrades, and City Grid exports.</p>\n'
+        '    <p class="bapg-lead">Search and filter all 10 official Build a Power Grid badges with Dec 29, 2026 API completion counts, then follow verified strategies for Night Report S streaks, Clean Night, Contracts, First Fix maintenance, Workshop upgrades, and City Grid exports.</p>\n'
         '  </div>\n'
         '  <div class="bapg-answer-box">\n'
         '    <h2 class="bapg-answer-kicker">All 10 Official Badges Database (Early, Mid &amp; Endgame)</h2>\n'
@@ -1143,6 +1165,17 @@ def run_self_test() -> None:
 
     st_expired = resolve_codes_state(sim, parse_iso_utc("2027-01-11T00:00:00Z"))
     assert st_expired["active_count"] == 0 and len(st_expired["expired"]) == 1
+
+    # 2b. 3-state full-page conflict scan (live=False, live=True+0, live=True+1)
+    hub_page = next(p for p in PAGES_DATA["pages"] if p["slug"] == "")
+    codes_page = next(p for p in PAGES_DATA["pages"] if p["slug"] == "codes")
+    hub_act, _ = render_hub_page(hub_page, st_active)
+    codes_act, faq_act = render_codes_page(codes_page, st_active)
+    assert "Codes (1 Active)" in hub_act and "Codes (0 Active)" not in hub_act
+    assert "GRID100" in codes_act and "No active promo codes released yet" not in codes_act
+    assert "has not added a code redemption menu" not in faq_act[0]["a"]
+    codes_zero, _ = render_codes_page(codes_page, st_expired)
+    assert "No active promo codes released yet" in codes_zero and "GRID100" in codes_zero
 
     # 3. Calculator formula parity assertions
     m1 = compute_grid_model(360, 60, 200, 5, 1, 50, True)
