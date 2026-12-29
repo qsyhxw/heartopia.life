@@ -346,6 +346,27 @@
         "/decorate-a-cake/decorating-guide/ (6 大工作台工具、季节包与每日任务)",
         "/decorate-a-cake/cash-rebirth-gamepasses/ (6 项在售通行证、Steal Cakes 状态与倍率计算器)"
       ]
+    },
+    {
+      "id": "build-a-power-grid-roblox-api",
+      "name": "Build a Power Grid Roblox 官方体验描述与更新哨兵 (Universe 10783460454)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10783460454",
+      "fields": [
+        "data.0.description",
+        "data.0.updated"
+      ],
+      "optional_fields": [
+        "data.0.isContentRestricted"
+      ],
+      "note": "仅监测 Build a Power Grid 官方体验简介（新兑换码与新玩法系统变动）、客户端更新时间与公开可访问性状态，不自动改写页面。",
+      "affected": [
+        "/build-a-power-grid/ (专区首页状态栏、数据快照与 FAQ)",
+        "/build-a-power-grid/codes/ (兑换码上线状态、假码排雷与免费箱子)",
+        "/build-a-power-grid/beginner-wiring-guide/ (新手接线流程、C1 电表、Level 4-5 解锁与快捷键)",
+        "/build-a-power-grid/night-report-contracts/ (10 枚官方徽章数据库、Night Report S 与紧急合约)",
+        "/build-a-power-grid/gamepasses-profit-calculator/ (7 项官方通行证核对与电网收益计算器)"
+      ]
     }
   ]
 }
