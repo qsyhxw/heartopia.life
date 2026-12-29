@@ -1322,7 +1322,7 @@ def run_self_test() -> None:
     html_zempty_codes = build_codes(codes_page, st_zero_empty)
     html_zempty_hub = build_hub(hub_page, st_zero_empty)
     assert "previous code(s) expired" not in html_zempty_codes and "earlier code(s) are archived as expired" not in html_zempty_hub
-    assert "Updated 2027-01-05" in html_zempty_codes and "Updated 2026-12-29" not in html_zempty_codes
+    assert "Updated 2027-01-05 · Place" in html_zempty_codes and "Updated 2026-12-29 · Place" not in html_zempty_codes.split('<footer')[0]
 
     fix_zero_noui = copy.deepcopy(fix_zero_empty)
     fix_zero_noui["redeem_ui_present"] = False
