@@ -5,6 +5,7 @@
 # so Windows worktree checkouts never flip LF to CRLF and break LF-only / SHA-256 gates.
 .gitattributes text eol=lf
 _worker.js text eol=lf
+_routes.json text eol=lf
 assets/**/*.js text eol=lf
 assets/**/*.css text eol=lf
 config/*.json text eol=lf

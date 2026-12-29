@@ -170,7 +170,11 @@ def resolve_codes_state(codes_data: dict, as_of: datetime) -> dict:
         else:
             card_desc = f"0 active codes right now (updated {updated}; 0 expired codes archived yet). Skip fake codes and grow fast with Dough Chef ($20)."
             status_banner = f"0 active codes · updated {updated}"
-            hub_takeaway = "Code panel live, 0 active codes currently listed; skip wrong-game strings"
+            hub_takeaway = (
+                "Code panel live, 0 active codes currently listed; skip wrong-game strings"
+                if redeem_ui_present else
+                "0 active codes listed; in-game Codes panel not yet confirmed"
+            )
             meta_desc = (
                 f"My Ramen Factory codes ({updated}): 0 active codes currently listed (0 expired archived), "
                 "wrong-game codes to skip, and free early cash routes."
@@ -496,7 +500,7 @@ def build_hub(page: dict, codes_state: dict) -> str:
         f'          <span class="mrf-hero-status"><span>{esc(g["platform"])}</span> · <span>{esc(g["price"])}</span> · <span>Updated {esc(g["checked_date"])}</span></span>\n'
         '        </div>\n'
         f'        <h1>{esc(page["h1"])}</h1>\n'
-        '        <p class="mrf-hero-sub">Build your Classic Shoyu stall into an 8-lobby ramen empire. Check verified codes status, master the 6-step kitchen loop, compare all 23 official Game Passes, and calculate exact cash payback.</p>\n'
+        '        <p class="mrf-hero-sub">Build your Classic Shoyu stall into an 8-lobby ramen empire. Check verified codes status, master the 6-step kitchen loop, compare all 23 official Game Passes, and calculate exact cash funding.</p>\n'
         '        <div class="mrf-telemetry">\n'
         f'          <div class="mrf-tele-cell"><span class="mrf-tele-label">Visits</span><span class="mrf-tele-val">{esc(g["visits_snapshot"])}</span></div>\n'
         f'          <div class="mrf-tele-cell"><span class="mrf-tele-label">Game Passes</span><span class="mrf-tele-val">{g["pass_count"]} ({g["pass_total_robux"]:,} R$)</span></div>\n'
@@ -665,7 +669,10 @@ def build_codes(page: dict, codes_state: dict) -> str:
         hud_caption = "Historical HUD capture (2026-12-29) showing the original Classic Shoyu layout (Shop, Index, Settings, and right-side packs) before codes launched."
     elif codes_state["state_mode"] == "live_zero":
         redeem_h2 = "How to Check & Redeem My Ramen Factory Codes"
-        step2_html = '<strong>Open the in-game Codes panel:</strong> When a new milestone code drops, open the Codes box in the live Roblox experience.'
+        if codes_state["redeem_ui_present"]:
+            step2_html = '<strong>Open the in-game Codes panel:</strong> When a new milestone code drops, open the Codes box in the live Roblox experience.'
+        else:
+            step2_html = '<strong>Check for the in-game Codes panel:</strong> Currently 0 codes are active and no in-game Codes box is confirmed live yet—check official patch notes first.'
         step3_html = '<strong>Check official drops first:</strong> Currently 0 codes are active; watch the Roblox game description and group announcements for the next batch.'
         faq0_q = "Are any My Ramen Factory codes active right now?"
         faq0_a = f'No active codes are listed as of {codes_data_updated}. Check the official Roblox description and SushiFood Industry group for the next drop.'
@@ -699,7 +706,7 @@ def build_codes(page: dict, codes_state: dict) -> str:
         f'  {crumb_html}\n'
         '  <div class="mrf-page-head">\n'
         f'    <h1>{esc(page["h1"])}</h1>\n'
-        f'    <p class="mrf-meta-line">Heartopia.Life · Updated {esc(CODES_DATA["updated"])} · Place {g["place_id"]}</p>\n'
+        f'    <p class="mrf-meta-line">Heartopia.Life · Updated {esc(codes_data_updated)} · Place {g["place_id"]}</p>\n'
         f'    <p class="mrf-lead">{esc(lead_text)}</p>\n'
         '  </div>\n'
         '  <div class="mrf-answer-box" id="active-codes">\n'
@@ -1300,7 +1307,7 @@ def run_self_test() -> None:
     html_ze_codes = build_codes(codes_page, st_zero_exp)
     assert "No active codes" in html_ze_codes and "RAMEN100K" in html_ze_codes
 
-    # 2d. Live-zero with empty archive (must NOT claim earlier codes expired)
+    # 2d. Live-zero with empty archive (both redeem_ui_present=True and False)
     fix_zero_empty = {
         "game": "My Ramen Factory",
         "live": True,
@@ -1315,6 +1322,14 @@ def run_self_test() -> None:
     html_zempty_codes = build_codes(codes_page, st_zero_empty)
     html_zempty_hub = build_hub(hub_page, st_zero_empty)
     assert "previous code(s) expired" not in html_zempty_codes and "earlier code(s) are archived as expired" not in html_zempty_hub
+    assert "Updated 2027-01-05" in html_zempty_codes and "Updated 2026-12-29" not in html_zempty_codes
+
+    fix_zero_noui = copy.deepcopy(fix_zero_empty)
+    fix_zero_noui["redeem_ui_present"] = False
+    st_zero_noui = resolve_codes_state(fix_zero_noui, parse_iso_utc("2027-01-05T00:00:00Z"))
+    html_znoui_codes = build_codes(codes_page, st_zero_noui)
+    html_znoui_hub = build_hub(hub_page, st_zero_noui)
+    assert "Code panel live" not in html_znoui_hub and "Open the in-game Codes panel" not in html_znoui_codes
 
     # 3. Verify Robux planner & Profit calculator truth tables
     plan_lobby1 = compute_robux_plan(["speed", "billboard"], 1, 1, 150)

@@ -70,10 +70,10 @@ body.mrf-theme :focus-visible {
   outline-offset: 2px;
 }
 
-.mrf-header :focus-visible,
-.mrf-hero :focus-visible,
-.site-footer :focus-visible,
-.mrf-stat-card :focus-visible {
+body.mrf-theme .mrf-header :focus-visible,
+body.mrf-theme .mrf-hero :focus-visible,
+body.mrf-theme .site-footer :focus-visible,
+body.mrf-theme .mrf-stat-card :focus-visible {
   outline: 3px solid #f5b942;
   outline-offset: 2px;
   box-shadow: 0 0 0 5px rgba(14, 26, 39, 0.85);
