@@ -139,6 +139,7 @@ def resolve_codes_state(codes_data: dict, as_of: datetime) -> dict:
         lead_code = active[0]["code"]
         card_desc = f"{active_count} active code(s) listed (starting with {lead_code}), redemption steps, and wrong-game fake code filter."
         status_banner = f"{active_count} active code(s) · updated {updated}"
+        hub_takeaway = f"Live codes listed (starting with {lead_code}); skip unrelated Ramen Simulator strings"
         meta_desc = (
             f"My Ramen Factory codes ({updated}): {active_count} active code(s) including {lead_code}, "
             "how to redeem in-game, fake codes to skip, and fast early cash tips."
@@ -154,22 +155,37 @@ def resolve_codes_state(codes_data: dict, as_of: datetime) -> dict:
         }
     elif live and active_count == 0:
         state_mode = "live_zero"
-        card_desc = f"0 active codes right now (updated {updated}; {len(expired)} expired code(s) archived). Skip fake codes and grow fast with Dough Chef ($20)."
-        status_banner = f"0 active codes ({len(expired)} expired) · updated {updated}"
-        meta_desc = (
-            f"My Ramen Factory codes ({updated}): 0 active codes right now with {len(expired)} expired code(s) archived, "
-            "wrong-game codes to skip, and free early cash routes."
-        )
-        home_faq_first = {
-            "q": "Are there any active My Ramen Factory codes right now?",
-            "a": f"No active codes are live as of {updated}; earlier SushiFood Industry promo codes have expired and are archived on our Codes page. Skip unrelated strings like PETS or RELEASE."
-        }
+        if len(expired) > 0:
+            card_desc = f"0 active codes right now (updated {updated}; {len(expired)} expired code(s) archived). Skip fake codes and grow fast with Dough Chef ($20)."
+            status_banner = f"0 active codes ({len(expired)} expired) · updated {updated}"
+            hub_takeaway = f"0 active codes ({len(expired)} archived as expired); skip wrong-game strings"
+            meta_desc = (
+                f"My Ramen Factory codes ({updated}): 0 active codes right now with {len(expired)} expired code(s) archived, "
+                "wrong-game codes to skip, and free early cash routes."
+            )
+            home_faq_first = {
+                "q": "Are there any active My Ramen Factory codes right now?",
+                "a": f"No active codes are live as of {updated}; {len(expired)} earlier code(s) are archived as expired on our Codes page. Skip unrelated strings like PETS or RELEASE."
+            }
+        else:
+            card_desc = f"0 active codes right now (updated {updated}; 0 expired codes archived yet). Skip fake codes and grow fast with Dough Chef ($20)."
+            status_banner = f"0 active codes · updated {updated}"
+            hub_takeaway = "Code panel live, 0 active codes currently listed; skip wrong-game strings"
+            meta_desc = (
+                f"My Ramen Factory codes ({updated}): 0 active codes currently listed (0 expired archived), "
+                "wrong-game codes to skip, and free early cash routes."
+            )
+            home_faq_first = {
+                "q": "Are there any active My Ramen Factory codes right now?",
+                "a": f"No active codes are currently listed as of {updated}, and no expired codes are archived yet. Skip unrelated strings like PETS or RELEASE."
+            }
     else:
         state_mode = "unlaunched"
-        card_desc = "0 active codes as of Dec 29, 2026 (no Codes HUD button yet). Skip Ramen Simulator / Make Ramen to Get Rich fakes and start with Dough Chef ($20)."
+        card_desc = "0 active codes listed as of Dec 29, 2026 (no visible Codes HUD button). Skip Ramen Simulator / Make Ramen to Get Rich fakes and start with Dough Chef ($20)."
         status_banner = f"0 active codes · updated {updated}"
+        hub_takeaway = "No visible Codes HUD button on 2026-12-29; skip Ramen Simulator fakes"
         meta_desc = (
-            "Checked My Ramen Factory codes status (Dec 29, 2026): 0 active codes and no Codes HUD button yet. "
+            "Checked My Ramen Factory codes status (Dec 29, 2026): 0 active codes and no visible Codes HUD button. "
             "Avoid fake codes from other ramen games and grow faster."
         )
         home_faq_first = PAGES_DATA["home_faq"][0]
@@ -184,6 +200,8 @@ def resolve_codes_state(codes_data: dict, as_of: datetime) -> dict:
         "needs_review": needs_review,
         "card_desc": card_desc,
         "status_banner": status_banner,
+        "hub_takeaway": hub_takeaway,
+        "updated": updated,
         "meta_desc": meta_desc,
         "home_faq_first": home_faq_first,
     }
@@ -494,7 +512,7 @@ def build_hub(page: dict, codes_state: dict) -> str:
         f'        <div class="mrf-hero-frame">{hero_img}</div>\n'
         '        <div class="mrf-snapshot-strip">\n'
         '          <div class="mrf-snap-box"><strong>1st Hire</strong><span>Dough Chef ($20)</span></div>\n'
-        '          <div class="mrf-snap-box"><strong>Best Sub-100 Pass</strong><span>Billboard 2x (50 R$)</span></div>\n'
+        '          <div class="mrf-snap-box"><strong>Observed 2x Pad</strong><span>Billboard (50 R$)</span></div>\n'
         '          <div class="mrf-snap-box"><strong>Room #2 Unlock</strong><span>Chicken Ramen</span></div>\n'
         '        </div>\n'
         '      </div>\n'
@@ -517,7 +535,7 @@ def build_hub(page: dict, codes_state: dict) -> str:
         '          <table class="mrf-table">\n'
         '            <thead><tr><th>System</th><th>Verified Value</th><th>Quick Takeaway</th></tr></thead>\n'
         '            <tbody>\n'
-        f'              <tr><td><strong>Codes Status</strong></td><td class="mrf-num">{esc(codes_state["status_banner"])}</td><td>No Codes HUD button yet; skip Ramen Simulator fakes</td></tr>\n'
+        f'              <tr><td><strong>Codes Status</strong></td><td class="mrf-num">{esc(codes_state["status_banner"])}</td><td>{esc(codes_state["hub_takeaway"])}</td></tr>\n'
         '              <tr><td><strong>Base Bowl &amp; Lv.1 Value</strong></td><td class="mrf-num">$20 -&gt; $22.50</td><td>Classic Shoyu starts at $20; Lv.1 upgrade costs $40</td></tr>\n'
         '              <tr><td><strong>4 Kitchen Staff</strong></td><td class="mrf-num">$20 / $60 / $180 / $300</td><td>Dough Chef, Noodle Chef, Soup Chef, then Restocker</td></tr>\n'
         '              <tr><td><strong>Per-Room Automation</strong></td><td class="mrf-num">25 R$ / 45 R$ each</td><td>AutoSell &amp; AutoManager apply per single Lobby (1-8)</td></tr>\n'
@@ -557,10 +575,11 @@ def build_hub(page: dict, codes_state: dict) -> str:
 
 def build_codes(page: dict, codes_state: dict) -> str:
     g = PAGES_DATA["game"]
+    codes_data_updated = codes_state.get("updated", CODES_DATA["updated"])
     crumb_html, crumb_ld = render_breadcrumb(page)
     hud_img = img_tag(
         "/assets/my-ramen-factory/frames/hud-street-stall.webp",
-        "My Ramen Factory in-game HUD showing Shop and Index on the left, Settings and Starter Pack, 2x Cash, and Ramen Party on the right, with no Codes button",
+        "My Ramen Factory in-game HUD capture (2026-12-29) showing Shop and Index on the left, Settings and Starter Pack, 2x Cash, and Ramen Party on the right, with no visible Codes button",
         loading="eager",
     )
 
@@ -577,28 +596,33 @@ def build_codes(page: dict, codes_state: dict) -> str:
                 '</tr>'
             )
         active_tbody = "".join(rows)
-        lead_text = f'{codes_state["active_count"]} active code(s) listed by {g["creator"]} as of {CODES_DATA["updated"]}. Copy any working code below and avoid fake strings from unrelated ramen games.'
+        lead_text = f'{codes_state["active_count"]} active code(s) listed by {g["creator"]} as of {codes_data_updated}. Copy any working code below and avoid fake strings from unrelated ramen games.'
     elif codes_state["state_mode"] == "live_zero":
+        if len(codes_state["expired"]) > 0:
+            zero_detail = f'All {len(codes_state["expired"])} previous code(s) expired; archived below'
+            lead_text = f'As of {codes_data_updated}, 0 active My Ramen Factory codes are live ({len(codes_state["expired"])} expired code(s) moved to the archive table below).'
+        else:
+            zero_detail = '0 active codes currently listed (0 expired archived)'
+            lead_text = f'As of {codes_data_updated}, 0 active My Ramen Factory codes are listed and 0 expired codes are archived yet.'
         active_tbody = (
             '<tr>'
             '<td><code>No active codes</code></td>'
-            f'<td>All {len(codes_state["expired"])} previous code(s) expired; archived below</td>'
-            f'<td class="mrf-num">{esc(CODES_DATA["updated"])}</td>'
-            '<td><span class="mrf-pill">Archived</span></td>'
+            f'<td>{esc(zero_detail)}</td>'
+            f'<td class="mrf-num">{esc(codes_data_updated)}</td>'
+            '<td><span class="mrf-pill">0 Active</span></td>'
             '</tr>'
         )
-        lead_text = f'As of {CODES_DATA["updated"]}, 0 active My Ramen Factory codes are live ({len(codes_state["expired"])} expired code(s) moved to the archive table below).'
     else:
         active_tbody = (
             '<tr>'
             '<td><code>No codes released yet</code></td>'
-            '<td>No in-game Codes HUD button exists across Shop, Index, or Settings</td>'
-            f'<td class="mrf-num">{esc(CODES_DATA["updated"])}</td>'
+            '<td>No visible Codes button on the live HUD as of Dec 29, 2026</td>'
+            f'<td class="mrf-num">{esc(codes_data_updated)}</td>'
             '<td><span class="mrf-pill">0 Active</span></td>'
             '</tr>'
         )
         lead_text = (
-            f'As of {CODES_DATA["updated"]}, My Ramen Factory has 0 active promo codes and no code redemption box in the UI. '
+            f'As of {codes_data_updated}, My Ramen Factory lists 0 active promo codes in its official Roblox description and shows no visible Codes button on the live HUD. '
             'Use the verified free cash start below instead of wasting time on wrong-game codes.'
         )
 
@@ -621,14 +645,41 @@ def build_codes(page: dict, codes_state: dict) -> str:
             '<thead><tr><th>Expired Code</th><th>Former Reward</th><th>Status</th></tr></thead>'
             f'<tbody>{exp_rows}</tbody></table></div>'
         )
+    elif codes_state["state_mode"] == "unlaunched":
+        exp_html = '<p>No expired My Ramen Factory codes exist yet because the experience launched on Dec 16, 2026 without an announced code list. Once SushiFood Industry publishes promo codes, expired strings will archive here.</p>'
     else:
-        exp_html = '<p>No expired My Ramen Factory codes exist yet because the game launched on Dec 16, 2026 without a redemption box. Once SushiFood Industry ships a code system, expired strings will archive here.</p>'
+        exp_html = '<p>No expired My Ramen Factory codes are archived yet. When an active code expires, it moves into this table for reference.</p>'
+
+    if codes_state["state_mode"] == "active":
+        redeem_h2 = "How to Redeem Active My Ramen Factory Codes"
+        if codes_state["redeem_ui_present"]:
+            step2_html = '<strong>Open the in-game Codes menu:</strong> Click the active Codes button inside the HUD or menu panel.'
+            step3_html = '<strong>Paste an active code and confirm:</strong> Copy any working string from the top table above (exact case) and submit to claim your reward.'
+            faq0_q = "How do I redeem active My Ramen Factory codes?"
+            faq0_a = f'Open the in-game Codes panel inside Place 88428786036914, paste an active code listed above (updated {codes_data_updated}), and press redeem.'
+        else:
+            step2_html = '<strong>Check for the newly patched Codes input:</strong> Wait for the server to update to the latest patch so the Codes input panel loads.'
+            step3_html = '<strong>Enter an active code from the table above:</strong> Copy the exact string listed for the current update and submit it once the menu appears.'
+            faq0_q = "Where do I enter newly listed My Ramen Factory codes?"
+            faq0_a = f'Active codes are listed as of {codes_data_updated}, though older servers may need a rejoin before the updated Codes input panel appears.'
+        hud_caption = "Historical HUD capture (2026-12-29) showing the original Classic Shoyu layout (Shop, Index, Settings, and right-side packs) before codes launched."
+    elif codes_state["state_mode"] == "live_zero":
+        redeem_h2 = "How to Check & Redeem My Ramen Factory Codes"
+        step2_html = '<strong>Open the in-game Codes panel:</strong> When a new milestone code drops, open the Codes box in the live Roblox experience.'
+        step3_html = '<strong>Check official drops first:</strong> Currently 0 codes are active; watch the Roblox game description and group announcements for the next batch.'
+        faq0_q = "Are any My Ramen Factory codes active right now?"
+        faq0_a = f'No active codes are listed as of {codes_data_updated}. Check the official Roblox description and SushiFood Industry group for the next drop.'
+        hud_caption = "Historical HUD capture (2026-12-29) showing the Classic Shoyu street-stall layout (Shop, Index, Settings, and right-side paid packs)."
+    else:
+        redeem_h2 = "How to Check for Codes & Redeem When Added"
+        step2_html = '<strong>Inspect the live HUD:</strong> On our 2026-12-29 check, the visible HUD shows <strong>Shop</strong> and <strong>Index</strong> on the left plus <strong>Settings</strong> and paid packs on the right—no visible Codes button appears on screen.'
+        step3_html = '<strong>Watch future patches:</strong> If SushiFood Industry introduces promo codes later, check the official Roblox description first and look for a new Codes button in the HUD or menu panels.'
+        faq0_q = "Is there a visible Codes button on the My Ramen Factory HUD?"
+        faq0_a = "No. On our Dec 29, 2026 HUD check, the left sidebar shows Shop and Index while the right sidebar shows Settings, Starter Pack (10 R$), 2x Cash (20 R$), and Ramen Party (50 R$), with no visible Codes button."
+        hud_caption = "In-game HUD capture (2026-12-29) at the Classic Shoyu street stall: Shop and Index on the left, Settings and paid packs on the right, with no visible Codes button."
 
     faq = [
-        {
-            "q": "Does My Ramen Factory have a Codes button in Shop or Settings?",
-            "a": "No. As of Dec 29, 2026, the left sidebar only contains Shop and Index, while the right side only displays Settings, Starter Pack (10 R$), 2x Cash (20 R$), and Ramen Party (50 R$)."
-        },
+        {"q": faq0_q, "a": faq0_a},
         {
             "q": "Why do codes like PETS, RELEASE, or COOKIE fail?",
             "a": "Those codes belong to unrelated Roblox titles such as Ramen Simulator, Make Ramen to Get Rich, or factory clones. They are not valid in SushiFood Industry's My Ramen Factory (Place 88428786036914)."
@@ -668,13 +719,13 @@ def build_codes(page: dict, codes_state: dict) -> str:
         '    <a href="#faq">FAQ</a>\n'
         '  </nav>\n'
         '  <section class="mrf-section" id="how-to-redeem">\n'
-        '    <h2>How to Check for Codes &amp; Redeem When Added</h2>\n'
+        f'    <h2>{esc(redeem_h2)}</h2>\n'
         '    <ol class="mrf-steps">\n'
         '      <li><span class="mrf-step-num">1</span><div><strong>Launch the exact Roblox experience:</strong> Open <a href="https://www.roblox.com/games/88428786036914/My-Ramen-Factory" target="_blank" rel="noopener noreferrer">My Ramen Factory by SushiFood Industry</a> (Place ID 88428786036914).</div></li>\n'
-        '      <li><span class="mrf-step-num">2</span><div><strong>Inspect the left and top-right HUD:</strong> Currently only <strong>Shop</strong>, <strong>Index</strong>, and <strong>Settings</strong> appear on screen—there is no gift or Codes icon yet.</div></li>\n'
-        '      <li><span class="mrf-step-num">3</span><div><strong>Check after future updates:</strong> When a developer adds a Codes box in Roblox tycoons, it normally appears inside the red <strong>Shop</strong> panel or the top-right <strong>Settings</strong> gear menu.</div></li>\n'
+        f'      <li><span class="mrf-step-num">2</span><div>{step2_html}</div></li>\n'
+        f'      <li><span class="mrf-step-num">3</span><div>{step3_html}</div></li>\n'
         '    </ol>\n'
-        f'    <figure class="mrf-figure">{hud_img}<figcaption>Full in-game HUD of My Ramen Factory (Classic Shoyu street stall): Shop and Index sit on the left, Settings and paid packs on the right, with no Codes redemption button.</figcaption></figure>\n'
+        f'    <figure class="mrf-figure">{hud_img}<figcaption>{esc(hud_caption)}</figcaption></figure>\n'
         '  </section>\n'
         '  <div id="heartopia_in_content" class="mrf-ad-slot"></div>\n'
         '  <section class="mrf-section" id="fake-codes">\n'
@@ -883,11 +934,11 @@ def build_game_passes(page: dict, codes_state: dict) -> str:
     faq = [
         {
             "q": "How much do all 23 My Ramen Factory Game Passes cost together?",
-            "a": "Buying all 23 official Game Passes costs exactly 1,414 Robux: 854 R$ for the 7 global passes, 200 R$ for all eight AutoSell Lobby passes (25 R$ each), and 360 R$ for all eight AutoManager Lobby passes (45 R$ each)."
+            "a": "Buying all 23 official Game Passes costs exactly 1,414 Robux: 854 R$ for the 7 non-lobby Store passes, 200 R$ for all eight AutoSell Lobby passes (25 R$ each), and 360 R$ for all eight AutoManager Lobby passes (45 R$ each)."
         },
         {
-            "q": "What is the best first Game Pass under 100 Robux?",
-            "a": "Billboard (50 R$) is the top sub-100 R$ permanent pick because it activates the 2x streetfront billboard right outside Lobby 1. Pair it with Speed (25 R$) or AutoSell Lobby1 (25 R$) for a 75-100 R$ starter loadout."
+            "q": "Which Game Passes have verified in-game floor pads right now?",
+            "a": "Live Classic Shoyu gameplay confirms three labeled pads: the streetfront Billboard pad (marked 2x, 50 R$), the pink Auto Sell pad (marked This kitchen, 25 R$ for Lobby 1), and the pink Manager pad (marked This kitchen, 45 R$ for Lobby 1). All 23 official Roblox API pass descriptions are blank, so verify Speed, Rush, VIP, Master Chef, Investor, and Thief inside the in-game Shop popup before buying."
         },
         {
             "q": "Why are there 8 separate AutoManager and AutoSell passes?",
@@ -895,7 +946,7 @@ def build_game_passes(page: dict, codes_state: dict) -> str:
         },
         {
             "q": "Are Starter Pack (10 R$), 2x Cash (20 R$), and Ramen Party (50 R$) Game Passes?",
-            "a": "No. Those three buttons on the right-hand HUD are separate in-game developer products, not part of the 23 permanent Game Passes listed on the Roblox Store tab."
+            "a": "No. Those three buttons on the right-hand HUD are separate in-game products, not part of the 23 Store Game Passes listed on Place 88428786036914."
         }
     ]
 
@@ -954,10 +1005,10 @@ def build_game_passes(page: dict, codes_state: dict) -> str:
         '  <section class="mrf-section" id="lobby-warning">\n'
         '    <h2>Per-Room Warning: AutoSell &amp; AutoManager (Lobby 1-8)</h2>\n'
         '    <p>Sixteen of the twenty-three official passes are tied to single rooms: <strong>AutoSell Lobby1-8</strong> (25 R$ each, 200 R$ total) and <strong>AutoManager Lobby1-8</strong> (45 R$ each, 360 R$ total). Inside Classic Shoyu, both pink floor mats explicitly display <code>This kitchen</code>. Always verify which room number you are standing in before purchasing from the Roblox Store page, or step directly on the pink pad inside that room so the game prompts the matching Lobby ID.</p>\n'
-        '    <h3>Best Buy Order by Robux Tier</h3>\n'
+        '    <h3>Evidence Scope &amp; Budget Tiers</h3>\n'
         '    <div class="mrf-card-grid">\n'
-        '      <div class="mrf-info-card"><h3>50-100 R$ Budget</h3><p>Buy <strong>Billboard (50 R$)</strong> first for the 2x streetfront boost, then add <strong>Speed (25 R$)</strong> and <strong>AutoSell Lobby1 (25 R$)</strong> for 100 R$ total.</p></div>\n'
-        '      <div class="mrf-info-card"><h3>150-300 R$ Budget</h3><p>Add <strong>AutoManager Lobby1 (45 R$)</strong> and <strong>Rush (30 R$)</strong>, then step up to <strong>VIP (100 R$)</strong> or <strong>Master Chef (150 R$)</strong> once Expand #2 (Chicken Ramen) opens.</p></div>\n'
+        '      <div class="mrf-info-card"><h3>50-100 R$ (Observed Pads First)</h3><p>Start with passes verified directly on Lobby 1 floor pads: <strong>Billboard (50 R$, labeled 2x)</strong> and <strong>AutoSell Lobby1 (25 R$, This kitchen)</strong>, or check <strong>Speed (25 R$)</strong> in Shop first.</p></div>\n'
+        '      <div class="mrf-info-card"><h3>120-300 R$ (Verify Blank API Passes First)</h3><p>Add <strong>AutoManager Lobby1 (45 R$)</strong> for Lobby 1 management. Because official Roblox API descriptions are blank for Rush (30 R$), VIP (100 R$), Master Chef (150 R$), Investor (200 R$), and Thief (299 R$), always inspect their in-game Shop tooltips before spending.</p></div>\n'
         '    </div>\n'
         '  </section>\n'
         '  <section class="mrf-section" id="hud-packs">\n'
@@ -1057,22 +1108,22 @@ def build_upgrades(page: dict, codes_state: dict) -> str:
         '  </section>\n'
         '  <div id="heartopia_in_content" class="mrf-ad-slot"></div>\n'
         '  <section class="mrf-section" id="profit-calc">\n'
-        '    <h2>Ramen Profit &amp; Upgrade Payback Calculator</h2>\n'
-        '    <p>Formula: <code>Net per Bowl = Bowl Value × Cash Multiplier</code>, <code>Cash per Trip = Net per Bowl × Stack Size</code>, <code>Bowls Needed = ceil(Target Cost ÷ Net per Bowl)</code>. Adjust your Classic Shoyu stats below:</p>\n'
+        '    <h2>Ramen Cash Funding &amp; Payback Calculator</h2>\n'
+        '    <p><strong>Funding basis (full bowl revenue):</strong> <code>Cash per Bowl = Bowl Value × Multiplier</code>, <code>Max Cash per Trip = Cash per Bowl × Stack</code>, <code>Bowls to Fund Target = ceil(Target Cost ÷ Cash per Bowl)</code>. <strong>Incremental payback (separate basis):</strong> Ramen Value Lv.1 ($40) adds +$2.50/bowl, so paying back its cost from the extra gain alone takes <code>$40 ÷ $2.50 = 16 bowls</code> (whereas funding $40 from full $22.50 bowl revenue takes 2 bowls).</p>\n'
         '    <form id="mrf-profit-calc" onsubmit="return false;">\n'
         '      <div class="mrf-calc-grid">\n'
-        '        <div class="mrf-field"><label for="mrf-bowl-value">Bowl Value ($)</label><select id="mrf-bowl-value"><option value="20" selected>$20.00 (Base Classic Shoyu)</option><option value="22.5">$22.50 (Ramen Value Lv.1)</option><option value="25">$25.00 (Higher Tier)</option><option value="30">$30.00 (Upgraded / Special)</option><option value="40">$40.00 (Late Lobby 1)</option></select></div>\n'
-        '        <div class="mrf-field"><label for="mrf-stack-size">Bowls Carried per Trip (Stack)</label><input id="mrf-stack-size" type="number" min="1" max="20" value="6"></div>\n'
-        '        <div class="mrf-field"><label for="mrf-cash-mult">Cash Boost Multiplier</label><select id="mrf-cash-mult"><option value="1" selected>1x (Free-to-Play Base)</option><option value="2">2x (Billboard 2x or 2x Cash)</option><option value="4">4x (Combined 2x + 2x)</option></select></div>\n'
-        '        <div class="mrf-field"><label for="mrf-target-cost">Target Unlock Goal</label><select id="mrf-target-cost"><option value="20">Dough Chef ($20)</option><option value="40">Ramen Value / Worker Speed ($40)</option><option value="60" selected>Noodle Chef ($60)</option><option value="80">Restocker Speed ($80)</option><option value="90">Counter Limit 20-&gt;30 ($90)</option><option value="120">Stack Limit 6-&gt;8 ($120)</option><option value="180">Soup Chef ($180)</option><option value="300">Restocker ($300)</option><option value="560">All 4 Staff Combined ($560)</option></select></div>\n'
+        '        <div class="mrf-field"><label for="mrf-bowl-value">Bowl Value ($)</label><select id="mrf-bowl-value"><option value="20" selected>$20.00 (Base Classic Shoyu)</option><option value="22.5">$22.50 (Ramen Value Lv.1)</option><option value="25">$25.00 (Higher Tier Scenario)</option><option value="30">$30.00 (Mid Scenario)</option><option value="40">$40.00 (Late Lobby 1 Scenario)</option></select></div>\n'
+        '        <div class="mrf-field"><label for="mrf-stack-size">Max Bowls Carried per Trip (Stack)</label><input id="mrf-stack-size" type="number" min="1" max="20" value="6"></div>\n'
+        '        <div class="mrf-field"><label for="mrf-cash-mult">Cash Multiplier (Scenario)</label><select id="mrf-cash-mult"><option value="1" selected>1x (Free-to-Play Base)</option><option value="2">2x (Observed 2x Pad / 2x Cash)</option><option value="4">4x (What-If Scenario — Stacking Unverified)</option></select></div>\n'
+        '        <div class="mrf-field"><label for="mrf-target-cost">Target Unlock to Fund</label><select id="mrf-target-cost"><option value="20">Dough Chef ($20)</option><option value="40">Ramen Value / Worker Speed ($40)</option><option value="60" selected>Noodle Chef ($60)</option><option value="80">Restocker Speed ($80)</option><option value="90">Counter Limit 20-&gt;30 ($90)</option><option value="120">Stack Limit 6-&gt;8 ($120)</option><option value="180">Soup Chef ($180)</option><option value="300">Restocker ($300)</option><option value="560">All 4 Staff Combined ($560)</option></select></div>\n'
         '      </div>\n'
         '      <div class="mrf-calc-results">\n'
         '        <div class="mrf-stat-card"><span class="mrf-stat-label">Cash per Bowl</span><span id="mrf-out-bowl-net" class="mrf-stat-val">$20</span></div>\n'
-        '        <div class="mrf-stat-card"><span class="mrf-stat-label">Cash per Full Trip</span><span id="mrf-out-trip-cash" class="mrf-stat-val">$120</span></div>\n'
-        '        <div class="mrf-stat-card"><span class="mrf-stat-label">Bowls Needed</span><span id="mrf-out-bowls-needed" class="mrf-stat-val">3 bowls</span></div>\n'
-        '        <div class="mrf-stat-card"><span class="mrf-stat-label">Street Trips Needed</span><span id="mrf-out-trips-needed" class="mrf-stat-val">1 trip</span></div>\n'
+        '        <div class="mrf-stat-card"><span class="mrf-stat-label">Max Cash / Trip</span><span id="mrf-out-trip-cash" class="mrf-stat-val">$120</span></div>\n'
+        '        <div class="mrf-stat-card"><span class="mrf-stat-label">Bowls to Fund</span><span id="mrf-out-bowls-needed" class="mrf-stat-val">3 bowls</span></div>\n'
+        '        <div class="mrf-stat-card"><span class="mrf-stat-label">Trips Needed</span><span id="mrf-out-trips-needed" class="mrf-stat-val">1 trip</span></div>\n'
         '      </div>\n'
-        '      <p id="mrf-out-profit-note" class="mrf-count-line" style="margin-top:12px;" aria-live="polite">At $20/bowl and 6 bowls per street trip, reaching $60 requires 3 sold bowls (1 full street-stall delivery).</p>\n'
+        '      <p id="mrf-out-profit-note" class="mrf-count-line" style="margin-top:12px;" aria-live="polite">Funding basis (full bowl revenue): at $20/bowl and up to 6 bowls/trip, funding $60 takes 3 sold bowls across 1 street-stall trip (final trip partial). Note: incremental payback for Ramen Value Lv.1 ($40 / +$2.50 gain) is 16 bowls.</p>\n'
         '    </form>\n'
         '  </section>\n'
         '  <div id="heartopia_in_content_2" class="mrf-ad-slot"></div>\n'
@@ -1201,12 +1252,28 @@ def run_self_test() -> None:
     assert sum(1 for p in gps if p["group"] == "autosell") == 8
     assert sum(1 for p in gps if p["group"] == "automanager") == 8
 
-    # 2. Verify 3-state codes lifecycle (unlaunched, active + needs_review, live_zero)
-    base = copy.deepcopy(CODES_DATA)
-    st_unlaunched = resolve_codes_state(base, parse_iso_utc("2026-12-29T12:00:00Z"))
-    assert st_unlaunched["state_mode"] == "unlaunched" and st_unlaunched["active_count"] == 0
+    # 2. Verify 4-state codes lifecycle using isolated in-memory fixtures (independent of live CODES_DATA)
+    wrong_sample = copy.deepcopy(CODES_DATA["wrong_game_codes"])
+    hub_page = next(p for p in PAGES_DATA["pages"] if p["slug"] == "")
+    codes_page = next(p for p in PAGES_DATA["pages"] if p["slug"] == "codes")
 
-    sim_live = {
+    # 2a. Unlaunched fixture
+    fix_unlaunched = {
+        "game": "My Ramen Factory",
+        "live": False,
+        "redeem_ui_present": False,
+        "updated": "2026-12-29",
+        "codes": [],
+        "expired": [],
+        "wrong_game_codes": wrong_sample,
+    }
+    st_un = resolve_codes_state(fix_unlaunched, parse_iso_utc("2026-12-29T12:00:00Z"))
+    assert st_un["state_mode"] == "unlaunched" and st_un["active_count"] == 0
+    html_un_codes = build_codes(codes_page, st_un)
+    assert "No codes released yet" in html_un_codes and "no visible Codes button" in html_un_codes
+
+    # 2b. Active fixture (redeem_ui_present=True + review_by triggered + future code filtered out)
+    fix_live = {
         "game": "My Ramen Factory",
         "live": True,
         "redeem_ui_present": True,
@@ -1216,18 +1283,38 @@ def run_self_test() -> None:
             {"code": "FUTURE", "reward": "$999", "added": "2027-02-01"},
         ],
         "expired": [],
-        "wrong_game_codes": base["wrong_game_codes"],
+        "wrong_game_codes": wrong_sample,
     }
-    st_active = resolve_codes_state(sim_live, parse_iso_utc("2027-01-05T00:00:00Z"))
+    st_active = resolve_codes_state(fix_live, parse_iso_utc("2027-01-05T00:00:00Z"))
     assert st_active["state_mode"] == "active" and st_active["active_count"] == 1 and st_active["needs_review"] == 1
-    codes_page = next(p for p in PAGES_DATA["pages"] if p["slug"] == "codes")
-    html_active = build_codes(codes_page, st_active)
-    assert "RAMEN100K" in html_active and "FUTURE" not in html_active and "Needs re-check" in html_active
+    html_act_hub = build_hub(hub_page, st_active)
+    html_act_codes = build_codes(codes_page, st_active)
+    assert "RAMEN100K" in html_act_codes and "FUTURE" not in html_act_codes and "Needs re-check" in html_act_codes
+    assert "No visible Codes HUD button" not in html_act_hub
+    assert "0 active" not in html_act_codes.lower() and "no codes released yet" not in html_act_codes.lower()
+    assert "no visible codes button on the live hud" not in html_act_codes.lower()
 
-    st_zero = resolve_codes_state(sim_live, parse_iso_utc("2027-01-11T00:00:00Z"))
-    assert st_zero["state_mode"] == "live_zero" and st_zero["active_count"] == 0 and len(st_zero["expired"]) == 1
-    html_zero = build_codes(codes_page, st_zero)
-    assert "No active codes" in html_zero and "RAMEN100K" in html_zero
+    # 2c. Live-zero with expired archive
+    st_zero_exp = resolve_codes_state(fix_live, parse_iso_utc("2027-01-11T00:00:00Z"))
+    assert st_zero_exp["state_mode"] == "live_zero" and st_zero_exp["active_count"] == 0 and len(st_zero_exp["expired"]) == 1
+    html_ze_codes = build_codes(codes_page, st_zero_exp)
+    assert "No active codes" in html_ze_codes and "RAMEN100K" in html_ze_codes
+
+    # 2d. Live-zero with empty archive (must NOT claim earlier codes expired)
+    fix_zero_empty = {
+        "game": "My Ramen Factory",
+        "live": True,
+        "redeem_ui_present": True,
+        "updated": "2027-01-05",
+        "codes": [],
+        "expired": [],
+        "wrong_game_codes": wrong_sample,
+    }
+    st_zero_empty = resolve_codes_state(fix_zero_empty, parse_iso_utc("2027-01-05T00:00:00Z"))
+    assert st_zero_empty["state_mode"] == "live_zero" and len(st_zero_empty["expired"]) == 0
+    html_zempty_codes = build_codes(codes_page, st_zero_empty)
+    html_zempty_hub = build_hub(hub_page, st_zero_empty)
+    assert "previous code(s) expired" not in html_zempty_codes and "earlier code(s) are archived as expired" not in html_zempty_hub
 
     # 3. Verify Robux planner & Profit calculator truth tables
     plan_lobby1 = compute_robux_plan(["speed", "billboard"], 1, 1, 150)

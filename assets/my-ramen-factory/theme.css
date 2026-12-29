@@ -70,6 +70,15 @@ body.mrf-theme :focus-visible {
   outline-offset: 2px;
 }
 
+.mrf-header :focus-visible,
+.mrf-hero :focus-visible,
+.site-footer :focus-visible,
+.mrf-stat-card :focus-visible {
+  outline: 3px solid #f5b942;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(14, 26, 39, 0.85);
+}
+
 .mrf-skip {
   position: absolute;
   left: -9999px;

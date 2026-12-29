@@ -13,7 +13,7 @@
     "created_date": "2026-12-16",
     "updated_date": "2026-12-28",
     "checked_date": "2026-12-29",
-    "visits_snapshot": "100,350+",
+    "visits_snapshot": "100,324+",
     "rating_snapshot": "84.8% (67 up / 12 down)",
     "max_players": 6,
     "badge_count": 0,
@@ -27,7 +27,7 @@
     "hub_url": "/my-ramen-factory/",
     "icon": "/assets/my-ramen-factory/icons/game-icon.webp",
     "contact_email": "contact@heartopia.life",
-    "tagline": "Independent Roblox guide hub for My Ramen Factory: 6-step kitchen routes, staff hiring order, all 23 official Game Passes, and cash payback calculators.",
+    "tagline": "Independent Roblox guide hub for My Ramen Factory: 6-step kitchen routes, staff hiring order, all 23 official Game Passes, and cash funding calculators.",
     "disclaimer": "Unofficial fan guide on Heartopia.Life. Not affiliated with or endorsed by SushiFood Industry or Roblox Corporation."
   },
   "nav": [
@@ -41,13 +41,13 @@
     {
       "date": "2026-12-29",
       "label": "Codes HUD Check",
-      "summary": "Verified 0 active codes and no in-game Codes menu across Shop, Index, and Settings; added wrong-game code list.",
+      "summary": "Verified 0 active codes in the official Roblox description and no visible Codes button on the live HUD; added wrong-game code filter.",
       "url": "/my-ramen-factory/codes/"
     },
     {
       "date": "2026-12-29",
       "label": "All 23 Game Passes Indexed",
-      "summary": "Mapped all 7 global passes (854 R$), 8 AutoSell Lobby passes (200 R$), and 8 AutoManager Lobby passes (360 R$).",
+      "summary": "Mapped all 7 global passes (854 R$), 8 AutoSell Lobby passes (200 R$), and 8 AutoManager Lobby passes (360 R$) from Roblox API.",
       "url": "/my-ramen-factory/game-passes/"
     },
     {
@@ -80,10 +80,10 @@
       "slug": "codes",
       "url": "/my-ramen-factory/codes/",
       "title": "Codes Status & Fake Code Filter",
-      "badge": "UPDATED DAILY",
+      "badge": "CHECKED DEC 29",
       "featured": false,
       "icon": "/assets/my-ramen-factory/icons/gp-rush.webp",
-      "desc": "0 active codes as of Dec 29, 2026 (no Codes HUD button yet). Skip Ramen Simulator / Make Ramen to Get Rich fakes and start with Dough Chef ($20)."
+      "desc": "0 active codes listed as of Dec 29, 2026 (no visible Codes HUD button). Skip Ramen Simulator / Make Ramen to Get Rich fakes and start with Dough Chef ($20)."
     },
     {
       "slug": "upgrades-profit-calculator",
@@ -92,7 +92,7 @@
       "badge": "CALCULATOR",
       "featured": false,
       "icon": "/assets/my-ramen-factory/icons/gp-investor.webp",
-      "desc": "Compare Classic Shoyu wall upgrades ($40-$120), 4 staff hires ($20-$300), House Specials, and calculate exact bowls needed for your next unlock."
+      "desc": "Compare Classic Shoyu wall upgrades ($40-$120), 4 staff hires ($20-$300), House Specials, and calculate exact bowls to fund your next unlock."
     },
     {
       "slug": "game-passes-lobby",
@@ -110,7 +110,7 @@
       "badge": "EARLY GAME",
       "featured": false,
       "icon": "/assets/my-ramen-factory/icons/gp-autosell.webp",
-      "desc": "Automate Classic Shoyu fast: Dough Chef ($20) -> Noodle Chef ($60) -> Soup Chef ($180) -> Restocker ($300), then push to Expand #2 Chicken Ramen."
+      "desc": "Automate Classic Shoyu cooking & flour fast: Dough Chef ($20) -> Noodle Chef ($60) -> Soup Chef ($180) -> Restocker ($300), then push to Expand #2 Chicken Ramen."
     }
   ],
   "pages": [
@@ -119,7 +119,7 @@
       "url": "/my-ramen-factory/",
       "format": "hub",
       "title": "My Ramen Factory Guide & Wiki: Codes, Passes & Calc",
-      "description": "My Ramen Factory Roblox guide (Dec 29, 2026): codes status, 6-step Classic Shoyu kitchen loop, all 23 Game Passes planner, staff order & profit calculator.",
+      "description": "My Ramen Factory Roblox guide (Dec 29, 2026): codes status, 6-step Classic Shoyu kitchen loop, all 23 Game Passes planner, staff order & cash calculator.",
       "h1": "My Ramen Factory Guide & Wiki",
       "og_image": "/assets/my-ramen-factory/promo/hero-conveyor.webp",
       "section": "Hub",
@@ -132,7 +132,7 @@
       "url": "/my-ramen-factory/codes/",
       "format": "codes",
       "title": "My Ramen Factory Codes (Dec 2026): Status & Free Cash",
-      "description": "Checked My Ramen Factory codes status (Dec 29, 2026): 0 active codes and no Codes HUD button yet. Avoid fake codes from other ramen games and grow faster.",
+      "description": "Checked My Ramen Factory codes status (Dec 29, 2026): 0 active codes and no visible Codes HUD button. Avoid fake codes from other ramen games and grow faster.",
       "h1": "My Ramen Factory Codes (December 2026)",
       "og_image": "/assets/my-ramen-factory/frames/hud-street-stall.webp",
       "section": "Core Guides",
@@ -171,7 +171,7 @@
       "url": "/my-ramen-factory/upgrades-profit-calculator/",
       "format": "database",
       "title": "My Ramen Factory Upgrades, Staff & Profit Calculator",
-      "description": "Compare all 11 verified Classic Shoyu upgrades & staff hires ($20-$300), House Specials, and calculate exact bowls and trips needed for your next unlock.",
+      "description": "Compare all 11 verified Classic Shoyu upgrades & staff hires ($20-$300), House Specials, and calculate exact bowls and trips to fund your next unlock.",
       "h1": "My Ramen Factory Upgrades, Staff ROI & Profit Calculator",
       "og_image": "/assets/my-ramen-factory/frames/upgrades-staff-expand.webp",
       "section": "Databases & Tools",
@@ -197,7 +197,7 @@
       "url": "/my-ramen-factory/contact/",
       "format": "other",
       "title": "Contact & Corrections — My Ramen Factory Guide",
-      "description": "Report new My Ramen Factory codes, Lobby 2-8 room unlock costs, or Game Pass price updates directly to the Heartopia.Life editorial inbox.",
+      "description": "Report new My Ramen Factory codes, Lobby 2-8 room unlock costs, or Game Pass details directly to the Heartopia.Life editorial inbox.",
       "h1": "Contact & Corrections",
       "og_image": "/assets/my-ramen-factory/promo/hero-conveyor.webp",
       "section": "Trust",
@@ -257,12 +257,11 @@
       "name": "Speed",
       "group": "global",
       "group_label": "Global Pass",
-      "scope": "All rooms (character movement)",
+      "scope": "Official Store pass (API desc blank)",
       "price": 25,
       "icon": "/assets/my-ramen-factory/icons/gp-speed.webp",
-      "priority": "Best Budget",
-      "effect": "Increases player movement speed between the mixing tub, plating rack, and street counter.",
-      "verdict": "Best cheap pass under 50 R$ if you actively carry trays and haul flour sacks before hiring Restocker."
+      "priority": "Entry Tier",
+      "verdict": "Lowest-cost non-lobby pass (25 R$). Official Roblox API description is blank; check the in-game Shop prompt before purchasing."
     },
     {
       "id": 2124085202,
@@ -270,12 +269,11 @@
       "name": "Rush",
       "group": "global",
       "group_label": "Global Pass",
-      "scope": "Global customer / service pace",
+      "scope": "Official Store pass (API desc blank)",
       "price": 30,
       "icon": "/assets/my-ramen-factory/icons/gp-rush.webp",
-      "priority": "High Value",
-      "effect": "Accelerates ramen shop rush/service flow so stocked street counters clear faster.",
-      "verdict": "Strong 30 R$ pick once your street counter stays stocked with bowls."
+      "priority": "Entry Tier",
+      "verdict": "30 R$ Store pass; official Roblox API description is blank. Verify the exact rush/timer effect in the in-game Shop popup before buying."
     },
     {
       "id": 2123967428,
@@ -283,12 +281,11 @@
       "name": "Billboard",
       "group": "global",
       "group_label": "Global Pass",
-      "scope": "Streetfront 2x sign pad",
+      "scope": "Streetfront pad (in-game label: 2x)",
       "price": 50,
       "icon": "/assets/my-ramen-factory/icons/gp-billboard.webp",
-      "priority": "Top Pick",
-      "effect": "Activates the streetfront Billboard pad marked 2x beside your main counter to attract traffic and boost revenue.",
-      "verdict": "Highest-impact sub-100 R$ permanent pass visible right outside your starting Classic Shoyu stall."
+      "priority": "Observed 2x Pad",
+      "verdict": "Matches the streetfront Billboard pad labeled 2x right outside Classic Shoyu. Official API description is blank; confirm boost scope on the pad prompt."
     },
     {
       "id": 2128064376,
@@ -296,12 +293,11 @@
       "name": "VIP",
       "group": "global",
       "group_label": "Global Pass",
-      "scope": "Account-wide VIP perks",
+      "scope": "Official Store pass (API desc blank)",
       "price": 100,
       "icon": "/assets/my-ramen-factory/icons/gp-vip.webp",
       "priority": "Mid Tier",
-      "effect": "Permanent VIP status badge and account-wide shop perks across all factory rooms.",
-      "verdict": "Solid mid-budget milestone once you already have Speed or Billboard."
+      "verdict": "100 R$ VIP Store pass. Official API description is blank; inspect the exact VIP perks inside the in-game Shop menu before committing."
     },
     {
       "id": 2128094350,
@@ -309,12 +305,11 @@
       "name": "Master Chef",
       "group": "global",
       "group_label": "Global Pass",
-      "scope": "Account-wide cooking tier",
+      "scope": "Official Store pass (API desc blank)",
       "price": 150,
       "icon": "/assets/my-ramen-factory/icons/gp-master-chef.webp",
       "priority": "Mid Tier",
-      "effect": "Upgrades your chef rank for faster/higher-tier kitchen production across your ramen empire.",
-      "verdict": "Best bought when expanding past Classic Shoyu into Chicken Ramen (#2) and later rooms."
+      "verdict": "150 R$ mid-tier Store pass. Official API description is blank; confirm whether its bonus applies globally or per-station in the in-game Shop."
     },
     {
       "id": 2126952953,
@@ -322,12 +317,11 @@
       "name": "Investor",
       "group": "global",
       "group_label": "Global Pass",
-      "scope": "Account-wide cash scaling",
+      "scope": "Official Store pass (API desc blank)",
       "price": 200,
       "icon": "/assets/my-ramen-factory/icons/gp-investor.webp",
-      "priority": "Late Game",
-      "effect": "Premium economy pass focused on faster factory cash scaling for multi-room expansion.",
-      "verdict": "Save for mid-to-late play when room expansion costs jump sharply."
+      "priority": "High Tier",
+      "verdict": "200 R$ premium Store pass. Official API description is blank; wait until you verify its exact cash rate in-game before spending 200 R$."
     },
     {
       "id": 2123609975,
@@ -335,12 +329,11 @@
       "name": "Thief",
       "group": "global",
       "group_label": "Global Pass",
-      "scope": "Multiplayer PvP / raid interaction",
+      "scope": "Official Store pass (API desc blank)",
       "price": 299,
       "icon": "/assets/my-ramen-factory/icons/gp-thief.webp",
-      "priority": "Optional / Fun",
-      "effect": "Most expensive single pass (299 R$); adds Thief interaction tools in 6-player servers.",
-      "verdict": "Skip if you only want efficient solo factory income; buy only for multiplayer mischief."
+      "priority": "Highest Price",
+      "verdict": "Most expensive single pass on Place 88428786036914 (299 R$). Official API description is blank; verify its exact in-game mechanics in Shop first."
     },
     {
       "id": 2127162962,
@@ -348,12 +341,11 @@
       "name": "AutoSell Lobby1",
       "group": "autosell",
       "group_label": "AutoSell (Per-Room)",
-      "scope": "Lobby 1 (Classic Shoyu) only",
+      "scope": "Lobby 1 (Classic Shoyu) — pad reads This kitchen",
       "price": 25,
       "icon": "/assets/my-ramen-factory/icons/gp-autosell.webp",
-      "priority": "Starter Auto",
-      "effect": "Activates the pink Auto Sell pad inside Lobby 1 so bowls sell automatically without manual street trips.",
-      "verdict": "Great 25 R$ starter automation specifically for Room #1 (Classic Shoyu)."
+      "priority": "Lobby 1 Pad",
+      "verdict": "Matches the pink Auto Sell (This kitchen) floor pad inside Lobby 1. Sold per room (25 R$), not factory-wide."
     },
     {
       "id": 2123603967,
@@ -365,8 +357,7 @@
       "price": 25,
       "icon": "/assets/my-ramen-factory/icons/gp-autosell.webp",
       "priority": "Per-Room",
-      "effect": "Enables automatic bowl sales exclusively inside Lobby 2 once you unlock the Expand #2 door.",
-      "verdict": "Do not buy before unlocking Room #2; it does not apply to Lobby 1."
+      "verdict": "Per-room AutoSell pass for Lobby 2. Do not buy before unlocking the Expand #2 door; it does not apply to Lobby 1."
     },
     {
       "id": 2127308515,
@@ -378,8 +369,7 @@
       "price": 25,
       "icon": "/assets/my-ramen-factory/icons/gp-autosell.webp",
       "priority": "Per-Room",
-      "effect": "Enables automatic bowl sales exclusively inside Lobby 3.",
-      "verdict": "Wait until Lobby 3 is unlocked and actively producing bowls."
+      "verdict": "Per-room AutoSell pass scoped to Lobby 3. Wait until Lobby 3 is unlocked in-game."
     },
     {
       "id": 2124179295,
@@ -391,8 +381,7 @@
       "price": 25,
       "icon": "/assets/my-ramen-factory/icons/gp-autosell.webp",
       "priority": "Per-Room",
-      "effect": "Enables automatic bowl sales exclusively inside Lobby 4.",
-      "verdict": "Mid-game room automation; buy only when Lobby 4 is open."
+      "verdict": "Per-room AutoSell pass scoped to Lobby 4. Buy only after Lobby 4 opens."
     },
     {
       "id": 2123951359,
@@ -404,8 +393,7 @@
       "price": 25,
       "icon": "/assets/my-ramen-factory/icons/gp-autosell.webp",
       "priority": "Per-Room",
-      "effect": "Enables automatic bowl sales exclusively inside Lobby 5.",
-      "verdict": "Late-mid expansion pass; strictly tied to Lobby 5."
+      "verdict": "Per-room AutoSell pass scoped to Lobby 5. Buy only after Lobby 5 opens."
     },
     {
       "id": 2126929003,
@@ -417,8 +405,7 @@
       "price": 25,
       "icon": "/assets/my-ramen-factory/icons/gp-autosell.webp",
       "priority": "Per-Room",
-      "effect": "Enables automatic bowl sales exclusively inside Lobby 6.",
-      "verdict": "Late-game room pass; verify Lobby 6 is unlocked first."
+      "verdict": "Per-room AutoSell pass scoped to Lobby 6. Verify Lobby 6 is unlocked first."
     },
     {
       "id": 2127138970,
@@ -430,8 +417,7 @@
       "price": 25,
       "icon": "/assets/my-ramen-factory/icons/gp-autosell.webp",
       "priority": "Per-Room",
-      "effect": "Enables automatic bowl sales exclusively inside Lobby 7.",
-      "verdict": "Endgame automation for Lobby 7."
+      "verdict": "Per-room AutoSell pass scoped to Lobby 7. Leave until Lobby 7 is active."
     },
     {
       "id": 2128064389,
@@ -443,8 +429,7 @@
       "price": 25,
       "icon": "/assets/my-ramen-factory/icons/gp-autosell.webp",
       "priority": "Per-Room",
-      "effect": "Enables automatic bowl sales exclusively inside the final Lobby 8 kitchen.",
-      "verdict": "Final room AutoSell pass; leave until Lobby 8 is open."
+      "verdict": "Per-room AutoSell pass scoped to Lobby 8. Leave until the final room unlocks."
     },
     {
       "id": 2127800399,
@@ -452,12 +437,11 @@
       "name": "AutoManager Lobby1",
       "group": "automanager",
       "group_label": "AutoManager (Per-Room)",
-      "scope": "Lobby 1 (Classic Shoyu) only",
+      "scope": "Lobby 1 (Classic Shoyu) — pad reads This kitchen",
       "price": 45,
       "icon": "/assets/my-ramen-factory/icons/gp-automanager.webp",
-      "priority": "Starter Auto",
-      "effect": "Activates the pink Manager pad beside the entrance flour sacks in Lobby 1 to automate kitchen management.",
-      "verdict": "Pairs with AutoSell Lobby1 (70 R$ combined) for hands-free Lobby 1 operation."
+      "priority": "Lobby 1 Pad",
+      "verdict": "Matches the pink Manager (This kitchen) pad beside Lobby 1 flour sacks (45 R$). Pairs with AutoSell Lobby1 (70 R$ combined)."
     },
     {
       "id": 2128220338,
@@ -469,8 +453,7 @@
       "price": 45,
       "icon": "/assets/my-ramen-factory/icons/gp-automanager.webp",
       "priority": "Per-Room",
-      "effect": "Activates automated kitchen management exclusively inside Lobby 2 (Chicken Ramen).",
-      "verdict": "Buy only after unlocking the Expand #2 door."
+      "verdict": "Per-room AutoManager pass scoped to Lobby 2. Buy only after unlocking Expand #2."
     },
     {
       "id": 2124194973,
@@ -482,8 +465,7 @@
       "price": 45,
       "icon": "/assets/my-ramen-factory/icons/gp-automanager.webp",
       "priority": "Per-Room",
-      "effect": "Activates automated kitchen management exclusively inside Lobby 3.",
-      "verdict": "Per-room pass; skip until Lobby 3 is open."
+      "verdict": "Per-room AutoManager pass scoped to Lobby 3. Skip until Lobby 3 opens."
     },
     {
       "id": 2124183352,
@@ -495,8 +477,7 @@
       "price": 45,
       "icon": "/assets/my-ramen-factory/icons/gp-automanager.webp",
       "priority": "Per-Room",
-      "effect": "Activates automated kitchen management exclusively inside Lobby 4.",
-      "verdict": "Mid-game room automation tied to Lobby 4."
+      "verdict": "Per-room AutoManager pass scoped to Lobby 4. Buy only after Lobby 4 opens."
     },
     {
       "id": 2126869063,
@@ -508,8 +489,7 @@
       "price": 45,
       "icon": "/assets/my-ramen-factory/icons/gp-automanager.webp",
       "priority": "Per-Room",
-      "effect": "Activates automated kitchen management exclusively inside Lobby 5.",
-      "verdict": "Buy once Lobby 5 is unlocked."
+      "verdict": "Per-room AutoManager pass scoped to Lobby 5. Buy only after Lobby 5 opens."
     },
     {
       "id": 2128220340,
@@ -521,8 +501,7 @@
       "price": 45,
       "icon": "/assets/my-ramen-factory/icons/gp-automanager.webp",
       "priority": "Per-Room",
-      "effect": "Activates automated kitchen management exclusively inside Lobby 6.",
-      "verdict": "Late-game room pass for Lobby 6."
+      "verdict": "Per-room AutoManager pass scoped to Lobby 6. Buy only after Lobby 6 opens."
     },
     {
       "id": 2124085215,
@@ -534,8 +513,7 @@
       "price": 45,
       "icon": "/assets/my-ramen-factory/icons/gp-automanager.webp",
       "priority": "Per-Room",
-      "effect": "Activates automated kitchen management exclusively inside Lobby 7.",
-      "verdict": "Endgame automation pass for Lobby 7."
+      "verdict": "Per-room AutoManager pass scoped to Lobby 7. Leave until Lobby 7 is active."
     },
     {
       "id": 2128486322,
@@ -547,14 +525,13 @@
       "price": 45,
       "icon": "/assets/my-ramen-factory/icons/gp-automanager.webp",
       "priority": "Per-Room",
-      "effect": "Activates automated kitchen management exclusively inside Lobby 8.",
-      "verdict": "Final room automation pass; save until Lobby 8 unlocks."
+      "verdict": "Per-room AutoManager pass scoped to Lobby 8. Save until Lobby 8 unlocks."
     }
   ],
   "hud_shop_packs": [
-    {"name": "Starter Pack", "price": "10 R$", "position": "Right HUD (top)", "note": "Lowest-cost in-game starter offer; separate from the 23 permanent Game Passes."},
-    {"name": "2x Cash", "price": "20 R$", "position": "Right HUD (middle)", "note": "In-game cash boost button shown on the right sidebar."},
-    {"name": "Ramen Party", "price": "50 R$", "position": "Right HUD (bottom)", "note": "Event/server boost button shown at the bottom of the right sidebar."}
+    {"name": "Starter Pack", "price": "10 R$", "position": "Right HUD (top)", "note": "Lowest-cost in-game starter button shown on the right HUD; separate from the 23 Store Game Passes."},
+    {"name": "2x Cash", "price": "20 R$", "position": "Right HUD (middle)", "note": "In-game 2x Cash button shown on the right HUD; stacking with Billboard 2x is unverified."},
+    {"name": "Ramen Party", "price": "50 R$", "position": "Right HUD (bottom)", "note": "In-game Ramen Party button shown at the bottom of the right HUD."}
   ],
   "upgrades": [
     {
@@ -568,7 +545,7 @@
       "location": "Green floor pad beside rolling pin",
       "priority": "1st Buy",
       "icon": "/assets/my-ramen-factory/icons/gp-master-chef.webp",
-      "note": "Costs just 1 bowl of Classic Shoyu ($20). Hire immediately after your very first sale."
+      "note": "Funded by 1 Classic Shoyu bowl ($20). Hire immediately after your very first sale."
     },
     {
       "slug": "ramen-value",
@@ -577,11 +554,11 @@
       "cat_label": "Wall Upgrade",
       "cost": 40,
       "cost_display": "$40",
-      "tier_change": "$20 -> $22.50 / bowl (+12.5%)",
+      "tier_change": "$20 -> $22.50 / bowl (+$2.50, +12.5%)",
       "location": "Back wall (Classic Shoyu red panel)",
       "priority": "2nd Buy",
       "icon": "/assets/my-ramen-factory/icons/gp-investor.webp",
-      "note": "Pays itself back in 16 bowls sold at the +$2.50 gain, lifting every single sale afterward."
+      "note": "Funded by 2 base bowls ($40); incremental payback from the +$2.50 bonus alone takes 16 bowls ($40 / $2.50)."
     },
     {
       "slug": "worker-speed",
@@ -594,7 +571,7 @@
       "location": "Back wall (Classic Shoyu teal panel)",
       "priority": "3rd Buy",
       "icon": "/assets/my-ramen-factory/icons/gp-speed.webp",
-      "note": "Huge +40% speed jump for only $40; buy right before or right after Noodle Chef."
+      "note": "Strong +40% speed jump for $40 (funded by 2 bowls); buy right before or right after Noodle Chef."
     },
     {
       "slug": "noodle-chef",
@@ -633,7 +610,7 @@
       "location": "Back wall right & street stall purple board",
       "priority": "Mid Buy",
       "icon": "/assets/my-ramen-factory/icons/gp-autosell.webp",
-      "note": "Raises street stall capacity by +50% so stacked deliveries never bottleneck."
+      "note": "Raises street stall capacity by +50% so stacked deliveries do not bottleneck."
     },
     {
       "slug": "stack-limit",
@@ -672,7 +649,7 @@
       "location": "Green floor pad beside entrance flour sacks",
       "priority": "7th Buy",
       "icon": "/assets/my-ramen-factory/icons/gp-automanager.webp",
-      "note": "Stops the #1 early-game stall (running out of Flour 0/5) by hauling sacks automatically."
+      "note": "Stops the #1 early-game stall (running out of Flour 0/5) by hauling sacks automatically; plating and street delivery remain manual unless using paid pads."
     },
     {
       "slug": "house-specials",
@@ -704,7 +681,7 @@
   "home_faq": [
     {
       "q": "Are there any active My Ramen Factory codes right now?",
-      "a": "No. As of Dec 29, 2026, My Ramen Factory has 0 active codes and no code redemption button in the Shop, Index, or Settings menus. Skip codes like PETS, RELEASE, or COOKIE from unrelated ramen or factory games."
+      "a": "No. As of Dec 29, 2026, My Ramen Factory lists 0 active codes in its official Roblox description and shows no visible Codes button on the live HUD. Skip codes like PETS, RELEASE, or COOKIE from unrelated ramen or factory games."
     },
     {
       "q": "Do AutoManager and AutoSell Game Passes work across the whole factory?",
@@ -746,8 +723,8 @@
           {"label": "All 23 Game Passes Database", "url": "/my-ramen-factory/game-passes/"},
           {"label": "Robux Budget & Lobby Planner", "url": "/my-ramen-factory/game-passes/#robux-planner"},
           {"label": "Lobby 1-8 Per-Room Rule", "url": "/my-ramen-factory/game-passes/#lobby-warning"},
-          {"label": "Upgrades & Profit Calculator", "url": "/my-ramen-factory/upgrades-profit-calculator/"},
-          {"label": "Classic Shoyu Cash Payback Tool", "url": "/my-ramen-factory/upgrades-profit-calculator/#profit-calc"}
+          {"label": "Upgrades & Cash Funding Calc", "url": "/my-ramen-factory/upgrades-profit-calculator/"},
+          {"label": "Classic Shoyu Funding & Payback", "url": "/my-ramen-factory/upgrades-profit-calculator/#profit-calc"}
         ]
       }
     ],

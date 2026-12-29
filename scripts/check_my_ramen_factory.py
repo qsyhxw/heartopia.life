@@ -192,6 +192,19 @@ def verify_wiring() -> None:
     priv_html = (ROOT / "privacy/index.html").read_text(encoding="utf-8")
     require('id="my-ramen-factory"' in priv_html, "Missing #my-ramen-factory section in /privacy/index.html")
 
+    # Zero-orphan image check across all 7 section pages + root index.html
+    all_html = idx_html + "\n" + "\n".join(
+        (ROOT / (f"my-ramen-factory/{p['slug']}/index.html" if p["slug"] else "my-ramen-factory/index.html")).read_text(encoding="utf-8")
+        for p in PAGES_DATA["pages"]
+    )
+    disk_imgs = sorted(
+        "/" + str(fp.relative_to(ROOT)).replace("\\", "/")
+        for fp in (ROOT / "assets/my-ramen-factory").rglob("*")
+        if fp.is_file() and fp.suffix.lower() in {".webp", ".png", ".jpg", ".jpeg", ".svg"}
+    )
+    orphans = [img for img in disk_imgs if img not in all_html]
+    require(not orphans, f"Unreferenced orphan image asset(s) on disk: {orphans}")
+
 
 def main() -> None:
     verify_pages()

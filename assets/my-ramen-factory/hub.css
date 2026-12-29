@@ -491,8 +491,10 @@
   }
 
   .mrf-hero-frame img {
-    max-height: 148px;
-    object-position: center 22%;
+    max-height: 152px;
+    object-fit: contain;
+    background: #0e1a27;
+    object-position: center center;
   }
 
   .mrf-snapshot-strip {

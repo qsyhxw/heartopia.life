@@ -295,7 +295,7 @@
       }
       if (outSummary) {
         if (total === 0) {
-          outSummary.textContent = "Zero Robux selected. You can automate Lobby 1 completely with in-game cash ($20/$60/$180/$300 staff).";
+          outSummary.textContent = "Zero Robux selected. In-game cash hires automate Dough ($20), Noodles ($60), Soup ($180), and Flour restocking ($300), leaving only plating and street-stall delivery manual.";
         } else if (diff >= 0) {
           outSummary.textContent = "Fits your " + budget + " R$ budget (" + globalCost + " R$ global + " + roomCost + " R$ across " + sellRooms + " AutoSell & " + mgrRooms + " AutoManager lobbies).";
         } else {
@@ -365,7 +365,8 @@
       if (outBowlsNeed) outBowlsNeed.textContent = bowlsNeeded + " bowl" + (bowlsNeeded === 1 ? "" : "s");
       if (outTripsNeed) outTripsNeed.textContent = tripsNeeded + " trip" + (tripsNeeded === 1 ? "" : "s");
       if (outNote) {
-        outNote.textContent = "At $" + perBowl.toFixed(2).replace(/\.00$/, "") + "/bowl and " + stack + " bowls per street trip, reaching $" + target.toLocaleString("en-US") + " requires " + bowlsNeeded + " sold bowls (" + tripsNeeded + " full street-stall deliveries).";
+        var partialHint = bowlsNeeded % stack !== 0 ? " (final trip partial)" : "";
+        outNote.textContent = "Funding basis (full bowl revenue): at $" + perBowl.toFixed(2).replace(/\.00$/, "") + "/bowl and up to " + stack + " bowls/trip, funding $" + target.toLocaleString("en-US") + " takes " + bowlsNeeded + " sold bowl" + (bowlsNeeded === 1 ? "" : "s") + " across " + tripsNeeded + " street-stall trip" + (tripsNeeded === 1 ? "" : "s") + partialHint + ". Note: incremental payback for Ramen Value Lv.1 ($40 / +$2.50 gain) is 16 bowls.";
       }
     }
 
