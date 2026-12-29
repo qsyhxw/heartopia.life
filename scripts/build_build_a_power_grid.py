@@ -142,9 +142,14 @@ def resolve_codes_state(codes_data: dict, as_of: datetime) -> dict:
             f"Verified Build a Power Grid codes ({codes_data['updated']}): {active_count} active code(s) including {lead_code}, "
             "redemption steps, wrong-game codes to skip, and free Daily Crate rewards."
         )
+        redeem_hint = (
+            "Redeem them in the in-game Codes panel and skip wrong-game strings like UPDATE or CITY13."
+            if redeem_ui_present else
+            "Watch for the in-game Codes box rollout in the latest patch and skip wrong-game strings like UPDATE or CITY13."
+        )
         home_faq_first = {
             "q": "Are there any active Build a Power Grid codes right now?",
-            "a": f"Yes. As of {codes_data['updated']}, {active_count} active code(s) are listed (starting with {lead_code}). Redeem them in the in-game Codes panel and skip wrong-game strings like UPDATE or CITY13."
+            "a": f"Yes. As of {codes_data['updated']}, {active_count} active code(s) are listed (starting with {lead_code}). {redeem_hint}"
         }
     elif live and active_count == 0:
         state_mode = "live_zero"
@@ -195,7 +200,7 @@ def compute_grid_model(gen_w: float, base_load_w: float, batt_wh: float, night_m
     is_shortfall = night_need_wh > 0 and batt_wh < night_need_wh
     raw_pct = (batt_wh / night_need_wh) * 100.0 if night_need_wh > 0 else 100.0
     if is_shortfall:
-        coverage_pct = min(99, int(math.floor(raw_pct)))
+        coverage_pct = min(99, half_up_round(raw_pct))
         status = "Blackout Risk"
     else:
         coverage_pct = min(999, half_up_round(raw_pct))
@@ -290,7 +295,7 @@ def render_breadcrumbs(page: dict) -> str:
     )
 
 
-def render_related(page: dict) -> str:
+def render_related(page: dict, codes_state: dict | None = None) -> str:
     rel_slugs = page.get("related") or []
     if not rel_slugs:
         return ""
@@ -305,12 +310,13 @@ def render_related(page: dict) -> str:
     cards = []
     for s in rel_slugs:
         p = by_slug[s]
+        desc = codes_state["meta_desc"] if (s == "codes" and codes_state is not None) else p["description"]
         ic = img_tag(icon_map[s], "", loading="lazy")
         cards.append(
             f'<a class="bapg-related-card" href="{esc(p["url"])}">'
             f'{ic}<span class="bapg-related-body">'
             f'<span class="bapg-related-title">{esc(p["h1"])}</span>'
-            f'<span class="bapg-related-desc">{esc(p["description"])}</span>'
+            f'<span class="bapg-related-desc">{esc(desc)}</span>'
             '</span></a>'
         )
     return (
@@ -567,14 +573,20 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
             )
         active_tbody = "".join(code_rows)
         lead_text = f'{codes_state["active_count"]} active Build a Power Grid promo code(s) verified as of {CODES_DATA["updated"]}. Copy a code above and redeem it in-game, then claim your free yard Daily Crate.'
-        redeem_heading = "How to Redeem Codes"
+        redeem_heading = "How to Redeem Codes" if ui_present else "How to Redeem Codes (Menu Rollout Pending)"
         redeem_intro = (
             'Follow these steps to claim active Build a Power Grid promo codes in the latest build:'
+            if ui_present else
+            'Active codes are listed above, though the in-game Codes input box has not been verified in every server yet. Check for a new menu inside Shop (T) or Settings (K) after rejoining a fresh server:'
         )
         redeem_steps = (
             '      <li>Launch <a href="https://www.roblox.com/games/121110271775177/Build-a-Power-Grid" target="_blank" rel="noopener noreferrer">Build a Power Grid on Roblox</a> and verify the developer reads <strong>Garage Startup</strong>.</li>\n'
             '      <li>Open the in-game Codes panel (inside Shop [T] or Settings [K]) and paste an active string from the table above.</li>\n'
             '      <li>Confirm redemption and also grab the free yard <strong>Daily Crate</strong> for bonus starter parts.</li>\n'
+            if ui_present else
+            '      <li>Launch <a href="https://www.roblox.com/games/121110271775177/Build-a-Power-Grid" target="_blank" rel="noopener noreferrer">Build a Power Grid on Roblox</a> and join an updated server by <strong>Garage Startup</strong>.</li>\n'
+            '      <li>Check <strong>Shop (T)</strong> and <strong>Settings (K)</strong> once the developer activates the redemption box on live servers.</li>\n'
+            '      <li>Claim the free yard <strong>Daily Crate</strong> right away while waiting for the menu rollout.</li>\n'
         )
         hud_alt = "Build a Power Grid backyard showing left HUD buttons Shop, Browser, Phone, Grid alongside the free Daily Crate and Helix Turbine"
         hud_caption = "Build a Power Grid backyard layout showing the Shop (T), Browser (B), Phone (M), and Grid (P) sidebar next to the free Daily Crate shelf."
@@ -583,10 +595,17 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
             f'New promo codes are posted first in the <a href="{esc(PAGES_DATA["group_url"])}" target="_blank" rel="noopener noreferrer">Garage Startup Roblox Group</a> '
             'and the official experience description. This table tracks active and expired drops automatically.'
         )
-        faq_first = {
-            "q": "How do I redeem active Build a Power Grid codes?",
-            "a": "Launch Build a Power Grid by Garage Startup, open the in-game Codes box inside Shop (T) or Settings (K), enter an active code exactly as listed above, and submit to claim rewards."
-        }
+        faq_first = (
+            {
+                "q": "How do I redeem active Build a Power Grid codes?",
+                "a": "Launch Build a Power Grid by Garage Startup, open the in-game Codes box inside Shop (T) or Settings (K), enter an active code exactly as listed above, and submit to claim rewards."
+            }
+            if ui_present else
+            {
+                "q": "Where do I enter active Build a Power Grid codes?",
+                "a": "Join a freshly updated server by Garage Startup and check Shop (T) or Settings (K) once the developer enables the in-game redemption menu on live servers."
+            }
+        )
     elif mode == "live_zero":
         active_tbody = (
             f'<tr><td colspan="4"><strong>No active promo codes right now</strong> (updated {esc(CODES_DATA["updated"])}). '
@@ -597,11 +616,15 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         redeem_intro = (
             'The Build a Power Grid code system has previously released promo codes, but none are active right now. Use these steps as soon as the next code drops:'
             if ui_present else
-            'No active Build a Power Grid codes are live right now; check Shop (T) and Settings (K) when Garage Startup releases the next batch:'
+            'No active Build a Power Grid codes are live right now and no active redemption menu is currently exposed in the HUD. Watch for the next code update:'
         )
         redeem_steps = (
             '      <li>Launch <a href="https://www.roblox.com/games/121110271775177/Build-a-Power-Grid" target="_blank" rel="noopener noreferrer">Build a Power Grid on Roblox</a> and verify the developer reads <strong>Garage Startup</strong>.</li>\n'
             '      <li>Open the in-game Codes panel (inside Shop [T] or Settings [K]) once a new promo code is announced.</li>\n'
+            '      <li>Meanwhile, claim the free yard <strong>Daily Crate</strong> and check the expired archive below so you do not re-enter old strings.</li>\n'
+            if ui_present else
+            '      <li>Launch <a href="https://www.roblox.com/games/121110271775177/Build-a-Power-Grid" target="_blank" rel="noopener noreferrer">Build a Power Grid on Roblox</a> and verify the developer reads <strong>Garage Startup</strong>.</li>\n'
+            '      <li>Check <strong>Shop (T)</strong> and <strong>Settings (K)</strong> after future patch notes announce a re-enabled redemption box and new drop.</li>\n'
             '      <li>Meanwhile, claim the free yard <strong>Daily Crate</strong> and check the expired archive below so you do not re-enter old strings.</li>\n'
         )
         hud_alt = "Build a Power Grid backyard showing left HUD buttons Shop, Browser, Phone, Grid alongside the free Daily Crate and Helix Turbine"
@@ -732,13 +755,13 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         '  </section>\n'
         '  <div id="heartopia_in_content_3" class="bapg-ad-slot"></div>\n'
         f'  {render_faq_section(faq, "Build a Power Grid Codes FAQ")}\n'
-        f'  {render_related(page)}\n'
+        f'  {render_related(page, codes_state)}\n'
         '</main>'
     )
     return main, faq
 
 
-def render_beginner_page(page: dict) -> tuple[str, list[dict]]:
+def render_beginner_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
     f_crank = img_tag(
         "/assets/build-a-power-grid/frames/first-power-crank.webp",
         "FIRST POWER step 6 of 7 showing x5 Thin Cable in inventory and arrow directing the player to wire the Hand Crank to the battery",
@@ -866,13 +889,13 @@ def render_beginner_page(page: dict) -> tuple[str, list[dict]]:
         '  </section>\n'
         '  <div id="heartopia_in_content_3" class="bapg-ad-slot"></div>\n'
         f'  {render_faq_section(faq, "Beginner & Wiring FAQ")}\n'
-        f'  {render_related(page)}\n'
+        f'  {render_related(page, codes_state)}\n'
         '</main>'
     )
     return main, faq
 
 
-def render_night_report_page(page: dict) -> tuple[str, list[dict]]:
+def render_night_report_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
     badge_rows = []
     for b in PAGES_DATA["badges"]:
         ic = img_tag(b["icon"], "", loading="lazy", cls="bapg-entity-icon")
@@ -995,13 +1018,13 @@ def render_night_report_page(page: dict) -> tuple[str, list[dict]]:
         '  </section>\n'
         '  <div id="heartopia_in_content_3" class="bapg-ad-slot"></div>\n'
         f'  {render_faq_section(faq, "Night Report & Badges FAQ")}\n'
-        f'  {render_related(page)}\n'
+        f'  {render_related(page, codes_state)}\n'
         '</main>'
     )
     return main, faq
 
 
-def render_passes_calc_page(page: dict) -> tuple[str, list[dict]]:
+def render_passes_calc_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
     total_robux = sum(p["price"] for p in PAGES_DATA["game_passes"])
     pass_rows = []
     pass_checks = []
@@ -1138,7 +1161,7 @@ def render_passes_calc_page(page: dict) -> tuple[str, list[dict]]:
         '  </section>\n'
         '  <div id="heartopia_in_content_3" class="bapg-ad-slot"></div>\n'
         f'  {render_faq_section(faq, "Game Passes & Profit Calculator FAQ")}\n'
-        f'  {render_related(page)}\n'
+        f'  {render_related(page, codes_state)}\n'
         '</main>'
     )
     return main, faq
@@ -1212,13 +1235,13 @@ def build_all(as_of: datetime) -> list[Path]:
             written.append(out_path)
             continue
         elif slug == "beginner-wiring-guide":
-            main_html, faq = render_beginner_page(page)
+            main_html, faq = render_beginner_page(page, codes_state)
             out_path = ROOT / "build-a-power-grid/beginner-wiring-guide/index.html"
         elif slug == "night-report-contracts":
-            main_html, faq = render_night_report_page(page)
+            main_html, faq = render_night_report_page(page, codes_state)
             out_path = ROOT / "build-a-power-grid/night-report-contracts/index.html"
         elif slug == "gamepasses-profit-calculator":
-            main_html, faq = render_passes_calc_page(page)
+            main_html, faq = render_passes_calc_page(page, codes_state)
             out_path = ROOT / "build-a-power-grid/gamepasses-profit-calculator/index.html"
         elif slug == "about":
             main_html, faq = render_about_page(page)
@@ -1274,16 +1297,30 @@ def run_self_test() -> None:
     assert "Codes (0 Active)" in h0_html and "has not released any promo codes" in h0_html
     assert "No active promo codes released yet" in c0_html and "no Codes icon" in c0_html
 
-    # State 2: live=True + 1 active code (zero "no codes / no button" conflicts anywhere)
+    # State 2: live=True + 1 active code (zero "no codes / no button" conflicts across Hub, Codes, AND related guides)
+    beg_page = next(p for p in PAGES_DATA["pages"] if p["slug"] == "beginner-wiring-guide")
     h1_main, h1_faq = render_hub_page(hub_page, st_active)
     h1_html = render_shell(hub_page, h1_main, h1_faq)
     c1_eff = {**codes_page, "description": st_active["meta_desc"]}
     c1_main, c1_faq = render_codes_page(c1_eff, st_active)
     c1_html = render_shell(c1_eff, c1_main, c1_faq)
+    b1_main, b1_faq = render_beginner_page(beg_page, st_active)
+    b1_html = render_shell(beg_page, b1_main, b1_faq)
     for bad in ("Codes (0 Active)", "has not released any promo codes", "no Codes HUD button", "no Codes button", "no Codes icon", "No active promo codes released yet", "no code menu yet"):
         assert bad not in h1_html, f"Active hub HTML conflict: {bad}"
         assert bad not in c1_html, f"Active codes HTML conflict: {bad}"
+        assert bad not in b1_html, f"Active related guide HTML conflict: {bad}"
     assert "GRID100" in h1_html and "GRID100" in c1_html and 'data-copy-code="GRID100"' in c1_html
+
+    # State 2c: live=True + redeem_ui_present=False must NOT tell players to open the in-game Codes panel
+    sim_no_ui = copy.deepcopy(sim)
+    sim_no_ui["redeem_ui_present"] = False
+    st_act_no_ui = resolve_codes_state(sim_no_ui, parse_iso_utc("2027-01-02T12:00:00Z"))
+    c_no_ui_main, c_no_ui_faq = render_codes_page({**codes_page, "description": st_act_no_ui["meta_desc"]}, st_act_no_ui)
+    assert "Open the in-game Codes panel" not in c_no_ui_main and "open the in-game Codes box" not in c_no_ui_faq[0]["a"]
+    st_exp_no_ui = resolve_codes_state(sim_no_ui, parse_iso_utc("2027-01-11T00:00:00Z"))
+    ce_no_ui_main, _ = render_codes_page({**codes_page, "description": st_exp_no_ui["meta_desc"]}, st_exp_no_ui)
+    assert "Open the in-game Codes panel" not in ce_no_ui_main
 
     # State 3: live=True + 0 active (all expired; zero "not released yet / no code system launched" conflicts)
     h2_main, h2_faq = render_hub_page(hub_page, st_expired)
@@ -1291,20 +1328,25 @@ def run_self_test() -> None:
     c2_eff = {**codes_page, "description": st_expired["meta_desc"]}
     c2_main, c2_faq = render_codes_page(c2_eff, st_expired)
     c2_html = render_shell(c2_eff, c2_main, c2_faq)
+    b2_main, b2_faq = render_beginner_page(beg_page, st_expired)
+    b2_html = render_shell(beg_page, b2_main, b2_faq)
     for bad in ("No active promo codes released yet", "has not added a code redemption menu", "no code system has launched", "no Codes icon", "no code menu yet"):
         assert bad not in h2_html, f"Expired hub HTML conflict: {bad}"
         assert bad not in c2_html, f"Expired codes HTML conflict: {bad}"
+        assert bad not in b2_html, f"Expired related guide HTML conflict: {bad}"
     assert "GRID100" in c2_html and "No active promo codes right now" in c2_html
 
-    # 3. Calculator formula parity assertions (including B01 exact shortfall & half-up rounding boundaries)
+    # 3. Calculator formula parity assertions (including B01 exact shortfall & 98.5% -> 99% half-up parity)
     m1 = compute_grid_model(360, 60, 200, 5, 1, 50, True)
     assert m1["total_load_w"] == 180 and m1["net_w"] == 180 and m1["night_need_wh"] == 15.0 and m1["status"] == "Safe" and m1["rev_per_hr"] == 12.0, m1
     m2 = compute_grid_model(200, 100, 10, 10, 2, 40, False)
     assert m2["total_load_w"] == 340 and m2["net_w"] == -140 and m2["is_shortfall"] and m2["status"] == "Blackout Risk" and m2["rev_per_hr"] == 9.6, m2
-    # B01 regression: 110 Wh vs 110.4167 Wh (99.6226%) MUST be Blackout Risk & 99% (never rounded up to 100% Tight/Safe)
+    # B01a: 110 Wh vs 110.4167 Wh (99.6226%) MUST be Blackout Risk & 99% (never rounded up to 100% Tight/Safe)
     m_b01 = compute_grid_model(200, 125, 110, 53, 0, 50, False)
     assert m_b01["is_shortfall"] is True and m_b01["status"] == "Blackout Risk" and m_b01["coverage_pct"] == 99, m_b01
-    # Half-up parity check: 98.5% -> 99% in both Python & JS (avoid banker's rounding 98%)
+    # B01b: 98.5 Wh vs 100 Wh (98.5%) MUST be Blackout Risk & 99% in BOTH JS and Python (half-up rounding parity)
+    m_b01_half = compute_grid_model(200, 100, 98.5, 60, 0, 50, False)
+    assert m_b01_half["is_shortfall"] is True and m_b01_half["status"] == "Blackout Risk" and m_b01_half["coverage_pct"] == 99, m_b01_half
     assert half_up_round(98.5) == 99 and half_up_round(100.5) == 101
 
     # 4. Data integrity checks

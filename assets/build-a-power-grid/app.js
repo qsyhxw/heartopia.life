@@ -290,9 +290,10 @@
       var nightNeedWh = totalLoadW * nightHours;
       var isShortfall = nightNeedWh > 0 && battWh < nightNeedWh;
       var rawPct = nightNeedWh > 0 ? (battWh / nightNeedWh) * 100 : 100;
+      var roundedPct = Math.floor(rawPct + 0.5);
       var coveragePct = isShortfall
-        ? Math.min(99, Math.floor(rawPct))
-        : Math.min(999, Math.floor(rawPct + 0.5));
+        ? Math.min(99, roundedPct)
+        : Math.min(999, roundedPct);
       var isSafeMargin = !isShortfall && (nightNeedWh === 0 || battWh >= nightNeedWh * 1.2);
 
       // Theoretical continuous 120 W charger output converted to kWh/hour * $/kWh * multiplier
