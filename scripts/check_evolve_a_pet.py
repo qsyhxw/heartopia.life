@@ -66,7 +66,7 @@ def verify_pages() -> None:
             "loftia", "petit-planet", "witchbrook", "dreadmoor",
             "cozy-farm", "cozy-game", "run-man", "garden-horizons",
             "pull-a-seed", "bake-or-die", "build-a-school", "decorate-a-cake",
-            "build-a-power-grid",
+            "build-a-power-grid", "my-ramen-factory",
         ):
             require(f"/assets/{other}/" not in html, f"Foreign game asset '{other}' leaked into {rel}")
 

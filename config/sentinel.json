@@ -388,6 +388,27 @@
         "/my-ramen-factory/game-passes/ (23 项官方通行证核对与 Robux 预算规划器)",
         "/my-ramen-factory/upgrades-profit-calculator/ (11 项厨房升级与拉面筹资/回本计算器)"
       ]
+    },
+    {
+      "id": "evolve-a-pet-roblox-api",
+      "name": "Evolve A Pet Roblox 官方体验描述与更新哨兵 (Universe 10772162465)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10772162465",
+      "fields": [
+        "data.0.description",
+        "data.0.updated"
+      ],
+      "optional_fields": [
+        "data.0.isContentRestricted"
+      ],
+      "note": "仅监测 Evolve A Pet 官方体验简介（新兑换码与融合/新区域玩法变动）、客户端更新时间与公开可访问性状态，不自动改写页面。",
+      "affected": [
+        "/evolve-a-pet/ (专区首页状态栏、数据快照与 FAQ)",
+        "/evolve-a-pet/codes/ (兑换码上线状态、假码排雷与免费提速途径)",
+        "/evolve-a-pet/how-to-fuse-and-evolve/ (Fuse Machine 3 同种 Evo 6 合成 Evo 7 规则与进化收益样本)",
+        "/evolve-a-pet/beginner-guide/ (新手前 30 分钟路线、跑步机提速与 Luck/+1 Equip 槽位)",
+        "/evolve-a-pet/zones-pets-calculator/ (8 区域速度库、宠物变异表、2 项官方通行证与收益规划器)"
+      ]
     }
   ]
 }
