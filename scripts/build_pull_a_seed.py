@@ -1465,11 +1465,14 @@ def run_self_test() -> None:
     if [c["code"] for c in replay_26["active"]] != ["LUCKY"] or replay_26["expired_code_count"] != 0:
         raise RuntimeError(f"Replay 2026-12-26 expected active=['LUCKY'], expired=[], got {replay_26['active']} / {replay_26['expired']}")
     rep_html_26 = render_all_in_memory(PAGES_DATA, CODES_DATA, parse_iso_utc("2026-12-26T12:00:00Z"))["codes"]
-    if "Roblox snapshot December 28, 2026 08:47 UTC" not in rep_html_26:
-        raise RuntimeError("Historical replay missing explicit milestone snapshot UTC label")
-    # Same-day pre-snapshot instant (08:47:40Z < 08:47:41Z) must also carry snapshot label
-    pre_snap = resolve_codes_state(CODES_DATA, parse_iso_utc("2026-12-28T08:47:40Z"))
-    at_snap = resolve_codes_state(CODES_DATA, parse_iso_utc("2026-12-28T08:47:41Z"))
+    ms_snap_dt = parse_iso_utc(CODES_DATA["next_milestone"]["snapshot_utc"])
+    expected_snap_label = f"Roblox snapshot {fmt_long_date(ms_snap_dt.date())} {ms_snap_dt.strftime('%H:%M')} UTC"
+    if expected_snap_label not in rep_html_26:
+        raise RuntimeError(f"Historical replay missing explicit milestone snapshot UTC label: {expected_snap_label}")
+    # Same-day pre-snapshot instant (snapshot - 1s < snapshot) must also carry snapshot label
+    from datetime import timedelta
+    pre_snap = resolve_codes_state(CODES_DATA, ms_snap_dt - timedelta(seconds=1))
+    at_snap = resolve_codes_state(CODES_DATA, ms_snap_dt)
     if not pre_snap["milestone_is_replay_note"] or at_snap["milestone_is_replay_note"]:
         raise RuntimeError("Same-day pre-snapshot vs at-snapshot milestone label boundary failed")
     for dstr in ("2026-12-27T12:00:00Z", "2026-12-28T12:00:00Z"):

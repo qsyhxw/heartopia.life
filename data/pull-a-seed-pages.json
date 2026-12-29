@@ -12,8 +12,8 @@
   "universe_id": "10780753471",
   "platform": "Roblox (PC, Mobile, Console)",
   "price": "Free-to-Play",
-  "updated": "2026-12-28",
-  "updated_long": "December 28, 2026",
+  "updated": "2026-12-30",
+  "updated_long": "December 30, 2026",
   "contact_email": "contact@heartopia.life",
   "stats_snapshot": {
     "soil_layers": 12,
@@ -22,9 +22,9 @@
     "manual_water_mult": "5x",
     "index_luck_bonus": "+10%",
     "max_server_players": 6,
-    "playing": 7013,
-    "visits": "2.30M+",
-    "group_members": "80K+"
+    "playing": 10382,
+    "visits": "3.71M+",
+    "group_members": "130K+"
   },
   "nav": [
     {"slug": "", "label": "Home", "href": "/pull-a-seed/"},
@@ -90,10 +90,10 @@
   ],
   "latest_updates": [
     {
-      "date": "2026-12-28",
-      "title": "Pull a Seed Codes & 7-Day Free Rewards",
+      "date": "2026-12-30",
+      "title": "Pull a Seed Codes, GROW THE FIRE WORK Event & 5K Milestone",
       "href": "/pull-a-seed/codes/",
-      "summary": "Tracks active code status, the 5,000-like milestone countdown, and the full 7-day Daily Rewards table."
+      "summary": "PULL stays active (3,850/5,000 likes toward next code); Dec 29 update launched GROW THE FIRE WORK (through Jan 1 UTC) ahead of Update 3 on Jan 2."
     },
     {
       "date": "2026-12-28",
@@ -250,7 +250,7 @@
       "description": "{hub_desc}",
       "section": "Hub",
       "plain": false,
-      "updated": "2026-12-28",
+      "updated": "2026-12-30",
       "related": ["codes", "beginner-guide", "game-passes"]
     },
     {
@@ -262,7 +262,7 @@
       "description": "{codes_desc}",
       "section": "Codes",
       "plain": false,
-      "updated": "2026-12-28",
+      "updated": "2026-12-30",
       "related": ["beginner-guide", "game-passes", ""]
     },
     {
@@ -317,7 +317,7 @@
   "footer": {
     "tagline": "{footer_tagline}",
     "disclaimer": "Unofficial fan guide on Heartopia.Life. Not affiliated with or endorsed by Grows Underground or Roblox Corporation.",
-    "version": "Verified Dec 28, 2026 · Place 102393510184784",
+    "version": "Verified Dec 30, 2026 · Place 102393510184784",
     "columns": [
       {
         "title": "Core Guides",
