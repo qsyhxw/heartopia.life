@@ -391,7 +391,7 @@
       [
         "choose",
         "目的別の日本語攻略ガイド",
-        "<ul><li>虹の日・限定生き物 → <a href=\"/ja/guides/rainbow-weather/\">虹の日（虹天気）攻略</a></li><li>雪の日・ドリス・冬季限定 → <a href=\"/ja/guides/snow-weather/\">雪の日攻略</a></li><li>家づくり・レイアウト・設計図 → <a href=\"/ja/guides/building/\">建築ガイド</a></li><li>魚・釣りスポット → <a href=\"/ja/guides/fishing/\">魚・釣りガイド（全124種）</a></li><li>虫・捕虫条件 → <a href=\"/ja/guides/insects/\">虫・捕虫ガイド（全106種）</a></li><li>鳥・バードウォッチング → <a href=\"/ja/guides/birds/\">鳥・観鳥ガイド（全115種）</a></li><li>猫・犬のお迎えと好物 → <a href=\"/ja/guides/pets/\">ペットガイド</a></li><li>交換コード・ギフトコード → <a href=\"/ja/codes/\">交換コード一覧と入力方法</a></li><li>料理レシピ検索 → <a href=\"/ja/database/recipes/\">日本語レシピ検索</a></li><li>ガチャ・課金・安全確認 → <a href=\"/ja/guides/gacha/\">ガチャ計算</a> · <a href=\"/ja/guides/top-up/\">課金ルート</a> · <a href=\"/ja/faq/safety/\">安全確認</a></li></ul><p>全件フィルター検索は<a href=\"/database/\">英語の統合図鑑</a>、NPCや資源の位置は<a href=\"/guides/map/\">英語のマップ</a>も併用できます。</p>"
+        "<ul><li>虹の日・限定生き物 → <a href=\"/ja/guides/rainbow-weather/\">虹の日（虹天気）攻略</a></li><li>雪の日・ドリス・冬季限定 → <a href=\"/ja/guides/snow-weather/\">雪の日攻略</a></li><li>家づくり・レイアウト・設計図 → <a href=\"/ja/guides/building/\">建築ガイド</a></li><li>ホーム設定・ドア権限トラブル → <a href=\"/ja/troubleshooting/home-door-permission-strangers-entering/\">「自分のみ」でも入られる・ドアが開く対処</a></li><li>魚・釣りスポット → <a href=\"/ja/guides/fishing/\">魚・釣りガイド（全124種）</a></li><li>虫・捕虫条件 → <a href=\"/ja/guides/insects/\">虫・捕虫ガイド（全106種）</a></li><li>鳥・バードウォッチング → <a href=\"/ja/guides/birds/\">鳥・観鳥ガイド（全115種）</a></li><li>猫・犬のお迎えと好物 → <a href=\"/ja/guides/pets/\">ペットガイド</a></li><li>交換コード・ギフトコード → <a href=\"/ja/codes/\">交換コード一覧と入力方法</a></li><li>料理レシピ検索 → <a href=\"/ja/database/recipes/\">日本語レシピ検索</a></li><li>ガチャ・課金・安全確認 → <a href=\"/ja/guides/gacha/\">ガチャ計算</a> · <a href=\"/ja/guides/top-up/\">課金ルート</a> · <a href=\"/ja/faq/safety/\">安全確認</a></li></ul><p>全件フィルター検索は<a href=\"/database/\">英語の統合図鑑</a>、NPCや資源の位置は<a href=\"/guides/map/\">英語のマップ</a>も併用できます。</p>"
       ],
       [
         "official",
@@ -405,7 +405,7 @@
     "height": 1080,
     "alt": "Heartopiaの家と庭",
     "caption": "XDのSteam掲載ゲーム画像。",
-    "dateLabel": "2026年12月8日確認",
+    "dateLabel": "2026年12月30日確認",
     "localNav": [
       [
         "ホーム",
@@ -822,7 +822,7 @@
     "height": 1080,
     "alt": "ハートピアの2階建て住宅とプール付きガーデン建築例",
     "caption": "ハートピアの住宅・庭・プールを組み合わせた建築例。",
-    "dateLabel": "2026年12月8日更新",
+    "dateLabel": "2026年12月30日更新",
     "home": "/ja/",
     "brand": "ハートピア攻略ガイド",
     "menu": "メニュー",
@@ -879,9 +879,14 @@
         "layouts",
         "おすすめの建築スタイルとレイアウト例",
         "<ul><li><strong>実用的スターターハウス：</strong>1階にキッチン・収納・クラフト設備をまとめ、庭に畑と花壇を隣接させる省移動型。</li><li><strong>庭園・カフェ風レイアウト：</strong>屋外テーブルや噴水、プールを前面に配置し、フレンド招待時の撮影スポットを作る構成。</li><li><strong>和風・中庭スタイル：</strong>囲い壁と植栽で視線を整え、縁側や池を中心に部屋を配置するレイアウト。</li></ul><p>具体的な間取りテンプレートやギャラリーは、<a href=\"/guides/house-layouts/\">間取りテンプレート（英語）</a>や<a href=\"/guides/build-ideas/\">建築アイデア集（英語）</a>も参考にしてください。</p>"
+      ],
+      [
+        "permissions",
+        "ホーム権限・ドア設定とプライバシー対策",
+        "<ul><li><strong>ホーム設定でドアと料理の権限を分けて管理する：</strong>腕時計メニューの「設定」→「ホーム設定」から、ドアを開ける権限と展示料理の権限をそれぞれ「自分のみ」に設定できます。</li><li><strong>外壁・窓際に座れる家具を密着させない：</strong>椅子やソファ、ベッドを外壁や窓にぴったり置くと、ドアを閉めていても外からのインタラクトで侵入される原因になります。壁際から1〜2マス離して配置するのが安全です。</li><li><strong>設定変更後は完全再起動して反映確認：</strong>「フレンドのみ」から「自分のみ」へ切り替えた直後は、一度アプリを再起動して同期を確かめましょう。</li></ul><p>「自分のみ」に設定しても知らない人が入ってくる・外出から戻るとドアが開いている場合は、<a href=\"/ja/troubleshooting/home-door-permission-strangers-entering/\">ドア権限を自分のみにしても入られる・開く原因と対処（日本語）</a>で切り分け手順と公式報告方法を確認してください。</p>"
       ]
     ],
-    "related": "<a href=\"/guides/building/\">Building Guide（英語）</a> · <a href=\"/guides/house-ideas/\">House Ideas（英語）</a> · <a href=\"/ja/guides/pets/\">ペットガイド</a> · <a href=\"/ja/\">日本語ホーム</a>"
+    "related": "<a href=\"/ja/troubleshooting/home-door-permission-strangers-entering/\">ドア権限トラブル対処</a> · <a href=\"/guides/building/\">Building Guide（英語）</a> · <a href=\"/guides/house-ideas/\">House Ideas（英語）</a> · <a href=\"/ja/guides/pets/\">ペットガイド</a> · <a href=\"/ja/\">日本語ホーム</a>"
   },
   {
     "route": "/ja/guides/fishing/",

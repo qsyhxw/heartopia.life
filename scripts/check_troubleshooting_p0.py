@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the 5 P0 Heartopia troubleshooting pages (stdlib only)."""
+"""Validate Heartopia P0 troubleshooting pages (stdlib only)."""
 import html as html_lib
 import json
 import re
@@ -34,6 +34,23 @@ INBOUND_MAP = {
         ROOT / "guides" / "index.html",
         ROOT / "community" / "index.html",
         ROOT / "troubleshooting" / "negative-heart-diamonds-muted" / "index.html",
+    ],
+    "/troubleshooting/home-door-permission-strangers-entering/": [
+        ROOT / "guides" / "index.html",
+        ROOT / "community" / "index.html",
+        ROOT / "guides" / "friends-invites-gifting" / "index.html",
+        ROOT / "guides" / "building" / "index.html",
+    ],
+    "/ja/troubleshooting/home-door-permission-strangers-entering/": [
+        ROOT / "ja" / "index.html",
+        ROOT / "ja" / "guides" / "building" / "index.html",
+        ROOT / "troubleshooting" / "home-door-permission-strangers-entering" / "index.html",
+    ],
+    "/troubleshooting/merge-two-accounts-transfer-items/": [
+        ROOT / "guides" / "index.html",
+        ROOT / "community" / "index.html",
+        ROOT / "troubleshooting" / "account-binding-steam-mobile-link" / "index.html",
+        ROOT / "troubleshooting" / "lost-progress-new-uid-wrong-server" / "index.html",
     ],
 }
 
@@ -72,8 +89,14 @@ def main() -> None:
             errors.append(f"Missing meta description in {route}")
         else:
             d = html_lib.unescape(dm.group(1))
-            if not (120 <= len(d) <= 155):
-                errors.append(f"Description length {len(d)} outside 120-155 in {route}")
+            min_desc, max_desc = (70, 130) if page.get("lang") == "ja" else (120, 155)
+            if not (min_desc <= len(d) <= max_desc):
+                errors.append(f"Description length {len(d)} outside {min_desc}-{max_desc} in {route}")
+
+        for alt in page.get("alternates", []):
+            expected_alt = f'rel="alternate" hreflang="{alt["hreflang"]}" href="https://heartopia.life{alt["href"]}"'
+            if expected_alt not in text:
+                errors.append(f"Missing hreflang link ({alt['hreflang']}) in {route}")
 
         fmt = page["dataFormat"]
         if f'data-format="{fmt}"' not in text:

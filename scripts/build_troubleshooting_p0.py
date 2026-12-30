@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build 5 P0 Heartopia troubleshooting pages under /troubleshooting/ (stdlib only)."""
+"""Build Heartopia P0 troubleshooting pages under /troubleshooting/ and /ja/troubleshooting/ (stdlib only)."""
 import argparse
 import copy
 import html as html_lib
@@ -82,6 +82,9 @@ def extract_shell_blocks(ref_html: str) -> dict:
 
 def build_json_ld(page: dict, updated: str, hero_url: str) -> dict:
     canonical = "https://heartopia.life" + page["route"]
+    lang = page.get("lang", "en")
+    home_name = "ホーム" if lang == "ja" else "Home"
+    home_url = "https://heartopia.life/ja/" if lang == "ja" else "https://heartopia.life/"
     faq_entities = [
         {
             "@type": "Question",
@@ -128,7 +131,7 @@ def build_json_ld(page: dict, updated: str, hero_url: str) -> dict:
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://heartopia.life/"},
+                    {"@type": "ListItem", "position": 1, "name": home_name, "item": home_url},
                     {
                         "@type": "ListItem",
                         "position": 2,
@@ -141,7 +144,7 @@ def build_json_ld(page: dict, updated: str, hero_url: str) -> dict:
             {
                 "@type": "HowTo",
                 "name": page["h1"],
-                "inLanguage": "en",
+                "inLanguage": lang,
                 "step": howto_steps,
             },
             {
@@ -153,9 +156,19 @@ def build_json_ld(page: dict, updated: str, hero_url: str) -> dict:
 
 
 def render_page(page: dict, updated: str, updated_display: str, shell: dict, root: Path = ROOT) -> str:
+    page_updated = page.get("updated", updated)
+    page_updated_display = page.get("updatedDisplay", updated_display)
+    lang = page.get("lang", "en")
+    is_ja = lang == "ja"
     canonical = "https://heartopia.life" + page["route"]
     hero_url = "https://heartopia.life" + page["heroImage"]
     w1, h1 = webp_dimensions(root / page["heroImage"].lstrip("/"))
+
+    alt_links = "".join(
+        f'\n  <link rel="alternate" hreflang="{esc(a["hreflang"])}" href="https://heartopia.life{esc(a["href"])}">'
+        for a in page.get("alternates", [])
+    )
+    og_locale = '\n  <meta property="og:locale" content="ja_JP">' if is_ja else ""
 
     sym_rows = "".join(
         f'<tr><td class="font-semibold text-cozy-bark">{esc(r["symptom"])}</td>'
@@ -170,12 +183,20 @@ def render_page(page: dict, updated: str, updated_display: str, shell: dict, roo
     )
     checklist_items = "".join(f"<li>{esc(item)}</li>" for item in page["supportChecklist"])
     steps_html = "".join(f"<li>{esc(step)}</li>" for step in page["quickSteps"])
-    toc = [
-        ("symptoms", f"Match Your Case ({len(page['symptomRows'])})"),
-        ("fix-steps", f"Step-by-Step Fix ({len(page['fixSteps'])})"),
-        ("support-ticket", "Official Support Checklist"),
-        ("faq", f"FAQ ({len(page['faqs'])})"),
-    ]
+    if is_ja:
+        toc = [
+            ("symptoms", f"症状別の原因 ({len(page['symptomRows'])})"),
+            ("fix-steps", f"対処ステップ ({len(page['fixSteps'])})"),
+            ("support-ticket", "公式報告チェックリスト"),
+            ("faq", f"よくある質問 ({len(page['faqs'])})"),
+        ]
+    else:
+        toc = [
+            ("symptoms", f"Match Your Case ({len(page['symptomRows'])})"),
+            ("fix-steps", f"Step-by-Step Fix ({len(page['fixSteps'])})"),
+            ("support-ticket", "Official Support Checklist"),
+            ("faq", f"FAQ ({len(page['faqs'])})"),
+        ]
     toc_html = "".join(
         f'<a href="#{esc(anchor)}" class="toc-chip">{esc(label)}</a>'
         for anchor, label in toc
@@ -192,10 +213,101 @@ def render_page(page: dict, updated: str, updated_display: str, shell: dict, roo
         f'<span class="text-xs text-cozy-wood mt-1 block">{esc(rel["desc"])}</span></a>'
         for rel in page["related"]
     )
-    ld_json = json_ld_dump(build_json_ld(page, updated, hero_url))
+    ld_json = json_ld_dump(build_json_ld(page, page_updated, hero_url))
+
+    lang_switch_html = ""
+    if page.get("langSwitch"):
+        ls = page["langSwitch"]
+        lang_switch_html = (
+            f' · <a href="{esc(ls["href"])}" class="guide-link">{esc(ls["label"])}</a>'
+        )
+
+    if is_ja:
+        home_href = "/ja/"
+        home_label = "ホーム"
+        menu_aria = "メニューを開く"
+        nav_items = [
+            ("/ja/", "ホーム", False),
+            ("/ja/codes/", "交換コード", False),
+            ("/ja/guides/building/", "建築ガイド", True),
+            ("/ja/events/", "イベント", False),
+            ("/ja/database/recipes/", "レシピ", False),
+            ("/ja/faq/safety/", "安全確認", False),
+            ("/guides/map/", "マップ(EN)", False),
+        ]
+        meta_line = f'Heartopia.Life トラブル対処 · 更新日: {esc(page_updated_display)}{lang_switch_html}'
+        quick_label = "結論（最短チェック）:"
+        toc_aria = "ページ内目次"
+        symptoms_h2 = f"症状別の原因と対処（{len(page['symptomRows'])}パターン）"
+        symptoms_intro = "まずは自分の状況に一番近いケースを確認し、アプリ削除などのリスクある操作を避けて順番に切り分けましょう。"
+        th_what, th_cause, th_action = "起きている現象", "考えられる主な原因", "おすすめの対処"
+        fix_h2 = f"確認・対処ステップ（全{len(page['fixSteps'])}手順）"
+        support_h2 = "XD公式サポートへ不具合報告する際のチェックリスト"
+        support_notice = (
+            f'<strong>非公式ファンサイトのご案内：</strong>Heartopia.LifeはXD Entertainmentとは無関係の非公式攻略サイトのため、'
+            f'ゲーム内の不具合修正やアカウント操作は行えません。上記手順を試しても再現する場合は、ゲーム内の'
+            f'<strong>腕時計メニュー &gt; 設定 &gt; 一般 &gt; アカウント管理 &gt; サポートセンター</strong>、または '
+            f'<code>enquiry@xd.com</code> へ以下{len(page["supportChecklist"])}点を添えてご報告ください。'
+        )
+        support_footer = (
+            f'公式リンクや障害情報は<a href="/contact/" class="guide-link">Heartopia公式サポート案内ページ</a>、'
+            f'または<a href="{esc(page["officialLink"]["href"])}" target="_blank" rel="noopener noreferrer" class="guide-link">'
+            f'{esc(page["officialLink"]["label"])}</a>から確認できます。'
+        )
+        faq_h2 = "よくある質問（FAQ）"
+        related_h2 = "関連するハートピア攻略・トラブル対処"
+        footer_note = "非公式ファン攻略サイトです。XD Entertainmentとは提携していません。"
+    else:
+        home_href = "/"
+        home_label = "Home"
+        menu_aria = "Open menu"
+        nav_items = [
+            ("/guides/map/", "Map", False),
+            ("/codes/", "Codes", False),
+            ("/guides/", "Guides", True),
+            ("/hobbies/", "Hobbies", False),
+            ("/events/", "Events", False),
+            ("/database/", "Database", False),
+            ("/npcs/", "NPCs", False),
+        ]
+        meta_line = f'Heartopia.Life Troubleshooting · Updated {esc(page_updated_display)}{lang_switch_html}'
+        quick_label = "Quick Answer:"
+        toc_aria = "On this page"
+        symptoms_h2 = f"Match Your Exact Case ({len(page['symptomRows'])} Scenarios)"
+        symptoms_intro = "Start by identifying which scenario matches your screen before deleting app data or filing duplicate requests:"
+        th_what, th_cause, th_action = "What You See", "Most Likely Cause", "Recommended Action"
+        fix_h2 = f"Step-by-Step Recovery &amp; Fix ({len(page['fixSteps'])} Steps)"
+        support_h2 = "What to Include When Contacting Official XD Support"
+        support_notice = (
+            f'<strong>Unofficial Fan Site Notice:</strong> Heartopia.Life cannot access player accounts, alter currency balances, '
+            f'or restore server saves. If the steps above do not resolve your case, submit a ticket through '
+            f'<strong>Watch menu &gt; Settings &gt; General &gt; Account Management &gt; Support Center</strong> or email '
+            f'<code>enquiry@xd.com</code> with these {len(page["supportChecklist"])} details:'
+        )
+        support_footer = (
+            f'Need official links or status announcements? Check our <a href="/contact/" class="guide-link">Official Heartopia Support directory</a> '
+            f'or join the <a href="{esc(page["officialLink"]["href"])}" target="_blank" rel="noopener noreferrer" class="guide-link">'
+            f'{esc(page["officialLink"]["label"])}</a>.'
+        )
+        faq_h2 = "Frequently Asked Questions"
+        related_h2 = "Related Heartopia Help &amp; Guides"
+        footer_note = "Unofficial fan guide site. Not affiliated with XD Entertainment."
+
+    desktop_nav_html = "\n          ".join(
+        f'<li><a href="{href}" class="font-bold" style="color:#a8422d;text-decoration:none">{label}</a></li>'
+        if active
+        else f'<li><a href="{href}" class="hover:text-cozy-coral" style="text-decoration:none">{label}</a></li>'
+        for href, label, active in nav_items
+    )
+    mobile_nav_html = "\n          ".join(
+        f'<li><a href="{href}" class="block py-2 font-bold" style="color:#a8422d;text-decoration:none">{label}</a></li>'
+        if active
+        else f'<li><a href="{href}" class="block py-2 hover:text-cozy-coral" style="text-decoration:none">{label}</a></li>'
+        for href, label, active in nav_items
+    )
 
     html = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{esc(lang)}">
 <head>
   <meta charset="UTF-8">{shell['umami']}
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -204,8 +316,8 @@ def render_page(page: dict, updated: str, updated_display: str, shell: dict, roo
   <meta name="description" content="{esc(page['description'])}">
   <meta name="author" content="Heartopia.Life">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="{esc(canonical)}">
-  <meta property="og:type" content="article">
+  <link rel="canonical" href="{esc(canonical)}">{alt_links}
+  <meta property="og:type" content="article">{og_locale}
   <meta property="og:title" content="{esc(page['title'])}">
   <meta property="og:description" content="{esc(page['description'])}">
   <meta property="og:url" content="{esc(canonical)}">
@@ -255,32 +367,20 @@ def render_page(page: dict, updated: str, updated_display: str, shell: dict, roo
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-cozy-peach/60">
     <nav class="max-w-6xl mx-auto px-4 py-3">
       <div class="flex items-center justify-between">
-        <a href="/" class="flex items-center gap-2 group" style="text-decoration:none">
+        <a href="{home_href}" class="flex items-center gap-2 group" style="text-decoration:none">
           <img src="/favicon-96x96.png" alt="Heartopia.Life" width="28" height="28" class="w-7 h-7">
           <span class="font-display text-xl font-bold text-cozy-bark">Heartopia<span class="text-cozy-sage">.Life</span></span>
         </a>
         <ul class="hidden md:flex items-center gap-6 text-sm font-medium">
-          <li><a href="/guides/map/" class="hover:text-cozy-coral" style="text-decoration:none">Map</a></li>
-          <li><a href="/codes/" class="hover:text-cozy-coral" style="text-decoration:none">Codes</a></li>
-          <li><a href="/guides/" class="font-bold" style="color:#a8422d;text-decoration:none">Guides</a></li>
-          <li><a href="/hobbies/" class="hover:text-cozy-coral" style="text-decoration:none">Hobbies</a></li>
-          <li><a href="/events/" class="hover:text-cozy-coral" style="text-decoration:none">Events</a></li>
-          <li><a href="/database/" class="hover:text-cozy-coral" style="text-decoration:none">Database</a></li>
-          <li><a href="/npcs/" class="hover:text-cozy-coral" style="text-decoration:none">NPCs</a></li>
+          {desktop_nav_html}
         </ul>
-        <button type="button" class="md:hidden p-2 hover:bg-cozy-peach/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Open menu" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+        <button type="button" class="md:hidden p-2 hover:bg-cozy-peach/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="{menu_aria}" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
       <div id="mobile-menu" class="hidden md:hidden mt-3 pb-3 border-t border-cozy-peach/50 pt-3">
         <ul class="flex flex-col gap-2 text-sm font-medium">
-          <li><a href="/guides/map/" class="block py-2 hover:text-cozy-coral" style="text-decoration:none">Map</a></li>
-          <li><a href="/codes/" class="block py-2 hover:text-cozy-coral" style="text-decoration:none">Codes</a></li>
-          <li><a href="/guides/" class="block py-2 font-bold" style="color:#a8422d;text-decoration:none">Guides</a></li>
-          <li><a href="/hobbies/" class="block py-2 hover:text-cozy-coral" style="text-decoration:none">Hobbies</a></li>
-          <li><a href="/events/" class="block py-2 hover:text-cozy-coral" style="text-decoration:none">Events</a></li>
-          <li><a href="/database/" class="block py-2 hover:text-cozy-coral" style="text-decoration:none">Database</a></li>
-          <li><a href="/npcs/" class="block py-2 hover:text-cozy-coral" style="text-decoration:none">NPCs</a></li>
+          {mobile_nav_html}
         </ul>
       </div>
     </nav>
@@ -289,26 +389,26 @@ def render_page(page: dict, updated: str, updated_display: str, shell: dict, roo
   <main class="max-w-6xl mx-auto px-4 py-6 md:py-8">
     <article class="guide-wrap">
       <nav aria-label="Breadcrumb" class="text-sm text-cozy-wood mb-4">
-        <a href="/" class="hover:text-cozy-coral" style="text-decoration:none">Home</a>
+        <a href="{home_href}" class="hover:text-cozy-coral" style="text-decoration:none">{home_label}</a>
         <span class="mx-2">/</span>
         <a href="{esc(page['breadcrumbParentHref'])}" class="hover:text-cozy-coral" style="text-decoration:none">{esc(page['breadcrumbParent'])}</a>
         <span class="mx-2">/</span>
         <span class="text-cozy-bark font-semibold">{esc(page['breadcrumbCurrent'])}</span>
       </nav>
 
-      <p class="text-sm text-cozy-wood mb-2">Heartopia.Life Troubleshooting · Updated {esc(updated_display)}</p>
+      <p class="text-sm text-cozy-wood mb-2">{meta_line}</p>
       <h1 class="font-display text-3xl md:text-4xl font-bold text-cozy-bark leading-tight mb-4">{esc(page['h1'])}</h1>
 
       <section id="quick-answer" class="bg-white border-2 border-cozy-peach rounded-2xl p-4 md:p-5 mb-4">
-        <p class="text-base md:text-lg text-cozy-bark leading-relaxed mb-3"><strong>Quick Answer:</strong> {esc(page['quickAnswer'])}</p>
+        <p class="text-base md:text-lg text-cozy-bark leading-relaxed mb-3"><strong>{quick_label}</strong> {esc(page['quickAnswer'])}</p>
         <ol class="list-decimal pl-5 space-y-1.5 text-sm md:text-base text-cozy-wood leading-relaxed">{steps_html}</ol>
       </section>
 
-      <nav aria-label="On this page" class="toc-bar">{toc_html}</nav>
+      <nav aria-label="{toc_aria}" class="toc-bar">{toc_html}</nav>
 
       <section id="symptoms" class="guide-card">
-        <h2>Match Your Exact Case ({len(page['symptomRows'])} Scenarios)</h2>
-        <p class="mb-4 text-cozy-wood">Start by identifying which scenario matches your screen before deleting app data or filing duplicate requests:</p>
+        <h2>{symptoms_h2}</h2>
+        <p class="mb-4 text-cozy-wood">{symptoms_intro}</p>
         <figure class="my-5">
           <img src="{esc(page['heroImage'])}" width="{w1}" height="{h1}" alt="{esc(page['heroAlt'])}" class="guide-shot">
           <figcaption class="text-xs text-cozy-wood mt-2">{esc(page['heroCaption'])}</figcaption>
@@ -317,9 +417,9 @@ def render_page(page: dict, updated: str, updated_display: str, shell: dict, roo
           <table class="guide-table">
             <thead>
               <tr>
-                <th>What You See</th>
-                <th>Most Likely Cause</th>
-                <th>Recommended Action</th>
+                <th>{th_what}</th>
+                <th>{th_cause}</th>
+                <th>{th_action}</th>
               </tr>
             </thead>
             <tbody>{sym_rows}</tbody>
@@ -330,26 +430,26 @@ def render_page(page: dict, updated: str, updated_display: str, shell: dict, roo
       <div id="heartopia_in_content" class="heartopia-ad-slot my-6 text-center"></div>
 
       <section id="fix-steps" class="guide-card">
-        <h2>Step-by-Step Recovery &amp; Fix ({len(page['fixSteps'])} Steps)</h2>
+        <h2>{fix_h2}</h2>
         <div class="space-y-3">{fix_cards}</div>
       </section>
 
       <section id="support-ticket" class="guide-card">
-        <h2>What to Include When Contacting Official XD Support</h2>
-        <p class="mb-3 text-cozy-wood"><strong>Unofficial Fan Site Notice:</strong> Heartopia.Life cannot access player accounts, alter currency balances, or restore server saves. If the steps above do not resolve your case, submit a ticket through <strong>Watch menu &gt; Settings &gt; General &gt; Account Management &gt; Support Center</strong> or email <code>enquiry@xd.com</code> with these {len(page['supportChecklist'])} details:</p>
+        <h2>{support_h2}</h2>
+        <p class="mb-3 text-cozy-wood">{support_notice}</p>
         <ul class="list-disc pl-5 space-y-2 text-cozy-wood">{checklist_items}</ul>
-        <p class="mt-4 text-sm text-cozy-wood">Need official links or status announcements? Check our <a href="/contact/" class="guide-link">Official Heartopia Support directory</a> or join the <a href="{esc(page['officialLink']['href'])}" target="_blank" rel="noopener noreferrer" class="guide-link">{esc(page['officialLink']['label'])}</a>.</p>
+        <p class="mt-4 text-sm text-cozy-wood">{support_footer}</p>
       </section>
 
       <section id="faq" class="guide-card">
-        <h2>Frequently Asked Questions</h2>
+        <h2>{faq_h2}</h2>
         {faq_html}
       </section>
 
       <div id="heartopia_in_content_2" class="heartopia-ad-slot my-6 text-center"></div>
 
       <section id="related-guides" class="mt-8 pt-6 border-t border-cozy-peach/60">
-        <h2 class="font-display text-2xl font-bold text-cozy-bark mb-4">Related Heartopia Help &amp; Guides</h2>
+        <h2 class="font-display text-2xl font-bold text-cozy-bark mb-4">{related_h2}</h2>
         <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">{related_html}</div>
       </section>
 
@@ -359,7 +459,7 @@ def render_page(page: dict, updated: str, updated_display: str, shell: dict, roo
 
   <footer class="bg-cozy-bark text-white py-8 mt-12">
     <div class="max-w-4xl mx-auto px-4 text-center">
-      <a href="/" class="inline-flex items-center gap-2 mb-3 text-white" style="text-decoration:none">
+      <a href="{home_href}" class="inline-flex items-center gap-2 mb-3 text-white" style="text-decoration:none">
         <img src="/favicon-96x96.png" alt="Heartopia.Life" width="24" height="24" class="w-6 h-6">
         <span class="font-display font-bold">Heartopia<span class="text-cozy-sage">.Life</span></span>
       </a>
@@ -368,7 +468,7 @@ def render_page(page: dict, updated: str, updated_display: str, shell: dict, roo
         <a href="/contact/" class="hover:text-white" style="text-decoration:none">Contact</a>
         <a href="/privacy/" class="hover:text-white" style="text-decoration:none">Privacy</a>
       </div>
-      <p class="text-white/75 text-sm mb-2">Unofficial fan guide site. Not affiliated with XD Entertainment.</p>
+      <p class="text-white/75 text-sm mb-2">{footer_note}</p>
       <p class="text-white/60 text-xs">&copy; 2026 Heartopia.Life</p>
     </div>
   </footer>
@@ -386,8 +486,8 @@ def render_page(page: dict, updated: str, updated_display: str, shell: dict, roo
 def run_self_test() -> None:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     shell = extract_shell_blocks(REF_HTML.read_text(encoding="utf-8"))
-    if len(data["pages"]) != 5:
-        raise RuntimeError(f"Expected 5 P0 troubleshooting pages, got {len(data['pages'])}")
+    if len(data["pages"]) < 5:
+        raise RuntimeError(f"Expected at least 5 P0 troubleshooting pages, got {len(data['pages'])}")
     for page in data["pages"]:
         full_html = render_page(page, data["updated"], data["updatedDisplay"], shell, ROOT)
         if '<section id="faq"' not in full_html:
@@ -396,7 +496,9 @@ def run_self_test() -> None:
         orig_n = len(page["symptomRows"])
         mut["symptomRows"].pop()
         mut_html = render_page(mut, data["updated"], data["updatedDisplay"], shell, ROOT)
-        if f"({orig_n - 1} Scenarios)" not in mut_html or f"({orig_n} Scenarios)" in mut_html:
+        expected_mut = f"（{orig_n - 1}パターン）" if page.get("lang") == "ja" else f"({orig_n - 1} Scenarios)"
+        expected_orig = f"（{orig_n}パターン）" if page.get("lang") == "ja" else f"({orig_n} Scenarios)"
+        if expected_mut not in mut_html or expected_orig in mut_html:
             raise RuntimeError(f"Self-test failed: symptomRows count did not derive dynamically in {page['route']}")
         mut2 = copy.deepcopy(page)
         orig_faq = len(page["faqs"])
@@ -404,7 +506,7 @@ def run_self_test() -> None:
         mut2_html = render_page(mut2, data["updated"], data["updatedDisplay"], shell, ROOT)
         if mut2_html.count('class="faq-item"') != orig_faq - 1:
             raise RuntimeError(f"Self-test failed: FAQ count did not derive dynamically in {page['route']}")
-    print("SELF-TEST PASS: build_troubleshooting_p0.py (5 pages + dynamic scenario & FAQ mutations)")
+    print(f"SELF-TEST PASS: build_troubleshooting_p0.py ({len(data['pages'])} pages + dynamic scenario & FAQ mutations)")
 
 
 def main() -> None:

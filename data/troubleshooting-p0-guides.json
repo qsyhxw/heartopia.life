@@ -238,9 +238,9 @@
           "desc": "Send account unbind or lost-email migration requests to XD directly."
         },
         {
-          "href": "/troubleshooting/negative-heart-diamonds-muted/",
-          "label": "Negative Heart Diamonds Fix",
-          "desc": "Resolve refund currency deficits and chat mute restrictions."
+          "href": "/troubleshooting/merge-two-accounts-transfer-items/",
+          "label": "Merge Two Accounts & Outfits Guide",
+          "desc": "Can you combine two Heartopia UIDs or transfer past gacha clothes?"
         }
       ]
     },
@@ -359,9 +359,9 @@
           "desc": "Official Support Center path and XD email for account recovery."
         },
         {
-          "href": "/guides/player-feedback-wishlist/",
-          "label": "Player Feedback Wishlist",
-          "desc": "See the latest community improvement requests and live patch status."
+          "href": "/troubleshooting/merge-two-accounts-transfer-items/",
+          "label": "Merge Two Accounts & Outfits Guide",
+          "desc": "Why two UIDs cannot be combined into one email and how to keep both safe."
         }
       ]
     },
@@ -609,6 +609,414 @@
           "href": "/contact/",
           "label": "Official XD Support Directory",
           "desc": "Direct Support Center and XD email links for payment tickets."
+        }
+      ]
+    },
+    {
+      "id": "home-door-permission-strangers-entering",
+      "lang": "en",
+      "updated": "2026-12-30",
+      "updatedDisplay": "December 30, 2026",
+      "route": "/troubleshooting/home-door-permission-strangers-entering/",
+      "alternates": [
+        {
+          "hreflang": "en",
+          "href": "/troubleshooting/home-door-permission-strangers-entering/"
+        },
+        {
+          "hreflang": "ja",
+          "href": "/ja/troubleshooting/home-door-permission-strangers-entering/"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "/troubleshooting/home-door-permission-strangers-entering/"
+        }
+      ],
+      "langSwitch": {
+        "href": "/ja/troubleshooting/home-door-permission-strangers-entering/",
+        "label": "日本語版を見る"
+      },
+      "dataFormat": "troubleshooting",
+      "breadcrumbParent": "Guides",
+      "breadcrumbParentHref": "/guides/",
+      "breadcrumbCurrent": "Home Door Permission & Strangers Fix",
+      "title": "Heartopia Door Permission Bug: Strangers Entering Fix",
+      "h1": "Heartopia Door Permission Not Working: Why Strangers Enter & Doors Open",
+      "description": "Set Heartopia door permissions to Self Only, yet strangers still enter or doors appear open? Check home settings, bypass spots, and bug report steps.",
+      "heroImage": "/img/events/rosa-time-pv-yard.webp",
+      "heroAlt": "Heartopia home entrance, courtyard, and multi-story balcony layout",
+      "heroCaption": "Door permissions restrict direct door clicks, but open balconies, low fences, wall-adjacent seats, or plot reload desyncs can still explain unexpected entries or open doors.",
+      "quickAnswer": "If non-friends still enter your Heartopia home—or your front door is standing open when you return—even after setting Open Door to Self Only (or Friends Only) in Home Settings, the issue usually comes from one of three causes: an unsynced permission switch that needs a full relog, a non-door bypass (low fence, open balcony, roof jump, or interactive furniture pressed against an exterior wall), or a plot-reload / door-permission sync bug that should be reported to XD Support with a short recording.",
+      "quickSteps": [
+        "Open Watch > Settings > Home Settings, toggle door permission away and back to Self Only, and verify Consume Food and visitor toggles are also set to Self Only.",
+        "Restart Heartopia completely after changing from Friends Only to Self Only so the server refreshes your plot permissions.",
+        "Inspect every doorway, balcony, low fence, and interactive chair or bed placed flush against exterior walls or windows.",
+        "If you close the door, leave your plot, and still return to an open door or a stranger opening a locked door directly, record a clip and submit a bug ticket to XD Support."
+      ],
+      "symptomRows": [
+        {
+          "symptom": "Set Open Door to Friends Only, but strangers enter even when no friends are in town",
+          "cause": "Permission sync lag, an unclosed side/back entrance, or neighbors bypassing the locked front door through the yard or balcony.",
+          "action": "Switch door permission to Self Only, restart the client completely, and check all secondary doors and open terraces."
+        },
+        {
+          "symptom": "Set to Self Only and closed the door before leaving, yet it is open when you return",
+          "cause": "Plot chunk unload/reload door-state desync while away, or a reproducible permission bug letting nearby town players trigger the door.",
+          "action": "Test leaving and returning with a quick screen recording, try replacing the door piece in Build Mode, and report reproducible cases to XD Support."
+        },
+        {
+          "symptom": "Strangers appear inside the house even though every door stays closed",
+          "cause": "Door permissions only govern door interaction—not an invisible barrier around your entire house. Players can jump over low fences, drop from upper balconies, or interact with chairs/beds clipped near exterior walls.",
+          "action": "Move chairs, benches, swings, and beds 1-2 tiles away from outer walls and windows, and enclose open second-floor entries."
+        },
+        {
+          "symptom": "Visitors eat display food or interact with items while your door is locked",
+          "cause": "Home Settings separates door permissions from food and object interaction permissions; locking doors does not automatically lock display dishes.",
+          "action": "Open Watch > Settings > Home Settings and set Consume Food (and any other visitor interaction toggles) to Self Only."
+        }
+      ],
+      "fixSteps": [
+        {
+          "title": "1. Re-Save Home Settings and Fully Relog to Refresh Permissions",
+          "body": "Open Watch > Settings > Home Settings. Toggle Open Door to another option, switch it back to Self Only, and confirm Consume Food is also set to Self Only if you display cooked dishes. Return to the title screen and close Heartopia completely before logging back in—especially after switching from Friends Only to Self Only—so your active town instance reloads the updated rule."
+        },
+        {
+          "title": "2. Audit Every Doorway, Roof Gap, and Wall-Adjacent Furniture Spot",
+          "body": "Walk your full plot perimeter in both normal view and Build Mode. Confirm every front, side, and balcony door is placed properly, and check whether neighbors can jump onto a porch roof or terrace. Most importantly, pull chairs, sofas, beds, and interactive decor 1 to 2 tiles away from exterior walls and windows so passersby cannot use a sit or interact prompt to clip indoors."
+        },
+        {
+          "title": "3. Separate Plot-Reload State Reset from Live Intrusion & Switch Towns",
+          "body": "Close your door, travel across town for a few minutes, and return to see whether the door opens even when no other players are nearby (pointing to a client/server door-state reload bug) or only when neighbors visit your plot. If a specific player keeps trespassing or harassing you, switch town instances by relogging or use the in-game social block/report tools."
+        },
+        {
+          "title": "4. Submit a Reproducible Bug Report to Official XD Support",
+          "body": "If every bypass is sealed and a non-friend can still click open a Self Only door—or your closed door reliably resets to open whenever you leave your plot—you have hit a genuine permission or state-sync bug. Capture a short 15-30 second clip showing your Home Settings set to Self Only plus the open door behavior, then send it through Support Center so XD's engineers can patch it."
+        }
+      ],
+      "supportChecklist": [
+        "Your Heartopia UID, server region (Global, SEA, America, Europe, Asia), and device platform",
+        "Screenshot of Watch > Settings > Home Settings showing Open Door set to Self Only (or Friends Only)",
+        "Exact date, time, and whether you recently switched from Friends Only to Self Only",
+        "Short screen recording showing you closing the door before leaving and returning to an open door or a stranger opening it"
+      ],
+      "officialLink": {
+        "href": "https://discord.gg/heartopia",
+        "label": "Official Heartopia Discord Server"
+      },
+      "faqs": [
+        {
+          "q": "Why can strangers still enter my Heartopia house when door permission is set to Self Only?",
+          "a": "There are three common reasons: the permission change did not sync cleanly until a full relog, another player bypassed the locked door via an open balcony, low fence, or wall-adjacent chair/bed interaction, or your client hit a door-permission sync bug that needs an official XD Support bug report."
+        },
+        {
+          "q": "Why is my Heartopia front door open when I return home even though I closed it?",
+          "a": "Players report doors standing open after returning from town even when closed beforehand. This can happen when a neighbor enters through a permission bug or when the plot reloads its door animation state out of sync. Try re-applying Self Only, replacing the door in Build Mode, and recording a clip for XD Support if it keeps repeating."
+        },
+        {
+          "q": "Does setting Door Permission to Self Only also stop visitors from eating display food?",
+          "a": "No. Door permissions and display food permissions are controlled separately inside Watch > Settings > Home Settings. Make sure Consume Food is also set to Self Only if you want to protect displayed dishes."
+        },
+        {
+          "q": "Can Heartopia.Life fix the door permission bug or remove players from my town?",
+          "a": "No. Heartopia.Life is an unofficial fan guide site and cannot modify game code, inspect town logs, or patch permissions. Submit reproducible bug reports directly via Watch > Settings > General > Account Management > Support Center or enquiry@xd.com."
+        }
+      ],
+      "related": [
+        {
+          "href": "/guides/friends-invites-gifting/",
+          "label": "Friends, Invites & Home Permissions",
+          "desc": "Configure Consume Food locks, invite privacy, and visitor coordination safely."
+        },
+        {
+          "href": "/guides/building/",
+          "label": "Heartopia Building Guide",
+          "desc": "Plan secure room layouts, fences, and blueprints without accidental gaps."
+        },
+        {
+          "href": "/troubleshooting/lost-house-switched-blueprint/",
+          "label": "Lost House & Blueprint Recovery",
+          "desc": "Recover swapped house layouts safely with the 30-day Blueprint Recycle Bin."
+        },
+        {
+          "href": "/guides/house-layouts/",
+          "label": "Heartopia House Layouts",
+          "desc": "Room planning tips for cleaner entryways and enclosed private areas."
+        },
+        {
+          "href": "/guides/player-feedback-wishlist/",
+          "label": "Player Feedback Wishlist",
+          "desc": "See how players submit quality-of-life and housing requests to XD."
+        },
+        {
+          "href": "/contact/",
+          "label": "Official XD Support Directory",
+          "desc": "Direct in-game Support Center and official email channels for bug reports."
+        }
+      ]
+    },
+    {
+      "id": "ja-home-door-permission-strangers-entering",
+      "lang": "ja",
+      "updated": "2026-12-30",
+      "updatedDisplay": "2026年12月30日",
+      "route": "/ja/troubleshooting/home-door-permission-strangers-entering/",
+      "alternates": [
+        {
+          "hreflang": "en",
+          "href": "/troubleshooting/home-door-permission-strangers-entering/"
+        },
+        {
+          "hreflang": "ja",
+          "href": "/ja/troubleshooting/home-door-permission-strangers-entering/"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "/troubleshooting/home-door-permission-strangers-entering/"
+        }
+      ],
+      "langSwitch": {
+        "href": "/troubleshooting/home-door-permission-strangers-entering/",
+        "label": "English Version"
+      },
+      "dataFormat": "troubleshooting",
+      "breadcrumbParent": "建築ガイド",
+      "breadcrumbParentHref": "/ja/guides/building/",
+      "breadcrumbCurrent": "ドア権限・勝手に入られる対処",
+      "title": "ハートピア ドア権限を自分のみにしても入られる・開く対処",
+      "h1": "ハートピアのホーム設定でドア権限を「自分のみ」にしても知らない人が入る・ドアが開いている原因と対処",
+      "description": "ハートピアスローライフのホーム設定でドアを開ける権限を「自分のみ」「フレンドのみ」にしても知らない人が入る・戻るとドアが開いている時の原因と確認手順、XD公式への不具合報告方法を解説。",
+      "heroImage": "/img/events/rosa-time-pv-yard.webp",
+      "heroAlt": "ハートピアの自宅エントランスとバルコニー・庭の建築イメージ",
+      "heroCaption": "ドア権限を制限しても、バルコニーや低い塀、壁際家具からの回り込み、または留守中の再読み込み同期ズレでドアが開いて見えるケースがあります。",
+      "quickAnswer": "ホーム設定で「ドアを開ける」を「自分のみ」や「フレンドのみ」にしているのに、フレンドではない知らない人が入ってくる・閉めて出かけたのに戻るとドアが開いている場合、原因は大きく3つに分かれます。（1）設定変更直後の同期反映不足、（2）バルコニー・塀・壁際の座れる家具などドア以外からの侵入経路、（3）自宅から離れた際の再読み込み同期ズレや権限判定の不具合（バグ）です。順番に切り分け、再現する場合はXD公式サポートへ報告するのが確実です。",
+      "quickSteps": [
+        "腕時計メニュー > 設定 > ホーム設定を開き、ドア権限を一度別設定に切り替えてから「自分のみ」に戻し、料理などの権限も合わせて確認します。",
+        "「フレンドのみ」から「自分のみ」へ変更した直後は、タイトル画面に戻ってアプリを完全再起動し、サーバー側へ権限を再同期させます。",
+        "玄関以外の勝手口・バルコニー・低い塀に加え、外壁や窓に密着させた椅子・ベッドなど「ドア以外の侵入ルート」がないか点検します。",
+        "上記を塞いでも留守中にドアが開く・知らない人が直接ドアを開けて入る場合は、短い画面録画を撮ってゲーム内サポートセンターからXD公式へ不具合報告します。"
+      ],
+      "symptomRows": [
+        {
+          "symptom": "「フレンドのみ」にしたのに、フレンドが同じ町にいなくても知らない人が入る",
+          "cause": "権限の同期ズレ、裏口や2階バルコニーの開放、または玄関以外の経路からの進入。",
+          "action": "「自分のみ」へ変更してアプリを完全再起動し、すべての出入口と外周の回り込み経路を確認する。"
+        },
+        {
+          "symptom": "「自分のみ」にして必ず閉めて出かけても、ホームに戻るとドアが開いている",
+          "cause": "ホームから離れた際のエリア再読み込みによるドア開閉状態の同期ズレ、または近隣プレイヤーが権限をすり抜けて開閉できてしまう不具合。",
+          "action": "設定画面と帰宅時の様子を録画し、建築モードでドアの置き直しを試したうえでXD公式サポートへ報告する。"
+        },
+        {
+          "symptom": "ドアは全部閉めたままなのに、家の中に知らない人が入っている",
+          "cause": "ドア権限は家全体を覆うバリアではないため、屋根・バルコニーからの飛び降りや、外壁・窓際に置いた椅子やベッドのインタラクトで室内へ抜けられることがある。",
+          "action": "座れる・寝られる家具を外壁や窓から1〜2マス内側へ離し、吹き抜けや開放テラスの侵入経路を塞ぐ。"
+        },
+        {
+          "symptom": "留守中に飾ってある料理を食べられたり、家の中の物を触られたりする",
+          "cause": "ホーム設定では「ドアを開ける」と「料理を食べる」などのインタラクト権限が別項目で管理されている。",
+          "action": "ホーム設定内の料理・来客インタラクト関連の権限もすべて「自分のみ」に設定する。"
+        }
+      ],
+      "fixSteps": [
+        {
+          "title": "1. ホーム設定を切り替え直し、アプリを完全再起動して同期する",
+          "body": "腕時計メニュー > 設定 > ホーム設定を開き、ドアを開ける権限を一度別の選択肢にしてから改めて「自分のみ」へ戻してください。あわせて展示料理などの来客権限も「自分のみ」になっているか確認します。特に「フレンドのみ」から「自分のみ」へ変更した直後は、そのまま遊び続けず一度タイトルへ戻ってアプリを完全再起動するとサーバー側の状態が更新されやすくなります。"
+        },
+        {
+          "title": "2. すべての出入口と「ドア以外の侵入ルート（壁際家具・バルコニー）」を確認する",
+          "body": "玄関だけでなく勝手口や2階バルコニーのドアも閉まっているか確認しましょう。また、外壁や窓にぴったりくっつけた椅子・ソファ・ベッド・ブランコなどは、外からアクション判定が出てすり抜け侵入される原因になります。干渉しやすい家具は壁・窓から1〜2マス離し、低い塀や屋根から中庭・2階へ飛び移れないかもチェックしてください。"
+        },
+        {
+          "title": "3. 留守中の再読み込み現象か実侵入かを切り分け、迷惑行為時は町移動・ブロックを使う",
+          "body": "ドアを閉めてから自宅を離れ、周囲に他プレイヤーがいない時間帯でも戻るとドアが開いている場合は、エリア再読み込み時のドア開閉同期バグの可能性が高くなります。念のため建築モードで該当のドアを一度収納して置き直すテストも有効です。特定の近隣プレイヤーから繰り返し迷惑行為を受ける場合は、再ログインで町のインスタンスを変えるか、ゲーム内のブロック・通報機能を利用してください。"
+        },
+        {
+          "title": "4. 再現する場合は証拠動画を用意し、XD公式サポートへ不具合報告する",
+          "body": "ドア権限を「自分のみ」にして侵入経路もないのに、他人が普通にドアを開けて入ってくる・帰宅するたびドアが開いたままになっている場合は、ゲーム仕様ではなくクライアントまたはサーバー側の不具合（バグ）の可能性が高いです。設定画面と再現時の15〜30秒ほどの録画を添付し、XD公式サポートへ修正要望として送信してください。"
+        }
+      ],
+      "supportChecklist": [
+        "ハートピアのUID、利用サーバー地域、プレイ端末（iOS / Android / PC Steam）",
+        "ホーム設定で「ドアを開ける：自分のみ（またはフレンドのみ）」になっているスクリーンショット",
+        "発生した日時、外出前にドアを閉めていたこと、設定変更（フレンドのみ→自分のみ）の有無",
+        "設定画面から外出・帰宅してドアが開いている状態、または非フレンドがドアを開ける瞬間の短い画面録画"
+      ],
+      "officialLink": {
+        "href": "https://heartopia.xd.com/jp/",
+        "label": "ハートピアスローライフ公式サイト（XD）"
+      },
+      "faqs": [
+        {
+          "q": "ホーム設定でドアを「自分のみ」にしても知らない人が入ってくるのはバグですか？",
+          "a": "バルコニーや壁際家具などドア以外の侵入経路がなく、完全再起動後も非フレンドがドア自体を開けられる・留守中にドアが勝手に開いている状態が続く場合は、権限同期またはドア開閉状態の不具合（バグ）の可能性が高いです。設定画面と再現動画を添えてXD公式サポートへ報告することをおすすめします。"
+        },
+        {
+          "q": "ホームから離れる前に必ずドアを閉めているのに、戻ると開いているのはなぜですか？",
+          "a": "留守中に他プレイヤーが不具合でドアを開けたケースのほか、自宅エリアから離れて再読み込みされた際にドアの開閉表示が同期ズレを起こすケースが報告されています。設定の再適用とドアの置き直しを試し、改善しない場合は発生日時と録画を公式サポートへ共有してください。"
+        },
+        {
+          "q": "ドア権限を「自分のみ」にすれば、飾った料理を食べられるのも防げますか？",
+          "a": "いいえ。ドアの開閉権限と展示料理などのインタラクト権限はホーム設定内で別々に管理されています。飾っている料理を守りたい場合は、ホーム設定から料理関連の権限もあわせて「自分のみ」に設定してください。"
+        },
+        {
+          "q": "Heartopia.Lifeに連絡すればドア権限のバグを修正してもらえますか？",
+          "a": "申し訳ありませんが、Heartopia.Lifeは非公式のファン攻略サイトのため、ゲームの修正や調査は行えません。不具合の修正依頼は、ゲーム内の「腕時計メニュー > 設定 > 一般 > アカウント管理 > サポートセンター」またはXD公式窓口（enquiry@xd.com）へ直接お送りください。"
+        }
+      ],
+      "related": [
+        {
+          "href": "/ja/guides/building/",
+          "label": "ハートピア 建築ガイド（日本語）",
+          "desc": "動線設計・設計図バックアップ・プライバシーを意識した間取りの基本。"
+        },
+        {
+          "href": "/ja/faq/safety/",
+          "label": "アカウント・課金の安全確認",
+          "desc": "公式サイトの確認方法や安全なプレイ・問い合わせ先のまとめ。"
+        },
+        {
+          "href": "/troubleshooting/home-door-permission-strangers-entering/",
+          "label": "Door Permission Guide (English)",
+          "desc": "English version of this Heartopia door permission and stranger entry fix."
+        },
+        {
+          "href": "/guides/friends-invites-gifting/",
+          "label": "Friends, Invites & Home Permissions (EN)",
+          "desc": "展示料理の保護設定や招待通知のオフ方法（英語詳細ガイド）。"
+        },
+        {
+          "href": "/ja/events/wintertide-wishes/terrain-building/",
+          "label": "地形建築・設計図ゴミ箱（30日復元）",
+          "desc": "間取りを直す前に知っておきたい設計図バックアップと30日復元機能。"
+        },
+        {
+          "href": "/contact/",
+          "label": "XD公式サポート案内（連絡先一覧）",
+          "desc": "ゲーム内サポートセンターや公式窓口への問い合わせ手順。"
+        }
+      ]
+    },
+    {
+      "id": "merge-two-accounts-transfer-items",
+      "lang": "en",
+      "updated": "2026-12-30",
+      "updatedDisplay": "December 30, 2026",
+      "route": "/troubleshooting/merge-two-accounts-transfer-items/",
+      "dataFormat": "troubleshooting",
+      "breadcrumbParent": "Guides",
+      "breadcrumbParentHref": "/guides/",
+      "breadcrumbCurrent": "Merge Two Accounts & Transfer Outfits",
+      "title": "Heartopia Merge Two Accounts & Transfer Outfits Guide",
+      "h1": "Can You Merge Two Heartopia Accounts or Transfer Gacha Outfits?",
+      "description": "Can you merge two Heartopia accounts on the same server or transfer past gacha outfits and achievements? Check official limits, safe steps, and traps.",
+      "heroImage": "/img/events/rosa-time-pv-outfits.webp",
+      "heroAlt": "Heartopia seasonal gacha outfits and custom character hairstyles showcase",
+      "heroCaption": "Past gacha outfits, hairstyles, and achievements remain permanently tied to the specific Heartopia UID that unlocked them.",
+      "quickAnswer": "No—Heartopia currently does not support merging two separate accounts (UIDs) into one, even when both accounts are on the same server region (such as SEA, Global, America, Europe, or Asia). Past gacha outfits, hairstyles, paid items, and achievements cannot be combined or transferred between UIDs, and binding both accounts to the same email will not merge them either.",
+      "quickSteps": [
+        "Do not delete either Heartopia account or unlink your only login method—account deletion permanently erases progress instead of moving items to another UID.",
+        "Keep each UID bound to its own separate, dedicated email or login provider and write down both UIDs and server regions.",
+        "Pick one primary UID for all future events, gacha pulls, and spending so your collection stops splitting across two accounts.",
+        "If you want XD Entertainment to consider an account-merge feature—or believe your save split due to a binding glitch—send feedback through the in-game Support Center."
+      ],
+      "symptomRows": [
+        {
+          "symptom": "Have 2 active accounts on the same server (e.g., SEA) with different past gacha outfits and achievements",
+          "cause": "Each Heartopia UID has an isolated character inventory, wardrobe, and achievement database that cannot be merged.",
+          "action": "Keep both accounts safely bound to separate emails, choose one main UID going forward, and avoid splitting new pulls across both."
+        },
+        {
+          "symptom": "Trying to bind both UIDs to one email address to combine them into a single login",
+          "cause": "One email, Google, Apple, or Steam credential can only map to a single Heartopia UID—linking an email already in use triggers an error instead of a merge.",
+          "action": "Assign two distinct emails/login methods so neither UID gets locked out or accidentally overwritten."
+        },
+        {
+          "symptom": "Want to gift or trade limited gacha clothes, hairstyles, or achievements from an alt to your main",
+          "cause": "Account-bound cosmetics, unlocked gacha wardrobes, hairstyles, and achievements are non-transferable between players or alt UIDs.",
+          "action": "Use your alt safely as a same-server friend for town visits, watering help, or social activities rather than trying risky workarounds."
+        },
+        {
+          "symptom": "Accidentally created a second blank account when switching phones or signing in with Steam/Google",
+          "cause": "A different login provider or server region spun up a fresh UID instead of loading your existing save.",
+          "action": "Do not try to merge the blank account—sign out and log back into your original provider and server region to recover your real UID."
+        }
+      ],
+      "fixSteps": [
+        {
+          "title": "1. Avoid the Account-Deletion and Unbind Trap",
+          "body": "Never request deletion on your second Heartopia account hoping its outfits, hairstyles, or email slot will transfer into your main account. Deleting a Heartopia account permanently wipes that UID's wardrobe and achievements, and trying to unbind an active login without a backup method can lock you out completely."
+        },
+        {
+          "title": "2. Secure Both UIDs Under Separate Login Credentials",
+          "body": "Open Watch > Settings > General > Account Management on each account. Make sure Account A and Account B are each bound to their own unique, working login method (for example, two separate email addresses or one Apple/Google ID and one separate XD Email). Save both UIDs and your server region in a safe note."
+        },
+        {
+          "title": "3. Consolidate Future Progress on One Main Account (and Use the Alt Smartly)",
+          "body": "Compare both accounts' rarest gacha outfits, house blueprints, and hobby levels, then designate one as your permanent main account for all future events, passes, and gacha banners. Because both accounts share the same server (for example, SEA), you can still add your alt as an in-game friend to visit plots, take photos together, or help water crops."
+        },
+        {
+          "title": "4. Send an Official Feature Request or Support Ticket to XD",
+          "body": "While standard XD Support tickets cannot manually merge two played UIDs or transfer gacha wardrobes, you can still submit a polite feature request through Watch > Settings > General > Account Management > Support Center (or enquiry@xd.com). If your second account was created by an actual login-binding error, explain the timeline clearly with both UIDs."
+        }
+      ],
+      "supportChecklist": [
+        "Both Heartopia UIDs and their exact server region (for example, SEA, Global, America, Europe, or Asia)",
+        "The login provider currently bound to each UID (XD Email, Google, Apple, or Steam)",
+        "Clear explanation of whether you are submitting a merge feature request or reporting an accidental account-binding split",
+        "Screenshots of Account Management from both UIDs (never share your email password)"
+      ],
+      "officialLink": {
+        "href": "https://discord.gg/heartopia",
+        "label": "Official Heartopia Discord Server"
+      },
+      "faqs": [
+        {
+          "q": "Can you merge two Heartopia accounts on the same server?",
+          "a": "No. Heartopia does not offer an account-merging tool or support service to combine two separate UIDs into one, even when both characters are on the same server region such as SEA or Global."
+        },
+        {
+          "q": "Can I transfer past gacha outfits, hairstyles, or achievements to another Heartopia UID?",
+          "a": "No. Unlocked gacha clothes, hairstyles, currency balances, and achievements are permanently bound to the UID that earned or rolled them and cannot be traded or moved to another account."
+        },
+        {
+          "q": "If I bind both Heartopia accounts to the same email, will they merge?",
+          "a": "No. Heartopia only allows one UID per email or third-party login. Attempting to link an email that already holds another Heartopia save will return an already-bound error rather than merging progress."
+        },
+        {
+          "q": "Can Heartopia.Life merge my two accounts if I send my UIDs?",
+          "a": "No. Heartopia.Life is an unofficial fan guide site with zero access to XD Entertainment servers, player databases, or account tools. Never share account credentials with unofficial sites—always use the in-game Support Center or enquiry@xd.com for official account inquiries."
+        }
+      ],
+      "related": [
+        {
+          "href": "/troubleshooting/account-binding-steam-mobile-link/",
+          "label": "Account Binding & Steam-Mobile Fix",
+          "desc": "Fix 'email already bound' errors and link PC Steam to mobile safely."
+        },
+        {
+          "href": "/troubleshooting/lost-progress-new-uid-wrong-server/",
+          "label": "Lost Progress & New UID Fix",
+          "desc": "Recover your original character if a fresh tutorial UID loaded by mistake."
+        },
+        {
+          "href": "/guides/trading/",
+          "label": "Heartopia Trading & Sharing Guide",
+          "desc": "Check what items can and cannot be shared between players on the same server."
+        },
+        {
+          "href": "/guides/friends-invites-gifting/",
+          "label": "Friends, Invites & Gifting Guide",
+          "desc": "Add your alt as a friend for watering help, visits, and social co-op."
+        },
+        {
+          "href": "/guides/gacha/",
+          "label": "Heartopia Gacha Rates & Calculator",
+          "desc": "Plan future banner pulls on one main UID so you do not split pity."
+        },
+        {
+          "href": "/contact/",
+          "label": "Official XD Support Directory",
+          "desc": "Direct in-game Support Center and XD email channels for official inquiries."
         }
       ]
     }
