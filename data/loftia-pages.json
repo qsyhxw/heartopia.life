@@ -50,6 +50,13 @@
   ],
   "latest_updates": [
     {
+      "slug": "wind-turbine",
+      "title": "Loftia Wind Turbine & Energy: All {{ENERGY_STATIONS_COUNT}} Stations & Battery",
+      "date": "2026-12-30",
+      "note": "Build Turbine 3-stage unlock, Solar/Wind/Hydro/Biofuel recipes, Battery Lv.1-4 (7 Energy fix) & Drip Irrigator",
+      "icon": "small-wind-turbine"
+    },
+    {
       "slug": "updates",
       "title": "Loftia Patch #6 Live (Dec 29): 8 Improvements & 18 Fixes",
       "date": "2026-12-30",
@@ -62,13 +69,6 @@
       "date": "2026-12-30",
       "note": "Patch #6 live, first big 2027 announcement teased, Study Cafe, Clubs, NPC Friendships & Switch 2027",
       "icon": "estella-books"
-    },
-    {
-      "slug": "housing",
-      "title": "Loftia Housing Guide: House Build, Walls & {{HOUSING_PERMITS_COUNT}} Permits",
-      "date": "2026-12-30",
-      "note": "200 placeables cap, Personal Storage Permits (Patch #6), Second Island Presets, Architect Board & Dome House",
-      "icon": "estella-cozy-couch"
     }
   ],
   "hub_groups": [
@@ -137,6 +137,12 @@
           "title": "Housing & Island Permits",
           "summary": "All {{HOUSING_PERMITS_COUNT}} Permits (200 cap), Second Island Presets, walls, Dome House & selling furniture.",
           "icon": "estella-cozy-couch"
+        },
+        {
+          "slug": "wind-turbine",
+          "title": "Wind Turbine & Energy",
+          "summary": "Build Turbine unlock, all {{ENERGY_STATIONS_COUNT}} Solar/Wind/Hydro/Biofuel stations, Battery Lv.1-4 & Drip Irrigator.",
+          "icon": "small-wind-turbine"
         }
       ]
     },
@@ -285,7 +291,7 @@
         {
           "slug": "ja",
           "title": "日本語攻略（ロフティア）",
-          "summary": "Steam価格¥3,850（冬セール¥3,080）、Switch予定、金策、魚、ハンマーLv2・秘密の湖早見表。",
+          "summary": "Steam価格¥3,850（冬セール¥3,080）、Switch・スマホ状況、風力発電/全8発電所、Patch #6＆金策まとめ。",
           "icon": "european-mudminnow"
         },
         {
@@ -479,7 +485,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-28",
+      "updated": "2026-12-30",
       "related": [
         "item-fragments",
         "carbon-fiber",
@@ -631,7 +637,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-29",
+      "updated": "2026-12-30",
       "related": [
         "questline",
         "tools-upgrades",
@@ -745,10 +751,10 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-22",
+      "updated": "2026-12-30",
       "related": [
-        "map",
-        "fishing",
+        "wind-turbine",
+        "housing",
         "money-making",
         "platforms"
       ]
@@ -1024,6 +1030,25 @@
         "frosted-skies",
         "trading",
         "money-making"
+      ]
+    },
+    {
+      "slug": "wind-turbine",
+      "title": "Loftia Wind Turbine & Energy: All 8 Stations & Battery",
+      "shortTitle": "Wind Turbine & Energy",
+      "section": "Databases",
+      "format": "database",
+      "icon": "small-wind-turbine",
+      "nav": false,
+      "card": true,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-30",
+      "related": [
+        "tools-upgrades",
+        "housing",
+        "materials",
+        "quests"
       ]
     }
   ]
