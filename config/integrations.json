@@ -22925,6 +22925,23 @@
         }
       ],
       "containers": []
+    },
+    "games/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "26acf34b6e2cc993ffbf72eeb49460ceabc490944471c401988cf69facbd8072"
+        }
+      ],
+      "containers": []
     }
   }
 }

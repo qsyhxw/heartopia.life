@@ -186,12 +186,14 @@ def verify_wiring() -> None:
     idx_html = (ROOT / "index.html").read_text(encoding="utf-8")
     mg_m = re.search(r'<section id="more-games"[\s\S]*?</section>', idx_html)
     require(mg_m is not None, "Missing #more-games on root index.html")
-    require('href="/cozy-repair/"' in mg_m.group(0), "Missing /cozy-repair/ card in #more-games")
+    require('href="/games/"' in mg_m.group(0), "Missing /games/ link in #more-games")
+    games_html = (ROOT / "games/index.html").read_text(encoding="utf-8")
+    require('href="/cozy-repair/"' in games_html, "Missing /cozy-repair/ card in /games/index.html")
 
     priv_html = (ROOT / "privacy/index.html").read_text(encoding="utf-8")
     require('id="cozy-repair"' in priv_html, "Missing #cozy-repair section in /privacy/index.html")
 
-    all_html = idx_html + "\n" + "\n".join(
+    all_html = idx_html + "\n" + games_html + "\n" + "\n".join(
         (ROOT / (f"cozy-repair/{p['slug']}/index.html" if p["slug"] else "cozy-repair/index.html")).read_text(encoding="utf-8")
         for p in DATA["pages"]
     )

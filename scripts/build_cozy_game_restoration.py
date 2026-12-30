@@ -1537,32 +1537,8 @@ def build_contact(data: dict, counts: dict[str, int], page: dict) -> str:
 
 
 def update_root_more_games(data: dict, counts: dict[str, int]) -> None:
-    index_path = ROOT / "index.html"
-    raw_bytes = index_path.read_bytes()
-    eol = "\r\n" if b"\r\n" in raw_bytes else "\n"
-    text = raw_bytes.decode("utf-8").replace("\r\n", "\n")
-
-    card = (
-        f'<!-- COZY GAME RESTORATION CARD --><a href="/{SECTION}/" class="card-hover flex items-center gap-4 rounded-xl bg-white p-4 border border-cozy-peach/30">'
-        f'<img src="/assets/{SECTION}/promo/card-thumb.webp" alt="Cozy Game Restoration retro cartridge workbench" width="120" height="68" loading="lazy" class="shrink-0" style="width:120px;height:68px;object-fit:cover;border-radius:8px">'
-        f'<span class="min-w-0"><strong class="block text-cozy-bark">Cozy Game Restoration</strong><span class="block text-sm text-cozy-wood mt-1">{counts["tools_count"]} tools, scratch &amp; disassembly fixes, 5 rarity tiers &amp; {counts["ach_count"]} achievements</span></span>'
-        "</a><!-- END COZY GAME RESTORATION CARD -->"
-    )
-    pattern = re.compile(r"<!-- COZY GAME RESTORATION CARD -->.*?<!-- END COZY GAME RESTORATION CARD -->", re.S)
-    if pattern.search(text):
-        new_text, n = pattern.subn(card, text, count=1)
-        if n != 1:
-            raise RuntimeError("Failed to update existing Cozy Game Restoration More games card")
-    else:
-        anchor = "</div></div></section><!-- END LOFTIA RECOMMENDATION -->"
-        if anchor not in text:
-            anchor = "</section><!-- END LOFTIA RECOMMENDATION -->"
-        if anchor not in text:
-            raise RuntimeError("Root index.html missing #more-games end marker")
-        new_text = text.replace(anchor, card + anchor, 1)
-
-    if new_text != text:
-        index_path.write_bytes(new_text.replace("\n", eol).encode("utf-8"))
+    from build_more_games import sync_all
+    sync_all(ROOT)
 
 
 def update_privacy_notice(data: dict) -> None:

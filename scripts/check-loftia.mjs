@@ -763,11 +763,11 @@ for (const u of expectedUrls) {
 const privacyHtml = fs.readFileSync('privacy/index.html', 'utf8');
 if (!privacyHtml.includes('id="loftia"')) throw new Error('privacy/index.html missing id="loftia" anchor');
 
-const home = fs.readFileSync('index.html', 'utf8')
-  .match(/<!-- LOFTIA RECOMMENDATION -->([\s\S]*?)<!-- END LOFTIA RECOMMENDATION -->/)?.[1]
-  ?.replace(/<!-- ([A-Z0-9 -]+ CARD) -->[\s\S]*?<!-- END \1 -->/g, '');
-if (!home || [...home.matchAll(/href="([^"]+)"/g)].some(match => !match[1].startsWith('/loftia/'))) {
-  throw new Error('Invalid root More games Loftia recommendation');
+const homeSection = fs.readFileSync('index.html', 'utf8')
+  .match(/<section id="more-games"[\s\S]*?<\/section>/)?.[0] || '';
+const gamesDir = fs.readFileSync('games/index.html', 'utf8');
+if (!homeSection.includes('href="/games/"') || !gamesDir.includes('href="/loftia/"')) {
+  throw new Error('Invalid root More games or /games/ Loftia recommendation');
 }
 
 console.log(`Loftia strict checks PASS: ${allEntries.length} pages, ${actualIcons} icons, ${catalog.recipes.length} verified recipes, sitemap & fragments verified`);

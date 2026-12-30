@@ -164,11 +164,13 @@ def verify_shared_wiring() -> None:
     priv = (ROOT / "privacy/index.html").read_text(encoding="utf-8")
     require('id="garden-horizons-calculator"' in priv, "privacy/index.html missing #garden-horizons-calculator section")
 
-    # Root homepage #more-games links to /garden-horizons-calculator/
+    # Root homepage #more-games directory link + /games/ full-directory entry
     idx = (ROOT / "index.html").read_text(encoding="utf-8")
     mg_m = re.search(r'<section id="more-games"[\s\S]*?</section>', idx)
     require(mg_m is not None, "index.html missing #more-games")
-    require('href="/garden-horizons-calculator/"' in mg_m.group(0), "index.html #more-games missing /garden-horizons-calculator/ card")
+    require('href="/games/"' in mg_m.group(0), "index.html #more-games missing /games/ link")
+    games_idx = (ROOT / "games/index.html").read_text(encoding="utf-8")
+    require('href="/garden-horizons-calculator/"' in games_idx, "games/index.html missing /garden-horizons-calculator/ card")
 
 
 def verify_calc_truth_table() -> None:

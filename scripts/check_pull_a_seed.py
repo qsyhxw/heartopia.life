@@ -175,7 +175,9 @@ def verify_shared_wiring() -> None:
     idx = (ROOT / "index.html").read_text(encoding="utf-8")
     mg_m = re.search(r'<section id="more-games"[\s\S]*?</section>', idx)
     require(mg_m is not None, "index.html missing #more-games")
-    require('href="/pull-a-seed/"' in mg_m.group(0), "index.html #more-games missing /pull-a-seed/ card")
+    require('href="/games/"' in mg_m.group(0), "index.html #more-games missing /games/ link")
+    games_idx = (ROOT / "games/index.html").read_text(encoding="utf-8")
+    require('href="/pull-a-seed/"' in games_idx, "games/index.html missing /pull-a-seed/ card")
 
 
 def verify_js_truth_table() -> None:

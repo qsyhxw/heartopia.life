@@ -195,12 +195,14 @@ def verify_wiring() -> None:
     found_bapg = {u for u in locs if "/build-a-power-grid/" in u}
     require(found_bapg == expected_locs, f"Sitemap mismatch: expected {sorted(expected_locs)}, found {sorted(found_bapg)}")
 
-    # 2. Root index.html #more-games card
+    # 2. Root index.html #more-games directory link + /games/ full-directory card
     idx_html = (ROOT / "index.html").read_text(encoding="utf-8")
     mg_m = re.search(r'<section id="more-games"[\s\S]*?</section>', idx_html)
     require(mg_m is not None, "Missing #more-games on root index.html")
-    hits = re.findall(r'href="/build-a-power-grid/"', mg_m.group(0))
-    require(len(hits) == 1, f"Expected 1 Build a Power Grid card in #more-games, found {len(hits)}")
+    require('href="/games/"' in mg_m.group(0), "Missing /games/ link in #more-games on root index.html")
+    games_html = (ROOT / "games/index.html").read_text(encoding="utf-8")
+    hits = re.findall(r'href="/build-a-power-grid/"', games_html)
+    require(len(hits) == 1, f"Expected 1 Build a Power Grid card in /games/index.html, found {len(hits)}")
 
     # 3. Privacy section anchor
     priv_html = (ROOT / "privacy/index.html").read_text(encoding="utf-8")

@@ -147,9 +147,11 @@ def check_live_pages() -> None:
         f"sitemap /{SECTION}/ mismatch: expected {sorted(expected_urls)}, got {sorted(actual_urls)}",
     )
 
-    # Root More games & Privacy anchor checks
+    # Root More games directory wiring + /games/ full-directory card & Privacy anchor checks
     root_index = (ROOT / "index.html").read_text(encoding="utf-8")
-    require(f'href="/{SECTION}/"' in root_index, "root index.html missing #more-games card link")
+    require('id="more-games"' in root_index and 'href="/games/"' in root_index, "root index.html missing #more-games or /games/ link")
+    games_index = (ROOT / "games/index.html").read_text(encoding="utf-8")
+    require(f'href="/{SECTION}/"' in games_index, "games/index.html missing section card link")
     priv_html = (ROOT / "privacy/index.html").read_text(encoding="utf-8")
     require(f'id="{SECTION}"' in priv_html, "privacy/index.html missing section anchor")
 

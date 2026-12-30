@@ -196,7 +196,9 @@ def verify_shared_wiring() -> None:
     idx = (ROOT / "index.html").read_text(encoding="utf-8")
     mg_m = re.search(r'<section id="more-games"[\s\S]*?</section>', idx)
     require(mg_m is not None, "index.html missing #more-games")
-    require('href="/bake-or-die/"' in mg_m.group(0), "index.html #more-games missing /bake-or-die/ card")
+    require('href="/games/"' in mg_m.group(0), "index.html #more-games missing /games/ link")
+    games_idx = (ROOT / "games/index.html").read_text(encoding="utf-8")
+    require('href="/bake-or-die/"' in games_idx, "games/index.html missing /bake-or-die/ card")
 
 
 if __name__ == "__main__":

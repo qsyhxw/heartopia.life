@@ -406,13 +406,15 @@ def main() -> None:
             entry_hrefs = [a.get("href", "") for a in hub_entries_el.find_all(lambda n: n.tag == "a")] if hub_entries_el else []
             require(len(entry_hrefs) == 7 and all("#" not in h for h in entry_hrefs), f"{rel}: hub entries must all link to live guide URLs, got {entry_hrefs}")
 
-    # 9. Root More games card (entire card internal only)
+    # 9. Root More games directory wiring + /games/ full-directory card (entire card internal only)
     root_dom = parse_dom((ROOT / "index.html").read_text(encoding="utf-8"))
     more = root_dom.find_one(lambda n: n.get("id") == "more-games")
     require(more is not None, "Root index.html missing #more-games")
-    wb_cards = [a for a in more.find_all(lambda n: n.tag == "a") if a.get("href") == "/witchbrook/"]
-    require(len(wb_cards) == 1, "Root #more-games must have exactly one /witchbrook/ card")
-    require(not wb_cards[0].get("target"), "Root #more-games card must not open in new tab")
+    require(any(a.get("href") == "/games/" for a in more.find_all(lambda n: n.tag == "a")), "Root #more-games missing /games/ link")
+    games_dom = parse_dom((ROOT / "games/index.html").read_text(encoding="utf-8"))
+    wb_cards = [a for a in games_dom.find_all(lambda n: n.tag == "a") if a.get("href") == "/witchbrook/"]
+    require(len(wb_cards) == 1, "/games/index.html must have exactly one /witchbrook/ card")
+    require(not wb_cards[0].get("target"), "/games/index.html card must not open in new tab")
 
     # 10. Privacy section anchor
     privacy_html = (ROOT / "privacy/index.html").read_text(encoding="utf-8")

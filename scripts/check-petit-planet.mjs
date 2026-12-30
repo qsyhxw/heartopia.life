@@ -375,10 +375,10 @@ for (const page of data.pages) {
 }
 
 const home = fs.readFileSync('index.html', 'utf8');
-const card = home.match(/<!-- PETIT PLANET CARD -->([\s\S]*?)<!-- END PETIT PLANET CARD -->/)?.[1];
-const cardLinks = card ? [...card.matchAll(/href="([^"]+)"/g)] : [];
-if (!card || cardLinks.length < 1 || cardLinks.some(([, href]) => href !== '/petit-planet/')) {
-  throw new Error('Root More games Petit Planet card missing, empty, or wrong target');
+const mgSection = home.match(/<section id="more-games"[\s\S]*?<\/section>/)?.[0] || '';
+const gamesDir = fs.readFileSync('games/index.html', 'utf8');
+if (!mgSection.includes('href="/games/"') || !gamesDir.includes('href="/petit-planet/"')) {
+  throw new Error('Root More games or /games/ directory missing Petit Planet entry');
 }
 
 // Verify sitemap.xml contains exact unique set of all Petit Planet section URLs

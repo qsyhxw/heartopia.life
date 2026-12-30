@@ -4683,29 +4683,8 @@ def render_page(page: dict) -> str:
 
 
 def update_root_card() -> None:
-    home_path = ROOT / "index.html"
-    raw_bytes = home_path.read_bytes()
-    eol = "\r\n" if b"\r\n" in raw_bytes else "\n"
-    home = raw_bytes.decode("utf-8")
-    if 'id="more-games"' not in home:
-        raise RuntimeError("Missing existing More games section in index.html")
-    card = (
-        '<!-- PETIT PLANET CARD -->'
-        '<a href="/petit-planet/" class="card-hover flex items-center gap-4 rounded-xl bg-white p-4 border border-cozy-peach/30">'
-        '<img src="/assets/petit-planet/planet.webp" width="120" height="68" alt="Petit Planet garden and bridge" loading="lazy" class="shrink-0" style="width:120px;height:68px;object-fit:cover;border-radius:8px">'
-        f'<span class="min-w-0"><strong class="block text-cozy-bark">Petit Planet</strong><span class="block text-sm text-cozy-wood mt-1">Version 1.0 guides: {CODES_COUNT} codes, {NEIGHBORS_COUNT} Neighbors, gacha rates &amp; tips</span></span>'
-        '</a>'
-        '<!-- END PETIT PLANET CARD -->'
-    )
-    card_re = re.compile(r"<!-- PETIT PLANET CARD -->[\s\S]*?<!-- END PETIT PLANET CARD -->")
-    if card_re.search(home):
-        updated = card_re.sub(lambda _: card, home)
-    else:
-        updated = re.sub(r'(<section id="more-games"[\s\S]*?)(</div></div></section>|</section>)', rf"\1{card}\2", home, count=1)
-    if updated != home:
-        if eol == "\r\n":
-            updated = updated.replace("\r\n", "\n").replace("\n", "\r\n")
-        home_path.write_bytes(updated.encode("utf-8"))
+    from build_more_games import sync_all
+    sync_all(ROOT)
 
 
 def main() -> None:

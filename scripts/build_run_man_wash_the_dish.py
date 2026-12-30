@@ -1465,37 +1465,8 @@ def build_contact(data: dict, st: dict, page: dict) -> str:
 
 
 def update_root_more_games(data: dict, st: dict) -> None:
-    idx_path = ROOT / "index.html"
-    raw_bytes = idx_path.read_bytes()
-    eol = "\r\n" if b"\r\n" in raw_bytes else "\n"
-    text = raw_bytes.decode("utf-8").replace("\r\n", "\n")
-
-    card = (
-        '<!-- RUN MAN DISH CARD --><a href="/run-man-wash-the-dish/" '
-        'class="card-hover flex items-center gap-4 rounded-xl bg-white p-4 border border-cozy-peach/30">'
-        '<img src="/assets/run-man-wash-the-dish/promo/hero-diner.webp" '
-        'alt="Run Man: Wash the Dish retro cartoon dishwashing kitchen" width="120" height="68" loading="lazy" '
-        'class="shrink-0" style="width:120px;height:68px;object-fit:cover;border-radius:8px">'
-        f'<span class="min-w-0"><strong class="block text-cozy-bark">{esc(data["game"])}</strong>'
-        f'<span class="block text-sm text-cozy-wood mt-1">{st["ach_total"]} achievements &amp; {st["hidden_total"]} endings, {st["tool_total"]} tools, Dec 22 combos &amp; Demo vs Full</span></span></a>'
-        "<!-- END RUN MAN DISH CARD -->"
-    )
-
-    pat = re.compile(r"<!-- RUN MAN DISH CARD -->[\s\S]*?<!-- END RUN MAN DISH CARD -->")
-    if pat.search(text):
-        new_text, count = pat.subn(card, text, count=1)
-        if count != 1:
-            raise RuntimeError("Failed to update existing RUN MAN DISH CARD in index.html")
-    else:
-        anchor = "</div></div></section><!-- END LOFTIA RECOMMENDATION -->"
-        if anchor not in text:
-            anchor = "</section><!-- END LOFTIA RECOMMENDATION -->"
-        if anchor not in text:
-            raise RuntimeError("Missing #more-games anchor in index.html")
-        new_text = text.replace(anchor, card + anchor, 1)
-
-    if new_text != text:
-        idx_path.write_bytes(new_text.replace("\n", eol).encode("utf-8"))
+    import subprocess
+    subprocess.run([sys.executable, str(ROOT / "scripts/build_more_games.py")], check=True)
 
 
 def update_privacy_notice(data: dict) -> None:

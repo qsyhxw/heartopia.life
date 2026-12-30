@@ -153,5 +153,7 @@ for link in dom.find_all(lambda n: n.tag == 'a' and n.get('href') is not None):
     check_link(path, link.get('href'))
 for image in dom.find_all(lambda n: n.tag == 'img' and n.get('src') is not None):
     require((ROOT / image.get('src').lstrip('/')).is_file(), f'dreadmoor home img {image.get("src")}')
-require(cards.find_one(lambda n: n.tag == 'a' and n.get('href') == '/dreadmoor/') is not None, 'root missing dreadmoor card')
+require(cards.find_one(lambda n: n.tag == 'a' and n.get('href') == '/games/') is not None, 'root missing /games/ link')
+games_dom = parse_dom((ROOT / 'games/index.html').read_text(encoding='utf-8'))
+require(games_dom.find_one(lambda n: n.tag == 'a' and n.get('href') == '/dreadmoor/') is not None, '/games/ missing dreadmoor card')
 print('PASS independent hub layout, all task groups and four section-brand targets')

@@ -193,9 +193,11 @@ def verify_wiring() -> None:
         full = SITE + page["url"]
         require(full in locs, f"Missing from sitemap.xml: {full}")
 
-    # 2. Root index.html #more-games card
+    # 2. Root index.html #more-games directory link + /games/ full-directory card
     idx_html = (ROOT / "index.html").read_text(encoding="utf-8")
-    require('href="/evolve-a-pet/"' in idx_html, "Root index.html missing /evolve-a-pet/ card in #more-games")
+    require('id="more-games"' in idx_html and 'href="/games/"' in idx_html, "Root index.html missing #more-games or /games/ link")
+    games_html = (ROOT / "games/index.html").read_text(encoding="utf-8")
+    require('href="/evolve-a-pet/"' in games_html, "games/index.html missing /evolve-a-pet/ card")
 
     # 3. Privacy anchor #evolve-a-pet
     priv_html = (ROOT / "privacy/index.html").read_text(encoding="utf-8")

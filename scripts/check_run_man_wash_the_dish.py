@@ -366,13 +366,13 @@ def main() -> None:
         require("/privacy/#run-man-wash-the-dish" in f_hrefs, f"{rel_html} footer missing privacy anchor")
         require("/#more-games" in f_hrefs, f"{rel_html} footer missing More games link")
 
-    # Root More games card check (pure internal link, no external links, uses hero-diner.webp)
+    # Root More games directory wiring + /games/ full-directory card check
     root_idx = (ROOT / "index.html").read_text(encoding="utf-8")
-    m_card = re.search(r"<!-- RUN MAN DISH CARD -->([\s\S]*?)<!-- END RUN MAN DISH CARD -->", root_idx)
-    require(m_card is not None, "root index.html missing RUN MAN DISH CARD")
-    card_dom = parse_dom(m_card.group(1))
-    card_links = card_dom.find_all(lambda n: n.tag == "a")
-    require(len(card_links) == 1 and card_links[0].get("href") == "/run-man-wash-the-dish/", "More games card must link only to /run-man-wash-the-dish/")
+    require('id="more-games"' in root_idx and 'href="/games/"' in root_idx, "root index.html missing #more-games or /games/ link")
+    games_dom = parse_dom((ROOT / "games/index.html").read_text(encoding="utf-8"))
+    card_links = [n for n in games_dom.find_all(lambda n: n.tag == "a") if n.get("href") == "/run-man-wash-the-dish/"]
+    require(len(card_links) == 1, "/games/index.html must have 1 card link to /run-man-wash-the-dish/")
+    card_dom = card_links[0]
     for img in card_dom.find_all(lambda n: n.tag == "img"):
         src = img.get("src", "")
         if src.startswith("/assets/run-man-wash-the-dish/"):

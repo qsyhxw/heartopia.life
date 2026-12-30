@@ -237,13 +237,13 @@ def main() -> None:
     require(len(cfls_sm) == len(set(cfls_sm)), "duplicate /cozy-farm-life-simulator/ URLs in sitemap.xml")
     require(set(cfls_sm) == set(expected_sm), f"sitemap mismatch: {set(cfls_sm)} vs {set(expected_sm)}")
 
-    # Root More games card check (single card pointing to hub)
+    # Root More games directory wiring + /games/ full-directory card check
     root_idx = (ROOT / "index.html").read_text(encoding="utf-8")
-    m_card = re.search(r"<!-- COZY FARM CARD -->([\s\S]*?)<!-- END COZY FARM CARD -->", root_idx)
-    require(m_card is not None, "missing COZY FARM CARD in root index.html")
-    card_dom = parse_dom(m_card.group(1))
-    card_links = card_dom.find_all(lambda n: n.tag == "a")
-    require(len(card_links) == 1 and card_links[0].get("href") == "/cozy-farm-life-simulator/", "More games card must have 1 link to /cozy-farm-life-simulator/")
+    require('id="more-games"' in root_idx and 'href="/games/"' in root_idx, "root index.html missing #more-games or /games/ link")
+    games_dom = parse_dom((ROOT / "games/index.html").read_text(encoding="utf-8"))
+    card_links = [n for n in games_dom.find_all(lambda n: n.tag == "a") if n.get("href") == "/cozy-farm-life-simulator/"]
+    require(len(card_links) == 1, "/games/index.html must have 1 card link to /cozy-farm-life-simulator/")
+    card_dom = card_links[0]
 
     # Privacy anchor check
     priv_html = (ROOT / "privacy/index.html").read_text(encoding="utf-8")

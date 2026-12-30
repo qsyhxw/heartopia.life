@@ -187,13 +187,15 @@ def verify_wiring() -> None:
     idx_html = (ROOT / "index.html").read_text(encoding="utf-8")
     mg_m = re.search(r'<section id="more-games"[\s\S]*?</section>', idx_html)
     require(mg_m is not None, "Missing #more-games on root index.html")
-    require('href="/my-ramen-factory/"' in mg_m.group(0), "Missing /my-ramen-factory/ card in #more-games")
+    require('href="/games/"' in mg_m.group(0), "Missing /games/ link in #more-games")
+    games_html = (ROOT / "games/index.html").read_text(encoding="utf-8")
+    require('href="/my-ramen-factory/"' in games_html, "Missing /my-ramen-factory/ card in /games/index.html")
 
     priv_html = (ROOT / "privacy/index.html").read_text(encoding="utf-8")
     require('id="my-ramen-factory"' in priv_html, "Missing #my-ramen-factory section in /privacy/index.html")
 
-    # Zero-orphan image check across all 7 section pages + root index.html
-    all_html = idx_html + "\n" + "\n".join(
+    # Zero-orphan image check across all 7 section pages + root index.html + /games/index.html
+    all_html = idx_html + "\n" + games_html + "\n" + "\n".join(
         (ROOT / (f"my-ramen-factory/{p['slug']}/index.html" if p["slug"] else "my-ramen-factory/index.html")).read_text(encoding="utf-8")
         for p in PAGES_DATA["pages"]
     )

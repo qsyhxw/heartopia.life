@@ -1,0 +1,199 @@
+{
+  "max_home_cards": 8,
+  "hard_max_home_cards": 10,
+  "groups": [
+    {
+      "id": "cozy-life-sim",
+      "title": "Cozy Life Sim & Adventure",
+      "intro": "Life simulation, farming, witch-school RPG, and cozy indie adventures with full multi-page wikis."
+    },
+    {
+      "id": "restoration-repair",
+      "title": "Restoration & Repair Sims",
+      "intro": "Hands-on gadget repair and retro console restoration walkthroughs, order guides, and achievement trackers."
+    },
+    {
+      "id": "roblox-guides",
+      "title": "Roblox Tycoon, Farming & Pet Guides",
+      "intro": "Verified Roblox codes, profit calculators, Game Pass breakdowns, tier lists, and starter routes."
+    }
+  ],
+  "games": [
+    {
+      "id": "loftia",
+      "name": "Loftia",
+      "url": "/loftia/",
+      "image": "/assets/loftia/world.jpg",
+      "alt": "Loftia waterfall landscape",
+      "summary": "Fishing, materials, Dew recipes, tools, pets, and progression guides",
+      "group": "cozy-life-sim",
+      "added": "2026-11-09",
+      "home_featured": true
+    },
+    {
+      "id": "petit-planet",
+      "name": "Petit Planet",
+      "url": "/petit-planet/",
+      "image": "/assets/petit-planet/planet.webp",
+      "alt": "Petit Planet garden and bridge",
+      "summary": "Version 1.0 guides: 17 codes, 10 Neighbors, gacha rates & tips",
+      "group": "cozy-life-sim",
+      "added": "2026-11-09",
+      "home_featured": true
+    },
+    {
+      "id": "dreadmoor",
+      "name": "DREADMOOR",
+      "url": "/dreadmoor/",
+      "image": "/assets/dreadmoor/fishing.webp",
+      "alt": "DREADMOOR first-person fishing",
+      "summary": "Bloodgill fishing, map help and PC controller choices",
+      "group": "cozy-life-sim",
+      "added": "2026-11-12",
+      "home_featured": false
+    },
+    {
+      "id": "witchbrook",
+      "name": "Witchbrook",
+      "url": "/witchbrook/",
+      "image": "/assets/witchbrook/thumb-characters.webp",
+      "alt": "Witchbrook apartment above Calico in Mossport",
+      "summary": "Jan 28, 2027 launch (Gone Gold), 12 official dev updates, 10 romance options & online co-op",
+      "group": "cozy-life-sim",
+      "added": "2026-12-15",
+      "home_featured": true
+    },
+    {
+      "id": "cozy-game-restoration",
+      "name": "Cozy Game Restoration",
+      "url": "/cozy-game-restoration/",
+      "image": "/assets/cozy-game-restoration/promo/card-thumb.webp",
+      "alt": "Cozy Game Restoration retro cartridge workbench",
+      "summary": "9 tools, scratch & disassembly fixes, 5 rarity tiers & 20 achievements",
+      "group": "restoration-repair",
+      "added": "2026-12-23",
+      "home_featured": true
+    },
+    {
+      "id": "cozy-farm-life-simulator",
+      "name": "Cozy Farm Life Simulator",
+      "url": "/cozy-farm-life-simulator/",
+      "image": "/assets/cozy-farm-life-simulator/promo/hero-barn.webp",
+      "alt": "Cozy Farm Life Simulator red barn and pumpkin farm",
+      "summary": "31 trophies & achievements, PS5 vs Steam price, pets & mutations",
+      "group": "cozy-life-sim",
+      "added": "2026-12-23",
+      "home_featured": false
+    },
+    {
+      "id": "run-man-wash-the-dish",
+      "name": "Run Man: Wash the Dish",
+      "url": "/run-man-wash-the-dish/",
+      "image": "/assets/run-man-wash-the-dish/promo/hero-diner.webp",
+      "alt": "Run Man: Wash the Dish retro cartoon dishwashing kitchen",
+      "summary": "28 achievements & 5 endings, 4 tools, Dec 22 combos & Demo vs Full",
+      "group": "cozy-life-sim",
+      "added": "2026-12-24",
+      "home_featured": false
+    },
+    {
+      "id": "garden-horizons-calculator",
+      "name": "Garden Horizons Calculator",
+      "url": "/garden-horizons-calculator/",
+      "image": "/assets/garden-horizons-calculator/promo/hero-crystal-garden.webp",
+      "alt": "Garden Horizons farmer discovering a glowing crystal plant",
+      "summary": "66-plant value calculator, 22 mutations, tier list, codes & sprinkler guide",
+      "group": "roblox-guides",
+      "added": "2026-12-28",
+      "home_featured": true
+    },
+    {
+      "id": "pull-a-seed",
+      "name": "Pull a Seed",
+      "url": "/pull-a-seed/",
+      "image": "/assets/pull-a-seed/promo/underground-strata.webp",
+      "alt": "Pull a Seed underground strata cross-section",
+      "summary": "Active Roblox codes, 7-day rewards, weather mutations, 12 soil layers & 8 game passes",
+      "group": "roblox-guides",
+      "added": "2026-12-28",
+      "home_featured": false
+    },
+    {
+      "id": "bake-or-die",
+      "name": "Bake or Die",
+      "url": "/bake-or-die/",
+      "image": "/assets/bake-or-die/promo/card-bakery-conveyor.webp",
+      "alt": "Bake or Die checkered diner floor with grinder and conveyor belt",
+      "summary": "All 28 Roblox classes tier list, codes & Evergreen keypad, Divine pie recipes & 8 bosses",
+      "group": "roblox-guides",
+      "added": "2026-12-28",
+      "home_featured": false
+    },
+    {
+      "id": "build-a-school",
+      "name": "Build A School",
+      "url": "/build-a-school/",
+      "image": "/assets/build-a-school/promo/hero-campus.webp",
+      "alt": "Build A School Roblox campus classrooms and playground",
+      "summary": "Codes status & Tycoon fix, 5 Game Passes planner & themed school guide",
+      "group": "roblox-guides",
+      "added": "2026-12-29",
+      "home_featured": false
+    },
+    {
+      "id": "decorate-a-cake",
+      "name": "Decorate a Cake",
+      "url": "/decorate-a-cake/",
+      "image": "/assets/decorate-a-cake/promo/card-thumb.webp",
+      "alt": "Decorate a Cake pink strawberry frosting spatula",
+      "summary": "RELEASE code ($1,000), 48-step bakery upgrades, 6 workbench tools & 6 Game Passes calculator",
+      "group": "roblox-guides",
+      "added": "2026-12-29",
+      "home_featured": false
+    },
+    {
+      "id": "build-a-power-grid",
+      "name": "Build a Power Grid",
+      "url": "/build-a-power-grid/",
+      "image": "/assets/build-a-power-grid/promo/hero-main.webp",
+      "alt": "Build a Power Grid solar panel and glowing green battery in backyard",
+      "summary": "C1 house meter wiring, Night Report S & 10 badges, codes status & 7 Game Passes calculator",
+      "group": "roblox-guides",
+      "added": "2026-12-29",
+      "home_featured": false
+    },
+    {
+      "id": "my-ramen-factory",
+      "name": "My Ramen Factory",
+      "url": "/my-ramen-factory/",
+      "image": "/assets/my-ramen-factory/promo/card-ramen-bowl.webp",
+      "alt": "My Ramen Factory bowl of ramen with toppings on wooden cutting board",
+      "summary": "6-step Classic Shoyu loop, 4 staff order ($20-$300), all 23 Game Passes & profit calculator",
+      "group": "roblox-guides",
+      "added": "2026-12-29",
+      "home_featured": false
+    },
+    {
+      "id": "evolve-a-pet",
+      "name": "Evolve A Pet",
+      "url": "/evolve-a-pet/",
+      "image": "/assets/evolve-a-pet/promo/card-cerberus-evolution.webp",
+      "alt": "Evolve A Pet baby dog evolving into three-headed Cerberus",
+      "summary": "Fuse Machine Evo 7 rule, codes status, beginner treadmill route & 8 zones calculator",
+      "group": "roblox-guides",
+      "added": "2026-12-29",
+      "home_featured": false
+    },
+    {
+      "id": "cozy-repair",
+      "name": "Cozy Repair",
+      "url": "/cozy-repair/",
+      "image": "/assets/cozy-repair/promo/card-thumb.webp",
+      "alt": "Cozy Repair yellow brick game handheld on teal cutting mat",
+      "summary": "24 Day 1-13 & Christmas orders, Fan Motor & LED fixes, Bubble Machine, Robot Cat & Bram lore",
+      "group": "restoration-repair",
+      "added": "2026-12-30",
+      "home_featured": false
+    }
+  ]
+}
