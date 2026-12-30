@@ -1143,6 +1143,130 @@
           "desc": "Direct Support Center and XD email links for submitting bug clips."
         }
       ]
+    },
+    {
+      "id": "cant-place-furniture-house-load-limit",
+      "lang": "en",
+      "updated": "2026-12-30",
+      "updatedDisplay": "December 30, 2026",
+      "route": "/troubleshooting/cant-place-furniture-house-load-limit/",
+      "dataFormat": "troubleshooting",
+      "breadcrumbParent": "Guides",
+      "breadcrumbParentHref": "/guides/",
+      "breadcrumbCurrent": "Can't Place Furniture & Load Fix",
+      "title": "Heartopia Can't Place Furniture in House: Load & Bug Fix",
+      "h1": "Heartopia Can't Place Anything in House: Load Limit, Build Mode & Late Meteor Crystal Fix",
+      "description": "Can't place furniture or seasonal decor inside your Heartopia house, or seeing a meteor shower crystal spawn days late? Fix Load limits and sync bugs.",
+      "heroImage": "/img/events/modular-streets.webp",
+      "heroAlt": "Heartopia furnished house architecture and outdoor decorating plots",
+      "heroCaption": "Check your Home Load meter, clear Build Mode or blueprint sync locks, and restart after seasonal patches if furniture refuses to place.",
+      "quickAnswer": "If Heartopia suddenly refuses to let you place any furniture or seasonal decor inside your house, start by checking your Home Load limit at the top of Build Mode, confirming you are not stuck in an unsaved Blueprint or Co-Build state, and performing a full restart to clear client-server sync glitches. If a meteor shower crystal (Starfall rock) also spawned days after the event ended, both symptoms often point to delayed world/client sync—harvest the crystal, restart the app completely, and test placing one small item on clear floor.",
+      "quickSteps": [
+        "Open Build Mode and check the Home Load counter at the top of the screen; store 2-3 heavy outdoor or indoor pieces to test whether you hit the Load cap.",
+        "Exit Build Mode, cancel any active Co-Build or Blueprint preview session, and confirm the target spot sits inside an unlocked plot with no blocking rug, wall decor, or ground object.",
+        "If a meteor shower crystal spawned days late on your server, mine it with your rock-breaking tool and fully close and relaunch Heartopia (especially on iPhone/mobile) to resync world state.",
+        "If you still cannot place even a single basic chair on open floor with plenty of Load left, save a Blueprint backup, record a short clip showing your Load bar, and report the lockout to XD Support."
+      ],
+      "symptomRows": [
+        {
+          "symptom": "Cannot place any furniture or seasonal decor anywhere inside the house",
+          "cause": "Home Load limit reached, Build Mode stuck in an unsynced preview/Co-Build state, or a post-update client placement bug.",
+          "action": "Check the Load meter, pack a few high-load pieces, fully restart Heartopia, and test placing one small item on an empty floor tile."
+        },
+        {
+          "symptom": "Items stay red or will not snap only in specific spots or corners",
+          "cause": "Hidden hitbox overlap from rugs, wall hangings, stairs, uneven terrain, or standing across an unpurchased plot boundary.",
+          "action": "Temporarily store nearby rugs or wall items, verify plot ownership in Developer's Guild, and test in the center of the room."
+        },
+        {
+          "symptom": "Meteor shower crystal (Starfall rock) spawned days after the meteor shower ended",
+          "cause": "Lingering unmined event nodes or delayed town/client state refresh after a meteor shower window.",
+          "action": "Mine the glowing rock to collect its Starfall Shards, then restart Heartopia completely so both weather nodes and plot state resync."
+        },
+        {
+          "symptom": "Place button stops responding on iPhone or mobile after running in the background",
+          "cause": "Mobile session timeout, incomplete hotfix cache, or UI touch-layer freeze during long decorating sessions.",
+          "action": "Force-close Heartopia from your device app switcher, check the App Store/Google Play for updates, and log back in fresh."
+        }
+      ],
+      "fixSteps": [
+        {
+          "title": "1. Audit Your Home Load Limit and Free Up Test Capacity",
+          "body": "Enter Build Mode and look directly at the Load meter shown near the top of your screen. Large structures, multi-story walls, dense lighting, and seasonal yard sets consume Load quickly—once capped, Heartopia blocks every new placement even when rooms look empty. Store 2 to 3 heavy items back into your Warehouse and test placing a single small item right away."
+        },
+        {
+          "title": "2. Reset Stuck Build Mode, Co-Build, or Collision Overlaps",
+          "body": "Exit Build Mode completely, make sure no friend Co-Build session or Blueprint preview is hanging open, and walk into the middle of an unlocked room. Try placing a simple floor item away from rugs, doorways, ceiling lamps, and exterior wall edges. If it works in the center but fails in one corner, a hidden hitbox or plot boundary is blocking that tile."
+        },
+        {
+          "title": "3. Clear Late-Spawning Meteor Crystals & Force a Full Client Resync",
+          "body": "Seeing a meteor shower crystal spawn days after the actual shower—especially alongside broken furniture placement—is a classic sign of stale world-state synchronization or lingering event nodes. Mine the crystal first so you do not lose the Starfall Shards, then force-close Heartopia completely (do not just minimize it on iPhone/Android), check for pending client updates, and sign back in."
+        },
+        {
+          "title": "4. Back Up Your Blueprint Before Testing & Send a Clip to Official XD Support",
+          "body": "Never demolish your house to test a placement glitch without saving a Blueprint backup first. If fresh logins, free Load capacity, and open floor space still prevent you from placing anything down, record a 15-second clip showing your Load meter and failed placement taps, then submit a bug ticket through Support Center so XD Support can inspect your plot data."
+        }
+      ],
+      "supportChecklist": [
+        "Your Heartopia UID, server region, and device platform (for example, iPhone iOS version, Android, or PC Steam)",
+        "Screenshot of Build Mode clearly showing your current Home Load meter (for example, Load: X / 180000)",
+        "Whether placement fails everywhere in your house/yard or only with specific seasonal decor items",
+        "Short screen recording showing failed placement taps (plus any delayed meteor crystal or sync error if both occurred together)"
+      ],
+      "officialLink": {
+        "href": "https://discord.gg/heartopia",
+        "label": "Official Heartopia Discord Server"
+      },
+      "faqs": [
+        {
+          "q": "Why can't I place anything down in my Heartopia house?",
+          "a": "The most common causes are hitting your Home Load limit in Build Mode, getting stuck in an unsaved Blueprint or Co-Build state, overlapping hitboxes from rugs or plot edges, or a client-server sync glitch that requires force-closing and restarting Heartopia."
+        },
+        {
+          "q": "Why did a meteor shower crystal spawn days after the meteor shower ended?",
+          "a": "Players occasionally see glowing meteor rocks persist or appear late due to lingering event nodes or delayed town/client synchronization after a shower ends. You can still mine a visible rock for Starfall Shards, then restart Heartopia to refresh your world state."
+        },
+        {
+          "q": "Does a late-spawning meteor crystal prevent me from decorating my house?",
+          "a": "A meteor crystal out in the town or event area does not normally lock indoor decorating, unless a node or obstacle sits inside your active build area—or both issues are symptoms of the same client desync. Mine the rock and fully restart the game to rule out sync lockouts."
+        },
+        {
+          "q": "Will restarting or saving a blueprint delete my furniture while fixing placement bugs?",
+          "a": "No. Force-closing Heartopia or storing items back into your Warehouse keeps all owned furniture safe. Always save a duplicate Blueprint backup before testing major plot edits, and remember the 30-day Blueprint Recycle Bin protects accidental deletions."
+        }
+      ],
+      "related": [
+        {
+          "href": "/guides/decoration/",
+          "label": "Heartopia Decoration Guide",
+          "desc": "Interior design tips, furniture set bonuses, and seasonal room themes."
+        },
+        {
+          "href": "/guides/building/",
+          "label": "Heartopia Building Guide",
+          "desc": "Build Mode controls, expanding plots, and managing home layout cleanly."
+        },
+        {
+          "href": "/guides/meteor-shower/",
+          "label": "Meteor Shower & Starfall Shards Guide",
+          "desc": "Check meteor shower windows, glowing rocks, and Doris shard exchanges."
+        },
+        {
+          "href": "/troubleshooting/lost-house-switched-blueprint/",
+          "label": "Lost House & Blueprint Recovery",
+          "desc": "Safe blueprint backup habits and the 30-day Blueprint Recycle Bin."
+        },
+        {
+          "href": "/guides/buying-plot/",
+          "label": "How to Buy Home Plots",
+          "desc": "Unlock more plot boundaries before expanding large seasonal builds."
+        },
+        {
+          "href": "/contact/",
+          "label": "Official XD Support Directory",
+          "desc": "Submit screen recordings directly to XD Support if placement stays locked."
+        }
+      ]
     }
   ]
 }

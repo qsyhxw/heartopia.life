@@ -58,6 +58,12 @@ INBOUND_MAP = {
         ROOT / "guides" / "cooking" / "index.html",
         ROOT / "guides" / "kitchen-upgrade" / "index.html",
     ],
+    "/troubleshooting/cant-place-furniture-house-load-limit/": [
+        ROOT / "guides" / "index.html",
+        ROOT / "community" / "index.html",
+        ROOT / "guides" / "decoration" / "index.html",
+        ROOT / "guides" / "meteor-shower" / "index.html",
+    ],
 }
 
 
