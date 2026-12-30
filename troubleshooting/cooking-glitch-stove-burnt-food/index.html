@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><script defer src="https://stats.megabonk.org/script.js" data-website-id="c26db431-b7f2-41af-8453-25f9017d12ff"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-FRJ91G3VRR');
+    </script>
+  <title>Heartopia Cooking Glitch: Glove Over Stove &amp; Burnt Food</title>
+  <meta name="description" content="Click Start Cooking in Heartopia and get the glove icon over the stove with instantly burnt food? Fix animation lag, multi-stove sync, and report bugs.">
+  <meta name="author" content="Heartopia.Life">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://heartopia.life/troubleshooting/cooking-glitch-stove-burnt-food/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Heartopia Cooking Glitch: Glove Over Stove &amp; Burnt Food">
+  <meta property="og:description" content="Click Start Cooking in Heartopia and get the glove icon over the stove with instantly burnt food? Fix animation lag, multi-stove sync, and report bugs.">
+  <meta property="og:url" content="https://heartopia.life/troubleshooting/cooking-glitch-stove-burnt-food/">
+  <meta property="og:image" content="https://heartopia.life/img/npcs/Massimo.webp">
+  <meta property="og:site_name" content="Heartopia.Life">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Heartopia Cooking Glitch: Glove Over Stove &amp; Burnt Food">
+  <meta name="twitter:description" content="Click Start Cooking in Heartopia and get the glove icon over the stove with instantly burnt food? Fix animation lag, multi-stove sync, and report bugs.">
+  <meta name="twitter:image" content="https://heartopia.life/img/npcs/Massimo.webp">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cozy': {
+                            'cream': '#FFF8F0',
+                            'peach': '#FFE5D9',
+                            'coral': '#FF9B85',
+                            'rose': '#D4A5A5',
+                            'sage': '#A8C686',
+                            'mint': '#B8E0D2',
+                            'sky': '#95C8D8',
+                            'wood': '#8B7355',
+                            'bark': '#5D4E37',
+                        }
+                    },
+                    fontFamily: {
+                        'display': ['Georgia', 'serif'],
+                        'body': ['system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    .guide-wrap { max-width: 54rem; margin: 0 auto; }
+    .guide-card { background: #fff; border: 1px solid #f0dfd1; border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .guide-card h2 { font-family: Georgia, serif; font-size: 1.5rem; font-weight: 700; color: #5D4E37; margin: 0 0 0.85rem; }
+    .guide-shot { max-width: 100%; width: auto; height: auto; max-height: min(65vh, 480px); object-fit: contain; border-radius: 0.75rem; border: 1px solid #eaded2; display: block; margin: 0 auto; }
+    .guide-link { color: #9c4a38; text-decoration: underline; font-weight: 600; }
+    .guide-link:hover { color: #6e3123; }
+    .toc-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 1.5rem; }
+    .toc-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0.35rem 0.85rem; border-radius: 9999px; background: #fff; border: 1px solid #e6cfc0; color: #5D4E37; font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+    .toc-chip:hover { border-color: #FF9B85; background: #FFF5EE; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .guide-table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 0.92rem; }
+    .guide-table th { background: #FFF4EC; color: #5D4E37; font-weight: 700; text-align: left; padding: 0.7rem 0.75rem; border: 1px solid #eaded2; min-width: 110px; }
+    .guide-table td { color: #6B5744; padding: 0.7rem 0.75rem; border: 1px solid #eaded2; vertical-align: top; line-height: 1.55; }
+    .faq-item { background: #FFFBF7; border: 1px solid #eaded2; border-radius: 0.75rem; padding: 0.95rem 1.1rem; margin-bottom: 0.75rem; }
+    .faq-q { cursor: pointer; font-weight: 700; color: #5D4E37; font-size: 1rem; }
+    .faq-a { margin-top: 0.55rem; color: #6B5744; font-size: 0.94rem; line-height: 1.65; }
+    .related-card { display: block; background: #fff; border: 1px solid #f0dfd1; border-radius: 0.85rem; padding: 1rem; text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
+    .related-card:hover { border-color: #FF9B85; transform: translateY(-2px); }
+    .heartopia-ad-slot { min-height: 0; }
+    @media (max-width: 640px) {
+      .guide-card { padding: 1.15rem; }
+    }
+  </style>
+  <script data-cfasync="false">window.nitroAds=window.nitroAds||{createAd:function(){return new Promise(e=>{window.nitroAds.queue.push(["createAd",arguments,e])})},addUserToken:function(){window.nitroAds.queue.push(["addUserToken",arguments])},queue:[]};</script>
+    <script data-cfasync="false" async src="https://s.nitropay.com/ads-2368.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://heartopia.life/troubleshooting/cooking-glitch-stove-burnt-food/",
+      "url": "https://heartopia.life/troubleshooting/cooking-glitch-stove-burnt-food/",
+      "name": "Heartopia Cooking Glitch: Glove Over Stove & Burnt Food",
+      "description": "Click Start Cooking in Heartopia and get the glove icon over the stove with instantly burnt food? Fix animation lag, multi-stove sync, and report bugs.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Heartopia.Life",
+        "url": "https://heartopia.life/"
+      }
+    },
+    {
+      "@type": "Article",
+      "headline": "Heartopia Cooking Glitch Fix: No Cooking Animation, Glove Over Stove & Burnt Food",
+      "description": "Click Start Cooking in Heartopia and get the glove icon over the stove with instantly burnt food? Fix animation lag, multi-stove sync, and report bugs.",
+      "image": "https://heartopia.life/img/npcs/Massimo.webp",
+      "author": {
+        "@type": "Organization",
+        "name": "Heartopia.Life"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Heartopia.Life",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://heartopia.life/favicon-96x96.png"
+        }
+      },
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "mainEntityOfPage": "https://heartopia.life/troubleshooting/cooking-glitch-stove-burnt-food/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://heartopia.life/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://heartopia.life/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cooking Glitch & Burnt Food Fix",
+          "item": "https://heartopia.life/troubleshooting/cooking-glitch-stove-burnt-food/"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Heartopia Cooking Glitch Fix: No Cooking Animation, Glove Over Stove & Burnt Food",
+      "inLanguage": "en",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "1. Pack, Re-Place, and Test a Single Stove in Clear Open Space",
+          "text": "Open Build Mode, store your current stove back into your Warehouse, and place one basic stove in an unobstructed area (such as an open yard tile) with at least 1 to 2 empty tiles in front and on both sides. Rugs, stools, decorative clutter, or adjacent stoves can stop your character from snapping into the cooking animation while the server timer still ticks down."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "2. Run a Single-Tap Test With Cheap Ingredients (Hands Off Controls)",
+          "text": "Avoid risking rare fish or expensive event ingredients while troubleshooting. Start one basic recipe, tap Start Cooking a single time, and do not touch the movement joystick, camera sprint, or menu buttons until the cooking animation and stir icon appear. Double-tapping or nudging movement right as the dish begins can interrupt local animation playback."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "3. Eliminate Ping Spikes, Frame Drops, and Stale Client Cache",
+          "text": "Because Heartopia validates cooking timing on the server, a 2-3 second network stall or frame hitch right after Start Cooking can jump straight past the stir window to the finished burnt-food glove icon. Close background apps, switch to stable Wi-Fi or a direct route without heavy packet loss, lower graphics quality temporarily, and perform a full app restart."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "4. Capture a Short Clip & Report Persistent Multi-Server Glitches to XD",
+          "text": "If the same no-animation burnt-food bug keeps happening across multiple servers even on an open outdoor stove with stable internet, you have hit a genuine game bug rather than kitchen layout lag. Record a 15-20 second clip showing your tap on Start Cooking through the glove icon and burnt result, then send it via Support Center so XD engineers can trace your server logs."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does Heartopia show a glove over the stove and burn my food without starting the cooking animation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The glove icon means the stove has finished a dish ready to pick up. When it appears a few seconds after Start Cooking with no animation, either blocked stove pathing, a brief ping/frame hitch, or a client-server sync bug caused the cooking timer to miss the stir prompt and fail straight into burnt food."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the cooking burnt-food glitch keep happening on different servers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If the error persists across different servers, the trigger is usually on your side (stove clearance in your house blueprint, high latency/packet loss, or a corrupted local asset state) or a live client bug affecting your device. Test a newly placed single stove outdoors after a full restart, and report reproducible clips to XD Support."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can stove placement or tightly packed kitchens really cause cooking animations to fail?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Placing stoves flush against counters, rugs, stools, or side-by-side stoves can block the character snap-in point, preventing the cooking animation from playing cleanly while the server-side timer still runs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Heartopia.Life fix the cooking glitch or restore burnt ingredients?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Heartopia.Life is an unofficial fan guide site with no access to XD Entertainment servers or player inventories. Submit bug videos directly through Watch > Settings > General > Account Management > Support Center or enquiry@xd.com."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-format="troubleshooting" class="bg-cozy-cream text-cozy-bark font-body">
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-cozy-peach/60">
+    <nav class="max-w-6xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2 group" style="text-decoration:none">
+          <img src="/favicon-96x96.png" alt="Heartopia.Life" width="28" height="28" class="w-7 h-7">
+          <span class="font-display text-xl font-bold text-cozy-bark">Heartopia<span class="text-cozy-sage">.Life</span></span>
+        </a>
+        <ul class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <li><a href="/guides/map/" class="hover:text-cozy-coral" style="text-decoration:none">Map</a></li>
+          <li><a href="/codes/" class="hover:text-cozy-coral" style="text-decoration:none">Codes</a></li>
+          <li><a href="/guides/" class="font-bold" style="color:#a8422d;text-decoration:none">Guides</a></li>
+          <li><a href="/hobbies/" class="hover:text-cozy-coral" style="text-decoration:none">Hobbies</a></li>
+          <li><a href="/events/" class="hover:text-cozy-coral" style="text-decoration:none">Events</a></li>
+          <li><a href="/database/" class="hover:text-cozy-coral" style="text-decoration:none">Database</a></li>
+          <li><a href="/npcs/" class="hover:text-cozy-coral" style="text-decoration:none">NPCs</a></li>
+        </ul>
+        <button type="button" class="md:hidden p-2 hover:bg-cozy-peach/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Open menu" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden mt-3 pb-3 border-t border-cozy-peach/50 pt-3">
+        <ul class="flex flex-col gap-2 text-sm font-medium">
+          <li><a href="/guides/map/" class="block py-2 hover:text-cozy-coral" style="text-decoration:none">Map</a></li>
+          <li><a href="/codes/" class="block py-2 hover:text-cozy-coral" style="text-decoration:none">Codes</a></li>
+          <li><a href="/guides/" class="block py-2 font-bold" style="color:#a8422d;text-decoration:none">Guides</a></li>
+          <li><a href="/hobbies/" class="block py-2 hover:text-cozy-coral" style="text-decoration:none">Hobbies</a></li>
+          <li><a href="/events/" class="block py-2 hover:text-cozy-coral" style="text-decoration:none">Events</a></li>
+          <li><a href="/database/" class="block py-2 hover:text-cozy-coral" style="text-decoration:none">Database</a></li>
+          <li><a href="/npcs/" class="block py-2 hover:text-cozy-coral" style="text-decoration:none">NPCs</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 md:py-8">
+    <article class="guide-wrap">
+      <nav aria-label="Breadcrumb" class="text-sm text-cozy-wood mb-4">
+        <a href="/" class="hover:text-cozy-coral" style="text-decoration:none">Home</a>
+        <span class="mx-2">/</span>
+        <a href="/guides/" class="hover:text-cozy-coral" style="text-decoration:none">Guides</a>
+        <span class="mx-2">/</span>
+        <span class="text-cozy-bark font-semibold">Cooking Glitch &amp; Burnt Food Fix</span>
+      </nav>
+
+      <p class="text-sm text-cozy-wood mb-2">Heartopia.Life Troubleshooting · Updated December 30, 2026</p>
+      <h1 class="font-display text-3xl md:text-4xl font-bold text-cozy-bark leading-tight mb-4">Heartopia Cooking Glitch Fix: No Cooking Animation, Glove Over Stove &amp; Burnt Food</h1>
+
+      <section id="quick-answer" class="bg-white border-2 border-cozy-peach rounded-2xl p-4 md:p-5 mb-4">
+        <p class="text-base md:text-lg text-cozy-bark leading-relaxed mb-3"><strong>Quick Answer:</strong> When you click Start Cooking in Heartopia, your character never starts the cooking animation, and a few seconds later a glove icon appears over the stove with burnt food, the server cooking timer is finishing (and failing the stir prompt) while your client skips or blocks the animation. This is usually triggered by blocked stove clearance, latency/frame-drop desync, multi-stove queue lag, or a reproducible client bug that happens across multiple servers.</p>
+        <ol class="list-decimal pl-5 space-y-1.5 text-sm md:text-base text-cozy-wood leading-relaxed"><li>Move one basic stove into a wide-open yard spot with 1-2 empty tiles in front (no rugs, chairs, counters, or neighboring stoves touching it), then pack and re-place it in Build Mode.</li><li>Test one cheap recipe on a single stove: tap Start Cooking once and keep your hands off movement controls so you do not cancel the start animation.</li><li>Switch to a steadier connection, lower graphics settings to prevent frame stalls during the spatula stir prompt, and fully restart Heartopia.</li><li>If the no-animation burnt-food glitch keeps repeating on multiple servers even on an open single stove, record a short clip and report it to official XD Support.</li></ol>
+      </section>
+
+      <nav aria-label="On this page" class="toc-bar"><a href="#symptoms" class="toc-chip">Match Your Case (4)</a><a href="#fix-steps" class="toc-chip">Step-by-Step Fix (4)</a><a href="#support-ticket" class="toc-chip">Official Support Checklist</a><a href="#faq" class="toc-chip">FAQ (4)</a></nav>
+
+      <section id="symptoms" class="guide-card">
+        <h2>Match Your Exact Case (4 Scenarios)</h2>
+        <p class="mb-4 text-cozy-wood">Start by identifying which scenario matches your screen before deleting app data or filing duplicate requests:</p>
+        <figure class="my-5">
+          <img src="/img/npcs/Massimo.webp" width="375" height="851" alt="Massimo the Heartopia cooking mentor holding a plated dish" class="guide-shot">
+          <figcaption class="text-xs text-cozy-wood mt-2">When the cooking animation fails to start after clicking Start Cooking, server-side timers can still finish or burn the dish and display the pickup glove over the stove.</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>What You See</th>
+                <th>Most Likely Cause</th>
+                <th>Recommended Action</th>
+              </tr>
+            </thead>
+            <tbody><tr><td class="font-semibold text-cozy-bark">Click Start Cooking, character does not animate, then glove appears and food is burnt</td><td>Blocked pathing in front of the stove or a client-server animation desync where the timer runs out before you see the stir prompt.</td><td>Pack and re-place the stove in an open 2-tile space, test a cheap dish without moving, and restart the client.</td></tr><tr><td class="font-semibold text-cozy-bark">Glove icon pops up over the stove within seconds with no spatula/stirring cue</td><td>High ping, brief packet loss, or device frame drop skipped the active stir window, causing the stove to finish straight into burnt food.</td><td>Switch networks (avoid unstable mobile data or congested VPN routes), lower visual effects, and avoid double-tapping Start Cooking.</td></tr><tr><td class="font-semibold text-cozy-bark">Glitch repeats dozens of times even after changing servers or towns</td><td>Persistent client-side cache/corrupted stove placement state or a reproducible version bug unrelated to a single town instance.</td><td>Test on a freshly placed basic stove outdoors, clear/repair game assets if available, and send a 15-second clip to XD Support.</td></tr><tr><td class="font-semibold text-cozy-bark">Food burns randomly only when cooking on multiple stoves side by side</td><td>Stoves placed flush together cause interaction overlap or character turn delays, making you miss the prompt on another burner.</td><td>Leave a clear gap between stoves and cap active burners to 2-3 at a time until single-stove cooking stays 100% reliable.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="heartopia_in_content" class="heartopia-ad-slot my-6 text-center"></div>
+
+      <section id="fix-steps" class="guide-card">
+        <h2>Step-by-Step Recovery &amp; Fix (4 Steps)</h2>
+        <div class="space-y-3"><div class="bg-cozy-cream rounded-xl p-4 border border-cozy-peach/60"><h3 class="font-bold text-base text-cozy-bark mb-1">1. Pack, Re-Place, and Test a Single Stove in Clear Open Space</h3><p class="text-sm text-cozy-wood leading-relaxed">Open Build Mode, store your current stove back into your Warehouse, and place one basic stove in an unobstructed area (such as an open yard tile) with at least 1 to 2 empty tiles in front and on both sides. Rugs, stools, decorative clutter, or adjacent stoves can stop your character from snapping into the cooking animation while the server timer still ticks down.</p></div><div class="bg-cozy-cream rounded-xl p-4 border border-cozy-peach/60"><h3 class="font-bold text-base text-cozy-bark mb-1">2. Run a Single-Tap Test With Cheap Ingredients (Hands Off Controls)</h3><p class="text-sm text-cozy-wood leading-relaxed">Avoid risking rare fish or expensive event ingredients while troubleshooting. Start one basic recipe, tap Start Cooking a single time, and do not touch the movement joystick, camera sprint, or menu buttons until the cooking animation and stir icon appear. Double-tapping or nudging movement right as the dish begins can interrupt local animation playback.</p></div><div class="bg-cozy-cream rounded-xl p-4 border border-cozy-peach/60"><h3 class="font-bold text-base text-cozy-bark mb-1">3. Eliminate Ping Spikes, Frame Drops, and Stale Client Cache</h3><p class="text-sm text-cozy-wood leading-relaxed">Because Heartopia validates cooking timing on the server, a 2-3 second network stall or frame hitch right after Start Cooking can jump straight past the stir window to the finished burnt-food glove icon. Close background apps, switch to stable Wi-Fi or a direct route without heavy packet loss, lower graphics quality temporarily, and perform a full app restart.</p></div><div class="bg-cozy-cream rounded-xl p-4 border border-cozy-peach/60"><h3 class="font-bold text-base text-cozy-bark mb-1">4. Capture a Short Clip &amp; Report Persistent Multi-Server Glitches to XD</h3><p class="text-sm text-cozy-wood leading-relaxed">If the same no-animation burnt-food bug keeps happening across multiple servers even on an open outdoor stove with stable internet, you have hit a genuine game bug rather than kitchen layout lag. Record a 15-20 second clip showing your tap on Start Cooking through the glove icon and burnt result, then send it via Support Center so XD engineers can trace your server logs.</p></div></div>
+      </section>
+
+      <section id="support-ticket" class="guide-card">
+        <h2>What to Include When Contacting Official XD Support</h2>
+        <p class="mb-3 text-cozy-wood"><strong>Unofficial Fan Site Notice:</strong> Heartopia.Life cannot access player accounts, alter currency balances, or restore server saves. If the steps above do not resolve your case, submit a ticket through <strong>Watch menu &gt; Settings &gt; General &gt; Account Management &gt; Support Center</strong> or email <code>enquiry@xd.com</code> with these 4 details:</p>
+        <ul class="list-disc pl-5 space-y-2 text-cozy-wood"><li>Your Heartopia UID, device model/OS version, and the servers/regions where the glitch occurred</li><li>Exact recipe names and stove type used when the animation failed</li><li>Approximate frequency (for example, repeating across multiple servers after restarting)</li><li>A 15-20 second screen recording showing clicking Start Cooking, no character animation, the glove over the stove, and the burnt dish</li></ul>
+        <p class="mt-4 text-sm text-cozy-wood">Need official links or status announcements? Check our <a href="/contact/" class="guide-link">Official Heartopia Support directory</a> or join the <a href="https://discord.gg/heartopia" target="_blank" rel="noopener noreferrer" class="guide-link">Official Heartopia Discord Server</a>.</p>
+      </section>
+
+      <section id="faq" class="guide-card">
+        <h2>Frequently Asked Questions</h2>
+        <details class="faq-item" open><summary class="faq-q">Why does Heartopia show a glove over the stove and burn my food without starting the cooking animation?</summary><p class="faq-a">The glove icon means the stove has finished a dish ready to pick up. When it appears a few seconds after Start Cooking with no animation, either blocked stove pathing, a brief ping/frame hitch, or a client-server sync bug caused the cooking timer to miss the stir prompt and fail straight into burnt food.</p></details><details class="faq-item"><summary class="faq-q">Why does the cooking burnt-food glitch keep happening on different servers?</summary><p class="faq-a">If the error persists across different servers, the trigger is usually on your side (stove clearance in your house blueprint, high latency/packet loss, or a corrupted local asset state) or a live client bug affecting your device. Test a newly placed single stove outdoors after a full restart, and report reproducible clips to XD Support.</p></details><details class="faq-item"><summary class="faq-q">Can stove placement or tightly packed kitchens really cause cooking animations to fail?</summary><p class="faq-a">Yes. Placing stoves flush against counters, rugs, stools, or side-by-side stoves can block the character snap-in point, preventing the cooking animation from playing cleanly while the server-side timer still runs.</p></details><details class="faq-item"><summary class="faq-q">Can Heartopia.Life fix the cooking glitch or restore burnt ingredients?</summary><p class="faq-a">No. Heartopia.Life is an unofficial fan guide site with no access to XD Entertainment servers or player inventories. Submit bug videos directly through Watch &gt; Settings &gt; General &gt; Account Management &gt; Support Center or enquiry@xd.com.</p></details>
+      </section>
+
+      <div id="heartopia_in_content_2" class="heartopia-ad-slot my-6 text-center"></div>
+
+      <section id="related-guides" class="mt-8 pt-6 border-t border-cozy-peach/60">
+        <h2 class="font-display text-2xl font-bold text-cozy-bark mb-4">Related Heartopia Help &amp; Guides</h2>
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4"><a href="/guides/cooking/" class="related-card"><span class="font-bold text-cozy-bark block">Heartopia Complete Cooking Guide</span><span class="text-xs text-cozy-wood mt-1 block">All recipes, Massimo unlock steps, and safe leveling strategies.</span></a><a href="/guides/kitchen-upgrade/" class="related-card"><span class="font-bold text-cozy-bark block">Kitchen &amp; Multi-Stove Setup Guide</span><span class="text-xs text-cozy-wood mt-1 block">Plan clean stove spacing and kitchen upgrades without pathing blocks.</span></a><a href="/database/recipes/" class="related-card"><span class="font-bold text-cozy-bark block">Searchable Recipe Database</span><span class="text-xs text-cozy-wood mt-1 block">Check cheap test recipes and ingredient costs before cooking rare dishes.</span></a><a href="/guides/cooking-profits/" class="related-card"><span class="font-bold text-cozy-bark block">Cooking Profits Guide</span><span class="text-xs text-cozy-wood mt-1 block">Protect high-margin dishes once your stove timing is running smoothly.</span></a><a href="/troubleshooting/login-glitch-overlapping/" class="related-card"><span class="font-bold text-cozy-bark block">Login &amp; Client Glitch Fixes</span><span class="text-xs text-cozy-wood mt-1 block">General client restart, overlap, and sync troubleshooting steps.</span></a><a href="/contact/" class="related-card"><span class="font-bold text-cozy-bark block">Official XD Support Directory</span><span class="text-xs text-cozy-wood mt-1 block">Direct Support Center and XD email links for submitting bug clips.</span></a></div>
+      </section>
+
+      <div id="heartopia_in_content_3" class="heartopia-ad-slot my-6 text-center"></div>
+    </article>
+  </main>
+
+  <footer class="bg-cozy-bark text-white py-8 mt-12">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <a href="/" class="inline-flex items-center gap-2 mb-3 text-white" style="text-decoration:none">
+        <img src="/favicon-96x96.png" alt="Heartopia.Life" width="24" height="24" class="w-6 h-6">
+        <span class="font-display font-bold">Heartopia<span class="text-cozy-sage">.Life</span></span>
+      </a>
+      <div class="flex justify-center gap-6 text-sm text-white/80 mb-3">
+        <a href="/about/" class="hover:text-white" style="text-decoration:none">About</a>
+        <a href="/contact/" class="hover:text-white" style="text-decoration:none">Contact</a>
+        <a href="/privacy/" class="hover:text-white" style="text-decoration:none">Privacy</a>
+      </div>
+      <p class="text-white/75 text-sm mb-2">Unofficial fan guide site. Not affiliated with XD Entertainment.</p>
+      <p class="text-white/60 text-xs">&copy; 2026 Heartopia.Life</p>
+    </div>
+  </footer>
+  <script>
+        if (window['nitroAds']) {
+            window['nitroAds'].createAd('heartopia_anchor', {
+                "format": "anchor-v2",
+                "anchor": "bottom",
+                "anchorBgColor": "rgb(0 0 0 / 80%)",
+                "anchorClose": true,
+                "anchorPersistClose": false,
+                "anchorStickyOffset": 0,
+                "mediaQuery": "(max-width: 1024px)",
+                "report": { "enabled": true, "icon": true, "wording": "Report Ad", "position": "top-right" }
+            });
+
+            window['nitroAds'].createAd('heartopia_floating_video', {
+                "format": "floating",
+                "floating": { "position": "left" },
+                "mediaQuery": "(min-width: 1025px)",
+                "report": { "enabled": true, "icon": true, "wording": "Report Ad", "position": "top-left" }
+            });
+
+            window['nitroAds'].createAd('heartopia_side_rail', {
+                "format": "rail",
+                "rail": "right",
+                "railOffsetTop": 0,
+                "railOffsetBottom": 0,
+                "railCollisionWhitelist": [],
+                "railCloseColor": "#666666",
+                "railSpacing": 10,
+                "railStack": false,
+                "railStickyTop": 70,
+                "railVerticalAlign": "top",
+                "report": { "enabled": true, "icon": true, "wording": "Report Ad", "position": "top-left" },
+                "mediaQuery": "(min-width: 1025px)"
+            });
+
+            window['nitroAds'].createAd('heartopia_in_content', {
+                "format": "display",
+                "sizes": [[970, 90], [970, 250], [728, 90], [300, 250], [320, 100], [320, 50]],
+                "collapseEmpty": true,
+                "renderVisibleOnly": true,
+                "visibleMargin": 800,
+                "report": { "enabled": true, "icon": true, "wording": "Report Ad", "position": "bottom-right" }
+            });
+            window['nitroAds'].createAd('heartopia_in_content_2', {
+                "format": "display",
+                "sizes": [[970, 90], [970, 250], [728, 90], [300, 250], [320, 100], [320, 50]],
+                "collapseEmpty": true,
+                "renderVisibleOnly": true,
+                "visibleMargin": 800,
+                "report": { "enabled": true, "icon": true, "wording": "Report Ad", "position": "bottom-right" }
+            });
+            window['nitroAds'].createAd('heartopia_in_content_3', {
+                "format": "display",
+                "sizes": [[970, 90], [970, 250], [728, 90], [300, 250], [320, 100], [320, 50]],
+                "collapseEmpty": true,
+                "renderVisibleOnly": true,
+                "visibleMargin": 800,
+                "report": { "enabled": true, "icon": true, "wording": "Report Ad", "position": "bottom-right" }
+            });
+        }
+    </script>
+</body>
+</html>

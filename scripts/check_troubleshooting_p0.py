@@ -52,6 +52,12 @@ INBOUND_MAP = {
         ROOT / "troubleshooting" / "account-binding-steam-mobile-link" / "index.html",
         ROOT / "troubleshooting" / "lost-progress-new-uid-wrong-server" / "index.html",
     ],
+    "/troubleshooting/cooking-glitch-stove-burnt-food/": [
+        ROOT / "guides" / "index.html",
+        ROOT / "community" / "index.html",
+        ROOT / "guides" / "cooking" / "index.html",
+        ROOT / "guides" / "kitchen-upgrade" / "index.html",
+    ],
 }
 
 

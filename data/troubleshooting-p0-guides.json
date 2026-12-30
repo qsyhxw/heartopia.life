@@ -1019,6 +1019,130 @@
           "desc": "Direct in-game Support Center and XD email channels for official inquiries."
         }
       ]
+    },
+    {
+      "id": "cooking-glitch-stove-burnt-food",
+      "lang": "en",
+      "updated": "2026-12-30",
+      "updatedDisplay": "December 30, 2026",
+      "route": "/troubleshooting/cooking-glitch-stove-burnt-food/",
+      "dataFormat": "troubleshooting",
+      "breadcrumbParent": "Guides",
+      "breadcrumbParentHref": "/guides/",
+      "breadcrumbCurrent": "Cooking Glitch & Burnt Food Fix",
+      "title": "Heartopia Cooking Glitch: Glove Over Stove & Burnt Food",
+      "h1": "Heartopia Cooking Glitch Fix: No Cooking Animation, Glove Over Stove & Burnt Food",
+      "description": "Click Start Cooking in Heartopia and get the glove icon over the stove with instantly burnt food? Fix animation lag, multi-stove sync, and report bugs.",
+      "heroImage": "/img/npcs/Massimo.webp",
+      "heroAlt": "Massimo the Heartopia cooking mentor holding a plated dish",
+      "heroCaption": "When the cooking animation fails to start after clicking Start Cooking, server-side timers can still finish or burn the dish and display the pickup glove over the stove.",
+      "quickAnswer": "When you click Start Cooking in Heartopia, your character never starts the cooking animation, and a few seconds later a glove icon appears over the stove with burnt food, the server cooking timer is finishing (and failing the stir prompt) while your client skips or blocks the animation. This is usually triggered by blocked stove clearance, latency/frame-drop desync, multi-stove queue lag, or a reproducible client bug that happens across multiple servers.",
+      "quickSteps": [
+        "Move one basic stove into a wide-open yard spot with 1-2 empty tiles in front (no rugs, chairs, counters, or neighboring stoves touching it), then pack and re-place it in Build Mode.",
+        "Test one cheap recipe on a single stove: tap Start Cooking once and keep your hands off movement controls so you do not cancel the start animation.",
+        "Switch to a steadier connection, lower graphics settings to prevent frame stalls during the spatula stir prompt, and fully restart Heartopia.",
+        "If the no-animation burnt-food glitch keeps repeating on multiple servers even on an open single stove, record a short clip and report it to official XD Support."
+      ],
+      "symptomRows": [
+        {
+          "symptom": "Click Start Cooking, character does not animate, then glove appears and food is burnt",
+          "cause": "Blocked pathing in front of the stove or a client-server animation desync where the timer runs out before you see the stir prompt.",
+          "action": "Pack and re-place the stove in an open 2-tile space, test a cheap dish without moving, and restart the client."
+        },
+        {
+          "symptom": "Glove icon pops up over the stove within seconds with no spatula/stirring cue",
+          "cause": "High ping, brief packet loss, or device frame drop skipped the active stir window, causing the stove to finish straight into burnt food.",
+          "action": "Switch networks (avoid unstable mobile data or congested VPN routes), lower visual effects, and avoid double-tapping Start Cooking."
+        },
+        {
+          "symptom": "Glitch repeats dozens of times even after changing servers or towns",
+          "cause": "Persistent client-side cache/corrupted stove placement state or a reproducible version bug unrelated to a single town instance.",
+          "action": "Test on a freshly placed basic stove outdoors, clear/repair game assets if available, and send a 15-second clip to XD Support."
+        },
+        {
+          "symptom": "Food burns randomly only when cooking on multiple stoves side by side",
+          "cause": "Stoves placed flush together cause interaction overlap or character turn delays, making you miss the prompt on another burner.",
+          "action": "Leave a clear gap between stoves and cap active burners to 2-3 at a time until single-stove cooking stays 100% reliable."
+        }
+      ],
+      "fixSteps": [
+        {
+          "title": "1. Pack, Re-Place, and Test a Single Stove in Clear Open Space",
+          "body": "Open Build Mode, store your current stove back into your Warehouse, and place one basic stove in an unobstructed area (such as an open yard tile) with at least 1 to 2 empty tiles in front and on both sides. Rugs, stools, decorative clutter, or adjacent stoves can stop your character from snapping into the cooking animation while the server timer still ticks down."
+        },
+        {
+          "title": "2. Run a Single-Tap Test With Cheap Ingredients (Hands Off Controls)",
+          "body": "Avoid risking rare fish or expensive event ingredients while troubleshooting. Start one basic recipe, tap Start Cooking a single time, and do not touch the movement joystick, camera sprint, or menu buttons until the cooking animation and stir icon appear. Double-tapping or nudging movement right as the dish begins can interrupt local animation playback."
+        },
+        {
+          "title": "3. Eliminate Ping Spikes, Frame Drops, and Stale Client Cache",
+          "body": "Because Heartopia validates cooking timing on the server, a 2-3 second network stall or frame hitch right after Start Cooking can jump straight past the stir window to the finished burnt-food glove icon. Close background apps, switch to stable Wi-Fi or a direct route without heavy packet loss, lower graphics quality temporarily, and perform a full app restart."
+        },
+        {
+          "title": "4. Capture a Short Clip & Report Persistent Multi-Server Glitches to XD",
+          "body": "If the same no-animation burnt-food bug keeps happening across multiple servers even on an open outdoor stove with stable internet, you have hit a genuine game bug rather than kitchen layout lag. Record a 15-20 second clip showing your tap on Start Cooking through the glove icon and burnt result, then send it via Support Center so XD engineers can trace your server logs."
+        }
+      ],
+      "supportChecklist": [
+        "Your Heartopia UID, device model/OS version, and the servers/regions where the glitch occurred",
+        "Exact recipe names and stove type used when the animation failed",
+        "Approximate frequency (for example, repeating across multiple servers after restarting)",
+        "A 15-20 second screen recording showing clicking Start Cooking, no character animation, the glove over the stove, and the burnt dish"
+      ],
+      "officialLink": {
+        "href": "https://discord.gg/heartopia",
+        "label": "Official Heartopia Discord Server"
+      },
+      "faqs": [
+        {
+          "q": "Why does Heartopia show a glove over the stove and burn my food without starting the cooking animation?",
+          "a": "The glove icon means the stove has finished a dish ready to pick up. When it appears a few seconds after Start Cooking with no animation, either blocked stove pathing, a brief ping/frame hitch, or a client-server sync bug caused the cooking timer to miss the stir prompt and fail straight into burnt food."
+        },
+        {
+          "q": "Why does the cooking burnt-food glitch keep happening on different servers?",
+          "a": "If the error persists across different servers, the trigger is usually on your side (stove clearance in your house blueprint, high latency/packet loss, or a corrupted local asset state) or a live client bug affecting your device. Test a newly placed single stove outdoors after a full restart, and report reproducible clips to XD Support."
+        },
+        {
+          "q": "Can stove placement or tightly packed kitchens really cause cooking animations to fail?",
+          "a": "Yes. Placing stoves flush against counters, rugs, stools, or side-by-side stoves can block the character snap-in point, preventing the cooking animation from playing cleanly while the server-side timer still runs."
+        },
+        {
+          "q": "Can Heartopia.Life fix the cooking glitch or restore burnt ingredients?",
+          "a": "No. Heartopia.Life is an unofficial fan guide site with no access to XD Entertainment servers or player inventories. Submit bug videos directly through Watch > Settings > General > Account Management > Support Center or enquiry@xd.com."
+        }
+      ],
+      "related": [
+        {
+          "href": "/guides/cooking/",
+          "label": "Heartopia Complete Cooking Guide",
+          "desc": "All recipes, Massimo unlock steps, and safe leveling strategies."
+        },
+        {
+          "href": "/guides/kitchen-upgrade/",
+          "label": "Kitchen & Multi-Stove Setup Guide",
+          "desc": "Plan clean stove spacing and kitchen upgrades without pathing blocks."
+        },
+        {
+          "href": "/database/recipes/",
+          "label": "Searchable Recipe Database",
+          "desc": "Check cheap test recipes and ingredient costs before cooking rare dishes."
+        },
+        {
+          "href": "/guides/cooking-profits/",
+          "label": "Cooking Profits Guide",
+          "desc": "Protect high-margin dishes once your stove timing is running smoothly."
+        },
+        {
+          "href": "/troubleshooting/login-glitch-overlapping/",
+          "label": "Login & Client Glitch Fixes",
+          "desc": "General client restart, overlap, and sync troubleshooting steps."
+        },
+        {
+          "href": "/contact/",
+          "label": "Official XD Support Directory",
+          "desc": "Direct Support Center and XD email links for submitting bug clips."
+        }
+      ]
     }
   ]
 }
