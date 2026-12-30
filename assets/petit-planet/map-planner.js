@@ -204,8 +204,16 @@
     });
   });
 
-  if (presets.length) {
-    applyPreset(presets[0].id);
+  var initialPresetId = presets.length ? presets[0].id : '';
+  try {
+    var urlPreset = (new URLSearchParams(window.location.search || '').get('preset') || '').trim().toLowerCase();
+    if (urlPreset && presets.some(function (p) { return p.id === urlPreset; })) {
+      initialPresetId = urlPreset;
+    }
+  } catch (e) {}
+
+  if (initialPresetId) {
+    applyPreset(initialPresetId);
   } else {
     update();
   }

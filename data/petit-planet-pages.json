@@ -3,7 +3,7 @@
   "name": "Petit Planet",
   "subtitle": "LAUNCH & GAME GUIDES",
   "hub_url": "/petit-planet/",
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "version": "Version 1.0 (Season of Snowfall)",
   "release_date": "December 4, 2026",
   "release_short": "Dec 4, 2026",
@@ -100,7 +100,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-27",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/planet.webp"
     },
     {
@@ -256,13 +256,13 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/multiplayer-friends.webp",
       "related": [
+        "build-ideas",
         "galactic-bazaar",
         "materials",
         "platforms",
-        "beginner-guide",
         ""
       ]
     },
@@ -316,13 +316,13 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-29",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/beginner-planetmaker.webp",
       "related": [
+        "review",
         "monetization",
         "platforms",
         "multiplayer",
-        "beginner-guide",
         ""
       ]
     },
@@ -376,7 +376,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-25",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/snowfall-rewards.webp",
       "related": [
         "loomix-mart",
@@ -563,10 +563,10 @@
       "updated": "2026-12-25",
       "og_image": "/assets/petit-planet/store-ui/official-device-specs.webp",
       "related": [
+        "mods",
         "platforms",
         "multiplayer",
         "beginner-guide",
-        "vs-heartopia",
         ""
       ]
     },
@@ -600,13 +600,13 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-25",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/map-planetmaker-load.webp",
       "related": [
+        "build-ideas",
         "incline",
         "beginner-guide",
         "hexia-vs-taffeh",
-        "flower-breeding",
         ""
       ]
     },
@@ -629,6 +629,66 @@
         "snowberry-islet",
         "hexia-vs-taffeh",
         "map",
+        ""
+      ]
+    },
+    {
+      "slug": "build-ideas",
+      "title": "Petit Planet Build Ideas, Entrance Design & Island Tours",
+      "h1": "Petit Planet Build Ideas, Entrance Design & Island Tours",
+      "description": "Explore {build_ideas_count} Petit Planet build & entrance designs, {house_tiers_count} house upgrades, Blueprint imports (Lv. 4–5), and Star Code island tours.",
+      "section": "Building",
+      "format": "other",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-30",
+      "og_image": "/assets/petit-planet/frames/build-entrance-bridge.webp",
+      "related": [
+        "map",
+        "incline",
+        "multiplayer",
+        "questline",
+        ""
+      ]
+    },
+    {
+      "slug": "mods",
+      "title": "Petit Planet Mods — Official Policy, Ban Risk & Safe Tools",
+      "h1": "Petit Planet Mods: Official Policy, Ban Risk & Safe Tools",
+      "description": "Can you mod Petit Planet? Check HoYoverse's Fair Play rules ({banned_accounts_total} accounts penalized), GameBanana/APK ban risks, and safe design tools.",
+      "section": "Systems",
+      "format": "platform",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-30",
+      "og_image": "/assets/petit-planet/frames/map-planetmaker-load.webp",
+      "related": [
+        "mac",
+        "platforms",
+        "build-ideas",
+        "map",
+        ""
+      ]
+    },
+    {
+      "slug": "review",
+      "title": "Petit Planet Review (2026) — Worth Playing, Pros & Cons",
+      "h1": "Petit Planet Review (2026): Is It Worth Playing?",
+      "description": "Honest Petit Planet Version 1.0 review: {app_store_rating}/5 App Store rating ({app_store_count:,} reviews), 7-category scores, pros, cons, Nalo AI & fit checker.",
+      "section": "Compare",
+      "format": "other",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-30",
+      "og_image": "/assets/petit-planet/frames/incline-terraces.webp",
+      "related": [
+        "vs-heartopia",
+        "monetization",
+        "platforms",
+        "beginner-guide",
         ""
       ]
     },
@@ -2852,5 +2912,276 @@
       "reward": "Max-level profile title & final Lucasprouts",
       "tier": "Community-Reported"
     }
-  ]
+  ],
+  "build_ideas": [
+    {
+      "id": "lantern-bridge-entrance",
+      "name": "Lantern Bridge & Canal Entrance",
+      "category": "entrance",
+      "category_label": "Entrance Design",
+      "stage": "terraform",
+      "stage_label": "Lv. 23+ (Water & Cliff Mode)",
+      "chunks": "2 chunks",
+      "map_preset": "river-islets",
+      "summary": "Frame the approach from Elsasani Pier (16x20) to Neighbor Center Plaza (20x27) with a twin-lantern cobblestone walk, a 2-wide wooden bridge over a carved canal, and wide stone steps leading into the square.",
+      "key_pieces": "2-wide Wooden Bridge, Star Lanterns, Stone Steps (2x3), native shade trees, brick paths."
+    },
+    {
+      "id": "fountain-plaza-entrance",
+      "name": "Classic Fountain Town Square Entrance",
+      "category": "entrance",
+      "category_label": "Entrance Design",
+      "stage": "highland",
+      "stage_label": "Lv. 13–22 (No Terraforming)",
+      "chunks": "2 chunks",
+      "map_preset": "plaza-village",
+      "summary": "Keep your arrival route completely flat before Lv. 23 by centering a fountain focal point between the beach exit and the locked 20x27 Plaza, bordered by low hedges, benches, and brick pathways.",
+      "key_pieces": "Centerpiece fountain or lamp cluster, brick path tiles, flower beds, Glenn's Goods (7x7) on the right flank."
+    },
+    {
+      "id": "forestcore-tree-tunnel",
+      "name": "Forestcore Tree Tunnel Approach",
+      "category": "entrance",
+      "category_label": "Entrance Design",
+      "stage": "early",
+      "stage_label": "Lv. 1–12 (Starter Friendly)",
+      "chunks": "1–2 chunks",
+      "map_preset": "plaza-village",
+      "summary": "Use alternating rows of native trees, winding dirt paths, and log stools to hide the Plaza until visitors emerge from the canopy—zero terraforming required and low Area Load.",
+      "key_pieces": "Native trees (~385 load each, spaced across borders), curving dirt tiles, camp stools, lantern posts."
+    },
+    {
+      "id": "coastal-transit-promenade",
+      "name": "Coastal Bus Stop & Waterfront Cafe",
+      "category": "coastal",
+      "category_label": "Coastal & Entrance",
+      "stage": "terraform",
+      "stage_label": "Lv. 23+ (Water Mode)",
+      "chunks": "2–3 chunks",
+      "map_preset": "river-islets",
+      "summary": "Line the grass-to-sand boundary beside Elsasani Pier with a cozy bus-stop shelter, flower boxes, and stepped-stone fishing islets—keeping buildings strictly on solid grass or wholly on sand.",
+      "key_pieces": "Bus-stop shelter, flower boxes, outdoor cafe tables, 1x1 stepping islets in shallow channels."
+    },
+    {
+      "id": "tiered-cliff-overlook",
+      "name": "Tiered Cliff Overlook & Waterfall Gate",
+      "category": "entrance",
+      "category_label": "Entrance Design",
+      "stage": "terraform",
+      "stage_label": "Lv. 23+ (Cliff & Water Mode)",
+      "chunks": "3 chunks",
+      "map_preset": "mountain-terraces",
+      "summary": "Carve twin Layer 2–3 waterfall ledges flanking your entrance corridor (each waterfall edge capped on both sides by same-height cliffs) to give Star Code visitors an immediate panoramic reveal.",
+      "key_pieces": "2x3 Mossy Stone or Park Steps, flush side cliff caps, elevated pine trees, viewing benches."
+    },
+    {
+      "id": "neighbor-courtyard-village",
+      "name": "Themed Neighbor Courtyard District",
+      "category": "neighborhood",
+      "category_label": "Neighborhood",
+      "stage": "highland",
+      "stage_label": "Lv. 13–22 (Item Mode)",
+      "chunks": "3 chunks",
+      "map_preset": "plaza-village",
+      "summary": "Cluster 4x5 Neighbor houses around shared mini-gardens tailored to each resident's aesthetic while leaving 3 flat tiles in front of every door so Planetmaker never rejects placement.",
+      "key_pieces": "4x5 Neighbor cottages (free relocation), matching fences, shared gazebo, Omni-Gallery (4x6) anchor."
+    },
+    {
+      "id": "four-chunk-greenhouse-farm",
+      "name": "4-Chunk Cross Aesthetic Farm & Orchard",
+      "category": "neighborhood",
+      "category_label": "Farm & Utility",
+      "stage": "highland",
+      "stage_label": "Lv. 13–40 (Up to 90 Plots)",
+      "chunks": "4 chunks",
+      "map_preset": "four-chunk-farm",
+      "summary": "Center your 55–90 crop plots squarely over a 4-chunk grid intersection (22–23 crops per chunk) with decorative brick borders and move heavy fruit trees into an adjacent chunk to stay below 10,000 Area Load.",
+      "key_pieces": "Up to 90 crop plots (~200 load each), brick perimeter paths, DIY bench, shipping nook."
+    },
+    {
+      "id": "three-room-cozy-villa",
+      "name": "3-Room Cozy Villa Theme Zoning",
+      "category": "interior",
+      "category_label": "House Interior",
+      "stage": "early",
+      "stage_label": "House Upgrades (0–1,000 Rating)",
+      "chunks": "Indoor (Separate)",
+      "map_preset": "plaza-village",
+      "summary": "Split your upgraded Bright Cottage (2 rooms) or Cozy Villa (3 rooms) into a cohesive living room, kitchen/dining suite, and themed bedroom using unique DIY pieces to clear 350/600/900–1,000 Home Rating checks.",
+      "key_pieces": "Unique crafted DIY sets, Inspo Card furniture, matching rugs/lamps, Grid/Lock alignment."
+    }
+  ],
+  "house_tiers": [
+    {
+      "tier": 1,
+      "name": "Grasstop Grotto",
+      "indoor": "6×6 (1 Room)",
+      "outdoor": "5×4",
+      "dough_min": 0,
+      "dough_max": 0,
+      "dough_label": "Free (Starter)",
+      "rating_min": 0,
+      "rating_max": 0,
+      "rating_label": "None",
+      "unlocks": "Starter home built via early Story Memo building kit; basic indoor decorating."
+    },
+    {
+      "tier": 2,
+      "name": "Small Cottage",
+      "indoor": "8×8 (1 Room)",
+      "outdoor": "5×4",
+      "dough_min": 1200,
+      "dough_max": 1200,
+      "dough_label": "1,200 Dough",
+      "rating_min": 0,
+      "rating_max": 0,
+      "rating_label": "None",
+      "unlocks": "Unlocks exterior color swaps (Blue, Yellow, Brown) and Mobai's Home Rating evaluation (press P indoors); builds overnight at 06:00."
+    },
+    {
+      "tier": 3,
+      "name": "Charming Cottage",
+      "indoor": "10×10 (1 Room)",
+      "outdoor": "7×4",
+      "dough_min": 5000,
+      "dough_max": 5000,
+      "dough_label": "5,000 Dough",
+      "rating_min": 350,
+      "rating_max": 350,
+      "rating_label": "350 Rating",
+      "unlocks": "Clears A Prettier Home quest milestone, widens exterior footprint, and unlocks Loomix Decor 2-star options."
+    },
+    {
+      "tier": 4,
+      "name": "Bright Cottage",
+      "indoor": "2 Rooms",
+      "outdoor": "7×4",
+      "dough_min": 50000,
+      "dough_max": 50000,
+      "dough_label": "50,000 Dough",
+      "rating_min": 600,
+      "rating_max": 600,
+      "rating_label": "600 Rating",
+      "unlocks": "Adds a second separate interior room plus new exterior color options (Green, Yellow, Black)."
+    },
+    {
+      "tier": 5,
+      "name": "Cozy Villa",
+      "indoor": "3 Rooms",
+      "outdoor": "7×4 (5×5 map plot)",
+      "dough_min": 50000,
+      "dough_max": 150000,
+      "dough_label": "50,000–150,000 Dough*",
+      "rating_min": 900,
+      "rating_max": 1000,
+      "rating_label": "900–1,000 Rating*",
+      "unlocks": "Top 3-room layout for separate bedroom, study, and dining wings (*estimated 50k–150k Dough and 900–1,000 Rating depending on build version—verify live quote at Mobai)."
+    }
+  ],
+  "mods_policy": {
+    "banned_wave1_date": "2026-12-16",
+    "banned_wave1_cms": "168410",
+    "banned_wave1_count": 460,
+    "banned_wave2_date": "2026-12-24",
+    "banned_wave2_cms": "168497",
+    "banned_wave2_count": 230,
+    "fan_guide_date": "2026-12-11",
+    "fan_guide_cms": "168315",
+    "matrix": [
+      {
+        "category": "In-Game Planetmaker, Custom Paths & Blueprints",
+        "examples": "Decorating Skill Lv. 4–5 Blueprint Codes, Star Codes, color swaps",
+        "risk": "Safe (Official)",
+        "risk_tag": "yes",
+        "why": "Built directly into Petit Planet by HoYoverse—zero client modification and fully supported on PC, iOS, and Android."
+      },
+      {
+        "category": "Browser-Only External Planners & Trackers",
+        "examples": "PetitMaker (petitmaker.cc) 2D/3D web map editor, checklists, spreadsheets",
+        "risk": "Safe (No Client Hook)",
+        "risk_tag": "yes",
+        "why": "Runs entirely in your web browser without reading game memory, injecting DLLs, or modifying files."
+      },
+      {
+        "category": "Fan Art, Videos & Unofficial Guides",
+        "examples": "YouTube island tours, screenshots, fan artwork under Fan Creations Guide v1.0 (CMS 168315)",
+        "risk": "Allowed (Per Guide)",
+        "risk_tag": "yes",
+        "why": "Explicitly permitted by HoYoverse's Dec 11, 2026 Fan Creations Guide v1.0 when non-commercial and compliant with Terms of Service."
+      },
+      {
+        "category": "Visual / Shader / Outline-Removal Mods",
+        "examples": "GameBanana outline removal, 3DMigoto / XXMI skin & shader injectors, ReShade hooks",
+        "risk": "High Ban Risk",
+        "risk_tag": "no",
+        "why": "Hooks or alters rendering/game files—violates HoYoverse's Fair Play Statement prohibiting unauthorized third-party plug-ins and environment tampering."
+      },
+      {
+        "category": "Automation Scripts & Gathering Macros",
+        "examples": "Auto-fishing, auto-farming, auto-collect clickers or memory bots",
+        "risk": "Severe Ban Risk",
+        "risk_tag": "no",
+        "why": "Explicitly called out in CMS 168497 (Dec 24, 2026): triggers forced logouts, in-game mail warnings, recovery of illicit gains, and account bans."
+      },
+      {
+        "category": "Modified APKs / IPAs & 'Mod Menu' Downloads",
+        "examples": "'Unlimited Dough' mod menus, cracked mobile APKs, unofficial client patchers",
+        "risk": "Ban + Malware Risk",
+        "risk_tag": "no",
+        "why": "Currencies and saves live on HoYoverse servers—'unlimited currency' mod menus are either instant ban traps or credential-stealing malware."
+      }
+    ]
+  },
+  "review_data": {
+    "app_store_rating": "4.09",
+    "app_store_count": 1230,
+    "app_store_checked": "2026-12-30",
+    "app_store_version": "1.0.0",
+    "overall_score": "8.0 / 10",
+    "verdict_short": "Best free-to-play cozy terraforming sim on PC & mobile—if you play in relaxed daily sessions rather than binge marathons.",
+    "categories": [
+      {
+        "area": "Visuals, Cozy Art & Music",
+        "score": 9.0,
+        "label": "9.0 / 10",
+        "takeaway": "Lush planet curvature, seasonal lighting, expressive animations, and calming soundtrack rival paid console sims."
+      },
+      {
+        "area": "Terraforming & Building Freedom",
+        "score": 8.5,
+        "label": "8.5 / 10",
+        "takeaway": "Free building relocations, 10-layer cliffs, waterfalls, and Blueprints shine—held back only by the 10,000 per-chunk Area Load cap."
+      },
+      {
+        "area": "Neighbors & Daily Cozy Loop",
+        "score": 8.5,
+        "label": "8.5 / 10",
+        "takeaway": "All 10 Version 1.0 Neighbors are free, distinct, and rewarding to befriend alongside flower crossbreeding, cooking, and Starsea voyages."
+      },
+      {
+        "area": "Monetization & F2P Fairness",
+        "score": 8.0,
+        "label": "8.0 / 10",
+        "takeaway": "Starsea Call is strictly cosmetic with transparent odds and non-expiring exchange currency; core gameplay never paywalls progression."
+      },
+      {
+        "area": "Multiplayer & Galactic Bazaar",
+        "score": 7.5,
+        "label": "7.5 / 10",
+        "takeaway": "Offline Star Code tours, 7-guest visits, and Bazaar minigames are charming, though strict 4-server separation splits cross-region friends."
+      },
+      {
+        "area": "Pacing & Live-Service Gates",
+        "score": 6.5,
+        "label": "6.5 / 10",
+        "takeaway": "Overnight 06:00 construction waits, Luca Arbor level gates (Lv. 23 terraforming), and daily Star Anchor caps frustrate marathon players."
+      },
+      {
+        "area": "Platform & Control Support",
+        "score": 6.5,
+        "label": "6.5 / 10",
+        "takeaway": "Smooth Windows/iOS/Android cross-save, but no native controller support at launch, no macOS/Steam client, and Switch 2 waits until 2027."
+      }
+    ]
+  }
 }

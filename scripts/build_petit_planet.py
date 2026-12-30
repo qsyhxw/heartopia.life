@@ -139,6 +139,17 @@ QUESTLINE_QUESTS = DATA.get("questline_quests", [])
 LUCA_MILESTONES = DATA.get("luca_milestones", [])
 QUEST_CHAPTERS_COUNT = len(QUESTLINE_CHAPTERS)
 QUEST_STEPS_COUNT = len(QUESTLINE_QUESTS)
+BUILD_IDEAS = DATA.get("build_ideas", [])
+BUILD_IDEAS_COUNT = len(BUILD_IDEAS)
+HOUSE_TIERS = DATA.get("house_tiers", [])
+HOUSE_TIERS_COUNT = len(HOUSE_TIERS)
+MODS_POLICY = DATA.get("mods_policy", {})
+MODS_MATRIX = MODS_POLICY.get("matrix", [])
+BANNED_ACCOUNTS_TOTAL = int(MODS_POLICY.get("banned_wave1_count", 460)) + int(MODS_POLICY.get("banned_wave2_count", 230))
+REVIEW_DATA = DATA.get("review_data", {})
+REVIEW_CATEGORIES = REVIEW_DATA.get("categories", [])
+APP_STORE_RATING = str(REVIEW_DATA.get("app_store_rating", "4.09"))
+APP_STORE_COUNT = int(REVIEW_DATA.get("app_store_count", 1230))
 
 
 def refresh_code_metrics(as_of: datetime) -> None:
@@ -180,6 +191,11 @@ def fmt(text: str) -> str:
         flower_families_count=FLOWER_FAMILIES_COUNT,
         quest_chapters_count=QUEST_CHAPTERS_COUNT,
         quest_steps_count=QUEST_STEPS_COUNT,
+        build_ideas_count=BUILD_IDEAS_COUNT,
+        house_tiers_count=HOUSE_TIERS_COUNT,
+        banned_accounts_total=BANNED_ACCOUNTS_TOTAL,
+        app_store_rating=APP_STORE_RATING,
+        app_store_count=APP_STORE_COUNT,
     )
 
 
@@ -211,6 +227,8 @@ RECIPES_JS = f"/assets/petit-planet/recipes-filter.js?v={asset_ver('assets/petit
 COUNTDOWN_JS = f"/assets/petit-planet/updates-countdown.js?v={asset_ver('assets/petit-planet/updates-countdown.js')}"
 MAP_PLANNER_JS = f"/assets/petit-planet/map-planner.js?v={asset_ver('assets/petit-planet/map-planner.js')}"
 QUESTLINE_JS = f"/assets/petit-planet/questline-filter.js?v={asset_ver('assets/petit-planet/questline-filter.js')}"
+BUILD_IDEAS_JS = f"/assets/petit-planet/build-ideas-filter.js?v={asset_ver('assets/petit-planet/build-ideas-filter.js')}"
+REVIEW_FIT_JS = f"/assets/petit-planet/review-fit.js?v={asset_ver('assets/petit-planet/review-fit.js')}"
 
 PAGE_MAP = {p["slug"]: p for p in DATA["pages"]}
 
@@ -253,8 +271,8 @@ def render_header(current_slug: str) -> str:
 
 
 def render_footer() -> str:
-    col1_slugs = ["", "codes", "updates", "neighbors", "tika", "starsea-voyage", "recipes", "materials", "map", "incline", "snowberry-islet", "galactic-bazaar", "beginner-guide", "questline"]
-    col2_slugs = ["loomix-mart", "dough-farming", "flower-breeding", "monetization", "multiplayer", "platforms", "mac", "hexia-vs-taffeh", "voice-actors", "vs-heartopia", "ja", "ja/codes", "zh-tw/flower-breeding"]
+    col1_slugs = ["", "codes", "updates", "neighbors", "tika", "starsea-voyage", "recipes", "materials", "map", "build-ideas", "incline", "snowberry-islet", "galactic-bazaar", "beginner-guide", "questline"]
+    col2_slugs = ["loomix-mart", "dough-farming", "flower-breeding", "monetization", "multiplayer", "platforms", "mac", "mods", "review", "hexia-vs-taffeh", "voice-actors", "vs-heartopia", "ja", "ja/codes", "zh-tw/flower-breeding"]
 
     def ul_links(slugs: list[str]) -> str:
         items = []
@@ -423,6 +441,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
         ("What time is the Petit Planet daily reset?", f"Daily reset occurs at 06:00 server time across all {len(SERVERS)} independent servers ({SERVER_RESET_FAQ_TEXT}). Asia and TW,HK,MO remain separate servers with no transfers."),
         ("How many Neighbors can live on your planet?", "Version 1.0 features 10 movable Neighbors (7 permanent and 3 Season of Snowfall limited) plus 5 stationary coordinators. You expand planet housing slots by upgrading the Luca Arbor at Lv. 17, Lv. 24, and Lv. 28."),
         ("Did Final Beta progress carry over to launch?", "No. Final Beta closed on October 19, 2026 as a data-wipe test. Only players who completed the pre-closure feedback survey could retain Nalo's memories; decorated planets and inventories did not transfer."),
+        ("Does Petit Planet support mods or custom blueprints?", "Petit Planet has no official mod support, and HoYoverse actively enforces account bans against client mods, scripts, and unauthorized plug-ins (690 accounts penalized in Dec 2026). For safe customization, use in-game Planetmaker, Decorating Skill Lv. 4–5 Blueprint Codes, and browser map planners."),
     ]
     faq_html, _ = render_faq(faqs, f"{SITE}/petit-planet/")
 
@@ -514,6 +533,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
             <li><a href="/petit-planet/questline/">Main Questline, Story Memos &amp; Unlocks ({QUEST_STEPS_COUNT})</a></li>
             <li><a href="/petit-planet/starsea-voyage/">Starsea Voyage: Unlock, Encounter Islets &amp; Companions</a></li>
             <li><a href="/petit-planet/map/">Planet Map Size, Area Load Planner &amp; Layout Ideas</a></li>
+            <li><a href="/petit-planet/build-ideas/">Build Ideas, Entrance Design, House Upgrades &amp; Tours ({BUILD_IDEAS_COUNT})</a></li>
             <li><a href="/petit-planet/incline/">Incline &amp; Ramp Unlock (Luca Arbor Lv. 13)</a></li>
             <li><a href="/petit-planet/snowberry-islet/">Snowberry Islet &amp; Blueberry Puzzle</a></li>
             <li><a href="/petit-planet/updates/">Updates, Live Countdown &amp; Patch Notes</a></li>
@@ -543,6 +563,8 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
             <li><a href="/petit-planet/monetization/">Starsea Call Gacha Rates &amp; Travel Pass</a></li>
             <li><a href="/petit-planet/platforms/">Platforms, 18 GB PC Specs &amp; Switch 2</a></li>
             <li><a href="/petit-planet/mac/">Play on Mac? macOS Status &amp; Workarounds</a></li>
+            <li><a href="/petit-planet/mods/">Mods Policy, Fair Play Ban Risks &amp; Safe Tools</a></li>
+            <li><a href="/petit-planet/review/">Version 1.0 Review: Worth Playing, Pros &amp; Cons</a></li>
             <li><a href="/petit-planet/vs-heartopia/">Petit Planet vs Heartopia Comparison</a></li>
             <li><a href="/petit-planet/ja/" lang="ja">日本語攻略まとめ（プチプラネット）</a></li>
             <li><a href="/petit-planet/ja/codes/" lang="ja">日本語：交換コード一覧・入力方法（{CODES_COUNT}件）</a></li>
@@ -557,6 +579,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section class="hub-section">
       <h2>Latest Version 1.0 Updates</h2>
       <ul class="updates-list">
+        <li><span class="updates-date">2026-12-30</span><span>Published three new Version 1.0 guides: <a href="/petit-planet/build-ideas/">Build Ideas, Entrance Design &amp; Island Tours</a> ({BUILD_IDEAS_COUNT} filterable blueprints, {HOUSE_TIERS_COUNT}-tier house upgrade calculator, Decorating Skill Lv. 4–5 Blueprint imports, and Star Code tours), <a href="/petit-planet/mods/">Mods Policy &amp; Ban Risks</a> ({BANNED_ACCOUNTS_TOTAL} penalized accounts across Dec 16 &amp; Dec 24 notices + safe design alternatives), and our <a href="/petit-planet/review/">2026 Petit Planet Review</a> ({APP_STORE_RATING}/5 App Store rating across {APP_STORE_COUNT:,} reviews, 7-category scores, and fit checker); updated <a href="/petit-planet/updates/">Updates</a> following the Dec 28 Starry Surprise Day wrap-up and aligned <a href="/petit-planet/vs-heartopia/">vs Heartopia</a> planet grid specs to {MAP_WIDTH}×{MAP_HEIGHT}.</span></li>
         <li><span class="updates-date">2026-12-27</span><span>Published our <a href="/petit-planet/questline/">Petit Planet Questline &amp; Story Memos guide</a> mapping all {QUEST_CHAPTERS_COUNT} main chapters ({QUEST_STEPS_COUNT} sequential quests from <em>When the Planet Was Born</em> through <em>When the Planet Flourishes</em>), searchable chapter filters, Luca Arbor Lv. 1–40 unlocks (35–{FARM_PLOTS_MAX} farm plots and neighbor slots), and stuck-quest fixes for <em>A Prettier Home</em> (350 Home Rating), Glenn's top-price furniture task, and Lv. 23 terraforming; updated <a href="/petit-planet/dough-farming/#glenn-hot-pick">Dough Farming</a> with exact Glenn dialogue steps.</span></li>
         <li><span class="updates-date">2026-12-26</span><span>Added two new late-December codes (<code>PEPXMAS1225</code> and <code>QB6TGE3Q4R4V</code>, both expiring Dec 31 UTC+8) bringing our <a href="/petit-planet/codes/">Active Codes list to {CODES_COUNT} live codes</a>, and launched a dedicated Japanese <a href="/petit-planet/ja/codes/" lang="ja">プチプラネット交換コード一覧・入力方法</a> page; expanded <a href="/petit-planet/flower-breeding/">Flower Breeding</a> to all {FLOWER_FAMILIES_COUNT} flower families (adding 8 complete Starsea &amp; starter chains, 2×2 layouts, and daily spawn caps) alongside a Traditional Chinese <a href="/petit-planet/zh-tw/flower-breeding/" lang="zh-Hant">星布谷地花朵配種與雜交配方表</a> guide.</span></li>
         <li><span class="updates-date">2026-12-25</span><span>Published our <a href="/petit-planet/map/">Petit Planet Map Size, Planner &amp; Layout Ideas guide</a> featuring an interactive <strong>{CHUNK_LOAD_LIMIT:,} Area Load &amp; Farm Grid Planner</strong> (Luca Arbor Lv. 1–40 farm cap {FARM_PLOTS_BASE}–{FARM_PLOTS_MAX} plots), community-measured {MAP_WIDTH}×{MAP_HEIGHT} planet dimensions, all {len(MAP_FOOTPRINTS)} landmark/building footprints, Lv. 23 cliff/waterfall rules, and 4 layout blueprints; updated <a href="/petit-planet/beginner-guide/#planet-maker">Beginner Guide</a> cliff cap notes to Layer {MAX_TOTAL_LAYER} ({MAX_CLIFF_LAYERS} layers above ground) and linked ramp footprints from <a href="/petit-planet/incline/#placement">Incline</a>.</span></li>
@@ -1254,7 +1277,7 @@ def build_multiplayer() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="star-codes">
       <h2>Visit Planets With Star Codes &amp; the Galactic Bazaar</h2>
-      <p class="pp-prose">Generate a <strong>Star Code</strong> from your Planet Owner Panel to share your planet layout publicly or with friends—Star Codes allow online players on your server to tour even while you are offline. For live matchmaking, head to <strong>Elsasani Pier</strong> to visit the <a href="/petit-planet/galactic-bazaar/"><strong>Galactic Bazaar</strong></a>, where you can complete Goodman's photo task, join Aleo's Stage games, spin Civilla's Hat-Trick Magic Wheel, trade Gold Stellar flowers with Nimue for Spellbubbles, and host <strong>Best Friend ceremonies</strong>. When visiting a friend's planet, you can also craft and drop a <a href="/petit-planet/materials/#friendship-surprise-box">Friendship Surprise Box</a> for Loomix Footprints tasks.</p>
+      <p class="pp-prose">Generate a <strong>Star Code</strong> from your Planet Owner Panel (or dock Planet Name Board) to share your planet layout publicly or with friends—Star Codes allow online players on your server to tour even while you are offline. To visit another player's planet for an island tour, tap the <strong>planet-with-house icon</strong> in your menu, choose <strong>Stellar Code</strong>, and enter their code—or look up at the sky and press <strong>Stargaze</strong> to browse public planets nearby (see our full <a href="/petit-planet/build-ideas/#island-tours">Island Tour &amp; Entrance Design guide</a>). For live matchmaking, head to <strong>Elsasani Pier</strong> to visit the <a href="/petit-planet/galactic-bazaar/"><strong>Galactic Bazaar</strong></a>, where you can complete Goodman's photo task, join Aleo's Stage games, spin Civilla's Hat-Trick Magic Wheel, trade Gold Stellar flowers with Nimue for Spellbubbles, and host <strong>Best Friend ceremonies</strong>. When visiting a friend's planet, you can also craft and drop a <a href="/petit-planet/materials/#friendship-surprise-box">Friendship Surprise Box</a> for Loomix Footprints tasks.</p>
       {fig('/assets/petit-planet/frames/multiplayer-visit.webp', 'Petit Planet characters gathered around an outdoor table with cake, food, and candlelight', 'Host friends on your planet for outdoor gatherings, watering hybrid flowers, and checking Greenmarket prices.')}
     </section>
 
@@ -1516,7 +1539,7 @@ def build_vs_heartopia() -> tuple[str, list[tuple[str, str]], list[str]]:
         </div>
         <div class="info-card">
           <h3>House Architecture vs. Full-Scale Space</h3>
-          <p>Heartopia remains unmatched for detailed multi-story cottages, interiors, and shareable blueprints, though ambitious builders hoping for a giant, full-scale castle frequently run into plot size and height limits. Petit Planet trades intricate indoor architecture for open <a href="/petit-planet/map/">120x120 planet terraforming</a> and sky customization.</p>
+          <p>Heartopia remains unmatched for detailed multi-story cottages, interiors, and shareable blueprints, though ambitious builders hoping for a giant, full-scale castle frequently run into plot size and height limits. Petit Planet trades intricate indoor architecture for open <a href="/petit-planet/map/">{MAP_WIDTH}×{MAP_HEIGHT} planet terraforming</a> and sky customization (read our full <a href="/petit-planet/review/">Petit Planet 2026 Review</a> for pros and cons).</p>
         </div>
         <div class="info-card">
           <h3>F2P Cosmetics &amp; Progression Feel</h3>
@@ -2156,7 +2179,7 @@ def build_updates() -> tuple[str, list[tuple[str, str]], list[str]]:
     faqs = [
         (
             "Is there a Petit Planet update countdown or Version 1.1 release date?",
-            "As of December 24, 2026, HoYoverse has not announced a Version 1.1 client patch date or scheduled maintenance countdown (the latest CMS notice is the December 24 Account Penalty Notice, CMS 168497). Petit Planet runs on Version 1.0 (Season of Snowfall) through February 22, 2027 (05:59:59 UTC+8) with rolling hotfixes (latest December 21), while the next official milestones are Starry Surprise Stocking unboxing on December 25, Starry Surprise Day ending December 28, code PTPL1204 expiring January 3, and Seasonal Picks ending January 5.",
+            "As of December 30, 2026, HoYoverse has not announced a Version 1.1 client patch date or scheduled maintenance countdown (the latest CMS notice is the December 24 Account Penalty Notice, CMS 168497). Petit Planet runs on Version 1.0 (Season of Snowfall) through February 22, 2027 (05:59:59 UTC+8) with rolling hotfixes (latest December 21); Starry Surprise Day wrapped on December 28, so the next official deadlines are late-December codes expiring December 31, code PTPL1204 expiring January 3, and Seasonal Picks ending January 5.",
         ),
         (
             "What is the Petit Planet update cycle and daily reset time?",
@@ -2193,8 +2216,8 @@ def build_updates() -> tuple[str, list[tuple[str, str]], list[str]]:
           </div>
           <div class="pp-cd-card pp-cd-card-alt">
             <span class="pp-cd-kicker" id="pp-cd-next-title">Next Official Milestone</span>
-            <span class="pp-cd-value" id="pp-cd-next-value">Dec 25 · 06:00</span>
-            <span class="pp-cd-sub" id="pp-cd-next-sub">Starry Surprise Stocking unboxing &amp; Dec 28 event end.</span>
+            <span class="pp-cd-value" id="pp-cd-next-value">Jan 3 · 10:00 UTC+8</span>
+            <span class="pp-cd-sub" id="pp-cd-next-sub">Code PTPL1204 expires (plus Dec 31 codes PEPXMAS1225 &amp; QB6TGE3Q4R4V).</span>
           </div>
         </div>
         <div class="table-wrap" id="active-events">
@@ -2228,8 +2251,8 @@ def build_updates() -> tuple[str, list[tuple[str, str]], list[str]]:
     </section>
 
     <section id="starry-surprise">
-      <h2>Jingle! It's Starry Surprise Day! (Dec 16–28, 2026)</h2>
-      <p class="pp-prose">Petit Planet's December holiday celebration unfolds in four overlapping phases across your home planet and Loomix Mart:</p>
+      <h2>Jingle! It's Starry Surprise Day! (Dec 16–28, 2026 · Ended)</h2>
+      <p class="pp-prose"><strong>Status as of December 30, 2026:</strong> Petit Planet's December holiday celebration concluded at 05:59:59 server time on December 28, 2026 (Season of Snowfall and Snowberry Islet remain active through February 22, 2027). Reference archive of its four phases:</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Phase &amp; Dates</th><th>How to Participate</th><th>Event Rewards</th></tr></thead>
@@ -3371,7 +3394,7 @@ def build_map() -> tuple[str, list[tuple[str, str]], list[str]]:
         {fig('/assets/petit-planet/frames/incline-terraces.webp', 'Petit Planet multi-tier mountain terraces linked by crafted wooden and stone inclines leading up to a hilltop residence', 'Multi-Tier Mountain Village: step cliffs upward with 3x3 base support and connect residential tiers using 1x3 ramps or 2x3 stone steps.')}
       </div>
       <div class="callout">
-        <strong>Best Tip for Dreamcrown &amp; Profit Farms:</strong> Do not cram all {FARM_PLOTS_MAX} crop plots plus a fruit orchard into one {CHUNK_SIZE}×{CHUNK_SIZE} chunk. Place your farm grid over a <strong>4-chunk cross intersection</strong> (22–23 plots per chunk) and move dense fruit/timber trees into an adjacent woodland chunk so neither zone hits the {CHUNK_LOAD_LIMIT:,} Area Load wall while you farm <a href="/petit-planet/dough-farming/">Dough</a> or <a href="/petit-planet/materials/">rare materials</a>.
+        <strong>Best Tip for Dreamcrown &amp; Profit Farms:</strong> Do not cram all {FARM_PLOTS_MAX} crop plots plus a fruit orchard into one {CHUNK_SIZE}×{CHUNK_SIZE} chunk. Place your farm grid over a <strong>4-chunk cross intersection</strong> (22–23 plots per chunk) and move dense fruit/timber trees into an adjacent woodland chunk so neither zone hits the {CHUNK_LOAD_LIMIT:,} Area Load wall while you farm <a href="/petit-planet/dough-farming/">Dough</a> or <a href="/petit-planet/materials/">rare materials</a>. Looking for dock-to-plaza entrance concepts, 5-tier house upgrade budgets, or Blueprint import codes? Jump to our <a href="/petit-planet/build-ideas/">Build Ideas, Entrance Design &amp; Island Tours guide</a>.
       </div>
     </section>
 
@@ -3570,6 +3593,496 @@ def build_questline() -> tuple[str, list[tuple[str, str]], list[str]]:
     return body, faqs, [QUESTLINE_JS]
 
 
+def build_build_ideas() -> tuple[str, list[tuple[str, str]], list[str]]:
+    toc = render_toc([
+        ("entrance-design", f"Build & Entrance Ideas ({BUILD_IDEAS_COUNT})"),
+        ("house-upgrades", f"House Upgrades ({HOUSE_TIERS_COUNT} Tiers) & Calculator"),
+        ("blueprints", "Blueprints Unlock & Import Codes (Lv. 4–5)"),
+        ("island-tours", "Island Tours, Star Codes & Visitor Rules"),
+    ])
+
+    cats = [
+        ("all", "All Styles"),
+        ("entrance", "Entrance Design"),
+        ("coastal", "Coastal"),
+        ("neighborhood", "Neighborhood & Farm"),
+        ("interior", "House Interior"),
+    ]
+    cat_btns = "".join(
+        f'<button type="button" class="filter-chip{" active" if i == 0 else ""}" '
+        f'data-build-cat="{esc(cid)}" aria-pressed="{"true" if i == 0 else "false"}">{esc(clabel)}</button>'
+        for i, (cid, clabel) in enumerate(cats)
+    )
+
+    idea_cards = []
+    for item in BUILD_IDEAS:
+        search_blob = f'{item["name"]} {item["category_label"]} {item["stage_label"]} {item["summary"]} {item["key_pieces"]}'.lower()
+        idea_cards.append(
+            f'<div class="pp-build-card" id="idea-{esc(item["id"])}" data-build-card="1" '
+            f'data-cat="{esc(item["category"])}" data-stage="{esc(item["stage"])}" data-search="{esc(search_blob)}">'
+            f'<div class="pp-build-tags">'
+            f'<span class="tag starter">{esc(item["category_label"])}</span>'
+            f'<span class="tag tbd">{esc(item["stage_label"])}</span>'
+            f'</div>'
+            f'<h3>{esc(item["name"])}</h3>'
+            f'<p>{esc(item["summary"])}</p>'
+            f'<p class="pp-build-meta"><strong>Budget:</strong> {esc(item["chunks"])} · <strong>Key pieces:</strong> {esc(item["key_pieces"])}</p>'
+            f'<a class="pp-build-link" href="/petit-planet/map/?preset={esc(item["map_preset"])}#planner-tool">Test Area Load in Map Planner →</a>'
+            f'</div>'
+        )
+
+    house_rows = []
+    from_opts = []
+    to_opts = []
+    for idx, t in enumerate(HOUSE_TIERS):
+        house_rows.append(
+            f'<tr>'
+            f'<td><strong>{t["tier"]}. {esc(t["name"])}</strong></td>'
+            f'<td>{esc(t["indoor"])}</td>'
+            f'<td>{esc(t["outdoor"])}</td>'
+            f'<td><strong>{esc(t["dough_label"])}</strong></td>'
+            f'<td>{esc(t["rating_label"])}</td>'
+            f'<td>{esc(t["unlocks"])}</td>'
+            f'</tr>'
+        )
+        sel_from = " selected" if idx == 0 else ""
+        sel_to = " selected" if idx == 2 else ""
+        from_opts.append(f'<option value="{idx}"{sel_from}>{t["tier"]}. {esc(t["name"])}</option>')
+        to_opts.append(f'<option value="{idx}"{sel_to}>{t["tier"]}. {esc(t["name"])}</option>')
+
+    tiers_json = esc(json.dumps(HOUSE_TIERS, ensure_ascii=False))
+
+    faqs = [
+        (
+            "What is the best Petit Planet entrance design before unlocking terraforming?",
+            "Before Luca Arbor Lv. 23 unlocks Cliff and Water Mode, build around your two locked landmarks—Elsasani Pier (16x20) and Neighbor Center Plaza (20x27)—using a Classic Fountain Plaza or Forestcore Tree Tunnel. Both keep paths completely flat, use free Planetmaker building relocations, and stay well under the 10,000 per-chunk Area Load limit.",
+        ),
+        (
+            "How do you visit another player's island for a Petit Planet tour?",
+            "Open your menu, tap the planet-with-house icon, choose Stellar Code (Star Code), and enter the host's code to tour their planet even while they are offline—as long as both accounts share the same regional server. You can also look up at the sky and press Stargaze to browse nearby public planets.",
+        ),
+        (
+            "How do you unlock and import Blueprints in Petit Planet?",
+            "Complete Vignettes from your in-game phone to raise your Decorating Skill. Decorating Skill Lv. 4 unlocks the Blueprints system, and Lv. 5 lets you save custom layouts and import other players' blueprint codes under Blueprints -> Saved -> Import.",
+        ),
+        (
+            "How much Dough and Home Rating do Petit Planet house upgrades cost?",
+            "Via Mobai's Housing Services, Grasstop Grotto is free, Small Cottage costs 1,200 Dough (0 Rating), Charming Cottage costs 5,000 Dough (350 Rating), Bright Cottage (2 rooms) costs 50,000 Dough (600 Rating), and Cozy Villa (3 rooms) is community-reported at 50,000–150,000 Dough with 900–1,000 Home Rating.",
+        ),
+        (
+            "How do I stop island tour visitors from harvesting my flowers or trees?",
+            "Interact with your Planet's Name Board beside Elsasani Pier and open Visitor Management before sharing your Star Code publicly. Keep harvesting and tool permissions toggled off if you only want guests to explore and take photos.",
+        ),
+    ]
+
+    body = f"""
+    <div class="answer-box">
+      <strong>Start every Petit Planet build around your two locked landmarks:</strong> the <strong>16×20 Elsasani Pier</strong> and <strong>20×27 Neighbor Center Plaza</strong> cannot move, while every other shop and house relocates for free in <strong>Planetmaker (<code>K</code>)</strong>. Filter all <strong>{BUILD_IDEAS_COUNT} entrance and island build blueprints</strong> below, budget all <strong>{HOUSE_TIERS_COUNT} house upgrades</strong>, unlock <strong>Blueprints at Decorating Skill Lv. 4–5</strong>, and host offline <strong>Island Tours via Star Codes</strong>.
+    </div>
+
+    {toc}
+    <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section id="entrance-design">
+      <h2>Petit Planet Entrance Designs &amp; Build Ideas ({BUILD_IDEAS_COUNT} Blueprints)</h2>
+      <p class="pp-prose">Because every Star Code visitor arrives at <strong>Elsasani Pier</strong> and walks straight toward the <strong>Neighbor Center Plaza</strong>, styling that dock-to-plaza corridor creates the biggest impact for island tours. Filter all <strong>{BUILD_IDEAS_COUNT} proven build layouts</strong> by zone or Luca Arbor unlock stage, then test any layout's chunk budget directly in our <a href="/petit-planet/map/#planner-tool">10,000 Area Load Map Planner</a>:</p>
+
+      <div id="pp-build-hub">
+        <div class="filter-bar" role="region" aria-label="Filter Petit Planet build ideas">
+          <input type="search" id="build-idea-search" placeholder="Search entrance, fountain, bridge, forestcore, villa..." aria-label="Search build ideas">
+          <select id="build-stage-select" aria-label="Filter by unlock stage">
+            <option value="all">All Unlock Stages</option>
+            <option value="early">Lv. 1–12 (Starter / No Terraforming)</option>
+            <option value="highland">Lv. 13–22 (Highland &amp; Inclines)</option>
+            <option value="terraform">Lv. 23+ (Cliff &amp; Water Terraforming)</option>
+          </select>
+          <div class="filter-chips" role="group" aria-label="Filter by build category">
+            {cat_btns}
+          </div>
+        </div>
+        <div class="filter-status">
+          <span id="build-filter-status" aria-live="polite">Showing {BUILD_IDEAS_COUNT} of {BUILD_IDEAS_COUNT} build blueprints</span>
+          <button type="button" id="build-filter-clear" class="filter-clear" hidden>Clear filters</button>
+        </div>
+
+        <div class="pp-build-grid">
+          {"".join(idea_cards)}
+        </div>
+        <p id="build-empty-state" class="callout" hidden>No build ideas match those filters. Clear your search or switch back to <strong>All Styles</strong>.</p>
+      </div>
+
+      <div class="media-grid">
+        {fig('/assets/petit-planet/frames/build-entrance-bridge.webp', 'Petit Planet town square entrance featuring star lanterns, cobblestone path, wooden bridge over blue canal water, and stone steps facing Neighbor Center Plaza', 'Lantern Bridge & Canal Entrance: framing the dock-to-plaza axis with twin star lanterns, a 2-wide bridge, and stone steps gives visitors an immediate focal point.', eager=True)}
+        {fig('/assets/petit-planet/frames/build-coastal-busstop.webp', 'Petit Planet overhead Planetmaker view showing a coastal bus stop shelter, flower beds, stepping-stone water channel, Layer 10 indicator, and Area Load meter', 'Coastal Bus Stop & Waterfront layout in Planetmaker: keep structures wholly on grass or sand and watch the top-right Area Load gauge as you decorate.', eager=False)}
+      </div>
+
+      <div class="callout">
+        <strong>4 Placement Rules Every Builder Hits First:</strong> (1) Keep <strong>3 flat tiles</strong> in front of every Cozy Villa and Neighbor cottage door (game requires 1.5 before drops and 2.5 before cliffs/water); (2) cap both ends of any waterfall edge with same-height cliffs; (3) step Layer 5–10 mountains inward on a 3×3 base; and (4) split heavy trees (~385 load) and crops (~200 load) across 16×16 chunk borders. Full technical rules sit on our <a href="/petit-planet/map/#editor-rules">Map &amp; Terraforming guide</a> and <a href="/petit-planet/incline/">Incline guide</a>.
+      </div>
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="house-upgrades">
+      <h2>House Upgrades ({HOUSE_TIERS_COUNT} Tiers), Costs &amp; Home Rating Calculator</h2>
+      <p class="pp-prose">Upgrade your home through <strong>Mobai's Housing Services</strong> as you earn <a href="/petit-planet/dough-farming/">Dough</a> and raise your indoor <strong>Home Rating</strong> (press <code>P</code> inside your house and click <strong>Request Evaluation</strong>—re-evaluations are free and the game always saves your highest score):</p>
+
+      <div id="pp-house-calc" class="pp-planner-panel" data-tiers="{tiers_json}">
+        <div class="pp-planner-head">
+          <h3>Interactive House Upgrade &amp; Home Rating Calculator</h3>
+          <span class="pp-planner-badge">Mobai Housing Services · {HOUSE_TIERS_COUNT} Tiers</span>
+        </div>
+        <div class="pp-planner-controls">
+          <div class="pp-planner-field">
+            <label for="pp-house-from">Current House Tier</label>
+            <select id="pp-house-from">{"".join(from_opts)}</select>
+          </div>
+          <div class="pp-planner-field">
+            <label for="pp-house-to">Target House Tier</label>
+            <select id="pp-house-to">{"".join(to_opts)}</select>
+          </div>
+          <div class="pp-planner-field">
+            <label for="pp-current-rating">Your Current Home Rating</label>
+            <input id="pp-current-rating" type="number" min="0" max="5000" value="150">
+          </div>
+        </div>
+        <div class="pp-planner-readouts">
+          <div class="pp-planner-card">
+            <span class="pp-planner-kicker">Cumulative Dough Needed</span>
+            <span id="pp-house-dough" class="pp-planner-val" aria-live="polite">6,200 Dough</span>
+            <span id="pp-house-space" class="pp-planner-sub">10×10 (1 Room) indoor · 7×4 outdoor</span>
+          </div>
+          <div class="pp-planner-card pp-planner-card-alt">
+            <span class="pp-planner-kicker">Home Rating Requirement</span>
+            <span id="pp-house-rating" class="pp-planner-val" aria-live="polite">+200 Rating needed (350 req.)</span>
+            <span class="pp-planner-sub">Press P indoors → Request Evaluation (free retries).</span>
+          </div>
+        </div>
+        <p id="pp-house-note" class="pp-planner-advice" aria-live="polite">Path (2 upgrades): Small Cottage -> Charming Cottage. Clears A Prettier Home quest milestone, widens exterior footprint, and unlocks Loomix Decor 2-star options.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="pp-wide-table">
+          <thead><tr><th>Tier &amp; House Name</th><th>Indoor Space</th><th>Outdoor Plot</th><th>Upgrade Cost</th><th>Home Rating</th><th>What It Unlocks (Community-Reported)</th></tr></thead>
+          <tbody>
+            {"".join(house_rows)}
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Fastest way to hit 350 / 600 / 900+ Home Rating:</strong> Place <em>unique</em> DIY Bench furniture pieces from learned Inspo Cards rather than spamming identical duplicates—cohesive color sets and higher-rarity quest/event pieces score significantly higher (<a href="/petit-planet/questline/#stuck-quests">A Prettier Home fix</a>).</li>
+        <li><strong>Queue upgrades before 06:00 reset:</strong> House expansions complete at the next <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server daily reset</a>, so deposit Dough before logging off.</li>
+      </ul>
+      {fig('/assets/petit-planet/frames/questline-home-decor.webp', 'Petit Planet indoor cottage decoration mode placing wooden chairs and tables with Q and E rotation prompts visible', 'Decorating indoors (press K, rotate with Q/E, check score with P): unique crafted furniture sets push Home Rating past 350 and 600 fastest.')}
+    </section>
+
+    <section id="blueprints">
+      <h2>How to Unlock, Save &amp; Import Blueprints (Decorating Skill Lv. 4–5)</h2>
+      <p class="pp-prose">You do not have to rebuild complex entrance plazas or courtyard layouts tile by tile. Complete <strong>Vignettes</strong> (mini furniture checklists on your in-game phone) to level up your <strong>Decorating Skill</strong>:</p>
+      <ol class="quick-steps">
+        <li><strong>Reach Decorating Skill Lv. 4:</strong> Unlocks the <strong>Blueprints</strong> feature in your phone menu so you can manage saved area templates.</li>
+        <li><strong>Reach Decorating Skill Lv. 5:</strong> Unlocks saving your own custom planet zones as shareable Blueprints and importing community layout codes.</li>
+        <li><strong>Import a Blueprint Code:</strong> Open your phone → <strong>Vignettes / Blueprints</strong> → <strong>Saved</strong> tab → click <strong>Import</strong> and paste a regional Blueprint Code to preview and place the build on your planet.</li>
+        <li><strong>Plan full-island overhauls first:</strong> For whole-map cliff and river layouts before spending time in Planetmaker, sketch your Hexia or Taffeh map in the free browser planner <a href="https://petitmaker.cc/" rel="noopener noreferrer" target="_blank">PetitMaker (petitmaker.cc)</a>, then transfer key districts piece by piece.</li>
+      </ol>
+    </section>
+
+    <section id="island-tours">
+      <h2>Island Tours: How to Visit Planets With Star Codes &amp; Host Safely</h2>
+      <p class="pp-prose">Whether you want to browse finished islands for inspiration or invite friends onto your own planet for a tour, Petit Planet supports both live co-op visits (up to 7 guests) and offline <strong>Star Code</strong> showcases:</p>
+      <ol class="quick-steps">
+        <li><strong>Visit via Star Code (Offline Tours):</strong> Open your game menu, tap the <strong>planet-with-house icon</strong>, select <strong>Stellar Code</strong>, and enter a player's Star Code to warp straight onto their planet (must be on the same server: {esc(SERVER_NAMES_TEXT)}).</li>
+        <li><strong>Random Public Tours (Stargazing):</strong> Look up at your planet's sky and press the <strong>Stargaze</strong> prompt to inspect nearby public planets and request visits.</li>
+        <li><strong>Share Your Planet &amp; Lock Permissions:</strong> Check your <strong>Planet Owner Panel</strong> or interact with the <strong>Planet's Name Board</strong> by Elsasani Pier to copy your Star Code and open <strong>Visitor Management</strong>—keep resource gathering/tools off during public tours to protect hybrid flowers and crops (<a href="/petit-planet/multiplayer/#eco-vitality">Eco Vitality &amp; permissions</a>).</li>
+        <li><strong>Design for Tour Flow:</strong> Connect Elsasani Pier → Entrance Plaza → Neighbor Courtyard → Scenic Overlook in one loop so visitors naturally see your best builds without getting stuck on dead-end cliffs.</li>
+      </ol>
+      {fig('/assets/petit-planet/frames/multiplayer-visit.webp', 'Petit Planet players enjoying a cozy outdoor table gathering on a decorated host planet during an island visit', 'Create a natural walking loop from Elsasani Pier past your entrance plaza and outdoor hangout zones before publishing your Star Code.')}
+    </section>
+    """
+    return body, faqs, [BUILD_IDEAS_JS]
+
+
+def build_mods() -> tuple[str, list[tuple[str, str]], list[str]]:
+    w1_cnt = int(MODS_POLICY.get("banned_wave1_count", 460))
+    w2_cnt = int(MODS_POLICY.get("banned_wave2_count", 230))
+    w1_cms = str(MODS_POLICY.get("banned_wave1_cms", "168410"))
+    w2_cms = str(MODS_POLICY.get("banned_wave2_cms", "168497"))
+    fan_cms = str(MODS_POLICY.get("fan_guide_cms", "168315"))
+
+    toc = render_toc([
+        ("risk-matrix", f"Mod & Tool Risk Matrix ({len(MODS_MATRIX)} Categories)"),
+        ("official-enforcement", f"Official Ban Enforcement ({BANNED_ACCOUNTS_TOTAL} Accounts)"),
+        ("safe-alternatives", "Safe Zero-Ban Customization Alternatives"),
+        ("account-safety", "If You Already Installed a Mod or Script"),
+    ])
+
+    matrix_rows = "".join(
+        f'<tr>'
+        f'<td><strong>{esc(r["category"])}</strong></td>'
+        f'<td>{esc(r["examples"])}</td>'
+        f'<td><span class="tag {esc(r["risk_tag"])}">{esc(r["risk"])}</span></td>'
+        f'<td>{esc(r["why"])}</td>'
+        f'</tr>'
+        for r in MODS_MATRIX
+    )
+
+    faqs = [
+        (
+            "Does Petit Planet support mods on PC, iOS, or Android?",
+            "No. HoYoverse provides zero official mod support or Steam Workshop integration for Petit Planet. Its Fair Play Statement strictly prohibits unauthorized third-party plug-ins, scripts, client modifications, and tools that alter the operating environment.",
+        ),
+        (
+            "Can GameBanana visual mods or outline removal get you banned in Petit Planet?",
+            f"Yes—they carry high ban risk. Even cosmetic client hooks or shader/model injectors alter how the live-service client operates, which violates HoYoverse's Fair Play Statement. HoYoverse penalized {BANNED_ACCOUNTS_TOTAL} accounts across two December 2026 enforcement waves (CMS {w1_cms} and CMS {w2_cms}).",
+        ),
+        (
+            "Are Petit Planet mod APKs or 'unlimited Dough' mod menus real?",
+            "No. Dough, Lucasprouts, Curio Sea Whistles, and planet saves are stored server-side on HoYoverse's servers. Any downloadable mod menu or cracked APK promising unlimited currency is either an instant ban trigger or malware targeting your HoYoverse login.",
+        ),
+        (
+            "Is the PetitMaker web map planner (petitmaker.cc) safe to use?",
+            "Yes. PetitMaker runs entirely inside your web browser and never hooks into the Petit Planet client, reads memory, or modifies game files. You use it purely as a visual planning scratchpad before building manually inside Planetmaker.",
+        ),
+        (
+            "What is the safest way to customize Petit Planet without mods?",
+            "Use built-in Planetmaker (K) for 10-layer terraforming and free building moves, unlock Decorating Skill Lv. 4–5 Blueprint Codes to share and import designs, and follow HoYoverse's Fan Creations Guide v1.0 (CMS 168315) for non-commercial fan art and videos.",
+        ),
+    ]
+
+    body = f"""
+    <div class="answer-box">
+      <strong>No—Petit Planet has no official mod support, and client mods risk permanent bans.</strong> Across two official December 2026 Account Penalty Notices (<strong>CMS {esc(w1_cms)}</strong> &amp; <strong>CMS {esc(w2_cms)}</strong>), HoYoverse penalized <strong>{BANNED_ACCOUNTS_TOTAL} accounts</strong> ({w1_cnt} + {w2_cnt}) for cheats, automated scripts, and unauthorized third-party tools. Skip GameBanana injectors and mod APKs—stick to built-in <strong>Planetmaker</strong>, <strong>Blueprints (Lv. 4–5)</strong>, and browser-only map planners.
+    </div>
+
+    <div class="table-wrap" id="risk-matrix">
+      <table class="pp-wide-table">
+        <thead><tr><th>Tool / Mod Category</th><th>Common Examples</th><th>Account Risk</th><th>Why (Official Policy &amp; Technical Basis)</th></tr></thead>
+        <tbody>
+          {matrix_rows}
+        </tbody>
+      </table>
+    </div>
+
+    {toc}
+    <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section id="client-risk-details">
+      <h2>Why Client Mods &amp; Visual Injectors Trigger Bans</h2>
+      <p class="pp-prose">Not every community tool touches your game client. Browser-only planners and built-in Blueprints stay strictly outside the game executable, whereas visual shader hooks, outline removers, and modified APKs alter how the live-service client runs:</p>
+      {fig('/assets/petit-planet/frames/map-planetmaker-load.webp', 'Petit Planet official in-game Planetmaker overhead editor showing grid placement, Area Load gauge, and Layer controls', 'Use HoYoverse built-in Planetmaker (K) and Decorating Skill Blueprints instead of third-party client plugins or memory hooks.', eager=True)}
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="official-enforcement">
+      <h2>Official HoYoverse Fair Play &amp; Ban Enforcement Record</h2>
+      <p class="pp-prose">Unlike single-player offline sims (such as Stardew Valley), Petit Planet is an always-online live-service title backed by active anti-cheat enforcement. Three official Version 1.0 notices define the exact boundary:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Official Notice</th><th>Published</th><th>Confirmed Details</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Account Penalty Notice (CMS {esc(w2_cms)})</strong></td><td>2026-12-24</td><td>Penalized <strong>{w2_cnt} accounts</strong> (Dec 16–23) via account bans, chat bans, and recovery of illicit gains; explicitly warned against <strong>automated scripting tools and third-party assistance programs</strong> (forced logouts, in-game mail warnings, account bans).</td></tr>
+            <tr><td><strong>Account Penalty Notice (CMS {esc(w1_cms)})</strong></td><td>2026-12-16</td><td>Penalized <strong>{w1_cnt} accounts</strong> (Dec 4–15) for cheating, scripts, illicit farming operations, and prohibited content; reiterated zero tolerance for unauthorized plug-ins and bug exploits.</td></tr>
+            <tr><td><strong>Fan Creations Guide v1.0 (CMS {esc(fan_cms)})</strong></td><td>2026-12-11</td><td>Permits non-commercial derivative fan art, screenshots, videos, and physical crafts based on publicly released materials—does <strong>not</strong> authorize client patching, asset extraction injectors, or modded builds.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn">
+        <strong>Emulator &amp; Wrapper Overlap:</strong> Official device notices also state that <strong>emulators are not supported</strong>. Unofficial Mac wrappers, cracked IPAs, or modified launchers sit in the same Fair Play danger zone—see our <a href="/petit-planet/mac/#account-safety">Petit Planet on Mac &amp; Account Safety guide</a> before trying workarounds on your main account.
+      </div>
+    </section>
+
+    <section id="safe-alternatives">
+      <h2>Safe Zero-Ban Ways to Customize Your Planet</h2>
+      <p class="pp-prose">You can achieve major visual overhauls and community build sharing without ever risking your HoYoverse account:</p>
+      <ol class="quick-steps">
+        <li><strong>Unlock Blueprints (Decorating Skill Lv. 4–5):</strong> Complete phone Vignettes to save custom districts and import community layout codes directly inside the game (<a href="/petit-planet/build-ideas/#blueprints">full Blueprint import steps</a>).</li>
+        <li><strong>Plan Offline in a Browser With PetitMaker:</strong> Design full {MAP_WIDTH}×{MAP_HEIGHT} cliff, canal, and bridge grids in the free open-source browser editor <a href="https://petitmaker.cc/" rel="noopener noreferrer" target="_blank">petitmaker.cc</a> without touching any local game files (<a href="/petit-planet/map/#map-planner">feature comparison</a>).</li>
+        <li><strong>Use Built-In Exterior, Path &amp; Sky Tools:</strong> Upgrade your house via Mobai to unlock exterior color swaps, pair brick/dirt paths with outdoor lighting, and adjust sky/terrain themes legally in Planetmaker (<code>K</code>).</li>
+        <li><strong>Follow Official Notices Only:</strong> Check official policy updates, patch notes, and Fair Play statements directly on the <a href="https://planet.hoyoverse.com/en-us/home" rel="noopener noreferrer" target="_blank">official Petit Planet website</a> rather than third-party mod download portals.</li>
+      </ol>
+      {fig('/assets/petit-planet/store-ui/official-device-specs.webp', 'Official Petit Planet Recommended and Minimum Devices chart listing Windows PC, iOS, and Android clients without emulators', 'Stick to official HoYoPlay, Epic Games Store, Google Play Games PC, iOS, or Android clients to stay 100% compliant with Fair Play rules.')}
+    </section>
+
+    <section id="account-safety">
+      <h2>Already Tried a Third-Party Tool or Mod? What to Do Now</h2>
+      <ul>
+        <li><strong>Uninstall immediately and repair files:</strong> Remove any overlay injector, script macro, or third-party launcher, then run client file verification inside <strong>HoYoPlay</strong> (or perform a clean reinstall from the official App Store / Google Play).</li>
+        <li><strong>Secure your HoYoverse account:</strong> If you ever entered your login inside an unofficial APK, mod menu, or "free Dough" site, immediately change your HoYoverse password and enable two-factor verification.</li>
+        <li><strong>Contact official support for disputes:</strong> Use the in-game customer service portal or email <code>planetcs_en@hoyoverse.com</code>—never pay third-party "unban" services.</li>
+      </ul>
+    </section>
+    """
+    return body, faqs, []
+
+
+def build_review() -> tuple[str, list[tuple[str, str]], list[str]]:
+    overall = str(REVIEW_DATA.get("overall_score", "8.0 / 10"))
+    verdict = str(REVIEW_DATA.get("verdict_short", ""))
+    checked_date = str(REVIEW_DATA.get("app_store_checked", "2026-12-30"))
+    app_ver = str(REVIEW_DATA.get("app_store_version", "1.0.0"))
+
+    toc = render_toc([
+        ("fit-checker", "30-Second Play-or-Skip Fit Checker"),
+        ("scorecard", f"7-Category Review Scorecard ({overall})"),
+        ("pros-cons", "What Works vs Top Player Complaints"),
+        ("nalo-ai", "AI Barista Nalo & How to Toggle It Off"),
+        ("who-should-play", "Who Should Play vs Skip"),
+    ])
+
+    score_rows = "".join(
+        f'<tr>'
+        f'<td><strong>{esc(c["area"])}</strong></td>'
+        f'<td><span class="pp-score-track" aria-hidden="true"><span class="pp-score-fill" style="width:{int(round(float(c["score"]) * 10))}%"></span></span><strong>{esc(c["label"])}</strong></td>'
+        f'<td>{esc(c["takeaway"])}</td>'
+        f'</tr>'
+        for c in REVIEW_CATEGORIES
+    )
+
+    faqs = [
+        (
+            "Is Petit Planet worth playing in 2026?",
+            f"Yes for cozy life-sim fans playing in relaxed daily sessions. Version 1.0 scores {overall} in our breakdown (and {APP_STORE_RATING}/5 across {APP_STORE_COUNT:,} US Apple App Store ratings as of {checked_date}): all 10 Neighbors, full 169x140 terraforming, flower crossbreeding, and Starsea voyages are completely free, though overnight timers, Star Anchor caps, and no launch controller support hold back marathon binge sessions.",
+        ),
+        (
+            "Is Petit Planet pay-to-win or aggressive with gacha?",
+            "No—Starsea Call is strictly cosmetic (outfits and furniture sets) with published drop rates, 10-pull guarantees, and non-expiring exchange currency. All 10 movable Neighbors, quests, cooking, farming, and planet terraforming are free to unlock.",
+        ),
+        (
+            "Why do Petit Planet user reviews and complaints look mixed?",
+            "Most negative player reviews cluster around four specific pain points: (1) daily time-gates like overnight house upgrades and Star Anchor exploration limits, (2) the strict 10,000 per-chunk Area Load cap for dense builders, (3) missing launch controller and macOS/Steam support, and (4) polarizing reactions to Cafe Untamed's optional AI barista Nalo.",
+        ),
+        (
+            "Can you turn off the AI NPC (Nalo) in Petit Planet?",
+            "Yes. Cafe Untamed barista Nalo uses an interactive AI conversation model with cross-session memory by default, but HoYoverse includes an in-game toggle allowing players to switch AI features off and use standard scripted interactions instead.",
+        ),
+        (
+            "Should I play Petit Planet or Heartopia first?",
+            "Pick Petit Planet for full-planet outdoor terraforming (10 cliff layers, coastlines, sky tint) and 10 free animal Neighbors. Pick Heartopia if you want native Steam support, a lively shared seaside town, and intricate multi-story house building.",
+        ),
+    ]
+
+    body = f"""
+    <div class="answer-box">
+      <strong>Verdict ({esc(overall)}):</strong> {esc(verdict)} Direct US Apple App Store check (<code>id6776621908</code>, Version {esc(app_ver)}, checked {esc(checked_date)}): <strong>{esc(APP_STORE_RATING)} / 5</strong> across <strong>{APP_STORE_COUNT:,} ratings</strong>—praised for lush visuals, 10 free Neighbors, and cosmetic-only gacha, while criticized for daily time-gates, 10,000 Area Load limits, and missing launch controller support.
+    </div>
+
+    <section id="fit-checker" class="pp-planner-panel" aria-label="Petit Planet Play or Skip Fit Checker">
+      <div id="pp-review-fit">
+        <div class="pp-planner-head">
+          <h2>30-Second Play-or-Skip Fit Checker</h2>
+          <span class="pp-planner-badge">Version 1.0 · Free-to-Play</span>
+        </div>
+        <div class="pp-fit-grid">
+          <div class="pp-fit-group" data-fit-group="priority">
+            <span class="pp-fit-label">1. What do you enjoy most?</span>
+            <div class="pp-planner-presets">
+              <button type="button" class="pp-planner-btn is-active" data-fit-val="terraform" aria-pressed="true">Island Terraforming</button>
+              <button type="button" class="pp-planner-btn" data-fit-val="cozy-f2p" aria-pressed="false">Free Neighbors &amp; Farming</button>
+              <button type="button" class="pp-planner-btn" data-fit-val="interiors" aria-pressed="false">Multi-Story Mansions</button>
+            </div>
+          </div>
+          <div class="pp-fit-group" data-fit-group="pacing">
+            <span class="pp-fit-label">2. How long are your sessions?</span>
+            <div class="pp-planner-presets">
+              <button type="button" class="pp-planner-btn is-active" data-fit-val="chill" aria-pressed="true">20–45 Min Daily</button>
+              <button type="button" class="pp-planner-btn" data-fit-val="binge" aria-pressed="false">6+ Hour Binge Runs</button>
+            </div>
+          </div>
+          <div class="pp-fit-group" data-fit-group="platform">
+            <span class="pp-fit-label">3. Where do you want to play?</span>
+            <div class="pp-planner-presets">
+              <button type="button" class="pp-planner-btn is-active" data-fit-val="pc-mobile" aria-pressed="true">Windows PC / iOS / Android</button>
+              <button type="button" class="pp-planner-btn" data-fit-val="console-mac" aria-pressed="false">Controller / Mac / Switch</button>
+            </div>
+          </div>
+          <div class="pp-fit-group" data-fit-group="ai">
+            <span class="pp-fit-label">4. Optional AI NPC chat (Nalo)?</span>
+            <div class="pp-planner-presets">
+              <button type="button" class="pp-planner-btn is-active" data-fit-val="neutral" aria-pressed="true">Curious / Don't Mind</button>
+              <button type="button" class="pp-planner-btn" data-fit-val="off" aria-pressed="false">Prefer Scripted Only</button>
+            </div>
+          </div>
+        </div>
+        <div class="pp-fit-result">
+          <span id="pp-fit-verdict" class="pp-load-pill is-safe" aria-live="polite">Strong Fit — Worth Downloading Free</span>
+          <p id="pp-fit-summary" aria-live="polite">Full 169x140 planet sculpting (up to Layer 10 at Luca Arbor Lv. 23) and 10 free animal Neighbors are Petit Planet's strongest selling points.</p>
+          <ul id="pp-fit-tips">
+            <li>Short 20–40 minute sessions fit the 06:00 daily reset, overnight construction timers, and daily Star Anchor caps naturally.</li>
+            <li>Windows PC (HoYoPlay/Epic/Google Play Games PC), iOS, and Android run natively with same-server cloud cross-save.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {toc}
+    <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section id="scorecard">
+      <h2>Petit Planet Version 1.0 Scorecard ({len(REVIEW_CATEGORIES)} Categories)</h2>
+      <p class="pp-prose">Launch reception across critics and players splits along one clear fault line: the core cozy sandbox (visuals, music, 10 free animal Neighbors, terraforming) feels AAA-polished, while live-service limits (real-time waits, Star Anchors, strict chunk load caps) pull down marathon enjoyment:</p>
+      <div class="table-wrap">
+        <table class="pp-wide-table">
+          <thead><tr><th>Category</th><th>Score</th><th>Version 1.0 Reality Check</th></tr></thead>
+          <tbody>
+            {score_rows}
+          </tbody>
+        </table>
+      </div>
+      {fig('/assets/petit-planet/frames/incline-terraces.webp', 'Petit Planet multi-tier landscaped mountain terraces connected by crafted inclines and glowing outdoor decor', 'Once Luca Arbor Lv. 23 unlocks Cliff and Water Mode, Petit Planet delivers some of the smoothest outdoor terraforming in the cozy genre.', eager=True)}
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="pros-cons">
+      <h2>What Petit Planet Nails vs Top Player Complaints</h2>
+      <div class="card-grid">
+        <div class="info-card">
+          <h3>4 Biggest Strengths</h3>
+          <ul>
+            <li><strong>Cosmetic-only monetization:</strong> All <a href="/petit-planet/neighbors/">10 movable Neighbors</a>, quests, cooking, and flower crossbreeding are free; <a href="/petit-planet/monetization/">Starsea Call</a> never gates gameplay power.</li>
+            <li><strong>Zero-cost relocation &amp; Planetmaker:</strong> Moving houses and shops costs 0 Dough and completes instantly, paired with Decorating Skill Lv. 4–5 <a href="/petit-planet/build-ideas/#blueprints">Blueprints</a>.</li>
+            <li><strong>Expressive Neighbors &amp; cozy polish:</strong> Distinct gift tastes, companion perks on <a href="/petit-planet/starsea-voyage/">Starsea Voyages</a>, and high-production visuals/music.</li>
+            <li><strong>Seamless offline tours &amp; Bazaar:</strong> Share a <a href="/petit-planet/multiplayer/">Star Code</a> so friends tour your planet anytime, or play minigames at the Galactic Bazaar.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>4 Biggest Complaints</h3>
+          <ul>
+            <li><strong>Time-gated pacing &amp; Star Anchors:</strong> Overnight 06:00 waits for early upgrades, Lv. 23 terraforming unlocks, and daily <a href="/petit-planet/loomix-mart/">Star Anchor</a> caps slow binge sessions.</li>
+            <li><strong>10,000 per-chunk Area Load wall:</strong> Heavy farms and dense tree clusters cap out single 16×16 chunks quickly unless split across chunk borders (<a href="/petit-planet/map/#planner-tool">Area Load Planner</a>).</li>
+            <li><strong>Launch platform &amp; control gaps:</strong> No native controller support in Version 1.0, no <a href="/petit-planet/mac/">native macOS</a> or Steam build, and Switch 2 waits until 2027.</li>
+            <li><strong>Strict server lock &amp; AI NPC debate:</strong> 4 regional servers cannot play together or transfer, and Cafe Untamed's AI barista drew polarized reactions at launch.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="nalo-ai">
+      <h2>Cafe Untamed Barista Nalo (AI NPC) &amp; Opt-Out Toggle</h2>
+      <p class="pp-prose">One major source of review-score divergence at launch is <strong>Nalo</strong>, the barista at <em>Cafe Untamed</em> inside the <a href="/petit-planet/galactic-bazaar/">Galactic Bazaar</a>. Unlike scripted Neighbors, Nalo runs an optional HoYoverse conversational AI model that lets you type natural-language chats and retains conversation context across daily resets.</p>
+      <p class="pp-prose">While some players enjoy Nalo as a low-stakes companion, others dislike generative-AI features in cozy games. HoYoverse includes an <strong>in-game toggle</strong> so you can disable AI features and fall back to standard scripted interactions—meaning Nalo does not block core story progression, Neighbors, or planet building if you turn it off.</p>
+      {fig('/assets/petit-planet/frames/bazaar-stage-night.webp', 'Petit Planet Galactic Bazaar social hub illuminated at night with players gathered near the main plaza', 'The Galactic Bazaar hosts public multiplayer minigames, shops, and Cafe Untamed—all optional alongside your private home planet.')}
+    </section>
+
+    <section id="who-should-play">
+      <h2>Final Recommendation: Who Should Play vs Skip</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Player Type</th><th>Recommendation</th><th>Best Next Step</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Animal Crossing / cozy sandbox fans (PC or mobile)</strong></td><td><span class="tag yes">Play Free Now</span></td><td>Download free from the <a href="https://planet.hoyoverse.com/en-us/home" rel="noopener noreferrer" target="_blank">official Petit Planet site</a> and grab all <a href="/petit-planet/codes/">{CODES_COUNT} active launch codes</a>.</td></tr>
+            <tr><td><strong>Heartopia players wanting a second cozy loop</strong></td><td><span class="tag yes">Worth Trying</span></td><td>Check exact differences in our <a href="/petit-planet/vs-heartopia/">Petit Planet vs Heartopia comparison</a>.</td></tr>
+            <tr><td><strong>Strict controller-only, Mac, or Switch players</strong></td><td><span class="tag tbd">Wait for Updates</span></td><td>Review <a href="/petit-planet/platforms/">Platforms &amp; Switch 2 (2027)</a> or <a href="/petit-planet/mac/">Mac workarounds</a> before installing.</td></tr>
+            <tr><td><strong>Offline single-player / anti-time-gate purists</strong></td><td><span class="tag no">Likely Skip</span></td><td>Always-online saves, 06:00 daily timers, and Star Anchor caps remain core to Version 1.0's structure.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    """
+    return body, faqs, [REVIEW_FIT_JS]
+
+
 BUILDERS = {
     "": build_hub,
     "codes": build_codes,
@@ -3583,6 +4096,9 @@ BUILDERS = {
     "questline": build_questline,
     "loomix-mart": build_loomix_mart,
     "map": build_map,
+    "build-ideas": build_build_ideas,
+    "mods": build_mods,
+    "review": build_review,
     "dough-farming": build_dough,
     "multiplayer": build_multiplayer,
     "platforms": build_platforms,

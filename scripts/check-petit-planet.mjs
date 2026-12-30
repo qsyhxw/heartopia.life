@@ -185,6 +185,88 @@ for (const page of data.pages) {
     }
   }
 
+  if (page.slug === 'build-ideas') {
+    const ideas = data.build_ideas || [];
+    const tiers = data.house_tiers || [];
+    if (ideas.length < 6 || tiers.length < 5) {
+      throw new Error(`data/petit-planet-pages.json build_ideas/house_tiers incomplete: ideas=${ideas.length}, tiers=${tiers.length}`);
+    }
+    const metaDesc = html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || '';
+    const answerBox = html.match(/<div class="answer-box">([\s\S]*?)<\/div>/i)?.[1] || '';
+    const entSec = html.match(/<section id="entrance-design">([\s\S]*?)<\/section>/i)?.[1] || '';
+    const houseSec = html.match(/<section id="house-upgrades">([\s\S]*?)<\/section>/i)?.[1] || '';
+    const cardCount = (entSec.match(/data-build-card="1"/g) || []).length;
+    if (cardCount !== ideas.length) {
+      throw new Error(`build-ideas card count mismatch: got ${cardCount}, expected ${ideas.length}`);
+    }
+    for (const [label, block, tokens] of [
+      ['meta description', metaDesc, [String(ideas.length), String(tiers.length)]],
+      ['answer-box', answerBox, [String(ideas.length), String(tiers.length), 'Elsasani Pier']],
+      ['entrance-design section', entSec, ['id="pp-build-hub"', 'Lantern Bridge', '?preset=']],
+      ['house-upgrades section', houseSec, ['id="pp-house-calc"', 'Grasstop Grotto', 'Cozy Villa']],
+    ]) {
+      for (const tok of tokens) {
+        if (!block.includes(tok)) {
+          throw new Error(`build-ideas ${label} missing expected dynamic value "${tok}"`);
+        }
+      }
+    }
+    if (!/src="\/assets\/petit-planet\/build-ideas-filter\.js\?v=[a-f0-9]{10}"/.test(html)) {
+      throw new Error('build-ideas page missing versioned build-ideas-filter.js script');
+    }
+  }
+
+  if (page.slug === 'mods') {
+    const mp = data.mods_policy || {};
+    const matrix = mp.matrix || [];
+    const totalBanned = Number(mp.banned_wave1_count || 0) + Number(mp.banned_wave2_count || 0);
+    if (matrix.length < 5 || totalBanned < 600) {
+      throw new Error(`data/petit-planet-pages.json mods_policy incomplete: matrix=${matrix.length}, banned=${totalBanned}`);
+    }
+    const metaDesc = html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || '';
+    const answerBox = html.match(/<div class="answer-box">([\s\S]*?)<\/div>/i)?.[1] || '';
+    const matrixSec = html.match(/<div class="table-wrap" id="risk-matrix">([\s\S]*?)<\/div>/i)?.[1] || '';
+    for (const [label, block, tokens] of [
+      ['meta description', metaDesc, [String(totalBanned)]],
+      ['answer-box', answerBox, [String(totalBanned), String(mp.banned_wave1_cms), String(mp.banned_wave2_cms)]],
+      ['risk-matrix section', matrixSec, ['PetitMaker', 'GameBanana']],
+    ]) {
+      for (const tok of tokens) {
+        if (!block.includes(tok)) {
+          throw new Error(`mods ${label} missing expected dynamic value "${tok}"`);
+        }
+      }
+    }
+  }
+
+  if (page.slug === 'review') {
+    const rd = data.review_data || {};
+    const cats = rd.categories || [];
+    if (cats.length < 6 || !rd.app_store_rating || !rd.app_store_count) {
+      throw new Error(`data/petit-planet-pages.json review_data incomplete: cats=${cats.length}`);
+    }
+    const fmtNum = n => Number(n).toLocaleString('en-US');
+    const metaDesc = html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || '';
+    const answerBox = html.match(/<div class="answer-box">([\s\S]*?)<\/div>/i)?.[1] || '';
+    const scoreSec = html.match(/<section id="scorecard">([\s\S]*?)<\/section>/i)?.[1] || '';
+    const fitSec = html.match(/<section id="fit-checker"[\s\S]*?<\/section>/i)?.[0] || '';
+    for (const [label, block, tokens] of [
+      ['meta description', metaDesc, [String(rd.app_store_rating), fmtNum(rd.app_store_count)]],
+      ['answer-box', answerBox, [String(rd.overall_score), String(rd.app_store_rating), fmtNum(rd.app_store_count)]],
+      ['scorecard section', scoreSec, cats.map(c => c.label)],
+      ['fit-checker section', fitSec, ['id="pp-review-fit"', 'data-fit-group="priority"']],
+    ]) {
+      for (const tok of tokens) {
+        if (!block.includes(tok)) {
+          throw new Error(`review ${label} missing expected dynamic value "${tok}"`);
+        }
+      }
+    }
+    if (!/src="\/assets\/petit-planet\/review-fit\.js\?v=[a-f0-9]{10}"/.test(html)) {
+      throw new Error('review page missing versioned review-fit.js script');
+    }
+  }
+
   // Integration check: plain trust pages must have zero Nitro ads; regular pages match regularRef (plus optional reviewed local script)
   const inv = inventory(html);
   if (page.plain) {
@@ -193,7 +275,7 @@ for (const page of data.pages) {
   } else {
     const filteredInv = {
       ...inv,
-      scripts: inv.scripts.filter(s => !/src="\/assets\/petit-planet\/(codes-copy|neighbors-filter|recipes-filter|updates-countdown|map-planner|questline-filter)\.js\?v=[a-f0-9]{10}"/.test(s.attributes)),
+      scripts: inv.scripts.filter(s => !/src="\/assets\/petit-planet\/(codes-copy|neighbors-filter|recipes-filter|updates-countdown|map-planner|questline-filter|build-ideas-filter|review-fit)\.js\?v=[a-f0-9]{10}"/.test(s.attributes)),
     };
     if (JSON.stringify(filteredInv) !== JSON.stringify(regularRef)) {
       throw new Error(`Inherited integrations mismatch: ${file}`);
@@ -269,7 +351,8 @@ for (const page of data.pages) {
 
   // Verify internal section anchors
   for (const [, href, fragment] of html.matchAll(/href="(\/petit-planet\/[^"#]*)(#[^"]+)"/g)) {
-    const target = fs.readFileSync(`${href.slice(1)}index.html`, 'utf8');
+    const cleanHref = href.split('?')[0];
+    const target = fs.readFileSync(`${cleanHref.slice(1)}index.html`, 'utf8');
     if (!target.includes(`id="${fragment.slice(1)}"`)) throw new Error(`Missing anchor ${href}${fragment} referenced from ${file}`);
   }
   for (const [, fragment] of html.matchAll(/href="#([^"]+)"/g)) {

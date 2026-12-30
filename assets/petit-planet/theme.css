@@ -1110,3 +1110,81 @@ tbody tr:hover td { background: #fbfaf4; }
 @media (max-width: 440px) {
   .pp-planner-controls { grid-template-columns: 1fr; }
 }
+
+/* Build cards, Review score bars & Fit Checker */
+.pp-build-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 14px 0 22px;
+}
+.pp-build-card {
+  background: var(--pp-surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pp-build-card[hidden] { display: none; }
+.pp-build-card h3 { margin: 0; font-size: 17px; color: var(--pp-navy); }
+.pp-build-card p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+.pp-build-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pp-build-meta { font-size: 13px; color: var(--muted); font-weight: 600; }
+.pp-build-link {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--pp-sky);
+  text-decoration: none;
+}
+.pp-build-link:hover { text-decoration: underline; }
+.pp-score-track {
+  width: 110px;
+  height: 9px;
+  border-radius: 999px;
+  background: #e1e8f2;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.pp-score-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--pp-navy);
+}
+.pp-fit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+.pp-fit-group {
+  background: var(--pp-surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.pp-fit-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--pp-navy);
+  margin-bottom: 8px;
+}
+.pp-fit-result {
+  background: var(--pp-surface);
+  border: 1.5px solid var(--pp-sky);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.pp-fit-result p { margin: 8px 0; font-size: 14.5px; }
+.pp-fit-result ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+@media (max-width: 720px) {
+  .pp-fit-grid { grid-template-columns: 1fr; }
+}
