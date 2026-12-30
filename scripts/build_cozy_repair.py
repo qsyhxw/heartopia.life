@@ -577,13 +577,13 @@ def build_walkthrough(page: dict) -> str:
 
   <section class="crp-section" id="late-days" aria-labelledby="late-heading">
     <h2 id="late-heading">Days 9&ndash;13 Verified Orders &amp; Days 14&ndash;15 Notes</h2>
-    <p>From Day 9 onward, devices pack tighter seams and multi-piece sub-assemblies, making it much easier to stall at 96%&ndash;99% clean if you miss a rim or underside. The table above logs five verified Day 9&ndash;13 devices, while Days 14 and 15 continue the campaign with returning visits from Lyra and Amora (unlisted as separate table rows until their exact in-game titles are double-checked):</p>
+    <p>From Day 9 onward, devices pack tighter seams and multi-piece sub-assemblies, making it much easier to stall at 96%&ndash;99% clean if you miss a rim or underside. The table above logs five verified Day 9&ndash;13 devices, while Days 14 and 15 continue the later campaign rotation (unlisted as separate table rows until their exact in-game device names are verified):</p>
     <ul>
       <li><strong>Day 9 &mdash; Cream Typewriter:</strong> Scrub dust between individual key rows and around the top carriage roller before testing key action.</li>
       <li><strong>Day 10 &mdash; Red Espresso Maker:</strong> Kiki returns with a bright red coffee machine; remove the front handle, grate, and reservoir cover so spray cleaner reaches every corner.</li>
       <li><strong>Day 11 &mdash; Water Purifier:</strong> Follow our <a href="/cozy-repair/water-purifier/">Day 11 Water Purifier walkthrough</a> to remove the black top valve cap and wash the inner filter cylinder cleanly.</li>
       <li><strong>Day 12 &mdash; Toy UFO:</strong> Unscrew the red saucer base, polish the clear dome around the green alien pilot, and verify the internal light ring.</li>
-      <li><strong>Day 13 &mdash; Toy Race Car &amp; Days 14&ndash;15:</strong> Strip all four wheels and rust-caked chassis rods on the toy race car before moving into Day 14 (Lyra&rsquo;s return order) and Day 15 (Amora&rsquo;s handheld unit).</li>
+      <li><strong>Day 13 &mdash; Toy Race Car &amp; Beyond:</strong> Strip all four wheels and rust-caked chassis rods on the toy race car; Days 14 and 15 continue the later rotation beyond our verified table rows.</li>
     </ul>
     {figure_block("/assets/cozy-repair/frames/frame-days-9-to-13.webp", "Four-panel Cozy Repair late-game gameplay strip showing Day 9 Cream Typewriter, Day 10 Red Espresso Maker, Day 12 Red Toy UFO, and Day 13 Toy Race Car on the blue cutting mat", "Verified Days 9 to 13 workbench sequence: Cream Typewriter, Red Espresso Maker, Toy UFO, and Toy Race Car.")}
   </section>
@@ -1058,7 +1058,7 @@ def build_christmas_event(page: dict) -> str:
     faqs = [
         {
             "q": "Why does Cozy Repair say 'The item is still on its way' in the Christmas event?",
-            "a": "The Christmas Tree event downloads seasonal order assets over the internet. If you turned off Wi-Fi or mobile data to block ads, turn your connection back on so the holiday items load immediately."
+            "a": "The Christmas Tree event fetches seasonal order assets online. In recorded gameplay, turning off Wi-Fi or mobile data triggered that message, and turning the connection back on allowed the holiday order to load."
         },
         {
             "q": "How many items do you need to fix to win the Christmas Tree event?",
@@ -1076,11 +1076,11 @@ def build_christmas_event(page: dict) -> str:
     <h1>{esc(page["h1"])}</h1>
     <p class="crp-byline">Cozy Repair Guide &middot; Updated {esc(DATA["updated"])} &middot; Patch v{esc(DATA["version"])}</p>
     <div class="crp-answer-box">
-      <p><strong>Direct Answer (Level 5+ &middot; 7 Items):</strong> Introduced Dec 14 in <strong>iOS v1.0.153</strong> (plus Dec 22 <strong>v1.0.196</strong> holiday shop decor), the Christmas Tree event tracks <strong>7 seasonal items</strong>—Amara&rsquo;s <strong>Nutcracker</strong>, <strong>Santa Mailbox</strong> (10/10), and <strong>Santa Train</strong>. Keep <strong>Wi-Fi ON</strong> so orders load.</p>
+      <p><strong>Direct Answer (Level 5+ &middot; 7 Items):</strong> Introduced Dec 14 in <strong>iOS v1.0.153</strong> (plus Dec 22 <strong>v1.0.196</strong> holiday shop decor), the Christmas Tree event tracks <strong>7 seasonal items</strong>—Amara&rsquo;s <strong>Nutcracker</strong>, <strong>Santa Mailbox</strong> (10/10), and <strong>Santa Train</strong>. Keep <strong>internet ON</strong> (Wi-Fi or mobile data) so orders load.</p>
       <div class="crp-kicker-row">
         <span class="crp-chip">Debut: Dec 14 (iOS v1.0.153)</span>
         <span class="crp-chip">Lv 5 &middot; 7 Items</span>
-        <span class="crp-chip crp-chip-alert">Wi-Fi ON</span>
+        <span class="crp-chip crp-chip-alert">Internet ON</span>
       </div>
     </div>
     {action_strip([
@@ -1098,7 +1098,7 @@ def build_christmas_event(page: dict) -> str:
     <ol>
       <li><strong>Clear snow &amp; winter grime first:</strong> Scrub the curved red mailbox lid, flag lever, and decorative trim pieces before opening the body.</li>
       <li><strong>Track all 10 assembly pieces:</strong> Watch the top-right counter (<code>Santa Mailbox &middot; Reassemble (10/10)</code>). Seat the red inner box frame before attaching the front flap, side flag, decorative trim, and exterior screws.</li>
-      <li><strong>Confirm Wi-Fi if the order locks:</strong> If tapping the Christmas Tree banner shows &ldquo;The item is still on its way,&rdquo; reconnect Wi-Fi/mobile data and reopen the event tab.</li>
+      <li><strong>Check your connection if the order locks:</strong> If tapping the Christmas Tree banner shows &ldquo;The item is still on its way,&rdquo; reconnect Wi-Fi or mobile data and reopen the event tab.</li>
     </ol>
   </section>
 
@@ -1201,7 +1201,7 @@ def build_platforms_ads_ai(page: dict) -> str:
       <div class="crp-step-card">
         <span class="crp-step-num">Option 1</span>
         <h3>Official Remove Ads Purchase ($2.99 US)</h3>
-        <p>The US Apple App Store lists a <strong>$2.99 Remove Ads</strong> in-app purchase (UK gameplay shows &pound;2.69). App Store version history also notes past fixes for cases where ads persisted after buying Remove Ads, so update to v1.0.196+ and use Restore Purchases if needed.</p>
+        <p>The US Apple App Store lists a <strong>$2.99 Remove Ads</strong> in-app purchase (UK gameplay shows &pound;2.69). App Store version history also notes past fixes for cases where ads persisted after buying Remove Ads, so update to v1.0.196+ and contact store billing support if an entitlement issue occurs.</p>
       </div>
       <div class="crp-step-card">
         <span class="crp-step-num">Option 2</span>
