@@ -417,6 +417,33 @@
         "/evolve-a-pet/beginner-guide/ (新手前 30 分钟路线、跑步机提速与 Luck/+1 Equip 槽位)",
         "/evolve-a-pet/zones-pets-calculator/ (8 区域速度库、宠物变异表、2 项官方通行证与收益规划器)"
       ]
+    },
+    {
+      "id": "cozy-repair-ios-store",
+      "name": "Cozy Repair™ Apple App Store 官方版本与更新日志哨兵 (id6832409156)",
+      "type": "json",
+      "url": "https://itunes.apple.com/lookup?id=6832409156&country=us",
+      "fields": [
+        "results.0.version",
+        "results.0.currentVersionReleaseDate",
+        "results.0.releaseNotes"
+      ],
+      "optional_fields": [
+        "results.0.fileSizeBytes"
+      ],
+      "note": "仅监测 Cozy Repair™ 官方移动端版本号、发布日期与更新日志（新节日活动、新设备订单或兑换码功能上线变动），不自动改写页面。",
+      "affected": [
+        "/cozy-repair/ (专区首页状态栏、补丁时间轴与 FAQ)",
+        "/cozy-repair/walkthrough/ (24 条可筛选订单数据库与 Day 1-13 路线)",
+        "/cozy-repair/mini-games-fan-led-fix/ (风扇马达、LED 灯板与 Easy 盘面排错)",
+        "/cozy-repair/bubble-machine/ (Day 4 Kiki 青蛙泡泡机单页)",
+        "/cozy-repair/robot-cat/ (Day 8 Amora 机器猫头盔与午后电磁炉)",
+        "/cozy-repair/toaster/ (Day 5 Kiki 复古烤面包机单页)",
+        "/cozy-repair/water-purifier/ (Day 11 净水器单页)",
+        "/cozy-repair/christmas-event/ (Christmas Tree 7 物品活动与 Santa Mailbox)",
+        "/cozy-repair/platforms-no-ads-ai/ (双端商店版本、去广告、AI 与无码现状)",
+        "/cozy-repair/story-characters-bram/ (Bram 剧情线索与 13 角色目录)"
+      ]
     }
   ]
 }
