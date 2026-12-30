@@ -836,7 +836,7 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
         <li>Select <strong>Invite to Move In</strong> once you have an open housing slot on your planet, then complete their welcome quest.</li>
       </ol>
       <div class="callout warn">
-        <strong>Season of Snowfall deadline (Official Notice):</strong> Heyu, Medowlyn, and Rebella require two Starsea encounters and <strong>Bond Lv. 2 or higher before February 22, 2027 (05:59:59 UTC+8)</strong>. After the seasonal planet drifts away, they cannot be invited to move in.
+        <strong>Season of Snowfall deadline (Official Notice):</strong> Heyu, Medowlyn, and Rebella require two Starsea encounters and <strong>Bond Lv. 2 or higher before February 22, 2027 (05:59:59 UTC+8)</strong>. If you have not reached Bond Lv. 2 before the seasonal planet drifts away, they can no longer be invited to move in.
       </div>
       <div class="media-grid">
         {fig('/assets/petit-planet/frames/neighbors-voyage.webp', 'Petit Planet gameplay scene showing the player harvesting crops next to starter Neighbor Yunguo', 'Starter Neighbor Yunguo joins automatically during the opening story and helps around your planet.')}
@@ -1942,10 +1942,11 @@ def build_recipes() -> tuple[str, list[tuple[str, str]], list[str]]:
         hot_tag = ' <span class="tag starter">Popular</span>' if r.get("hot") else ""
         row_slug = re.sub(r"[^a-z0-9]+", "-", r["name"].lower()).strip("-")
         aliases = f' {r["aliases"]}' if r.get("aliases") else ""
-        search_blob = f'{r["name"]} {r["cookware"]} Lv.{r["level"]} {r["tier"]} {r["ingredients"]} {r["effect"]}{aliases}'
+        unlock_tag = r.get("unlock_label") or f'Chef Lv. {r["level"]} · {r["tier"]}'
+        search_blob = f'{r["name"]} {r["cookware"]} Lv.{r["level"]} {r["tier"]} {unlock_tag} {r["ingredients"]} {r["effect"]}{aliases}'
         rows.append(
             f'<tr id="{esc(row_slug)}" data-recipe-row="1" data-order="{idx}" data-name="{esc(r["name"])}" data-level="{r["level"]}" data-strength="{r["strength"]}" data-cookware="{esc(r["cookware_key"])}" data-search="{esc(search_blob)}">'
-            f'<td><strong>{esc(r["name"])}</strong>{hot_tag}<br><small>Chef Lv. {r["level"]} · {esc(r["tier"])}</small></td>'
+            f'<td><strong>{esc(r["name"])}</strong>{hot_tag}<br><small>{esc(unlock_tag)}</small></td>'
             f'<td><span class="tag {badge_cls}">{esc(r["cookware"])}</span></td>'
             f'<td>{esc(r["ingredients"])}</td>'
             f'<td>+{r["strength"]}</td>'
@@ -2648,8 +2649,8 @@ def build_ja() -> tuple[str, list[tuple[str, str]], list[str]]:
           <tbody>
             <tr><td><strong>竹筍と魚の煮込みスープ</strong><br><small>Simmered Fish and Bamboo Soup</small></td><td>鍋 · Lv.6</td><td>レア魚×1、野菜×1、タケノコ×1</td><td>体力+80・釣り強化 I</td></tr>
             <tr><td><strong>ニンジンと肉のシチュー</strong><br><small>Carrot and Meat Stew</small></td><td>鍋 · Lv.4</td><td>レア/ぷっくりニンジン×1、肉×1</td><td>体力+50・一撃採集 I</td></tr>
-            <tr><td><strong>地三鮮（ディサンシェン）</strong><br><small>Di San Xian</small></td><td>鍋 · Lv.5</td><td>ジャガイモ×1、レアナス×1、唐辛子/ピーマン×1</td><td>体力+70・ホーユイ大好物</td></tr>
-            <tr><td><strong>雲のクッキー</strong><br><small>Cloudlet Cookies</small></td><td>オーブン · Lv.4</td><td>レア小麦×1、ミルク×1</td><td>体力+50・メードリン大好物</td></tr>
+            <tr><td><strong>地三鮮（ディサンシェン）</strong><br><small>Di San Xian</small></td><td>鍋 · 隠しレシピ (ホーユイ絆Lv.3)</td><td>ジャガイモ×1、レアナス×1、ピーマン×1</td><td>体力+80・Power Spread I・ホーユイ大好物</td></tr>
+            <tr><td><strong>雲のクッキー</strong><br><small>Cloudlet Cookies</small></td><td>オーブン · 隠しレシピ (メードリン絆Lv.3)</td><td>レア小麦×1、ミルク×1</td><td>体力+70・Spreading Joy II・メードリン大好物</td></tr>
             <tr><td><strong>BBQミートシュルーム</strong><br><small>BBQ Meatshrooms</small></td><td>鍋 · Lv.4</td><td>キノコ×1、レア魚介×1</td><td>体力+65・リベーラ大好物</td></tr>
             <tr><td><strong>竹リンゴスムージー</strong><br><small>Bamboo Apple Slushie</small></td><td>鍋 · Lv.3</td><td>タケノコ×1、レア果物×1</td><td>体力+55・ユンカ大好物</td></tr>
           </tbody>
@@ -3049,11 +3050,11 @@ def build_medowlyn() -> tuple[str, list[tuple[str, str]], list[str]]:
         ),
         (
             "What are Medowlyn's loved gifts and what should you avoid?",
-            "Community-reported loved gifts for Medowlyn are Wildgrass (free from your own flower beds), Cloudlet Cookies (Oven: 1 Purple/Plump Wheat + 1 Milk), Fluffy Clouds Plushie, and Sleepymoon Nightgown. Avoid giving Metal, Seafood, or Shore-Dweller tagged items—she politely rejects even decorative furniture if it carries a Metal tag.",
+            "Community-reported loved gifts for Medowlyn are Wildgrass (free from your own flower beds), Cloudlet Cookies (Secret Recipe unlocked via Medowlyn Bond Lv. 3; Oven: 1 Purple/Rare Wheat + 1 Milk, +70 Strength, Spreading Joy II), Fluffy Clouds Plushie, and Sleepymoon Nightgown. Avoid giving Metal, Seafood, or Shore-Dweller tagged items—she politely rejects even decorative furniture if it carries a Metal tag.",
         ),
         (
             "What items do you need for Prepare Medowlyn's Furniture / Furniture Wishes?",
-            "Prepare three items for her indoor afternoon tea room: a Pink & White Ceramic Cup (buy from Glenn's Goods for 60 Dough), a Cuddly Nook Plushie Stand (learn the Inspo Card from your backpack and craft at the DIY Bench), and any 1x1 Table in your inventory. Completing the quest awards Dough and a Fruity Rice Cake Trio.",
+            "According to Version 1.0 community walkthroughs, prepare three items for her indoor afternoon tea room: a Pink & White Ceramic Cup (buy from Glenn's Goods for 60 Dough), a Cuddly Nook Plushie Stand (learn the Inspo Card from your backpack and craft at the DIY Bench), and any 1x1 Table in your inventory. Completing the quest awards Dough and a Fruity Rice Cake Trio.",
         ),
         (
             "What does Medowlyn's Plushie Exchange perk do, and what animal is she?",
@@ -3070,10 +3071,10 @@ def build_medowlyn() -> tuple[str, list[tuple[str, str]], list[str]]:
         <thead><tr><th>Attribute</th><th>Details</th></tr></thead>
         <tbody>
           <tr><td><strong>Name &amp; Official Role</strong></td><td><div class="avatar-cell"><img src="/assets/petit-planet/avatars/medowlyn.webp" width="52" height="52" alt="" fetchpriority="high"><div><span class="avatar-name">Medowlyn (メードリン)</span><span class="avatar-role">Plushie Designer · "Stitching Beautiful Memories into Fluffy Plushies" (Official)</span></div></div></td></tr>
-          <tr><td><strong>Availability</strong></td><td><span class="tag limited">Season of Snowfall (Limited)</span> Free to recruit until <strong>Feb 22, 2027 (05:59:59 UTC+8)</strong></td></tr>
+          <tr><td><strong>Availability</strong></td><td><span class="tag limited">Season of Snowfall (Limited)</span> Complete 2 encounters &amp; reach <strong>Bond Lv. 2 before Feb 22, 2027 (05:59:59 UTC+8)</strong> to keep invite eligibility (Official)</td></tr>
           <tr><td><strong>Species &amp; Birthday</strong></td><td>Sheep · July 5 (Community-Reported)</td></tr>
           <tr><td><strong>Encounter Location</strong></td><td><strong>Cloudslumber Islet</strong> in <strong>Hexia Zone H84</strong> (<a href="/petit-planet/starsea-voyage/">Starsea Voyage</a>, Community-Reported)</td></tr>
-          <tr><td><strong>Move-In Requirement</strong></td><td>2 Starsea encounters + Bond Lv. 2 before Feb 22 + <em>The Drifting Plushie</em> + <strong>Bond Lv. 3</strong> &amp; open <a href="/petit-planet/neighbors/#limits">Luca Arbor slot</a></td></tr>
+          <tr><td><strong>Move-In Requirement</strong></td><td>2 Starsea encounters + Bond Lv. 2 before Feb 22 + <em>The Drifting Plushie</em> + <strong>Bond Lv. 3</strong> &amp; open <a href="/petit-planet/neighbors/#limits">Luca Arbor slot</a> (Community-Reported)</td></tr>
           <tr><td><strong>Signature Perk</strong></td><td><strong>Plushie Exchange (Bond Lv. 2)</strong> — trade spare duplicate Inspo Cards for plushies (Community-Reported)</td></tr>
           <tr><td><strong>Loved Gifts</strong></td><td>Wildgrass, Cloudlet Cookies, Fluffy Clouds Plushie, Sleepymoon Nightgown (Community-Reported)</td></tr>
           <tr><td><strong>Voyage Specialties</strong></td><td>Harvesting (Expert), Bug-Catching (Enthusiast), Woodcutting (Enthusiast) (Community-Reported)</td></tr>
@@ -3106,7 +3107,7 @@ def build_medowlyn() -> tuple[str, list[tuple[str, str]], list[str]]:
         <li><strong>Use the Hidden Islet Trick if Missing:</strong> If all visible H84 nodes are already explored and Cloudslumber Islet does not show up, keep landing on any explored H84 islet with a Star Anchor—hidden encounter islets can randomly transform on arrival.</li>
         <li><strong>Trigger the Second Encounter:</strong> Meet Medowlyn a <strong>second time</strong> in the Starsea (she can also appear on follow-up islets such as Little Jar Islet or Countryside Islet) to hit <strong>Bond Lv. 2</strong>, lock in her seasonal invite eligibility, and unlock <em>The Runaway Plushie at the Tea Party</em> / <em>The Drifting Plushie</em>.</li>
       </ol>
-      {fig('/assets/petit-planet/frames/starsea-map-ui.webp', 'Petit Planet Starsea Map showing Hexia and Taffeh sectors, First Encounters silhouettes, and Teleport controls', 'Check Hexia Zone H84 on the Starsea Map for First Encounters silhouettes—always dock immediately when an Encounter Islet rolls.')}
+      {fig('/assets/petit-planet/frames/starsea-map-ui.webp', 'General Petit Planet Starsea Map interface showing sector selector, First Encounters silhouettes, and Teleport controls', 'General Starsea Map UI reference (shown on Taffeh T31)—switch sectors to Hexia Zone H84 and watch First Encounters silhouettes for Cloudslumber Islet.')}
     </section>
 
     <section id="drifting-plushie">
@@ -3146,7 +3147,7 @@ def build_medowlyn() -> tuple[str, list[tuple[str, str]], list[str]]:
           <thead><tr><th>Tier</th><th>Items / Tags</th><th>Fastest Way to Source</th></tr></thead>
           <tbody>
             <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Wildgrass</strong></td><td>Zero-cost daily gift: pluck weeds around your planet or flower beds (keep wrapping paper handy for bonus Bond XP).</td></tr>
-            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Cloudlet Cookies</strong></td><td>Bake in the <strong>Oven</strong> (Chef Lv. 4): <code>1× Purple/Plump Wheat + 1× Milk</code> (+50 Strength). Open pre-filtered in <a href="/petit-planet/recipes/?cookware=oven&amp;q=Cloudlet+Cookies">Cooking Recipes</a>.</td></tr>
+            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Cloudlet Cookies</strong></td><td><strong>Secret Recipe</strong> (unlocked via Medowlyn Bond Lv. 3; bake in the <strong>Oven</strong>): <code>1× Purple/Rare Wheat (Strange or Plump Wheat) + 1× Milk</code> (+70 Strength, <em>Spreading Joy II</em>; Community-Reported). Open pre-filtered in <a href="/petit-planet/recipes/?cookware=oven&amp;q=Cloudlet+Cookies">Cooking Recipes</a>.</td></tr>
             <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Fluffy Clouds Plushie</strong></td><td>Furniture stock / plushie collection.</td></tr>
             <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Sleepymoon Nightgown</strong></td><td>Clothing stock at Glenn's Goods or <a href="/petit-planet/loomix-mart/">Loomix Mart</a> (remember Bond Lv. 5 kiosk rules for equipping).</td></tr>
             <tr><td><span class="tag starter">Likes (Easy Backup)</span></td><td>Plushies, blue or white items, dresses, flowers, tomato dishes</td><td>Spare hybrid blooms from <a href="/petit-planet/flower-breeding/">Flower Breeding</a> or blue/white decor.</td></tr>
@@ -3209,11 +3210,11 @@ def build_heyu() -> tuple[str, list[tuple[str, str]], list[str]]:
         ),
         (
             "What are Heyu's favorite gifts and what items does he dislike?",
-            "Community-reported loved gifts for Heyu are Welcoming Pine Seed (one is gifted on first meeting), Di San Xian (Cooking Pot: 1 Potato + 1 Purple Eggplant + 1 Chili or Pepper), Leisurely Pause Tea Stove, and Crane of Longevity Calligraphy Set. He likes white or black items, desserts, bathtubs, and water features, and refuses meat dishes as well as fish/seafood.",
+            "Community-reported loved gifts for Heyu are Welcoming Pine Seed (one is gifted on first meeting), Di San Xian (Secret Recipe unlocked via Heyu Bond Lv. 3; Cooking Pot: 1 Potato + 1 Purple/Rare Eggplant + 1 Pepper, +80 Strength, Power Spread I), Leisurely Pause Tea Stove, and Crane of Longevity Calligraphy Set. He likes white or black items, desserts, bathtubs, and water features, and refuses meat dishes as well as fish/seafood.",
         ),
         (
             "How do you get Heyu's Winter Plum furniture set and Frostpine Wood?",
-            "Gifting Heyu preferred or higher-rarity purple items prompts him to mail back pieces and Inspo Cards from his signature Winter Plum set (including Miniature Landscape, Crane Incense Burner, Floor Cushion, Bath Towel Rack, Desk, and Bathtub). Gather Frostpine Wood by chopping Welcoming Pine trees on Pinespring Islet / Snowspring Islet in Hexia Zone H84.",
+            "Community-reported gifting logs indicate that giving Heyu preferred or higher-rarity purple items prompts him to mail back pieces and Inspo Cards from his signature Winter Plum set (including Miniature Landscape, Crane Incense Burner, Floor Cushion, Bath Towel Rack, Desk, and Bathtub). Gather Frostpine Wood by chopping Welcoming Pine trees on Pinespring Islet / Snowspring Islet in Hexia Zone H84.",
         ),
         (
             "What animal is Heyu, who voices him, and is Heyu actually sick?",
@@ -3230,13 +3231,13 @@ def build_heyu() -> tuple[str, list[tuple[str, str]], list[str]]:
         <thead><tr><th>Attribute</th><th>Details</th></tr></thead>
         <tbody>
           <tr><td><strong>Name &amp; Official Role</strong></td><td><div class="avatar-cell"><img src="/assets/petit-planet/avatars/heyu.webp" width="52" height="52" alt="" fetchpriority="high"><div><span class="avatar-name">Heyu (ホーユイ)</span><span class="avatar-role">Hot Spring Innkeeper · "Toss Some Cumin into the Hot Spring, and Let the Way Commune with Nature" (Official)</span></div></div></td></tr>
-          <tr><td><strong>Availability</strong></td><td><span class="tag limited">Season of Snowfall (Limited)</span> Free to recruit until <strong>Feb 22, 2027 (05:59:59 UTC+8)</strong></td></tr>
+          <tr><td><strong>Availability</strong></td><td><span class="tag limited">Season of Snowfall (Limited)</span> Complete 2 encounters &amp; reach <strong>Bond Lv. 2 before Feb 22, 2027 (05:59:59 UTC+8)</strong> to keep invite eligibility (Official)</td></tr>
           <tr><td><strong>Species &amp; Birthday</strong></td><td>Red-crowned Crane · February 15 (Community-Reported)</td></tr>
           <tr><td><strong>Encounter Location</strong></td><td><strong>Home of Yesteryear Islet</strong> in <strong>Hexia Zone H84</strong> (<a href="/petit-planet/starsea-voyage/">Starsea Voyage</a>, Community-Reported)</td></tr>
-          <tr><td><strong>Move-In Requirement</strong></td><td>2 Starsea encounters + Bond Lv. 2 before Feb 22 + <em>As My Heart Desired</em> beach lounger step + <strong>Bond Lv. 3</strong> &amp; open <a href="/petit-planet/neighbors/#limits">Luca Arbor slot</a></td></tr>
+          <tr><td><strong>Move-In Requirement</strong></td><td>2 Starsea encounters + Bond Lv. 2 before Feb 22 + <em>As My Heart Desired</em> beach lounger step + <strong>Bond Lv. 3</strong> &amp; open <a href="/petit-planet/neighbors/#limits">Luca Arbor slot</a> (Community-Reported)</td></tr>
           <tr><td><strong>Signature Return Set</strong></td><td><strong>Winter Plum</strong> furniture set (crafted with <a href="/petit-planet/materials/#frostpine-wood">Frostpine Wood</a>, Community-Reported)</td></tr>
           <tr><td><strong>Loved Gifts</strong></td><td>Welcoming Pine Seed, Di San Xian, Leisurely Pause Tea Stove, Crane of Longevity Calligraphy Set (Community-Reported)</td></tr>
-          <tr><td><strong>Voyage Specialties</strong></td><td>Harvesting (Expert), Mining (Enthusiast), Woodcutting (Enthusiast) — Avoids Fishing, Bug-Catching &amp; Beachcombing</td></tr>
+          <tr><td><strong>Voyage Specialties</strong></td><td>Harvesting (Expert), Mining (Enthusiast), Woodcutting (Enthusiast) — Avoids Fishing, Bug-Catching &amp; Beachcombing (Community-Reported)</td></tr>
           <tr><td><strong>Voice Actors</strong></td><td>English: <strong>Howard Wang</strong> · Japanese: <strong>Shohei Komatsu</strong> (<a href="/petit-planet/voice-actors/#heyu">full cast list</a>)</td></tr>
         </tbody>
       </table>
@@ -3306,7 +3307,7 @@ def build_heyu() -> tuple[str, list[tuple[str, str]], list[str]]:
         <table>
           <thead><tr><th>Tier</th><th>Items / Categories</th><th>Fastest Way to Source</th></tr></thead>
           <tbody>
-            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Di San Xian</strong></td><td>Cook in the <strong>Cooking Pot</strong> (Chef Lv. 5): <code>1× Potato + 1× Purple Eggplant + 1× Chili or Pepper</code> (+70 Strength). Open pre-filtered in <a href="/petit-planet/recipes/?cookware=pot&amp;q=Di+San+Xian">Cooking Recipes</a>.</td></tr>
+            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Di San Xian</strong></td><td><strong>Secret Recipe</strong> (unlocked via Heyu Bond Lv. 3; cook in the <strong>Cooking Pot</strong>): <code>1× Potato + 1× Purple/Rare Eggplant + 1× Pepper</code> (+80 Strength, <em>Power Spread I</em>; Community-Reported). Open pre-filtered in <a href="/petit-planet/recipes/?cookware=pot&amp;q=Di+San+Xian">Cooking Recipes</a>.</td></tr>
             <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Welcoming Pine Seed</strong></td><td>Received during your first encounter and gathered from Welcoming Pine trees in Hexia Zone H84 (<a href="/petit-planet/materials/#frostpine-wood">Frostpine route</a>).</td></tr>
             <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Leisurely Pause Tea Stove</strong></td><td>Specialty tea decor from Glenn's Goods / seasonal Inspo Cards.</td></tr>
             <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Crane of Longevity Calligraphy Set</strong></td><td>Themed decor from Glenn's Goods / H84 progression.</td></tr>

@@ -59,6 +59,7 @@
   function unlockHashTarget(hashStr) {
     if (!hashStr || hashStr.length < 2) return;
     var targetId = hashStr.slice(1);
+    try { targetId = decodeURIComponent(targetId); } catch (e) {}
     var target = document.getElementById(targetId);
     if (!target || !target.hasAttribute("data-neighbor-row")) return;
     if (target.hidden) {

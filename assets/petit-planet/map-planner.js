@@ -230,9 +230,11 @@
         }
       }
       if (hasCustom) {
-        if (!appliedPreset) activePresetId = '';
-        if (presetTitle && !appliedPreset) {
-          presetTitle.textContent = 'Custom layout preloaded from URL parameters (community-reported Area Load estimates).';
+        activePresetId = '';
+        if (presetTitle) {
+          presetTitle.textContent = appliedPreset
+            ? 'Custom layout starting from preset URL parameters (community-reported Area Load estimates).'
+            : 'Custom layout preloaded from URL parameters (community-reported Area Load estimates).';
         }
         update();
       } else if (!appliedPreset && !presets.length) {
@@ -278,10 +280,26 @@
   var copyShareBtn = document.getElementById('pp-copy-share');
   var shareStatus = document.getElementById('pp-share-status');
 
+  function matchesPreset(st) {
+    if (!st.preset) return false;
+    for (var i = 0; i < presets.length; i++) {
+      var pr = presets[i];
+      if (pr.id === st.preset) {
+        return Number(pr.recommended_level) === st.level &&
+          Number(pr.crops) === st.crops &&
+          Number(pr.trees) === st.trees &&
+          Number(pr.fences) === st.fences &&
+          Number(pr.decor) === st.decor &&
+          Number(pr.chunks) === st.chunks;
+      }
+    }
+    return false;
+  }
+
   function buildShareUrl() {
     var st = getState();
     var sp = new URLSearchParams();
-    if (st.preset) {
+    if (matchesPreset(st)) {
       sp.set('preset', st.preset);
     } else {
       sp.set('level', String(st.level));
@@ -328,9 +346,13 @@
           ta.style.opacity = '0';
           document.body.appendChild(ta);
           ta.select();
-          document.execCommand('copy');
+          var copied = document.execCommand('copy');
           document.body.removeChild(ta);
-          onCopied();
+          if (copied) {
+            onCopied();
+          } else if (shareStatus) {
+            shareStatus.textContent = 'Share URL ready in address bar: ' + shareUrl;
+          }
         } catch (e) {
           if (shareStatus) shareStatus.textContent = 'Share URL ready in address bar: ' + shareUrl;
         }
