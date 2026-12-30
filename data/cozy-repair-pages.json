@@ -2,7 +2,7 @@
   "game": "Cozy Repair",
   "official_title": "Cozy Repair™",
   "site_name": "Cozy Repair Guide",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "version": "1.0.196",
   "version_date": "Dec 22, 2026",
   "y8_date": "Dec 29, 2026",
@@ -13,12 +13,36 @@
   },
   "contact_email": "contact@heartopia.life",
   "nav": [
-    {"label": "Overview", "href": "/cozy-repair/", "slug": ""},
-    {"label": "Walkthrough", "href": "/cozy-repair/walkthrough/", "slug": "walkthrough"},
-    {"label": "Fan & LED Fix", "href": "/cozy-repair/mini-games-fan-led-fix/", "slug": "mini-games-fan-led-fix"},
-    {"label": "Christmas Event", "href": "/cozy-repair/christmas-event/", "slug": "christmas-event"},
-    {"label": "Story & Bram", "href": "/cozy-repair/story-characters-bram/", "slug": "story-characters-bram"},
-    {"label": "Platforms & Ads", "href": "/cozy-repair/platforms-no-ads-ai/", "slug": "platforms-no-ads-ai"}
+    {
+      "label": "Overview",
+      "href": "/cozy-repair/",
+      "slug": ""
+    },
+    {
+      "label": "Walkthrough",
+      "href": "/cozy-repair/walkthrough/",
+      "slug": "walkthrough"
+    },
+    {
+      "label": "Fan & LED Fix",
+      "href": "/cozy-repair/mini-games-fan-led-fix/",
+      "slug": "mini-games-fan-led-fix"
+    },
+    {
+      "label": "Christmas Event",
+      "href": "/cozy-repair/christmas-event/",
+      "slug": "christmas-event"
+    },
+    {
+      "label": "Story & Bram",
+      "href": "/cozy-repair/story-characters-bram/",
+      "slug": "story-characters-bram"
+    },
+    {
+      "label": "Platforms & Ads",
+      "href": "/cozy-repair/platforms-no-ads-ai/",
+      "slug": "platforms-no-ads-ai"
+    }
   ],
   "pages": [
     {
@@ -30,7 +54,12 @@
       "format": "hub",
       "section": "Overview",
       "og_image": "/assets/cozy-repair/promo/hero-workbench.webp",
-      "related": ["walkthrough", "mini-games-fan-led-fix", "bubble-machine", "robot-cat"]
+      "related": [
+        "walkthrough",
+        "mini-games-fan-led-fix",
+        "bubble-machine",
+        "robot-cat"
+      ]
     },
     {
       "slug": "walkthrough",
@@ -41,7 +70,13 @@
       "format": "database",
       "section": "Walkthrough",
       "og_image": "/assets/cozy-repair/frames/frame-days-9-to-13.webp",
-      "related": ["mini-games-fan-led-fix", "bubble-machine", "robot-cat", "toaster", "water-purifier"]
+      "related": [
+        "levels",
+        "radio",
+        "teal-tv",
+        "mini-arcade",
+        "mini-games-fan-led-fix"
+      ]
     },
     {
       "slug": "mini-games-fan-led-fix",
@@ -52,7 +87,13 @@
       "format": "fix",
       "section": "Fixes & Mini-Games",
       "og_image": "/assets/cozy-repair/frames/frame-fan-motor-fix.webp",
-      "related": ["walkthrough", "bubble-machine", "robot-cat", "christmas-event"]
+      "related": [
+        "walkthrough",
+        "levels",
+        "radio",
+        "teal-tv",
+        "mini-arcade"
+      ]
     },
     {
       "slug": "bubble-machine",
@@ -63,7 +104,12 @@
       "format": "location",
       "section": "Device Files",
       "og_image": "/assets/cozy-repair/frames/frame-bubble-teardown.webp",
-      "related": ["walkthrough", "toaster", "mini-games-fan-led-fix", "story-characters-bram"]
+      "related": [
+        "radio",
+        "walkthrough",
+        "toaster",
+        "mini-games-fan-led-fix"
+      ]
     },
     {
       "slug": "robot-cat",
@@ -74,7 +120,12 @@
       "format": "location",
       "section": "Device Files",
       "og_image": "/assets/cozy-repair/frames/frame-robotcat-steps.webp",
-      "related": ["walkthrough", "water-purifier", "mini-games-fan-led-fix", "story-characters-bram"]
+      "related": [
+        "walkthrough",
+        "water-purifier",
+        "mini-games-fan-led-fix",
+        "story-characters-bram"
+      ]
     },
     {
       "slug": "toaster",
@@ -85,7 +136,12 @@
       "format": "location",
       "section": "Device Files",
       "og_image": "/assets/cozy-repair/frames/frame-toaster-steps.webp",
-      "related": ["walkthrough", "bubble-machine", "mini-games-fan-led-fix", "water-purifier"]
+      "related": [
+        "walkthrough",
+        "bubble-machine",
+        "mini-games-fan-led-fix",
+        "water-purifier"
+      ]
     },
     {
       "slug": "water-purifier",
@@ -96,7 +152,12 @@
       "format": "location",
       "section": "Device Files",
       "og_image": "/assets/cozy-repair/frames/frame-purifier-steps.webp",
-      "related": ["walkthrough", "robot-cat", "mini-games-fan-led-fix", "toaster"]
+      "related": [
+        "walkthrough",
+        "robot-cat",
+        "mini-games-fan-led-fix",
+        "toaster"
+      ]
     },
     {
       "slug": "christmas-event",
@@ -107,7 +168,12 @@
       "format": "location",
       "section": "Events",
       "og_image": "/assets/cozy-repair/frames/frame-christmas-santa-mailbox.webp",
-      "related": ["walkthrough", "mini-games-fan-led-fix", "platforms-no-ads-ai", "story-characters-bram"]
+      "related": [
+        "walkthrough",
+        "mini-games-fan-led-fix",
+        "platforms-no-ads-ai",
+        "story-characters-bram"
+      ]
     },
     {
       "slug": "platforms-no-ads-ai",
@@ -118,7 +184,12 @@
       "format": "platform",
       "section": "Platforms & FAQ",
       "og_image": "/assets/cozy-repair/frames/frame-platforms-mobile-web.webp",
-      "related": ["walkthrough", "christmas-event", "story-characters-bram", "mini-games-fan-led-fix"]
+      "related": [
+        "walkthrough",
+        "christmas-event",
+        "story-characters-bram",
+        "mini-games-fan-led-fix"
+      ]
     },
     {
       "slug": "story-characters-bram",
@@ -129,7 +200,77 @@
       "format": "database",
       "section": "Story & Lore",
       "og_image": "/assets/cozy-repair/frames/frame-story-customers.webp",
-      "related": ["walkthrough", "bubble-machine", "robot-cat", "christmas-event"]
+      "related": [
+        "walkthrough",
+        "levels",
+        "radio",
+        "mini-arcade"
+      ]
+    },
+    {
+      "slug": "levels",
+      "url": "/cozy-repair/levels/",
+      "title": "Cozy Repair Levels List: How Many Days, Orders & Unlocks",
+      "description": "How many levels are in Cozy Repair? Filter 31 verified Day 1-15 & Christmas orders, Level 5 unlocks, Y8 449 orders vs mobile progression, and share links.",
+      "h1": "Cozy Repair Levels List: How Many Days, Orders & Unlocks",
+      "format": "database",
+      "section": "Levels & Days",
+      "og_image": "/assets/cozy-repair/frames/frame-levels-late-orders.webp",
+      "related": [
+        "walkthrough",
+        "radio",
+        "teal-tv",
+        "mini-arcade",
+        "christmas-event"
+      ]
+    },
+    {
+      "slug": "radio",
+      "url": "/cozy-repair/radio/",
+      "title": "Cozy Repair Radio Guide: Day 4 Hector Cassette Walkthrough",
+      "description": "Cozy Repair Day 4 Cassette Radio walkthrough for Hector (+$12 tip): 25-part teardown, 8-spot clean, green PCB fix, stickers & Vintage Radio comparison.",
+      "h1": "Cozy Repair Cassette Radio Walkthrough (Day 4, Hector)",
+      "format": "location",
+      "section": "Device Files",
+      "og_image": "/assets/cozy-repair/frames/frame-radio-teardown.webp",
+      "related": [
+        "walkthrough",
+        "levels",
+        "bubble-machine",
+        "mini-games-fan-led-fix"
+      ]
+    },
+    {
+      "slug": "teal-tv",
+      "url": "/cozy-repair/teal-tv/",
+      "title": "Cozy Repair Teal TV Guide: Day 7 Retro CRT Walkthrough",
+      "description": "Cozy Repair Day 7 Retro Teal TV walkthrough: detach the green CRT bezel, wipe the glass tube and tuner dials, fix the display board, and rebuild.",
+      "h1": "Cozy Repair Retro Teal TV Walkthrough (Day 7)",
+      "format": "location",
+      "section": "Device Files",
+      "og_image": "/assets/cozy-repair/frames/frame-tealtv-steps.webp",
+      "related": [
+        "walkthrough",
+        "levels",
+        "mini-games-fan-led-fix",
+        "robot-cat"
+      ]
+    },
+    {
+      "slug": "mini-arcade",
+      "url": "/cozy-repair/mini-arcade/",
+      "title": "Cozy Repair Mini Arcade Guide: Day 10 Lyra Walkthrough",
+      "description": "Cozy Repair Day 10 Afternoon walkthrough for Lyra's Mini Arcade cabinet: purple shell teardown, joystick and button clean, burned PCB repair, and rebuild.",
+      "h1": "Cozy Repair Mini Arcade Walkthrough (Day 10, Lyra)",
+      "format": "location",
+      "section": "Device Files",
+      "og_image": "/assets/cozy-repair/frames/frame-mini-arcade-steps.webp",
+      "related": [
+        "walkthrough",
+        "levels",
+        "story-characters-bram",
+        "mini-games-fan-led-fix"
+      ]
     },
     {
       "slug": "about",
@@ -141,7 +282,11 @@
       "section": "Info",
       "plain": true,
       "og_image": "/assets/cozy-repair/promo/hero-workbench.webp",
-      "related": ["walkthrough", "platforms-no-ads-ai", "contact"]
+      "related": [
+        "walkthrough",
+        "platforms-no-ads-ai",
+        "contact"
+      ]
     },
     {
       "slug": "contact",
@@ -153,7 +298,11 @@
       "section": "Info",
       "plain": true,
       "og_image": "/assets/cozy-repair/promo/hero-workbench.webp",
-      "related": ["about", "walkthrough", "platforms-no-ads-ai"]
+      "related": [
+        "about",
+        "walkthrough",
+        "platforms-no-ads-ai"
+      ]
     }
   ],
   "hub_cards": [
@@ -342,15 +491,15 @@
       "day": 4,
       "stage": "early",
       "day_label": "Day 4 (7th)",
-      "customer": "Neighborhood Regular",
+      "customer": "Hector",
       "category": "audio",
       "category_label": "Audio & Cameras",
       "fix_type": "circuit",
-      "fix_label": "Circuit & LED Path",
-      "payout": "Standard",
+      "fix_label": "25 Parts & Green PCB",
+      "payout": "+$12",
       "icon": "/assets/cozy-repair/icons/icon-cassette-radio.webp",
-      "guide_url": "/cozy-repair/mini-games-fan-led-fix/#led-board",
-      "notes": "Disassemble tape deck casing, clear dust around speaker vents, trace internal circuit board, and reassemble."
+      "guide_url": "/cozy-repair/radio/",
+      "notes": "Hector drops off a grimy retro cassette radio: 25-part teardown, 8-spot clean, burned green PCB trace, paint, and music stickers."
     },
     {
       "slug": "bubble-machine",
@@ -461,8 +610,8 @@
       "fix_label": "Screen & Circuit Board",
       "payout": "Standard",
       "icon": "/assets/cozy-repair/icons/icon-teal-tv.webp",
-      "guide_url": "/cozy-repair/mini-games-fan-led-fix/#led-board",
-      "notes": "Separate the green bezel frame from the CRT screen block, clean tuner dials, and complete the internal display fix."
+      "guide_url": "/cozy-repair/teal-tv/",
+      "notes": "Separate the green bezel frame from the CRT glass tube, clean speaker grille and dials, fix internal display board, and rebuild."
     },
     {
       "slug": "robot-cat",
@@ -502,15 +651,15 @@
       "day": 9,
       "stage": "late",
       "day_label": "Day 9",
-      "customer": "Senior Neighbor",
+      "customer": "Evelyn",
       "category": "computing",
       "category_label": "Computing & Phones",
       "fix_type": "clean",
       "fix_label": "Keys & Roller Clean",
       "payout": "Standard",
       "icon": "/assets/cozy-repair/icons/icon-typewriter.webp",
-      "guide_url": "/cozy-repair/walkthrough/#late-days",
-      "notes": "Clear ink buildup and dust from the carriage roller and individual round keycaps before testing the return lever."
+      "guide_url": "/cozy-repair/levels/#dev-cream-typewriter",
+      "notes": "Evelyn brings her rusty book-club typewriter: scrub ink buildup around the roller and individual keys before testing the return lever."
     },
     {
       "slug": "espresso-maker",
@@ -525,7 +674,7 @@
       "fix_label": "Multi-Part Teardown",
       "payout": "Standard",
       "icon": "/assets/cozy-repair/icons/icon-espresso-maker.webp",
-      "guide_url": "/cozy-repair/walkthrough/#late-days",
+      "guide_url": "/cozy-repair/levels/#dev-espresso-maker",
       "notes": "Bright red body with removable portafilter, drip grid, and internal boiler chamber; wipe coffee scale fully."
     },
     {
@@ -557,7 +706,7 @@
       "fix_label": "LED Ring & Dome",
       "payout": "Standard",
       "icon": "/assets/cozy-repair/icons/icon-toy-ufo.webp",
-      "guide_url": "/cozy-repair/walkthrough/#late-days",
+      "guide_url": "/cozy-repair/levels/#dev-toy-ufo",
       "notes": "Red saucer shell with a clear cockpit dome and green alien figure; scrub under the rim and restore saucer lights."
     },
     {
@@ -573,7 +722,7 @@
       "fix_label": "Axle Motor & Chassis",
       "payout": "Standard",
       "icon": "/assets/cozy-repair/icons/icon-toy-race-car.webp",
-      "guide_url": "/cozy-repair/walkthrough/#late-days",
+      "guide_url": "/cozy-repair/levels/#dev-toy-race-car",
       "notes": "Full chassis disassembly: remove all four wheels, clean rusted drive gears and motor shaft, then reassemble."
     },
     {
@@ -662,7 +811,7 @@
       "group": "regular",
       "group_label": "Regular Customers",
       "first_day": "Day 1",
-      "items": "Brick Game Handheld (Grape Purple shell)",
+      "items": "Brick Game Handheld (Grape Purple shell), Toy Blaster (Day 9)",
       "icon": "/assets/cozy-repair/icons/icon-brick-game.webp",
       "story_role": "Local paperboy who delivers newspapers across the street and introduces custom shell painting requests."
     },
@@ -682,9 +831,9 @@
       "group": "mystery",
       "group_label": "Bram Mystery",
       "first_day": "Day 2",
-      "items": "Retro Camera",
+      "items": "Retro Camera (Day 2), Mini Arcade Cabinet (Day 10)",
       "icon": "/assets/cozy-repair/icons/icon-camera.webp",
-      "story_role": "Runs a sound restoration workshop at the end of the street; drops the first lore clue that the workshop used to be old Bram's."
+      "story_role": "Runs a sound restoration workshop at the end of the street; drops the first lore clue that the workshop used to be old Bram's and returns on Day 10 with her burned-out Mini Arcade."
     },
     {
       "id": "nora",
@@ -705,6 +854,16 @@
       "items": "Vintage Gramophone",
       "icon": "/assets/cozy-repair/icons/icon-cassette-radio.webp",
       "story_role": "Local cafe owner hosting the Christmas Eve party; reveals the pivotal line: 'The night Bram died, I heard shouting.'"
+    },
+    {
+      "id": "hector",
+      "name": "Hector",
+      "group": "regular",
+      "group_label": "Regular Customers",
+      "first_day": "Day 4",
+      "items": "Retro Cassette Radio (+$12 tip)",
+      "icon": "/assets/cozy-repair/icons/icon-cassette-radio.webp",
+      "story_role": "Visits on Day 4 with a heavily burned-out retro Cassette Radio requiring a 25-part teardown, green PCB repair, custom paint, and sticker finish."
     },
     {
       "id": "kiki",
@@ -737,6 +896,16 @@
       "story_role": "Neighborhood customer who brings the high-paying Cat Astronaut Helmet (Robot Cat) on Day 8 Morning."
     },
     {
+      "id": "evelyn",
+      "name": "Evelyn",
+      "group": "regular",
+      "group_label": "Regular Customers",
+      "first_day": "Day 9",
+      "items": "Cream Typewriter (Book Club)",
+      "icon": "/assets/cozy-repair/icons/icon-typewriter.webp",
+      "story_role": "Senior neighbor preparing for her book club who brings in the rusted Cream Typewriter on Day 9 Morning."
+    },
+    {
       "id": "amara",
       "name": "Amara",
       "group": "holiday",
@@ -764,7 +933,7 @@
     },
     {
       "q": "How many days and levels are in Cozy Repair?",
-      "a": "Our verified mobile database tracks 21 daily orders across Days 1 through 13 (two orders per day on Days 1 to 8 plus five verified Day 9 to 13 orders) alongside 3 Christmas Tree event orders, with Day 14 and Day 15 continuing the rotation. Separately, the December 29, 2026 Y8 browser listing by Anyigame describes 449 total repair orders."
+      "a": "Our verified mobile database tracks 28 daily orders across Days 1 through 15 (two orders per day across Days 1 to 13 plus Day 14 Wireless Earbuds and Day 15 Cassette Robot) alongside 3 Christmas Tree event orders (31 verified orders total), with Days 16 to 20 continuing the rotation. Separately, the December 29, 2026 Y8 browser listing by Anyigame describes 449 total repair orders."
     },
     {
       "q": "Are there any working Cozy Repair redeem codes?",
@@ -789,32 +958,237 @@
       {
         "title": "Walkthrough & Fixes",
         "links": [
-          {"label": "Overview Hub", "href": "/cozy-repair/"},
-          {"label": "All 24 Orders (Days 1-13)", "href": "/cozy-repair/walkthrough/"},
-          {"label": "Fan Motor & LED Board Fix", "href": "/cozy-repair/mini-games-fan-led-fix/"},
-          {"label": "Christmas Event & Mailbox", "href": "/cozy-repair/christmas-event/"},
-          {"label": "Story, Bram & Characters", "href": "/cozy-repair/story-characters-bram/"},
-          {"label": "Platforms, No Ads & AI", "href": "/cozy-repair/platforms-no-ads-ai/"}
+          {
+            "label": "Overview Hub",
+            "href": "/cozy-repair/"
+          },
+          {
+            "label": "All 24 Orders (Walkthrough)",
+            "href": "/cozy-repair/walkthrough/"
+          },
+          {
+            "label": "All Levels & Days 1-15",
+            "href": "/cozy-repair/levels/"
+          },
+          {
+            "label": "Fan Motor & LED Board Fix",
+            "href": "/cozy-repair/mini-games-fan-led-fix/"
+          },
+          {
+            "label": "Christmas Event & Mailbox",
+            "href": "/cozy-repair/christmas-event/"
+          },
+          {
+            "label": "Story, Bram & Characters",
+            "href": "/cozy-repair/story-characters-bram/"
+          },
+          {
+            "label": "Platforms, No Ads & AI",
+            "href": "/cozy-repair/platforms-no-ads-ai/"
+          }
         ]
       },
       {
         "title": "Top Device Files",
         "links": [
-          {"label": "Bubble Machine (Day 4)", "href": "/cozy-repair/bubble-machine/"},
-          {"label": "Vintage Toaster (Day 5)", "href": "/cozy-repair/toaster/"},
-          {"label": "Robot Cat Helmet (Day 8)", "href": "/cozy-repair/robot-cat/"},
-          {"label": "Water Purifier (Day 11)", "href": "/cozy-repair/water-purifier/"}
+          {
+            "label": "Cassette Radio (Day 4)",
+            "href": "/cozy-repair/radio/"
+          },
+          {
+            "label": "Bubble Machine (Day 4)",
+            "href": "/cozy-repair/bubble-machine/"
+          },
+          {
+            "label": "Vintage Toaster (Day 5)",
+            "href": "/cozy-repair/toaster/"
+          },
+          {
+            "label": "Retro Teal TV (Day 7)",
+            "href": "/cozy-repair/teal-tv/"
+          },
+          {
+            "label": "Robot Cat Helmet (Day 8)",
+            "href": "/cozy-repair/robot-cat/"
+          },
+          {
+            "label": "Mini Arcade (Day 10)",
+            "href": "/cozy-repair/mini-arcade/"
+          },
+          {
+            "label": "Water Purifier (Day 11)",
+            "href": "/cozy-repair/water-purifier/"
+          }
         ]
       }
     ],
     "recent_updates": [
-      {"label": "Christmas Event (iOS v1.0.153+)", "href": "/cozy-repair/christmas-event/", "date": "2026-12-30"},
-      {"label": "Day 1-13 Interactive Database", "href": "/cozy-repair/walkthrough/", "date": "2026-12-30"},
-      {"label": "Robot Cat (Day 8) Guide", "href": "/cozy-repair/robot-cat/", "date": "2026-12-30"}
+      {
+        "label": "All Levels & Days 1-15 List",
+        "href": "/cozy-repair/levels/",
+        "date": "2026-12-31"
+      },
+      {
+        "label": "Day 4 Cassette Radio Guide",
+        "href": "/cozy-repair/radio/",
+        "date": "2026-12-31"
+      },
+      {
+        "label": "Day 10 Mini Arcade & Teal TV",
+        "href": "/cozy-repair/mini-arcade/",
+        "date": "2026-12-31"
+      }
     ],
     "official_links": [
-      {"label": "Google Play Store", "href": "https://play.google.com/store/apps/details?id=com.fc.electronic.repair.shop.simulator"},
-      {"label": "Apple App Store", "href": "https://apps.apple.com/us/app/cozy-repair/id6832409156"}
+      {
+        "label": "Google Play Store",
+        "href": "https://play.google.com/store/apps/details?id=com.fc.electronic.repair.shop.simulator"
+      },
+      {
+        "label": "Apple App Store",
+        "href": "https://apps.apple.com/us/app/cozy-repair/id6832409156"
+      }
     ]
-  }
+  },
+  "hub_extra_tiles": [
+    {
+      "slug": "levels",
+      "kicker": "31 Orders · Days 1-15",
+      "title": "All Levels & Days List",
+      "icon": "/assets/cozy-repair/icons/icon-mini-projector.webp"
+    },
+    {
+      "slug": "radio",
+      "kicker": "Day 4 · Hector (+$12)",
+      "title": "Cassette Radio Guide",
+      "icon": "/assets/cozy-repair/icons/icon-cassette-radio.webp"
+    },
+    {
+      "slug": "teal-tv",
+      "kicker": "Day 7 · Retro CRT",
+      "title": "Teal TV Walkthrough",
+      "icon": "/assets/cozy-repair/icons/icon-teal-tv.webp"
+    },
+    {
+      "slug": "mini-arcade",
+      "kicker": "Day 10 · Lyra Return",
+      "title": "Mini Arcade Cabinet",
+      "icon": "/assets/cozy-repair/icons/icon-mini-arcade.webp"
+    }
+  ],
+  "extended_devices": [
+    {
+      "slug": "toy-blaster",
+      "name": "Toy Blaster",
+      "day": 9,
+      "stage": "late",
+      "day_label": "Day 9 Afternoon",
+      "customer": "Toby",
+      "category": "gadgets",
+      "category_label": "Gadgets & Toys",
+      "fix_type": "clean",
+      "fix_label": "Shell Clean & Rebuild",
+      "payout": "Story order",
+      "icon": "/assets/cozy-repair/icons/icon-toy-blaster.webp",
+      "guide_url": "/cozy-repair/story-characters-bram/#char-toby",
+      "notes": "Toby returns on Day 9 Afternoon with a cream-and-pink blocky toy blaster for his mystery flower case; scrub edges and reassemble."
+    },
+    {
+      "slug": "mini-arcade",
+      "name": "Mini Arcade Cabinet",
+      "day": 10,
+      "stage": "late",
+      "day_label": "Day 10 Afternoon",
+      "customer": "Lyra",
+      "category": "gadgets",
+      "category_label": "Gadgets & Toys",
+      "fix_type": "circuit",
+      "fix_label": "Burned PCB & Buttons",
+      "payout": "Story order",
+      "icon": "/assets/cozy-repair/icons/icon-mini-arcade.webp",
+      "guide_url": "/cozy-repair/mini-arcade/",
+      "notes": "Lyra returns with a burned-out purple tabletop arcade cabinet: strip side panels, clean joystick and rainbow marquee, and restore PCB."
+    },
+    {
+      "slug": "electric-toothbrush",
+      "name": "Electric Toothbrush",
+      "day": 11,
+      "stage": "late",
+      "day_label": "Day 11 (2nd)",
+      "customer": "Neighborhood Regular",
+      "category": "appliances",
+      "category_label": "Home Appliances",
+      "fix_type": "fan",
+      "fix_label": "Motor Shaft & Clean",
+      "payout": "Standard",
+      "icon": "/assets/cozy-repair/icons/icon-electric-toothbrush.webp",
+      "guide_url": "/cozy-repair/mini-games-fan-led-fix/#fan-motor",
+      "notes": "Compact vertical wand with detachable bristle head: spray around the collar seam, clean the internal drive motor, and snap head back."
+    },
+    {
+      "slug": "mini-projector",
+      "name": "Mini Projector",
+      "day": 12,
+      "stage": "late",
+      "day_label": "Day 12 (2nd)",
+      "customer": "Neighborhood Regular",
+      "category": "computing",
+      "category_label": "Computing & Phones",
+      "fix_type": "circuit",
+      "fix_label": "Lens Housing & PCB",
+      "payout": "Standard",
+      "icon": "/assets/cozy-repair/icons/icon-mini-projector.webp",
+      "guide_url": "/cozy-repair/mini-games-fan-led-fix/#led-board",
+      "notes": "Cream rounded projector box with front lens barrel: unscrew base plate, clear vent holes, repair lamp board, and finish with stickers."
+    },
+    {
+      "slug": "hair-crimper",
+      "name": "Hair Crimper",
+      "day": 13,
+      "stage": "late",
+      "day_label": "Day 13 (2nd)",
+      "customer": "Neighborhood Regular",
+      "category": "appliances",
+      "category_label": "Home Appliances",
+      "fix_type": "clean",
+      "fix_label": "Heat Plates & Hinges",
+      "payout": "Standard",
+      "icon": "",
+      "badge": "HC",
+      "guide_url": "/cozy-repair/mini-games-fan-led-fix/#hidden-screws",
+      "notes": "Late-game Day 13 follow-up after Toy Race Car: separate hinged clamping plates, scrub scorched styling residue, and secure wiring."
+    },
+    {
+      "slug": "wireless-earbuds",
+      "name": "Wireless Earbuds",
+      "day": 14,
+      "stage": "late",
+      "day_label": "Day 14",
+      "customer": "Goth Regular",
+      "category": "audio",
+      "category_label": "Audio & Cameras",
+      "fix_type": "clean",
+      "fix_label": "Clean (5 Parts) & Case",
+      "payout": "Standard",
+      "icon": "/assets/cozy-repair/icons/icon-wireless-earbuds.webp",
+      "guide_url": "/cozy-repair/levels/#day14-beyond",
+      "notes": "Day 14 introduces compact 5-part wireless earbud cleaning: spray inside the ear-tip seam and charging contacts until Clean (5/5) clears."
+    },
+    {
+      "slug": "cassette-robot",
+      "name": "Cassette Robot",
+      "day": 15,
+      "stage": "late",
+      "day_label": "Day 15",
+      "customer": "Neighborhood Regular",
+      "category": "gadgets",
+      "category_label": "Gadgets & Toys",
+      "fix_type": "clean",
+      "fix_label": "Clean (12 Parts) & Toy",
+      "payout": "Standard",
+      "icon": "/assets/cozy-repair/icons/icon-cassette-robot.webp",
+      "guide_url": "/cozy-repair/levels/#day14-beyond",
+      "notes": "Day 15 features a 12-part clean meter (Clean 0/12) across molded robot-boot and cassette joints; scrub every recessed lace and joint."
+    }
+  ]
 }

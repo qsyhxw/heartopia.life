@@ -86,11 +86,13 @@
       rows.sort(function (a, b) {
         var da = parseInt(a.getAttribute("data-day") || "99", 10);
         var db = parseInt(b.getAttribute("data-day") || "99", 10);
+        var oa = parseInt(a.getAttribute("data-order") || "999", 10);
+        var ob = parseInt(b.getAttribute("data-order") || "999", 10);
         var na = (a.getAttribute("data-name") || "").toLowerCase();
         var nb = (b.getAttribute("data-name") || "").toLowerCase();
-        if (mode === "day-desc") return db - da || na.localeCompare(nb);
+        if (mode === "day-desc") return db - da || ob - oa || na.localeCompare(nb);
         if (mode === "name-asc") return na.localeCompare(nb);
-        return da - db || na.localeCompare(nb);
+        return da - db || oa - ob || na.localeCompare(nb);
       });
       for (var i = 0; i < rows.length; i++) {
         tbody.appendChild(rows[i]);

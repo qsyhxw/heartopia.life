@@ -1,4 +1,4 @@
-"""Strict stdlib-only validator for Cozy Repair GAME_HUB section (12 pages)."""
+"""Strict stdlib-only validator for Cozy Repair GAME_HUB section (16 pages)."""
 from __future__ import annotations
 
 import hashlib
@@ -40,7 +40,7 @@ def require(cond: bool, msg: str) -> None:
 
 def verify_pages() -> None:
     pages = DATA["pages"]
-    require(len(pages) == 12, f"Expected 12 pages, got {len(pages)}")
+    require(len(pages) == 16, f"Expected 16 pages, got {len(pages)}")
 
     seen_titles: set[str] = set()
     seen_descs: set[str] = set()
@@ -153,14 +153,20 @@ def verify_pages() -> None:
 
         if slug == "walkthrough":
             rows = re.findall(r'<tr id="dev-([^"]+)" data-slug=', html)
-            require(len(rows) == 24, f"Expected 24 device rows, got {len(rows)}")
-            require('id="crp-filter-share"' in html, "Missing zero-storage Share Link button")
+            require(len(rows) == 24, f"Expected 24 device rows on /walkthrough/, got {len(rows)}")
+            require('id="crp-filter-share"' in html, "Missing zero-storage Share Link button on /walkthrough/")
+        elif slug == "levels":
+            rows = re.findall(r'<tr id="dev-([^"]+)" data-slug=', html)
+            require(len(rows) == 31, f"Expected 31 device rows on /levels/, got {len(rows)}")
+            require('id="crp-filter-share"' in html, "Missing zero-storage Share Link button on /levels/")
         elif slug == "story-characters-bram":
             rows = re.findall(r'<tr id="char-([^"]+)" data-group=', html)
-            require(len(rows) == 13, f"Expected 13 character rows, got {len(rows)}")
+            require(len(rows) == 15, f"Expected 15 character rows, got {len(rows)}")
         elif slug == "":
             cards = re.findall(r'class="crp-entry-card ', html)
             require(len(cards) == len(DATA["hub_cards"]), f"Hub cards count mismatch: {len(cards)}")
+            extras = re.findall(r'class="crp-extra-tile"', html)
+            require(len(extras) == len(DATA["hub_extra_tiles"]), f"Hub extra tiles count mismatch: {len(extras)}")
 
     for url, html in html_by_url.items():
         for href in re.findall(r'href="([^"]+)"', html):
@@ -209,7 +215,7 @@ def verify_wiring() -> None:
 def main() -> None:
     verify_pages()
     verify_wiring()
-    print("check_cozy_repair.py PASS (12 pages + wiring)")
+    print("check_cozy_repair.py PASS (16 pages + wiring)")
 
 
 if __name__ == "__main__":

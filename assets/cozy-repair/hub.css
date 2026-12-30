@@ -488,3 +488,92 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Compact 4-Tile Expansion Strip on Hub (Levels + 3 Single-Entity Device Guides) */
+.crp-extra-band {
+  margin-bottom: 24px;
+}
+
+.crp-extra-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.crp-extra-tile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 13px;
+  min-height: 68px;
+  background: var(--crp-surface);
+  border: 1.5px solid var(--crp-line);
+  border-left: 4px solid var(--crp-accent);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--crp-ink);
+  box-shadow: var(--crp-shadow);
+  min-width: 0;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.crp-extra-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--crp-mat);
+  color: var(--crp-ink);
+}
+
+.crp-extra-tile img {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  border: 1.5px solid var(--crp-line);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.crp-extra-meta {
+  min-width: 0;
+}
+
+.crp-extra-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--crp-accent);
+}
+
+.crp-extra-title {
+  display: block;
+  font-family: "CRDisplay", system-ui, sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.24;
+  color: var(--crp-ink);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 980px) {
+  .crp-extra-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .crp-extra-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .crp-extra-tile {
+    padding: 9px 10px;
+    gap: 8px;
+  }
+  .crp-extra-tile img {
+    width: 36px;
+    height: 36px;
+  }
+  .crp-extra-title {
+    font-size: 0.84rem;
+  }
+}

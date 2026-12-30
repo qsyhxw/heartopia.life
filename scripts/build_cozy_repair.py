@@ -1,4 +1,4 @@
-"""Build the Cozy Repair GAME_HUB section (12 pages) on Heartopia.Life (stdlib-only)."""
+"""Build the Cozy Repair GAME_HUB section (16 pages) on Heartopia.Life (stdlib-only)."""
 from __future__ import annotations
 
 import hashlib
@@ -294,6 +294,7 @@ def wrap_doc(page: dict, main_html: str, *, body_cls_extra: str = "", faqs: list
 
 def build_hub(page: dict) -> str:
     devs = DATA["devices"]
+    all_devs = DATA["devices"] + DATA["extended_devices"]
     lead_and_other_cards = []
     for c in DATA["hub_cards"]:
         target = PAGES_BY_SLUG[c["slug"]]
@@ -310,6 +311,18 @@ def build_hub(page: dict) -> str:
             f'<p class="crp-entry-desc">{esc(c["desc"])}</p>'
             '<div class="crp-entry-cta">Open guide &rarr;</div>'
             "</div></a>"
+        )
+
+    extra_tiles = []
+    for tile in DATA["hub_extra_tiles"]:
+        target = PAGES_BY_SLUG[tile["slug"]]
+        extra_tiles.append(
+            f'<a class="crp-extra-tile" href="{esc(target["url"])}">'
+            f'{img_tag(tile["icon"], "", cls="")}'
+            '<span class="crp-extra-meta">'
+            f'<span class="crp-extra-kicker">{esc(tile["kicker"])}</span>'
+            f'<span class="crp-extra-title">{esc(tile["title"])} &rarr;</span>'
+            "</span></a>"
         )
 
     preview_rows = []
@@ -348,7 +361,7 @@ def build_hub(page: dict) -> str:
         <a class="crp-btn-outline" href="/cozy-repair/mini-games-fan-led-fix/">Fan Motor &amp; LED Fix</a>
       </div>
       <div class="crp-stat-strip" aria-label="Verified Cozy Repair snapshot">
-        <div class="crp-stat-box"><strong>{len(devs)} Orders</strong><span>21 Day 1&ndash;13 + 3 Xmas</span></div>
+        <div class="crp-stat-box"><strong>{len(all_devs)} Orders</strong><span>Days 1&ndash;15 + 3 Xmas</span></div>
         <div class="crp-stat-box"><strong>v{esc(DATA["version"])}</strong><span>20 new Easy boards</span></div>
         <div class="crp-stat-box"><strong>4.77 / 4.88</strong><span>Android &amp; iOS ratings</span></div>
         <div class="crp-stat-box"><strong>0 Codes</strong><span>No code box listed</span></div>
@@ -374,6 +387,14 @@ def build_hub(page: dict) -> str:
     <div class="crp-workbench-grid">{"".join(lead_and_other_cards)}</div>
   </section>
 
+  <section class="crp-extra-band" aria-labelledby="extra-guides-heading">
+    <div class="crp-hub-heading">
+      <h2 id="extra-guides-heading">Levels Expansion &amp; Newly Added Device Files</h2>
+      <p>Expanded Day 1&ndash;15 level list plus Hector&rsquo;s Radio, Day 7 Teal TV, and Lyra&rsquo;s Mini Arcade.</p>
+    </div>
+    <div class="crp-extra-grid">{"".join(extra_tiles)}</div>
+  </section>
+
   <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
 
   <div class="crp-preview-split">
@@ -386,22 +407,22 @@ def build_hub(page: dict) -> str:
         </table>
       </div>
       <div class="crp-quick-filter-row" aria-label="Quick database presets">
-        <a href="/cozy-repair/walkthrough/?stage=early#device-database">Filter Days 1&ndash;4 ({c_early})</a>
-        <a href="/cozy-repair/walkthrough/?stage=mid#device-database">Filter Days 5&ndash;8 ({c_mid})</a>
-        <a href="/cozy-repair/walkthrough/?stage=late#device-database">Filter Days 9&ndash;13 ({c_late})</a>
-        <a href="/cozy-repair/walkthrough/?fix=fan#device-database">Filter Fan Motors ({c_fan})</a>
-        <a href="/cozy-repair/walkthrough/?fix=circuit#device-database">Filter LED / Circuits ({c_circuit})</a>
-        <a href="/cozy-repair/walkthrough/?stage=holiday#device-database">Filter Christmas ({c_hol})</a>
+        <a href="/cozy-repair/levels/#device-database">All Levels 1&ndash;15 ({len(all_devs)})</a>
+        <a href="/cozy-repair/walkthrough/?stage=early#device-database">Days 1&ndash;4 ({c_early})</a>
+        <a href="/cozy-repair/walkthrough/?stage=mid#device-database">Days 5&ndash;8 ({c_mid})</a>
+        <a href="/cozy-repair/walkthrough/?fix=fan#device-database">Fan Motors ({c_fan})</a>
+        <a href="/cozy-repair/walkthrough/?fix=circuit#device-database">LED / Circuits ({c_circuit})</a>
+        <a href="/cozy-repair/walkthrough/?stage=holiday#device-database">Christmas ({c_hol})</a>
       </div>
     </div>
 
     <div class="crp-panel">
       <h2>Latest Updates &amp; Release Status</h2>
       <ul class="crp-patch-list">
+        <li><span class="crp-patch-date">Dec 31, 2026</span><strong>Guide Expansion (31 Orders):</strong> Added <a href="/cozy-repair/levels/">All Levels &amp; Days 1&ndash;15</a> (with Wireless Earbuds &amp; Cassette Robot), <a href="/cozy-repair/radio/">Day 4 Hector&rsquo;s Cassette Radio</a>, <a href="/cozy-repair/teal-tv/">Day 7 Teal TV</a>, and <a href="/cozy-repair/mini-arcade/">Day 10 Lyra&rsquo;s Mini Arcade</a>.</li>
         <li><span class="crp-patch-date">Dec 29, 2026</span><strong>Separate Y8 Browser Listing (Anyigame):</strong> <em>Cozy Repair!</em> appeared on Y8.com as an HTML5 web title credited to Anyigame, describing Zoe&rsquo;s opening alarm clock and 449 repair orders.</li>
         <li><span class="crp-patch-date">Dec 22, 2026</span><strong>Mobile Patch v1.0.196 (Android &amp; iOS):</strong> Added Christmas shop decor, a quick mini-game lesson, 20 new Easy boards, and smoothness/bug fixes.</li>
         <li><span class="crp-patch-date">Dec 14, 2026</span><strong>iOS v1.0.153 Christmas Tree Event:</strong> Introduced the 7-item holiday event (unlockable from Level 5), including Amara&rsquo;s Nutcracker, Santa Mailbox, and Santa Train.</li>
-        <li><span class="crp-patch-date">Nov 16 &amp; 25, 2026</span><strong>Mobile Store Launches:</strong> Released on Google Play by FALCON GAMES (1M+ display tier; 4,649,932 raw count; 4.77&#9733; from 51,066 ratings on Dec 30) and on iOS by CONE LIMITED (4.88&#9733; from 3,075 ratings).</li>
       </ul>
       <p style="margin:12px 0 0;font-size:0.9rem;">Mobile store listings: <a href="{esc(DATA["store_links"]["google_play"])}" target="_blank" rel="noopener noreferrer">Google Play</a> and <a href="{esc(DATA["store_links"]["app_store"])}" target="_blank" rel="noopener noreferrer">Apple App Store</a>. Separate HTML5 web listing: <a href="{esc(DATA["store_links"]["y8"])}" target="_blank" rel="noopener noreferrer">Y8.com (Anyigame)</a>.</p>
     </div>
@@ -426,11 +447,11 @@ def build_hub(page: dict) -> str:
 def build_walkthrough(page: dict) -> str:
     bc_html, _ = breadcrumb_html_and_ld(page)
     rows_html = []
-    for d in DATA["devices"]:
+    for idx, d in enumerate(DATA["devices"], 1):
         rows_html.append(
             f'<tr id="dev-{esc(d["slug"])}" data-slug="{esc(d["slug"])}" '
             f'data-stage="{esc(d["stage"])}" data-cat="{esc(d["category"])}" '
-            f'data-fix="{esc(d["fix_type"])}" data-day="{int(d["day"])}" data-name="{esc(d["name"])}">'
+            f'data-fix="{esc(d["fix_type"])}" data-day="{int(d["day"])}" data-order="{idx}" data-name="{esc(d["name"])}">'
             f'<td><div class="crp-item-cell">{img_tag(d["icon"], "", cls="crp-item-icon")}'
             f'<div><a class="crp-item-name" href="{esc(d["guide_url"])}">{esc(d["name"])}</a>'
             f'<span class="crp-item-sub">{esc(d["category_label"])}</span></div></div></td>'
@@ -468,12 +489,12 @@ def build_walkthrough(page: dict) -> str:
       <p><strong>Direct Answer:</strong> Our verified mobile database covers <strong>24 confirmed orders</strong>: all 16 two-per-day story orders across <strong>Days 1&ndash;8</strong>, five verified <strong>Days 9&ndash;13</strong> orders, and three <strong>Christmas Tree</strong> event orders (with Days 14&ndash;15 continuing the rotation). Separately, Anyigame&rsquo;s Y8.com browser listing describes 449 orders total. Filter every entry below and copy a shareable preset link.</p>
     </div>
     {action_strip([
+        ("All 31 Levels (Days 1-15)", "/cozy-repair/levels/"),
+        ("Cassette Radio (Day 4)", "/cozy-repair/radio/"),
         ("Bubble Machine (Day 4)", "/cozy-repair/bubble-machine/"),
-        ("Vintage Toaster (Day 5)", "/cozy-repair/toaster/"),
+        ("Retro Teal TV (Day 7)", "/cozy-repair/teal-tv/"),
         ("Robot Cat (Day 8)", "/cozy-repair/robot-cat/"),
-        ("Water Purifier (Day 11)", "/cozy-repair/water-purifier/"),
-        ("Fan Motor & LED Fix", "/cozy-repair/mini-games-fan-led-fix/"),
-        ("Christmas Event", "/cozy-repair/christmas-event/"),
+        ("Mini Arcade (Day 10)", "/cozy-repair/mini-arcade/"),
     ])}
   </div>
 
@@ -557,7 +578,7 @@ def build_walkthrough(page: dict) -> str:
       <li><strong>Day 1 &mdash; Zoe&rsquo;s Alarm Clock ($12) &amp; Toby&rsquo;s Brick Game:</strong> Practice unscrewing outer shells, removing old batteries (you reuse the original cells during reassembly), wiping glass faces, solving your first pipe-style wire board, and spraying Toby&rsquo;s front shell <strong>Grape Purple</strong>.</li>
       <li><strong>Day 2 &mdash; Claire&rsquo;s Spotlight ($12) &amp; Lyra&rsquo;s Retro Camera:</strong> Unlocks spray-bottle cleaning and decorative stickers. Finishing Lyra&rsquo;s camera triggers the first story hint that the workshop used to belong to old Bram.</li>
       <li><strong>Day 3 &mdash; Nora&rsquo;s Red Rotary Phone &amp; Oscar&rsquo;s Gramophone:</strong> Reconnect Nora&rsquo;s loose phone wire and clear the smallest-to-largest number tapping grid. Returning Oscar&rsquo;s Gramophone reveals he heard shouting the night Bram died.</li>
-      <li><strong>Day 4 &mdash; Cassette Radio &amp; Kiki&rsquo;s Bubble Machine (+$11):</strong> Clean tape-deck crevices on the radio, then run Kiki&rsquo;s sticky green frog toy through a full foamy bath and PCB repair. See the dedicated <a href="/cozy-repair/bubble-machine/">Day 4 Bubble Machine walkthrough</a> for every step.</li>
+      <li><strong>Day 4 &mdash; Hector&rsquo;s Cassette Radio (+$12) &amp; Kiki&rsquo;s Bubble Machine (+$11):</strong> Open Hector&rsquo;s 25-part tape deck and burned green PCB in our <a href="/cozy-repair/radio/">Day 4 Cassette Radio guide</a>, then run Kiki&rsquo;s sticky green frog toy through a foamy bath on the <a href="/cozy-repair/bubble-machine/">Bubble Machine walkthrough</a>.</li>
     </ol>
   </section>
 
@@ -569,21 +590,21 @@ def build_walkthrough(page: dict) -> str:
     <ul>
       <li><strong>Day 5 &mdash; Kiki&rsquo;s Vintage Toaster &amp; Gaming PC:</strong> Start with Kiki&rsquo;s cream three-button toaster (full steps on our <a href="/cozy-repair/toaster/">Toaster guide</a>), then tackle the Gaming PC&rsquo;s triple pink RGB cooling fans and circuit board.</li>
       <li><strong>Day 6 &mdash; Theo&rsquo;s Red Hair Dryer ($15) &amp; Virtual Pet:</strong> Detach the red nozzle cone to clear hidden mold around the blower fan, then unscrew the green oval keychain pet to fix its internal circuit board.</li>
-      <li><strong>Day 7 &mdash; Leaf Blower &amp; Retro Teal TV:</strong> Clear mud from the leaf blower impeller housing before pulling the green CRT bezel off the Teal TV to clean the tube and knobs.</li>
+      <li><strong>Day 7 &mdash; Leaf Blower &amp; Retro Teal TV:</strong> Clear mud from the leaf blower impeller housing before pulling the green CRT bezel off the screen in our <a href="/cozy-repair/teal-tv/">Day 7 Retro Teal TV walkthrough</a>.</li>
       <li><strong>Day 8 &mdash; Amora&rsquo;s Robot Cat ($24) &amp; Zoe&rsquo;s Induction Stove (+$19):</strong> Morning brings the highest-paying early/mid order, followed by Zoe&rsquo;s burned cooktop in the afternoon. Jump to our <a href="/cozy-repair/robot-cat/">Day 8 Robot Cat &amp; Stove guide</a>.</li>
     </ul>
     {figure_block("/assets/cozy-repair/frames/frame-day8-stove.webp", "Cozy Repair Day 8 afternoon gameplay showing the snow-covered shop street, Zoe's disassembled black induction stove cooktop, and Zoe waiting at the counter", "Day 8 Afternoon gameplay: Christmas winter storefront, Zoe's induction stove disassembly, and counter hand-in.")}
   </section>
 
   <section class="crp-section" id="late-days" aria-labelledby="late-heading">
-    <h2 id="late-heading">Days 9&ndash;13 Verified Orders &amp; Days 14&ndash;15 Notes</h2>
-    <p>From Day 9 onward, devices pack tighter seams and multi-piece sub-assemblies, making it much easier to stall at 96%&ndash;99% clean if you miss a rim or underside. The table above logs five verified Day 9&ndash;13 devices, while Days 14 and 15 continue the later campaign rotation (unlisted as separate table rows until their exact in-game device names are verified):</p>
+    <h2 id="late-heading">Days 9&ndash;13 Verified Orders &amp; Days 14&ndash;15 Expansion</h2>
+    <p>From Day 9 onward, devices pack tighter seams and multi-piece sub-assemblies, making it much easier to stall at 96%&ndash;99% clean if you miss a rim or underside. This core table tracks the 24 primary launch orders, while our expanded <a href="/cozy-repair/levels/">All 31 Cozy Repair Levels &amp; Days 1&ndash;15 database</a> adds every verified afternoon companion order through Day 15:</p>
     <ul>
-      <li><strong>Day 9 &mdash; Cream Typewriter:</strong> Scrub dust between individual key rows and around the top carriage roller before testing key action.</li>
-      <li><strong>Day 10 &mdash; Red Espresso Maker:</strong> Kiki returns with a bright red coffee machine; remove the front handle, grate, and reservoir cover so spray cleaner reaches every corner.</li>
-      <li><strong>Day 11 &mdash; Water Purifier:</strong> Follow our <a href="/cozy-repair/water-purifier/">Day 11 Water Purifier walkthrough</a> to remove the black top valve cap and wash the inner filter cylinder cleanly.</li>
-      <li><strong>Day 12 &mdash; Toy UFO:</strong> Unscrew the red saucer base, polish the clear dome around the green alien pilot, and verify the internal light ring.</li>
-      <li><strong>Day 13 &mdash; Toy Race Car &amp; Beyond:</strong> Strip all four wheels and rust-caked chassis rods on the toy race car; Days 14 and 15 continue the later rotation beyond our verified table rows.</li>
+      <li><strong>Day 9 &mdash; Evelyn&rsquo;s Cream Typewriter &amp; Toby&rsquo;s Toy Blaster:</strong> Scrub ink buildup around Evelyn&rsquo;s book-club typewriter keys, then tackle Toby&rsquo;s afternoon Toy Blaster (listed on the <a href="/cozy-repair/levels/#dev-toy-blaster">Levels database</a>).</li>
+      <li><strong>Day 10 &mdash; Kiki&rsquo;s Red Espresso Maker &amp; Lyra&rsquo;s Mini Arcade:</strong> Remove the front portafilter and boiler panels on Kiki&rsquo;s red coffee machine, then restore Lyra&rsquo;s purple cabinet in our <a href="/cozy-repair/mini-arcade/">Day 10 Mini Arcade guide</a>.</li>
+      <li><strong>Day 11 &mdash; Water Purifier &amp; Electric Toothbrush:</strong> Follow our <a href="/cozy-repair/water-purifier/">Day 11 Water Purifier walkthrough</a>, followed by the Day 11 Electric Toothbrush.</li>
+      <li><strong>Day 12 &mdash; Toy UFO &amp; Mini Projector:</strong> Unscrew the red saucer dome around the green alien pilot, then repair the cream Mini Projector lens and PCB.</li>
+      <li><strong>Day 13&ndash;15 &mdash; Toy Race Car, Hair Crimper, Wireless Earbuds &amp; Cassette Robot:</strong> Strip all four wheels on the Toy Race Car before moving into Hair Crimper (Day 13), Wireless Earbuds (Day 14), and Cassette Robot (Day 15)—filter all 31 orders on <a href="/cozy-repair/levels/">Cozy Repair Levels</a>.</li>
     </ul>
     {figure_block("/assets/cozy-repair/frames/frame-days-9-to-13.webp", "Four-panel Cozy Repair late-game gameplay strip showing Day 9 Cream Typewriter, Day 10 Red Espresso Maker, Day 12 Red Toy UFO, and Day 13 Toy Race Car on the blue cutting mat", "Verified Days 9 to 13 workbench sequence: Cream Typewriter, Red Espresso Maker, Toy UFO, and Toy Race Car.")}
   </section>
@@ -694,7 +715,7 @@ def build_fan_led_fix(page: dict) -> str:
 
   <section class="crp-section" id="led-board" aria-labelledby="led-heading">
     <h2 id="led-heading">How to Fix LED Light Boards &amp; Circuit Puzzles</h2>
-    <p>Devices with glowing visors, screens, or indicator strips—including the Brick Game, Retro Camera, Virtual Pet, Teal TV, Robot Cat Helmet, and Induction Stove—use a pipe-style circuit trace mini-game on a green PCB:</p>
+    <p>Devices with glowing visors, screens, or indicator strips—including the Brick Game, Retro Camera, <a href="/cozy-repair/radio/">Cassette Radio (Day 4)</a>, Virtual Pet, <a href="/cozy-repair/teal-tv/">Teal TV (Day 7)</a>, <a href="/cozy-repair/robot-cat/">Robot Cat Helmet (Day 8)</a>, Induction Stove, and <a href="/cozy-repair/mini-arcade/">Mini Arcade (Day 10)</a>—use a pipe-style circuit trace mini-game on a green PCB:</p>
     <ol>
       <li><strong>Lock in edge pairs first:</strong> Connect any matching terminals sitting along the border of the board so their traces hug the outer edge and leave the middle grid open.</li>
       <li><strong>Keep paths non-overlapping:</strong> Crossing a previously drawn trace breaks the earlier link. If two inner colors trap each other, pull the outer trace one tile closer to the PCB border.</li>
@@ -759,10 +780,10 @@ def build_bubble_machine(page: dict) -> str:
       </div>
     </div>
     {action_strip([
+        ("Earlier on Day 4: Cassette Radio", "/cozy-repair/radio/"),
         ("Next: Vintage Toaster (Day 5)", "/cozy-repair/toaster/"),
-        ("All 24 Devices Database", "/cozy-repair/walkthrough/?item=bubble-machine#device-database"),
+        ("All 31 Levels Database", "/cozy-repair/levels/?item=bubble-machine#device-database"),
         ("Circuit & Clean Fixes", "/cozy-repair/mini-games-fan-led-fix/"),
-        ("Kiki & Shop Characters", "/cozy-repair/story-characters-bram/"),
     ])}
     {figure_block("/assets/cozy-repair/frames/frame-bubble-teardown.webp", "Three-panel Cozy Repair Day 4 Bubble Machine gameplay showing the green frog shell unscrewed, internal tank and green PCB laid on the blue cutting mat, and foamy soap wash", "Steps 1 to 2: Opening the green frog shell, laying out the white tank and PCB, and scrubbing sticky soap residue.", loading="eager")}
   </div>
@@ -1353,6 +1374,447 @@ def build_story_characters(page: dict) -> str:
     return wrap_doc(page, main_html, body_cls_extra="crp-guide", faqs=faqs)
 
 
+def build_levels(page: dict) -> str:
+    bc_html, _ = breadcrumb_html_and_ld(page)
+    all_devs = sorted(
+        DATA["devices"] + DATA["extended_devices"],
+        key=lambda d: (int(d["day"]), 0 if d["slug"] in {x["slug"] for x in DATA["devices"]} else 1, d["name"]),
+    )
+    c_total = len(all_devs)
+    c_early = sum(1 for x in all_devs if x["stage"] == "early")
+    c_mid = sum(1 for x in all_devs if x["stage"] == "mid")
+    c_late = sum(1 for x in all_devs if x["stage"] == "late")
+    c_hol = sum(1 for x in all_devs if x["stage"] == "holiday")
+
+    rows_html = []
+    for idx, d in enumerate(all_devs, 1):
+        if d.get("icon"):
+            icon_html = img_tag(d["icon"], "", cls="crp-item-icon")
+        else:
+            icon_html = f'<span class="crp-item-badge" aria-hidden="true">{esc(d.get("badge", "CR"))}</span>'
+        rows_html.append(
+            f'<tr id="dev-{esc(d["slug"])}" data-slug="{esc(d["slug"])}" '
+            f'data-stage="{esc(d["stage"])}" data-cat="{esc(d["category"])}" '
+            f'data-fix="{esc(d["fix_type"])}" data-day="{int(d["day"])}" data-order="{idx}" data-name="{esc(d["name"])}">'
+            f'<td><strong>#{idx}</strong> &middot; {esc(d["day_label"])}</td>'
+            f'<td><div class="crp-item-cell">{icon_html}'
+            f'<div><a class="crp-item-name" href="{esc(d["guide_url"])}">{esc(d["name"])}</a>'
+            f'<span class="crp-item-sub">{esc(d["category_label"])}</span></div></div></td>'
+            f'<td>{esc(d["customer"])}</td>'
+            f'<td><span class="crp-badge">{esc(d["fix_label"])}</span></td>'
+            f'<td>{esc(d["payout"])}</td>'
+            f'<td>{esc(d["notes"])}</td>'
+            "</tr>"
+        )
+    rows_html.append(
+        f'<tr class="crp-empty-row" hidden><td colspan="6">No levels match your filter. Click Reset Filters to view all {c_total} verified orders.</td></tr>'
+    )
+
+    faqs = [
+        {
+            "q": "How many levels are in Cozy Repair on mobile vs Y8 browser?",
+            "a": "On mobile (Android and iOS v1.0.196), our verified tracker covers 28 daily orders across Days 1 through 15 plus 3 Christmas Tree event orders (31 total), with recorded no-commentary runs continuing through Days 16 to 20 and no confirmed final ending. Separately, the December 29, 2026 Y8.com HTML5 browser listing credited to Anyigame describes 449 total repair orders."
+        },
+        {
+            "q": "What is the difference between Days, Levels, and Orders in Cozy Repair?",
+            "a": "Each in-game Day typically contains two customer orders (for example, Day 4 has Hector's Cassette Radio and Kiki's Bubble Machine; Day 10 has Kiki's Espresso Maker and Lyra's Mini Arcade). Shop Level milestones gate seasonal content—such as unlocking the 7-item Christmas Tree event at Level 5."
+        },
+        {
+            "q": "What devices appear on Day 14 and Day 15 in Cozy Repair?",
+            "a": "Recorded gameplay confirms Wireless Earbuds (Clean 5-part meter) on Day 14 and the Cassette Robot (Clean 12-part meter) on Day 15, right after Day 13's Toy Race Car and Hair Crimper."
+        }
+    ]
+
+    main_html = f"""
+<div class="crp-shell">
+  {bc_html}
+  <div class="crp-page-head">
+    <h1>{esc(page["h1"])}</h1>
+    <p class="crp-byline">Cozy Repair Guide &middot; Updated {esc(DATA["updated"])} &middot; Mobile Patch v{esc(DATA["version"])}</p>
+    <div class="crp-answer-box">
+      <p><strong>Direct Answer:</strong> In mobile <strong>Cozy Repair&trade;</strong> (v{esc(DATA["version"])}), progression runs by <strong>Days</strong> (2 customer orders per day across Days 1&ndash;13) and <strong>Shop Levels</strong> (Level 5 unlocks the Christmas Tree event). This tracker verifies <strong>{c_total} orders</strong> through Day 15 (28 daily + 3 holiday), with recorded runs continuing into Days 16&ndash;20 and no confirmed hard ending. Separately, Anyigame&rsquo;s Y8.com HTML5 listing describes <strong>449 orders</strong>.</p>
+    </div>
+    {action_strip([
+        ("Filter Days 9-15 Late Levels", "/cozy-repair/levels/?stage=late#device-database"),
+        ("Day 4 Cassette Radio", "/cozy-repair/radio/"),
+        ("Day 7 Retro Teal TV", "/cozy-repair/teal-tv/"),
+        ("Day 10 Mini Arcade", "/cozy-repair/mini-arcade/"),
+        ("Fan Motor & LED Fixes", "/cozy-repair/mini-games-fan-led-fix/"),
+        ("Christmas Event (Lv 5)", "/cozy-repair/christmas-event/"),
+    ])}
+  </div>
+
+  <section class="crp-section" id="device-database" aria-labelledby="lvl-db-heading">
+    <h2 id="lvl-db-heading">Complete Cozy Repair Levels &amp; Orders Tracker ({c_total} Verified Entries)</h2>
+    <nav class="crp-toc" aria-label="On this page" style="margin:0 0 12px;">
+      <a href="#device-database">{c_total}-Order Filterable List</a>
+      <a href="#progression-milestones">Days vs Levels vs Y8 449</a>
+      <a href="#day14-beyond">Day 14&ndash;15 &amp; Day 16&ndash;20 Notes</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p>Filter every verified order from Day 1 through Day 15 plus the 3 Christmas Tree items. Use <strong>Copy Share Link</strong> to share a filtered view with zero browser storage.</p>
+    <div class="crp-filter-bar" role="region" aria-label="Levels database filters">
+      <div class="crp-filter-field">
+        <label for="crp-filter-search">Search level, device, or customer</label>
+        <input id="crp-filter-search" type="search" placeholder="e.g. Radio, Day 14, Lyra, Earbuds">
+      </div>
+      <div class="crp-filter-field">
+        <label for="crp-filter-stage">Day / Stage</label>
+        <select id="crp-filter-stage">
+          <option value="all">All Stages ({c_total})</option>
+          <option value="early">Early: Days 1&ndash;4 ({c_early})</option>
+          <option value="mid">Mid: Days 5&ndash;8 ({c_mid})</option>
+          <option value="late">Late: Days 9&ndash;15 ({c_late})</option>
+          <option value="holiday">Christmas Event ({c_hol})</option>
+        </select>
+      </div>
+      <div class="crp-filter-field">
+        <label for="crp-filter-cat">Device Category</label>
+        <select id="crp-filter-cat">
+          <option value="all">All Categories</option>
+          <option value="gadgets">Gadgets &amp; Toys</option>
+          <option value="audio">Audio &amp; Cameras</option>
+          <option value="appliances">Home Appliances</option>
+          <option value="computing">Computing &amp; Phones</option>
+          <option value="holiday">Christmas Event</option>
+        </select>
+      </div>
+      <div class="crp-filter-field">
+        <label for="crp-filter-fix">Repair Mechanic</label>
+        <select id="crp-filter-fix">
+          <option value="all">All Mechanics</option>
+          <option value="fan">Fan Motor &amp; Moving Parts</option>
+          <option value="circuit">Circuit &amp; LED Board</option>
+          <option value="clean">Deep Clean &amp; Rebuild</option>
+          <option value="grid">Number Grid Puzzle</option>
+          <option value="screws">Multi-Layer Screws</option>
+        </select>
+      </div>
+    </div>
+    <div class="crp-filter-actions">
+      <span id="crp-filter-count" class="crp-count-status" aria-live="polite">Showing {c_total} of {c_total} verified orders</span>
+      <div class="crp-btn-row">
+        <label for="crp-filter-sort" class="crp-skip">Sort order</label>
+        <select id="crp-filter-sort" aria-label="Sort order" style="min-height:44px;padding:6px 10px;border:1.5px solid var(--crp-control-border);border-radius:6px;background:#fff;color:var(--crp-ink);">
+          <option value="day-asc">Sort: Day 1 to Event</option>
+          <option value="day-desc">Sort: Event to Day 1</option>
+          <option value="name-asc">Sort: Device A&ndash;Z</option>
+        </select>
+        <button type="button" id="crp-filter-share" class="crp-btn">Copy Share Link</button>
+        <button type="button" id="crp-filter-reset" class="crp-btn crp-btn-ghost">Reset Filters</button>
+      </div>
+    </div>
+    <div class="crp-table-wrap">
+      <table class="crp-table" id="crp-device-table">
+        <thead>
+          <tr><th>Order &amp; Day</th><th>Device</th><th>Customer</th><th>Core Fix</th><th>Payout</th><th>Key Workbench Step</th></tr>
+        </thead>
+        <tbody>{"".join(rows_html)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+  <section class="crp-section" id="progression-milestones" aria-labelledby="prog-heading">
+    <h2 id="prog-heading">Days vs Shop Levels vs Y8 Browser 449 Orders</h2>
+    <p>Players often see conflicting totals online because mobile progression tracks Days, individual Orders, and Shop Levels separately—while Y8 hosts an independent browser listing:</p>
+    <div class="crp-table-wrap">
+      <table class="crp-table">
+        <thead><tr><th>Progression Unit</th><th>Verified Count / Threshold</th><th>What Unlocks or Changes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Days 1&ndash;8 (Core Story)</strong></td><td>16 orders (2 per day)</td><td>Teaches unscrewing, soap bath, PCB tracing, number grid, custom paint, stickers, and introduces old Bram&rsquo;s lore (<a href="/cozy-repair/story-characters-bram/">15 characters</a>)</td></tr>
+          <tr><td><strong>Shop Level 5 Milestone</strong></td><td>Unlocks Christmas Tree Event</td><td>Opens the 7-item holiday banner (introduced Dec 14 in iOS v1.0.153; requires Wi-Fi/mobile data)</td></tr>
+          <tr><td><strong>Days 9&ndash;13 (Full Pairs)</strong></td><td>10 orders (2 per day)</td><td>Returning regulars (Evelyn, Toby, Kiki, Lyra) plus multi-part items like Mini Arcade, Mini Projector, and Hair Crimper</td></tr>
+          <tr><td><strong>Days 14&ndash;20+ (Ongoing)</strong></td><td>Day 14 Earbuds, Day 15 Cassette Robot &amp; Day 16&ndash;20 runs</td><td>Rotation continues past Day 15 with tighter cleaning counts (Clean 5/5 to Clean 12/12) and no confirmed final story ending</td></tr>
+          <tr><td><strong>v1.0.196 Mini-Game Pool</strong></td><td>+20 Easy boards (Dec 22, 2026)</td><td>Added a quick mini-game tutorial and 20 easier circuit/puzzle boards across Android &amp; iOS</td></tr>
+          <tr><td><strong>Y8.com HTML5 Listing</strong></td><td>449 orders described</td><td>Separate browser entry titled <em>Cozy Repair!</em> by Anyigame (Dec 29, 2026); see <a href="/cozy-repair/platforms-no-ads-ai/">Platforms &amp; Y8 status</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+  <section class="crp-section" id="day14-beyond" aria-labelledby="d14-heading">
+    <h2 id="d14-heading">Late-Game Levels Breakdown: Days 9&ndash;15 &amp; Beyond</h2>
+    <p>Once you clear Amora&rsquo;s Day 8 Robot Cat ($24) and Zoe&rsquo;s Induction Stove (+$19), the workbench shifts into dense late-game pairings:</p>
+    <ul>
+      <li><strong>Day 9 (Evelyn &amp; Toby):</strong> Clean Evelyn&rsquo;s book-club Cream Typewriter in the morning, then restore Toby&rsquo;s blocky cream-and-pink Toy Blaster in the afternoon.</li>
+      <li><strong>Day 10 (Kiki &amp; Lyra):</strong> Descales Kiki&rsquo;s Red Espresso Maker first, then follow our <a href="/cozy-repair/mini-arcade/">Day 10 Mini Arcade walkthrough</a> for Lyra&rsquo;s burned-out tabletop cabinet.</li>
+      <li><strong>Day 11 (Purifier &amp; Toothbrush):</strong> Finish the <a href="/cozy-repair/water-purifier/">Water Purifier</a> cartridge teardown, followed by the vertical Electric Toothbrush motor collar clean.</li>
+      <li><strong>Day 12 (UFO &amp; Mini Projector):</strong> Clear the red Toy UFO saucer and green alien dome, then unscrew the Mini Projector base to fix its lamp PCB and add body stickers.</li>
+      <li><strong>Day 13 (Race Car &amp; Hair Crimper):</strong> Strip all four wheels on the Toy Race Car, then scrub scorched styling plates on the hinged Hair Crimper.</li>
+      <li><strong>Day 14 &amp; Day 15 (Wireless Earbuds &amp; Cassette Robot):</strong> Day 14 narrows down to precision spraying on Wireless Earbuds (<code>Clean 4/5</code> &rarr; <code>5/5</code>), while Day 15 brings a 12-spot Cassette Robot cleaning job (<code>Clean 0/12</code>). Recorded playthroughs confirm additional orders running from Day 16 through Day 20.</li>
+    </ul>
+    {figure_block("/assets/cozy-repair/frames/frame-levels-late-orders.webp", "Four-panel Cozy Repair late-game levels strip showing Day 9 Toy Blaster, Day 11 Electric Toothbrush, Day 12 Mini Projector sticker finish, and Day 16-20 pink gadget restoration", "Verified late-game Cozy Repair levels: Day 9 Toy Blaster, Day 11 Electric Toothbrush, Day 12 Mini Projector, and Day 16-20 continuation.")}
+    {figure_block("/assets/cozy-repair/frames/frame-days-9-to-13.webp", "Four-panel Cozy Repair Days 9 to 13 sequence featuring Cream Typewriter, Red Espresso Maker, Red Toy UFO, and Toy Race Car on the blue cutting mat", "Companion Days 9 to 13 orders: Evelyn's Typewriter, Kiki's Espresso Maker, Toy UFO, and Toy Race Car.")}
+  </section>
+
+  <div id="heartopia_in_content_3" class="heartopia-ad-slot"></div>
+
+  {render_faq_section(faqs)}
+  {render_related(page["related"])}
+</div>
+"""
+    return wrap_doc(page, main_html, body_cls_extra="crp-guide", faqs=faqs)
+
+
+def build_radio(page: dict) -> str:
+    bc_html, _ = breadcrumb_html_and_ld(page)
+    faqs = [
+        {
+            "q": "Which day is the Cassette Radio in Cozy Repair?",
+            "a": "Hector brings his broken Retro Cassette Radio on Day 4 as the 7th overall workshop project (immediately before Kiki's Bubble Machine), paying a +$12 tip upon completion."
+        },
+        {
+            "q": "How many teardown and clean steps are in the Cassette Radio level?",
+            "a": "Recorded gameplay displays a 25-step teardown meter (Take apart 25/25), an 8-spot cleaning phase (Clean 8/8), an internal green PCB circuit fix, and a 25-step reassembly meter plus custom paint and music-note stickers."
+        },
+        {
+            "q": "Why do some Radio guides mention Lúcia's Vintage Radio on Level 5?",
+            "a": "That is a separate five-item browser game hosted on cozy-repair.com featuring Lúcia's wooden walnut Vintage Radio. In FALCON GAMES' mobile Cozy Repair™, the Day 4 order is Hector's portable Cassette Radio boombox."
+        }
+    ]
+    main_html = f"""
+<div class="crp-shell">
+  {bc_html}
+  <div class="crp-page-head">
+    <h1>{esc(page["h1"])}</h1>
+    <p class="crp-byline">Cozy Repair Guide &middot; Updated {esc(DATA["updated"])} &middot; Patch v{esc(DATA["version"])}</p>
+    <div class="crp-answer-box">
+      <p><strong>Direct Walkthrough (Day 4 &middot; Hector &middot; +$12 Tip):</strong> Unscrew all <strong>25 teardown parts</strong> on Hector&rsquo;s retro Cassette Radio (front deck frame, tape door, speaker covers, and rear battery shell), clear all <strong>8 clean targets</strong> around the deck and vents, repair the burned <strong>green internal PCB</strong>, reassemble in reverse order (<code>25/25</code>), and finish with fresh paint and music-note stickers.</p>
+      <div class="crp-kicker-row">
+        <span class="crp-chip">Schedule: Day 4 (7th Order)</span>
+        <span class="crp-chip">Customer: Hector</span>
+        <span class="crp-chip">Reward: +$12 Tip</span>
+        <span class="crp-chip">Counters: 25 Parts &middot; 8 Clean Spots</span>
+      </div>
+    </div>
+    {action_strip([
+        ("Next on Day 4: Bubble Machine", "/cozy-repair/bubble-machine/"),
+        ("LED & PCB Circuit Fix", "/cozy-repair/mini-games-fan-led-fix/#led-board"),
+        ("All 31 Levels & Days", "/cozy-repair/levels/?item=cassette-radio#device-database"),
+        ("Mobile vs Vintage Radio", "#radio-disambiguation"),
+    ])}
+    {figure_block("/assets/cozy-repair/frames/frame-radio-teardown.webp", "Three-panel Cozy Repair Day 4 Cassette Radio gameplay showing Take apart 24/25 on the dirty beige boombox, Clean 0/8 with tape deck parts laid on the mat, and Reassemble 23/25 tightening teal shell screws", "Day 4 Cassette Radio counters: Take apart (24/25), Clean (0/8) internal deck layout, and Reassemble (23/25).", loading="eager")}
+  </div>
+
+  <section class="crp-section" id="radio-steps" aria-labelledby="rad-steps-heading">
+    <h2 id="rad-steps-heading">Step-by-Step Cassette Radio Restoration (25 Parts)</h2>
+    <div class="crp-step-grid">
+      <div class="crp-step-card">
+        <span class="crp-step-num">Step 1</span>
+        <h3>Complete the 25-Part Teardown</h3>
+        <p>Start with the outer shell screws, lift off the twin speaker grilles and front cassette deck frame, pop open the tape door, and set the control buttons and rear casing cleanly onto the blue mat until <code>Take apart (25/25)</code> clears.</p>
+      </div>
+      <div class="crp-step-card">
+        <span class="crp-step-num">Step 2</span>
+        <h3>Hit All 8 Cleaning Zones</h3>
+        <p>Switch to spray and sponge to clear sticky dust across the front speaker rims, recessed tape well, carry handle, and rear battery compartment (watch the top-right <code>Clean (0/8)</code> counter so no small bezel stays dirty).</p>
+      </div>
+      <div class="crp-step-card">
+        <span class="crp-step-num">Step 3</span>
+        <h3>Fix the Burned Green PCB Board</h3>
+        <p>With the interior exposed, trace the damaged paths on the green circuit board—connect outer edge pins first so inner wires never cross. If you hit a tough board, check our <a href="/cozy-repair/mini-games-fan-led-fix/#led-board">LED &amp; PCB guide</a>.</p>
+      </div>
+      <div class="crp-step-card">
+        <span class="crp-step-num">Step 4</span>
+        <h3>Reassemble (25/25), Paint &amp; Add Stickers</h3>
+        <p>Snap the internal chassis and speaker grilles back in reverse order, drive every casing screw home, pick your finish color (such as bright retro orange-black), and place music-note stickers on the front housing to collect Hector&rsquo;s <strong>+$12 tip</strong>.</p>
+      </div>
+    </div>
+    {figure_block("/assets/cozy-repair/frames/frame-radio-pcb-stickers.webp", "Three-panel Cozy Repair Day 4 Cassette Radio gameplay showing the exposed green circuit board repair, disassembled rear boombox shell, and finished orange-black radio with purple music-note stickers", "Steps 3 to 4: Green PCB circuit repair, rear shell alignment, and placing music-note stickers on Hector's restored radio.")}
+  </section>
+
+  <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+  <section class="crp-section" id="radio-disambiguation" aria-labelledby="rad-dis-heading">
+    <h2 id="rad-dis-heading">Cassette Radio (Mobile) vs Vintage Radio (Web Clone)</h2>
+    <p>Two different repair games show up when players search for <strong>&ldquo;Cozy Repair radio&rdquo;</strong>. Confirm which version you are playing before following steps:</p>
+    <div class="crp-table-wrap">
+      <table class="crp-table">
+        <thead><tr><th>Feature</th><th>Cozy Repair&trade; Mobile (FALCON GAMES)</th><th>cozy-repair.com Browser Game</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Device &amp; Schedule</strong></td><td><strong>Cassette Radio</strong> (Day 4, 7th order)</td><td>L&uacute;cia&rsquo;s <strong>Vintage Radio</strong> (Level 5)</td></tr>
+          <tr><td><strong>Customer</strong></td><td>Hector (+$12 tip)</td><td>L&uacute;cia</td></tr>
+          <tr><td><strong>Visual Design</strong></td><td>Portable boombox with twin speakers, cassette door, and carry handle</td><td>Walnut wood tabletop tube radio with glass frequency dial</td></tr>
+          <tr><td><strong>Core Mechanics</strong></td><td>25-part screw teardown, 8-spot clean, green PCB trace, paint &amp; stickers</td><td>Dial glass removal, 14 workpieces, walnut waxing, frequency tuning</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px;">Right after Hector picks up his restored radio, Kiki walks in for the second Day 4 job: continue directly to our <a href="/cozy-repair/bubble-machine/">Day 4 Bubble Machine walkthrough</a>.</p>
+  </section>
+
+  <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+  <div id="heartopia_in_content_3" class="heartopia-ad-slot"></div>
+
+  {render_faq_section(faqs)}
+  {render_related(page["related"])}
+</div>
+"""
+    return wrap_doc(page, main_html, body_cls_extra="crp-guide", faqs=faqs)
+
+
+def build_teal_tv(page: dict) -> str:
+    bc_html, _ = breadcrumb_html_and_ld(page)
+    faqs = [
+        {
+            "q": "Which day do you repair the Teal TV in Cozy Repair?",
+            "a": "The Retro Teal TV appears on Day 7 as the 14th overall workshop project, immediately after the Day 7 Leaf Blower and right before Day 8's Amora Robot Cat."
+        },
+        {
+            "q": "Why is the Teal TV stuck near 95% to 99% clean?",
+            "a": "Grime lingers along the narrow slots of the front speaker grille, around the two side tuner dials, and along the inside lip of the detached green bezel frame. Wipe those edges after removing the outer frame."
+        }
+    ]
+    main_html = f"""
+<div class="crp-shell">
+  {bc_html}
+  <div class="crp-page-head">
+    <h1>{esc(page["h1"])}</h1>
+    <p class="crp-byline">Cozy Repair Guide &middot; Updated {esc(DATA["updated"])} &middot; Patch v{esc(DATA["version"])}</p>
+    <div class="crp-answer-box">
+      <p><strong>Direct Walkthrough (Day 7 &middot; 14th Order):</strong> Unscrew the retro green casing on the customer&rsquo;s <strong>Teal TV</strong>, lift the rectangular front bezel cleanly away from the glass CRT tube, scrub dust out of the speaker slats and rotary channel knobs, solve the internal display PCB fix, and reassemble in reverse order until the cozy cat broadcast lights up cleanly.</p>
+      <div class="crp-kicker-row">
+        <span class="crp-chip">Schedule: Day 7 (14th Order)</span>
+        <span class="crp-chip">Category: Computing &amp; Screens</span>
+        <span class="crp-chip">Core Steps: Bezel Teardown + CRT + Display PCB</span>
+      </div>
+    </div>
+    {action_strip([
+        ("Next Day: Robot Cat ($24)", "/cozy-repair/robot-cat/"),
+        ("LED & PCB Circuit Fix", "/cozy-repair/mini-games-fan-led-fix/#led-board"),
+        ("All 31 Levels & Days", "/cozy-repair/levels/?item=teal-tv#device-database"),
+        ("Day 7 Leaf Blower Tips", "#day7-shift"),
+    ])}
+    {figure_block("/assets/cozy-repair/frames/frame-tealtv-steps.webp", "Three-panel Cozy Repair Day 7 Teal TV gameplay showing the sunglasses customer dropping off the box, detached green CRT bezel and screen parts on the cutting mat, and final counter pickup", "Day 7 Teal TV: Customer drop-off, green front bezel and CRT tube teardown on the cutting mat, and pickup.", loading="eager")}
+  </div>
+
+  <section class="crp-section" id="tealtv-steps" aria-labelledby="tv-steps-heading">
+    <h2 id="tv-steps-heading">Step-by-Step Retro Teal TV Restoration</h2>
+    <div class="crp-step-grid">
+      <div class="crp-step-card">
+        <span class="crp-step-num">Step 1</span>
+        <h3>Detach the Green Front Bezel &amp; Back Shell</h3>
+        <p>Remove every perimeter screw on the teal housing, then lift the rounded green front bezel frame straight off so the heavy glass CRT block and side dial panel lie exposed on the cutting mat.</p>
+      </div>
+      <div class="crp-step-card">
+        <span class="crp-step-num">Step 2</span>
+        <h3>Wipe the CRT Glass, Knobs &amp; Speaker Grille</h3>
+        <p>Use smooth horizontal strokes across the curved glass tube, then brush carefully inside the narrow horizontal speaker vents and around both rotary tuning dials so no leftover smudge blocks 100% clean.</p>
+      </div>
+      <div class="crp-step-card">
+        <span class="crp-step-num">Step 3</span>
+        <h3>Repair the Internal Display Board</h3>
+        <p>Complete the internal circuit trace puzzle behind the CRT module (lock in outer border terminals first). Refer to our <a href="/cozy-repair/mini-games-fan-led-fix/#led-board">Circuit &amp; LED Board guide</a> if a wire path overlaps.</p>
+      </div>
+      <div class="crp-step-card">
+        <span class="crp-step-num">Step 4</span>
+        <h3>Reassemble &amp; Verify Screen Broadcast</h3>
+        <p>Seat the internal screen chassis first, press the clean green bezel over the tube, reattach the aerial antenna and outer screws, and confirm the bright orange cat broadcast appears before handing the TV back.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+  <section class="crp-section" id="day7-shift" aria-labelledby="tv-shift-heading">
+    <h2 id="tv-shift-heading">Full Day 7 Shift: Leaf Blower &rarr; Teal TV &rarr; Day 8 Robot Cat</h2>
+    <p>Day 7 pairs an outdoor fan job with a classic screen repair: clear mud and motor dust from the <strong>Leaf Blower</strong> impeller first (covered in our <a href="/cozy-repair/mini-games-fan-led-fix/#fan-motor">Fan Motor fix guide</a>), then restore the <strong>Retro Teal TV</strong>. Finishing Day 7 unlocks the highest-paying mid-game shift on <a href="/cozy-repair/robot-cat/">Day 8: Amora&rsquo;s Robot Cat ($24) and Zoe&rsquo;s Induction Stove (+$19)</a>.</p>
+    {figure_block("/assets/cozy-repair/frames/frame-tealtv-day7-shift.webp", "Three-panel Cozy Repair Day 7 gameplay showing the purple-jacket sunglasses customer, the restored green Teal TV displaying a bright orange cat screen, and Day 7's Leaf Blower repair", "Day 7 shift overview: Sunglasses regular, restored Teal TV with glowing cat broadcast, and companion Leaf Blower.")}
+  </section>
+
+  <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+  <div id="heartopia_in_content_3" class="heartopia-ad-slot"></div>
+
+  {render_faq_section(faqs)}
+  {render_related(page["related"])}
+</div>
+"""
+    return wrap_doc(page, main_html, body_cls_extra="crp-guide", faqs=faqs)
+
+
+def build_mini_arcade(page: dict) -> str:
+    bc_html, _ = breadcrumb_html_and_ld(page)
+    faqs = [
+        {
+            "q": "Which day and customer bring the Mini Arcade in Cozy Repair?",
+            "a": "Lyra returns on Day 10 Afternoon with her burned-out purple Mini Arcade cabinet, immediately after Kiki's Day 10 Morning Red Espresso Maker."
+        },
+        {
+            "q": "How do you avoid missing parts when rebuilding the Mini Arcade?",
+            "a": "Lay both purple side panels, the control deck (joystick and colored buttons), and the screen bezel flat on the cutting mat, then reassemble from the inner motherboard outward so side walls lock flush."
+        }
+    ]
+    main_html = f"""
+<div class="crp-shell">
+  {bc_html}
+  <div class="crp-page-head">
+    <h1>{esc(page["h1"])}</h1>
+    <p class="crp-byline">Cozy Repair Guide &middot; Updated {esc(DATA["updated"])} &middot; Patch v{esc(DATA["version"])}</p>
+    <div class="crp-answer-box">
+      <p><strong>Direct Walkthrough (Day 10 Afternoon &middot; Lyra):</strong> Unscrew the purple outer side walls of <strong>Lyra&rsquo;s Mini Arcade Cabinet</strong>, lift out the control deck, rainbow side trim, and marquee glass onto the cutting mat, scrub soot and sticky grime off the joystick and buttons, repair the burned internal circuit board, and rebuild the cabinet so the neon display lights up.</p>
+      <div class="crp-kicker-row">
+        <span class="crp-chip">Schedule: Day 10 Afternoon</span>
+        <span class="crp-chip">Customer: Lyra (Return)</span>
+        <span class="crp-chip">Morning Pair: Kiki&rsquo;s Espresso Maker</span>
+        <span class="crp-chip">Core Steps: Full Cabinet Strip + Burned PCB</span>
+      </div>
+    </div>
+    {action_strip([
+        ("All 31 Levels (Days 1-15)", "/cozy-repair/levels/?item=mini-arcade#device-database"),
+        ("Lyra & Bram Story Lore", "/cozy-repair/story-characters-bram/#char-lyra"),
+        ("LED & PCB Circuit Fix", "/cozy-repair/mini-games-fan-led-fix/#led-board"),
+        ("Next Day: Water Purifier", "/cozy-repair/water-purifier/"),
+    ])}
+    {figure_block("/assets/cozy-repair/frames/frame-mini-arcade-steps.webp", "Three-panel Cozy Repair Day 10 Mini Arcade gameplay showing sponge scrubbing on the purple side cabinet, layered side panel removal, and the restored rainbow-trimmed tabletop arcade glowing", "Day 10 Afternoon Mini Arcade: Scrubbing the purple side shell, stripping cabinet panels, and the restored glowing cabinet.", loading="eager")}
+  </div>
+
+  <section class="crp-section" id="arcade-steps" aria-labelledby="ma-steps-heading">
+    <h2 id="ma-steps-heading">Step-by-Step Mini Arcade Cabinet Restoration</h2>
+    <div class="crp-step-grid">
+      <div class="crp-step-card">
+        <span class="crp-step-num">Step 1</span>
+        <h3>Scrub &amp; Strip the Purple Side Panels</h3>
+        <p>Clear surface dust across the tall purple cabinet walls first, then remove every perimeter screw so the left and right side boards, back cover, and top marquee separate cleanly onto the workbench.</p>
+      </div>
+      <div class="crp-step-card">
+        <span class="crp-step-num">Step 2</span>
+        <h3>Detail-Clean the Joystick, Buttons &amp; Screen</h3>
+        <p>Wipe tightly around the joystick collar, recessed arcade action buttons, and glass display bevel—small dirt specks tucked under the rainbow decal edge are the most common reason the clean bar stalls at 97%&ndash;99%.</p>
+      </div>
+      <div class="crp-step-card">
+        <span class="crp-step-num">Step 3</span>
+        <h3>Restore the Burned-Out Internal PCB</h3>
+        <p>Complete the internal wire/circuit board trace inside the cabinet core (connect perimeter terminal pairs first so middle tracks never trap each other). Update to mobile v{esc(DATA["version"])} if you want the newer Easy board pool.</p>
+      </div>
+      <div class="crp-step-card">
+        <span class="crp-step-num">Step 4</span>
+        <h3>Rebuild Cabinet &amp; Test Neon Marquee</h3>
+        <p>Seat the repaired PCB and screen block inside the base frame first, lock the control deck and purple side walls in reverse order, tighten all outer screws, and confirm the bright rainbow lights power on for Lyra.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+  <section class="crp-section" id="day10-lyra" aria-labelledby="ma-lyra-heading">
+    <h2 id="ma-lyra-heading">Day 10 Full Shift &amp; Lyra&rsquo;s Return</h2>
+    <p>Day 10 opens with returning creator <strong>Kiki</strong> dropping off her bright <strong>Red Espresso Maker</strong> in the morning, followed in the afternoon by <strong>Lyra</strong>—the sound-restoration neighbor from Day 2 who dropped the first clue about <a href="/cozy-repair/story-characters-bram/#bram-timeline">old Bram&rsquo;s workshop</a>. After completing Lyra&rsquo;s Mini Arcade, Day 11 moves directly into the <a href="/cozy-repair/water-purifier/">Water Purifier</a> and Electric Toothbrush.</p>
+    {figure_block("/assets/cozy-repair/frames/frame-mini-arcade-lyra.webp", "Three-panel Cozy Repair Day 10 gameplay showing Kiki at the counter for the morning Espresso Maker, all purple Mini Arcade parts disassembled on the mat, and Lyra picking up her afternoon Mini Arcade", "Day 10 full shift: Kiki's morning drop-off (left), Mini Arcade full cabinet teardown (center), and Lyra's afternoon counter hand-in (right).")}
+  </section>
+
+  <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+  <div id="heartopia_in_content_3" class="heartopia-ad-slot"></div>
+
+  {render_faq_section(faqs)}
+  {render_related(page["related"])}
+</div>
+"""
+    return wrap_doc(page, main_html, body_cls_extra="crp-guide", faqs=faqs)
+
+
 def build_about(page: dict) -> str:
     bc_html, _ = breadcrumb_html_and_ld(page)
     main_html = f"""
@@ -1406,10 +1868,14 @@ def build_contact(page: dict) -> str:
 BUILDERS = {
     "": build_hub,
     "walkthrough": build_walkthrough,
+    "levels": build_levels,
     "mini-games-fan-led-fix": build_fan_led_fix,
+    "radio": build_radio,
     "bubble-machine": build_bubble_machine,
-    "robot-cat": build_robot_cat,
     "toaster": build_toaster,
+    "teal-tv": build_teal_tv,
+    "robot-cat": build_robot_cat,
+    "mini-arcade": build_mini_arcade,
     "water-purifier": build_water_purifier,
     "christmas-event": build_christmas_event,
     "platforms-no-ads-ai": build_platforms_ads_ai,
@@ -1437,20 +1903,27 @@ def build_all(write_files: bool = True) -> dict[str, str]:
 
 
 def run_self_test() -> None:
-    assert len(DATA["pages"]) == 12, f"Expected 12 pages, got {len(DATA['pages'])}"
-    assert len(DATA["devices"]) == 24, f"Expected 24 devices, got {len(DATA['devices'])}"
-    slugs = [d["slug"] for d in DATA["devices"]]
+    assert len(DATA["pages"]) == 16, f"Expected 16 pages, got {len(DATA['pages'])}"
+    assert len(DATA["devices"]) == 24, f"Expected 24 base devices, got {len(DATA['devices'])}"
+    assert len(DATA["extended_devices"]) == 7, f"Expected 7 extended devices, got {len(DATA['extended_devices'])}"
+    all_devs = DATA["devices"] + DATA["extended_devices"]
+    slugs = [d["slug"] for d in all_devs]
     assert len(slugs) == len(set(slugs)), "Duplicate device slug"
     assert sum(1 for d in DATA["devices"] if d["stage"] == "early") == 8
     assert sum(1 for d in DATA["devices"] if d["stage"] == "mid") == 8
     assert sum(1 for d in DATA["devices"] if d["stage"] == "late") == 5
     assert sum(1 for d in DATA["devices"] if d["stage"] == "holiday") == 3
-    assert len(DATA["characters"]) == 13
+    assert len(DATA["characters"]) == 15
     assert len(DATA["hub_cards"]) == 9
+    assert len(DATA["hub_extra_tiles"]) == 4
     outs = build_all(write_files=False)
-    assert len(outs) == 12
+    assert len(outs) == 16
     assert "No code box listed" in outs["cozy-repair/index.html"]
     assert "Copy Share Link" in outs["cozy-repair/walkthrough/index.html"]
+    assert "Copy Share Link" in outs["cozy-repair/levels/index.html"]
+    assert "Hector" in outs["cozy-repair/radio/index.html"]
+    assert "CRT" in outs["cozy-repair/teal-tv/index.html"]
+    assert "Mini Arcade" in outs["cozy-repair/mini-arcade/index.html"]
     assert "s.nitropay.com/ads-2368.js" not in outs["cozy-repair/about/index.html"]
     assert "s.nitropay.com/ads-2368.js" not in outs["cozy-repair/contact/index.html"]
     print("build_cozy_repair.py --self-test PASS")

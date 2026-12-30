@@ -3237,25 +3237,25 @@
     </url>
     <url>
         <loc>https://heartopia.life/cozy-repair/</loc>
-        <lastmod>2026-12-30</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://heartopia.life/cozy-repair/walkthrough/</loc>
-        <lastmod>2026-12-30</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://heartopia.life/cozy-repair/mini-games-fan-led-fix/</loc>
-        <lastmod>2026-12-30</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://heartopia.life/cozy-repair/bubble-machine/</loc>
-        <lastmod>2026-12-30</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -3291,7 +3291,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/cozy-repair/story-characters-bram/</loc>
-        <lastmod>2026-12-30</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -3306,5 +3306,29 @@
         <lastmod>2026-12-30</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.4</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/cozy-repair/levels/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/cozy-repair/radio/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/cozy-repair/teal-tv/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://heartopia.life/cozy-repair/mini-arcade/</loc>
+        <lastmod>2026-12-31</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
     </url>
 </urlset>
