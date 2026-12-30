@@ -178,6 +178,47 @@ header.lf-header details {
   display: none;
 }
 
+
+.lf-action-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.lf-action-strip a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--lf-surface);
+  border: 1.5px solid var(--lf-line-strong);
+  color: var(--lf-ink-strong);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  box-shadow: 0 2px 6px rgba(13, 62, 70, 0.05);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.lf-action-strip a:hover {
+  border-color: var(--lf-accent);
+  color: var(--lf-accent-deep);
+  transform: translateY(-1px);
+}
+
+.lf-action-strip img {
+  width: 22px;
+  height: 22px;
+  max-width: 22px;
+  max-height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 /* Shared Guide & Plain Article Layout */
 .loftia-guide main,
 .loftia-plain main {
@@ -908,6 +949,15 @@ body.loftia-theme footer.site-footer a:hover,
   .loftia-plain h2 {
     font-size: 21px;
     margin: 24px 0 10px;
+  }
+  .lf-action-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .lf-action-strip a {
+    padding: 9px 10px;
+    font-size: 13px;
   }
   .lf-shot-grid,
   .related {
