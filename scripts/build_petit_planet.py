@@ -145,7 +145,11 @@ HOUSE_TIERS = DATA.get("house_tiers", [])
 HOUSE_TIERS_COUNT = len(HOUSE_TIERS)
 MODS_POLICY = DATA.get("mods_policy", {})
 MODS_MATRIX = MODS_POLICY.get("matrix", [])
-BANNED_ACCOUNTS_TOTAL = int(MODS_POLICY.get("banned_wave1_count", 460)) + int(MODS_POLICY.get("banned_wave2_count", 230))
+BANNED_ACCOUNTS_TOTAL = (
+    int(MODS_POLICY.get("banned_wave1_count", 460))
+    + int(MODS_POLICY.get("banned_wave2_count", 230))
+    + int(MODS_POLICY.get("banned_wave3_count", 0))
+)
 REVIEW_DATA = DATA.get("review_data", {})
 REVIEW_CATEGORIES = REVIEW_DATA.get("categories", [])
 APP_STORE_RATING = str(REVIEW_DATA.get("app_store_rating", "4.09"))
@@ -2280,7 +2284,7 @@ def build_updates() -> tuple[str, list[tuple[str, str]], list[str]]:
     faqs = [
         (
             "Is there a Petit Planet update countdown or Version 1.1 release date?",
-            "As of December 30, 2026, HoYoverse has not announced a Version 1.1 client patch date or scheduled maintenance countdown (the latest CMS notice is the December 24 Account Penalty Notice, CMS 168497). Petit Planet runs on Version 1.0 (Season of Snowfall) through February 22, 2027 (05:59:59 UTC+8) with rolling hotfixes (latest December 21); Starry Surprise Day wrapped on December 28, so the next official deadlines are late-December codes expiring December 31, code PTPL1204 expiring January 3, and Seasonal Picks ending January 5.",
+            "As of December 31, 2026, HoYoverse has not announced a Version 1.1 client patch date or scheduled maintenance countdown (the latest CMS notice is the December 30 Account Penalty Notice, CMS 168577). Petit Planet runs on Version 1.0 (Season of Snowfall) through February 22, 2027 (05:59:59 UTC+8) with rolling hotfixes (latest December 21); Starry Surprise Day wrapped on December 28, so the next official deadlines are late-December codes expiring December 31, code PTPL1204 expiring January 3, and Seasonal Picks ending January 5.",
         ),
         (
             "What is the Petit Planet update cycle and daily reset time?",
@@ -2377,6 +2381,7 @@ def build_updates() -> tuple[str, list[tuple[str, str]], list[str]]:
         <table>
           <thead><tr><th>Date</th><th>Update / Notice</th><th>Key Fixes &amp; Player Impact</th></tr></thead>
           <tbody>
+            <tr><td><strong>2026-12-30</strong></td><td>Account Penalty Notice (CMS 168577)</td><td>Published third fair-play enforcement notice (29 additional accounts penalized via account bans, chat bans, and recovery of illicit gains; notice text cites the Dec 16–23 review window) and reiterated warnings against automated scripting tools, third-party assistance programs, account sharing/piloting, and unofficial top-ups. No client patch, Starsea Call banner, or code changes.</td></tr>
             <tr><td><strong>2026-12-24</strong></td><td>Account Penalty Notice (CMS 168497)</td><td>Published second fair-play enforcement notice (230 accounts penalized Dec 16–23 via account bans, chat bans, and recovery of illicit gains) and specifically warned against automated scripting tools and third-party assistance programs (forced logouts, in-game mail warnings, and account bans). No client patch, Starsea Call banner, or code changes.</td></tr>
             <tr><td><strong>2026-12-21</strong></td><td>Neighbor Hangout Hotfix</td><td>Fixed an issue causing abnormal Neighbor behavior during hangouts.</td></tr>
             <tr><td><strong>2026-12-16 – 12-17</strong></td><td>Account Penalty Notice (CMS 168410) &amp; Holiday Event Fixes</td><td>Published fair-play enforcement notice (460 accounts penalized Dec 4–15) and launched <strong>Jingle! It's Starry Surprise Day!</strong>; fixed Heyu Neighbor Memo tasks failing to complete, <em>Surprise from the Stars</em> completion glitches, Cooking Counter failures, mobile Life Guide control prompts, and localization typos; temporarily disabled canceling <strong>Msafiri's Co-Op Expedition</strong> while fixing progression tracking (full rewards still grant on completion).</td></tr>
@@ -3366,7 +3371,7 @@ def build_mac() -> tuple[str, list[tuple[str, str]], list[str]]:
         ("Is Petit Planet available on Mac natively?", "No. Petit Planet launched on December 4, 2026 for Windows PC (HoYoPlay, Epic Games Store, Google Play Games PC), iOS/iPadOS, and Android, with Nintendo Switch 2 planned for 2027. HoYoverse has not released or announced a native macOS version."),
         ("Can you download Petit Planet from the Mac App Store on M1, M2, M3, or M4 Macs?", "No. The official Apple App Store listing (id6776621908) supports iPhone and iPadOS 15.0+ only and lists zero Mac devices, so Apple Silicon Macs cannot install the iOS version directly from the Mac App Store."),
         ("Why does Petit Planet crash on startup in PlayCover on Mac?", "Community PlayCover bug reports (Issue #2311) trace the immediate crash to a Unity keyboard initialization conflict. Enabling Ignore Unity Keyboard Initialization Error under PlayCover Settings -> Bypasses/Misc is the standard first step, but recent macOS builds can still crash on foreground launch."),
-        ("Can using third-party Mac launchers or emulators get your Petit Planet account banned?", "HoYoverse officially states emulators are not supported, and its Fair Play Statement plus December 16 and December 24, 2026 Account Penalty Notices (460 and 230 penalized accounts) strictly ban unauthorized third-party plug-ins, automated scripting tools, or client modifications, with penalties including forced logouts, in-game mail warnings, and account bans. Avoid tools that alter game files or falsify device environments on your main account."),
+        ("Can using third-party Mac launchers or emulators get your Petit Planet account banned?", f"HoYoverse officially states emulators are not supported, and its Fair Play Statement plus December 16, December 24, and December 30, 2026 Account Penalty Notices ({BANNED_ACCOUNTS_TOTAL} penalized accounts across CMS 168410, 168497, and 168577) strictly ban unauthorized third-party plug-ins, automated scripting tools, or client modifications, with penalties including forced logouts, in-game mail warnings, and account bans. Avoid tools that alter game files or falsify device environments on your main account."),
         ("Is Petit Planet on GeForce NOW or Steam for Mac?", "No. Petit Planet is not natively listed on Steam and has no official GeForce NOW cloud launch announced as of December 21, 2026."),
     ]
     body = f"""
@@ -3426,7 +3431,7 @@ def build_mac() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section id="account-safety">
       <h2>Official Fair Play Rules &amp; Account Risk Warning</h2>
       <div class="callout warn">
-        <strong>Official Enforcement Notices (CMS 168410 &amp; 168497, Dec 16 &amp; Dec 24, 2026):</strong> HoYoverse penalized <strong>460 accounts</strong> (Dec 4–15) and another <strong>230 accounts</strong> (Dec 16–23)—<strong>690 accounts total</strong>—under its <em>Fair Play Statement</em>, explicitly warning on December 24 against automated scripting tools and third-party assistance programs (forced logouts, in-game mail warnings, chat bans, recovery of illicit gains, and account bans). HoYoverse strictly prohibits unauthorized third-party plug-ins, scripts, or tools that alter operating environments, modify game files, or falsify device information—and official device notices explicitly state that <strong>emulators are not supported</strong>.
+        <strong>Official Enforcement Notices (CMS 168410, 168497 &amp; 168577, Dec 16, Dec 24 &amp; Dec 30, 2026):</strong> HoYoverse penalized <strong>460 accounts</strong> (Dec 4–15), <strong>230 accounts</strong> (Dec 16–23), and <strong>29 additional accounts</strong> (Dec 30 notice)—<strong>{BANNED_ACCOUNTS_TOTAL} accounts total</strong>—under its <em>Fair Play Statement</em>, explicitly warning against automated scripting tools, third-party assistance programs, account sharing/piloting, and unofficial top-ups (forced logouts, in-game mail warnings, chat bans, recovery of illicit gains, and account bans). HoYoverse strictly prohibits unauthorized third-party plug-ins, scripts, or tools that alter operating environments, modify game files, or falsify device information—and official device notices explicitly state that <strong>emulators are not supported</strong>.
       </div>
       <p class="pp-prose">If you care about keeping your cosmetics, Travel Pass, or Starsea Call pulls safe, do <strong>not</strong> use client patchers, decrypted IPA injectors, or unofficial launchers on your primary HoYoverse account. Official customer support for account inquiries is available in-game or via <code>planetcs_en@hoyoverse.com</code>.</p>
     </section>
@@ -4242,8 +4247,11 @@ def build_build_ideas() -> tuple[str, list[tuple[str, str]], list[str]]:
 def build_mods() -> tuple[str, list[tuple[str, str]], list[str]]:
     w1_cnt = int(MODS_POLICY.get("banned_wave1_count", 460))
     w2_cnt = int(MODS_POLICY.get("banned_wave2_count", 230))
+    w3_cnt = int(MODS_POLICY.get("banned_wave3_count", 29))
     w1_cms = str(MODS_POLICY.get("banned_wave1_cms", "168410"))
     w2_cms = str(MODS_POLICY.get("banned_wave2_cms", "168497"))
+    w3_cms = str(MODS_POLICY.get("banned_wave3_cms", "168577"))
+    w3_date = str(MODS_POLICY.get("banned_wave3_date", "2026-12-30"))
     fan_cms = str(MODS_POLICY.get("fan_guide_cms", "168315"))
 
     toc = render_toc([
@@ -4270,7 +4278,7 @@ def build_mods() -> tuple[str, list[tuple[str, str]], list[str]]:
         ),
         (
             "Can GameBanana visual mods or outline removal get you banned in Petit Planet?",
-            f"Yes—they carry high ban risk. Even cosmetic client hooks or shader/model injectors alter how the live-service client operates, which violates HoYoverse's Fair Play Statement. HoYoverse penalized {BANNED_ACCOUNTS_TOTAL} accounts across two December 2026 enforcement waves (CMS {w1_cms} and CMS {w2_cms}).",
+            f"Yes—they carry high ban risk. Even cosmetic client hooks or shader/model injectors alter how the live-service client operates, which violates HoYoverse's Fair Play Statement. HoYoverse penalized {BANNED_ACCOUNTS_TOTAL} accounts across three December 2026 enforcement waves (CMS {w1_cms}, CMS {w2_cms}, and CMS {w3_cms}).",
         ),
         (
             "Are Petit Planet mod APKs or 'unlimited Dough' mod menus real?",
@@ -4288,7 +4296,7 @@ def build_mods() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     body = f"""
     <div class="answer-box">
-      <strong>No—Petit Planet has no official mod support, and client mods risk permanent bans.</strong> Across two official December 2026 Account Penalty Notices (<strong>CMS {esc(w1_cms)}</strong> &amp; <strong>CMS {esc(w2_cms)}</strong>), HoYoverse penalized <strong>{BANNED_ACCOUNTS_TOTAL} accounts</strong> ({w1_cnt} + {w2_cnt}) for cheats, automated scripts, and unauthorized third-party tools. Skip GameBanana injectors and mod APKs—stick to built-in <strong>Planetmaker</strong>, <strong>Blueprints (Lv. 4–5)</strong>, and browser-only map planners.
+      <strong>No—Petit Planet has no official mod support, and client mods risk permanent bans.</strong> Across three official December 2026 Account Penalty Notices (<strong>CMS {esc(w1_cms)}</strong>, <strong>CMS {esc(w2_cms)}</strong> &amp; <strong>CMS {esc(w3_cms)}</strong>), HoYoverse penalized <strong>{BANNED_ACCOUNTS_TOTAL} accounts</strong> ({w1_cnt} + {w2_cnt} + {w3_cnt}) for cheats, automated scripts, and unauthorized third-party tools. Skip GameBanana injectors and mod APKs—stick to built-in <strong>Planetmaker</strong>, <strong>Blueprints (Lv. 4–5)</strong>, and browser-only map planners.
     </div>
 
     <div class="table-wrap" id="risk-matrix">
@@ -4313,11 +4321,12 @@ def build_mods() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="official-enforcement">
       <h2>Official HoYoverse Fair Play &amp; Ban Enforcement Record</h2>
-      <p class="pp-prose">Unlike single-player offline sims (such as Stardew Valley), Petit Planet is an always-online live-service title backed by active anti-cheat enforcement. Three official Version 1.0 notices define the exact boundary:</p>
+      <p class="pp-prose">Unlike single-player offline sims (such as Stardew Valley), Petit Planet is an always-online live-service title backed by active anti-cheat enforcement. Four official Version 1.0 notices define the exact boundary:</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Official Notice</th><th>Published</th><th>Confirmed Details</th></tr></thead>
           <tbody>
+            <tr><td><strong>Account Penalty Notice (CMS {esc(w3_cms)})</strong></td><td>{esc(w3_date)}</td><td>Penalized <strong>{w3_cnt} additional accounts</strong> (notice text cites the Dec 16–23 review window) via account bans, chat bans, and recovery of illicit gains; reiterated warnings against <strong>automated scripting tools, third-party assistance programs</strong>, account sharing/piloting, and unofficial top-up channels.</td></tr>
             <tr><td><strong>Account Penalty Notice (CMS {esc(w2_cms)})</strong></td><td>2026-12-24</td><td>Penalized <strong>{w2_cnt} accounts</strong> (Dec 16–23) via account bans, chat bans, and recovery of illicit gains; explicitly warned against <strong>automated scripting tools and third-party assistance programs</strong> (forced logouts, in-game mail warnings, account bans).</td></tr>
             <tr><td><strong>Account Penalty Notice (CMS {esc(w1_cms)})</strong></td><td>2026-12-16</td><td>Penalized <strong>{w1_cnt} accounts</strong> (Dec 4–15) for cheating, scripts, illicit farming operations, and prohibited content; reiterated zero tolerance for unauthorized plug-ins and bug exploits.</td></tr>
             <tr><td><strong>Fan Creations Guide v1.0 (CMS {esc(fan_cms)})</strong></td><td>2026-12-11</td><td>Permits non-commercial derivative fan art, screenshots, videos, and physical crafts based on publicly released materials—does <strong>not</strong> authorize client patching, asset extraction injectors, or modded builds.</td></tr>

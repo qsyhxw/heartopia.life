@@ -3,7 +3,7 @@
   "name": "Petit Planet",
   "subtitle": "LAUNCH & GAME GUIDES",
   "hub_url": "/petit-planet/",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "version": "Version 1.0 (Season of Snowfall)",
   "release_date": "December 4, 2026",
   "release_short": "Dec 4, 2026",
@@ -378,7 +378,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "og_image": "/assets/petit-planet/frames/snowfall-rewards.webp",
       "related": [
         "loomix-mart",
@@ -606,7 +606,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-25",
+      "updated": "2026-12-31",
       "og_image": "/assets/petit-planet/store-ui/official-device-specs.webp",
       "related": [
         "mods",
@@ -708,7 +708,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "og_image": "/assets/petit-planet/frames/map-planetmaker-load.webp",
       "related": [
         "mac",
@@ -3133,6 +3133,9 @@
     "banned_wave2_date": "2026-12-24",
     "banned_wave2_cms": "168497",
     "banned_wave2_count": 230,
+    "banned_wave3_date": "2026-12-30",
+    "banned_wave3_cms": "168577",
+    "banned_wave3_count": 29,
     "fan_guide_date": "2026-12-11",
     "fan_guide_cms": "168315",
     "matrix": [
@@ -3169,7 +3172,7 @@
         "examples": "Auto-fishing, auto-farming, auto-collect clickers or memory bots",
         "risk": "Severe Ban Risk",
         "risk_tag": "no",
-        "why": "Explicitly called out in CMS 168497 (Dec 24, 2026): triggers forced logouts, in-game mail warnings, recovery of illicit gains, and account bans."
+        "why": "Explicitly called out in CMS 168497 & CMS 168577 (Dec 24 & Dec 30, 2026): triggers forced logouts, in-game mail warnings, recovery of illicit gains, and account bans."
       },
       {
         "category": "Modified APKs / IPAs & 'Mod Menu' Downloads",

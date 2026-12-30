@@ -219,7 +219,7 @@ for (const page of data.pages) {
   if (page.slug === 'mods') {
     const mp = data.mods_policy || {};
     const matrix = mp.matrix || [];
-    const totalBanned = Number(mp.banned_wave1_count || 0) + Number(mp.banned_wave2_count || 0);
+    const totalBanned = Number(mp.banned_wave1_count || 0) + Number(mp.banned_wave2_count || 0) + Number(mp.banned_wave3_count || 0);
     if (matrix.length < 5 || totalBanned < 600) {
       throw new Error(`data/petit-planet-pages.json mods_policy incomplete: matrix=${matrix.length}, banned=${totalBanned}`);
     }
@@ -228,7 +228,7 @@ for (const page of data.pages) {
     const matrixSec = html.match(/<div class="table-wrap" id="risk-matrix">([\s\S]*?)<\/div>/i)?.[1] || '';
     for (const [label, block, tokens] of [
       ['meta description', metaDesc, [String(totalBanned)]],
-      ['answer-box', answerBox, [String(totalBanned), String(mp.banned_wave1_cms), String(mp.banned_wave2_cms)]],
+      ['answer-box', answerBox, [String(totalBanned), String(mp.banned_wave1_cms), String(mp.banned_wave2_cms), String(mp.banned_wave3_cms)]],
       ['risk-matrix section', matrixSec, ['PetitMaker', 'GameBanana']],
     ]) {
       for (const tok of tokens) {
