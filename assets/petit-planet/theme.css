@@ -1239,3 +1239,30 @@ tbody tr:hover td { background: #fbfaf4; }
   .pp-tool-strip { padding: 12px; gap: 8px; }
   .pp-tool-pill { flex: 1 1 auto; justify-content: center; text-align: center; }
 }
+.pp-planner-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 6px;
+}
+.pp-share-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--pp-navy);
+  background: var(--pp-navy);
+  color: #ffffff;
+  font: 700 13.5px/1.25 var(--pp-font-body);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.pp-share-btn:hover {
+  background: var(--pp-sky);
+  border-color: var(--pp-sky);
+}
+.pp-share-status {
+  font-size: 13px;
+  color: var(--muted);
+  word-break: break-all;
+}

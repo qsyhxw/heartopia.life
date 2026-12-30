@@ -3067,7 +3067,7 @@ def build_medowlyn() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <div class="table-wrap" id="profile">
       <table>
-        <thead><tr><th>Attribute</th><th>Verified Details</th></tr></thead>
+        <thead><tr><th>Attribute</th><th>Details</th></tr></thead>
         <tbody>
           <tr><td><strong>Name &amp; Official Role</strong></td><td><div class="avatar-cell"><img src="/assets/petit-planet/avatars/medowlyn.webp" width="52" height="52" alt="" fetchpriority="high"><div><span class="avatar-name">Medowlyn (メードリン)</span><span class="avatar-role">Plushie Designer · "Stitching Beautiful Memories into Fluffy Plushies" (Official)</span></div></div></td></tr>
           <tr><td><strong>Availability</strong></td><td><span class="tag limited">Season of Snowfall (Limited)</span> Free to recruit until <strong>Feb 22, 2027 (05:59:59 UTC+8)</strong></td></tr>
@@ -3124,7 +3124,7 @@ def build_medowlyn() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="furniture-quest">
       <h2>Prepare Medowlyn's Furniture &amp; Furniture Wishes (3 Items)</h2>
-      <p class="pp-prose">After Medowlyn moves onto your planet and requests help decorating her afternoon tea room, gather these three exact pieces (Community-Verified from Version 1.0 walkthroughs):</p>
+      <p class="pp-prose">After Medowlyn moves onto your planet and requests help decorating her afternoon tea room, gather these three exact pieces (Community-Reported from Version 1.0 walkthroughs):</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Required Item</th><th>Where to Get It</th><th>Cost / Notes</th></tr></thead>
@@ -3227,7 +3227,7 @@ def build_heyu() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <div class="table-wrap" id="profile">
       <table>
-        <thead><tr><th>Attribute</th><th>Verified Details</th></tr></thead>
+        <thead><tr><th>Attribute</th><th>Details</th></tr></thead>
         <tbody>
           <tr><td><strong>Name &amp; Official Role</strong></td><td><div class="avatar-cell"><img src="/assets/petit-planet/avatars/heyu.webp" width="52" height="52" alt="" fetchpriority="high"><div><span class="avatar-name">Heyu (ホーユイ)</span><span class="avatar-role">Hot Spring Innkeeper · "Toss Some Cumin into the Hot Spring, and Let the Way Commune with Nature" (Official)</span></div></div></td></tr>
           <tr><td><strong>Availability</strong></td><td><span class="tag limited">Season of Snowfall (Limited)</span> Free to recruit until <strong>Feb 22, 2027 (05:59:59 UTC+8)</strong></td></tr>
@@ -3731,6 +3731,10 @@ def build_map() -> tuple[str, list[tuple[str, str]], list[str]]:
           <div class="pp-chunk-cell is-active is-safe" data-chunk-cell="2"><span class="pp-chunk-name">Chunk A2 (16×16)</span><span class="pp-chunk-load">6,110 / 10,000</span><span class="pp-chunk-tag">61% used</span></div>
           <div class="pp-chunk-cell is-idle" data-chunk-cell="3"><span class="pp-chunk-name">Chunk B1 (16×16)</span><span class="pp-chunk-load">0 / 10,000</span><span class="pp-chunk-tag">Reserve chunk</span></div>
           <div class="pp-chunk-cell is-idle" data-chunk-cell="4"><span class="pp-chunk-name">Chunk B2 (16×16)</span><span class="pp-chunk-load">0 / 10,000</span><span class="pp-chunk-tag">Reserve chunk</span></div>
+        </div>
+        <div class="pp-planner-share">
+          <button type="button" id="pp-copy-share" class="pp-share-btn">Copy Share Link</button>
+          <span id="pp-share-status" class="pp-share-status" aria-live="polite">Share this exact layout via URL parameters (no login or cookies required).</span>
         </div>
         <p class="pp-planner-footnote">Community-reported load weights used for planning: ~{MAP_LOAD_WEIGHTS['crop']} per crop plot, ~{MAP_LOAD_WEIGHTS['tree']} per tree (375–400 range), ~{MAP_LOAD_WEIGHTS['fence']} per fence/bridge estimate, ~{MAP_LOAD_WEIGHTS['decor']} per small decor item. Verify exact chunk usage in-game via Planetmaker's <strong>Area Load</strong> gauge.</p>
       </div>

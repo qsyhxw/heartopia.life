@@ -275,9 +275,73 @@
     });
   });
 
+  var copyShareBtn = document.getElementById('pp-copy-share');
+  var shareStatus = document.getElementById('pp-share-status');
+
+  function buildShareUrl() {
+    var st = getState();
+    var sp = new URLSearchParams();
+    if (st.preset) {
+      sp.set('preset', st.preset);
+    } else {
+      sp.set('level', String(st.level));
+      sp.set('crops', String(st.crops));
+      sp.set('trees', String(st.trees));
+      sp.set('fences', String(st.fences));
+      sp.set('decor', String(st.decor));
+      sp.set('chunks', String(st.chunks));
+    }
+    var base = window.location.origin + window.location.pathname;
+    return base + '?' + sp.toString() + '#planner-tool';
+  }
+
+  function syncHistoryUrl() {
+    try {
+      if (window.history && typeof window.history.replaceState === 'function') {
+        var url = buildShareUrl();
+        window.history.replaceState(null, '', url.slice(window.location.origin.length));
+      }
+    } catch (e) {}
+  }
+
+  if (copyShareBtn) {
+    copyShareBtn.addEventListener('click', function () {
+      var shareUrl = buildShareUrl();
+      syncHistoryUrl();
+      var onCopied = function () {
+        copyShareBtn.textContent = 'Link Copied';
+        if (shareStatus) shareStatus.textContent = 'Share link copied: ' + shareUrl;
+        window.setTimeout(function () {
+          copyShareBtn.textContent = 'Copy Share Link';
+        }, 2000);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(shareUrl).then(onCopied, function () {
+          if (shareStatus) shareStatus.textContent = 'Share URL ready in address bar: ' + shareUrl;
+        });
+      } else {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = shareUrl;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          onCopied();
+        } catch (e) {
+          if (shareStatus) shareStatus.textContent = 'Share URL ready in address bar: ' + shareUrl;
+        }
+      }
+    });
+  }
+
   window.__ppMapPlanner = {
     getState: getState,
-    applyPreset: applyPreset
+    applyPreset: applyPreset,
+    buildShareUrl: buildShareUrl
   };
 
   applyQueryParams();
