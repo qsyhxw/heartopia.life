@@ -1,0 +1,490 @@
+/* Cozy Repair — Full-Bleed Cutting-Mat Workbench Hub Layout (loaded only on /cozy-repair/) */
+.crp-hero-band {
+  background-color: var(--crp-mat);
+  background-image:
+    radial-gradient(circle at 82% 24%, rgba(240, 180, 41, 0.14), transparent 46%),
+    linear-gradient(var(--crp-mat-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--crp-mat-line) 1px, transparent 1px);
+  background-size: auto, 24px 24px, 24px 24px;
+  color: #f7fbfb;
+  border-bottom: 3px solid var(--crp-amber);
+}
+
+.crp-hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 18px 34px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 26px;
+  align-items: center;
+}
+
+.crp-hero-copy {
+  min-width: 0;
+}
+
+.crp-hero-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+}
+
+.crp-hero-tag {
+  background: var(--crp-amber);
+  color: var(--crp-amber-ink);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+.crp-hero-status {
+  color: #d3e5e6;
+  font-weight: 600;
+}
+
+.crp-hero-status .crp-nowrap {
+  white-space: nowrap;
+}
+
+.crp-hero-copy h1 {
+  font-family: "CRDisplay", system-ui, sans-serif;
+  font-size: clamp(1.85rem, 3.4vw, 2.7rem);
+  line-height: 1.12;
+  margin: 0 0 12px;
+  color: #ffffff;
+}
+
+.crp-hero-lead {
+  margin: 0 0 18px;
+  color: #e4f0f0;
+  font-size: 1rem;
+  max-width: 58ch;
+}
+
+.crp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.crp-btn-amber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  background: var(--crp-amber);
+  color: var(--crp-amber-ink);
+  font-weight: 800;
+  text-decoration: none;
+  border: 2px solid var(--crp-amber);
+}
+
+.crp-btn-amber:hover {
+  background: #ffd15c;
+  border-color: #ffd15c;
+  color: var(--crp-amber-ink);
+}
+
+.crp-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  background: rgba(11, 42, 46, 0.72);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid #96c7cc;
+}
+
+.crp-btn-outline:hover {
+  background: #ffffff;
+  color: var(--crp-mat-deep);
+}
+
+.crp-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.crp-stat-box {
+  background: rgba(11, 42, 46, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.crp-stat-box strong {
+  display: block;
+  font-family: "CRDisplay", system-ui, sans-serif;
+  font-size: 1.15rem;
+  color: var(--crp-amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.crp-stat-box span {
+  display: block;
+  font-size: 0.78rem;
+  color: #d3e5e6;
+}
+
+.crp-hero-visual {
+  background: var(--crp-mat-deep);
+  border: 2px solid rgba(240, 180, 41, 0.55);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+
+.crp-hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+}
+
+.crp-hero-plate {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.crp-hero-plate div {
+  background: var(--crp-mat-deep);
+  padding: 9px 10px;
+  text-align: center;
+}
+
+.crp-hero-plate b {
+  display: block;
+  font-size: 0.84rem;
+  color: #ffffff;
+}
+
+.crp-hero-plate span {
+  display: block;
+  font-size: 0.74rem;
+  color: #c7e0e2;
+}
+
+/* Hub Content Shell */
+.crp-hub-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 26px 18px 42px;
+}
+
+.crp-hub-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.crp-hub-heading h2 {
+  font-family: "CRDisplay", system-ui, sans-serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  margin: 0;
+  color: var(--crp-ink);
+}
+
+.crp-hub-heading p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--crp-muted);
+}
+
+/* Asymmetric Workbench Ticket Grid: 2 Leads + 4 Compact Entities + 3 Wide Specials */
+.crp-workbench-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.crp-entry-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--crp-surface);
+  border: 1.5px solid var(--crp-line);
+  border-radius: 8px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--crp-ink);
+  box-shadow: var(--crp-shadow);
+  min-width: 0;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.crp-entry-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--crp-accent);
+  color: var(--crp-ink);
+}
+
+.crp-entry-lead {
+  grid-column: span 6;
+  border-top: 4px solid var(--crp-mat);
+}
+
+.crp-entry-entity {
+  grid-column: span 3;
+  border-top: 4px solid var(--crp-accent);
+}
+
+.crp-entry-wide {
+  grid-column: span 4;
+  border-top: 4px solid var(--crp-amber);
+}
+
+.crp-entry-thumb {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  background: var(--crp-mat);
+}
+
+.crp-entry-entity .crp-entry-thumb {
+  height: 138px;
+}
+
+.crp-entry-body {
+  padding: 14px 15px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.crp-entry-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  min-width: 0;
+}
+
+.crp-entry-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  border: 1.5px solid var(--crp-line);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.crp-entry-kicker {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--crp-accent);
+}
+
+.crp-entry-title {
+  font-family: "CRDisplay", system-ui, sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.24;
+  color: var(--crp-ink);
+  overflow-wrap: anywhere;
+}
+
+.crp-entry-desc {
+  margin: 0 0 12px;
+  font-size: 0.89rem;
+  color: var(--crp-muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.crp-entry-cta {
+  margin-top: auto;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--crp-accent);
+}
+
+/* Live Data Preview Split */
+.crp-preview-split {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.crp-panel {
+  background: var(--crp-surface);
+  border: 1.5px solid var(--crp-line);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: var(--crp-shadow);
+  min-width: 0;
+}
+
+.crp-panel h2 {
+  font-family: "CRDisplay", system-ui, sans-serif;
+  font-size: 1.22rem;
+  margin: 0 0 12px;
+  color: var(--crp-ink);
+}
+
+.crp-quick-filter-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.crp-quick-filter-row a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--crp-tint);
+  border: 1.5px solid var(--crp-line);
+  color: var(--crp-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+
+.crp-quick-filter-row a:hover {
+  border-color: var(--crp-accent);
+  color: var(--crp-accent-dark);
+}
+
+.crp-patch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.crp-patch-list li {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--crp-canvas);
+  border-left: 3px solid var(--crp-accent);
+  font-size: 0.9rem;
+}
+
+.crp-patch-date {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--crp-mat);
+  background: var(--crp-tint);
+  padding: 1px 7px;
+  border-radius: 4px;
+  margin-right: 6px;
+}
+
+@media (max-width: 980px) {
+  .crp-hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .crp-entry-lead {
+    grid-column: span 12;
+  }
+  .crp-entry-entity {
+    grid-column: span 6;
+  }
+  .crp-entry-wide {
+    grid-column: span 6;
+  }
+  .crp-preview-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .crp-hero-inner {
+    padding: 12px 13px 14px;
+    gap: 10px;
+  }
+  .crp-hero-kicker {
+    margin-bottom: 6px;
+    gap: 5px;
+    font-size: 0.74rem;
+  }
+  .crp-hero-copy h1 {
+    font-size: 1.52rem;
+    margin-bottom: 6px;
+  }
+  .crp-hero-lead {
+    font-size: 0.86rem;
+    line-height: 1.42;
+    margin-bottom: 10px;
+  }
+  .crp-hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .crp-btn-amber,
+  .crp-btn-outline {
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    text-align: center;
+  }
+  .crp-stat-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .crp-stat-box {
+    padding: 6px 8px;
+  }
+  .crp-stat-box strong {
+    font-size: 0.96rem;
+  }
+  .crp-stat-box span {
+    font-size: 0.72rem;
+  }
+  .crp-hero-visual img {
+    max-height: 126px;
+  }
+  .crp-hero-plate div {
+    padding: 5px 4px;
+  }
+  .crp-hero-plate b {
+    font-size: 0.76rem;
+  }
+  .crp-hero-plate span {
+    font-size: 0.68rem;
+  }
+  .crp-hub-shell {
+    padding: 14px 12px 30px;
+  }
+  .crp-entry-entity,
+  .crp-entry-wide {
+    grid-column: span 12;
+  }
+  .crp-quick-filter-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
