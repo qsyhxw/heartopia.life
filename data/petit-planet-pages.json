@@ -1483,7 +1483,7 @@
     },
     {
       "name": "Di San Xian",
-      "level": 1,
+      "level": null,
       "unlock_label": "Secret Recipe (Heyu Bond Lv. 3)",
       "cookware": "Cooking Pot",
       "cookware_key": "pot",
@@ -1495,7 +1495,7 @@
     },
     {
       "name": "Cloudlet Cookies",
-      "level": 4,
+      "level": null,
       "unlock_label": "Secret Recipe (Medowlyn Bond Lv. 3 · Oven)",
       "cookware": "Oven",
       "cookware_key": "oven",

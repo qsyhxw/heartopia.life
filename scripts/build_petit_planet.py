@@ -1942,10 +1942,13 @@ def build_recipes() -> tuple[str, list[tuple[str, str]], list[str]]:
         hot_tag = ' <span class="tag starter">Popular</span>' if r.get("hot") else ""
         row_slug = re.sub(r"[^a-z0-9]+", "-", r["name"].lower()).strip("-")
         aliases = f' {r["aliases"]}' if r.get("aliases") else ""
-        unlock_tag = r.get("unlock_label") or f'Chef Lv. {r["level"]} · {r["tier"]}'
-        search_blob = f'{r["name"]} {r["cookware"]} Lv.{r["level"]} {r["tier"]} {unlock_tag} {r["ingredients"]} {r["effect"]}{aliases}'
+        lv_val = r.get("level")
+        lv_attr = "" if lv_val is None else str(lv_val)
+        lv_token = "" if lv_val is None else f" Lv.{lv_val}"
+        unlock_tag = r.get("unlock_label") or (f'Chef Lv. {lv_val} · {r["tier"]}' if lv_val is not None else r["tier"])
+        search_blob = f'{r["name"]} {r["cookware"]}{lv_token} {r["tier"]} {unlock_tag} {r["ingredients"]} {r["effect"]}{aliases}'
         rows.append(
-            f'<tr id="{esc(row_slug)}" data-recipe-row="1" data-order="{idx}" data-name="{esc(r["name"])}" data-level="{r["level"]}" data-strength="{r["strength"]}" data-cookware="{esc(r["cookware_key"])}" data-search="{esc(search_blob)}">'
+            f'<tr id="{esc(row_slug)}" data-recipe-row="1" data-order="{idx}" data-name="{esc(r["name"])}" data-level="{esc(lv_attr)}" data-strength="{r["strength"]}" data-cookware="{esc(r["cookware_key"])}" data-search="{esc(search_blob)}">'
             f'<td><strong>{esc(r["name"])}</strong>{hot_tag}<br><small>{esc(unlock_tag)}</small></td>'
             f'<td><span class="tag {badge_cls}">{esc(r["cookware"])}</span></td>'
             f'<td>{esc(r["ingredients"])}</td>'
@@ -3046,7 +3049,7 @@ def build_medowlyn() -> tuple[str, list[tuple[str, str]], list[str]]:
         ),
         (
             "How do you complete The Drifting Plushie quest for Medowlyn?",
-            "After your second Starsea encounter raises Medowlyn to Bond Lv. 2 and starts The Runaway Plushie at the Tea Party / The Drifting Plushie, return to your own home planet and walk along the beach shoreline to pick up the Washed-Ashore Plushie. Open Starcove to invite Medowlyn over and hand it back to reach Bond Lv. 3 and unlock Invite to Move In.",
+            "According to Version 1.0 community-reported walkthroughs, after your second Starsea encounter raises Medowlyn to Bond Lv. 2 and starts The Runaway Plushie at the Tea Party / The Drifting Plushie, return to your own home planet and walk along the beach shoreline to pick up the Washed-Ashore Plushie. Open Starcove to invite Medowlyn over and hand it back to reach Bond Lv. 3 and unlock Invite to Move In.",
         ),
         (
             "What are Medowlyn's loved gifts and what should you avoid?",
@@ -3206,7 +3209,7 @@ def build_heyu() -> tuple[str, list[tuple[str, str]], list[str]]:
         ),
         (
             "How do you invite Heyu to move in and finish As My Heart Desired?",
-            "Meet Heyu twice during Starsea Voyages to reach Bond Lv. 2 and unlock his Bond Memo As My Heart Desired (this also locks in his seasonal invite before Feb 22). Buy a beach lounger from Glenn's Goods, place it on your home planet's beach, invite Heyu via Starcove, and talk to him to reach Bond Lv. 3, then claim his Building Kit from Mobai.",
+            "Official Season of Snowfall rules require meeting Heyu twice during Starsea Voyages and reaching Bond Lv. 2 before Feb 22, 2027 (UTC+8) to keep invite eligibility. According to Version 1.0 community-reported walkthroughs for his Bond Memo As My Heart Desired, buy a beach lounger from Glenn's Goods, place it on your home planet's beach, invite Heyu via Starcove, and talk to him to reach Bond Lv. 3, then claim his Building Kit from Mobai.",
         ),
         (
             "What are Heyu's favorite gifts and what items does he dislike?",

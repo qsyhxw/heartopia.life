@@ -18,7 +18,13 @@
         return (a.getAttribute("data-name") || "").localeCompare(b.getAttribute("data-name") || "");
       }
       if (mode === "level-asc") {
-        return (Number(a.getAttribute("data-level") || 0) - Number(b.getAttribute("data-level") || 0)) ||
+        var laRaw = a.getAttribute("data-level");
+        var lbRaw = b.getAttribute("data-level");
+        var la = laRaw ? Number(laRaw) : Number.POSITIVE_INFINITY;
+        var lb = lbRaw ? Number(lbRaw) : Number.POSITIVE_INFINITY;
+        if (isNaN(la)) la = Number.POSITIVE_INFINITY;
+        if (isNaN(lb)) lb = Number.POSITIVE_INFINITY;
+        return (la - lb) ||
           (a.getAttribute("data-name") || "").localeCompare(b.getAttribute("data-name") || "");
       }
       if (mode === "strength-desc") {
