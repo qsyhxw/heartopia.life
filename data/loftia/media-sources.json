@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "assets": [
     {
       "file": "assets/loftia/world.jpg",
@@ -251,6 +251,11 @@
       "file": "assets/loftia/frames/official-garden-beds-trellises-island.webp",
       "role": "Steam AppID 2320980 official screenshot #13 (Island Garden Beds, climbing grape Trellises, and cliffside Wind Turbines)",
       "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2320980/47a117bd996b81a153902ce78cd2bfdeec7e0b0d/ss_47a117bd996b81a153902ce78cd2bfdeec7e0b0d.1920x1080.jpg?t=1797992159 (reviewed 2026-12-30, 960x540 WebP)"
+    },
+    {
+      "file": "assets/loftia/frames/steam-mac-sysreq-en.webp",
+      "role": "Official English Steam store macOS system requirements panel (Apple Silicon M2 minimum, Intel Macs not supported)",
+      "source": "https://store.steampowered.com/app/2320980/Loftia/?l=english macOS tab captured 2026-12-31 (780x356 WebP)"
     }
   ]
 }

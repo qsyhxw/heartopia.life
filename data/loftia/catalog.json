@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-30",
-  "updatedLabel": "December 30, 2026",
+  "updated": "2026-12-31",
+  "updatedLabel": "December 31, 2026",
   "patch": "Frosted Skies · Patch #6",
   "priceUsd": "$29.99",
   "saleStatusLabel": "$23.99 (20% off; reg. $29.99)",
@@ -5486,6 +5486,585 @@
       "station": "Project Station Lv.2 (2 Energy)",
       "materials": "10 Clay, 16 Scrap Wood",
       "effect": "Overhead arch trellis for vertical gardening walkways and decorative island entrances (uses Trellises Permit slots)."
+    }
+  ],
+  "downloadChannels": [
+    {
+      "platform": "Windows PC (Steam)",
+      "icon": "propeller",
+      "status": "Official Download Live",
+      "badge": "default",
+      "pricing": "$29.99 USD reg. ($23.99 Winter Sale -20% through Jan 4, 2027)",
+      "notes": "Official primary PC storefront; 10 GB storage, full controller support, Family Sharing, crossplay with Epic & macOS."
+    },
+    {
+      "platform": "Windows PC (Epic Games Store)",
+      "icon": "circuit-boards",
+      "status": "Official Download Live",
+      "badge": "default",
+      "pricing": "$29.99 USD base buy-to-play",
+      "notes": "Official storefront at store.epicgames.com/p/loftia-2b7234; shares the same live MMO servers as Steam and macOS."
+    },
+    {
+      "platform": "macOS (Apple Silicon M2+)",
+      "icon": "memory-tiles",
+      "status": "Official Download Live",
+      "badge": "default",
+      "pricing": "$29.99 USD ($23.99 on Steam through Jan 4, 2027)",
+      "notes": "Requires macOS 14.5 Sonoma+ and Apple M2 or newer (M2 Pro recommended). Available via Steam and Epic Games Store."
+    },
+    {
+      "platform": "Intel-based Macs",
+      "icon": "rusted-metal",
+      "status": "Not Supported",
+      "badge": "rare",
+      "pricing": "N/A",
+      "notes": "Steam official macOS specs explicitly state Intel-based Macs are not supported; Apple Silicon chip is mandatory."
+    },
+    {
+      "platform": "Steam Deck",
+      "icon": "hammer",
+      "status": "Official Support via Steam",
+      "badge": "default",
+      "pricing": "$29.99 USD ($23.99 Steam Sale through Jan 4, 2027)",
+      "notes": "Download from Steam on Deck; native controller HUD built in (recommended 30 FPS cap)."
+    },
+    {
+      "platform": "Nintendo Switch",
+      "icon": "scrambled-coordinates",
+      "status": "Planned for 2027",
+      "badge": "uncommon",
+      "pricing": "TBA (NSO required online)",
+      "notes": "Confirmed 2027 console launch; no eShop pre-download or exact price announced as of Dec 31, 2026."
+    },
+    {
+      "platform": "Android / iOS / APK (Mobile)",
+      "icon": "locator",
+      "status": "No Mobile Version / No APK",
+      "badge": "rare",
+      "pricing": "N/A",
+      "notes": "No official Google Play, App Store, or APK release exists. Avoid unofficial APK sites; stream from PC via Steam Link instead."
+    }
+  ],
+  "regionalPrices": [
+    {
+      "region": "United States (US)",
+      "currency": "USD",
+      "cat": "americas",
+      "usdSort": 2399,
+      "regular": "$29.99",
+      "sale": "$23.99 (-20%)",
+      "icon": "propeller",
+      "notes": "Steam Winter Sale runs through Jan 4, 2027 (1:00 PM EST); same $29.99 base price on Epic Games Store."
+    },
+    {
+      "region": "Brazil (Brasil / PT-BR)",
+      "currency": "BRL",
+      "cat": "americas",
+      "usdSort": 1420,
+      "regular": "R$ 88,99",
+      "sale": "R$ 71,19 (-20%)",
+      "icon": "pineapple",
+      "notes": "Buy-to-play (jogo pago, não gratuito) with official Português (Brasil) UI & subtitles; Winter Sale ends Jan 4, 2027."
+    },
+    {
+      "region": "Canada (CA)",
+      "currency": "CAD",
+      "cat": "americas",
+      "usdSort": 2240,
+      "regular": "CDN$ 39.99",
+      "sale": "CDN$ 31.99 (-20%)",
+      "icon": "estella-snowy-pine-tree",
+      "notes": "One-time Steam PC/Mac purchase with free Early Access to 1.0 updates and zero monthly subscription."
+    },
+    {
+      "region": "Mexico (MX)",
+      "currency": "MXN",
+      "cat": "americas",
+      "usdSort": 1580,
+      "regular": "Mex$ 399.99",
+      "sale": "Mex$ 319.99 (-20%)",
+      "icon": "chili-pepper",
+      "notes": "Includes Spanish (Latin America) official interface & subtitles; Steam regional pricing."
+    },
+    {
+      "region": "United Kingdom (UK)",
+      "currency": "GBP",
+      "cat": "europe",
+      "usdSort": 2720,
+      "regular": "£26.99",
+      "sale": "£21.59 (-20%)",
+      "icon": "rainbow-trout",
+      "notes": "Live Steam UK pricing (20% Winter Sale discount active through Jan 4, 2027)."
+    },
+    {
+      "region": "European Union (EU)",
+      "currency": "EUR",
+      "cat": "europe",
+      "usdSort": 2430,
+      "regular": "28,99€",
+      "sale": "23,19€ (-20%)",
+      "icon": "tomato-soup",
+      "notes": "Supports French, German, Italian, Spanish (Spain), and Polish alongside English."
+    },
+    {
+      "region": "Australia (AU)",
+      "currency": "AUD",
+      "cat": "apac",
+      "usdSort": 1990,
+      "regular": "A$ 39.99",
+      "sale": "A$ 31.99 (-20%)",
+      "icon": "corroboree-frog",
+      "notes": "Developer Qloud Games is based in Sydney; Steam AU regional pricing with 20% off through Jan 4, 2027."
+    },
+    {
+      "region": "Philippines (PH)",
+      "currency": "PHP",
+      "cat": "apac",
+      "usdSort": 1230,
+      "regular": "P889.99",
+      "sale": "P711.99 (-20%)",
+      "icon": "coconut",
+      "notes": "Live Steam Philippines regional pricing; PC & Apple Silicon Mac."
+    },
+    {
+      "region": "Japan (JP / 日本)",
+      "currency": "JPY",
+      "cat": "apac",
+      "usdSort": 1970,
+      "regular": "¥3,850",
+      "sale": "¥3,080 (-20%)",
+      "icon": "radish-kimchi",
+      "notes": "Official Japanese UI & subtitles included; see our Japanese guide (/loftia/ja/) for Japan store notes."
+    }
+  ],
+  "systemSpecs": [
+    {
+      "tier": "Windows Minimum",
+      "os": "Windows 10 (64-bit)",
+      "cpu": "Intel Core i3-10100F / AMD Ryzen 3 3100",
+      "ram": "8 GB RAM",
+      "gpu": "GTX 1050 / Radeon RX 560 (DX11)",
+      "storage": "10 GB space · Broadband internet required"
+    },
+    {
+      "tier": "Windows Recommended",
+      "os": "Windows 11 (64-bit)",
+      "cpu": "Intel Core i5-12600K / AMD Ryzen 5 5600",
+      "ram": "16 GB RAM",
+      "gpu": "GTX 1660 / Radeon RX 5600 XT (DX12)",
+      "storage": "10 GB space · Broadband internet required"
+    },
+    {
+      "tier": "macOS Minimum (Apple Silicon)",
+      "os": "macOS 14.5 Sonoma or later",
+      "cpu": "Apple M2 chip",
+      "ram": "8 GB RAM (close background apps)",
+      "gpu": "Integrated Apple M2 GPU",
+      "storage": "10 GB space · Active cooling recommended; MacBook Air may need lower settings"
+    },
+    {
+      "tier": "macOS Recommended (Apple Silicon)",
+      "os": "macOS 15 Sequoia or later",
+      "cpu": "Apple M2 Pro chip",
+      "ram": "16 GB RAM",
+      "gpu": "Integrated Apple M2 Pro GPU",
+      "storage": "10 GB space · Active cooling recommended for sustained sessions"
+    },
+    {
+      "tier": "Intel-based Macs",
+      "os": "Not Supported",
+      "cpu": "Intel x86 Mac CPUs excluded",
+      "ram": "N/A",
+      "gpu": "N/A",
+      "storage": "Official Steam store note: requires Apple Silicon; Intel Macs are not supported"
+    }
+  ],
+  "researchStationsSummary": [
+    {
+      "station": "Central Lake Research Station",
+      "icon": "rainbow-trout",
+      "district": "The Hanging Gardens (Central Lake)",
+      "unlock": "Complete Field Research main quest",
+      "scope": "3 pages · 8 bundles",
+      "keyUnlocks": "Project/Refining/Carpentry/Tailoring Lv.2, Hammer Lv.2, Pruners Lv.2, Bounce Shoes, Small Hydro/Biofuel, Medium Solar Panel"
+    },
+    {
+      "station": "Community Farms Research Station",
+      "icon": "pineapple",
+      "district": "The Hanging Gardens (Community Farms)",
+      "unlock": "Complete Field Research main quest",
+      "scope": "1 page · 4 bundles",
+      "keyUnlocks": "Trowel, Advanced Watering Can, Beehive, Straight & Arched Trellis, and Drip Irrigator (Page 1 reward)"
+    },
+    {
+      "station": "Overgrowth Research Station",
+      "icon": "bioluminescent-ivy",
+      "district": "The Hanging Gardens (Overgrowth)",
+      "unlock": "Complete Field Research main quest",
+      "scope": "2 pages · 4 bundles",
+      "keyUnlocks": "Tree Plot, Cooking Station Lv.2, Battery Lv.3 (20 Energy), Battery Lv.4 (30 Energy), plus 2 Mastery Points"
+    },
+    {
+      "station": "Museum Research Station",
+      "icon": "rail-boots",
+      "district": "Gridfall (Historical Quarter / Museum)",
+      "unlock": "Unlock Gridfall & Museum intro (Main Quest #21)",
+      "scope": "3 pages · 10 bundles",
+      "keyUnlocks": "Hammer Lv.3, Pruners Lv.3, Refining/Carpentry/Tailoring/Cooking Lv.3, Rail Boots, Collector Rod Lv.2, Medium Hydro/Biofuel, Seed Maker"
+    }
+  ],
+  "researchBundles": [
+    {
+      "bundle": "Anadromous Odyssey",
+      "icon": "atlantic-sturgeon",
+      "station": "Central Lake",
+      "cat": "central-lake",
+      "page": "Page 1",
+      "order": 1,
+      "donations": "Allis Shad ×1, Atlantic Salmon ×1, Atlantic Sturgeon ×1, Rainbow Trout ×1",
+      "unlock": "Project Station Lvl.2 (Recipe)",
+      "notes": "Top early priority: finishes Page 1 alone to also award Refining Station Lvl.2 (Recipe)."
+    },
+    {
+      "bundle": "Heavy-Weight Titans",
+      "icon": "hammer-lv-2",
+      "station": "Central Lake",
+      "cat": "central-lake",
+      "page": "Page 2",
+      "order": 2,
+      "donations": "Seventyfour Seabream ×1, Nassau Grouper ×1, Giant Sea Bass ×1, Southern Bluefin Tuna ×1",
+      "unlock": "Hammer Lv.2",
+      "notes": "Essential upgrade to break mid-tier nodes and unlock Gridfall salvage chains."
+    },
+    {
+      "bundle": "Murky Waters",
+      "icon": "pruners-lv-2",
+      "station": "Central Lake",
+      "cat": "central-lake",
+      "page": "Page 2",
+      "order": 3,
+      "donations": "Spring Pygmy Sunfish ×1, Dalhousie Catfish ×1, Moapa Dace ×1, Red Handfish ×1",
+      "unlock": "Pruners Lv.2",
+      "notes": "Required to harvest Bioluminescent Ivy and higher-tier botanical nodes in Overgrowth."
+    },
+    {
+      "bundle": "Craftcore",
+      "icon": "rubber",
+      "station": "Central Lake",
+      "cat": "central-lake",
+      "page": "Page 2",
+      "order": 4,
+      "donations": "Plank ×1, Plastic Sheet ×1, Metal Plate ×1, Rubber ×1",
+      "unlock": "Carpentry Station Lvl.2 (Recipe)",
+      "notes": "All 4 refined materials come from early Refining Station workflows."
+    },
+    {
+      "bundle": "Eco Weave",
+      "icon": "rattan",
+      "station": "Central Lake",
+      "cat": "central-lake",
+      "page": "Page 2",
+      "order": 5,
+      "donations": "Plant Fiber ×1, Rattan ×1, Jute Fabric ×1, Linen ×1",
+      "unlock": "Tailoring Station Lvl.2 (Recipe)",
+      "notes": "Completing all 4 Page 2 bundles grants Bounce Shoes as the Page 2 completion reward."
+    },
+    {
+      "bundle": "Masters of Disguise",
+      "icon": "small-hydro-station",
+      "station": "Central Lake",
+      "cat": "central-lake",
+      "page": "Page 3",
+      "order": 6,
+      "donations": "European Mudminnow ×3, Bia Goby ×3, Splendid Toadfish ×3, Leafy Sea Dragon ×3",
+      "unlock": "Small Hydro Station",
+      "notes": "10-Energy rainy/snowy weather generator crafted at Project Station Lv.2."
+    },
+    {
+      "bundle": "Still Standing",
+      "icon": "small-biofuel-station",
+      "station": "Central Lake",
+      "cat": "central-lake",
+      "page": "Page 3",
+      "order": 7,
+      "donations": "Japanese Spiky Sea Cucumber ×3, Bahia Brain Coral ×3, Ivell's Sea Anemone ×3, Sunflower Sea Star ×3",
+      "unlock": "Small Biofuel Station",
+      "notes": "Weather-independent Algae battery charger for instant refills."
+    },
+    {
+      "bundle": "Land and Lake",
+      "icon": "medium-solar-panel",
+      "station": "Central Lake",
+      "cat": "central-lake",
+      "page": "Page 3",
+      "order": 8,
+      "donations": "Corroboree Frog ×3, Green Turtle ×3, Hawksbill Turtle ×3, Splendid Poison Frog ×3",
+      "unlock": "Medium Solar Panel",
+      "notes": "Needs Battery Lv.2 (7 Energy) to craft; clearing Page 3 also awards Mannequin."
+    },
+    {
+      "bundle": "Root Veggies",
+      "icon": "carrot",
+      "station": "Community Farms",
+      "cat": "community-farms",
+      "page": "Page 1",
+      "order": 9,
+      "donations": "Carrot ×1, Potato ×1, Onion ×1",
+      "unlock": "Trowel",
+      "notes": "Easiest early crop bundle using starter seeds from Hazel's Seed Shop."
+    },
+    {
+      "bundle": "Seedy Stories",
+      "icon": "watermelon",
+      "station": "Community Farms",
+      "cat": "community-farms",
+      "page": "Page 1",
+      "order": 10,
+      "donations": "Eggplant ×1, Tomato ×1, Watermelon ×1",
+      "unlock": "Advanced Watering Can",
+      "notes": "Cuts daily farm watering time across multiple Garden Beds."
+    },
+    {
+      "bundle": "Leafs and Greens",
+      "icon": "cauliflower",
+      "station": "Community Farms",
+      "cat": "community-farms",
+      "page": "Page 1",
+      "order": 11,
+      "donations": "Lettuce ×1, Cauliflower ×1, Wheat ×1",
+      "unlock": "Beehive",
+      "notes": "Opens honey production for higher-tier baking and cooking recipes."
+    },
+    {
+      "bundle": "Sweet and Spicy",
+      "icon": "straight-trellis",
+      "station": "Community Farms",
+      "cat": "community-farms",
+      "page": "Page 1",
+      "order": 12,
+      "donations": "Cumin ×1, Cinnamon ×1, Pineapple ×1",
+      "unlock": "Straight Trellis + Arched Trellis",
+      "notes": "Finishing all 4 Page 1 bundles unlocks the Drip Irrigator page reward (150% longer moisture)."
+    },
+    {
+      "bundle": "Tropical Sustainability",
+      "icon": "banana",
+      "station": "Overgrowth",
+      "cat": "overgrowth",
+      "page": "Page 1",
+      "order": 13,
+      "donations": "Banana ×3, Cacao ×3, Coconut ×3",
+      "unlock": "Tree Plot",
+      "notes": "Lets you plant fruit trees directly on your floating island."
+    },
+    {
+      "bundle": "Forest Cook",
+      "icon": "blue-cap-mushroom",
+      "station": "Overgrowth",
+      "cat": "overgrowth",
+      "page": "Page 1",
+      "order": 14,
+      "donations": "Oyster Mushrooms ×3, Enoki Mushrooms ×3, Portobello Mushrooms ×3",
+      "unlock": "Cooking Station Lvl.2 (Recipe)",
+      "notes": "Unlocks mid-game +25 to +35 Dew cooking profit dishes."
+    },
+    {
+      "bundle": "Elemental Earth",
+      "icon": "battery-lv-3",
+      "station": "Overgrowth",
+      "cat": "overgrowth",
+      "page": "Page 1",
+      "order": 15,
+      "donations": "Resin ×3, Salt ×3, Bauxite Ore ×3, Copper Scraps ×3, Bioluminescent Ivy ×3",
+      "unlock": "Battery Lv.3",
+      "notes": "Raises battery cap to 20 Energy; completing Overgrowth Page 1 awards 1 Mastery Point."
+    },
+    {
+      "bundle": "Sightless Seekers",
+      "icon": "battery-lv-4",
+      "station": "Overgrowth",
+      "cat": "overgrowth",
+      "page": "Page 2",
+      "order": 16,
+      "donations": "Haditha Cavefish ×5, Blind Cave Eel ×5, Texas Blind Salamander ×5, Blind Cave Brotula ×5",
+      "unlock": "Battery Lv.4",
+      "notes": "Requires 20 total Secret Lake cave catches; awards Battery Lv.4 (30 Energy) + Page 2 Mastery Point."
+    },
+    {
+      "bundle": "Advanced Mechanics",
+      "icon": "hammer-lv-3",
+      "station": "Museum (Gridfall)",
+      "cat": "museum",
+      "page": "Page 1",
+      "order": 17,
+      "donations": "Electronic Scraps ×1, Gears ×1, Rusted Metal ×1, Rust Resistant Alloy ×1",
+      "unlock": "Hammer Lv.3",
+      "notes": "Unlocks top-tier Gridfall salvaging including Pile of Cars for Carbon Fiber."
+    },
+    {
+      "bundle": "Nurturing Nature",
+      "icon": "vines",
+      "station": "Museum (Gridfall)",
+      "cat": "museum",
+      "page": "Page 1",
+      "order": 18,
+      "donations": "Vines ×1, Wild Greens ×1, Cardboard ×1, Sand ×1",
+      "unlock": "Pruners Lv.3",
+      "notes": "Finishing Museum Page 1 (both bundles) awards Refining Station Lvl.3 (Recipe)."
+    },
+    {
+      "bundle": "Sturdy Foundations",
+      "icon": "circuit-boards",
+      "station": "Museum (Gridfall)",
+      "cat": "museum",
+      "page": "Page 2",
+      "order": 19,
+      "donations": "Bricks ×1, Eco Plank ×1, Glass ×1, Circuit Boards ×1",
+      "unlock": "Carpentry Station Lvl.3 (Recipe)",
+      "notes": "Needs Refining Station Lvl.3 outputs for endgame island furniture & structures."
+    },
+    {
+      "bundle": "Thrifty Textiles",
+      "icon": "fabric-scraps",
+      "station": "Museum (Gridfall)",
+      "cat": "museum",
+      "page": "Page 2",
+      "order": 20,
+      "donations": "Seaweed Leather ×1, Upcycled Fabric ×1, Vine Fabric ×1, Cardboard Fabric ×1",
+      "unlock": "Tailoring Station Lvl.3 (Recipe)",
+      "notes": "High-tier crafted fabrics for late-game outfits and decor."
+    },
+    {
+      "bundle": "Urban Eats",
+      "icon": "spinach",
+      "station": "Museum (Gridfall)",
+      "cat": "museum",
+      "page": "Page 2",
+      "order": 21,
+      "donations": "Spinach ×1, Radish ×1, Rice ×1",
+      "unlock": "Cooking Station Lvl.3 (Recipe)",
+      "notes": "Unlocks top +45 Dew profit recipes such as Radish Kimchi and Gimbap."
+    },
+    {
+      "bundle": "Electric Dreams",
+      "icon": "rail-boots",
+      "station": "Museum (Gridfall)",
+      "cat": "museum",
+      "page": "Page 2",
+      "order": 22,
+      "donations": "Used Floppy Disk ×1, Used Game Cartridge ×1, Used Boombox ×1",
+      "unlock": "Rail Boots",
+      "notes": "Top Gridfall mobility unlock (farm Old Earth relics in Urbex); clearing Page 2 awards Display Case."
+    },
+    {
+      "bundle": "Spinning Machines",
+      "icon": "medium-hydro-station",
+      "station": "Museum (Gridfall)",
+      "cat": "museum",
+      "page": "Page 3",
+      "order": 23,
+      "donations": "Used Fidget Spinner ×1, Used Puzzle Cube ×1, Used Gone Fishin' ×1",
+      "unlock": "Medium Hydro Station",
+      "notes": "20-Energy rain/snow generator crafted at Project Station Lv.3."
+    },
+    {
+      "bundle": "Fluffy and Squishy",
+      "icon": "collector-rod",
+      "station": "Museum (Gridfall)",
+      "cat": "museum",
+      "page": "Page 3",
+      "order": 24,
+      "donations": "Used Rubber Duck ×1, Used Lofufu ×1, Used Fooby ×1",
+      "unlock": "Collector Rod Lv.2",
+      "notes": "Upgrades fishing rod performance for rare species and cave pools."
+    },
+    {
+      "bundle": "Groovy Gadgets",
+      "icon": "medium-biofuel-station",
+      "station": "Museum (Gridfall)",
+      "cat": "museum",
+      "page": "Page 3",
+      "order": 25,
+      "donations": "Used Blockia 3310 ×1, Used YouPod ×1, Used Walkboy ×1, Used Game Guy ×1",
+      "unlock": "Medium Biofuel Station",
+      "notes": "20-Energy high-efficiency Algae charger for heavy Lv.3 crafting."
+    },
+    {
+      "bundle": "Toy Friends",
+      "icon": "wheat",
+      "station": "Museum (Gridfall)",
+      "cat": "museum",
+      "page": "Page 3",
+      "order": 26,
+      "donations": "Used Action Figure ×1, Used Ruby Doll ×1, Used Pet Pal ×1",
+      "unlock": "Seed Maker",
+      "notes": "Converts crops into seeds; clearing all 4 Page 3 bundles awards Articulated Mannequin."
+    }
+  ],
+  "researchPageRewards": [
+    {
+      "station": "Central Lake",
+      "page": "Page 1 (1 bundle)",
+      "icon": "gears",
+      "reward": "Refining Station Lvl.2 (Recipe)",
+      "value": "Core progression wall—finish Anadromous Odyssey first to unlock mid-tier refining."
+    },
+    {
+      "station": "Central Lake",
+      "page": "Page 2 (4 bundles)",
+      "icon": "bounce-shoes",
+      "reward": "Bounce Shoes",
+      "value": "Double-jump mobility upgrade for high cliffs, Secret Lake climbs, and Gauntlets."
+    },
+    {
+      "station": "Central Lake",
+      "page": "Page 3 (3 bundles)",
+      "icon": "estella-cozy-couch",
+      "reward": "Mannequin",
+      "value": "Island display stand for showing off crafted or fragment outfits."
+    },
+    {
+      "station": "Community Farms",
+      "page": "Page 1 (4 bundles)",
+      "icon": "drip-irrigator",
+      "reward": "Drip Irrigator",
+      "value": "Keeps watered Garden Beds hydrated 150% longer (manual initial watering still required)."
+    },
+    {
+      "station": "Overgrowth",
+      "page": "Page 1 (3 bundles)",
+      "icon": "propeller",
+      "reward": "Mastery Point",
+      "value": "Bonus skill progression alongside Tree Plot, Cooking Lv.2, and Battery Lv.3."
+    },
+    {
+      "station": "Overgrowth",
+      "page": "Page 2 (1 bundle)",
+      "icon": "battery-lv-4",
+      "reward": "Mastery Point",
+      "value": "Paired with Sightless Seekers (Battery Lv.4, 30 Energy max capacity)."
+    },
+    {
+      "station": "Museum (Gridfall)",
+      "page": "Page 1 (2 bundles)",
+      "icon": "rust-resistant-alloy",
+      "reward": "Refining Station Lvl.3 (Recipe)",
+      "value": "Mandatory endgame refiner for Eco Plank, Circuit Boards, and Carbon Fiber chains."
+    },
+    {
+      "station": "Museum (Gridfall)",
+      "page": "Page 2 (4 bundles)",
+      "icon": "estella-books",
+      "reward": "Display Case",
+      "value": "Island furniture showcase unlocked alongside Rail Boots and Lv.3 Crafting Stations."
+    },
+    {
+      "station": "Museum (Gridfall)",
+      "page": "Page 3 (4 bundles)",
+      "icon": "estella-rocking-chair",
+      "reward": "Articulated Mannequin",
+      "value": "Poseable outfit display unlocked once all 4 Old Earth toy/gadget bundles finish."
     }
   ]
 }

@@ -709,6 +709,78 @@ function renderIrrigationTrellisesTable() {
   return `<div class="table-wrap"><table><thead><tr><th>Farming Item</th><th>Research Unlock</th><th>Craft Cost &amp; Materials</th><th>Actual Effect</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+
+function renderDownloadChannelsTable() {
+  const items = catalog.downloadChannels || [];
+  const rows = items.map(item => {
+    const cls = item.badge && item.badge !== 'default' ? ` ${esc(item.badge)}` : '';
+    return `<tr><td>${iconHtml(item.icon, item.platform)}</td><td><span class="lf-badge${cls}">${esc(item.status)}</span></td><td>${esc(item.pricing)}</td><td>${esc(item.notes)}</td></tr>`;
+  }).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Platform / Channel</th><th>Download Status (Dec 2026)</th><th>Price</th><th>Official Requirements &amp; Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderRegionalPricesTable() {
+  const items = catalog.regionalPrices || [];
+  const amCount = items.filter(r => r.cat === 'americas').length;
+  const euCount = items.filter(r => r.cat === 'europe').length;
+  const apCount = items.filter(r => r.cat === 'apac').length;
+  const rows = items.map((r, idx) => `<tr data-idx="${idx}" data-num="${assertFiniteNum(r.usdSort, `${r.region}.usdSort`)}" data-cat="${esc(r.cat)}"><td>${iconHtml(r.icon, r.region)}</td><td><strong>${esc(r.currency)}</strong></td><td>${esc(r.regular)}</td><td><strong>${esc(r.sale)}</strong></td><td>${esc(r.notes)}</td></tr>`).join('');
+  return `
+  <div class="lf-filter-bar filter-bar" data-table="lf-prices-table">
+    <input type="search" placeholder="Filter ${items.length} Steam regions (e.g., Brazil, BRL, UK, Canada, Philippines, Japan)..." aria-label="Search Loftia regional prices">
+    <select data-sort aria-label="Sort regional prices"><option value="default">Sort: Featured order</option><option value="num-desc">Sort: Highest USD equivalent</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <div class="lf-filter-btns">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${items.length})</button>
+      <button type="button" data-filter="americas" aria-pressed="false">Americas (${amCount})</button>
+      <button type="button" data-filter="europe" aria-pressed="false">Europe (${euCount})</button>
+      <button type="button" data-filter="apac" aria-pressed="false">Asia-Pacific (${apCount})</button>
+    </div>
+    <span class="lf-filter-count" data-count aria-live="polite">${items.length} of ${items.length} entries</span>
+  </div>
+  <div class="table-wrap"><table id="lf-prices-table"><thead><tr><th>Region</th><th>Currency</th><th>Regular Steam Price</th><th>Winter Sale (20% Off)</th><th>Store &amp; Language Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderSystemSpecsTable() {
+  const items = catalog.systemSpecs || [];
+  const rows = items.map(s => `<tr><td><strong>${esc(s.tier)}</strong></td><td>${esc(s.os)}</td><td>${esc(s.cpu)}</td><td>${esc(s.ram)}</td><td>${esc(s.gpu)}</td><td>${esc(s.storage)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Spec Tier</th><th>OS</th><th>Processor</th><th>RAM</th><th>Graphics</th><th>Storage &amp; Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderResearchStationsSummaryTable() {
+  const items = catalog.researchStationsSummary || [];
+  const rows = items.map(s => `<tr><td>${iconHtml(s.icon, s.station)}</td><td>${esc(s.district)}</td><td>${esc(s.unlock)}</td><td><strong>${esc(s.scope)}</strong></td><td>${esc(s.keyUnlocks)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Research Station</th><th>District &amp; Landmark</th><th>Unlock Gate</th><th>Pages / Bundles</th><th>Headline Unlocks</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderResearchBundlesTable() {
+  const items = catalog.researchBundles || [];
+  const clCount = items.filter(b => b.cat === 'central-lake').length;
+  const cfCount = items.filter(b => b.cat === 'community-farms').length;
+  const ogCount = items.filter(b => b.cat === 'overgrowth').length;
+  const muCount = items.filter(b => b.cat === 'museum').length;
+  const rows = items.map((b, idx) => `<tr data-idx="${idx}" data-num="${assertFiniteNum(b.order, `${b.bundle}.order`)}" data-cat="${esc(b.cat)}"><td>${iconHtml(b.icon, b.bundle)}</td><td>${esc(b.station)} · ${esc(b.page)}</td><td>${esc(b.donations)}</td><td><strong>${esc(b.unlock)}</strong></td><td>${esc(b.notes)}</td></tr>`).join('');
+  return `
+  <div class="lf-filter-bar filter-bar" data-table="lf-research-table">
+    <input type="search" placeholder="Search all ${items.length} bundles, fish, crops, relics or unlocks (e.g., Hammer, Rail Boots, Battery, Drip)..." aria-label="Search Loftia Research Station bundles">
+    <select data-sort aria-label="Sort research bundles"><option value="default">Sort: Station &amp; page order</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <div class="lf-filter-btns">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${items.length})</button>
+      <button type="button" data-filter="central-lake" aria-pressed="false">Central Lake (${clCount})</button>
+      <button type="button" data-filter="community-farms" aria-pressed="false">Community Farms (${cfCount})</button>
+      <button type="button" data-filter="overgrowth" aria-pressed="false">Overgrowth (${ogCount})</button>
+      <button type="button" data-filter="museum" aria-pressed="false">Museum (${muCount})</button>
+    </div>
+    <span class="lf-filter-count" data-count aria-live="polite">${items.length} of ${items.length} entries</span>
+  </div>
+  <div class="table-wrap"><table id="lf-research-table"><thead><tr><th>Bundle</th><th>Station &amp; Page</th><th>Required Donations</th><th>Reward Unlock</th><th>Progression Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderResearchPageRewardsTable() {
+  const items = catalog.researchPageRewards || [];
+  const rows = items.map(r => `<tr><td>${iconHtml(r.icon, r.reward)}</td><td><strong>${esc(r.station)}</strong></td><td>${esc(r.page)}</td><td>${esc(r.value)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Page Completion Reward</th><th>Station</th><th>Page Requirement</th><th>Why It Matters</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 const estellaItems = catalog.estellaHolidayShop || [];
 const estellaCountStr = String(estellaItems.length);
 const estellaTotalDewStr = `${estellaItems.reduce((sum, item) => sum + assertFiniteNum(item.priceDew, `${item.name}.priceDew`), 0).toLocaleString('en-US')} Dew`;
@@ -735,6 +807,10 @@ const dailyTasksCountStr = String((catalog.dailyTasks || []).length);
 const petStyleBundlesCountStr = String((catalog.petStyleBundles || []).length);
 const housingPermitsCountStr = String((catalog.housingPermits || []).length);
 const energyStationsCountStr = String((catalog.energyStations || []).length);
+const regionalPricesCountStr = String((catalog.regionalPrices || []).length);
+const researchStationsCountStr = String((catalog.researchStationsSummary || []).length);
+const researchBundlesCountStr = String((catalog.researchBundles || []).length);
+const researchPagesCountStr = String((catalog.researchPageRewards || []).length);
 
 function expandDynamicText(str) {
   return String(str ?? '')
@@ -760,7 +836,11 @@ function expandDynamicText(str) {
     .replaceAll('{{DAILY_TASKS_COUNT}}', dailyTasksCountStr)
     .replaceAll('{{PET_STYLES_COUNT}}', petStyleBundlesCountStr)
     .replaceAll('{{HOUSING_PERMITS_COUNT}}', housingPermitsCountStr)
-    .replaceAll('{{ENERGY_STATIONS_COUNT}}', energyStationsCountStr);
+    .replaceAll('{{ENERGY_STATIONS_COUNT}}', energyStationsCountStr)
+    .replaceAll('{{REGIONAL_PRICES_COUNT}}', regionalPricesCountStr)
+    .replaceAll('{{RESEARCH_STATIONS_COUNT}}', researchStationsCountStr)
+    .replaceAll('{{RESEARCH_BUNDLES_COUNT}}', researchBundlesCountStr)
+    .replaceAll('{{RESEARCH_PAGES_COUNT}}', researchPagesCountStr);
 }
 
 function expandTokens(html) {
@@ -819,7 +899,13 @@ function expandTokens(html) {
     .replaceAll('{{ENERGY_STATIONS_TABLE}}', renderEnergyStationsTable)
     .replaceAll('{{BATTERY_TIERS_TABLE}}', renderBatteryTiersTable)
     .replaceAll('{{WIND_TURBINE_STAGES_TABLE}}', renderWindTurbineStagesTable)
-    .replaceAll('{{IRRIGATION_TRELLISES_TABLE}}', renderIrrigationTrellisesTable);
+    .replaceAll('{{IRRIGATION_TRELLISES_TABLE}}', renderIrrigationTrellisesTable)
+    .replaceAll('{{DOWNLOAD_CHANNELS_TABLE}}', renderDownloadChannelsTable)
+    .replaceAll('{{REGIONAL_PRICES_TABLE}}', renderRegionalPricesTable)
+    .replaceAll('{{SYSTEM_SPECS_TABLE}}', renderSystemSpecsTable)
+    .replaceAll('{{RESEARCH_STATIONS_SUMMARY_TABLE}}', renderResearchStationsSummaryTable)
+    .replaceAll('{{RESEARCH_BUNDLES_TABLE}}', renderResearchBundlesTable)
+    .replaceAll('{{RESEARCH_PAGE_REWARDS_TABLE}}', renderResearchPageRewardsTable);
 }
 
 const pageBySlug = new Map(pages.map(p => [p.slug, p]));

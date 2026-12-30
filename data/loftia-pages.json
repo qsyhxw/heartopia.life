@@ -7,8 +7,8 @@
   "theme_css": "/assets/loftia/theme.css",
   "hub_css": "/assets/loftia/hub.css",
   "brand_icon": "/assets/loftia/icons/propeller.webp",
-  "updated": "2026-12-30",
-  "updated_label": "December 30, 2026",
+  "updated": "2026-12-31",
+  "updated_label": "December 31, 2026",
   "version": "Frosted Skies · Patch #6",
   "contact_email": "contact@heartopia.life",
   "nav": [
@@ -50,25 +50,25 @@
   ],
   "latest_updates": [
     {
+      "slug": "download",
+      "title": "Loftia Download, Android Status & {{REGIONAL_PRICES_COUNT}}-Region Steam Prices",
+      "date": "2026-12-31",
+      "note": "Official Steam/Epic install, Android/iOS & fake APK safety, Apple Silicon Mac specs & Brazil/UK/CA/PH pricing",
+      "icon": "propeller"
+    },
+    {
+      "slug": "research-stations",
+      "title": "Loftia Research Stations: All {{RESEARCH_STATIONS_COUNT}} Stations & {{RESEARCH_BUNDLES_COUNT}} Bundles",
+      "date": "2026-12-31",
+      "note": "Searchable 26-bundle donation database, 9 page rewards (Refining Lv.2-3, Bounce Shoes, Drip Irrigator) & unlock order",
+      "icon": "hammer-lv-2"
+    },
+    {
       "slug": "wind-turbine",
       "title": "Loftia Wind Turbine & Energy: All {{ENERGY_STATIONS_COUNT}} Stations & Battery",
       "date": "2026-12-30",
       "note": "Build Turbine 3-stage unlock, Solar/Wind/Hydro/Biofuel recipes, Battery Lv.1-4 (7 Energy fix) & Drip Irrigator",
       "icon": "small-wind-turbine"
-    },
-    {
-      "slug": "updates",
-      "title": "Loftia Patch #6 Live (Dec 29): 8 Improvements & 18 Fixes",
-      "date": "2026-12-30",
-      "note": "Personal Storage for Permits & Hydrofarms, offline Island Perks, Compass rework, Rail Boots gate fix & Atlantic Sturgeon",
-      "icon": "memory-tiles"
-    },
-    {
-      "slug": "roadmap",
-      "title": "Loftia 2027 Roadmap: Post-Patch #6 & Early 2027 Tease",
-      "date": "2026-12-30",
-      "note": "Patch #6 live, first big 2027 announcement teased, Study Cafe, Clubs, NPC Friendships & Switch 2027",
-      "icon": "estella-books"
     }
   ],
   "hub_groups": [
@@ -173,6 +173,12 @@
           "icon": "hammer-lv-2"
         },
         {
+          "slug": "research-stations",
+          "title": "Research Stations ({{RESEARCH_BUNDLES_COUNT}})",
+          "summary": "Searchable all {{RESEARCH_STATIONS_COUNT}} stations, {{RESEARCH_BUNDLES_COUNT}} bundles & {{RESEARCH_PAGES_COUNT}} page rewards: Refining Lv.2-3, Bounce Shoes & Rail Boots.",
+          "icon": "hammer-lv-2"
+        },
+        {
           "slug": "rail-boots",
           "title": "Unlock Rail Boots",
           "summary": "Claim Electric Dreams, farm 5 Magnets & 3 Carbon Fiber, and craft at Station Lv.3.",
@@ -244,6 +250,12 @@
           "slug": "platforms",
           "title": "Platforms, Price & Co-op",
           "summary": "PC, Mac, Steam Deck, Switch 2027, $23.99 Steam sale (reg. $29.99), and 2027 future updates roadmap.",
+          "icon": "propeller"
+        },
+        {
+          "slug": "download",
+          "title": "Download, Android & Prices",
+          "summary": "Official PC/Mac/Deck download, no Android APK warning, Apple Silicon specs & {{REGIONAL_PRICES_COUNT}}-region Steam prices.",
           "icon": "propeller"
         },
         {
@@ -377,7 +389,7 @@
       "card": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-30"
+      "updated": "2026-12-31"
     },
     {
       "slug": "fishing",
@@ -390,7 +402,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "related": [
         "map",
         "materials",
@@ -409,7 +421,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "related": [
         "urbex",
         "treasure-chests",
@@ -428,7 +440,7 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-24",
+      "updated": "2026-12-31",
       "related": [
         "carbon-fiber",
         "tools-upgrades",
@@ -485,12 +497,12 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "related": [
-        "item-fragments",
+        "research-stations",
+        "wind-turbine",
         "carbon-fiber",
-        "materials",
-        "rail-boots"
+        "materials"
       ]
     },
     {
@@ -656,12 +668,12 @@
       "card": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "related": [
-        "trading",
+        "download",
         "buying-checklist",
         "steam-deck",
-        "vs-heartopia-palia"
+        "trading"
       ]
     },
     {
@@ -675,7 +687,7 @@
       "card": true,
       "footer": false,
       "plain": false,
-      "updated": "2026-12-27",
+      "updated": "2026-12-31",
       "related": [
         "review",
         "platforms",
@@ -1049,6 +1061,44 @@
         "housing",
         "materials",
         "quests"
+      ]
+    },
+    {
+      "slug": "download",
+      "title": "Loftia Download: PC, Mac, Android Status & Regional Prices",
+      "shortTitle": "Download & Android",
+      "section": "Start",
+      "format": "platform",
+      "icon": "propeller",
+      "nav": false,
+      "card": true,
+      "footer": false,
+      "plain": false,
+      "updated": "2026-12-31",
+      "related": [
+        "platforms",
+        "buying-checklist",
+        "steam-deck",
+        "referral-codes"
+      ]
+    },
+    {
+      "slug": "research-stations",
+      "title": "Loftia Research Stations: All 4 Stations & 26 Bundles",
+      "shortTitle": "Research Stations (26)",
+      "section": "Explore",
+      "format": "database",
+      "icon": "hammer-lv-2",
+      "nav": false,
+      "card": true,
+      "footer": false,
+      "plain": false,
+      "updated": "2026-12-31",
+      "related": [
+        "tools-upgrades",
+        "materials",
+        "fishing",
+        "wind-turbine"
       ]
     }
   ]

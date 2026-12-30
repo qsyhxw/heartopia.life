@@ -332,6 +332,24 @@ if (!Array.isArray(catalog.chestDistricts) || catalog.chestDistricts.length !== 
 if (!Array.isArray(catalog.dailyTasks) || catalog.dailyTasks.length < 7) {
   throw new Error(`catalog.json expected >=7 dailyTasks entries, got ${catalog.dailyTasks?.length}`);
 }
+if (!Array.isArray(catalog.downloadChannels) || catalog.downloadChannels.length !== 7) {
+  throw new Error(`catalog.json expected 7 downloadChannels entries, got ${catalog.downloadChannels?.length}`);
+}
+if (!Array.isArray(catalog.regionalPrices) || catalog.regionalPrices.length !== 9) {
+  throw new Error(`catalog.json expected 9 regionalPrices entries, got ${catalog.regionalPrices?.length}`);
+}
+if (!Array.isArray(catalog.systemSpecs) || catalog.systemSpecs.length !== 5) {
+  throw new Error(`catalog.json expected 5 systemSpecs entries, got ${catalog.systemSpecs?.length}`);
+}
+if (!Array.isArray(catalog.researchStationsSummary) || catalog.researchStationsSummary.length !== 4) {
+  throw new Error(`catalog.json expected 4 researchStationsSummary entries, got ${catalog.researchStationsSummary?.length}`);
+}
+if (!Array.isArray(catalog.researchBundles) || catalog.researchBundles.length !== 26) {
+  throw new Error(`catalog.json expected 26 researchBundles entries, got ${catalog.researchBundles?.length}`);
+}
+if (!Array.isArray(catalog.researchPageRewards) || catalog.researchPageRewards.length !== 9) {
+  throw new Error(`catalog.json expected 9 researchPageRewards entries, got ${catalog.researchPageRewards?.length}`);
+}
 if (!Array.isArray(catalog.energyStations) || catalog.energyStations.length !== 8) {
   throw new Error(`catalog.json expected 8 energyStations entries, got ${catalog.energyStations?.length}`);
 }
@@ -356,7 +374,7 @@ if (!Array.isArray(catalog.furnitureDisposal) || catalog.furnitureDisposal.lengt
 if (!Array.isArray(catalog.petStyleBundles) || catalog.petStyleBundles.length !== 7) {
   throw new Error(`catalog.json expected 7 petStyleBundles entries, got ${catalog.petStyleBundles?.length}`);
 }
-for (const arr of [catalog.urbexThemes, catalog.urbexArtifacts, catalog.gauntlets, catalog.fragmentOutfits, catalog.chestTypes, catalog.chestDistricts, catalog.tradingChannels, catalog.tradingBenchmarks, catalog.dailyTasks, catalog.wishingWellTiers, catalog.petStyleBundles, catalog.housingPermits, catalog.housingOptions, catalog.furnitureDisposal, catalog.energyStations, catalog.batteryTiers, catalog.windTurbineStages, catalog.irrigationTrellises]) {
+for (const arr of [catalog.urbexThemes, catalog.urbexArtifacts, catalog.gauntlets, catalog.fragmentOutfits, catalog.chestTypes, catalog.chestDistricts, catalog.tradingChannels, catalog.tradingBenchmarks, catalog.dailyTasks, catalog.wishingWellTiers, catalog.petStyleBundles, catalog.housingPermits, catalog.housingOptions, catalog.furnitureDisposal, catalog.energyStations, catalog.batteryTiers, catalog.windTurbineStages, catalog.irrigationTrellises, catalog.downloadChannels, catalog.regionalPrices, catalog.researchStationsSummary, catalog.researchBundles, catalog.researchPageRewards]) {
   for (const row of arr || []) {
     if (row.icon && !fs.existsSync(`assets/loftia/icons/${row.icon}.webp`)) {
       throw new Error(`Missing catalog icon file: assets/loftia/icons/${row.icon}.webp`);
@@ -526,7 +544,7 @@ for (const entry of allEntries) {
   if (slug === 'map') {
     if (!html.includes(estellaTotalText)) throw new Error(`${file} missing dynamic Estella total (${estellaTotalText})`);
   }
-  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{ROADMAP_MILESTONES_') || html.includes('{{PATCH_HISTORY_TABLE}}') || html.includes('{{PATCH_CHANGES_') || html.includes('{{MAINTENANCE_TABLE}}') || html.includes('{{EA_PATCH_COUNT}}') || html.includes('{{MONEY_METHODS_TABLE}}') || html.includes('{{SELLING_CHANNELS_TABLE}}') || html.includes('{{MONEY_STATIONS_TABLE}}') || html.includes('{{CARBON_') || html.includes('{{SALVAGE_NODES_TABLE}}') || html.includes('{{REFINING_LV3_TABLE}}') || html.includes('{{MATERIALS_COUNT}}') || html.includes('{{TOOLS_COUNT}}') || html.includes('{{QUESTLINE_') || html.includes('{{MAIN_QUESTS_COUNT}}') || html.includes('{{SIDE_QUESTS_COUNT}}') || html.includes('{{REVIEW_') || html.includes('{{URBEX_') || html.includes('{{GAUNTLETS_') || html.includes('{{FRAGMENT_') || html.includes('{{PET_FRAGMENTS') || html.includes('{{CHEST_') || html.includes('{{TRADING_') || html.includes('{{DAILY_') || html.includes('{{RESET_SCHEDULE') || html.includes('{{WISHING_WELL') || html.includes('{{PET_STYLE') || html.includes('{{PENGUIN_LEVELS') || html.includes('{{PHOTO_MODE') || html.includes('{{HOUSING_') || html.includes('{{FURNITURE_DISPOSAL') || html.includes('{{ENERGY_STATIONS') || html.includes('{{BATTERY_TIERS') || html.includes('{{WIND_TURBINE_STAGES') || html.includes('{{IRRIGATION_TRELLISES')) {
+  if (html.includes('{{ESTELLA_') || html.includes('{{ROADMAP_TABLE}}') || html.includes('{{ROADMAP_MILESTONES_') || html.includes('{{PATCH_HISTORY_TABLE}}') || html.includes('{{PATCH_CHANGES_') || html.includes('{{MAINTENANCE_TABLE}}') || html.includes('{{EA_PATCH_COUNT}}') || html.includes('{{MONEY_METHODS_TABLE}}') || html.includes('{{SELLING_CHANNELS_TABLE}}') || html.includes('{{MONEY_STATIONS_TABLE}}') || html.includes('{{CARBON_') || html.includes('{{SALVAGE_NODES_TABLE}}') || html.includes('{{REFINING_LV3_TABLE}}') || html.includes('{{MATERIALS_COUNT}}') || html.includes('{{TOOLS_COUNT}}') || html.includes('{{QUESTLINE_') || html.includes('{{MAIN_QUESTS_COUNT}}') || html.includes('{{SIDE_QUESTS_COUNT}}') || html.includes('{{REVIEW_') || html.includes('{{URBEX_') || html.includes('{{GAUNTLETS_') || html.includes('{{FRAGMENT_') || html.includes('{{PET_FRAGMENTS') || html.includes('{{CHEST_') || html.includes('{{TRADING_') || html.includes('{{DAILY_') || html.includes('{{RESET_SCHEDULE') || html.includes('{{WISHING_WELL') || html.includes('{{PET_STYLE') || html.includes('{{PENGUIN_LEVELS') || html.includes('{{PHOTO_MODE') || html.includes('{{HOUSING_') || html.includes('{{FURNITURE_DISPOSAL') || html.includes('{{ENERGY_STATIONS') || html.includes('{{BATTERY_TIERS') || html.includes('{{WIND_TURBINE_STAGES') || html.includes('{{IRRIGATION_TRELLISES') || html.includes('{{DOWNLOAD_CHANNELS') || html.includes('{{REGIONAL_PRICES') || html.includes('{{SYSTEM_SPECS') || html.includes('{{RESEARCH_STATIONS') || html.includes('{{RESEARCH_BUNDLES') || html.includes('{{RESEARCH_PAGE_REWARDS')) {
     throw new Error(`Unexpanded dynamic token in ${file}`);
   }
   if (slug === 'urbex') {
@@ -567,6 +585,22 @@ for (const entry of allEntries) {
     }
     if (!html.includes('"@type":"FAQPage"') || !html.includes('/trade') || !html.includes('100 meters')) {
       throw new Error(`${file} missing FAQPage or official trading rules`);
+    }
+  }
+  if (slug === 'download') {
+    for (const secId of ['official-download', 'android-mobile', 'regional-pricing', 'system-requirements', 'faq']) {
+      if (!html.includes(`id="${secId}"`)) throw new Error(`${file} missing required section #${secId}`);
+    }
+    if (!html.includes('"@type":"FAQPage"') || !html.includes('R$ 88,99') || !html.includes('R$ 71,19') || !html.includes('Intel-based Macs are not supported') || !html.includes('steam-mac-sysreq-en.webp')) {
+      throw new Error(`${file} missing FAQPage or verified download / BRL pricing / Apple Silicon Mac facts`);
+    }
+  }
+  if (slug === 'research-stations') {
+    for (const secId of ['station-locations', 'priority-order', 'page-rewards', 'bundle-bottlenecks', 'faq']) {
+      if (!html.includes(`id="${secId}"`)) throw new Error(`${file} missing required section #${secId}`);
+    }
+    if (!html.includes('"@type":"FAQPage"') || !html.includes('All (26)') || !html.includes('Anadromous Odyssey') || !html.includes('Sightless Seekers') || !html.includes('Refining Station Lvl.3')) {
+      throw new Error(`${file} missing FAQPage or verified 26-bundle Research Stations facts`);
     }
   }
   if (slug === 'wind-turbine') {

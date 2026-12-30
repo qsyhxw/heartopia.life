@@ -124,6 +124,10 @@ export function renderHome({headScripts, adUnits}) {
   const petStyleBundlesCount = String((catalog.petStyleBundles || []).length);
   const housingPermitsCount = String((catalog.housingPermits || []).length);
   const energyStationsCount = String((catalog.energyStations || []).length);
+  const regionalPricesCount = String((catalog.regionalPrices || []).length);
+  const researchStationsCount = String((catalog.researchStationsSummary || []).length);
+  const researchBundlesCount = String((catalog.researchBundles || []).length);
+  const researchPagesCount = String((catalog.researchPageRewards || []).length);
   const expandMetricText = s => String(s ?? '')
     .replaceAll('{{ESTELLA_COUNT}}', estellaCount)
     .replaceAll('{{ESTELLA_TOTAL_DEW}}', estellaTotalDew)
@@ -145,7 +149,11 @@ export function renderHome({headScripts, adUnits}) {
     .replaceAll('{{DAILY_TASKS_COUNT}}', dailyTasksCount)
     .replaceAll('{{PET_STYLES_COUNT}}', petStyleBundlesCount)
     .replaceAll('{{HOUSING_PERMITS_COUNT}}', housingPermitsCount)
-    .replaceAll('{{ENERGY_STATIONS_COUNT}}', energyStationsCount);
+    .replaceAll('{{ENERGY_STATIONS_COUNT}}', energyStationsCount)
+    .replaceAll('{{REGIONAL_PRICES_COUNT}}', regionalPricesCount)
+    .replaceAll('{{RESEARCH_STATIONS_COUNT}}', researchStationsCount)
+    .replaceAll('{{RESEARCH_BUNDLES_COUNT}}', researchBundlesCount)
+    .replaceAll('{{RESEARCH_PAGES_COUNT}}', researchPagesCount);
 
   // Compute economy highlights dynamically from catalog.json (M-02)
   const topCrop = [...catalog.crops].sort((a, b) => b.dewPerHour - a.dewPerHour)[0];

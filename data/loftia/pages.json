@@ -24,7 +24,7 @@
     "sections": [
       [
         "What to do with fish in Loftia (can you sell fish?)",
-        "<p>You still cannot sell raw fish directly for cash at regular shops, but the <strong>Frosted Skies update (December 17, 2026)</strong> gave extra catches a repeatable Dew payout alongside core progression:</p><ul><li><strong>Kassim's Wishing Well (Bamboo Forest):</strong> Complete up to <strong>8 daily fish requests</strong> for Dews and varying rewards. You can donate one fish at a time (Kassim checks them and releases them back into the water); completed requests refresh at the next daily reset, while unfinished requests keep their progress.</li><li><strong>Research Station bundles:</strong> Donate species at Central Lake, Overgrowth, and Museum Research Stations to unlock Project Station Lv.2, Refining Station Lv.2, Hammer Lv.2, Pruners Lv.2, and Bounce Shoes.</li><li><strong>Contribution Bins:</strong> Floating Village and district Contribution Bins regularly request specific catches such as Atlantic Salmon and Ivell's Sea Anemone for community rewards.</li><li><strong>Story &amp; quest turn-ins:</strong> Quests such as <em>Blind Date</em> require subterranean catches like Haditha Cavefish.</li></ul><figure><img src=\"/assets/loftia/frames/floating-village-fishing-bin.webp\" alt=\"In-game Floating Village Contribution Bin tracker requesting Ivell Sea Anemone and Atlantic Salmon\" width=\"960\" height=\"600\" loading=\"lazy\"><figcaption>Floating Village Contribution Bin requesting Ivell's Sea Anemone and Atlantic Salmon in Early Access.</figcaption></figure>",
+        "<p>You still cannot sell raw fish directly for cash at regular shops, but the <strong>Frosted Skies update (December 17, 2026)</strong> gave extra catches a repeatable Dew payout alongside core progression:</p><ul><li><strong>Kassim's Wishing Well (Bamboo Forest):</strong> Complete up to <strong>8 daily fish requests</strong> for Dews and varying rewards. You can donate one fish at a time (Kassim checks them and releases them back into the water); completed requests refresh at the next daily reset, while unfinished requests keep their progress.</li><li><strong>Research Station bundles:</strong> Donate species at Central Lake, Overgrowth, and Museum Research Stations to unlock Project Station Lv.2, Refining Station Lv.2, Hammer Lv.2, Pruners Lv.2, and Bounce Shoes.</li><li><strong>Contribution Bins:</strong> Floating Village and district Contribution Bins regularly request specific catches such as Atlantic Salmon and Ivell's Sea Anemone for community rewards.</li><li><strong>Story &amp; quest turn-ins:</strong> Quests such as <em>Blind Date</em> require subterranean catches like Haditha Cavefish.</li></ul><figure><img src=\"/assets/loftia/frames/floating-village-fishing-bin.webp\" alt=\"In-game Floating Village Contribution Bin tracker requesting Ivell Sea Anemone and Atlantic Salmon\" width=\"960\" height=\"600\" loading=\"lazy\"><figcaption>Floating Village Contribution Bin requesting Ivell's Sea Anemone and Atlantic Salmon in Early Access.</figcaption></figure><p>Donating catches to unlock Project Station Lv.2, Hammer Lv.2, Pruners Lv.2, or Battery Lv.4? Check every aquatic bundle side by side on our <a href='/loftia/research-stations/'>Loftia Research Stations &amp; 26 Bundles Database</a>.</p>",
         "what-to-do-with-fish"
       ],
       [
@@ -38,12 +38,12 @@
         "bundles"
       ]
     ],
-    "updated": "December 30, 2026 · Frosted Skies · Patch #6"
+    "updated": "December 31, 2026 · Frosted Skies · Patch #6"
   },
   {
     "slug": "materials",
     "shortTitle": "Materials Database",
-    "updated": "December 24, 2026 · Frosted Skies Update",
+    "updated": "December 31, 2026 · Frosted Skies · Patch #6",
     "format": "database",
     "filterJs": true,
     "title": "Loftia materials chain for ivy, lignin and carbon fiber",
@@ -71,7 +71,7 @@
       ],
       [
         "Carbon Fiber (Fibre), Magnets, and Concrete Jungle routes",
-        "<p><strong>Concrete Jungle</strong> and <strong>Patchwork Plaza</strong> hold Gridfall's rarest upgrade drops. For the full Hammer Lv.3 unlock chain, 2-minute car-pile loop, and all 19 recipe budgets, open our dedicated <a href='/loftia/carbon-fiber/'>Loftia Carbon Fiber (Fibre) farming &amp; budget guide</a>.</p><ul><li><strong>Carbon Fiber (Carbon Fibre):</strong> Cannot be refined. Break Lockbox Hammer nodes (1-2, 20m respawn) and Piles of Cars (2m respawn) with <strong>Hammer Lv.3</strong>, dig Residential Artifacts with the <strong>Locator</strong> (1 each), or claim <strong>3 guaranteed</strong> from <em>The Art of Letting Go (#23)</em>.</li><li><strong>Magnets:</strong> Search old servers behind Gridfall Urbex doors, salvage crates, and Residential or Office artifacts.</li><li><strong>Power Cables &amp; Sand:</strong> Cut Lockbox Pruner nodes (20m respawn) with Pruners Lv.2 or loot cable piles in Concrete Jungle for Power Cables; gather Sand in Gridfall Underground to refine 5 Sand into 1 Glass at Refining Station Lv.3.</li></ul><figure><img src=\"/assets/loftia/frames/locator-recipe-hud.webp\" alt=\"In-game Locator recipe HUD showing 5 Magnets, 2 Carbon Fiber, and 2 Glass for The Art of Letting Go\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>In-game Locator recipe during The Art of Letting Go: 5 Magnets, 2 Carbon Fiber, and 2 Glass.</figcaption></figure><p>Keep your Gridfall crafting budget separate: the <strong>Locator</strong> takes <strong>5 Magnets, 2 Carbon Fiber, and 2 Glass</strong>, <a href='/loftia/rail-boots/'>Rail Boots</a> take <strong>5 Magnets and 3 Carbon Fiber</strong>, and each <a href='/loftia/money-making/#hydrofarms'>Hydrofarm</a> takes <strong>3 Carbon Fiber, 3 Circuit Boards, and 2 Glass</strong>.</p>",
+        "<p><strong>Concrete Jungle</strong> and <strong>Patchwork Plaza</strong> hold Gridfall's rarest upgrade drops. For the full Hammer Lv.3 unlock chain, 2-minute car-pile loop, and all 19 recipe budgets, open our dedicated <a href='/loftia/carbon-fiber/'>Loftia Carbon Fiber (Fibre) farming &amp; budget guide</a>.</p><ul><li><strong>Carbon Fiber (Carbon Fibre):</strong> Cannot be refined. Break Lockbox Hammer nodes (1-2, 20m respawn) and Piles of Cars (2m respawn) with <strong>Hammer Lv.3</strong>, dig Residential Artifacts with the <strong>Locator</strong> (1 each), or claim <strong>3 guaranteed</strong> from <em>The Art of Letting Go (#23)</em>.</li><li><strong>Magnets:</strong> Search old servers behind Gridfall Urbex doors, salvage crates, and Residential or Office artifacts.</li><li><strong>Power Cables &amp; Sand:</strong> Cut Lockbox Pruner nodes (20m respawn) with Pruners Lv.2 or loot cable piles in Concrete Jungle for Power Cables; gather Sand in Gridfall Underground to refine 5 Sand into 1 Glass at Refining Station Lv.3.</li></ul><figure><img src=\"/assets/loftia/frames/locator-recipe-hud.webp\" alt=\"In-game Locator recipe HUD showing 5 Magnets, 2 Carbon Fiber, and 2 Glass for The Art of Letting Go\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>In-game Locator recipe during The Art of Letting Go: 5 Magnets, 2 Carbon Fiber, and 2 Glass.</figcaption></figure><p>Keep your Gridfall crafting budget separate: the <strong>Locator</strong> takes <strong>5 Magnets, 2 Carbon Fiber, and 2 Glass</strong>, <a href='/loftia/rail-boots/'>Rail Boots</a> take <strong>5 Magnets and 3 Carbon Fiber</strong>, and each <a href='/loftia/money-making/#hydrofarms'>Hydrofarm</a> takes <strong>3 Carbon Fiber, 3 Circuit Boards, and 2 Glass</strong>.</p><p>Checking which refined materials and Gridfall salvage unlock Refining Station Lv.2–3 or Hammer Lv.3? See every exact donation across all 4 stations in our <a href='/loftia/research-stations/'>Research Stations &amp; 26 Bundles Guide</a>.</p>",
         "gridfall-materials"
       ],
       [
@@ -427,11 +427,11 @@
       ],
       [
         "Key trade-offs before buying",
-        "<p>Loftia's core loop is deliberately methodical: unlocking higher-tier zones and mobility gear (Bounce Shoes, Locator, Rail Boots) requires completing fishing and material research bundles. Because <strong>no public free demo is active</strong> after the October 2026 Steam Next Fest window ended (see our <a href='/loftia/platforms/#demo-status'>demo status check</a>), review our <a href='/loftia/materials/'>materials chain</a> and <a href='/loftia/tools-upgrades/'>tools upgrade guide</a> first to confirm that step-by-step crafting fits your taste. If you were waiting for a discount, the Steam Winter Sale cuts the $29.99 USD regular price by <strong>20% to $23.99 USD</strong> from December 17, 2026 (1:00 PM EST) to January 4, 2027 (1:00 PM EST).</p><p>Want the full 6-pillar breakdown, <strong>{{REVIEW_EN_PCT}}% Very Positive Steam review score ({{REVIEW_EN_COUNT}} English / {{REVIEW_ALL_COUNT}} total reviews)</strong>, and detailed pros vs. cons? Read our <a href='/loftia/review/'>Loftia Early Access Review</a>, or check upcoming 2027 systems on the <a href='/loftia/roadmap/'>Loftia 2027 Roadmap</a>. Still deciding between cozy MMOs? Compare pricing, platforms, and progression side by side in <a href='/loftia/vs-heartopia-palia/'>Loftia vs Heartopia vs Palia</a>, or inspect system requirements on the <a href='/loftia/platforms/'>platforms page</a>. Check current regional pricing directly on the <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>Loftia Steam Store page ↗</a>.</p>",
+        "<p>Loftia's core loop is deliberately methodical: unlocking higher-tier zones and mobility gear (Bounce Shoes, Locator, Rail Boots) requires completing fishing and material research bundles. Because <strong>no public free demo is active</strong> after the October 2026 Steam Next Fest window ended (see our <a href='/loftia/platforms/#demo-status'>demo status check</a>), review our <a href='/loftia/materials/'>materials chain</a> and <a href='/loftia/tools-upgrades/'>tools upgrade guide</a> first to confirm that step-by-step crafting fits your taste. If you were waiting for a discount, the Steam Winter Sale cuts the $29.99 USD regular price by <strong>20% to $23.99 USD</strong> from December 17, 2026 (1:00 PM EST) to January 4, 2027 (1:00 PM EST).</p><p>Want the full 6-pillar breakdown, <strong>{{REVIEW_EN_PCT}}% Very Positive Steam review score ({{REVIEW_EN_COUNT}} English / {{REVIEW_ALL_COUNT}} total reviews)</strong>, and detailed pros vs. cons? Read our <a href='/loftia/review/'>Loftia Early Access Review</a>, or check upcoming 2027 systems on the <a href='/loftia/roadmap/'>Loftia 2027 Roadmap</a>. Still deciding between cozy MMOs? Compare pricing, platforms, and progression side by side in <a href='/loftia/vs-heartopia-palia/'>Loftia vs Heartopia vs Palia</a>, or inspect system requirements on the <a href='/loftia/platforms/'>platforms page</a>. Check current regional pricing directly on the <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>Loftia Steam Store page ↗</a>.</p><p>Ready to install or checking regional prices (including UK, Canada, Brazil BRL, and Philippines), Apple Silicon Mac compatibility, or Android status? Open our <a href='/loftia/download/'>Loftia Download &amp; 9-Region Pricing Guide</a>.</p>",
         "trade-offs"
       ]
     ],
-    "updated": "December 27, 2026 · Frosted Skies Update"
+    "updated": "December 31, 2026 · Frosted Skies · Patch #6"
   },
   {
     "slug": "review",
@@ -577,7 +577,7 @@
   {
     "slug": "tools-upgrades",
     "shortTitle": "Tools & Stations",
-    "updated": "December 30, 2026 · Frosted Skies · Patch #6",
+    "updated": "December 31, 2026 · Frosted Skies · Patch #6",
     "format": "database",
     "filterJs": true,
     "title": "Loftia Tools & Stations Upgrade Guide (Hammer to Boots)",
@@ -592,15 +592,15 @@
     "caption": "In-game quest HUD tracking Bounce Shoes unlock and crafting during Everything Is Connected.",
     "firstScreenHtml": "{{TOOLS_TABLE}}",
     "related": [
-      "item-fragments",
+      "research-stations",
+      "wind-turbine",
       "carbon-fiber",
-      "materials",
-      "rail-boots"
+      "materials"
     ],
     "sections": [
       [
         "Recommended upgrade order (don't waste scarce materials)",
-        "<ol><li><strong>Refining Station Lv.1 &amp; Glider:</strong> Unlocked automatically during <em>Permission to Glide (#5)</em>.</li><li><strong>Collector Rod:</strong> Claim from Kassim in <em>Fish Are Friends (#12)</em>—you need it immediately for Central Lake research bundles.</li><li><strong>Project Station Lv.2 &amp; Refining Station Lv.2:</strong> Finish <em>Anadromous Odyssey</em> and a full Central Lake research page (build with Copper Scraps, Screws, Scrap Wire, Metal Plate, Plank).</li><li><strong>Hammer Lv.2 &amp; Pruners Lv.2:</strong> Clear <em>Heavy-Weight Titans</em> and <em>Murky Waters</em> to open Overgrowth boulders, Bauxite Ore, Bioluminescent Ivy, and Gridfall <a href='/loftia/materials/#drill-machine-gears'>Drill Machines</a> for Gears.</li><li><strong>Bounce Shoes:</strong> Claim the Central Lake Page 2 completion reward and craft with <strong>2 Aluminium Bar, 10 Resin, and 2 Banana Leather</strong>.</li><li><strong>Project Station Lv.3 &amp; Refining Station Lv.3:</strong> Finish <em>Keeping the Lights On</em> for Project Station Lv.3 (<strong>5 Electronic Scraps, 2 Rusted Metal, 10 Scrap Wire</strong>) and Museum Page 1 for Refining Station Lv.3 (<strong>5 Gears, 5 Magnets, 2 Power Cable</strong>).</li><li><strong>Hammer Lv.3, Locator &amp; Rail Boots:</strong> Clear <em>Advanced Mechanics</em> at the Museum to craft <strong>Hammer Lv.3</strong> (<strong>1 Hammer Lv.2, 5 Electronic Scraps, 3 Rust Resistant Alloy, 1 Lignin</strong>), farm <a href='/loftia/carbon-fiber/'>Carbon Fiber</a> for the <strong>Locator</strong> (5 Magnets, 2 Carbon Fiber, 2 Glass), then spend the 3 quest-reward Carbon Fiber on <a href='/loftia/rail-boots/'>Rail Boots</a> (5 Magnets, 3 Carbon Fiber).</li></ol><figure><img src=\"/assets/loftia/frames/project-station-lv3-ui.webp\" alt=\"In-game Project Station Lv.3 crafting interface displaying Hammer Lv.3 and advanced tool recipes\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Project Station Lv.3 unlocks Hammer Lv.3, Rail Boots, Collector Rod Lv.2, Hydrofarms, and Seed Makers.</figcaption></figure><h3>Endgame Station: Particle Accelerator &amp; Frosted Skies Skins</h3><p>Once you finish the <strong>Build the Dome</strong> World Project (4 stages: 10, 14, 20, and 20 points) and unlock both Project Station Lv.3 and Refining Station Lv.3, you can craft the <strong>Particle Accelerator</strong> (5 Rust Resistant Alloy, 5 Circuit Boards, 10 Power Cable; 10 Energy; Processing Stations permit). It spends 1 Bloom to fuse duplicate outfits into glowing Shiny variants—see our <a href=\"/loftia/item-fragments/#particle-accelerator\">Item Fragments &amp; Particle Accelerator guide</a> before risking rare duplicates. Note that the Loftech and Mushroom Hydrofarms, Solar Panels, and Loftech Beehive added in Frosted Skies are cosmetic station skins for eligible Kickstarter rewards, while the Futuristic Project Station unlocks via the Dome's Community Rewards.</p><p>Need more battery capacity for 7-Energy or 10-Energy station recipes—or want to unlock Small and Medium Wind Turbines? Open our <a href=\"/loftia/wind-turbine/\">Wind Turbine &amp; Energy Stations Guide</a> for all 8 generators, Battery Lv.1–4 upgrades, and Energy Station Permit caps.</p>",
+        "<ol><li><strong>Refining Station Lv.1 &amp; Glider:</strong> Unlocked automatically during <em>Permission to Glide (#5)</em>.</li><li><strong>Collector Rod:</strong> Claim from Kassim in <em>Fish Are Friends (#12)</em>—you need it immediately for Central Lake research bundles.</li><li><strong>Project Station Lv.2 &amp; Refining Station Lv.2:</strong> Finish <em>Anadromous Odyssey</em> and a full Central Lake research page (build with Copper Scraps, Screws, Scrap Wire, Metal Plate, Plank).</li><li><strong>Hammer Lv.2 &amp; Pruners Lv.2:</strong> Clear <em>Heavy-Weight Titans</em> and <em>Murky Waters</em> to open Overgrowth boulders, Bauxite Ore, Bioluminescent Ivy, and Gridfall <a href='/loftia/materials/#drill-machine-gears'>Drill Machines</a> for Gears.</li><li><strong>Bounce Shoes:</strong> Claim the Central Lake Page 2 completion reward and craft with <strong>2 Aluminium Bar, 10 Resin, and 2 Banana Leather</strong>.</li><li><strong>Project Station Lv.3 &amp; Refining Station Lv.3:</strong> Finish <em>Keeping the Lights On</em> for Project Station Lv.3 (<strong>5 Electronic Scraps, 2 Rusted Metal, 10 Scrap Wire</strong>) and Museum Page 1 for Refining Station Lv.3 (<strong>5 Gears, 5 Magnets, 2 Power Cable</strong>).</li><li><strong>Hammer Lv.3, Locator &amp; Rail Boots:</strong> Clear <em>Advanced Mechanics</em> at the Museum to craft <strong>Hammer Lv.3</strong> (<strong>1 Hammer Lv.2, 5 Electronic Scraps, 3 Rust Resistant Alloy, 1 Lignin</strong>), farm <a href='/loftia/carbon-fiber/'>Carbon Fiber</a> for the <strong>Locator</strong> (5 Magnets, 2 Carbon Fiber, 2 Glass), then spend the 3 quest-reward Carbon Fiber on <a href='/loftia/rail-boots/'>Rail Boots</a> (5 Magnets, 3 Carbon Fiber).</li></ol><figure><img src=\"/assets/loftia/frames/project-station-lv3-ui.webp\" alt=\"In-game Project Station Lv.3 crafting interface displaying Hammer Lv.3 and advanced tool recipes\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Project Station Lv.3 unlocks Hammer Lv.3, Rail Boots, Collector Rod Lv.2, Hydrofarms, and Seed Makers.</figcaption></figure><h3>Endgame Station: Particle Accelerator &amp; Frosted Skies Skins</h3><p>Once you finish the <strong>Build the Dome</strong> World Project (4 stages: 10, 14, 20, and 20 points) and unlock both Project Station Lv.3 and Refining Station Lv.3, you can craft the <strong>Particle Accelerator</strong> (5 Rust Resistant Alloy, 5 Circuit Boards, 10 Power Cable; 10 Energy; Processing Stations permit). It spends 1 Bloom to fuse duplicate outfits into glowing Shiny variants—see our <a href=\"/loftia/item-fragments/#particle-accelerator\">Item Fragments &amp; Particle Accelerator guide</a> before risking rare duplicates. Note that the Loftech and Mushroom Hydrofarms, Solar Panels, and Loftech Beehive added in Frosted Skies are cosmetic station skins for eligible Kickstarter rewards, while the Futuristic Project Station unlocks via the Dome's Community Rewards.</p><p>Need more battery capacity for 7-Energy or 10-Energy station recipes—or want to unlock Small and Medium Wind Turbines? Open our <a href=\"/loftia/wind-turbine/\">Wind Turbine &amp; Energy Stations Guide</a> for all 8 generators, Battery Lv.1–4 upgrades, and Energy Station Permit caps.</p><p>Want the complete checklist for every tool and station recipe unlock? Use our searchable <a href='/loftia/research-stations/'>All 4 Research Stations &amp; 26 Bundles Database</a> covering Central Lake, Community Farms, Overgrowth, and Museum page rewards.</p>",
         "upgrade-order"
       ],
       [
@@ -680,15 +680,15 @@
     "alt": "Group of Loftia players gathered together on a shared neighborhood island",
     "caption": "Loftia supports solo progression alongside persistent multiplayer neighborhoods and co-op events.",
     "related": [
-      "trading",
+      "download",
       "buying-checklist",
       "steam-deck",
-      "vs-heartopia-palia"
+      "trading"
     ],
     "sections": [
       [
         "Release date, 1.0 window, specs & 16 supported languages",
-        "<p>Loftia launched into Early Access on <strong>November 3, 2026</strong> (November 4 JST) as a one-time buy-to-play release (<strong>$29.99 USD</strong> (28,99€ EUR · Mex$ 399.99 MXN · ¥3,850 JPY regular Steam regional pricing; <strong>20% off at $23.99 USD / 23,19€ / Mex$ 319.99 / ¥3,080 JPY</strong>) during the Steam Winter Sale from December 17, 2026 at 1:00 PM EST through January 4, 2027 at 1:00 PM EST—no deluxe tiers, no subscription, and no gacha). Qloud Games' Steam Early Access note estimates roughly <strong>one year of Early Access</strong> ahead of full 1.0 and the 2027 Nintendo Switch launch, with no fixed 1.0 calendar date announced yet. Optional cosmetics live in the Backer Boutique ($2–$4 per item, up to $8 per outfit bundle).</p><p><strong>16 officially supported languages (Steam API, Dec 2026):</strong> English, Japanese (日本語), Simplified Chinese, Traditional Chinese (added in Frosted Skies), Korean, French, German, Spanish (Spain &amp; Latin America), Portuguese (Brazil), Italian, Polish (added in Frosted Skies), Indonesian, Russian, Thai, and Turkish. Frosted Skies also repacked Windows and Mac builds for smaller future Steam patches. Grab the client on the <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>official Steam Store ↗</a> or read Qloud Games' <a href='https://loftia.gg/early-access' rel='noopener noreferrer' target='_blank'>Early Access FAQ ↗</a>.</p><div class='lf-shot-grid'><figure><img class=\"lf-panel-img\" src=\"/assets/loftia/frames/steam-features-en.webp\" alt=\"Steam store features for Loftia listing MMO, Online Co-op, Family Sharing, and Full Controller Support\" width=\"396\" height=\"311\" loading=\"lazy\"><figcaption>Steam store feature tags for Loftia Early Access.</figcaption></figure><figure><img class=\"lf-panel-img\" src=\"/assets/loftia/frames/steam-sysreq-en.webp\" alt=\"Steam minimum and recommended Windows system requirements for Loftia requiring 8 GB to 16 GB RAM and 10 GB storage\" width=\"780\" height=\"282\" loading=\"lazy\"><figcaption>Windows minimum (i3-10100F, 8 GB RAM, GTX 1050) and recommended (i5-12600K, 16 GB RAM, GTX 1660) specs; 10 GB storage.</figcaption></figure></div><p><strong>Mobile &amp; Nintendo Switch pricing check (Dec 29, 2026):</strong> Loftia has <strong>no iOS or Android mobile version</strong>—avoid unofficial Android APK download sites, as the only official downloads are Steam and the Epic Games Store on PC and macOS. Nintendo Switch is planned for 2027 with <strong>no announced eShop price yet</strong>.</p>",
+        "<p>Loftia launched into Early Access on <strong>November 3, 2026</strong> (November 4 JST) as a one-time buy-to-play release (<strong>$29.99 USD</strong> (28,99€ EUR · Mex$ 399.99 MXN · R$ 88,99 BRL · Mex$ 399.99 MXN · ¥3,850 JPY regular Steam regional pricing; <strong>20% off at $23.99 USD / 23,19€ / R$ 71,19 BRL / Mex$ 319.99 / ¥3,080 JPY</strong>) during the Steam Winter Sale from December 17, 2026 at 1:00 PM EST through January 4, 2027 at 1:00 PM EST—no deluxe tiers, no subscription, and no gacha). Qloud Games' Steam Early Access note estimates roughly <strong>one year of Early Access</strong> ahead of full 1.0 and the 2027 Nintendo Switch launch, with no fixed 1.0 calendar date announced yet. Optional cosmetics live in the Backer Boutique ($2–$4 per item, up to $8 per outfit bundle).</p><p><strong>16 officially supported languages (Steam API, Dec 2026):</strong> English, Japanese (日本語), Simplified Chinese, Traditional Chinese (added in Frosted Skies), Korean, French, German, Spanish (Spain &amp; Latin America), Portuguese (Brazil), Italian, Polish (added in Frosted Skies), Indonesian, Russian, Thai, and Turkish. Frosted Skies also repacked Windows and Mac builds for smaller future Steam patches. Grab the client on the <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>official Steam Store ↗</a> or read Qloud Games' <a href='https://loftia.gg/early-access' rel='noopener noreferrer' target='_blank'>Early Access FAQ ↗</a>.</p><div class='lf-shot-grid'><figure><img class=\"lf-panel-img\" src=\"/assets/loftia/frames/steam-features-en.webp\" alt=\"Steam store features for Loftia listing MMO, Online Co-op, Family Sharing, and Full Controller Support\" width=\"396\" height=\"311\" loading=\"lazy\"><figcaption>Steam store feature tags for Loftia Early Access.</figcaption></figure><figure><img class=\"lf-panel-img\" src=\"/assets/loftia/frames/steam-sysreq-en.webp\" alt=\"Steam minimum and recommended Windows system requirements for Loftia requiring 8 GB to 16 GB RAM and 10 GB storage\" width=\"780\" height=\"282\" loading=\"lazy\"><figcaption>Windows minimum (i3-10100F, 8 GB RAM, GTX 1050) and recommended (i5-12600K, 16 GB RAM, GTX 1660) specs; 10 GB storage.</figcaption></figure></div><p><strong>Mobile &amp; Nintendo Switch pricing check (Dec 29, 2026):</strong> Loftia has <strong>no iOS or Android mobile version</strong>—avoid unofficial Android APK download sites, as the only official downloads are Steam and the Epic Games Store on PC and macOS. Nintendo Switch is planned for 2027 with <strong>no announced eShop price yet</strong>.</p><p><strong>macOS Apple Silicon requirement &amp; full download check (Dec 31, 2026):</strong> macOS requires <strong>Apple Silicon (M2 minimum, macOS 14.5 Sonoma+)</strong>—Intel-based Macs are not supported. For step-by-step Steam/Epic download instructions, 9-region Steam pricing (US, UK, Canada, EU, Australia, Brazil, Mexico, Philippines, Japan), fake Android APK safety, and Steam Link mobile streaming, open our dedicated <a href='/loftia/download/'>Loftia Download, Android Status &amp; Regional Prices guide</a>.</p>",
         "specs"
       ],
       [
@@ -712,7 +712,7 @@
         "codes-drops"
       ]
     ],
-    "updated": "December 30, 2026 · Frosted Skies · Patch #6"
+    "updated": "December 31, 2026 · Frosted Skies · Patch #6"
   },
   {
     "slug": "quests",
@@ -882,7 +882,7 @@
     "sections": [
       [
         "District unlock order: Loftia City, Hanging Gardens & Gridfall",
-        "<p>Every major Loftia district opens in linear main-story order so you never need to guess why an Airtram gate or bridge is blocked:</p><ol><li><strong>Loftia City (Main Quest #1):</strong> Your starting hub containing the central glass Dome, Frosted Skies' Kindwood Tree World Project, Amani's Permits, Hazel's Seed Shop, and The Hills water pools.</li><li><strong>The Hanging Gardens (Main Quests #10–#11):</strong> Complete <em>A Call From the Gardens</em> and <em>Meet Cliff at the Airtram Station</em> to open Floating Village, Central Lake, Bamboo Forest (Kassim's Wishing Well), The Grove, Overgrowth (Hammer Lv.2 &amp; Pruners Lv.2), and Secret Lake.</li><li><strong>Gridfall (Main Quests #18–#22):</strong> Progress past Hanging Gardens research into <em>Keeping the Lights On (#18)</em> to reach Historical Quarter, the Museum Research Station (#21), Patchwork Plaza, Concrete Jungle, and Gridfall Underground/Urbex (#22).</li></ol><figure><img src=\"/assets/loftia/frames/gridfall-patchwork-plaza.webp\" alt=\"Gridfall Patchwork Plaza sub-zone with salvage crates, chained Lockbox, and Locator equipped\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Gridfall Patchwork Plaza—junction linking the Historical Quarter, elevated Air Rails, and Concrete Jungle salvage routes.</figcaption></figure>",
+        "<p>Every major Loftia district opens in linear main-story order so you never need to guess why an Airtram gate or bridge is blocked:</p><ol><li><strong>Loftia City (Main Quest #1):</strong> Your starting hub containing the central glass Dome, Frosted Skies' Kindwood Tree World Project, Amani's Permits, Hazel's Seed Shop, and The Hills water pools.</li><li><strong>The Hanging Gardens (Main Quests #10–#11):</strong> Complete <em>A Call From the Gardens</em> and <em>Meet Cliff at the Airtram Station</em> to open Floating Village, Central Lake, Bamboo Forest (Kassim's Wishing Well), The Grove, Overgrowth (Hammer Lv.2 &amp; Pruners Lv.2), and Secret Lake.</li><li><strong>Gridfall (Main Quests #18–#22):</strong> Progress past Hanging Gardens research into <em>Keeping the Lights On (#18)</em> to reach Historical Quarter, the Museum Research Station (#21), Patchwork Plaza, Concrete Jungle, and Gridfall Underground/Urbex (#22).</li></ol><figure><img src=\"/assets/loftia/frames/gridfall-patchwork-plaza.webp\" alt=\"Gridfall Patchwork Plaza sub-zone with salvage crates, chained Lockbox, and Locator equipped\" width=\"960\" height=\"540\" loading=\"lazy\"><figcaption>Gridfall Patchwork Plaza—junction linking the Historical Quarter, elevated Air Rails, and Concrete Jungle salvage routes.</figcaption></figure><p>Looking for all 26 donation bundles across Central Lake, Community Farms, Overgrowth, and Gridfall's Museum? Open our <a href='/loftia/research-stations/'>Research Stations Database</a>.</p>",
         "districts"
       ],
       [
@@ -901,7 +901,7 @@
         "chests"
       ]
     ],
-    "updated": "December 30, 2026 · Frosted Skies · Patch #6"
+    "updated": "December 31, 2026 · Frosted Skies · Patch #6"
   },
   {
     "slug": "ja",
@@ -1912,6 +1912,142 @@
       [
         "Why does the Drip Irrigator seem like it is not working in Loftia?",
         "The Drip Irrigator is not an automatic sprinkler—it keeps Garden Bed tiles hydrated 150% longer only after you water them manually. Unlock its recipe by completing all Page 1 bundles at the Community Farms Research Station."
+      ]
+    ]
+  },
+  {
+    "slug": "download",
+    "shortTitle": "Download & Android",
+    "updated": "December 31, 2026 · Frosted Skies · Patch #6",
+    "format": "platform",
+    "filterJs": true,
+    "title": "Loftia Download: PC, Mac, Android Status & Regional Prices",
+    "fullTitle": "Loftia Download: PC, Mac, Android Status, Free vs Paid",
+    "description": "Download Loftia on PC, Mac & Steam Deck ($23.99 Steam sale, reg. $29.99). Check Android/iOS & APK status, Apple Silicon Mac specs & 9-region prices.",
+    "cardHint": "Official Steam/Epic download, Android/iOS & fake APK warning, Free vs Paid, Apple Silicon Mac specs & 9-region prices (incl. Brazil BRL).",
+    "answer": "Download Loftia officially on Windows PC, Apple Silicon macOS (M2 or newer—Intel Macs are not supported), and Steam Deck via Steam or the Epic Games Store. There is no official Android, iOS, or APK mobile version as of December 31, 2026. Loftia is buy-to-play (not free-to-play) at $29.99 USD regular price—currently 20% off at $23.99 USD (R$ 71,19 BRL in Brazil, £21.59 UK, CDN$ 31.99 CA) during the Steam Winter Sale through January 4, 2027, with no active free demo and full support for 16 languages including Portuguese (Brazil).",
+    "image": "frames/coop-island-trellis.webp",
+    "imageWidth": 960,
+    "imageHeight": 527,
+    "alt": "Loftia Early Access cooperative gameplay on PC and macOS showing players gathered on a floating island",
+    "caption": "Loftia runs on shared PC, macOS, and Steam Deck MMO servers via Steam and the Epic Games Store.",
+    "firstScreenHtml": "<div class=\"lf-action-strip\" aria-label=\"Quick download jumps\"><a href=\"#official-download\"><img src=\"/assets/loftia/icons/propeller.webp\" alt=\"\" width=\"22\" height=\"22\"><span>Official PC &amp; Mac Download</span></a><a href=\"#android-mobile\"><img src=\"/assets/loftia/icons/locator.webp\" alt=\"\" width=\"22\" height=\"22\"><span>Android, iOS &amp; APK Safety</span></a><a href=\"#regional-pricing\"><img src=\"/assets/loftia/icons/pineapple.webp\" alt=\"\" width=\"22\" height=\"22\"><span>9-Region Steam Prices</span></a><a href=\"#system-requirements\"><img src=\"/assets/loftia/icons/memory-tiles.webp\" alt=\"\" width=\"22\" height=\"22\"><span>Windows &amp; Mac Specs</span></a></div>{{DOWNLOAD_CHANNELS_TABLE}}",
+    "related": [
+      "platforms",
+      "buying-checklist",
+      "steam-deck",
+      "referral-codes"
+    ],
+    "sections": [
+      [
+        "How to download Loftia on PC, Mac & Steam Deck",
+        "<p>Qloud Games distributes Loftia exclusively through two official digital storefronts—there is <strong>no standalone website installer</strong> and <strong>no active free demo</strong> (the October 19–26, 2026 Steam Next Fest demo has ended):</p><ol><li><strong>Steam (Windows PC, Apple Silicon Mac &amp; Steam Deck):</strong> Purchase and install directly from the <a href='https://store.steampowered.com/app/2320980/Loftia/' rel='noopener noreferrer' target='_blank'>official Loftia Steam Store page ↗</a>. Steam currently carries the <strong>20% Steam Winter Sale discount through January 4, 2027 (1:00 PM EST)</strong>, supports Family Sharing, and is the required route for Steam Deck.</li><li><strong>Epic Games Store (Windows PC &amp; Apple Silicon Mac):</strong> Purchase and download via the <a href='https://store.epicgames.com/p/loftia-2b7234' rel='noopener noreferrer' target='_blank'>official Loftia Epic Games Store page ↗</a>. Epic players share the exact same live Early Access MMO servers and crossplay seamlessly with Steam and macOS players.</li><li><strong>Install size &amp; account link:</strong> Reserve at least <strong>10 GB of free storage</strong> and a broadband internet connection (always-online MMO, even solo). If you earned pre-registration or Next Fest demo items, sign in with the same <code>loftia.gg</code> email inside the client—see our <a href='/loftia/referral-codes/'>Referral &amp; Saved Rewards guide</a>.</li></ol><p>Playing on handheld? Check our <a href='/loftia/steam-deck/'>Steam Deck Settings guide</a> for the recommended 30 FPS cap and Frosted Skies controller shortcuts, or see <a href='/loftia/platforms/'>Platforms, Switch 2027 &amp; Co-op</a> for console roadmap timelines.</p>",
+        "official-download"
+      ],
+      [
+        "Loftia Android, iOS & mobile status (and fake APK warning)",
+        "<p><strong>As of December 31, 2026, Loftia has no official Android, iOS, or iPad version</strong>, and Qloud Games has not announced a mobile release date or closed mobile beta. Its initial release roadmap covers Windows PC, Apple Silicon macOS, Steam Deck, and Nintendo Switch (planned for 2027).</p><ul><li><strong>Avoid unofficial Android APK downloads:</strong> Any third-party website or video promising a <em>Loftia Android APK</em>, <em>Loftia Mobile Free Download</em>, or <em>Loftia iOS IPA</em> is unofficial and potentially unsafe. Never install APKs claiming to be Loftia.</li><li><strong>How to play Loftia on an Android phone or tablet safely right now (Steam Link):</strong> If you already own Loftia on Steam and have a Windows PC or supported Mac running the game at home, you can stream it to Android or iOS using Valve's official <strong>Steam Link</strong> app: (1) install Steam Link from Google Play or the App Store, (2) pair it to your PC on the same Wi-Fi network, and (3) connect a Bluetooth controller or use touch controls—Loftia includes native <strong>Full Controller Support</strong> out of the box.</li><li><strong>True portable alternative:</strong> For native handheld play without streaming from a desktop PC, Steam Deck is currently supported via Steam, while Nintendo Switch is scheduled for 2027.</li></ul>",
+        "android-mobile"
+      ],
+      [
+        "Is Loftia free or paid? 9-region Steam pricing (incl. Brazil BRL)",
+        "<p><strong>Loftia is a one-time buy-to-play game—it is not free-to-play</strong> (<em>sim, Loftia é um jogo pago na Steam e Epic Games</em>). One purchase includes Early Access through full 1.0 and all future content updates (Qloud Games' official FAQ confirms <strong>no paid expansions, no monthly subscription, and no gacha</strong>). Optional cosmetics in the Backer Boutique cost $2–$8 USD.</p><p>Live Steam regional pricing across <strong>{{REGIONAL_PRICES_COUNT}} regions</strong> (all currently 20% off during the Steam Winter Sale through January 4, 2027 at 1:00 PM EST). All 16 official languages—including <strong>Portuguese (Brazil) / Português (Brasil)</strong>, Spanish (Spain &amp; Latin America), English, Japanese, French, German, and Chinese—are bundled in every region:</p>{{REGIONAL_PRICES_TABLE}}<p>Still deciding whether the Early Access loop fits your budget before the Winter Sale ends? Compare our <a href='/loftia/buying-checklist/'>Before You Buy decision checklist</a>, <a href='/loftia/review/'>Early Access Review (89% Very Positive)</a>, and <a href='/loftia/vs-heartopia-palia/'>Loftia vs Heartopia vs Palia</a>.</p>",
+        "regional-pricing"
+      ],
+      [
+        "Windows & macOS system requirements (Apple Silicon vs Intel Mac)",
+        "<p>Before purchasing for Mac, verify your chip in <em>Apple Menu → About This Mac</em>: <strong>Loftia requires an Apple Silicon processor (M2 minimum, M2 Pro recommended) and macOS 14.5 Sonoma or later—Intel-based Macs are explicitly not supported</strong>. Official Steam specs also recommend active cooling for sustained sessions and note that fanless MacBook Air models may need lower graphics settings and resolution, while 8 GB RAM systems should close other apps while playing.</p>{{SYSTEM_SPECS_TABLE}}<div class='lf-shot-grid'><figure><img class=\"lf-panel-img\" src=\"/assets/loftia/frames/steam-sysreq-en.webp\" alt=\"Official English Steam store Windows minimum and recommended system requirements for Loftia\" width=\"780\" height=\"282\" loading=\"lazy\"><figcaption>Official Steam Windows minimum (i3-10100F, GTX 1050, 8 GB RAM) and recommended (i5-12600K, GTX 1660, 16 GB RAM) specs.</figcaption></figure><figure><img class=\"lf-panel-img\" src=\"/assets/loftia/frames/steam-mac-sysreq-en.webp\" alt=\"Official English Steam store macOS system requirements confirming Apple M2 minimum, macOS 14.5 Sonoma, and that Intel-based Macs are not supported\" width=\"780\" height=\"356\" loading=\"lazy\"><figcaption>Official Steam macOS specs: Apple Silicon M2/M2 Pro required; Intel-based Macs are not supported.</figcaption></figure></div><figure><img class=\"lf-panel-img\" src=\"/assets/loftia/frames/steam-features-en.webp\" alt=\"Official English Steam store features for Loftia listing MMO, Online Co-op, Family Sharing, and Full Controller Support\" width=\"396\" height=\"311\" loading=\"lazy\"><figcaption>Steam store tags confirming Online Co-op, Family Sharing, Accessibility Features, and Full Controller Support.</figcaption></figure>",
+        "system-requirements"
+      ]
+    ],
+    "faq": [
+      [
+        "Can you download Loftia on Android, iOS, or mobile as an APK?",
+        "No. As of December 31, 2026, Loftia has no official Android, iOS, or iPad client and no official APK download. Avoid third-party APK sites; the only official way to play on a phone is remote streaming an owned PC Steam copy through the official Steam Link app."
+      ],
+      [
+        "Is Loftia free to play or paid? Is there a free download demo?",
+        "Loftia is a paid buy-to-play game ($29.99 USD regular price, 20% off at $23.99 USD on Steam through January 4, 2027), not free-to-play, with no monthly subscription and free future content updates. No public free demo is currently active after the October 2026 Steam Next Fest demo ended."
+      ],
+      [
+        "Where is the official Loftia PC and Mac download?",
+        "Download Loftia officially from Steam or the Epic Games Store on Windows PC and Apple Silicon macOS (10 GB storage and broadband internet required). Both storefronts connect to the same live crossplay MMO servers."
+      ],
+      [
+        "How much does Loftia cost in Brazil (BRL), UK, Canada, and the Philippines?",
+        "Current Steam regional pricing is R$ 88,99 in Brazil (R$ 71,19 during the 20% Winter Sale), £26.99 in the UK (£21.59 sale), CDN$ 39.99 in Canada (CDN$ 31.99 sale), and P889.99 in the Philippines (P711.99 sale). Official Portuguese (Brazil) UI and subtitles are included."
+      ],
+      [
+        "Does Loftia run on Intel Macs or a MacBook Air?",
+        "No on Intel Macs: Steam official macOS specs explicitly state Intel-based Macs are not supported and require an Apple Silicon M2 chip or newer on macOS 14.5 Sonoma+. Apple Silicon MacBook Air models can run the game but may require lower graphics settings and resolution because active cooling is recommended."
+      ]
+    ]
+  },
+  {
+    "slug": "research-stations",
+    "shortTitle": "Research Stations (26)",
+    "updated": "December 31, 2026 · Frosted Skies · Patch #6",
+    "format": "database",
+    "filterJs": true,
+    "title": "Loftia Research Stations: All 4 Stations & 26 Bundles",
+    "fullTitle": "Loftia Research Stations: All 26 Bundles & Rewards",
+    "description": "Complete Loftia Research Stations database: all 4 stations, 26 donation bundles, 9 page rewards, unlock quests & fastest order for tools and stations.",
+    "cardHint": "Searchable all {{RESEARCH_STATIONS_COUNT}} stations, {{RESEARCH_BUNDLES_COUNT}} donation bundles & {{RESEARCH_PAGES_COUNT}} page rewards: Hammer/Pruners Lv.2-3, Refining, Bounce Shoes, Rail Boots & Battery Lv.3-4.",
+    "answer": "Loftia features 4 Research Stations holding 26 donation bundles across 9 pages: Central Lake (8 bundles), Community Farms (4 bundles), and Overgrowth (4 bundles) in The Hanging Gardens (unlocked via Field Research), plus the Museum Research Station (10 bundles) in Gridfall. Turning in fish, crops, salvage, and Old Earth relics here unlocks nearly every core upgrade—including Project/Refining/Cooking Lv.2-3, Hammer & Pruners Lv.2-3, Bounce Shoes, Rail Boots, Drip Irrigator, Battery Lv.3-4, and Solar/Hydro/Biofuel stations.",
+    "image": "frames/floating-village-fishing-bin.webp",
+    "imageWidth": 960,
+    "imageHeight": 600,
+    "alt": "Loftia player exploring The Hanging Gardens waterfront near Contribution Bins and research zones with a dog companion",
+    "caption": "Three of Loftia's four Research Stations sit in The Hanging Gardens, while the fourth anchors Gridfall's Museum.",
+    "firstScreenHtml": "<div class=\"lf-action-strip\" aria-label=\"Research station shortcuts\"><a href=\"#station-locations\"><img src=\"/assets/loftia/icons/propeller.webp\" alt=\"\" width=\"22\" height=\"22\"><span>All 4 Station Locations</span></a><a href=\"#priority-order\"><img src=\"/assets/loftia/icons/hammer-lv-2.webp\" alt=\"\" width=\"22\" height=\"22\"><span>Fastest Unlock Order</span></a><a href=\"#page-rewards\"><img src=\"/assets/loftia/icons/bounce-shoes.webp\" alt=\"\" width=\"22\" height=\"22\"><span>All 9 Page Rewards</span></a><a href=\"#bundle-bottlenecks\"><img src=\"/assets/loftia/icons/rail-boots.webp\" alt=\"\" width=\"22\" height=\"22\"><span>Hardest Drops &amp; Relics</span></a></div>{{RESEARCH_BUNDLES_TABLE}}",
+    "related": [
+      "tools-upgrades",
+      "materials",
+      "fishing",
+      "wind-turbine"
+    ],
+    "sections": [
+      [
+        "All 4 Research Station locations & unlock quests",
+        "<p>Unlike shops that sell blueprints for Dew, Research Stations act as Loftia's core progression gate. Complete the early main quest <strong>Field Research</strong> to activate all three Hanging Gardens stations, then follow the story into Gridfall (Main Quest #21) to reach the Museum Research Station:</p>{{RESEARCH_STATIONS_SUMMARY_TABLE}}<p>Need landmarks and fast-travel balloons for every district? Open our <a href='/loftia/map/'>World Map &amp; 16 Districts Guide</a> or trace the full story path in <a href='/loftia/questline/'>All 61 Quests in Order</a>.</p>",
+        "station-locations"
+      ],
+      [
+        "Best Research Station bundle order (fastest progression)",
+        "<p>If you donate randomly, you will hit tool and refining walls early. Follow this eight-step bundle order to unlock every mobility and station tier with minimum backtracking:</p><ol><li><strong>Central Lake Page 1 — Anadromous Odyssey:</strong> Catch 4 common/uncommon lake fish (Allis Shad, Atlantic Salmon, Atlantic Sturgeon, Rainbow Trout) to immediately unlock <strong>Project Station Lv.2</strong> plus the Page 1 reward <strong>Refining Station Lv.2</strong>.</li><li><strong>Central Lake Page 2 — Heavy-Weight Titans &amp; Murky Waters:</strong> Prioritize these two fish bundles next to unlock <strong>Hammer Lv.2</strong> and <strong>Pruners Lv.2</strong>, opening Bioluminescent Ivy and higher-tier salvage nodes.</li><li><strong>Central Lake Page 2 — Craftcore &amp; Eco Weave:</strong> Refine Plank, Plastic Sheet, Metal Plate, Rubber, Rattan, and Linen to unlock Carpentry/Tailoring Lv.2 and trigger the Page 2 completion reward: <strong>Bounce Shoes</strong>.</li><li><strong>Community Farms Page 1 (all 4 crop bundles):</strong> Plant starter crops plus Pineapple, Cumin, and Cinnamon from Hazel's Seed Shop to unlock Trowel, Advanced Watering Can, Beehive, Straight/Arched Trellises, and the Page 1 reward <strong>Drip Irrigator</strong>.</li><li><strong>Overgrowth Page 1 — Elemental Earth &amp; Forest Cook:</strong> Turn in 3× Resin, Salt, Bauxite Ore, Copper Scraps, and Bioluminescent Ivy for <strong>Battery Lv.3 (20 Energy)</strong>, plus mushrooms for <strong>Cooking Station Lv.2</strong>.</li><li><strong>Museum Page 1 — Advanced Mechanics &amp; Nurturing Nature:</strong> As soon as you enter Gridfall, finish both Page 1 bundles to unlock <strong>Hammer Lv.3</strong>, <strong>Pruners Lv.3</strong>, and the Page 1 reward <strong>Refining Station Lv.3</strong>.</li><li><strong>Museum Page 2 — Electric Dreams &amp; Urban Eats:</strong> Farm Old Earth relics (Used Floppy Disk, Used Game Cartridge, Used Boombox) for <strong>Rail Boots</strong>, and Spinach/Radish/Rice for <strong>Cooking Station Lv.3</strong> (+45 Dew recipes).</li><li><strong>Overgrowth Page 2 — Sightless Seekers &amp; Museum Page 3:</strong> Finish 5× of all 4 Secret Lake cave fish for <strong>Battery Lv.4 (30 Energy)</strong>, then clear Museum Page 3 relic bundles for <strong>Collector Rod Lv.2</strong>, Medium Hydro/Biofuel stations, and the <strong>Seed Maker</strong>.</li></ol>",
+        "priority-order"
+      ],
+      [
+        "All 9 Research Station Page Completion Rewards",
+        "<p>Finishing every bundle on a Research Station page grants a permanent bonus reward—several of Loftia's most important milestones (<strong>Refining Station Lv.2</strong>, <strong>Bounce Shoes</strong>, <strong>Drip Irrigator</strong>, and <strong>Refining Station Lv.3</strong>) come from page completions rather than single bundles:</p>{{RESEARCH_PAGE_REWARDS_TABLE}}",
+        "page-rewards"
+      ],
+      [
+        "Hardest bundles & where to farm rare donations",
+        "<p>Four bottlenecks hold back most players mid-to-late game. Use these direct routes instead of grinding blind:</p><ul><li><strong>Sightless Seekers (20 Secret Lake cave catches for Battery Lv.4):</strong> Haditha Cavefish, Blind Cave Eel, Texas Blind Salamander, and Blind Cave Brotula spawn exclusively inside the hidden cave pond—follow our <a href='/loftia/secret-lake/'>Secret Lake Route</a> and <a href='/loftia/fishing/'>All 28 Fish Locations</a>.</li><li><strong>Museum Page 2 &amp; Page 3 Old Earth Relics (Electric Dreams, Fluffy and Squishy, Groovy Gadgets, Toy Friends):</strong> Used Floppy Disks, Game Cartridges, Boomboxes, Lofufus, and Blockia 3310s drop inside Gridfall's 11 locked urban rooms and Locator digs—check our <a href='/loftia/urbex/'>All 11 Urbex Doors &amp; 20 Artifacts</a> and <a href='/loftia/rail-boots/'>Rail Boots Unlock Guide</a>.</li><li><strong>Advanced Mechanics &amp; Elemental Earth materials:</strong> Farm Gears from Gridfall Drill Machines, Rust Resistant Alloy via Refining Lv.2+, and Bioluminescent Ivy along Overgrowth cliffs—full node routes live in our <a href='/loftia/materials/'>Materials Database</a> and <a href='/loftia/carbon-fiber/'>Carbon Fiber Guide</a>.</li><li><strong>Sweet and Spicy &amp; Energy Station unlocks:</strong> Grow 120-minute Pineapple via our <a href='/loftia/pineapple/'>Growing Pineapple Guide</a>, and compare every unlocked Hydro, Solar, and Biofuel generator on our <a href='/loftia/wind-turbine/'>Wind Turbine &amp; Energy Stations Guide</a>.</li></ul><figure><img src=\"/assets/loftia/frames/gridfall-historical-quarter.webp\" alt=\"Loftia Gridfall Historical Quarter street leading toward the Museum Research Station and Urbex relic rooms\" width=\"960\" height=\"600\" loading=\"lazy\"><figcaption>Gridfall Historical Quarter—home to the Museum Research Station and surrounding Urbex relic farming spots.</figcaption></figure>",
+        "bundle-bottlenecks"
+      ]
+    ],
+    "faq": [
+      [
+        "How many Research Stations and bundles are in Loftia?",
+        "Loftia has 4 Research Stations holding 26 donation bundles across 9 pages: Central Lake (8 bundles), Community Farms (4 bundles), and Overgrowth (4 bundles) in The Hanging Gardens, plus the Museum Research Station (10 bundles) in Gridfall."
+      ],
+      [
+        "How do you unlock the Research Stations in Loftia?",
+        "Complete the main story quest Field Research to unlock access to the Central Lake, Community Farms, and Overgrowth Research Stations in The Hanging Gardens. The fourth station—Museum Research Station—unlocks once you progress into Gridfall (Main Quest #21)."
+      ],
+      [
+        "Which Research Station bundle unlocks Hammer Lv.2, Hammer Lv.3, and Rail Boots?",
+        "Hammer Lv.2 unlocks via Heavy-Weight Titans at Central Lake Page 2; Hammer Lv.3 unlocks via Advanced Mechanics at Museum Page 1; and Rail Boots unlock via Electric Dreams at Museum Page 2 (Used Floppy Disk, Used Game Cartridge, and Used Boombox)."
+      ],
+      [
+        "How do you unlock Refining Station Lv.2, Refining Station Lv.3, and Bounce Shoes?",
+        "All three are Page Completion Rewards rather than single-bundle drops: finish Central Lake Page 1 (Anadromous Odyssey) for Refining Station Lv.2, complete all 4 Central Lake Page 2 bundles for Bounce Shoes, and finish both Museum Page 1 bundles (Advanced Mechanics and Nurturing Nature) for Refining Station Lv.3."
+      ],
+      [
+        "Where do you unlock Battery Lv.3, Battery Lv.4, and Drip Irrigator?",
+        "Battery Lv.3 unlocks from Elemental Earth on Overgrowth Page 1, Battery Lv.4 unlocks from Sightless Seekers on Overgrowth Page 2 (5 each of all 4 Secret Lake cave fish), and Drip Irrigator is the Page 1 completion reward at Community Farms Research Station."
       ]
     ]
   }

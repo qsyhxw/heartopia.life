@@ -1912,19 +1912,19 @@
     </url>
     <url>
         <loc>https://heartopia.life/loftia/</loc>
-        <lastmod>2026-12-30</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://heartopia.life/loftia/fishing/</loc>
-        <lastmod>2026-12-30</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://heartopia.life/loftia/materials/</loc>
-        <lastmod>2026-12-30</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -1972,7 +1972,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/loftia/buying-checklist/</loc>
-        <lastmod>2026-12-30</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -2025,6 +2025,14 @@
   <url>
     <loc>https://heartopia.life/loftia/wind-turbine/</loc>
     <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://heartopia.life/loftia/research-stations/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://heartopia.life/loftia/download/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
 <url><loc>https://heartopia.life/database/recipes/chocolate-sauce/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://heartopia.life/guides/spider-lily/</loc><lastmod>2026-12-08</lastmod></url>
@@ -2160,7 +2168,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/loftia/platforms/</loc>
-        <lastmod>2026-12-30</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -2178,7 +2186,7 @@
   </url>
     <url>
         <loc>https://heartopia.life/loftia/tools-upgrades/</loc>
-        <lastmod>2026-12-30</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -2190,7 +2198,7 @@
     </url>
     <url>
         <loc>https://heartopia.life/loftia/map/</loc>
-        <lastmod>2026-12-30</lastmod>
+        <lastmod>2026-12-31</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>

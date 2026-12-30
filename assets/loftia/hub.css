@@ -576,12 +576,15 @@
   display: grid;
   grid-template-columns: 0.92fr 1.25fr;
   gap: 18px;
-  align-items: stretch;
+  align-items: start;
 }
 
 .explore-image {
+  position: sticky;
+  top: 24px;
+  align-self: start;
   width: 100%;
-  height: 100%;
+  height: auto;
   min-height: 300px;
   max-height: 520px;
   object-fit: cover;
@@ -728,6 +731,7 @@
     grid-template-columns: 1fr;
   }
   .explore-image {
+    position: static;
     height: 220px;
     min-height: 0;
   }
