@@ -3,8 +3,8 @@
   "name": "Witchbrook",
   "subtitle": "MAGIC COLLEGE & MOSSPORT GUIDES",
   "hub_url": "/witchbrook/",
-  "updated": "2026-12-29",
-  "data_version": "Official witchbrook.com, Steam, Nintendo eShop (9-region Price API), PS Store & Xbox Store snapshot (2026-12-29, Gone Gold)",
+  "updated": "2026-12-31",
+  "data_version": "Official witchbrook.com, Steam (US/BR/PT), Nintendo eShop (16-region Price API), PS Store (US/BR) & Xbox Store (US/BR/PT) snapshot (2026-12-31, Gone Gold)",
   "milestone_status": "Gone Gold (confirmed Dec 16, 2026)",
   "release_date": "January 28, 2027",
   "release_short": "Jan 28, 2027",
@@ -49,7 +49,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-29",
+      "updated": "2026-12-31",
       "og_image": "/assets/witchbrook/college-bridge.webp"
     },
     {
@@ -62,7 +62,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-29",
+      "updated": "2026-12-31",
       "og_image": "/assets/witchbrook/store-nintendo-switch2.webp",
       "related": ["co-op-multiplayer", "dev-updates", "gameplay-classes", "games-like-witchbrook", ""]
     },
@@ -180,7 +180,7 @@
   "hub_cards": [
     {
       "title": "Pre-Order, Price & Physical Editions",
-      "summary": "Live check across all {stores} official stores & {regional_prices} Nintendo eShop markets ($24.99 USD, $29.99 CAD, ¥2,980 JPY, MX$422 MXN), Switch 2 120 Hz, Xbox Play Anywhere, and physical editions.",
+      "summary": "Live check across all {stores} official stores & {regional_prices} Nintendo eShop markets ($24.99 USD, $29.99 CAD, ¥2,980 JPY, MX$422 MXN, R$ 83,99 BRL) with a shareable platform/region checker.",
       "href": "/witchbrook/preorder-editions/",
       "thumb": "/assets/witchbrook/thumb-platforms.webp",
       "alt": "Mossport downtown street showing a local town bus, moped rider, and outdoor cafe seating"
@@ -230,43 +230,54 @@
   ],
   "storefronts": [
     {
+      "id": "steam",
       "platform": "PC (Steam)",
       "preorder_status": "Wishlist only (No Pre-Purchase)",
       "price_display": "$24.99 USD announced (not yet priced on Steam)",
       "file_size": "2 GB storage required",
+      "online_sub": "No extra subscription for 1–4 online co-op",
       "highlights": "Steam listing: Windows 10+ 64-bit, Steam Cloud, Family Sharing, Steam Achievements, full Xbox/PS controller support, no extra online fee; no Mac/Linux."
     },
     {
+      "id": "switch2",
       "platform": "Nintendo Switch 2 (eShop)",
       "preorder_status": "Releases 1/28/27 button disabled (Wishlist only)",
-      "price_display": "$24.99 USD · $29.99 CAD · ¥2,980 JPY · MX$422 MXN (+5 more Americas markets)",
+      "price_display": "$24.99 USD · $29.99 CAD · ¥2,980 JPY · MX$422 MXN · R$ 83,99 BRL (+4 Americas markets)",
       "file_size": "1.2 GB (estimated)",
-      "highlights": "Native Switch 2 Digital listing with 120 Hz output on compatible TVs, NSO Online Play & Save Data Cloud, family-group lending, and Day 1 Switch 1/2 crossplay. EUR/GBP/AU/NZ eShop prices still unpublished."
+      "online_sub": "Nintendo Switch Online (NSO) required for 1–4 online co-op; Day 1 Switch 1/2 crossplay confirmed",
+      "highlights": "Native Switch 2 Digital listing with 120 Hz output on compatible TVs, NSO Online Play & Save Data Cloud, family-group lending, and Day 1 Switch 1/2 crossplay. EUR (incl. ES/PT/DE/FR), GBP, AUD, and NZD eShop prices still unpublished."
     },
     {
+      "id": "switch1",
       "platform": "Nintendo Switch / Switch Lite (eShop)",
       "preorder_status": "Releases 1/28/27 button disabled (Wishlist only)",
-      "price_display": "$24.99 USD · $29.99 CAD · ¥2,980 JPY · MX$422 MXN (+5 more Americas markets)",
+      "price_display": "$24.99 USD · $29.99 CAD · ¥2,980 JPY · MX$422 MXN · R$ 83,99 BRL (+4 Americas markets)",
       "file_size": "1.2 GB (estimated)",
+      "online_sub": "Nintendo Switch Online (NSO) required for 1–4 online co-op; Day 1 Switch 1/2 crossplay confirmed",
       "highlights": "Matches Switch 2 pricing across all 9 live eShop markets; supports TV/Tabletop/Handheld modes (compatible with Switch Lite in Handheld mode), Switch 2 backward compatibility, NSO Cloud, and family-group lending."
     },
     {
-      "platform": "PlayStation 5 (US PS Store)",
+      "id": "ps5",
+      "platform": "PlayStation 5 (PS Store)",
       "preorder_status": "Announced — Add to Wishlist only",
       "price_display": "$24.99 USD announced (not yet priced on PS Store)",
       "file_size": "Not listed on PS Store",
-      "highlights": "US PS Store: PS5 only (no PS4); Remote Play supported; PS Plus required for 1–4 online co-op; displays 1/28/2027 07:00 AM EST (12:00 PM UTC) on that storefront."
+      "online_sub": "PlayStation Plus required for 1–4 online co-op (Remote Play supported)",
+      "highlights": "PS5 only (no PS4); Remote Play supported; PS Plus required for 1–4 online co-op; US PS Store displays 1/28/2027 07:00 AM EST (12:00 PM UTC) on that storefront while Brazil (pt-BR) shows Announced / Wishlist only."
     },
     {
+      "id": "xbox",
       "platform": "Xbox & Windows PC (Microsoft Store)",
       "preorder_status": "Coming to Game Pass — Add to Wishlist only",
       "price_display": "$24.99 USD announced / Game Pass (PC only & Ultimate)",
       "file_size": "Not listed on Xbox Store",
+      "online_sub": "Day 1 on PC Game Pass & Game Pass Ultimate; owned Xbox console copies require Game Pass Essential, Premium, or Ultimate for online co-op",
       "highlights": "Xbox Store: Xbox Play Anywhere (PC, Xbox One, Series X|S, Handheld), Smart Delivery, Optimized for Series X|S, 4K Ultra HD, 120 fps, VRR, Xbox cloud saves & cross-gen multiplayer; Coming to Game Pass (subscriptions listed: PC only & Ultimate)."
     }
   ],
   "regional_eshop_prices": [
     {
+      "code": "US",
       "region": "United States",
       "currency": "USD",
       "switch1_price": "$24.99",
@@ -274,6 +285,7 @@
       "notes": "Official baseline price announced by Chucklefish; listed on US eShop (Wishlist only)."
     },
     {
+      "code": "CA",
       "region": "Canada",
       "currency": "CAD",
       "switch1_price": "$29.99",
@@ -281,6 +293,7 @@
       "notes": "Live on Nintendo Canada eShop; same price for Switch 1 and Switch 2."
     },
     {
+      "code": "JP",
       "region": "Japan",
       "currency": "JPY",
       "switch1_price": "¥2,980",
@@ -288,6 +301,7 @@
       "notes": "Listed as 2,980円 on Nintendo Japan eShop for both Switch 1 and Switch 2."
     },
     {
+      "code": "MX",
       "region": "Mexico",
       "currency": "MXN",
       "switch1_price": "MX$422.00",
@@ -295,13 +309,15 @@
       "notes": "Live on Nintendo Mexico eShop; identical pricing across Switch 1 and Switch 2."
     },
     {
+      "code": "BR",
       "region": "Brazil",
       "currency": "BRL",
       "switch1_price": "R$ 83,99",
       "switch2_price": "R$ 83,99",
-      "notes": "Live on Nintendo Brazil eShop; Portuguese (Brazil) launch language confirmed."
+      "notes": "Live on Nintendo Brazil eShop (Switch 1 & 2 identical); Steam (BR), Xbox (BR), and PS Store (pt-BR) remain unpriced as of Dec 31, 2026. Portuguese (Brazil) launch language confirmed."
     },
     {
+      "code": "CO",
       "region": "Colombia",
       "currency": "COP",
       "switch1_price": "$72.999,00",
@@ -309,6 +325,7 @@
       "notes": "Live on Nintendo Colombia eShop; identical pricing across Switch 1 and Switch 2."
     },
     {
+      "code": "CL",
       "region": "Chile",
       "currency": "CLP",
       "switch1_price": "$19.999,00",
@@ -316,6 +333,7 @@
       "notes": "Live on Nintendo Chile eShop; identical pricing across Switch 1 and Switch 2."
     },
     {
+      "code": "AR",
       "region": "Argentina",
       "currency": "ARS",
       "switch1_price": "$38.720,00",
@@ -323,11 +341,38 @@
       "notes": "Listed eShop base price before applicable local Argentine digital-purchase taxes."
     },
     {
+      "code": "PE",
       "region": "Peru",
       "currency": "PEN",
       "switch1_price": "S/79,99",
       "switch2_price": "S/79,99",
       "notes": "Live on Nintendo Peru eShop; identical pricing across Switch 1 and Switch 2."
+    }
+  ],
+  "pending_eshop_regions": [
+    {
+      "code": "EU",
+      "region": "Eurozone (Spain, Portugal, Germany, France)",
+      "currency": "EUR",
+      "notes": "Official EU Nintendo eShop listings (ES, PT, DE, FR) remain unpriced as of Dec 31, 2026; treat third-party €24.99 guesses as unconfirmed."
+    },
+    {
+      "code": "GB",
+      "region": "United Kingdom",
+      "currency": "GBP",
+      "notes": "Official UK Nintendo eShop listing remains unpriced as of Dec 31, 2026."
+    },
+    {
+      "code": "AU",
+      "region": "Australia",
+      "currency": "AUD",
+      "notes": "Official Australia Nintendo eShop listing remains unpriced as of Dec 31, 2026."
+    },
+    {
+      "code": "NZ",
+      "region": "New Zealand",
+      "currency": "NZD",
+      "notes": "Official New Zealand Nintendo eShop listing remains unpriced as of Dec 31, 2026."
     }
   ],
   "magic_subjects": [

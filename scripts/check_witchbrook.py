@@ -125,6 +125,7 @@ def main() -> None:
     lang_count = len(DATA["languages"])
     store_count = len(DATA["storefronts"])
     regional_price_count = len(DATA["regional_eshop_prices"])
+    pending_region_count = len(DATA["pending_eshop_regions"])
     subject_count = len(DATA["magic_subjects"])
     npc_count = len(DATA["non_romance_npcs"])
     similar_games = DATA["similar_games"]
@@ -142,6 +143,7 @@ def main() -> None:
     require(oracle_count == 5, f"expected 5 Witchbrook Oracle issues, got {oracle_count}")
     require(store_count == 5, f"expected 5 storefronts, got {store_count}")
     require(regional_price_count >= 9, f"expected >= 9 verified regional eShop prices, got {regional_price_count}")
+    require(pending_region_count >= 4, f"expected >= 4 pending eShop regions, got {pending_region_count}")
     require(subject_count == 4, f"expected 4 magic subjects, got {subject_count}")
     require(npc_count == 4, f"expected 4 non-romance NPCs, got {npc_count}")
 
@@ -170,6 +172,7 @@ def main() -> None:
         require("boosts honey output" not in raw_low, f"{rel}: 12-23 B03 regression - official blog says sweeter honey, not higher output")
         require("only the $24.99 usd digital baseline is confirmed" not in raw_low, f"{rel}: 12-29 regression - 9 Nintendo eShop regional prices are now live")
         require("such as gbp, eur, and jpy) have not been published" not in raw_low, f"{rel}: 12-29 regression - JPY (¥2,980) is live on Nintendo Japan eShop")
+        require("with regional prices to be shared closer to launch" not in raw_low, f"{rel}: 12-31 regression - remove stale contradiction with live 9-country eShop table")
 
         # 1. Brand return & no host domain in header
         header = dom.find_one(lambda n: n.tag == "header")
@@ -271,6 +274,8 @@ def main() -> None:
             first_wrap = main_el.find_one(lambda n: "wb-table-wrap" in n.classes())
             store_rows = first_wrap.find_all(lambda n: n.tag == "tr" and n.parent and n.parent.tag == "tbody") if first_wrap else []
             require(len(store_rows) == store_count, f"{rel}: storefront rows {len(store_rows)} != {store_count}")
+            for tr in store_rows:
+                require(bool(tr.get("data-platform")) and bool(tr.get("data-online")), f"{rel}: storefront row missing data-platform/data-online")
             for img_req in (
                 "/assets/witchbrook/store-nintendo-switch2.webp",
                 "/assets/witchbrook/store-xbox-gamepass.webp",
@@ -281,6 +286,15 @@ def main() -> None:
             require("Xbox Play Anywhere" in raw and "120 Hz" in raw and "1.2 GB" in raw, f"{rel}: missing verified storefront facts")
             require("on the US PlayStation Store only" in raw, f"{rel}: US PS Store release hour must keep single-store qualifier")
             require("PC Game Pass" in raw and "Xbox Game Pass Ultimate" in raw, f"{rel}: missing exact Game Pass tier distinction")
+            require("Portugal" in raw and "/assets/witchbrook/preorder-checker.js?v=" in raw, f"{rel}: missing Portugal check or preorder-checker.js")
+            checker_sec = dom.find_one(lambda n: n.get("id") == "buying-checker")
+            require(checker_sec is not None, f"{rel}: missing #buying-checker interactive section")
+            plat_sel = checker_sec.find_one(lambda n: n.get("id") == "wb-buy-platform")
+            reg_sel = checker_sec.find_one(lambda n: n.get("id") == "wb-buy-region")
+            plat_opts = plat_sel.find_all(lambda n: n.tag == "option") if plat_sel else []
+            reg_opts = reg_sel.find_all(lambda n: n.tag == "option") if reg_sel else []
+            require(len(plat_opts) == store_count, f"{rel}: checker platform options {len(plat_opts)} != {store_count}")
+            require(len(reg_opts) == regional_price_count + pending_region_count, f"{rel}: checker region options {len(reg_opts)} != {regional_price_count + pending_region_count}")
             reg_sec = dom.find_one(lambda n: n.get("id") == "regional-pricing")
             reg_rows = reg_sec.find_all(lambda n: n.tag == "tr" and n.parent and n.parent.tag == "tbody") if reg_sec else []
             require(len(reg_rows) == regional_price_count, f"{rel}: regional eShop price rows {len(reg_rows)} != {regional_price_count}")

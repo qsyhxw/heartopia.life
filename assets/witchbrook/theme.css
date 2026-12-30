@@ -437,6 +437,79 @@ body.witchbrook-theme {
   margin: 0 0 10px;
 }
 
+/* Zero-storage shareable Platform & Regional Price Checker */
+.wb-checker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.wb-share-btn {
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid var(--emerald);
+  background: var(--surface);
+  color: var(--emerald);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.wb-share-btn:hover { background: var(--pale); }
+.wb-checker-result {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--emerald);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 18px;
+  margin: 12px 0 18px;
+}
+.wb-checker-result h3 {
+  margin: 0 0 10px;
+  color: var(--emerald);
+  font-size: 18px;
+}
+.wb-checker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  margin: 0 0 10px;
+}
+.wb-checker-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+.wb-checker-item span {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.wb-checker-item strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.wb-checker-note {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.wb-share-status {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--emerald);
+  min-height: 1.2em;
+  word-break: break-word;
+}
+
 /* Quick filter chips & compact game rows (F4 similar games database) */
 .wb-chip-bar {
   display: flex;
@@ -701,4 +774,5 @@ body.witchbrook-theme {
   .wb-figure figcaption { font-size: 12px; padding: 5px 4px 1px; }
   .witchbrook-theme table { font-size: 14px; min-width: 480px; }
   .witchbrook-theme th, .witchbrook-theme td { padding: 9px 10px; }
+  .wb-checker-grid { grid-template-columns: 1fr; }
 }

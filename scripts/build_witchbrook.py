@@ -57,6 +57,8 @@ STOREFRONTS = DATA["storefronts"]
 STORE_COUNT = len(STOREFRONTS)
 REGIONAL_PRICES = DATA["regional_eshop_prices"]
 REGIONAL_PRICE_COUNT = len(REGIONAL_PRICES)
+PENDING_REGIONS = DATA["pending_eshop_regions"]
+PENDING_REGION_COUNT = len(PENDING_REGIONS)
 MAGIC_SUBJECTS = DATA["magic_subjects"]
 SUBJECT_COUNT = len(MAGIC_SUBJECTS)
 NON_ROMANCE_NPCS = DATA["non_romance_npcs"]
@@ -124,6 +126,7 @@ HUB_CSS = f"/assets/witchbrook/hub.css?v={asset_ver('assets/witchbrook/hub.css')
 FILTER_JS = f"/assets/witchbrook/characters-filter.js?v={asset_ver('assets/witchbrook/characters-filter.js')}"
 UPDATES_JS = f"/assets/witchbrook/updates-filter.js?v={asset_ver('assets/witchbrook/updates-filter.js')}"
 SIMILAR_JS = f"/assets/witchbrook/similar-filter.js?v={asset_ver('assets/witchbrook/similar-filter.js')}"
+CHECKER_JS = f"/assets/witchbrook/preorder-checker.js?v={asset_ver('assets/witchbrook/preorder-checker.js')}"
 
 
 def page_map() -> dict[str, dict]:
@@ -371,7 +374,7 @@ def hub_faqs() -> list[dict[str, str]]:
     return [
         {
             "q": "Can you pre-order Witchbrook digitally or physically right now?",
-            "a_html": 'No. As of December 29, 2026, digital pre-orders are not live on Steam, Nintendo eShop (Switch or Switch 2), PlayStation Store, or Xbox Store—only Wishlist buttons are active. Physical Standard and Collector\'s Editions arrive after the January 28, 2027 digital launch, with platforms and pre-order dates still unannounced. See the <a href="/witchbrook/preorder-editions/">Witchbrook Pre-Order, Price &amp; Editions Guide</a>.',
+            "a_html": 'No. As of December 31, 2026, digital pre-orders are not live on Steam, Nintendo eShop (Switch or Switch 2), PlayStation Store, or Xbox Store—only Wishlist buttons are active. Physical Standard and Collector\'s Editions arrive after the January 28, 2027 digital launch, with platforms and pre-order dates still unannounced. See the <a href="/witchbrook/preorder-editions/">Witchbrook Pre-Order, Price &amp; Editions Guide</a>.',
         },
         {
             "q": "When is the Witchbrook release date and has it gone gold?",
@@ -387,7 +390,7 @@ def hub_faqs() -> list[dict[str, str]]:
         },
         {
             "q": "Is there a Witchbrook demo or Early Access listing right now?",
-            "a_html": "No public playable demo and no Early Access listing appear on Steam (AppID 1846700) or console storefronts as of December 29, 2026. All pages in this section track official pre-launch information.",
+            "a_html": "No public playable demo and no Early Access listing appear on Steam (AppID 1846700) or console storefronts as of December 31, 2026. All pages in this section track official pre-launch information.",
         },
         {
             "q": "How many romanceable characters are in Witchbrook?",
@@ -489,16 +492,16 @@ def build_hub(page: dict) -> str:
 <section id="latest-updates">
   <h2>Latest Pre-Launch Updates</h2>
   <ul class="wb-updates-list">
-    <li><span class="wb-update-date">2026-12-29</span><span>Verified official Nintendo eShop regional pricing across <strong>{REGIONAL_PRICE_COUNT} live markets</strong> ($24.99 USD, $29.99 CAD, ¥2,980 JPY, MX$422.00 MXN, R$ 83,99 BRL, COP, CLP, ARS, and PEN—identical on Switch 1 &amp; Switch 2) and confirmed EUR, GBP, Steam, PS5, and Xbox regional prices remain unpublished in the <a href="/witchbrook/preorder-editions/#regional-pricing">Pre-Order &amp; Regional Pricing Guide</a>.</span></li>
+    <li><span class="wb-update-date">2026-12-31</span><span>Re-verified all {STORE_COUNT} storefronts across 16 Nintendo eShop markets plus Steam, Xbox, and PS Store (including Brazil at <strong>R$ 83,99 BRL</strong> on Switch 1 &amp; 2 eShop while Steam/PS5/Xbox Brazil and Eurozone incl. Portugal remain unpriced), and added a shareable <a href="/witchbrook/preorder-editions/#buying-checker">Platform &amp; Regional Price Checker</a>.</span></li>
+    <li><span class="wb-update-date">2026-12-29</span><span>Verified official Nintendo eShop regional pricing across <strong>{REGIONAL_PRICE_COUNT} live markets</strong> ($24.99 USD, $29.99 CAD, ¥2,980 JPY, MX$422.00 MXN, R$ 83,99 BRL, COP, CLP, ARS, and PEN—identical on Switch 1 &amp; Switch 2) in the <a href="/witchbrook/preorder-editions/#regional-pricing">Pre-Order &amp; Regional Pricing Guide</a>.</span></li>
     <li><span class="wb-update-date">2026-12-23</span><span>Published the <a href="/witchbrook/preorder-editions/">Pre-Order, Price &amp; Editions Guide</a> auditing all {STORE_COUNT} official storefronts plus the <a href="/witchbrook/gameplay-classes/">Gameplay &amp; Magic Classes Guide</a> and <a href="/witchbrook/games-like-witchbrook/">18-Title Games Like Witchbrook Database</a>.</span></li>
-    <li><span class="wb-update-date">2026-12-23</span><span>Updated <a href="/witchbrook/co-op-multiplayer/">Co-Op &amp; Crossplay</a> with Xbox Play Anywhere cloud saves and Nintendo family-group lending, and expanded <a href="/witchbrook/characters-romance/">Characters &amp; Romance</a> with confirmed faculty NPCs and marriage status.</span></li>
     <li><span class="wb-update-date">2026-12-21</span><span>Published the <a href="/witchbrook/dev-updates/">Witchbrook Dev Updates &amp; Oracle Tracker</a> covering the Dec 16 Gone Gold announcement, all {UPDATES_COUNT} official developer updates ({OFFICIAL_BLOG_COUNT} dev blogs on witchbrook.com + {STEAM_ONLY_COUNT} Steam First Look), {ORACLE_COUNT} Witchbrook Oracle issues, and {LANG_COUNT} launch languages.</span></li>
   </ul>
 </section>
 
 <section id="release-platforms">
   <h2>Release Date, Price, Languages &amp; Platform Summary</h2>
-  <p>On December 16, 2026, Chucklefish confirmed that Witchbrook had passed console certification and gone gold ahead of its <strong>{esc(DATA['release_date'])}</strong> launch at {esc(DATA['price_usd'])} ({REGIONAL_PRICE_COUNT} Nintendo eShop markets—including Canada at $29.99 CAD, Japan at ¥2,980 JPY, and Mexico at MX$422.00 MXN—already list Switch 1/2 pricing while EUR and GBP remain unpublished), with Xbox Store listing Coming to Game Pass (PC only &amp; Ultimate) and Xbox Play Anywhere. Digital pre-orders are not open on any store yet, and physical Standard and Collector's editions arrive after digital launch. See the <a href="/witchbrook/preorder-editions/">full 5-store Pre-Order &amp; Editions breakdown</a> or visit the <a href="https://store.steampowered.com/app/1846700/Witchbrook/" rel="noopener noreferrer" target="_blank">Witchbrook Steam Store page</a> to wishlist.</p>
+  <p>On December 16, 2026, Chucklefish confirmed that Witchbrook had passed console certification and gone gold ahead of its <strong>{esc(DATA['release_date'])}</strong> launch at {esc(DATA['price_usd'])} ({REGIONAL_PRICE_COUNT} Nintendo eShop markets—including Canada at $29.99 CAD, Japan at ¥2,980 JPY, Mexico at MX$422.00 MXN, and Brazil at R$ 83,99 BRL—already list Switch 1/2 pricing while Eurozone incl. Spain/Portugal and GBP remain unpublished), with Xbox Store listing Coming to Game Pass (PC only &amp; Ultimate) and Xbox Play Anywhere. Digital pre-orders are not open on any store yet, and physical Standard and Collector's editions arrive after digital launch. Use the <a href="/witchbrook/preorder-editions/#buying-checker">interactive Platform &amp; Regional Price Checker</a> or visit the <a href="https://store.steampowered.com/app/1846700/Witchbrook/" rel="noopener noreferrer" target="_blank">Witchbrook Steam Store page</a> to wishlist.</p>
   <div class="wb-table-wrap">
     <table>
       <thead>
@@ -776,7 +779,10 @@ def build_dev_updates(page: dict) -> str:
 
 def build_preorder_editions(page: dict) -> str:
     store_rows = "".join(
-        "<tr>"
+        f'<tr data-platform="{esc(s["id"])}" data-label="{esc(s["platform"])}" '
+        f'data-status="{esc(s["preorder_status"])}" data-price="{esc(s["price_display"])}" '
+        f'data-size="{esc(s["file_size"])}" data-online="{esc(s["online_sub"])}" '
+        f'data-highlights="{esc(s["highlights"])}">'
         f"<td><strong>{esc(s['platform'])}</strong></td>"
         f"<td>{esc(s['preorder_status'])}</td>"
         f"<td>{esc(s['price_display'])}</td>"
@@ -786,25 +792,42 @@ def build_preorder_editions(page: dict) -> str:
         for s in STOREFRONTS
     )
     regional_rows = "".join(
-        "<tr>"
+        f'<tr data-region="{esc(r["code"])}" data-label="{esc(r["region"])}" '
+        f'data-currency="{esc(r["currency"])}" data-eshop-price="{esc(r["switch1_price"])}" '
+        f'data-notes="{esc(r["notes"])}">'
         f"<td><strong>{esc(r['region'])}</strong></td>"
         f"<td><strong>{esc(r['switch1_price'])} {esc(r['currency'])}</strong></td>"
         f"<td>{esc(r['notes'])}</td>"
         "</tr>"
         for r in REGIONAL_PRICES
     )
+    platform_options = "".join(
+        f'<option value="{esc(s["id"])}">{esc(s["platform"])}</option>'
+        for s in STOREFRONTS
+    )
+    region_options = "".join(
+        f'<option value="{esc(r["code"])}">{esc(r["region"])} ({esc(r["switch1_price"])} {esc(r["currency"])} eShop)</option>'
+        for r in REGIONAL_PRICES
+    ) + "".join(
+        f'<option value="{esc(r["code"])}" data-label="{esc(r["region"])}" '
+        f'data-currency="{esc(r["currency"])}" data-notes="{esc(r["notes"])}">'
+        f'{esc(r["region"])} ({esc(r["currency"])} — pending)</option>'
+        for r in PENDING_REGIONS
+    )
+    default_store = next((s for s in STOREFRONTS if s["id"] == "switch2"), STOREFRONTS[0])
+    default_region = REGIONAL_PRICES[0]
     faqs = [
         {
             "q": "Can you pre-order Witchbrook on Steam, Switch, PS5, or Xbox?",
-            "a_html": "No. As of December 29, 2026, none of the five official digital storefronts (Steam, Nintendo Switch eShop, Nintendo Switch 2 eShop, PlayStation Store, or Xbox Store) list active digital pre-orders or pre-order bonuses. All five currently offer Wishlist or coming-soon tracking ahead of the January 28, 2027 digital launch.",
+            "a_html": "No. As of December 31, 2026, none of the five official digital storefronts (Steam, Nintendo Switch eShop, Nintendo Switch 2 eShop, PlayStation Store, or Xbox Store) list active digital pre-orders or pre-order bonuses. All five currently offer Wishlist or coming-soon tracking ahead of the January 28, 2027 digital launch.",
         },
         {
             "q": "How much does Witchbrook cost and are regional prices confirmed?",
-            "a_html": f"Chucklefish announced a $24.99 USD digital launch price, and as of December 29, 2026, {REGIONAL_PRICE_COUNT} official Nintendo eShop markets display identical prices for Switch 1 and Switch 2: $24.99 USD, $29.99 CAD, ¥2,980 JPY, MX$422.00 MXN, R$ 83,99 BRL, $72.999,00 COP, $19.999,00 CLP, $38.720,00 ARS (pre-local-tax), and S/79,99 PEN. Eurozone (EUR), UK (GBP), Australia (AUD), New Zealand (NZD), Steam, PS5, and Xbox storefronts have not published regional prices yet.",
+            "a_html": f"Chucklefish announced a $24.99 USD digital launch price, and as of December 31, 2026, {REGIONAL_PRICE_COUNT} official Nintendo eShop markets display identical prices for Switch 1 and Switch 2: $24.99 USD, $29.99 CAD, ¥2,980 JPY, MX$422.00 MXN, R$ 83,99 BRL, $72.999,00 COP, $19.999,00 CLP, $38.720,00 ARS (pre-local-tax), and S/79,99 PEN. Eurozone (EUR, including Spain, Portugal, Germany, and France), UK (GBP), Australia (AUD), New Zealand (NZD), Steam, PS5, and Xbox storefronts have not published regional prices yet.",
         },
         {
             "q": "When can you pre-order the Witchbrook physical Standard or Collector's Edition?",
-            "a_html": "Physical Standard and Collector's Editions are confirmed in development to arrive after the January 28, 2027 digital launch so they do not impact the release schedule. As of December 29, 2026, Chucklefish has not announced physical pre-order dates, retail partners, prices, or target platforms.",
+            "a_html": "Physical Standard and Collector's Editions are confirmed in development to arrive after the January 28, 2027 digital launch so they do not impact the release schedule. As of December 31, 2026, Chucklefish has not announced physical pre-order dates, retail partners, prices, or target platforms.",
         },
         {
             "q": "Which Xbox Game Pass tiers list Witchbrook, and does it support Xbox Play Anywhere?",
@@ -822,20 +845,21 @@ def build_preorder_editions(page: dict) -> str:
 </p>
 <h1>{esc(page['h1'])}</h1>
 <div class="wb-answer-box">
-  <p><strong>As of December 29, 2026, no digital or physical pre-orders are open for Witchbrook.</strong> All {STORE_COUNT} official stores offer <strong>Wishlist</strong> tracking only ahead of the <strong>{esc(DATA['release_date'])}</strong> digital launch (<strong>{esc(DATA['price_usd'])}</strong> announced, with <strong>{REGIONAL_PRICE_COUNT} Nintendo eShop markets</strong> already showing live Switch 1 &amp; Switch 2 prices including <strong>$29.99 CAD</strong>, <strong>¥2,980 JPY</strong>, and <strong>MX$422.00 MXN</strong>, while EUR and GBP remain unpublished). Physical Standard and Collector's Editions launch post-release with platforms and dates TBD.</p>
+  <p><strong>As of December 31, 2026, no digital or physical pre-orders are open for Witchbrook.</strong> All {STORE_COUNT} official stores offer <strong>Wishlist</strong> tracking only ahead of the <strong>{esc(DATA['release_date'])}</strong> digital launch (<strong>{esc(DATA['price_usd'])}</strong> announced, with <strong>{REGIONAL_PRICE_COUNT} Nintendo eShop markets</strong> already showing live Switch 1 &amp; Switch 2 prices including <strong>$29.99 CAD</strong>, <strong>¥2,980 JPY</strong>, <strong>MX$422.00 MXN</strong>, and <strong>R$ 83,99 BRL</strong>, while Eurozone EUR, GBP, Steam, PS5, and Xbox regional prices remain unpublished). Physical Standard and Collector's Editions launch post-release with platforms and dates TBD.</p>
 </div>
 
 <p class="wb-scroll-hint">Swipe table horizontally to compare live status, pricing, file size, and features across all {STORE_COUNT} stores.</p>
 <div class="wb-table-wrap">
-  <table>
+  <table id="storefronts-table">
     <thead>
-      <tr><th>Storefront / Platform</th><th>Live Status (Dec 29)</th><th>Price / Access</th><th>File Size</th><th>Verified Storefront &amp; Official Notes</th></tr>
+      <tr><th>Storefront / Platform</th><th>Live Status (Dec 31)</th><th>Price / Access</th><th>File Size</th><th>Verified Storefront &amp; Official Notes</th></tr>
     </thead>
     <tbody>{store_rows}</tbody>
   </table>
 </div>
 
 <nav class="toc" aria-label="On this page">
+  <a href="#buying-checker">Platform &amp; Region Checker</a>
   <a href="#which-version">Which Version to Buy</a>
   <a href="#storefront-proof">Storefront Status Checks</a>
   <a href="#physical-editions">Physical &amp; Collector's Editions</a>
@@ -851,9 +875,39 @@ def build_preorder_editions(page: dict) -> str:
 
 <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
 
+<section id="buying-checker">
+  <h2>Platform &amp; Regional Price Checker (Shareable)</h2>
+  <p>Select your platform and region to verify current storefront pricing, online co-op subscription requirements, and download size as of December 31, 2026, or copy a direct link for co-op friends.</p>
+  <div class="wb-filter-bar filter-bar" role="region" aria-label="Check Witchbrook platform and regional storefront pricing">
+    <div class="wb-filter-field">
+      <label for="wb-buy-platform">Platform / Storefront</label>
+      <select id="wb-buy-platform">{platform_options}</select>
+    </div>
+    <div class="wb-filter-field">
+      <label for="wb-buy-region">Region / Currency</label>
+      <select id="wb-buy-region">{region_options}</select>
+    </div>
+    <div class="wb-checker-actions">
+      <button id="wb-buy-share" type="button" class="wb-share-btn">Copy Share Link</button>
+      <button id="wb-buy-reset" type="button" class="wb-filter-reset">Reset</button>
+    </div>
+  </div>
+  <div class="wb-checker-result" role="status" aria-live="polite">
+    <h3 id="wb-buy-out-title">{esc(default_store['platform'])} — {esc(default_region['region'])}</h3>
+    <div class="wb-checker-grid">
+      <div class="wb-checker-item"><span>Current Official Price</span><strong id="wb-buy-out-price">{esc(default_region['switch1_price'])} {esc(default_region['currency'])} (Live on Nintendo eShop; Switch 1 &amp; 2 identical)</strong></div>
+      <div class="wb-checker-item"><span>Storefront Status</span><strong id="wb-buy-out-status">{esc(default_store['preorder_status'])}</strong></div>
+      <div class="wb-checker-item"><span>Online Co-Op &amp; Access</span><strong id="wb-buy-out-sub">{esc(default_store['online_sub'])}</strong></div>
+      <div class="wb-checker-item"><span>Download / Storage</span><strong id="wb-buy-out-size">{esc(default_store['file_size'])}</strong></div>
+    </div>
+    <p id="wb-buy-out-note" class="wb-checker-note">{esc(default_region['notes'])} {esc(default_store['highlights'])}</p>
+    <p id="wb-buy-share-status" class="wb-share-status" aria-live="polite"></p>
+  </div>
+</section>
+
 <section id="which-version">
   <h2>Which Platform Version Should You Buy?</h2>
-  <p>Chucklefish announced a <strong>{esc(DATA['price_usd'])}</strong> digital launch price (with regional prices to be shared closer to launch), so the best edition depends on whether you want Game Pass access, shared PC+Xbox ownership, Steam Deck portability, or Switch 2 120 Hz TV output:</p>
+  <p>Chucklefish announced a <strong>{esc(DATA['price_usd'])}</strong> digital baseline (with {REGIONAL_PRICE_COUNT} Nintendo eShop markets already priced and EUR, GBP, Steam, PS5, and Xbox regional prices still pending), so the best edition depends on whether you want Game Pass access, shared PC+Xbox ownership, Steam Deck portability, or Switch 2 120 Hz TV output:</p>
   <div class="wb-table-wrap">
     <table>
       <thead>
@@ -863,7 +917,7 @@ def build_preorder_editions(page: dict) -> str:
         <tr><td><strong>PC + Xbox / Game Pass Ultimate</strong></td><td><strong>Xbox / Microsoft Store</strong></td><td>Confirmed for Day One on Xbox Game Pass, with the Microsoft Store subscriptions box listing <strong>PC Game Pass</strong> (<em>PC only</em>) and <strong>Xbox Game Pass Ultimate</strong>. Buying digitally unlocks <strong>Xbox Play Anywhere</strong> (Xbox One, Series X|S, Windows PC, and supported handhelds) with shared Xbox cloud saves and Smart Delivery.</td></tr>
         <tr><td><strong>PC / Steam Deck / Family Sharing</strong></td><td><strong>PC (Steam)</strong></td><td>No extra online subscription for <a href="/witchbrook/co-op-multiplayer/">1–4 player co-op</a>, supports Steam Cloud and Steam Family Sharing, and developers report smooth Proton performance on Steam Deck (official Valve verification pending).</td></tr>
         <tr><td><strong>Nintendo Switch 2 Owner</strong></td><td><strong>Nintendo Switch 2 eShop</strong></td><td>Lists the same <strong>$24.99</strong> US eShop price and <strong>1.2 GB</strong> estimated footprint as Switch 1, adds native <strong>120 Hz TV output</strong> on compatible displays, supports Nintendo Account family-group lending, and pairs with developer-confirmed Day One Switch 1 crossplay.</td></tr>
-        <tr><td><strong>Nintendo Switch 1 / Switch Lite</strong></td><td><strong>Nintendo Switch eShop</strong></td><td>$24.99 USD ($29.99 CAD / ¥2,980 JPY / MX$422 MXN) digital price, 1.2 GB estimated size, supports Handheld mode on <strong>Nintendo Switch Lite</strong> (standard Switch Lite notice applies for features requiring detachable Joy-Con), and is listed as <strong>Supported on Nintendo Switch 2</strong> for backward compatibility. Note: Switch 1 and Switch 2 are separate eShop listings and no upgrade-pack policy has been announced.</td></tr>
+        <tr><td><strong>Nintendo Switch 1 / Switch Lite</strong></td><td><strong>Nintendo Switch eShop</strong></td><td>$24.99 USD ($29.99 CAD / ¥2,980 JPY / MX$422 MXN / R$ 83,99 BRL) digital price, 1.2 GB estimated size, supports Handheld mode on <strong>Nintendo Switch Lite</strong> (standard Switch Lite notice applies for features requiring detachable Joy-Con), and is listed as <strong>Supported on Nintendo Switch 2</strong> for backward compatibility. Note: Switch 1 and Switch 2 are separate eShop listings and no upgrade-pack policy has been announced.</td></tr>
         <tr><td><strong>PlayStation 5 / Remote Play</strong></td><td><strong>PlayStation Store (PS5)</strong></td><td>PS5 digital launch with Remote Play support; requires PS Plus for online co-op (optional if playing solo). No PS4 version has been announced.</td></tr>
         <tr><td><strong>Cartridge / Boxed Collector</strong></td><td><strong>Wait for Physical Announcement</strong></td><td>Hold off until Chucklefish reveals physical Standard &amp; Collector's Edition platforms, contents, and retail partners—or play digitally via Game Pass at launch while waiting.</td></tr>
       </tbody>
@@ -901,27 +955,27 @@ def build_preorder_editions(page: dict) -> str:
   <ul>
     <li><strong>Post-launch timing:</strong> Chucklefish stated physical editions will arrive a little while <em>after</em> the initial digital release to avoid impacting the release schedule and ensure they feel special for physical media collectors.</li>
     <li><strong>Platforms still TBD:</strong> Chucklefish has not announced which platforms will receive physical copies—or how Nintendo Switch 2 physical media will be packaged.</li>
-    <li><strong>Contents &amp; pricing still TBD:</strong> As of December 29, 2026, no boxed MSRP, collector's contents, retail partner, or physical pre-order window has been announced. Avoid paying early on unofficial key resellers or placeholder pre-order pages.</li>
+    <li><strong>Contents &amp; pricing still TBD:</strong> As of December 31, 2026, no boxed MSRP, collector's contents, retail partner, or physical pre-order window has been announced. Avoid paying early on unofficial key resellers or placeholder pre-order pages.</li>
   </ul>
 </section>
 
 <section id="regional-pricing">
   <h2>Regional Pricing ({REGIONAL_PRICE_COUNT} Live eShop Markets), Pre-Load &amp; Release Time</h2>
-  <p>Official Nintendo eShop price feeds checked on December 29, 2026 confirm identical Switch 1 and Switch 2 digital prices across <strong>{REGIONAL_PRICE_COUNT} markets</strong> in the Americas and Japan, while European, UK, Australian, New Zealand, Steam, PlayStation 5, and Xbox storefronts have not published regional pricing yet:</p>
+  <p>Official Nintendo eShop price feeds re-checked on December 31, 2026 confirm identical Switch 1 and Switch 2 digital prices across <strong>{REGIONAL_PRICE_COUNT} markets</strong> in the Americas and Japan (including Brazil at <strong>R$ 83,99 BRL</strong>), while Eurozone (incl. Spain, Portugal, Germany, and France), UK, Australian, New Zealand, Steam, PlayStation 5, and Xbox storefronts have not published regional pricing yet:</p>
   <p class="wb-scroll-hint">Swipe table horizontally to check Switch 1 and Switch 2 official eShop prices by region.</p>
   <div class="wb-table-wrap">
-    <table>
+    <table id="regional-prices-table">
       <thead>
-        <tr><th>Region</th><th>Switch 1 &amp; Switch 2 eShop</th><th>Verified Storefront Notes (Dec 29)</th></tr>
+        <tr><th>Region</th><th>Switch 1 &amp; Switch 2 eShop</th><th>Verified Storefront Notes (Dec 31)</th></tr>
       </thead>
       <tbody>{regional_rows}</tbody>
     </table>
   </div>
   <ul>
-    <li><strong>Eurozone (Spain, Germany, France), UK, Australia &amp; New Zealand still unpriced:</strong> Official Nintendo eShop product pages are live in Europe, the UK, Australia, and New Zealand as unreleased listings, but as of December 29, 2026 none display a final EUR, GBP, AUD, or NZD price yet. Treat third-party estimates (such as &euro;24.99) as unconfirmed until the official storefront updates.</li>
-    <li><strong>Steam, PS5 &amp; Xbox regional pricing:</strong> Steam (US/ES/MX/GB), PlayStation Store, and Xbox Store do not display regional purchase prices yet—note that any EUR or MXN prices visible near the Xbox Store header belong to Xbox Game Pass subscription tiers rather than Witchbrook's standalone purchase price.</li>
-    <li><strong>Unlock time note:</strong> As of December 29, 2026, only the <strong>US PlayStation Store</strong> page displays an exact timestamp (<strong>January 28, 2027 at 07:00 AM EST / 12:00 PM UTC</strong> on the US PlayStation Store only). Steam, Nintendo eShop, and Xbox have not yet published a global unlock schedule—do not assume the US PS Store hour applies to every storefront until Chucklefish publishes a launch-time map.</li>
-    <li><strong>Pre-load &amp; download size:</strong> No digital pre-load window has been announced as of December 29, 2026. Expect a compact download: Nintendo US eShop lists <strong>1.2 GB</strong> (estimated) on both Switch 1 and Switch 2, and Steam requires <strong>2 GB</strong> of free storage.</li>
+    <li><strong>Eurozone (Spain, Portugal, Germany, France), UK, Australia &amp; New Zealand still unpriced:</strong> Official Nintendo eShop product pages are live across Europe (including Spain and Portugal), the UK, Australia, and New Zealand as unreleased listings, but as of December 31, 2026 none display a final EUR, GBP, AUD, or NZD price yet. Treat third-party estimates (such as &euro;24.99) as unconfirmed until the official storefront updates.</li>
+    <li><strong>Steam, PS5 &amp; Xbox regional pricing (incl. Brazil &amp; Portugal):</strong> Steam (US/BR/PT/ES/MX/GB), PlayStation Store (US &amp; Brazil pt-BR), and Xbox Store (US/BR/PT/ES/MX) do not display regional purchase prices yet—note that any EUR, BRL, or MXN prices visible near the Xbox Store header belong to Xbox Game Pass subscription tiers rather than Witchbrook's standalone purchase price.</li>
+    <li><strong>Unlock time note:</strong> As of December 31, 2026, only the <strong>US PlayStation Store</strong> page displays an exact timestamp (<strong>January 28, 2027 at 07:00 AM EST / 12:00 PM UTC</strong> on the US PlayStation Store only). Steam, Nintendo eShop, and Xbox have not yet published a global unlock schedule—do not assume the US PS Store hour applies to every storefront until Chucklefish publishes a launch-time map.</li>
+    <li><strong>Pre-load &amp; download size:</strong> No digital pre-load window has been announced as of December 31, 2026. Expect a compact download: Nintendo US eShop lists <strong>1.2 GB</strong> (estimated) on both Switch 1 and Switch 2, and Steam requires <strong>2 GB</strong> of free storage.</li>
   </ul>
 </section>
 
@@ -938,7 +992,7 @@ def build_preorder_editions(page: dict) -> str:
     </div>
     <div class="wb-card">
       <h3>Gone Gold Launch Status (No EA / DLC Listed)</h3>
-      <p>On December 16, 2026, Chucklefish confirmed Witchbrook passed console certification and went gold for its January 28, 2027 digital launch; no Early Access listing, public demo, or paid DLC is listed as of December 29, 2026.</p>
+      <p>On December 16, 2026, Chucklefish confirmed Witchbrook passed console certification and went gold for its January 28, 2027 digital launch; no Early Access listing, public demo, or paid DLC is listed as of December 31, 2026.</p>
     </div>
   </div>
 </section>
@@ -952,6 +1006,7 @@ def build_preorder_editions(page: dict) -> str:
         main_html,
         schemas=[breadcrumb_schema(page), faq_schema(SITE + route_for(page["slug"]), faqs)],
         extra_css=["/assets/guide-article-layout.css"],
+        extra_scripts=[f'<script src="{CHECKER_JS}" defer></script>'],
         include_ads=True,
     )
 
