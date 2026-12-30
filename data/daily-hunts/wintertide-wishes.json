@@ -21,7 +21,7 @@
     "Log in during the event window to unlock the next sequential Santa's Trail photo clue (8 targets total).",
     "Travel to the matching landmark in town and locate the Climbing Santa display shown in the clue.",
     "Aim your in-game Camera at Climbing Santa until the white recognition box and target name appear, then snap the photo.",
-    "Return to the Santa's Trail event page to claim that day's reward (Day 1 awards the Milu Turtleneck Sweater Dress; Day 2 awards the Xmas Partner Loose Socks; Day 3 awards 20 Wishing Stars; Day 4 awards the Inflatable Santa Ornament; Day 5 awards 20 Wishing Stars; Day 6 awards the Inflatable Santa Ornament) and advance toward additional Wishing Stars."
+    "Return to the Santa's Trail event page to claim that day's reward (Day 1 awards the Milu Turtleneck Sweater Dress; Day 2 awards the Xmas Partner Loose Socks; Day 3 awards 20 Wishing Stars; Day 4 awards the Inflatable Santa Ornament; Day 5 awards 20 Wishing Stars; Day 6 awards the Inflatable Santa Ornament; Day 7 awards 20 Wishing Stars) and advance toward additional Wishing Stars."
   ],
   "redditKeywords": [
     "santa's trail",
@@ -318,11 +318,11 @@
       "day": 7,
       "id": "day-7-santas-trail",
       "unlockDate": "2026-12-30",
-      "name": "Day 7 Climbing Santa",
-      "color": "Pending verification",
-      "status": "unlocked_pending",
-      "location": "",
-      "rewardBubble": ""
+      "name": "Day 7 Climbing Santa (Clothing Store Archway)",
+      "color": "Central Square · Tall Archway",
+      "status": "verified",
+      "location": "Central Square (Town Center) — head near Dorothee's Clothing Store (in-game clue: \"Before climbing the tall archway, Santa Claus danced a little with a book and a music CD\") and look high up on the tall archway / tower beside the clothing store to spot Climbing Santa perched above it.",
+      "rewardBubble": "Open your Camera and aim up at Climbing Santa on the tall archway until the white focus frame and target label lock on (if the angle is blocked or stubborn, walk around to the opposite side and step onto the nearby fountain for a clearer vantage point), snap the photo, then claim 20 Wishing Stars on the Santa's Trail page."
     },
     {
       "day": 8,
