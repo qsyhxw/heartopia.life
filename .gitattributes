@@ -49,3 +49,7 @@ evolve-a-pet/**/*.html text eol=lf
 assets/evolve-a-pet/*.css text eol=lf
 assets/evolve-a-pet/*.js text eol=lf
 data/evolve-a-pet-*.json text eol=lf
+cozy-repair/**/*.html text eol=lf
+assets/cozy-repair/*.css text eol=lf
+assets/cozy-repair/*.js text eol=lf
+data/cozy-repair-*.json text eol=lf

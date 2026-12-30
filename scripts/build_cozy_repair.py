@@ -339,27 +339,27 @@ def build_hub(page: dict) -> str:
     <div class="crp-hero-copy">
       <p class="crp-hero-kicker">
         <span class="crp-hero-tag">Unofficial Fan Wiki</span>
-        <span class="crp-hero-status">Android &amp; iOS Free &middot; Y8 Browser ({esc(DATA["y8_date"])}) &middot; v{esc(DATA["version"])} &middot; <span class="crp-nowrap">Updated {esc(DATA["updated"])}</span></span>
+        <span class="crp-hero-status">Android &amp; iOS Free (v{esc(DATA["version"])}) &middot; Separate Y8 Web ({esc(DATA["y8_date"])}) &middot; <span class="crp-nowrap">Updated {esc(DATA["updated"])}</span></span>
       </p>
       <h1>{esc(page["h1"])}</h1>
-      <p class="crp-hero-lead">Hands-on workbench guides for FALCON GAMES&rsquo; <strong>Cozy Repair&trade;</strong>: searchable 24-order Day 1&ndash;15 database, Fan Motor &amp; LED Light Board mini-game fixes, Kiki&rsquo;s Bubble Machine, Amora&rsquo;s Robot Cat, Water Purifier, Christmas Santa Mailbox, and old Bram&rsquo;s mystery story.</p>
+      <p class="crp-hero-lead">Hands-on workbench guides for <strong>Cozy Repair&trade;</strong> (Android &amp; iOS): searchable 24-order Day 1&ndash;13 &amp; Christmas database, Fan Motor &amp; LED Light Board fixes, Kiki&rsquo;s Bubble Machine, Amora&rsquo;s Robot Cat, Water Purifier, Christmas Santa Mailbox, and old Bram&rsquo;s lore clues.</p>
       <div class="crp-hero-actions">
-        <a class="crp-btn-amber" href="/cozy-repair/walkthrough/">All 24 Devices &amp; Days</a>
+        <a class="crp-btn-amber" href="/cozy-repair/walkthrough/">All 24 Orders &amp; Days</a>
         <a class="crp-btn-outline" href="/cozy-repair/mini-games-fan-led-fix/">Fan Motor &amp; LED Fix</a>
       </div>
       <div class="crp-stat-strip" aria-label="Verified Cozy Repair snapshot">
-        <div class="crp-stat-box"><strong>{len(devs)} Orders</strong><span>Days 1&ndash;15 + Christmas</span></div>
+        <div class="crp-stat-box"><strong>{len(devs)} Orders</strong><span>21 Day 1&ndash;13 + 3 Xmas</span></div>
         <div class="crp-stat-box"><strong>v{esc(DATA["version"])}</strong><span>20 new Easy boards</span></div>
         <div class="crp-stat-box"><strong>4.77 / 4.88</strong><span>Android &amp; iOS ratings</span></div>
-        <div class="crp-stat-box"><strong>0 Codes</strong><span>No promo code box</span></div>
+        <div class="crp-stat-box"><strong>0 Codes</strong><span>No code box listed</span></div>
       </div>
     </div>
     <div class="crp-hero-visual">
       {img_tag("/assets/cozy-repair/promo/hero-workbench.webp", "Restoring a red rotary telephone with a scraper and brushes on the Cozy Repair teal cutting mat", loading="eager")}
       <div class="crp-hero-plate">
-        <div><b>Google Play</b><span>4.6M+ downloads</span></div>
+        <div><b>Google Play</b><span>1M+ tier (4.6M raw)</span></div>
         <div><b>App Store</b><span>iOS 15+ &middot; 437 MB</span></div>
-        <div><b>Y8 Web</b><span>HTML5 &middot; 449 orders</span></div>
+        <div><b>Y8 (Anyigame)</b><span>HTML5 &middot; 449 orders</span></div>
       </div>
     </div>
   </div>
@@ -398,12 +398,12 @@ def build_hub(page: dict) -> str:
     <div class="crp-panel">
       <h2>Latest Updates &amp; Release Status</h2>
       <ul class="crp-patch-list">
-        <li><span class="crp-patch-date">Dec 29, 2026</span><strong>Y8 Browser Launch:</strong> <em>Cozy Repair!</em> went live as an HTML5 web version featuring Zoe&rsquo;s opening alarm clock and a 449-order catalog description.</li>
-        <li><span class="crp-patch-date">Dec 22, 2026</span><strong>Mobile Patch v1.0.196:</strong> Dressed the workshop for Christmas (7-item Christmas Tree event including Santa Mailbox &amp; Nutcracker) and added a quick mini-game lesson plus 20 new Easy boards.</li>
-        <li><span class="crp-patch-date">Nov 25, 2026</span><strong>iOS App Store Launch:</strong> Released by CONE LIMITED (Bundle ID <code>com.fc.electronic.repair.shop.simulator</code>), reaching 4.88 stars across 3,075+ ratings.</li>
-        <li><span class="crp-patch-date">Nov 16, 2026</span><strong>Android Google Play Launch:</strong> Released by FALCON GAMES, crossing 1,000,000+ store installs (4.6M+ raw counter) and 51,066 reviews at 4.77 stars.</li>
+        <li><span class="crp-patch-date">Dec 29, 2026</span><strong>Separate Y8 Browser Listing (Anyigame):</strong> <em>Cozy Repair!</em> appeared on Y8.com as an HTML5 web title credited to Anyigame, describing Zoe&rsquo;s opening alarm clock and 449 repair orders.</li>
+        <li><span class="crp-patch-date">Dec 22, 2026</span><strong>Mobile Patch v1.0.196 (Android &amp; iOS):</strong> Added Christmas shop decor, a quick mini-game lesson, 20 new Easy boards, and smoothness/bug fixes.</li>
+        <li><span class="crp-patch-date">Dec 14, 2026</span><strong>iOS v1.0.153 Christmas Tree Event:</strong> Introduced the 7-item holiday event (unlockable from Level 5), including Amara&rsquo;s Nutcracker, Santa Mailbox, and Santa Train.</li>
+        <li><span class="crp-patch-date">Nov 16 &amp; 25, 2026</span><strong>Mobile Store Launches:</strong> Released on Google Play by FALCON GAMES (1M+ display tier; 4,649,932 raw count; 4.77&#9733; from 51,066 ratings on Dec 30) and on iOS by CONE LIMITED (4.88&#9733; from 3,075 ratings).</li>
       </ul>
-      <p style="margin:12px 0 0;font-size:0.9rem;">Play officially on <a href="{esc(DATA["store_links"]["google_play"])}" target="_blank" rel="noopener noreferrer">Google Play</a>, <a href="{esc(DATA["store_links"]["app_store"])}" target="_blank" rel="noopener noreferrer">Apple App Store</a>, or <a href="{esc(DATA["store_links"]["y8"])}" target="_blank" rel="noopener noreferrer">Y8 Browser</a>.</p>
+      <p style="margin:12px 0 0;font-size:0.9rem;">Mobile store listings: <a href="{esc(DATA["store_links"]["google_play"])}" target="_blank" rel="noopener noreferrer">Google Play</a> and <a href="{esc(DATA["store_links"]["app_store"])}" target="_blank" rel="noopener noreferrer">Apple App Store</a>. Separate HTML5 web listing: <a href="{esc(DATA["store_links"]["y8"])}" target="_blank" rel="noopener noreferrer">Y8.com (Anyigame)</a>.</p>
     </div>
   </div>
 
@@ -446,11 +446,11 @@ def build_walkthrough(page: dict) -> str:
     faqs = [
         {
             "q": "How many days and levels are in Cozy Repair?",
-            "a": "The mobile campaign advances day by day with two main customer jobs per day across verified Days 1 through 15 plus seasonal events. The December 29, 2026 Y8 browser edition describes up to 449 total repair orders in its complete rotation."
+            "a": "This database tracks 21 verified mobile daily orders across Days 1 through 13 (two orders per day on Days 1 to 8 plus five verified orders across Days 9 to 13) alongside 3 Christmas Tree event orders, while Days 14 and 15 continue the campaign rotation. Separately, the December 29, 2026 Y8 browser listing by Anyigame describes up to 449 total repair orders."
         },
         {
             "q": "Why does Cozy Repair sometimes show different device order after Day 8?",
-            "a": "Early story days (Days 1 to 8) follow a consistent character sequence starting with Zoe's Alarm Clock and Toby's Brick Game, while late-game rotations and seasonal events such as the Christmas Tree challenge can surface in slightly different order depending on patch v1.0.196 event timing."
+            "a": "Early story days (Days 1 to 8) follow a consistent character sequence starting with Zoe's Alarm Clock and Toby's Brick Game, while late-game rotations and seasonal events such as the Christmas Tree challenge (Level 5+ from iOS v1.0.153) can surface in slightly different order depending on event timing."
         },
         {
             "q": "Can I replay a finished device if I missed a sticker or color?",
@@ -463,9 +463,9 @@ def build_walkthrough(page: dict) -> str:
   {bc_html}
   <div class="crp-page-head">
     <h1>{esc(page["h1"])}</h1>
-    <p class="crp-byline">Cozy Repair Guide &middot; Updated {esc(DATA["updated"])} &middot; Patch v{esc(DATA["version"])}</p>
+    <p class="crp-byline">Cozy Repair Guide &middot; Updated {esc(DATA["updated"])} &middot; Mobile Patch v{esc(DATA["version"])}</p>
     <div class="crp-answer-box">
-      <p><strong>Direct Answer:</strong> Cozy Repair runs two main customer repairs per workday across Days 1&ndash;15 (starting with Zoe&rsquo;s Alarm Clock and Toby&rsquo;s Brick Game) plus the 7-item v1.0.196 Christmas Tree event, while the Y8 browser release lists 449 orders total. Filter all 24 verified devices below and copy a shareable preset link.</p>
+      <p><strong>Direct Answer:</strong> Our verified mobile database covers <strong>24 confirmed orders</strong>: all 16 two-per-day story orders across <strong>Days 1&ndash;8</strong>, five verified <strong>Days 9&ndash;13</strong> orders, and three <strong>Christmas Tree</strong> event orders (with Days 14&ndash;15 continuing the rotation). Separately, Anyigame&rsquo;s Y8.com browser listing describes 449 orders total. Filter every entry below and copy a shareable preset link.</p>
     </div>
     {action_strip([
         ("Bubble Machine (Day 4)", "/cozy-repair/bubble-machine/"),
@@ -483,7 +483,7 @@ def build_walkthrough(page: dict) -> str:
       <a href="#device-database">24-Device Filterable Database</a>
       <a href="#early-days">Days 1&ndash;4 Breakdown</a>
       <a href="#mid-days">Days 5&ndash;8 Breakdown</a>
-      <a href="#late-days">Days 9&ndash;15 &amp; Beyond</a>
+      <a href="#late-days">Days 9&ndash;13 &amp; Rotation Notes</a>
       <a href="#faq">FAQ</a>
     </nav>
     <p>Filter by progression stage, device category, or repair mechanic. Selecting any filter updates the count immediately, and <strong>Copy Share Link</strong> generates a clean URL with your active preset (no browser storage used).</p>
@@ -576,8 +576,8 @@ def build_walkthrough(page: dict) -> str:
   </section>
 
   <section class="crp-section" id="late-days" aria-labelledby="late-heading">
-    <h2 id="late-heading">Days 9&ndash;15 &amp; Late-Game Orders (Typewriter, Espresso, Water Purifier, UFO &amp; Race Car)</h2>
-    <p>From Day 9 onward, devices pack tighter seams and multi-piece sub-assemblies, making it much easier to stall at 96%&ndash;99% clean if you miss a rim or underside:</p>
+    <h2 id="late-heading">Days 9&ndash;13 Verified Orders &amp; Days 14&ndash;15 Notes</h2>
+    <p>From Day 9 onward, devices pack tighter seams and multi-piece sub-assemblies, making it much easier to stall at 96%&ndash;99% clean if you miss a rim or underside. The table above logs five verified Day 9&ndash;13 devices, while Days 14 and 15 continue the campaign with returning visits from Lyra and Amora (unlisted as separate table rows until their exact in-game titles are double-checked):</p>
     <ul>
       <li><strong>Day 9 &mdash; Cream Typewriter:</strong> Scrub dust between individual key rows and around the top carriage roller before testing key action.</li>
       <li><strong>Day 10 &mdash; Red Espresso Maker:</strong> Kiki returns with a bright red coffee machine; remove the front handle, grate, and reservoir cover so spray cleaner reaches every corner.</li>
@@ -1076,11 +1076,11 @@ def build_christmas_event(page: dict) -> str:
     <h1>{esc(page["h1"])}</h1>
     <p class="crp-byline">Cozy Repair Guide &middot; Updated {esc(DATA["updated"])} &middot; Patch v{esc(DATA["version"])}</p>
     <div class="crp-answer-box">
-      <p><strong>Direct Answer (v1.0.196 Holiday Event):</strong> Added on December 22, 2026, the <strong>Christmas Tree</strong> side event rewards you for restoring <strong>7 seasonal items</strong>—headlined by Amara&rsquo;s <strong>Nutcracker</strong>, Santa&rsquo;s <strong>Santa Mailbox</strong> (10/10 parts), and the <strong>Santa Train</strong>. You must keep <strong>Wi-Fi or mobile data ON</strong> to load holiday orders; offline mode triggers the &ldquo;item is still on its way&rdquo; stall.</p>
+      <p><strong>Direct Answer (Level 5+ &middot; 7 Items):</strong> Introduced Dec 14 in <strong>iOS v1.0.153</strong> (plus Dec 22 <strong>v1.0.196</strong> holiday shop decor), the Christmas Tree event tracks <strong>7 seasonal items</strong>—Amara&rsquo;s <strong>Nutcracker</strong>, <strong>Santa Mailbox</strong> (10/10), and <strong>Santa Train</strong>. Keep <strong>Wi-Fi ON</strong> so orders load.</p>
       <div class="crp-kicker-row">
-        <span class="crp-chip">Patch: v1.0.196 (Dec 22, 2026)</span>
-        <span class="crp-chip">Event Goal: Fix 7 Holiday Items</span>
-        <span class="crp-chip crp-chip-alert">Requires Wi-Fi / Data ON</span>
+        <span class="crp-chip">Debut: Dec 14 (iOS v1.0.153)</span>
+        <span class="crp-chip">Lv 5 &middot; 7 Items</span>
+        <span class="crp-chip crp-chip-alert">Wi-Fi ON</span>
       </div>
     </div>
     {action_strip([
@@ -1142,19 +1142,19 @@ def build_platforms_ads_ai(page: dict) -> str:
     faqs = [
         {
             "q": "Is Cozy Repair on Steam, PC, or Nintendo Switch?",
-            "a": "There is no native Steam or Nintendo Switch release of FALCON GAMES' Cozy Repair™ as of December 30, 2026. PC players can play the HTML5 browser edition Cozy Repair! free on Y8.com (launched December 29, 2026) without downloading an emulator."
+            "a": "No official Steam or Nintendo Switch listing for Cozy Repair™ was found as of December 30, 2026. Apple Silicon Mac owners (M1+) can check App Store iOS compatibility, and PC/Mac browser players can try the separate HTML5 listing Cozy Repair! credited to Anyigame on Y8.com (posted December 29, 2026)."
         },
         {
             "q": "Does Cozy Repair have redeem codes or gift codes?",
-            "a": "No. Version 1.0.196 has no Codes or Redeem button on Android, iOS, or Y8. Skip sites claiming unlimited cash codes and earn money directly through customer orders ($11 to $24+) and seasonal events."
+            "a": "As of December 30, 2026 (mobile v1.0.196), no official promo or gift code entry screen appears in store listings, patch notes, or reviewed gameplay menus. Earn cash directly through customer orders ($11 to $24+ in verified early and mid-game jobs) instead of unofficial code generators."
         },
         {
             "q": "Does Cozy Repair use AI art?",
-            "a": "Neither the Google Play nor Apple App Store listing includes an official AI-content disclosure as of December 30, 2026, though players widely note AI-like inconsistencies in some townsperson portraits and shop sign details."
+            "a": "Neither Google Play nor the Apple App Store displays an official AI-content disclosure as of December 30, 2026, so the studio's exact art pipeline remains undisclosed. One recorded video review highlights a backward OPEN sign and shifting townsperson portrait styles."
         },
         {
             "q": "Is Cozy Repair mod APK no ads safe to download?",
-            "a": "No. Third-party modded APKs carry malware and account-theft risks. Use the official in-game Remove Ads purchase, or switch off Wi-Fi/mobile data during standard daily orders if you want an ad-free offline session safely."
+            "a": "No. Third-party modded APKs carry malware and account-theft risks. Use the official Remove Ads in-app purchase ($2.99 on the US App Store, shown at £2.69 in UK gameplay), or note that turning off Wi-Fi/mobile data let standard daily repairs run without interstitials in recorded play."
         }
     ]
     main_html = f"""
@@ -1162,33 +1162,33 @@ def build_platforms_ads_ai(page: dict) -> str:
   {bc_html}
   <div class="crp-page-head">
     <h1>{esc(page["h1"])}</h1>
-    <p class="crp-byline">Cozy Repair Guide &middot; Updated {esc(DATA["updated"])} &middot; Patch v{esc(DATA["version"])}</p>
+    <p class="crp-byline">Cozy Repair Guide &middot; Updated {esc(DATA["updated"])} &middot; Mobile Patch v{esc(DATA["version"])}</p>
     <div class="crp-answer-box">
-      <p><strong>Direct Answer:</strong> Play <strong>Cozy Repair&trade;</strong> free on <strong>Android</strong> (Google Play, Android 8.0+), <strong>iOS</strong> (App Store, iOS 15.0+, 436.7 MB), or on PC/Mac browsers via <strong>Y8.com</strong> (HTML5 launched Dec 29, 2026). There is <strong>no Steam or Nintendo Switch version</strong> and <strong>no promo code system</strong> as of December 30, 2026.</p>
+      <p><strong>Direct Answer:</strong> <strong>Cozy Repair&trade;</strong> is free on <strong>Android</strong> (FALCON GAMES, Android 8.0+) and <strong>iOS / iPadOS / Apple Silicon Mac</strong> (CONE LIMITED, iOS 15.0+, 436.7 MB). A separate HTML5 browser listing titled <em>Cozy Repair!</em> by <strong>Anyigame</strong> went live on <strong>Y8.com</strong> on Dec 29, 2026. No official Steam or Switch release and no official promo code system were found as of December 30, 2026.</p>
     </div>
     <div class="crp-table-wrap" style="margin-top:14px;">
       <table class="crp-table">
-        <thead><tr><th>Platform</th><th>Status</th><th>Price / Size</th><th>Official Version &amp; Notes</th></tr></thead>
+        <thead><tr><th>Platform</th><th>Status (Dec 30, 2026)</th><th>Price / Size</th><th>Publisher &amp; Store Notes</th></tr></thead>
         <tbody>
-          <tr><td><strong>Android (Google Play)</strong></td><td><span class="crp-badge">Live</span></td><td>Free (IAP $0.99&ndash;$99.99)</td><td>v1.0.196 (Dec 22, 2026) &middot; Android 8.0+ &middot; FALCON GAMES &middot; 4.77&#9733; (51,066 reviews)</td></tr>
-          <tr><td><strong>iOS / iPadOS (App Store)</strong></td><td><span class="crp-badge">Live</span></td><td>Free &middot; 436.7 MB</td><td>v1.0.196 (Dec 22, 2026) &middot; iOS 15.0+ &middot; CONE LIMITED &middot; 4.88&#9733; (3,075 reviews)</td></tr>
-          <tr><td><strong>PC / Mac Browser (Y8)</strong></td><td><span class="crp-badge">Live (Web)</span></td><td>Free in browser</td><td><em>Cozy Repair!</em> HTML5 build went live Dec 29, 2026 (describes 449 orders)</td></tr>
-          <tr><td><strong>Steam (Windows / Mac)</strong></td><td><span class="crp-badge crp-badge-red">Not Released</span></td><td>N/A</td><td>No official Steam page; see ReStory &amp; Cozy Game Restoration comparison below</td></tr>
-          <tr><td><strong>Nintendo Switch / Consoles</strong></td><td><span class="crp-badge crp-badge-red">Not Released</span></td><td>N/A</td><td>No Switch, PlayStation, or Xbox port announced</td></tr>
+          <tr><td><strong>Android (Google Play)</strong></td><td><span class="crp-badge">Live</span></td><td>Free (IAP $0.99&ndash;$99.99)</td><td>FALCON GAMES &middot; v1.0.196 (Dec 22) &middot; Android 8.0+ &middot; 1M+ tier (4,649,932 raw) &middot; 4.77&#9733; (51,066 ratings)</td></tr>
+          <tr><td><strong>iOS / iPadOS / Apple Silicon Mac</strong></td><td><span class="crp-badge">Live</span></td><td>Free &middot; 436.7 MB</td><td>CONE LIMITED &middot; v1.0.196 (Dec 22) &middot; iOS 15.0+ / M1+ Mac &middot; $2.99 US Remove Ads &middot; 4.88&#9733; (3,075 ratings)</td></tr>
+          <tr><td><strong>Browser HTML5 (Y8.com)</strong></td><td><span class="crp-badge">Separate Listing</span></td><td>Free in browser</td><td>Credited to <strong>Anyigame</strong> (not FALCON GAMES) &middot; posted Dec 29, 2026 &middot; describes 449 orders</td></tr>
+          <tr><td><strong>Steam (Windows / Mac)</strong></td><td><span class="crp-badge crp-badge-red">Not Found</span></td><td>N/A</td><td>No official Steam store page found on Dec 30, 2026; compare ReStory &amp; Cozy Game Restoration below</td></tr>
+          <tr><td><strong>Nintendo Switch / Consoles</strong></td><td><span class="crp-badge crp-badge-red">Not Found</span></td><td>N/A</td><td>No Switch, PlayStation, or Xbox listing found on Dec 30, 2026</td></tr>
         </tbody>
       </table>
     </div>
     {action_strip([
         ("Download & Y8 Links", "#platforms"),
         ("Safe No-Ads Options", "#no-ads"),
-        ("Codes Status (0 Active)", "#codes-status"),
+        ("Codes Status (v1.0.196)", "#codes-status"),
         ("AI Art & vs ReStory", "#ai-restory"),
     ])}
   </div>
 
   <section class="crp-section" id="platforms" aria-labelledby="plat-heading">
-    <h2 id="plat-heading">Official Download &amp; Browser Access Links</h2>
-    <p>Install the official mobile app or launch the browser build directly: <a href="{esc(DATA["store_links"]["google_play"])}" target="_blank" rel="noopener noreferrer">Google Play (Android)</a>, <a href="{esc(DATA["store_links"]["app_store"])}" target="_blank" rel="noopener noreferrer">Apple App Store (iOS)</a>, and <a href="{esc(DATA["store_links"]["y8"])}" target="_blank" rel="noopener noreferrer">Y8.com HTML5 Browser Version</a>.</p>
+    <h2 id="plat-heading">Mobile Store Links &amp; Separate Y8 Browser Listing</h2>
+    <p>Download the mobile app from <a href="{esc(DATA["store_links"]["google_play"])}" target="_blank" rel="noopener noreferrer">Google Play (Android, FALCON GAMES)</a> or <a href="{esc(DATA["store_links"]["app_store"])}" target="_blank" rel="noopener noreferrer">Apple App Store (iOS, CONE LIMITED)</a>. For browser play without an app store, Y8 hosts a separate HTML5 listing credited to Anyigame: <a href="{esc(DATA["store_links"]["y8"])}" target="_blank" rel="noopener noreferrer">Cozy Repair! on Y8.com</a>.</p>
     {figure_block("/assets/cozy-repair/frames/frame-platforms-mobile-web.webp", "Three-panel official Cozy Repair mobile gameplay views showing laptop cleaning split-screen, cassette radio teardown, and retro camcorder polishing", "Official mobile workbench views across laptop, cassette radio, and retro camcorder repairs.", loading="eager")}
   </section>
 
@@ -1196,17 +1196,17 @@ def build_platforms_ads_ai(page: dict) -> str:
 
   <section class="crp-section" id="no-ads" aria-labelledby="noads-heading">
     <h2 id="noads-heading">No Ads Options: Official Remove Ads vs Offline Mode (Skip Mod APKs)</h2>
-    <p>Interstitial ads play between customer orders (your pet shop cat pops up briefly to warn you right before an ad plays). You have two safe ways to handle ads without risking malware from &ldquo;mod APK no ads&rdquo; sites:</p>
+    <p>Interstitial ads play between customer orders (your pet shop cat pops up briefly to warn you right before an ad plays). Skip risky third-party &ldquo;mod APK no ads&rdquo; downloads and weigh these two documented mobile options:</p>
     <div class="crp-step-grid">
       <div class="crp-step-card">
         <span class="crp-step-num">Option 1</span>
-        <h3>Official Remove Ads Purchase</h3>
-        <p>Available inside the in-game shop (shown at &pound;2.69 in UK gameplay, roughly the $2.99 USD tier depending on region). Permanently clears forced between-order ads while keeping Christmas events and online cosmetics unlocked.</p>
+        <h3>Official Remove Ads Purchase ($2.99 US)</h3>
+        <p>The US Apple App Store lists a <strong>$2.99 Remove Ads</strong> in-app purchase (UK gameplay shows &pound;2.69). App Store version history also notes past fixes for cases where ads persisted after buying Remove Ads, so update to v1.0.196+ and use Restore Purchases if needed.</p>
       </div>
       <div class="crp-step-card">
         <span class="crp-step-num">Option 2</span>
-        <h3>Airplane / Offline Play Trade-Off</h3>
-        <p>Reloading the app with Wi-Fi and mobile data disabled lets you play standard daily repairs with zero interstitial ads. However, seasonal events (Christmas Tree) show &ldquo;item is still on its way&rdquo; and ad-gated shop skins (such as Blue Glitter) stay locked until you reconnect.</p>
+        <h3>Offline Reload Trade-Off (Observed Behavior)</h3>
+        <p>In recorded mobile gameplay, reloading with Wi-Fi and mobile data turned off allowed standard daily repairs to continue without interstitial ads, though behavior can vary across updates and devices. Seasonal events (Christmas Tree) stall on &ldquo;item is still on its way&rdquo; and ad-gated shop skins (such as Blue Glitter) stay locked until you reconnect.</p>
       </div>
     </div>
   </section>
@@ -1214,18 +1214,19 @@ def build_platforms_ads_ai(page: dict) -> str:
   <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
 
   <section class="crp-section" id="codes-status" aria-labelledby="codes-heading">
-    <h2 id="codes-heading">Cozy Repair Codes Status (v{esc(DATA["version"])})</h2>
-    <p><strong>Current Status: 0 Active Codes (No Redeem System).</strong> Version 1.0.196 on Android, iOS, and Y8 does not include a Promo Code, Gift Code, or Redeem menu anywhere in Settings or the Shop. Because cash comes steadily from customer payouts ($11&ndash;$24 per job) and the shop mainly sells cosmetic backgrounds and glitter finishes, avoid third-party &ldquo;unlimited money&rdquo; generators or modded APKs.</p>
+    <h2 id="codes-heading">Cozy Repair Codes Status (Mobile v{esc(DATA["version"])})</h2>
+    <p><strong>Current Status: No Official Redeem Codes Found.</strong> As of December 30, 2026, official Google Play and App Store descriptions, release notes, and reviewed gameplay menus show no Promo Code, Gift Code, or Redeem box. Because cash comes steadily from customer payouts ($11&ndash;$24 in verified early/mid jobs), avoid third-party &ldquo;unlimited money&rdquo; code generators or modded APKs.</p>
   </section>
 
   <section class="crp-section" id="ai-restory" aria-labelledby="ai-heading">
     <h2 id="ai-heading">Does Cozy Repair Use AI Art? &amp; How It Compares to ReStory</h2>
-    <p><strong>AI Art Reality:</strong> Neither Google Play nor the Apple App Store displays a formal AI disclosure badge for <em>Cozy Repair&trade;</em> as of December 30, 2026. Visually, however, players and video reviewers frequently point out stylistic shifts across townsperson portraits and small background props (such as a backward OPEN sign on Day 1) that resemble AI-assisted 2D art, while the 3D workbench devices play smoothly as advertised.</p>
+    <p><strong>AI Art Disclosure Status:</strong> Neither Google Play nor the Apple App Store displays a formal AI disclosure badge for <em>Cozy Repair&trade;</em> as of December 30, 2026, so the developer&rsquo;s exact art pipeline is not officially disclosed. One widely watched gameplay review notes a backward <code>OPEN</code> door sign on Day 1 and noticeable style shifts across townsperson portraits alongside smooth 3D device repair stages.</p>
     <div class="crp-table-wrap">
       <table class="crp-table">
         <thead><tr><th>Game</th><th>Platform</th><th>Price</th><th>Main Focus</th></tr></thead>
         <tbody>
-          <tr><td><strong>Cozy Repair&trade;</strong> (FALCON GAMES)</td><td>Android, iOS, Y8 Web</td><td>Free (Ads / IAP)</td><td>Timer-free touch ASMR cleaning, quick mini-games, stickers, Bram shop mystery</td></tr>
+          <tr><td><strong>Cozy Repair&trade;</strong> (FALCON GAMES / CONE LIMITED)</td><td>Android, iOS, Apple Silicon Mac</td><td>Free (Ads / IAP)</td><td>Timer-free touch ASMR cleaning, quick mini-games, stickers, Bram shop lore</td></tr>
+          <tr><td><strong>Cozy Repair!</strong> (Anyigame on Y8)</td><td>Browser HTML5 (Y8.com)</td><td>Free in browser</td><td>Separate Y8 browser listing posted Dec 29, 2026 describing 449 orders</td></tr>
           <tr><td><strong>Cozy Game Restoration</strong> (Parasol Corp)</td><td>Steam (PC / Mac)</td><td>Paid ($14.99)</td><td>Retro game cartridges &amp; consoles, 9 tools, shelf rarity &amp; 20 Steam achievements (<a href="/cozy-game-restoration/">our hub</a>)</td></tr>
           <tr><td><strong>ReStory: Chill Electronics Repairs</strong></td><td>Steam (PC)</td><td>Paid PC sim</td><td>2000s Tokyo narrative electronics workshop with deeper manual soldering and branching story</td></tr>
         </tbody>
@@ -1244,8 +1245,14 @@ def build_platforms_ads_ai(page: dict) -> str:
 
 def build_story_characters(page: dict) -> str:
     bc_html, _ = breadcrumb_html_and_ld(page)
+    chars = DATA["characters"]
+    c_total = len(chars)
+    c_mys = sum(1 for x in chars if x["group"] == "mystery")
+    c_reg = sum(1 for x in chars if x["group"] == "regular")
+    c_own = sum(1 for x in chars if x["group"] == "owner")
+    c_hol = sum(1 for x in chars if x["group"] == "holiday")
     char_rows = []
-    for idx, ch in enumerate(DATA["characters"], 1):
+    for idx, ch in enumerate(chars, 1):
         char_rows.append(
             f'<tr id="char-{esc(ch["id"])}" data-group="{esc(ch["group"])}" data-order="{idx}" data-name="{esc(ch["name"])}">'
             f'<td><div class="crp-item-cell">{img_tag(ch["icon"], "", cls="crp-item-icon")}<div><strong class="crp-item-name">{esc(ch["name"])}</strong></div></div></td>'
@@ -1255,12 +1262,12 @@ def build_story_characters(page: dict) -> str:
             f'<td>{esc(ch["story_role"])}</td>'
             "</tr>"
         )
-    char_rows.append('<tr class="crp-empty-row" hidden><td colspan="5">No characters match this filter. Click Reset to show all 10 entries.</td></tr>')
+    char_rows.append(f'<tr class="crp-empty-row" hidden><td colspan="5">No characters match this filter. Click Reset to show all {c_total} entries.</td></tr>')
 
     faqs = [
         {
             "q": "Who is Bram in Cozy Repair?",
-            "a": "Old Bram was the previous owner of the neighborhood electronics repair shop that Ellie takes over on Day 1. Lyra mentions the shop used to be Bram's on Day 2, and Oscar reveals he heard shouting the night Bram died on Day 3."
+            "a": "Old Bram was the previous owner of the neighborhood electronics repair shop that Ellie takes over on Day 1. In recorded gameplay dialogue, Lyra mentions the shop used to belong to Bram on Day 2, and Oscar mentions hearing shouting the night Bram died after Day 3's Gramophone repair."
         },
         {
             "q": "Who is the main character you play as in Cozy Repair?",
@@ -1272,26 +1279,26 @@ def build_story_characters(page: dict) -> str:
   {bc_html}
   <div class="crp-page-head">
     <h1>{esc(page["h1"])}</h1>
-    <p class="crp-byline">Cozy Repair Guide &middot; Updated {esc(DATA["updated"])} &middot; Patch v{esc(DATA["version"])}</p>
+    <p class="crp-byline">Cozy Repair Guide &middot; Updated {esc(DATA["updated"])} &middot; Mobile Patch v{esc(DATA["version"])}</p>
     <div class="crp-answer-box">
-      <p><strong>Direct Story Summary:</strong> Beneath its relaxing ASMR repairs, Cozy Repair follows <strong>Ellie</strong> and her pet cat taking over <strong>old Bram&rsquo;s</strong> corner electronics shop. Across Days 1&ndash;3, returning neighbors drop a quiet murder-mystery hook: Lyra confirms the shop belonged to Bram, and cafe owner Oscar admits, <em>&ldquo;The night Bram died, I heard shouting.&rdquo;</em></p>
+      <p><strong>Direct Story Summary:</strong> Beneath its relaxing ASMR repairs, Cozy Repair follows <strong>Ellie</strong> and her pet cat taking over <strong>old Bram&rsquo;s</strong> corner electronics shop. Across Days 1&ndash;3, returning neighbors drop quiet mystery breadcrumbs—Lyra remarks that the shop used to belong to Bram, and cafe owner Oscar recalls hearing shouting the night Bram died.</p>
     </div>
     {action_strip([
         ("Bram Mystery Timeline", "#bram-timeline"),
-        ("All 10 Characters Table", "#characters-table"),
+        (f"All {c_total} Character Entries", "#characters-table"),
         ("Day 4 Kiki Bubble Machine", "/cozy-repair/bubble-machine/"),
         ("Day 8 Amora Robot Cat", "/cozy-repair/robot-cat/"),
     ])}
   </div>
 
   <section class="crp-section" id="bram-timeline" aria-labelledby="bram-heading">
-    <h2 id="bram-heading">The Old Bram Mystery Timeline (Verified In-Game Dialogue)</h2>
-    <p>Players searching for <strong>&ldquo;Cozy Repair Bram&rdquo;</strong> or <strong>&ldquo;Cozy Repair lore&rdquo;</strong> are usually reacting to the sudden tonal shift after Day 2 and Day 3 repairs:</p>
+    <h2 id="bram-heading">The Old Bram Lore Timeline (From Recorded Gameplay)</h2>
+    <p>Players searching for <strong>&ldquo;Cozy Repair Bram&rdquo;</strong> or <strong>&ldquo;Cozy Repair lore&rdquo;</strong> are usually reacting to the unexpected mystery tone introduced across Day 2 and Day 3 (often read by players as a cozy shop mystery thread):</p>
     <ol>
       <li><strong>Day 1 Opening &mdash; Ellie Takes Over:</strong> Ellie opens the shop with her orange cat. Courier <strong>Zoe</strong> introduces the street (cafe up the lane, grocery, weekend flea market) while bringing in her dusty Alarm Clock.</li>
-      <li><strong>Day 2 Clue &mdash; Lyra&rsquo;s Camera:</strong> <strong>Lyra</strong> (who runs a sound restoration workshop down the street) picks up her repaired camera and casually mentions that <em>the shop used to be old Bram&rsquo;s</em>.</li>
-      <li><strong>Day 3 Shocker &mdash; Oscar&rsquo;s Gramophone:</strong> After you restore cafe owner <strong>Oscar&rsquo;s</strong> vintage gramophone, his closing dialogue drops the central mystery line: <em>&ldquo;The night Bram died, I heard shouting.&rdquo;</em></li>
-      <li><strong>Days 4&ndash;15 &amp; Holiday Side Stories:</strong> Between mystery breadcrumbs, regulars return with ongoing neighborhood arcs—Kiki promotes your shop on her channel (Day 4&ndash;5), Zoe hurries back on Day 8 to cook sour noodles, and Amara joins Oscar&rsquo;s Christmas Eve cafe party at 7 during the v1.0.196 holiday event.</li>
+      <li><strong>Day 2 Clue &mdash; Lyra&rsquo;s Camera:</strong> <strong>Lyra</strong> (who runs a sound restoration workshop down the street) picks up her repaired camera and remarks that the shop used to be old Bram&rsquo;s.</li>
+      <li><strong>Day 3 Hook &mdash; Oscar&rsquo;s Gramophone:</strong> After you restore cafe owner <strong>Oscar&rsquo;s</strong> vintage gramophone, his closing remarks mention hearing shouting on the night Bram died, kicking off the shop&rsquo;s background mystery.</li>
+      <li><strong>Days 4&ndash;15 &amp; Holiday Side Stories:</strong> Between lore hints, regulars return with ongoing neighborhood arcs—Kiki promotes your shop on her channel (Day 4&ndash;5), Zoe hurries back on Day 8 to cook sour noodles, and Amara mentions Oscar&rsquo;s Christmas Eve cafe party at 7 during the holiday event.</li>
     </ol>
     {figure_block("/assets/cozy-repair/frames/frame-story-customers.webp", "Four-panel Cozy Repair character strip showing Zoe on Day 1, Lyra on Day 2, Nora on Day 3, and Theo on Day 6 standing at the wooden shop counter", "Verified neighborhood regulars at Ellie's counter: Zoe (Day 1), Lyra (Day 2), Nora (Day 3), and Theo (Day 6).", loading="eager")}
   </section>
@@ -1299,7 +1306,7 @@ def build_story_characters(page: dict) -> str:
   <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
 
   <section class="crp-section" id="characters-table" aria-labelledby="ch-heading">
-    <h2 id="ch-heading">Filterable Cozy Repair Characters &amp; Customers Directory</h2>
+    <h2 id="ch-heading">Filterable Cozy Repair Characters Directory ({c_total} Entries)</h2>
     <div class="crp-filter-bar" role="region" aria-label="Character directory filters">
       <div class="crp-filter-field">
         <label for="crp-char-search">Search name or item</label>
@@ -1308,11 +1315,11 @@ def build_story_characters(page: dict) -> str:
       <div class="crp-filter-field">
         <label for="crp-char-group">Story Group</label>
         <select id="crp-char-group">
-          <option value="all">All Characters (10)</option>
-          <option value="mystery">Bram Mystery Key Figures (3)</option>
-          <option value="regular">Regular Customers (5)</option>
-          <option value="owner">Shop Team (1)</option>
-          <option value="holiday">Mid-Game &amp; Holiday (1)</option>
+          <option value="all">All Entries ({c_total})</option>
+          <option value="mystery">Bram Mystery Key Figures ({c_mys})</option>
+          <option value="regular">Regular Customers ({c_reg})</option>
+          <option value="owner">Shop Team ({c_own})</option>
+          <option value="holiday">Holiday Event ({c_hol})</option>
         </select>
       </div>
       <div class="crp-filter-field">
@@ -1327,7 +1334,7 @@ def build_story_characters(page: dict) -> str:
         <button type="button" id="crp-char-reset" class="crp-btn crp-btn-ghost">Reset Filter</button>
       </div>
     </div>
-    <p id="crp-char-count" class="crp-count-status" aria-live="polite">Showing 10 of 10 verified characters</p>
+    <p id="crp-char-count" class="crp-count-status" aria-live="polite">Showing {c_total} of {c_total} verified characters</p>
     <div class="crp-table-wrap">
       <table class="crp-table" id="crp-char-table">
         <thead><tr><th>Character</th><th>Role</th><th>First Seen</th><th>Devices Brought</th><th>Story Details</th></tr></thead>
@@ -1355,7 +1362,7 @@ def build_about(page: dict) -> str:
     <h1>{esc(page["h1"])}</h1>
     <p class="crp-byline">Heartopia.Life Editorial Team &middot; Updated {esc(DATA["updated"])}</p>
     <div class="crp-answer-box">
-      <p>This Cozy Repair section on Heartopia.Life is an unofficial player reference for <strong>Cozy Repair&trade;</strong> (Android by FALCON GAMES, iOS by CONE LIMITED) and its Y8.com HTML5 browser release. We are not affiliated with or endorsed by FALCON GAMES, CONE LIMITED, or Y8 Games.</p>
+      <p>This Cozy Repair section on Heartopia.Life is an unofficial player reference for <strong>Cozy Repair&trade;</strong> (Android by FALCON GAMES, iOS by CONE LIMITED), alongside separate status notes on the Y8.com HTML5 listing credited to Anyigame. We are not affiliated with or endorsed by FALCON GAMES, CONE LIMITED, Anyigame, or Y8 Games.</p>
     </div>
   </div>
   <section class="crp-section">
@@ -1438,11 +1445,11 @@ def run_self_test() -> None:
     assert sum(1 for d in DATA["devices"] if d["stage"] == "mid") == 8
     assert sum(1 for d in DATA["devices"] if d["stage"] == "late") == 5
     assert sum(1 for d in DATA["devices"] if d["stage"] == "holiday") == 3
-    assert len(DATA["characters"]) == 10
+    assert len(DATA["characters"]) == 13
     assert len(DATA["hub_cards"]) == 9
     outs = build_all(write_files=False)
     assert len(outs) == 12
-    assert "No promo code box" in outs["cozy-repair/index.html"]
+    assert "No code box listed" in outs["cozy-repair/index.html"]
     assert "Copy Share Link" in outs["cozy-repair/walkthrough/index.html"]
     assert "s.nitropay.com/ads-2368.js" not in outs["cozy-repair/about/index.html"]
     assert "s.nitropay.com/ads-2368.js" not in outs["cozy-repair/contact/index.html"]

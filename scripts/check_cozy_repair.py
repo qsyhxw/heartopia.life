@@ -157,7 +157,7 @@ def verify_pages() -> None:
             require('id="crp-filter-share"' in html, "Missing zero-storage Share Link button")
         elif slug == "story-characters-bram":
             rows = re.findall(r'<tr id="char-([^"]+)" data-group=', html)
-            require(len(rows) == 10, f"Expected 10 character rows, got {len(rows)}")
+            require(len(rows) == 13, f"Expected 13 character rows, got {len(rows)}")
         elif slug == "":
             cards = re.findall(r'class="crp-entry-card ', html)
             require(len(cards) == len(DATA["hub_cards"]), f"Hub cards count mismatch: {len(cards)}")

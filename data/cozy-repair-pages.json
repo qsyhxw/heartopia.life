@@ -24,8 +24,8 @@
     {
       "slug": "",
       "url": "/cozy-repair/",
-      "title": "Cozy Repair Guide: Day 1-15 Walkthrough, Fixes & Wiki",
-      "description": "Cozy Repair v1.0.196 guide: 24-device Day 1-15 walkthrough, Bubble Machine, Robot Cat, Toaster, Water Purifier, Fan Motor & LED fixes, plus Christmas event.",
+      "title": "Cozy Repair Guide: Day 1-13 Walkthrough, Fixes & Wiki",
+      "description": "Cozy Repair v1.0.196 guide: 24-order Day 1-13 & Christmas walkthrough, Bubble Machine, Robot Cat, Toaster, Water Purifier, Fan Motor & LED fixes.",
       "h1": "Cozy Repair Guide & Wiki",
       "format": "hub",
       "section": "Overview",
@@ -35,9 +35,9 @@
     {
       "slug": "walkthrough",
       "url": "/cozy-repair/walkthrough/",
-      "title": "Cozy Repair Walkthrough: All Devices, Days 1-15 & Levels",
-      "description": "Filter all 24 verified Cozy Repair orders across Days 1-15 and the Christmas event by customer, payout, and mini-game with shareable URL links.",
-      "h1": "Cozy Repair Walkthrough: All Devices & Day 1-15 Order List",
+      "title": "Cozy Repair Walkthrough: All 24 Orders, Days 1-13 & Event",
+      "description": "Filter all 24 verified Cozy Repair orders (21 Day 1-13 orders plus 3 Christmas items) by customer, payout, and mechanic with shareable URL presets.",
+      "h1": "Cozy Repair Walkthrough: 24 Verified Orders (Days 1-13 & Event)",
       "format": "database",
       "section": "Walkthrough",
       "og_image": "/assets/cozy-repair/frames/frame-days-9-to-13.webp",
@@ -102,7 +102,7 @@
       "slug": "christmas-event",
       "url": "/cozy-repair/christmas-event/",
       "title": "Cozy Repair Christmas Event: Santa Mailbox & Nutcracker",
-      "description": "Cozy Repair v1.0.196 Christmas Tree event (7 items): Santa Mailbox (10/10 parts), Amara's Nutcracker hidden screws, Santa Train, and Wi-Fi fix.",
+      "description": "Cozy Repair Christmas Tree event (introduced Dec 14 in iOS v1.0.153, Lv 5, 7 items): Santa Mailbox (10/10), Nutcracker hidden screws & Wi-Fi fix.",
       "h1": "Cozy Repair Christmas Event: Santa Mailbox, Nutcracker & Train",
       "format": "location",
       "section": "Events",
@@ -113,7 +113,7 @@
       "slug": "platforms-no-ads-ai",
       "url": "/cozy-repair/platforms-no-ads-ai/",
       "title": "Cozy Repair Platforms, Y8 Online, No Ads, AI & Codes Status",
-      "description": "Cozy Repair Android, iOS & Y8 browser guide: Steam/Switch status, Remove Ads vs offline play, AI art facts, zero promo codes, and ReStory comparison.",
+      "description": "Cozy Repair Android, iOS & Y8 browser guide: Steam/Switch status, $2.99 Remove Ads vs offline play, AI art notes, codes status, and ReStory.",
       "h1": "Cozy Repair Platforms, Y8 Online, No Ads, AI & Codes Status",
       "format": "platform",
       "section": "Platforms & FAQ",
@@ -123,8 +123,8 @@
     {
       "slug": "story-characters-bram",
       "url": "/cozy-repair/story-characters-bram/",
-      "title": "Cozy Repair Story, Bram Mystery & All Characters Guide",
-      "description": "Who was old Bram in Cozy Repair? Track Ellie's shop inheritance, Lyra and Oscar's Day 2-3 mystery clues, and all 10 verified neighborhood customers.",
+      "title": "Cozy Repair Story, Bram Mystery & 13 Characters Directory",
+      "description": "Who was old Bram in Cozy Repair? Track Ellie's shop inheritance, Lyra and Oscar's Day 2-3 mystery clues, and 13 verified character directory entries.",
       "h1": "Cozy Repair Story, Bram Mystery & Characters Directory",
       "format": "database",
       "section": "Story & Lore",
@@ -160,8 +160,8 @@
     {
       "slug": "walkthrough",
       "kicker": "Interactive Database · 24 Orders",
-      "title": "Day 1-15 Walkthrough & All Devices",
-      "desc": "Filter all 24 verified orders by day, category, customer, and mini-game with shareable workbench URLs.",
+      "title": "Day 1-13 Walkthrough & 24 Orders",
+      "desc": "Filter 21 verified Day 1-13 orders plus 3 Christmas items by stage, customer, and mechanic with shareable URLs.",
       "thumb": "/assets/cozy-repair/promo/promo-race-car.webp",
       "icon": "/assets/cozy-repair/icons/icon-toy-race-car.webp",
       "tier": "lead"
@@ -213,18 +213,18 @@
     },
     {
       "slug": "christmas-event",
-      "kicker": "Dec 22 Update · 7 Event Items",
+      "kicker": "Dec 14 Event · Lv 5 · 7 Items",
       "title": "Christmas Event & Santa Mailbox",
-      "desc": "Fix Santa Mailbox (10/10 parts), Amara's Nutcracker hidden screws, and Santa Train with Wi-Fi enabled.",
+      "desc": "Fix Santa Mailbox (10/10 parts), Amara's Nutcracker hidden screws, and Santa Train (iOS v1.0.153+, Wi-Fi needed).",
       "thumb": "/assets/cozy-repair/frames/frame-christmas-santa-mailbox.webp",
       "icon": "/assets/cozy-repair/icons/icon-santa-mailbox.webp",
       "tier": "wide"
     },
     {
       "slug": "story-characters-bram",
-      "kicker": "Mystery Lore · 10 Characters",
-      "title": "Story, Old Bram & Customers",
-      "desc": "Follow Ellie's shop takeover, Lyra and Oscar's Day 2-3 clues about Bram, and every returning neighbor.",
+      "kicker": "Mystery Lore · 13 Entries",
+      "title": "Story, Old Bram & Characters",
+      "desc": "Follow Ellie's shop takeover, Lyra and Oscar's Day 2-3 clues about Bram, and 13 verified shop, customer, and holiday entries.",
       "thumb": "/assets/cozy-repair/promo/promo-typewriter.webp",
       "icon": "/assets/cozy-repair/icons/icon-typewriter.webp",
       "tier": "wide"
@@ -590,7 +590,7 @@
       "payout": "Event milestone",
       "icon": "/assets/cozy-repair/icons/icon-santa-mailbox.webp",
       "guide_url": "/cozy-repair/christmas-event/#santa-mailbox",
-      "notes": "v1.0.196 seasonal order requiring an active internet connection. Track all 10 reassembly pieces on the holiday mat."
+      "notes": "Introduced in the Christmas Tree event (iOS v1.0.153, Level 5+); active connection needed to load. Track all 10 reassembly pieces on the holiday mat."
     },
     {
       "slug": "nutcracker",
@@ -717,50 +717,80 @@
       "story_role": "Content creator and frequent returning regular who features Ellie's shop on her channel after the Bubble Machine restoration."
     },
     {
+      "id": "theo",
+      "name": "Theo",
+      "group": "regular",
+      "group_label": "Regular Customers",
+      "first_day": "Day 6",
+      "items": "Red Hair Dryer ($15)",
+      "icon": "/assets/cozy-repair/icons/icon-hair-dryer.webp",
+      "story_role": "Neighborhood regular who brings a moldy Red Hair Dryer on Day 6 requiring nozzle removal and fan-intake cleaning."
+    },
+    {
       "id": "amora",
-      "name": "Amora & Amara / Theo / Santa",
-      "group": "holiday",
-      "group_label": "Mid-Game & Holiday",
-      "first_day": "Day 6, Day 8, Christmas",
-      "items": "Red Hair Dryer ($15), Robot Cat Helmet ($24), Nutcracker, Santa Mailbox",
+      "name": "Amora",
+      "group": "regular",
+      "group_label": "Regular Customers",
+      "first_day": "Day 8 & Day 15",
+      "items": "Robot Cat Helmet ($24), Day 15 Handheld",
       "icon": "/assets/cozy-repair/icons/icon-robot-cat.webp",
-      "story_role": "Theo brings the moldy Red Hair Dryer (Day 6); Amora brings the high-paying Robot Cat Helmet (Day 8); Amara and Santa Claus headline the v1.0.196 Christmas Tree event."
+      "story_role": "Returning customer who brings the high-paying Cat Astronaut Helmet (Robot Cat) on Day 8 Morning and returns on Day 15."
+    },
+    {
+      "id": "amara",
+      "name": "Amara",
+      "group": "holiday",
+      "group_label": "Holiday Event",
+      "first_day": "Christmas Event",
+      "items": "Heirloom Nutcracker",
+      "icon": "/assets/cozy-repair/icons/icon-laptop.webp",
+      "story_role": "Visits during the Christmas Tree event with her mother's heirloom Nutcracker, mentioning her first Christmas away from home and Oscar's cafe party."
+    },
+    {
+      "id": "santa",
+      "name": "Santa Claus",
+      "group": "holiday",
+      "group_label": "Holiday Event",
+      "first_day": "Christmas Event",
+      "items": "Santa Mailbox (10/10 parts)",
+      "icon": "/assets/cozy-repair/icons/icon-santa-mailbox.webp",
+      "story_role": "Special holiday visitor who stops by the decorated workshop counter to have the festive Santa Mailbox restored."
     }
   ],
   "hub_faq": [
     {
-      "q": "Is Cozy Repair free to play on Android, iOS, and PC?",
-      "a": "Yes. Cozy Repair™ is free to download on Google Play (Android 8.0+) and the Apple App Store (iOS 15.0+) with ads and optional in-app purchases, and a free HTML5 browser build titled Cozy Repair! launched on Y8.com on December 29, 2026. There is no native Steam or Nintendo Switch release as of December 30, 2026."
+      "q": "Is Cozy Repair free to play on Android, iOS, and browser?",
+      "a": "Yes. Cozy Repair™ is free to download on Google Play (Android 8.0+, FALCON GAMES) and the Apple App Store (iOS 15.0+, CONE LIMITED, also compatible with Apple Silicon Macs) with ads and optional in-app purchases. A separate HTML5 browser listing titled Cozy Repair! by Anyigame launched on Y8.com on December 29, 2026. No official Steam or Nintendo Switch listing was found as of December 30, 2026."
     },
     {
       "q": "How many days and levels are in Cozy Repair?",
-      "a": "The mobile version advances sequentially day by day with two main customer orders per day across verified Days 1 through 15 plus seasonal event jobs, while the December 29, 2026 Y8 browser description lists up to 449 total repair orders in its rotation."
+      "a": "Our verified mobile database tracks 21 daily orders across Days 1 through 13 (two orders per day on Days 1 to 8 plus five verified Day 9 to 13 orders) alongside 3 Christmas Tree event orders, with Day 14 and Day 15 continuing the rotation. Separately, the December 29, 2026 Y8 browser listing by Anyigame describes 449 total repair orders."
     },
     {
       "q": "Are there any working Cozy Repair redeem codes?",
-      "a": "No. Version 1.0.196 of Cozy Repair™ has no promo or gift code redemption box on Android, iOS, or Y8. Earn cash directly from customer orders ($11 to $24+ per early/mid job) and seasonal events rather than entering fake third-party codes."
+      "a": "As of December 30, 2026 (mobile v1.0.196), no official promo or gift code redemption feature appears in store listings, patch notes, or reviewed gameplay menus. Earn cash through customer orders ($11 to $24+ in verified early and mid-game jobs) rather than using unofficial code sites."
     },
     {
       "q": "How can you play Cozy Repair with no ads safely?",
-      "a": "Use the official in-game Remove Ads purchase for permanent ad removal across every mode. Turning off Wi-Fi and mobile data also stops interstitial ads during standard daily orders, but seasonal events like the Christmas Tree challenge and ad-unlocked shop cosmetics require an active internet connection."
+      "a": "The Apple App Store lists a $2.99 US Remove Ads in-app purchase (also shown in UK gameplay at £2.69). In recorded mobile gameplay, reloading with Wi-Fi and mobile data turned off let standard daily jobs run without interstitial ads, though seasonal Christmas Tree orders and ad-unlocked shop items require reconnecting."
     },
     {
       "q": "How do you fix stuck Fan Motor or LED Light Board steps?",
-      "a": "Spray and scrub every recessed blade and bezel edge until the clean meter hits 100%, check for second-layer screws hidden under the outer casing, and connect matching circuit nodes in one unbroken stroke. Update to v1.0.196 to get the new quick mini-game lesson and 20 Easy boards."
+      "a": "Spray and scrub every recessed blade and bezel edge until the clean meter hits 100%, check for second-layer screws hidden under the outer casing, and connect matching circuit nodes in one unbroken stroke. Update mobile to v1.0.196 (Dec 22, 2026) for the new quick mini-game lesson and 20 Easy boards."
     },
     {
       "q": "Who is Bram in Cozy Repair?",
-      "a": "Old Bram is the previous owner of the repair shop Ellie inherits on Day 1. On Day 2 Lyra mentions the shop used to be Bram's, and after fixing Oscar's Gramophone on Day 3, Oscar reveals he heard shouting the night Bram died—setting up the game's background mystery."
+      "a": "Old Bram is the former owner of the neighborhood repair workshop that Ellie takes over on Day 1. In recorded gameplay dialogue, Lyra mentions the shop used to belong to Bram on Day 2, and Oscar mentions hearing shouting the night Bram died after Day 3's Gramophone repair."
     }
   ],
   "footer": {
-    "brand_blurb": "Unofficial Cozy Repair™ fan wiki covering v1.0.196 Android, iOS, and Y8 walkthroughs, device files, mini-game fixes, and neighborhood lore. Not affiliated with FALCON GAMES or CONE LIMITED.",
+    "brand_blurb": "Unofficial Cozy Repair™ fan wiki covering mobile v1.0.196 (Android & iOS) device walkthroughs, mini-game fixes, Christmas event orders, and neighborhood lore. Not affiliated with FALCON GAMES, CONE LIMITED, or Anyigame.",
     "columns": [
       {
         "title": "Walkthrough & Fixes",
         "links": [
           {"label": "Overview Hub", "href": "/cozy-repair/"},
-          {"label": "All 24 Devices & Days 1-15", "href": "/cozy-repair/walkthrough/"},
+          {"label": "All 24 Orders (Days 1-13)", "href": "/cozy-repair/walkthrough/"},
           {"label": "Fan Motor & LED Board Fix", "href": "/cozy-repair/mini-games-fan-led-fix/"},
           {"label": "Christmas Event & Mailbox", "href": "/cozy-repair/christmas-event/"},
           {"label": "Story, Bram & Characters", "href": "/cozy-repair/story-characters-bram/"},
@@ -778,8 +808,8 @@
       }
     ],
     "recent_updates": [
-      {"label": "Christmas Event (v1.0.196)", "href": "/cozy-repair/christmas-event/", "date": "2026-12-30"},
-      {"label": "Day 1-15 Interactive Database", "href": "/cozy-repair/walkthrough/", "date": "2026-12-30"},
+      {"label": "Christmas Event (iOS v1.0.153+)", "href": "/cozy-repair/christmas-event/", "date": "2026-12-30"},
+      {"label": "Day 1-13 Interactive Database", "href": "/cozy-repair/walkthrough/", "date": "2026-12-30"},
       {"label": "Robot Cat (Day 8) Guide", "href": "/cozy-repair/robot-cat/", "date": "2026-12-30"}
     ],
     "official_links": [
