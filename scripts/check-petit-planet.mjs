@@ -349,6 +349,12 @@ for (const page of data.pages) {
     throw new Error(`Non-Petit-Planet link in section nav: ${file}`);
   }
 
+  // Zero-image page regression guard (every Petit Planet page must include >= 1 verified asset image)
+  const mainBody = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
+  if (!/<img\b[^>]+src="\/assets\/petit-planet\//.test(mainBody)) {
+    throw new Error(`Zero-image page detected in ${file}: every Petit Planet page must include >= 1 verified asset image`);
+  }
+
   // Verify internal section anchors
   for (const [, href, fragment] of html.matchAll(/href="(\/petit-planet\/[^"#]*)(#[^"]+)"/g)) {
     const cleanHref = href.split('?')[0];

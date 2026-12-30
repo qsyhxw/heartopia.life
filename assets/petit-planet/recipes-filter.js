@@ -63,15 +63,38 @@
     }
   }
 
-  // Optional query-string preselection (?cookware=pot|oven|blender&q=...)
+  function unlockHashTarget(hashStr) {
+    if (!hashStr || hashStr.length < 2) return;
+    var targetId = hashStr.slice(1);
+    var target = document.getElementById(targetId);
+    if (!target || !target.hasAttribute("data-recipe-row")) return;
+    if (target.hidden) {
+      activeCookware = "all";
+      if (search) search.value = "";
+      syncChipState();
+      applyFilter();
+    }
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  // Optional query-string preselection (?cookware=pot|oven|blender&q=...&sort=...)
   try {
     var params = new URLSearchParams(window.location.search);
-    var initCw = (params.get("cookware") || "").toLowerCase();
+    var initCw = (params.get("cookware") || "").trim().toLowerCase();
     if (initCw && chips.some(function (b) { return b.getAttribute("data-recipe-filter") === initCw; })) {
       activeCookware = initCw;
     }
     var initQ = params.get("q");
     if (initQ && search) search.value = initQ;
+    var initSort = (params.get("sort") || "").trim().toLowerCase();
+    if (initSort && sortSel) {
+      for (var i = 0; i < sortSel.options.length; i++) {
+        if (sortSel.options[i].value === initSort) {
+          sortSel.selectedIndex = i;
+          break;
+        }
+      }
+    }
   } catch (e) {}
 
   chips.forEach(function (btn) {
@@ -92,6 +115,14 @@
       applyFilter();
     });
   }
+
+  window.addEventListener("hashchange", function () {
+    unlockHashTarget(window.location.hash);
+  });
+
   syncChipState();
   applyFilter();
+  if (window.location.hash) {
+    unlockHashTarget(window.location.hash);
+  }
 })();

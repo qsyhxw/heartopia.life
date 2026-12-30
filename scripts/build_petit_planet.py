@@ -271,7 +271,7 @@ def render_header(current_slug: str) -> str:
 
 
 def render_footer() -> str:
-    col1_slugs = ["", "codes", "updates", "neighbors", "tika", "starsea-voyage", "recipes", "materials", "map", "build-ideas", "incline", "snowberry-islet", "galactic-bazaar", "beginner-guide", "questline"]
+    col1_slugs = ["", "codes", "updates", "neighbors", "tika", "medowlyn", "heyu", "starsea-voyage", "recipes", "materials", "map", "build-ideas", "incline", "snowberry-islet", "galactic-bazaar", "beginner-guide", "questline"]
     col2_slugs = ["loomix-mart", "dough-farming", "flower-breeding", "monetization", "multiplayer", "platforms", "mac", "mods", "review", "hexia-vs-taffeh", "voice-actors", "vs-heartopia", "ja", "ja/codes", "zh-tw/flower-breeding"]
 
     def ul_links(slugs: list[str]) -> str:
@@ -402,6 +402,19 @@ def render_toc(items: list[tuple[str, str]], aria_label: str = "On this page") -
     return f'<nav class="toc" aria-label="{esc(aria_label)}">{links}</nav>'
 
 
+def render_tool_strip(label: str, links: list[tuple[str, str, bool]]) -> str:
+    pills = "".join(
+        f'<a class="pp-tool-pill{" is-primary" if primary else ""}" href="{esc(href)}">{esc(text)}</a>'
+        for text, href, primary in links
+    )
+    return (
+        f'<div class="pp-tool-strip" role="region" aria-label="{esc(label)}">'
+        f'<span class="pp-tool-strip-label">{esc(label)}</span>'
+        f'{pills}'
+        "</div>"
+    )
+
+
 # ---------------------------------------------------------------------------
 # Page bodies
 # ---------------------------------------------------------------------------
@@ -426,7 +439,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
         for c in CODES[:4]
     )
     seasonal_minis = "".join(
-        f'<a class="neighbor-mini" href="/petit-planet/neighbors/">'
+        f'<a class="neighbor-mini" href="{("/petit-planet/" + esc(n["slug"]) + "/") if n["slug"] in ("medowlyn", "heyu") else "/petit-planet/neighbors/?group=seasonal#" + esc(n["slug"])}">'
         f'<img src="{esc(n["avatar"])}" width="34" height="34" alt="{esc(n["name"])} official portrait" loading="lazy">'
         f'<span>{esc(n["name"])} ({esc(n["role"])})</span></a>'
         for n in SEASONAL_NEIGHBORS
@@ -452,10 +465,21 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
         for c in CODES[:2]
     )
     hero_seasonal = "".join(
-        f'<a class="hub-mini-avatar-link" href="/petit-planet/neighbors/">'
+        f'<a class="hub-mini-avatar-link" href="{("/petit-planet/" + esc(n["slug"]) + "/") if n["slug"] in ("medowlyn", "heyu") else "/petit-planet/neighbors/?group=seasonal#" + esc(n["slug"])}">'
         f'<img src="{esc(n["avatar"])}" width="24" height="24" alt="{esc(n["name"])}">'
         f'<span>{esc(n["name"])}</span></a>'
         for n in SEASONAL_NEIGHBORS
+    )
+
+    hub_tool_strip = render_tool_strip(
+        "Jump straight to pre-filtered tools:",
+        [
+            ("90-Plot 4-Chunk Farm Planner →", "/petit-planet/map/?preset=four-chunk-farm#planner-tool", True),
+            ("Season of Snowfall Neighbors →", "/petit-planet/neighbors/?group=seasonal", False),
+            ("Highest-Strength Recipes →", "/petit-planet/recipes/?sort=strength-desc", False),
+            ("Chapter 1 Story Quests →", "/petit-planet/questline/?chapter=ch1", False),
+            ("Live Server Reset Timer →", "/petit-planet/updates/?server=america#countdown", False),
+        ],
     )
 
     main_html = f"""
@@ -499,6 +523,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
       <div class="task-cards" aria-label="Core Petit Planet guides">
         {"".join(cards_html)}
       </div>
+      {hub_tool_strip}
     </section>
 
     <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
@@ -514,7 +539,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
         <h2>Season of Snowfall ({SEASONAL_COUNT} Limited Neighbors)</h2>
         <p>Active through <strong>February 22, 2027 (UTC+8)</strong>. Meet each seasonal Neighbor twice in the Starsea and reach <strong>Bond Lv. 2</strong> before the planet drifts away:</p>
         <div class="neighbor-strip">{seasonal_minis}</div>
-        <a class="btn-secondary" href="/petit-planet/neighbors/">Check Unlock &amp; Gift Table →</a>
+        <a class="btn-secondary" href="/petit-planet/neighbors/?group=seasonal">Filter All 3 Seasonal Neighbors →</a>
       </div>
     </section>
 
@@ -545,6 +570,8 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
           <p>Full Neighbor roster, searchable recipes, rare materials, and hybrid flowers.</p>
           <ul>
             <li><a href="/petit-planet/neighbors/">All {NEIGHBORS_COUNT} Neighbors, Gifts &amp; Slot Limits</a></li>
+            <li><a href="/petit-planet/medowlyn/">Medowlyn Guide: Cloudslumber Islet, Drifting Plushie &amp; Gifts</a></li>
+            <li><a href="/petit-planet/heyu/">Heyu (Hayu) Guide: Home of Yesteryear, Winter Plum &amp; Gifts</a></li>
             <li><a href="/petit-planet/tika/">Tika Guide: Fruit-Laden Islet, Missing Shears &amp; Gifts</a></li>
             <li><a href="/petit-planet/voice-actors/">English &amp; Japanese Voice Actors ({VA_COUNT} Cast)</a></li>
             <li><a href="/petit-planet/recipes/">Cooking Recipes &amp; Cookware ({RECIPES_COUNT} Dishes)</a></li>
@@ -579,6 +606,7 @@ def build_hub() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section class="hub-section">
       <h2>Latest Version 1.0 Updates</h2>
       <ul class="updates-list">
+        <li><span class="updates-date">2026-12-30</span><span>Launched two dedicated Season of Snowfall Neighbor guides—<a href="/petit-planet/medowlyn/">Medowlyn (Cloudslumber Islet, The Drifting Plushie, furniture wishes, Wildgrass/Cloudlet Cookies &amp; Plushie Exchange)</a> and <a href="/petit-planet/heyu/">Heyu / Hayu (Home of Yesteryear Islet, beach lounger move-in, Winter Plum decor, Di San Xian &amp; voyage perks)</a>—wired one-click <code>?preset=</code>, <code>?group=</code>, <code>?cookware=</code>, <code>?chapter=</code>, and <code>?server=</code> tool links across the section, and added verified Version 1.0 screenshots to our About and Contact pages.</span></li>
         <li><span class="updates-date">2026-12-30</span><span>Published three new Version 1.0 guides: <a href="/petit-planet/build-ideas/">Build Ideas, Entrance Design &amp; Island Tours</a> ({BUILD_IDEAS_COUNT} filterable blueprints, {HOUSE_TIERS_COUNT}-tier house upgrade calculator, Decorating Skill Lv. 4–5 Blueprint imports, and Star Code tours), <a href="/petit-planet/mods/">Mods Policy &amp; Ban Risks</a> ({BANNED_ACCOUNTS_TOTAL} penalized accounts across Dec 16 &amp; Dec 24 notices + safe design alternatives), and our <a href="/petit-planet/review/">2026 Petit Planet Review</a> ({APP_STORE_RATING}/5 App Store rating across {APP_STORE_COUNT:,} reviews, 7-category scores, and fit checker); updated <a href="/petit-planet/updates/">Updates</a> following the Dec 28 Starry Surprise Day wrap-up and aligned <a href="/petit-planet/vs-heartopia/">vs Heartopia</a> planet grid specs to {MAP_WIDTH}×{MAP_HEIGHT}.</span></li>
         <li><span class="updates-date">2026-12-27</span><span>Published our <a href="/petit-planet/questline/">Petit Planet Questline &amp; Story Memos guide</a> mapping all {QUEST_CHAPTERS_COUNT} main chapters ({QUEST_STEPS_COUNT} sequential quests from <em>When the Planet Was Born</em> through <em>When the Planet Flourishes</em>), searchable chapter filters, Luca Arbor Lv. 1–40 unlocks (35–{FARM_PLOTS_MAX} farm plots and neighbor slots), and stuck-quest fixes for <em>A Prettier Home</em> (350 Home Rating), Glenn's top-price furniture task, and Lv. 23 terraforming; updated <a href="/petit-planet/dough-farming/#glenn-hot-pick">Dough Farming</a> with exact Glenn dialogue steps.</span></li>
         <li><span class="updates-date">2026-12-26</span><span>Added two new late-December codes (<code>PEPXMAS1225</code> and <code>QB6TGE3Q4R4V</code>, both expiring Dec 31 UTC+8) bringing our <a href="/petit-planet/codes/">Active Codes list to {CODES_COUNT} live codes</a>, and launched a dedicated Japanese <a href="/petit-planet/ja/codes/" lang="ja">プチプラネット交換コード一覧・入力方法</a> page; expanded <a href="/petit-planet/flower-breeding/">Flower Breeding</a> to all {FLOWER_FAMILIES_COUNT} flower families (adding 8 complete Starsea &amp; starter chains, 2×2 layouts, and daily spawn caps) alongside a Traditional Chinese <a href="/petit-planet/zh-tw/flower-breeding/" lang="zh-Hant">星布谷地花朵配種與雜交配方表</a> guide.</span></li>
@@ -700,7 +728,7 @@ def build_codes() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="expired">
       <h2>Expired Codes &amp; Upcoming Deadlines</h2>
-      <p class="pp-prose">All {CODES_COUNT} listed Version 1.0 promotional codes remain active as of {esc(DATA['updated'])} based on launch announcements and tracker listings (redeem in-game to confirm regional eligibility). Watch these {len(SCHEDULED_CODES)} tracked expiration windows (UTC+8):</p>
+      <p class="pp-prose">All {CODES_COUNT} listed Version 1.0 promotional codes remain active as of {esc(DATA['updated'])} based on launch announcements and tracker listings (redeem in-game to confirm regional eligibility). Watch these {len(SCHEDULED_CODES)} tracked expiration windows (UTC+8) or track live local timers in our <a href="/petit-planet/updates/?server=america#countdown">Update &amp; Reset Countdown tool</a>:</p>
       <ul>
         {scheduled_items}
       </ul>
@@ -723,8 +751,9 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
             f'{n["name"]} {n.get("ja_name", "")} {n["role"]} {n["group_label"]} '
             f'{n["loved_gifts"]} {n["likes"]} {n["dislikes"]} {n["unlock"]} {n.get("encounter_islet", "")}'
         )
-        name_html = f'<a href="/petit-planet/tika/">{esc(n["name"])}</a>' if n["slug"] == "tika" else esc(n["name"])
-        unlock_extra = ' <a href="/petit-planet/tika/">Full Tika guide</a>' if n["slug"] == "tika" else ""
+        entity_slugs = {"tika": "Full Tika guide", "medowlyn": "Full Medowlyn guide", "heyu": "Full Heyu guide"}
+        name_html = f'<a href="/petit-planet/{esc(n["slug"])}/">{esc(n["name"])}</a>' if n["slug"] in entity_slugs else esc(n["name"])
+        unlock_extra = f' <a href="/petit-planet/{esc(n["slug"])}/">{entity_slugs[n["slug"]]}</a>' if n["slug"] in entity_slugs else ""
         rows.append(
             f'<tr id="{esc(n["slug"])}" data-neighbor-row="1" data-order="{idx}" data-name="{esc(n["name"])}" data-group="{esc(n["group"])}" data-search="{esc(search_blob)}">'
             f'<td><div class="avatar-cell">'
@@ -869,7 +898,17 @@ def build_neighbors() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="gifting">
       <h2>Daily Gifting &amp; Bond Perks</h2>
-      <p class="pp-prose">Each Neighbor accepts <strong>one gift per day</strong> (resetting at <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server time</a>). Loved gifts grant the fastest Bond growth, while matching color or category tags (such as desserts for Heyu, plushies or flowers for Medowlyn, or stews for Harpeno) work as reliable backups. If you accidentally offer a disliked item, the Neighbor politely returns it without consuming your daily gift turn. Raising Bond levels unlocks custom house decor options, daily helper actions, <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbor outfit changes at Bond Lv. 5</a>, and exclusive BFF diaries; you can also cook loved dishes directly from our <a href="/petit-planet/recipes/">Cooking Recipes database</a>.</p>
+      <p class="pp-prose">Each Neighbor accepts <strong>one gift per day</strong> (resetting at <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server time</a>). Loved gifts grant the fastest Bond growth, while matching color or category tags (such as desserts for <a href="/petit-planet/heyu/">Heyu</a>, plushies or flowers for <a href="/petit-planet/medowlyn/">Medowlyn</a>, or stews for Harpeno) work as reliable backups. If you accidentally offer a disliked item, the Neighbor politely returns it without consuming your daily gift turn. Raising Bond levels unlocks custom house decor options, daily helper actions, <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbor outfit changes at Bond Lv. 5</a>, and exclusive BFF diaries; you can also cook loved dishes directly from our <a href="/petit-planet/recipes/">Cooking Recipes database</a>.</p>
+      {render_tool_strip(
+        "Jump to Neighbor recipes & housing tools:",
+        [
+          ("Cook Di San Xian (Heyu) →", "/petit-planet/recipes/?cookware=pot&q=Di+San+Xian", True),
+          ("Bake Cloudlet Cookies (Medowlyn) →", "/petit-planet/recipes/?cookware=oven&q=Cloudlet+Cookies", False),
+          ("Bake Fruit Fiesta Donut (Tika) →", "/petit-planet/recipes/?cookware=oven&q=Fruit+Fiesta+Donut", False),
+          ("Cook BBQ Meatshrooms (Rebella) →", "/petit-planet/recipes/?cookware=pot&q=BBQ+Meatshrooms", False),
+          ("Plan Village Housing Load →", "/petit-planet/map/?preset=plaza-village#planner-tool", False),
+        ],
+      )}
     </section>
     """
     return body, faqs, [FILTER_JS]
@@ -1052,7 +1091,15 @@ def build_hexia_taffeh() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="recommendation">
       <h2>Which Starter Galaxy Should You Choose?</h2>
-      <p class="pp-prose">There is no statistical, map-size, or Dough-earning advantage between Hexia and Taffeh—both planets share the same community-measured <strong>{MAP_WIDTH}×{MAP_HEIGHT}</strong> grid with virtually identical buildable grass ({HEXIA_GRASS:,} cells on Hexia vs {TAFFEH_GRASS:,} on Taffeh; see our <a href="/petit-planet/map/">Planet Map Size &amp; Layout Planner</a>). Pick <strong>Hexia</strong> if you want a classic bright-green cozy village with roses, lilies, and beetle-hunting buddy Isaki right away. Pick <strong>Taffeh</strong> if you love warm autumn/golden-hour palettes, mango orchards, sunflowers, and early adventure buddy Msafiri. Once you land, follow our <a href="/petit-planet/beginner-guide/">Beginner Guide</a> to unlock the Planet Maker App and redeem your <a href="/petit-planet/codes/">launch codes</a>.</p>
+      <p class="pp-prose">There is no statistical, map-size, or Dough-earning advantage between Hexia and Taffeh—both planets share the same community-measured <strong>{MAP_WIDTH}×{MAP_HEIGHT}</strong> grid with virtually identical buildable grass ({HEXIA_GRASS:,} cells on Hexia vs {TAFFEH_GRASS:,} on Taffeh; see our <a href="/petit-planet/map/?preset=plaza-village#planner-tool">Planet Map Size &amp; Layout Planner</a>). Pick <strong>Hexia</strong> if you want a classic bright-green cozy village with roses, lilies, and beetle-hunting buddy Isaki right away. Pick <strong>Taffeh</strong> if you love warm autumn/golden-hour palettes, mango orchards, sunflowers, and early adventure buddy Msafiri. Once you land, follow our <a href="/petit-planet/beginner-guide/">Beginner Guide</a> to unlock the Planet Maker App and redeem your <a href="/petit-planet/codes/">launch codes</a>.</p>
+      {render_tool_strip(
+        "Compare starter tools directly:",
+        [
+          ("Filter Starter Neighbors (Isaki & Msafiri) →", "/petit-planet/neighbors/?group=starter", True),
+          ("Load Plaza-Centric Early Layout →", "/petit-planet/map/?preset=plaza-village#planner-tool", False),
+          ("View Chapter 1 Day-1 Quests →", "/petit-planet/questline/?chapter=ch1", False),
+        ],
+      )}
     </section>
     """
     return body, faqs, []
@@ -1086,9 +1133,19 @@ def build_beginner() -> tuple[str, list[tuple[str, str]], list[str]]:
       <li><strong>Match servers</strong> ({esc(SERVER_NAMES_TEXT)} — {len(SERVERS)} separate servers, no transfers).</li>
       <li><strong>Pick galaxy:</strong> <a href="/petit-planet/hexia-vs-taffeh/">Hexia (Isaki) or Taffeh (Msafiri)</a>.</li>
       <li><strong>Redeem {CODES_COUNT} codes:</strong> <a href="/petit-planet/codes/">{TOTAL_CURIO_WHISTLES} Curio Sea Whistles &amp; {TOTAL_DOUGH:,} Dough</a>.</li>
-      <li><strong>Push Mobai memos:</strong> unlock <em>First Starsea Voyage</em> &amp; <strong>Planet Maker</strong> (<a href="/petit-planet/questline/">full Story Memo questline order</a>).</li>
+      <li><strong>Push Mobai memos:</strong> unlock <em>First Starsea Voyage</em> &amp; <strong>Planet Maker</strong> (<a href="/petit-planet/questline/?chapter=ch1">full Story Memo questline order</a>).</li>
       <li><strong>Donate first catches</strong> to Mors; gift Neighbors before 06:00.</li>
     </ol>
+
+    {render_tool_strip(
+      "Launch interactive tools with beginner presets:",
+      [
+        ("Chapter 1 Story Quests →", "/petit-planet/questline/?chapter=ch1", True),
+        ("Plaza Village Load Planner →", "/petit-planet/map/?preset=plaza-village#planner-tool", False),
+        ("Filter Starter Neighbors →", "/petit-planet/neighbors/?group=starter", False),
+        ("Live 06:00 Reset Countdown →", "/petit-planet/updates/?server=america#countdown", False),
+      ],
+    )}
 
     <section id="gameplay-loop">
       <h2>Core Gameplay Loop: What You Do Each Day</h2>
@@ -1184,6 +1241,15 @@ def build_dough() -> tuple[str, list[tuple[str, str]], list[str]]:
       <li><strong>Compare Greenmarket rates</strong> on friends' planets via <a href="/petit-planet/multiplayer/">Star Codes</a>.</li>
       <li><strong>Sweep beach shells &amp; corals</strong> for zero-cost passive Dough.</li>
     </ol>
+
+    {render_tool_strip(
+      "Open pre-filtered money & farm tools:",
+      [
+        ("90-Plot 4-Chunk Farm Planner →", "/petit-planet/map/?preset=four-chunk-farm#planner-tool", True),
+        ("Highest-Strength Recipes →", "/petit-planet/recipes/?sort=strength-desc", False),
+        ("Glenn Top-Price Quest Filter →", "/petit-planet/questline/?q=Glenn", False),
+      ],
+    )}
 
     <section id="ranked-methods">
       <h2>Best Ways to Make Money (Dough) Ranked</h2>
@@ -1446,7 +1512,7 @@ def build_flower_breeding() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="layouts">
       <h2>Best Garden Layouts (Dual-Row Paired &amp; 2×2 Self-Cross)</h2>
-      <p class="pp-prose">Use a <strong>Dual-Row Alternating Grid</strong> for two-color recipes (such as White × Yellow) and a <strong>2×2 Square Block</strong> with open dirt around the outside for same-color self-crosses (such as Teal × Teal or Mauve × Mauve). Separate species with a 2-tile gap or stone path and relocate full beds using <a href="/petit-planet/map/">Planetmaker multi-select &amp; Area Load planning</a>.</p>
+      <p class="pp-prose">Use a <strong>Dual-Row Alternating Grid</strong> for two-color recipes (such as White × Yellow) and a <strong>2×2 Square Block</strong> with open dirt around the outside for same-color self-crosses (such as Teal × Teal or Mauve × Mauve). Separate species with a 2-tile gap or stone path and relocate full beds using <a href="/petit-planet/map/?preset=four-chunk-farm#planner-tool">Planetmaker multi-select &amp; 4-Chunk Area Load planning</a>.</p>
       <pre class="layout-diagram">Dual-Row Alternating (A × B)        2×2 Self-Cross Block (A × A)
 [ Empty ] [ Empty ] [ Empty ]       [ Empty ] [ Empty ] [ Empty ] [ Empty ]
 [   A   ] [   B   ] [   A   ]       [ Empty ] [   A   ] [   A   ] [ Empty ]
@@ -1579,14 +1645,16 @@ def build_about() -> tuple[str, list[tuple[str, str]], list[str]]:
     body = f"""
     <div class="pp-prose">
       <p>This <strong>Petit Planet</strong> guide section on Heartopia.Life is an independent, unofficial fan resource built for English-speaking players across Windows PC, iOS, and Android. It is not affiliated with, endorsed by, or sponsored by HoYoverse or COGNOSPHERE.</p>
+      {fig('/assets/petit-planet/frames/build-entrance-bridge.webp', 'Petit Planet Version 1.0 in-game view showing the Season of Snowfall, Event Center, Starsea Call, Starcove, Loomix Footprints, Planetmaker, and Backpack shortcuts', 'Version 1.0 live client HUD used to verify menu paths, shortcuts, and feature unlocks across our Petit Planet guides.', eager=True)}
       <h2>What This Section Covers</h2>
       <ul>
-        <li><strong>Live Rewards &amp; Events:</strong> Active redemption codes ({CODES_COUNT} verified for Version 1.0), <a href="/petit-planet/updates/">patch notes and current events</a> (Jingle! It's Starry Surprise Day! and Season of Snowfall), and Snowberry Islet puzzle steps.</li>
-        <li><strong>Verified Rosters &amp; Databases:</strong> All {NEIGHBORS_COUNT} official movable Neighbors with portraits and loved gifts, {RECIPES_COUNT} searchable cooking recipes, {VA_COUNT} EN/JP voice actor credits, official Starsea Call probability disclosures across all four banner groups, and Travel Pass rules.</li>
-        <li><strong>Practical Gameplay Loops:</strong> Hexia vs Taffeh starter guidance, 06:00 server daily reset tables, Incline crafting, rare materials gathering, Galactic Bazaar NPC guides, Dough farming, flower crossbreeding, and multiplayer setup.</li>
+        <li><strong>Live Rewards &amp; Events:</strong> Active redemption codes ({CODES_COUNT} verified for Version 1.0), <a href="/petit-planet/updates/?server=america#countdown">patch notes and live server countdowns</a> (Season of Snowfall through Feb 22, 2027), and Snowberry Islet puzzle steps.</li>
+        <li><strong>Verified Rosters &amp; Interactive Databases:</strong> All {NEIGHBORS_COUNT} official movable Neighbors with dedicated deep-dive guides for <a href="/petit-planet/medowlyn/">Medowlyn</a>, <a href="/petit-planet/heyu/">Heyu</a>, and <a href="/petit-planet/tika/">Tika</a>, {RECIPES_COUNT} searchable cooking recipes, {VA_COUNT} EN/JP voice actor credits, official Starsea Call probability disclosures, and an interactive <a href="/petit-planet/map/?preset=four-chunk-farm#planner-tool">10,000 Area Load Map Planner</a>.</li>
+        <li><strong>Practical Gameplay Loops:</strong> Hexia vs Taffeh starter guidance, 06:00 server daily reset tables, Story Memo questline filters, build ideas, mods policy, Version 1.0 review, Incline crafting, rare materials gathering, Galactic Bazaar NPC guides, Dough farming, flower crossbreeding, and multiplayer setup.</li>
       </ul>
       <h2>Editorial Verification Standards</h2>
       <p>Core facts—including Starsea Call drop rates, hair-dye guarantees, Travel Pass rules, official Neighbor rosters, and store listings—are checked directly against official HoYoverse notices, store pages, and current Version 1.0 gameplay footage. Every guide carries an explicit update date at the top so you know which version it reflects (currently <strong>{esc(DATA['version'])}</strong>, checked <strong>{esc(DATA['updated'])}</strong>).</p>
+      {fig('/assets/petit-planet/frames/mors-omnidex.webp', 'Petit Planet in-game Omnidex collection screen used to cross-check fish, insects, crops, and item records', 'In-game Omnidex and official HoYoverse Version 1.0 notices anchor our databases, gift tags, and progression tables.')}
       <h2>Corrections &amp; Updates</h2>
       <p>Spotted an expired code, a changed Neighbor gift preference, or a new patch update? Send details through our <a href="/petit-planet/contact/">Petit Planet contact page</a>.</p>
     </div>
@@ -1603,13 +1671,14 @@ def build_contact() -> tuple[str, list[tuple[str, str]], list[str]]:
       <p>Email: <a href="mailto:{esc(email)}">{esc(email)}</a></p>
       <h2>Helpful Reports to Send</h2>
       <ul>
-        <li>Newly released or expired Petit Planet redemption codes.</li>
-        <li>Updated Neighbor gift preferences, Bond milestones, or seasonal deadlines.</li>
+        <li>Newly released or expired Petit Planet redemption codes (<a href="/petit-planet/codes/">Active Codes table</a>).</li>
+        <li>Updated Neighbor gift preferences, Bond milestones, or seasonal deadlines (<a href="/petit-planet/neighbors/?group=seasonal">Season of Snowfall roster</a>).</li>
         <li>Corrections to PC/mobile specs, platform availability, or Starsea Call banner schedules.</li>
         <li>Broken links, layout issues, or image problems on mobile or desktop.</li>
       </ul>
       <h2>Game Account &amp; Payment Support</h2>
-      <p>Heartopia.Life is an independent fan site and cannot access HoYoverse accounts, recover missing Starberries, or resolve launcher errors. For official game support, visit the <a href="https://planet.hoyoverse.com/en-us/home" rel="noopener noreferrer" target="_blank">official Petit Planet website</a>.</p>
+      <p>Heartopia.Life is an independent fan site and cannot access HoYoverse accounts, recover missing Starberries, or resolve launcher errors. For official account, redemption, or billing support, use the <a href="https://planet.hoyoverse.com/en-us/home" rel="noopener noreferrer" target="_blank">official Petit Planet website</a> or in-game customer service.</p>
+      {fig('/assets/petit-planet/store-ui/redeem-portal.webp', 'Official HoYoverse Petit Planet web code redemption portal showing Server, Character Name, and Redemption Code fields', 'Official HoYoverse redemption portal (planet.hoyoverse.com/redeem): contact HoYoverse directly for account, server, or missing-reward issues; email Heartopia.Life for guide corrections only.', eager=True)}
     </div>
     """
     return body, [], []
@@ -1670,9 +1739,16 @@ def build_incline() -> tuple[str, list[tuple[str, str]], list[str]]:
       <ul>
         <li><strong>Flat cliff face required:</strong> Clear trees, flowers, and rocks along the base and top tiles of the cliff edge before snapping the incline into place in Planet Maker.</li>
         <li><strong>Leave a 1-tile landing pad:</strong> Keep at least one unobstructed tile at the top and bottom of every ramp so Neighbors and visitors can walk up smoothly.</li>
-        <li><strong>Check ramp width before terraforming:</strong> A <strong>Simple Wooden Ramp</strong> uses a <strong>1×3</strong> footprint, whereas upgraded stairs and slopes (such as Grassy Ramp, Mossy Stone Slope, and Garden/Park/Fluorite Steps) use <strong>2×3</strong>—verify cliff support and building spacing on our <a href="/petit-planet/map/#footprints">Planet Map &amp; Footprints guide</a>.</li>
+        <li><strong>Check ramp width before terraforming:</strong> A <strong>Simple Wooden Ramp</strong> uses a <strong>1×3</strong> footprint, whereas upgraded stairs and slopes (such as Grassy Ramp, Mossy Stone Slope, and Garden/Park/Fluorite Steps) use <strong>2×3</strong>—verify cliff support and building spacing on our <a href="/petit-planet/map/?preset=mountain-terraces#planner-tool">Mountain Terraces Map Planner preset</a>.</li>
         <li><strong>Move whole builds safely:</strong> Use Planet Maker's upper-right three-dot menu for multi-select if you need to shift nearby <a href="/petit-planet/flower-breeding/">flower breeding beds</a> out of the way.</li>
       </ul>
+      {render_tool_strip(
+        "Plan terraced inclines & Lv. 13 unlocks:",
+        [
+          ("Load Mountain Terraces Planner (Lv. 25) →", "/petit-planet/map/?preset=mountain-terraces#planner-tool", True),
+          ("Filter Lv. 13 Questline Milestone →", "/petit-planet/questline/?q=Incline", False),
+        ],
+      )}
     </section>
 
     <section id="stuck-fixes">
@@ -1747,11 +1823,23 @@ def build_snowberry_islet() -> tuple[str, list[tuple[str, str]], list[str]]:
       <h2>Season of Snowfall Winter Event Overview</h2>
       <p class="pp-prose"><strong>Season of Snowfall</strong> is Petit Planet's first Version 1.0 seasonal event, running from <strong>December 11, 2026 to February 22, 2027 (05:59:59 UTC+8)</strong>. Alongside winter Starsea islets like Snowberry Islet, focus on three time-limited goals before the seasonal planet drifts away:</p>
       <ul>
-        <li><strong>Recruit all 3 seasonal Neighbors:</strong> Meet <a href="/petit-planet/neighbors/#rebella">Rebella</a>, <a href="/petit-planet/neighbors/#medowlyn">Medowlyn</a>, and <a href="/petit-planet/neighbors/#heyu">Heyu</a> twice on Starsea voyages and hit <strong>Bond Lv. 2</strong> before Feb 22 (lower than the usual Bond Lv. 3 requirement).</li>
+        <li><strong>Recruit all 3 seasonal Neighbors:</strong> Meet <a href="/petit-planet/neighbors/?group=seasonal#rebella">Rebella</a>, <a href="/petit-planet/medowlyn/">Medowlyn</a>, and <a href="/petit-planet/heyu/">Heyu</a> twice on Starsea voyages and hit <strong>Bond Lv. 2</strong> before Feb 22 (lower than the usual Bond Lv. 3 requirement).</li>
         <li><strong>Level Neighbor Keepsakes (Free Track):</strong> Each seasonal Neighbor carries 12 Keepsake levels awarding themed furniture, outfit pieces, Lucasprouts, Sea Whistles, Dough, and seasonal emotes.</li>
         <li><strong>Gather Snowflakes &amp; Snow Crystals:</strong> Daily winter weather on your planet lets you build snowmen and clear snow drifts for limited crafting blueprints, including Winter Adonis seeds for <a href="/petit-planet/flower-breeding/">Frostwhite hybrid breeding</a>.</li>
       </ul>
-      {fig('/assets/petit-planet/frames/snowfall-rewards.webp', 'Official Season of Snowfall winter event furniture preview showing Florium Gift Sleigh, Florium Secret Bench, Florium Waltz Pillar, and Medowlyn', 'Participate in Season of Snowfall activities and Keepsake tracks to unlock winter furniture such as the Florium Gift Sleigh, Florium Secret Bench, and Florium Waltz Pillar.')}
+      <div class="media-grid">
+        {fig('/assets/petit-planet/frames/snowfall-rewards.webp', 'Official Season of Snowfall winter event furniture preview showing Florium Gift Sleigh, Florium Secret Bench, Florium Waltz Pillar, and Medowlyn', 'Participate in Season of Snowfall activities and Keepsake tracks to unlock winter furniture such as the Florium Gift Sleigh, Florium Secret Bench, and Florium Waltz Pillar.')}
+        {fig('/assets/petit-planet/frames/medowlyn-snowfall-outfits.webp', 'Official Season of Snowfall Keepsake outfits and reactions showcasing Rebella Rawr, Medowlyn Brush Hair dress, and Heyu Crane Stance hot-spring outfit', 'Keepsake tracks also award seasonal outfits and emotes tied to Rebella, Medowlyn (Brush Hair), and Heyu (Crane Stance).')}
+      </div>
+      {render_tool_strip(
+        "Jump to Season of Snowfall guides & timers:",
+        [
+          ("Filter All 3 Seasonal Neighbors →", "/petit-planet/neighbors/?group=seasonal", True),
+          ("Medowlyn Full Guide →", "/petit-planet/medowlyn/", False),
+          ("Heyu Full Guide →", "/petit-planet/heyu/", False),
+          ("Feb 22 Countdown Timer →", "/petit-planet/updates/?server=america#countdown", False),
+        ],
+      )}
     </section>
 
     <section id="seasonal-rewards">
@@ -1951,8 +2039,17 @@ def build_recipes() -> tuple[str, list[tuple[str, str]], list[str]]:
       <ul>
         <li><strong>Fast farming &amp; gathering buffs:</strong> Cook <strong>Hearty Fish and Veggie Ramen</strong> (+90 Strength, <em>Quick Tilling II</em>) or <strong>Four Seasons Soup</strong> / <strong>Pineapple Risotto</strong> (<em>Quick Tilling I</em>) before planting large crop grids, <strong>Carrot and Meat Stew</strong> (<em>Mighty Strike I</em>) for single-strike tree and ore gathering, and <strong>Seafood Clay Pot Rice</strong> (+70 Strength, <em>Lightfoot I</em>) for faster island travel.</li>
         <li><strong>Fishing &amp; co-op sharing buffs:</strong> Cook <strong>Crystal Fish Rice</strong> (+90 Strength, <em>Angler's Strength II</em>) or <strong>Simmered Fish and Bamboo Soup</strong> / <strong>Fruit-Crusted Baked Fish</strong> (+70–80 Strength, <em>Angler's Strength I</em>) before hunting rare fish; share <strong>Berry Bloom Milk</strong> (+60 Strength) or <strong>Pitaya Berry Bowl</strong> (+50 Strength) for <em>Spreading Joy I</em>.</li>
-        <li><strong>Neighbor loved gifts &amp; Dough:</strong> Donate your first catch to Mors first, then cook signature loved dishes like <strong>Fruit Fiesta Donut</strong> (<a href="/petit-planet/tika/">Tika</a>), <strong>Di San Xian</strong> (Heyu), <strong>Cloudlet Cookies</strong> (Medowlyn), <strong>BBQ Meatshrooms</strong> (Rebella), and <strong>Bamboo Apple Slushie</strong> (Yunguo) for Bond growth (<a href="/petit-planet/neighbors/">Neighbors gift table</a>) or sell proficient dishes via <a href="/petit-planet/dough-farming/">StarDash &amp; Glenn's Goods</a>.</li>
+        <li><strong>Neighbor loved gifts &amp; Dough:</strong> Donate your first catch to Mors first, then cook signature loved dishes like <strong>Fruit Fiesta Donut</strong> (<a href="/petit-planet/tika/">Tika</a>), <strong>Di San Xian</strong> (<a href="/petit-planet/heyu/">Heyu</a>), <strong>Cloudlet Cookies</strong> (<a href="/petit-planet/medowlyn/">Medowlyn</a>), <strong>BBQ Meatshrooms</strong> (<a href="/petit-planet/neighbors/?group=seasonal#rebella">Rebella</a>), and <strong>Bamboo Apple Slushie</strong> (<a href="/petit-planet/neighbors/?group=starter#yunguo">Yunguo</a>) for Bond growth (<a href="/petit-planet/neighbors/?group=seasonal">filter seasonal Neighbors</a>) or sell proficient dishes via <a href="/petit-planet/dough-farming/">StarDash &amp; Glenn's Goods</a>.</li>
       </ul>
+      {render_tool_strip(
+        "Quick recipe & farm tool presets:",
+        [
+          ("Sort by Highest Strength →", "/petit-planet/recipes/?sort=strength-desc", True),
+          ("Oven Recipes Only →", "/petit-planet/recipes/?cookware=oven", False),
+          ("Blender Recipes Only →", "/petit-planet/recipes/?cookware=blender", False),
+          ("Plan 90-Plot Ingredient Farm →", "/petit-planet/map/?preset=four-chunk-farm#planner-tool", False),
+        ],
+      )}
     </section>
     """
     return body, faqs, [RECIPES_JS]
@@ -2015,7 +2112,7 @@ def build_materials() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="frostpine-wood">
       <h2>How to Get Frostpine Wood (Welcoming Pine)</h2>
-      <p class="pp-prose"><strong>Frostpine Wood</strong> is a Season of Snowfall specialty timber frequently requested by <a href="/petit-planet/neighbors/#heyu">Heyu</a> and winter bulletin board tasks. Sail into <strong>Hexia Zone H84</strong> and land on <strong>Pinespring Islet</strong> (also reported on Snowspring Islet), then chop <strong>Welcoming Pine</strong> trees with your Mattock. To avoid repeated voyages, dig up Welcoming Pine trees or gather saplings to transplant back on your home planet—or visit a same-server friend's <strong>Trading Rack</strong> if you are short for a timed order.</p>
+      <p class="pp-prose"><strong>Frostpine Wood</strong> is a Season of Snowfall specialty timber frequently requested by <a href="/petit-planet/heyu/#winter-plum">Heyu (Winter Plum furniture recipes)</a> and winter bulletin board tasks. Sail into <strong>Hexia Zone H84</strong> and land on <strong>Pinespring Islet</strong> (also reported on Snowspring Islet), then chop <strong>Welcoming Pine</strong> trees with your Mattock. To avoid repeated voyages, dig up Welcoming Pine trees or gather saplings to transplant back on your home planet—or visit a same-server friend's <strong>Trading Rack</strong> if you are short for a timed order.</p>
     </section>
 
     <section id="tree-sap">
@@ -2028,12 +2125,12 @@ def build_materials() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="meteorite-ore">
       <h2>How to Get Meteorite Ore (Use a Shovel, Not a Pickaxe)</h2>
-      <p class="pp-prose">The biggest mistake players make when stuck on <strong>Meteorite Ore</strong> is hitting rocks with a pickaxe. Meteorite Ore only begins appearing once your <strong>Luca Arbor reaches Level 9</strong>, spawning as small <strong>dark brown dirt mounds</strong> on your planet's ground. Equip your <strong>Shovel</strong> and dig every mound you spot each day so you have enough stockpiled before the Lv. 23 Stargazing Campsite Vignette and late <a href="/petit-planet/incline/">terrain upgrades</a>.</p>
+      <p class="pp-prose">The biggest mistake players make when stuck on <strong>Meteorite Ore</strong> is hitting rocks with a pickaxe. Meteorite Ore only begins appearing once your <strong>Luca Arbor reaches Level 9</strong>, spawning as small <strong>dark brown dirt mounds</strong> on your planet's ground. Equip your <strong>Shovel</strong> and dig every mound you spot each day so you have enough stockpiled before the <a href="/petit-planet/questline/?q=Meteorite">Lv. 23 Stargazing Campsite Vignette quest</a> and late <a href="/petit-planet/incline/">terrain upgrades</a>.</p>
     </section>
 
     <section id="dreamcrown">
       <h2>How to Grow Dreamcrown Giant Crops</h2>
-      <p class="pp-prose"><strong>Dreamcrown</strong> crops are rare giant mutations prized for profit and late-game requests. Community farming setups use fast 1-day crops (such as wheat, rice, or peppers) planted in tight adjacent groups (2×3 blocks or double rows) and watered daily. Harvest and cycle <strong>Plump</strong> and <strong>Strange</strong> mutations side-by-side within the same plot block to trigger Dreamcrown formations—pair with <a href="/petit-planet/recipes/#dough-tip">Quick Tilling I dishes</a> when resetting large beds.</p>
+      <p class="pp-prose"><strong>Dreamcrown</strong> crops are rare giant mutations prized for profit and late-game requests. Community farming setups use fast 1-day crops (such as wheat, rice, or peppers) planted in tight adjacent groups (2×3 blocks or double rows) and watered daily. Harvest and cycle <strong>Plump</strong> and <strong>Strange</strong> mutations side-by-side within the same plot block to trigger Dreamcrown formations—pair with <a href="/petit-planet/recipes/?q=Quick+Tilling">Quick Tilling dishes</a> and our <a href="/petit-planet/map/?preset=four-chunk-farm#planner-tool">4-Chunk 90-Plot Farm Planner</a> when resetting large beds.</p>
     </section>
 
     <section id="friendship-surprise-box">
@@ -2054,7 +2151,7 @@ def build_voice_actors() -> tuple[str, list[tuple[str, str]], list[str]]:
     jp_confirmed = sum(1 for v in VOICE_ACTORS if not v["jp_va"].startswith("TBA"))
     rows = []
     for v in VOICE_ACTORS:
-        target_href = "/petit-planet/tika/" if v["slug"] == "tika" else f'/petit-planet/neighbors/#{esc(v["slug"])}'
+        target_href = f'/petit-planet/{esc(v["slug"])}/' if v["slug"] in ("tika", "medowlyn", "heyu") else f'/petit-planet/neighbors/#{esc(v["slug"])}'
         if v["avatar"]:
             lead = (
                 f'<div class="avatar-cell">'
@@ -2312,15 +2409,17 @@ def build_updates() -> tuple[str, list[tuple[str, str]], list[str]]:
 def build_starsea_voyage() -> tuple[str, list[tuple[str, str]], list[str]]:
     seasonal_rows = []
     for n in SEASONAL_NEIGHBORS:
+        prof_href = f'/petit-planet/{esc(n["slug"])}/' if n["slug"] in ("medowlyn", "heyu") else f'/petit-planet/neighbors/?group=seasonal#{esc(n["slug"])}'
+        prof_label = f'Full {n["name"]} guide' if n["slug"] in ("medowlyn", "heyu") else "Loved & Avoid gifts"
         seasonal_rows.append(
             f'<tr>'
             f'<td><div class="avatar-cell">'
             f'<img src="{esc(n["avatar"])}" width="52" height="52" alt="{esc(n["name"])} ({esc(n["role"])}) official portrait" loading="lazy">'
-            f'<div><span class="avatar-name">{esc(n["name"])}</span><span class="avatar-role">{esc(n["role"])}</span></div>'
+            f'<div><span class="avatar-name"><a href="{prof_href}">{esc(n["name"])}</a></span><span class="avatar-role">{esc(n["role"])}</span></div>'
             f'</div></td>'
             f'<td><strong>{esc(n.get("encounter_islet", "Hexia Zone H84"))}</strong></td>'
             f'<td>Meet twice on Starsea Encounter Islets + Bond Lv. 2 before Feb 22, 2027 (05:59:59 UTC+8).</td>'
-            f'<td><a href="/petit-planet/neighbors/#{esc(n["slug"])}">Loved &amp; Avoid gifts</a></td>'
+            f'<td><a href="{prof_href}">{esc(prof_label)}</a></td>'
             f'</tr>'
         )
     toc = render_toc([
@@ -2346,7 +2445,7 @@ def build_starsea_voyage() -> tuple[str, list[tuple[str, str]], list[str]]:
       <h2>How to Unlock Starsea Voyage &amp; Get Star Anchors</h2>
       {toc}
       <ol class="quick-steps">
-        <li><strong>Advance the Main Memo to Day 2:</strong> Follow Mobai's early planet progression until you receive <strong>Travel Preparations</strong> under <em>When the Planet Grows</em>.</li>
+        <li><strong>Advance the Main Memo to Day 2:</strong> Follow Mobai's early planet progression until you receive <a href="/petit-planet/questline/?q=Travel+Preparations"><strong>Travel Preparations</strong></a> under <em>When the Planet Grows</em>.</li>
         <li><strong>Deliver the Pink Toolbox to Elsasani:</strong> Meet Elsasani down at your planet's pier to activate departure routes into the Starsea.</li>
         <li><strong>Claim tutorial Star Anchors &amp; restock at Loomix Mart:</strong> You receive starter Star Anchors during the intro quest; afterward, exchange footprints/currency at Loomix Mart before setting sail.</li>
         <li><strong>Pick your target galaxy zone:</strong> Switch between <strong>Hexia</strong>, <strong>Taffeh</strong>, and seasonal <strong>Hexia Zone H84</strong> tabs at the bottom of the Starsea Map to gather opposite-galaxy wood, crops, and bugs (<a href="/petit-planet/materials/">Rare Materials routes</a>).</li>
@@ -2479,7 +2578,7 @@ def build_ja() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     <section id="medowlyn">
       <h2>メードリン（＆季節限定住民）の出会い方と移住手順</h2>
-      <p class="pp-prose">ぬいぐるみデザイナーの<strong>メードリン（Medowlyn）</strong>は、雪見シーズン（2026年12月11日〜2027年2月22日 05:59:59 UTC+8）限定のご近所さんです。期間終了後は移住に誘えなくなるため、以下の手順で早めに2回遭遇しておきましょう。</p>
+      <p class="pp-prose">ぬいぐるみデザイナーの<strong>メードリン（<a href="/petit-planet/medowlyn/">Medowlyn 詳細ガイド</a>）</strong>と温泉館オーナーの<strong>ホーユイ（<a href="/petit-planet/heyu/">Heyu 詳細ガイド</a>）</strong>は、雪見シーズン（2026年12月11日〜2027年2月22日 05:59:59 UTC+8）限定のご近所さんです（全3名の一覧は<a href="/petit-planet/neighbors/?group=seasonal">季節限定フィルター</a>へ）。期間終了後は移住に誘えなくなるため、以下の手順で早めに2回遭遇しておきましょう。</p>
       <ol class="quick-steps">
         <li><strong>ヘシャ星系 H84区へ航海：</strong>港のエルササニから星の海の旅へ出発し、雪見シーズン対象エリア（Hexia H84）の未探索島・出会いの島を巡ります。</li>
         <li><strong>「出会い・まどろむ雲の島（Cloudslumber Islet）」で2回遭遇：</strong>1回目で自己紹介、2回目の遭遇で連絡先を交換できます（同時期のホーユイは<em>Home of Yesteryear</em>、リベーラは<em>Mineral Maze Islet</em>に出現）。</li>
@@ -2745,7 +2844,7 @@ def build_zhtw_flower_breeding() -> tuple[str, list[tuple[str, str]], list[str]]
 
     <section id="layouts">
       <h2>高效率花圃擺法：雙色棋盤格 vs 同色 2×2 方陣</h2>
-      <p class="pp-prose">不同配方對應不同擺法最省體力：<strong>異色雜交（如白 × 黃）</strong>用雙排交錯／棋盤格排列，讓每朵花都貼著異色親本；<strong>同色自交（如青 × 青、紫霞 × 紫霞）</strong>用巴哈與社群最推崇的 <strong>2×2 正方形陣</strong>，外圈留空格長苗，不同花系之間再隔 2 格石磚避免串粉。整區搬移可用 <a href="/petit-planet/map/">星球編輯器（Planetmaker）與負載規劃器</a>一次框選移動。</p>
+      <p class="pp-prose">不同配方對應不同擺法最省體力：<strong>異色雜交（如白 × 黃）</strong>用雙排交錯／棋盤格排列，讓每朵花都貼著異色親本；<strong>同色自交（如青 × 青、紫霞 × 紫霞）</strong>用巴哈與社群最推崇的 <strong>2×2 正方形陣</strong>，外圈留空格長苗，不同花系之間再隔 2 格石磚避免串粉。整區搬移可用 <a href="/petit-planet/map/?preset=four-chunk-farm#planner-tool">星球編輯器（Planetmaker）與 4 區塊負載規劃器</a>一次框選移動。</p>
       <pre class="layout-diagram">【異色雜交：雙排交錯／棋盤格】       【同色自交：2×2 方陣（四周留空）】
 [ 空地 ] [ 空地 ] [ 空地 ]           [ 空地 ] [ 空地 ] [ 空地 ] [ 空地 ]
 [  A色 ] [  B色 ] [  A色 ]           [ 空地 ] [  A色 ] [  A色 ] [ 空地 ]
@@ -2825,6 +2924,15 @@ def build_tika() -> tuple[str, list[tuple[str, str]], list[str]]:
       </table>
     </div>
 
+    {render_tool_strip(
+      "Jump to Tika recipes & planning tools:",
+      [
+        ("Bake Fruit Fiesta Donut (Oven) →", "/petit-planet/recipes/?cookware=oven&q=Fruit+Fiesta+Donut", True),
+        ("Filter Permanent Starsea Neighbors →", "/petit-planet/neighbors/?group=permanent", False),
+        ("Plan Plaza Village Housing Load →", "/petit-planet/map/?preset=plaza-village#planner-tool", False),
+      ],
+    )}
+
     {fig('/assets/petit-planet/frames/tika-official-art.webp', 'Official Petit Planet illustration of Neighbor Tika standing inside a halved avocado holding her gardening shears beside a planter box', 'Official HoYoverse artwork of Tika with her signature gardening shears and avocado planter.')}
 
     {toc}
@@ -2879,7 +2987,7 @@ def build_tika() -> tuple[str, list[tuple[str, str]], list[str]]:
           <thead><tr><th>Tier</th><th>Items / Categories</th><th>Easiest Way to Source</th></tr></thead>
           <tbody>
             <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Avocado</strong></td><td>Shake mature Avocado Trees on Taffeh home planets or Starsea Voyage islets (digging and replanting an existing Avocado Tree also counts for tree-planting steps).</td></tr>
-            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Fruit Fiesta Donut</strong></td><td>Bake in the <strong>Oven</strong> (Chef Lv. 4): <code>1× Wheat + 1× Purple/Rare Fruit</code> (+80 Strength, <em>Spreading Joy II</em>). See <a href="/petit-planet/recipes/#fruit-fiesta-donut">Cooking Recipes</a>.</td></tr>
+            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Fruit Fiesta Donut</strong></td><td>Bake in the <strong>Oven</strong> (Chef Lv. 4): <code>1× Wheat + 1× Purple/Rare Fruit</code> (+80 Strength, <em>Spreading Joy II</em>). Open pre-filtered in <a href="/petit-planet/recipes/?cookware=oven&amp;q=Fruit+Fiesta+Donut">Cooking Recipes</a>.</td></tr>
             <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Chic Black Cat-Eye Sunglasses</strong></td><td>Rotating clothing stock at Glenn's Goods or Loomix Mart.</td></tr>
             <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Avocuddle Experimental Planter Box</strong></td><td>Craft via Inspo Card at DIY Bench: <code>10× Dracaena Wood + 2× Tree Sap</code>.</td></tr>
             <tr><td><span class="tag starter">Likes (Easy Backup)</span></td><td>Farm decor, green items, wood items, tree fruit, fruit dishes, yarn</td><td>Use spare tree fruit or simple fruit dishes whenever you lack Avocados or Purple Fruit.</td></tr>
@@ -2913,8 +3021,329 @@ def build_tika() -> tuple[str, list[tuple[str, str]], list[str]]:
     <section id="voyage-voice">
       <h2>Starsea Voyage Companion Perks &amp; Voice Actor</h2>
       <ul>
-        <li><strong>Top-tier gathering partner:</strong> Community companion logs rate Tika as an <strong>Expert</strong> at both <strong>Harvesting</strong> and <strong>Beachcombing</strong>, and an <strong>Enthusiast</strong> at <strong>Fishing</strong> and <strong>Bug-Catching</strong>—making her an easy pick for one of your two <a href="/petit-planet/starsea-voyage/#companions">Starsea Voyage companion slots</a> alongside a woodcutting/mining specialist like Heyu or Msafiri.</li>
+        <li><strong>Top-tier gathering partner:</strong> Community companion logs rate Tika as an <strong>Expert</strong> at both <strong>Harvesting</strong> and <strong>Beachcombing</strong>, and an <strong>Enthusiast</strong> at <strong>Fishing</strong> and <strong>Bug-Catching</strong>—making her an easy pick for one of your two <a href="/petit-planet/starsea-voyage/#companions">Starsea Voyage companion slots</a> alongside a woodcutting/mining specialist like <a href="/petit-planet/heyu/">Heyu</a> or Msafiri.</li>
         <li><strong>Voice cast:</strong> Tika's Japanese voice actor is <strong>Sumire Uesaka</strong> (上坂すみれ; also known for Obsidian in <em>Honkai: Star Rail</em> and Shalltear in <em>Overlord</em>). Her English voice actor has not been officially announced yet (listed as TBA on our <a href="/petit-planet/voice-actors/#tika">Voice Actors page</a>).</li>
+      </ul>
+    </section>
+    """
+    return body, faqs, []
+
+
+def build_medowlyn() -> tuple[str, list[tuple[str, str]], list[str]]:
+    toc = render_toc([
+        ("how-to-get", "Find Medowlyn (Cloudslumber H84)"),
+        ("drifting-plushie", "The Drifting Plushie Beach Quest"),
+        ("furniture-quest", "Furniture Wishes (3 Items)"),
+        ("gifts", "Loved, Likes & Avoid Gifts"),
+        ("bond-rewards", "Bond Lv. 1–8 & Plushie Exchange"),
+        ("voyage-voice", "Voyage Perks & Voice Actor"),
+    ])
+    faqs = [
+        (
+            "Where do you find Medowlyn in Petit Planet?",
+            "Find Medowlyn on Cloudslumber Islet inside Hexia Zone H84 during Season of Snowfall Starsea Voyages (active until February 22, 2027, 05:59:59 UTC+8). If Cloudslumber Islet is not visible on your map, keep using Star Anchors to land on already-explored H84 islets—hidden Encounter Islets can randomly transform on arrival.",
+        ),
+        (
+            "How do you complete The Drifting Plushie quest for Medowlyn?",
+            "After your second Starsea encounter raises Medowlyn to Bond Lv. 2 and starts The Runaway Plushie at the Tea Party / The Drifting Plushie, return to your own home planet and walk along the beach shoreline to pick up the Washed-Ashore Plushie. Open Starcove to invite Medowlyn over and hand it back to reach Bond Lv. 3 and unlock Invite to Move In.",
+        ),
+        (
+            "What are Medowlyn's loved gifts and what should you avoid?",
+            "Community-reported loved gifts for Medowlyn are Wildgrass (free from your own flower beds), Cloudlet Cookies (Oven: 1 Purple/Plump Wheat + 1 Milk), Fluffy Clouds Plushie, and Sleepymoon Nightgown. Avoid giving Metal, Seafood, or Shore-Dweller tagged items—she politely rejects even decorative furniture if it carries a Metal tag.",
+        ),
+        (
+            "What items do you need for Prepare Medowlyn's Furniture / Furniture Wishes?",
+            "Prepare three items for her indoor afternoon tea room: a Pink & White Ceramic Cup (buy from Glenn's Goods for 60 Dough), a Cuddly Nook Plushie Stand (learn the Inspo Card from your backpack and craft at the DIY Bench), and any 1x1 Table in your inventory. Completing the quest awards Dough and a Fruity Rice Cake Trio.",
+        ),
+        (
+            "What does Medowlyn's Plushie Exchange perk do, and what animal is she?",
+            "Medowlyn is a sheep-themed Plushie Designer (official Japanese name: メードリン, voiced by Takako Tanaka in Japanese; English VA TBA). At Bond Lv. 2 she unlocks Plushie Exchange, allowing you to trade duplicate Inspo Cards for collectible plushies once per day.",
+        ),
+    ]
+    body = f"""
+    <div class="answer-box">
+      <strong>Medowlyn</strong> (JP: メードリン) is a <strong>Season of Snowfall limited Neighbor</strong>—a sheep-themed <strong>Plushie Designer</strong> available through <strong>February 22, 2027 (05:59:59 UTC+8)</strong>. Meet her twice in <strong>Hexia Zone H84 (Cloudslumber Islet)</strong>, pick up the <strong>Washed-Ashore Plushie</strong> on your home beach, and hit <strong>Bond Lv. 2</strong> before the season ends (Bond Lv. 3 to move her in). Gift free <strong>Wildgrass</strong> or Oven-baked <strong>Cloudlet Cookies</strong> for fast Bond XP.
+    </div>
+
+    <div class="table-wrap" id="profile">
+      <table>
+        <thead><tr><th>Attribute</th><th>Verified Details</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Name &amp; Official Role</strong></td><td><div class="avatar-cell"><img src="/assets/petit-planet/avatars/medowlyn.webp" width="52" height="52" alt="" fetchpriority="high"><div><span class="avatar-name">Medowlyn (メードリン)</span><span class="avatar-role">Plushie Designer · "Stitching Beautiful Memories into Fluffy Plushies" (Official)</span></div></div></td></tr>
+          <tr><td><strong>Availability</strong></td><td><span class="tag limited">Season of Snowfall (Limited)</span> Free to recruit until <strong>Feb 22, 2027 (05:59:59 UTC+8)</strong></td></tr>
+          <tr><td><strong>Species &amp; Birthday</strong></td><td>Sheep · July 5 (Community-Reported)</td></tr>
+          <tr><td><strong>Encounter Location</strong></td><td><strong>Cloudslumber Islet</strong> in <strong>Hexia Zone H84</strong> (<a href="/petit-planet/starsea-voyage/">Starsea Voyage</a>, Community-Reported)</td></tr>
+          <tr><td><strong>Move-In Requirement</strong></td><td>2 Starsea encounters + Bond Lv. 2 before Feb 22 + <em>The Drifting Plushie</em> + <strong>Bond Lv. 3</strong> &amp; open <a href="/petit-planet/neighbors/#limits">Luca Arbor slot</a></td></tr>
+          <tr><td><strong>Signature Perk</strong></td><td><strong>Plushie Exchange (Bond Lv. 2)</strong> — trade spare duplicate Inspo Cards for plushies (Community-Reported)</td></tr>
+          <tr><td><strong>Loved Gifts</strong></td><td>Wildgrass, Cloudlet Cookies, Fluffy Clouds Plushie, Sleepymoon Nightgown (Community-Reported)</td></tr>
+          <tr><td><strong>Voyage Specialties</strong></td><td>Harvesting (Expert), Bug-Catching (Enthusiast), Woodcutting (Enthusiast) (Community-Reported)</td></tr>
+          <tr><td><strong>Voice Actor</strong></td><td>Japanese: <strong>Takako Tanaka</strong> · English: <strong>TBA</strong> (<a href="/petit-planet/voice-actors/#medowlyn">full cast list</a>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    {render_tool_strip(
+      "Open Medowlyn recipes & planning tools:",
+      [
+        ("Bake Cloudlet Cookies (Oven) →", "/petit-planet/recipes/?cookware=oven&q=Cloudlet+Cookies", True),
+        ("Filter Season of Snowfall Neighbors →", "/petit-planet/neighbors/?group=seasonal", False),
+        ("Plan Village Housing Load →", "/petit-planet/map/?preset=plaza-village#planner-tool", False),
+        ("Track Feb 22 Seasonal Cutoff →", "/petit-planet/updates/?server=america#countdown", False),
+      ],
+    )}
+
+    {fig('/assets/petit-planet/frames/medowlyn-official-art.webp', 'Official Petit Planet illustration of Neighbor Medowlyn surrounded by thread spools, buttons, needles, and fluffy sheep plushies', 'Official HoYoverse artwork of Medowlyn, the Season of Snowfall Plushie Designer.')}
+
+    {toc}
+    <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section id="how-to-get">
+      <h2>How to Find &amp; Unlock Medowlyn (Cloudslumber Islet, Hexia H84)</h2>
+      <p class="pp-prose">Because settled Neighbors currently cannot move out and <strong>Season of Snowfall closes on February 22, 2027 (05:59:59 UTC+8)</strong>, prioritize meeting Medowlyn and <a href="/petit-planet/heyu/">Heyu</a> before filling all <a href="/petit-planet/neighbors/#limits">Luca Arbor housing slots</a>:</p>
+      <ol class="quick-steps">
+        <li><strong>Stock Star Anchors:</strong> Finish Day 2 <a href="/petit-planet/questline/?q=Travel+Preparations"><em>Travel Preparations</em></a> and buy up to 3 daily <strong>Star Anchors</strong> from <a href="/petit-planet/loomix-mart/#star-anchors">Loomix Mart</a> (100 / 200 / 200 Footprints).</li>
+        <li><strong>Enter Hexia Zone H84 (1st Encounter):</strong> Switch to the seasonal <strong>Hexia Zone H84</strong> sector on your Starsea Map and land on <strong>Cloudslumber Islet</strong> to trigger <em>A Chance Encounter</em> and reach <strong>Bond Lv. 1</strong>.</li>
+        <li><strong>Use the Hidden Islet Trick if Missing:</strong> If all visible H84 nodes are already explored and Cloudslumber Islet does not show up, keep landing on any explored H84 islet with a Star Anchor—hidden encounter islets can randomly transform on arrival.</li>
+        <li><strong>Trigger the Second Encounter:</strong> Meet Medowlyn a <strong>second time</strong> in the Starsea (she can also appear on follow-up islets such as Little Jar Islet or Countryside Islet) to hit <strong>Bond Lv. 2</strong>, lock in her seasonal invite eligibility, and unlock <em>The Runaway Plushie at the Tea Party</em> / <em>The Drifting Plushie</em>.</li>
+      </ol>
+      {fig('/assets/petit-planet/frames/starsea-map-ui.webp', 'Petit Planet Starsea Map showing Hexia and Taffeh sectors, First Encounters silhouettes, and Teleport controls', 'Check Hexia Zone H84 on the Starsea Map for First Encounters silhouettes—always dock immediately when an Encounter Islet rolls.')}
+    </section>
+
+    <section id="drifting-plushie">
+      <h2>The Drifting Plushie: Beach Location &amp; Move-In Steps</h2>
+      <p class="pp-prose">Do not burn extra Star Anchors searching outer islets for Medowlyn's missing plushie—just like <a href="/petit-planet/tika/#missing-shears">Tika's Big Shears</a>, the quest item washes up back on your own coast:</p>
+      <ol class="quick-steps">
+        <li><strong>Return to your home planet:</strong> Sail home after Medowlyn mentions the missing tea party guest during her Bond Lv. 2 encounter.</li>
+        <li><strong>Walk your home beach shoreline:</strong> Inspect the sand along the water's edge to find and pick up the <strong>Washed-Ashore Plushie</strong>.</li>
+        <li><strong>Invite Medowlyn via Starcove:</strong> Open <strong>Starcove</strong> (press <code>X</code> on PC), select Medowlyn's profile card to invite her for a Casual Visit, and hand back the plushie.</li>
+        <li><strong>Place her 4×5 cottage:</strong> Handing over the plushie pushes Medowlyn to <strong>Bond Lv. 3 (Like-Minded Buddy)</strong>, unlocking <strong>Invite to Move In</strong>. Speak with <strong>Mobai</strong> for her Building Kit and check door clearance (1.5 flat tiles before drops, 2.5 before cliffs/water) in our <a href="/petit-planet/map/?preset=plaza-village#planner-tool">Planet Map &amp; Area Load Planner</a>.</li>
+      </ol>
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="furniture-quest">
+      <h2>Prepare Medowlyn's Furniture &amp; Furniture Wishes (3 Items)</h2>
+      <p class="pp-prose">After Medowlyn moves onto your planet and requests help decorating her afternoon tea room, gather these three exact pieces (Community-Verified from Version 1.0 walkthroughs):</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Required Item</th><th>Where to Get It</th><th>Cost / Notes</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Pink &amp; White Ceramic Cup</strong></td><td>Buy from <strong>Glenn's Goods</strong></td><td><strong>60 Dough</strong> (unlocks cleanly via Omnidex/shop stock).</td></tr>
+            <tr><td><strong>Cuddly Nook Plushie Stand</strong></td><td>Craft at your <strong>DIY Bench</strong></td><td>Open your backpack first to learn <em>Inspo Card: Cuddly Nook Plushie Stand</em>, then craft.</td></tr>
+            <tr><td><strong>Any 1×1 Table</strong></td><td>Inventory / DIY Bench / Glenn</td><td>Keep any standard 1×1 footprint table in your backpack before talking to Medowlyn.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pp-prose">Handing in all three items completes <strong>Prepare Medowlyn's Furniture</strong>, sets up her cozy afternoon tea room, and rewards Dough plus a <strong>Fruity Rice Cake Trio</strong>.</p>
+    </section>
+
+    <section id="gifts">
+      <h2>Medowlyn's Loved Gifts, Likes &amp; Avoid Tags (Community-Reported)</h2>
+      <p class="pp-prose">Medowlyn is one of the cheapest Neighbors to level in Version 1.0 because she loves plain <strong>Wildgrass</strong> pulled straight from your yard—making daily gifting effortless. Each Neighbor accepts one gift per day before the <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server reset</a>:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tier</th><th>Items / Tags</th><th>Fastest Way to Source</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Wildgrass</strong></td><td>Zero-cost daily gift: pluck weeds around your planet or flower beds (keep wrapping paper handy for bonus Bond XP).</td></tr>
+            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Cloudlet Cookies</strong></td><td>Bake in the <strong>Oven</strong> (Chef Lv. 4): <code>1× Purple/Plump Wheat + 1× Milk</code> (+50 Strength). Open pre-filtered in <a href="/petit-planet/recipes/?cookware=oven&amp;q=Cloudlet+Cookies">Cooking Recipes</a>.</td></tr>
+            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Fluffy Clouds Plushie</strong></td><td>Furniture stock / plushie collection.</td></tr>
+            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Sleepymoon Nightgown</strong></td><td>Clothing stock at Glenn's Goods or <a href="/petit-planet/loomix-mart/">Loomix Mart</a> (remember Bond Lv. 5 kiosk rules for equipping).</td></tr>
+            <tr><td><span class="tag starter">Likes (Easy Backup)</span></td><td>Plushies, blue or white items, dresses, flowers, tomato dishes</td><td>Spare hybrid blooms from <a href="/petit-planet/flower-breeding/">Flower Breeding</a> or blue/white decor.</td></tr>
+            <tr><td><span class="tag no">Avoid (Disliked)</span></td><td><strong>Metal items</strong>, <strong>Shore-Dwellers</strong>, <strong>Seafood dishes</strong></td><td>Politely refused (daily gift turn is not wasted). Watch out for decorative furniture that secretly carries a <em>Metal</em> material tag!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="bond-rewards">
+      <h2>Bond Lv. 1–8 Unlocks, Plushie Exchange &amp; Season Keepsakes</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bond Level</th><th>Key Unlock (Community-Reported)</th><th>Why It Matters</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Lv. 1</strong></td><td>Exchange Contacts</td><td>Adds Medowlyn's profile and status tracker inside Starcove.</td></tr>
+            <tr><td><strong>Lv. 2</strong></td><td><strong>Plushie Exchange</strong> &amp; Casual Visit</td><td>Locks in Season of Snowfall eligibility before Feb 22 + lets you trade duplicate Inspo Cards for plushies once daily.</td></tr>
+            <tr><td><strong>Lv. 3</strong></td><td><strong>Invite to Move In</strong></td><td>Unlocks permanent planet residency after completing <em>The Drifting Plushie</em>.</td></tr>
+            <tr><td><strong>Lv. 4</strong></td><td>Take Photos Together</td><td>Unlocks joint photo poses and Bond story scenes.</td></tr>
+            <tr><td><strong>Lv. 5</strong></td><td>Recommended Outfits</td><td>Unlocks <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbor Wardrobe outfit gifting</a> via Glenn's Goods green kiosk.</td></tr>
+            <tr><td><strong>Lv. 6</strong></td><td>Homi Decor</td><td>Unlocks full interior home remodeling for Medowlyn's cottage.</td></tr>
+            <tr><td><strong>Lv. 7–8</strong></td><td>Hangouts, Exclusive Title &amp; Bond 8 Outfit</td><td>Invite her to roam your planet and earn her exclusive Bond 8 title and outfit.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="media-grid">
+        {fig('/assets/petit-planet/frames/medowlyn-snowfall-outfits.webp', 'Official Season of Snowfall Keepsake outfits showing Medowlyn blue-and-white ruffled dress with Reaction: Brush Hair alongside Rebella and Heyu sets', 'Medowlyn Keepsake track awards her themed pastel dress set and Reaction: Brush Hair during Season of Snowfall.')}
+        {fig('/assets/petit-planet/frames/snowfall-rewards.webp', 'Official Season of Snowfall event graphic showing Medowlyn beside Florium Gift Sleigh, Florium Secret Bench, and Florium Waltz Pillar', 'Pair Medowlyn Keepsake milestones with Snowberry Islet puzzles before February 22, 2027 (UTC+8).')}
+      </div>
+    </section>
+
+    <section id="voyage-voice">
+      <h2>Starsea Voyage Companion Perks &amp; Voice Actor</h2>
+      <ul>
+        <li><strong>Gathering specialties:</strong> Community companion logs rate Medowlyn as an <strong>Expert</strong> in <strong>Harvesting</strong> and an <strong>Enthusiast</strong> in both <strong>Bug-Catching</strong> and <strong>Woodcutting</strong>. Pair her with a mining/logging partner like <a href="/petit-planet/heyu/">Heyu</a> or a beachcombing/fishing specialist like <a href="/petit-planet/tika/">Tika</a> across your two <a href="/petit-planet/starsea-voyage/#companions">Starsea Voyage companion slots</a>.</li>
+        <li><strong>Voice cast:</strong> Medowlyn's Japanese voice actor is <strong>Takako Tanaka</strong> (known for Hina in <em>Hinamatsuri</em>). Her English voice actor has not been officially announced yet (listed as TBA on our <a href="/petit-planet/voice-actors/#medowlyn">Voice Actors directory</a>).</li>
+      </ul>
+    </section>
+    """
+    return body, faqs, []
+
+
+def build_heyu() -> tuple[str, list[tuple[str, str]], list[str]]:
+    toc = render_toc([
+        ("how-to-get", "Find Heyu (Home of Yesteryear H84)"),
+        ("vacation-quest", "As My Heart Desired & Beach Lounger"),
+        ("winter-plum", "Winter Plum Decor & Frostpine Wood"),
+        ("gifts", "Loved, Likes & Avoid Gifts"),
+        ("bond-rewards", "Bond Lv. 1–8, Keepsakes & Lore"),
+        ("voyage-voice", "Voyage Perks & Voice Actor"),
+    ])
+    faqs = [
+        (
+            "Where do you find Heyu (often spelled Hayu) in Petit Planet?",
+            "Find Heyu on Home of Yesteryear Islet inside Hexia Zone H84 during Season of Snowfall Starsea Voyages (active until February 22, 2027, 05:59:59 UTC+8). If the islet does not appear directly on your Starsea Map, keep using Star Anchors to land on already-explored H84 islets—hidden Encounter Islets can randomly transform on arrival.",
+        ),
+        (
+            "How do you invite Heyu to move in and finish As My Heart Desired?",
+            "Meet Heyu twice during Starsea Voyages to reach Bond Lv. 2 and unlock his Bond Memo As My Heart Desired (this also locks in his seasonal invite before Feb 22). Buy a beach lounger from Glenn's Goods, place it on your home planet's beach, invite Heyu via Starcove, and talk to him to reach Bond Lv. 3, then claim his Building Kit from Mobai.",
+        ),
+        (
+            "What are Heyu's favorite gifts and what items does he dislike?",
+            "Community-reported loved gifts for Heyu are Welcoming Pine Seed (one is gifted on first meeting), Di San Xian (Cooking Pot: 1 Potato + 1 Purple Eggplant + 1 Chili or Pepper), Leisurely Pause Tea Stove, and Crane of Longevity Calligraphy Set. He likes white or black items, desserts, bathtubs, and water features, and refuses meat dishes as well as fish/seafood.",
+        ),
+        (
+            "How do you get Heyu's Winter Plum furniture set and Frostpine Wood?",
+            "Gifting Heyu preferred or higher-rarity purple items prompts him to mail back pieces and Inspo Cards from his signature Winter Plum set (including Miniature Landscape, Crane Incense Burner, Floor Cushion, Bath Towel Rack, Desk, and Bathtub). Gather Frostpine Wood by chopping Welcoming Pine trees on Pinespring Islet / Snowspring Islet in Hexia Zone H84.",
+        ),
+        (
+            "What animal is Heyu, who voices him, and is Heyu actually sick?",
+            "Heyu (official Japanese name: ホーユイ, frequently searched as Hayu) is a Red-crowned Crane who runs a hot spring inn, voiced by Howard Wang in English and Shohei Komatsu in Japanese. Queries asking if Heyu is sick stem from his wellness-obsessed innkeeper personality (soaking in hot springs, burning incense, meditating, and turning in early) and the Season of Snowfall Vol. 1 quest Snowstorm at the Hot Springs.",
+        ),
+    ]
+    body = f"""
+    <div class="answer-box">
+      <strong>Heyu</strong> (JP: ホーユイ; often searched as <em>Hayu</em>) is a <strong>Season of Snowfall limited Neighbor</strong>—a Red-crowned Crane <strong>Hot Spring Innkeeper</strong> available through <strong>February 22, 2027 (05:59:59 UTC+8)</strong>. Meet him twice in <strong>Hexia Zone H84 (Home of Yesteryear Islet)</strong>, place a beach lounger on your home coast for <em>As My Heart Desired</em>, and reach <strong>Bond Lv. 2</strong> before Feb 22 (Bond Lv. 3 to move in). Gift <strong>Welcoming Pine Seeds</strong> or Cooking Pot <strong>Di San Xian</strong> to farm his <strong>Winter Plum</strong> furniture set.
+    </div>
+
+    <div class="table-wrap" id="profile">
+      <table>
+        <thead><tr><th>Attribute</th><th>Verified Details</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Name &amp; Official Role</strong></td><td><div class="avatar-cell"><img src="/assets/petit-planet/avatars/heyu.webp" width="52" height="52" alt="" fetchpriority="high"><div><span class="avatar-name">Heyu (ホーユイ)</span><span class="avatar-role">Hot Spring Innkeeper · "Toss Some Cumin into the Hot Spring, and Let the Way Commune with Nature" (Official)</span></div></div></td></tr>
+          <tr><td><strong>Availability</strong></td><td><span class="tag limited">Season of Snowfall (Limited)</span> Free to recruit until <strong>Feb 22, 2027 (05:59:59 UTC+8)</strong></td></tr>
+          <tr><td><strong>Species &amp; Birthday</strong></td><td>Red-crowned Crane · February 15 (Community-Reported)</td></tr>
+          <tr><td><strong>Encounter Location</strong></td><td><strong>Home of Yesteryear Islet</strong> in <strong>Hexia Zone H84</strong> (<a href="/petit-planet/starsea-voyage/">Starsea Voyage</a>, Community-Reported)</td></tr>
+          <tr><td><strong>Move-In Requirement</strong></td><td>2 Starsea encounters + Bond Lv. 2 before Feb 22 + <em>As My Heart Desired</em> beach lounger step + <strong>Bond Lv. 3</strong> &amp; open <a href="/petit-planet/neighbors/#limits">Luca Arbor slot</a></td></tr>
+          <tr><td><strong>Signature Return Set</strong></td><td><strong>Winter Plum</strong> furniture set (crafted with <a href="/petit-planet/materials/#frostpine-wood">Frostpine Wood</a>, Community-Reported)</td></tr>
+          <tr><td><strong>Loved Gifts</strong></td><td>Welcoming Pine Seed, Di San Xian, Leisurely Pause Tea Stove, Crane of Longevity Calligraphy Set (Community-Reported)</td></tr>
+          <tr><td><strong>Voyage Specialties</strong></td><td>Harvesting (Expert), Mining (Enthusiast), Woodcutting (Enthusiast) — Avoids Fishing, Bug-Catching &amp; Beachcombing</td></tr>
+          <tr><td><strong>Voice Actors</strong></td><td>English: <strong>Howard Wang</strong> · Japanese: <strong>Shohei Komatsu</strong> (<a href="/petit-planet/voice-actors/#heyu">full cast list</a>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    {render_tool_strip(
+      "Open Heyu recipes & planning tools:",
+      [
+        ("Cook Di San Xian (Cooking Pot) →", "/petit-planet/recipes/?cookware=pot&q=Di+San+Xian", True),
+        ("Filter Season of Snowfall Neighbors →", "/petit-planet/neighbors/?group=seasonal", False),
+        ("Plan Mountain Hot-Spring Layout →", "/petit-planet/map/?preset=mountain-terraces#planner-tool", False),
+        ("Track Feb 22 Seasonal Cutoff →", "/petit-planet/updates/?server=america#countdown", False),
+      ],
+    )}
+
+    {fig('/assets/petit-planet/frames/heyu-official-art.webp', 'Official Petit Planet illustration of Neighbor Heyu, a Red-crowned Crane holding a white feather fan beside red plum blossoms and a crane ink screen', 'Official HoYoverse artwork of Heyu, the Season of Snowfall Hot Spring Innkeeper.')}
+
+    {toc}
+    <div id="heartopia_in_content" class="heartopia-ad-slot"></div>
+
+    <section id="how-to-get">
+      <h2>How to Find &amp; Unlock Heyu (Home of Yesteryear Islet, Hexia H84)</h2>
+      <p class="pp-prose">Heyu shares the same <strong>Season of Snowfall February 22, 2027 (05:59:59 UTC+8)</strong> cutoff as <a href="/petit-planet/medowlyn/">Medowlyn</a> and Rebella. Complete at least two Starsea encounters and hit <strong>Bond Lv. 2</strong> before the seasonal planet drifts away so you never lose the option to invite him:</p>
+      <ol class="quick-steps">
+        <li><strong>Prepare Star Anchors:</strong> Unlock Starsea Voyages via Day 2 <a href="/petit-planet/questline/?q=Travel+Preparations"><em>Travel Preparations</em></a> and buy daily <strong>Star Anchors</strong> from <a href="/petit-planet/loomix-mart/#star-anchors">Loomix Mart</a>.</li>
+        <li><strong>Sail to Home of Yesteryear Islet (1st Encounter):</strong> Select <strong>Hexia Zone H84</strong> on the Starsea Map and land on <strong>Home of Yesteryear Islet</strong> to share tea with Heyu, receive a starter <strong>Welcoming Pine Seed</strong>, and hit <strong>Bond Lv. 1</strong>.</li>
+        <li><strong>Reroll Explored H84 Nodes if Hidden:</strong> If Home of Yesteryear Islet is not visible after clearing H84, landing on any explored H84 islet with a Star Anchor can randomly convert it into an Encounter Islet.</li>
+        <li><strong>Complete the Second Encounter:</strong> Meet Heyu a <strong>second time</strong> on a Starsea islet (players also report Blue Cave Islet follow-ups) to reach <strong>Bond Lv. 2</strong>, enable <em>Meet Anytime</em> in Starcove, and unlock his Bond Memo <em>As My Heart Desired</em>.</li>
+      </ol>
+      {fig('/assets/petit-planet/frames/heyu-bamboo-winter.webp', 'Official Petit Planet winter scene showing Red-crowned Crane Neighbor Heyu walking through a snowy bamboo grove', 'Heyu spawns in Hexia Zone H84 during Season of Snowfall—save an open Luca Arbor housing slot if you want him permanently on your planet.')}
+    </section>
+
+    <section id="vacation-quest">
+      <h2>As My Heart Desired &amp; Beach Lounger Move-In Quest</h2>
+      <p class="pp-prose">Once your second Starsea encounter unlocks <strong>As My Heart Desired</strong> and Heyu's vacation steps, finish his move-in chain back on your home planet:</p>
+      <ol class="quick-steps">
+        <li><strong>Buy a Beach Lounger:</strong> Visit <strong>Glenn's Goods</strong> and purchase a lounger suitable for outdoor beach placement.</li>
+        <li><strong>Place It on Your Home Coast:</strong> Set the lounger cleanly on your home planet's sand (remember buildings and eligible beach items must sit wholly on sand, never straddling grass and sand).</li>
+        <li><strong>Invite Heyu via Starcove:</strong> Open <strong>Starcove</strong> (<code>X</code> on PC), invite Heyu for a Casual Visit, and speak with him to advance his vacation step to <strong>Bond Lv. 3 (Like-Minded Buddy)</strong>.</li>
+        <li><strong>Confirm Housing With Mobai:</strong> Select <strong>Invite to Move In</strong>, talk to <strong>Mobai</strong> to finalize Heyu's housing contract, and place his 4×5 cottage—plan a terraced hot-spring corner in our <a href="/petit-planet/map/?preset=mountain-terraces#planner-tool">Mountain Terraces Map Planner</a>.</li>
+      </ol>
+    </section>
+
+    <div id="heartopia_in_content_2" class="heartopia-ad-slot"></div>
+
+    <section id="winter-plum">
+      <h2>Winter Plum Furniture Set &amp; Frostpine Wood Materials</h2>
+      <p class="pp-prose">Gifting Heyu preferred items—especially higher-rarity purple furniture—frequently prompts him to mail back pieces and Inspo Cards from his signature <strong>Winter Plum</strong> collection (Community-Reported crafting set):</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Winter Plum Furniture Piece</th><th>Core Crafting Materials</th><th>Gathering Shortcut</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Winter Plum Miniature Landscape</strong></td><td>Frostpine Wood, Stone / Quartz</td><td>Chop Welcoming Pine on <a href="/petit-planet/materials/#frostpine-wood">Pinespring Islet (H84)</a>.</td></tr>
+            <tr><td><strong>Winter Plum Crane Incense Burner</strong></td><td>Frostpine Wood, Quartz / Ore</td><td>Keep daily <a href="/petit-planet/codes/">code Quartz</a> &amp; Starsea ore stocked.</td></tr>
+            <tr><td><strong>Winter Plum Floor Cushion &amp; Desk</strong></td><td>Frostpine Wood, Raw Timber / Wildgrass</td><td>Transplant Welcoming Pine saplings home to cut Star Anchor cost.</td></tr>
+            <tr><td><strong>Winter Plum Bath Towel Rack &amp; Bathtub</strong></td><td>Frostpine Wood, Flamewood / Broken Wood</td><td>Pairs directly with Heyu's liked <em>Bathtub</em> &amp; <em>Water Feature</em> gift tags.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      {fig('/assets/petit-planet/frames/heyu-winter-plum-hotspring.webp', 'Official Petit Planet Wonder Keepsakes preview showing the Snowlit Plum Hot Spring outdoor rock bath decorated with red plum blossoms and a folded towel', 'Season of Snowfall Keepsakes and Heyu return gifts build out an outdoor plum-blossom hot spring zone on your planet.')}
+    </section>
+
+    <section id="gifts">
+      <h2>Heyu's Loved Gifts, Likes &amp; Avoid List (Community-Reported)</h2>
+      <p class="pp-prose">Heyu follows a strict vegetarian hot-spring aesthetic—never hand him meat or seafood dishes. You can give one accepted gift per day before the <a href="/petit-planet/beginner-guide/#daily-reset">06:00 server reset</a>:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tier</th><th>Items / Categories</th><th>Fastest Way to Source</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Di San Xian</strong></td><td>Cook in the <strong>Cooking Pot</strong> (Chef Lv. 5): <code>1× Potato + 1× Purple Eggplant + 1× Chili or Pepper</code> (+70 Strength). Open pre-filtered in <a href="/petit-planet/recipes/?cookware=pot&amp;q=Di+San+Xian">Cooking Recipes</a>.</td></tr>
+            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Welcoming Pine Seed</strong></td><td>Received during your first encounter and gathered from Welcoming Pine trees in Hexia Zone H84 (<a href="/petit-planet/materials/#frostpine-wood">Frostpine route</a>).</td></tr>
+            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Leisurely Pause Tea Stove</strong></td><td>Specialty tea decor from Glenn's Goods / seasonal Inspo Cards.</td></tr>
+            <tr><td><span class="tag yes">Loved (Best)</span></td><td><strong>Crane of Longevity Calligraphy Set</strong></td><td>Themed decor from Glenn's Goods / H84 progression.</td></tr>
+            <tr><td><span class="tag starter">Likes (Easy Backup)</span></td><td>White or black items, desserts, bathtubs, water features</td><td>Simple vegetarian desserts or monochrome decor whenever you lack Purple Eggplant for Di San Xian.</td></tr>
+            <tr><td><span class="tag no">Avoid (Disliked)</span></td><td><strong>Meat dishes</strong>, <strong>Fish / Seafood items</strong></td><td>Politely declined (does not spend your daily gift limit); check <em>Expand Preference List</em> in-game.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="bond-rewards">
+      <h2>Bond Lv. 1–8 Rewards, Keepsakes &amp; "Is Heyu Sick?" Lore</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bond Level</th><th>Key Unlock (Community-Reported)</th><th>Progression Benefit</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Lv. 1</strong></td><td>Exchange Contacts</td><td>Unlocks Heyu's Starcove card after sharing tea on Home of Yesteryear Islet.</td></tr>
+            <tr><td><strong>Lv. 2</strong></td><td>Casual Visit &amp; <em>As My Heart Desired</em></td><td>Locks in Season of Snowfall invite eligibility before Feb 22, 2027.</td></tr>
+            <tr><td><strong>Lv. 3</strong></td><td><strong>Invite to Move In</strong></td><td>Lets you place Heyu's permanent residence through Mobai.</td></tr>
+            <tr><td><strong>Lv. 4</strong></td><td>Take Photos Together</td><td>Unlocks joint photo mode with Heyu.</td></tr>
+            <tr><td><strong>Lv. 5</strong></td><td>Recommended Outfits</td><td>Unlocks <a href="/petit-planet/neighbors/#neighbor-outfits">Neighbor Wardrobe outfit gifting</a> at Glenn's Goods.</td></tr>
+            <tr><td><strong>Lv. 6</strong></td><td>Homi Decor</td><td>Unlocks full indoor renovation for Heyu's house (great for Winter Plum interiors).</td></tr>
+            <tr><td><strong>Lv. 7–8</strong></td><td>Invite to Come Along, Title &amp; Bond 8 Outfit</td><td>Roam your planet with Heyu and earn his exclusive <em>"Heyu's"</em> title and matching outfit.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>"Is Heyu (Hayu) actually sick?":</strong> No ailment mechanic affects gameplay. Official HoYoverse character lore frames Heyu as a wellness-focused hot spring innkeeper who lives by soaking in hot springs, burning incense, meditating, turning in early, and sipping herbal tea—paired with the Season of Snowfall Vol. 1 winter storyline <em>Snowstorm at the Hot Springs</em> (<a href="/petit-planet/snowberry-islet/">Snowberry Islet &amp; Winter Event guide</a>).
+      </div>
+      {fig('/assets/petit-planet/frames/medowlyn-snowfall-outfits.webp', 'Official Season of Snowfall Keepsake outfits showcasing Heyu crane-themed bath towel wrap and Reaction: Crane Stance on the right beside Medowlyn and Rebella sets', 'Leveling Heyu Season of Snowfall Keepsakes unlocks his crane-themed hot spring towel outfit and Reaction: Crane Stance (right panel).')}
+    </section>
+
+    <section id="voyage-voice">
+      <h2>Starsea Voyage Companion Perks &amp; Voice Actors</h2>
+      <ul>
+        <li><strong>Best gathering duo (Heyu + Tika):</strong> Community companion logs rate Heyu as an <strong>Expert</strong> in <strong>Harvesting</strong> and an <strong>Enthusiast</strong> in both <strong>Mining</strong> and <strong>Woodcutting</strong>, while he struggles with Fishing, Bug-Catching, and Beachcombing. Bringing Heyu alongside <a href="/petit-planet/tika/#voyage-voice">Tika</a> (Expert Harvesting + Beachcombing, Enthusiast Fishing + Bug-Catching) covers every single resource category on outer <a href="/petit-planet/starsea-voyage/#companions">Starsea Voyage islets</a> in one trip.</li>
+        <li><strong>Voice cast:</strong> Heyu is voiced in English by <strong>Howard Wang</strong> (Luka in <em>Honkai: Star Rail</em>) and in Japanese by <strong>Shohei Komatsu</strong> (<a href="/petit-planet/voice-actors/#heyu">full EN/JP cast list</a>).</li>
       </ul>
     </section>
     """
@@ -3160,7 +3589,7 @@ def build_map() -> tuple[str, list[tuple[str, str]], list[str]]:
 
     preset_rows = "\n          ".join(
         f'<tr id="idea-{esc(pr["id"])}">'
-        f'<td><strong>{esc(pr["name"])}</strong><br><small>{esc(pr["tier"])}</small></td>'
+        f'<td><strong>{esc(pr["name"])}</strong><br><small>{esc(pr["tier"])}</small><br><a href="/petit-planet/map/?preset={esc(pr["id"])}#planner-tool">Load in Planner →</a></td>'
         f'<td>Lv. {int(pr["recommended_level"])}+ · {int(pr["chunks"])} chunks</td>'
         f'<td>{esc(pr["best_for"])}</td>'
         f'<td>{esc(pr["summary"])}</td></tr>'
@@ -4089,6 +4518,8 @@ BUILDERS = {
     "updates": build_updates,
     "neighbors": build_neighbors,
     "tika": build_tika,
+    "medowlyn": build_medowlyn,
+    "heyu": build_heyu,
     "starsea-voyage": build_starsea_voyage,
     "monetization": build_monetization,
     "hexia-vs-taffeh": build_hexia_taffeh,

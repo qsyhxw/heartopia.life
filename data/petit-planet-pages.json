@@ -113,7 +113,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-26",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/store-ui/redeem-portal.webp",
       "related": [
         "updates",
@@ -133,13 +133,14 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-23",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/neighbors-voyage.webp",
       "related": [
+        "medowlyn",
+        "heyu",
         "tika",
         "starsea-voyage",
-        "voice-actors",
-        "snowberry-islet",
+        "recipes",
         ""
       ]
     },
@@ -173,7 +174,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-25",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/hexia-biome.webp",
       "related": [
         "map",
@@ -193,7 +194,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-27",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/beginner-planetmaker.webp",
       "related": [
         "questline",
@@ -214,7 +215,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-27",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/questline-prettier-home.webp",
       "related": [
         "beginner-guide",
@@ -235,7 +236,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-27",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/dough-stardash.webp",
       "related": [
         "questline",
@@ -296,7 +297,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-26",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/flower-layout.webp",
       "related": [
         "dough-farming",
@@ -336,7 +337,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-25",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/incline-terraces.webp",
       "related": [
         "map",
@@ -356,13 +357,14 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/snowberry-island.webp",
       "related": [
+        "medowlyn",
+        "heyu",
         "starsea-voyage",
         "updates",
         "neighbors",
-        "materials",
         ""
       ]
     },
@@ -416,7 +418,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-22",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/recipes-cooking-ui.webp",
       "related": [
         "dough-farming",
@@ -436,7 +438,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-18",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/materials-dracaena-tree.webp",
       "related": [
         "starsea-voyage",
@@ -456,13 +458,13 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-21",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/voice-cast-group.webp",
       "related": [
+        "medowlyn",
+        "heyu",
         "tika",
         "neighbors",
-        "galactic-bazaar",
-        "codes",
         ""
       ]
     },
@@ -476,13 +478,14 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-21",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/starsea-map-ui.webp",
       "related": [
+        "medowlyn",
+        "heyu",
         "tika",
         "neighbors",
         "snowberry-islet",
-        "materials",
         ""
       ]
     },
@@ -497,7 +500,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-26",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/starsea-map-ui.webp",
       "related": [
         "ja/codes",
@@ -540,13 +543,56 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-21",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/tika-official-art.webp",
       "related": [
+        "medowlyn",
+        "heyu",
         "neighbors",
         "starsea-voyage",
         "recipes",
-        "voice-actors",
+        ""
+      ]
+    },
+    {
+      "slug": "medowlyn",
+      "title": "Petit Planet Medowlyn Guide — Unlock, Plushie & Gifts",
+      "h1": "Petit Planet Medowlyn Guide: Unlock, Plushie & Gifts",
+      "description": "Find Medowlyn on Cloudslumber Islet (Hexia H84), finish Drifting Plushie & furniture wishes, check Wildgrass & Cloudlet Cookies gifts, and Bond perks.",
+      "section": "Database",
+      "format": "entry",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-30",
+      "og_image": "/assets/petit-planet/frames/medowlyn-official-art.webp",
+      "related": [
+        "heyu",
+        "tika",
+        "neighbors",
+        "starsea-voyage",
+        "recipes",
+        ""
+      ]
+    },
+    {
+      "slug": "heyu",
+      "title": "Petit Planet Heyu (Hayu) Guide — Islet, Gifts & Bond",
+      "h1": "Petit Planet Heyu Guide: Islet, Gifts & Winter Plum",
+      "description": "Find Heyu on Home of Yesteryear Islet (Hexia H84), clear his beach lounger quest, craft Winter Plum decor, and check Di San Xian gifts & voyage perks.",
+      "section": "Database",
+      "format": "entry",
+      "nav": false,
+      "footer": true,
+      "plain": false,
+      "updated": "2026-12-30",
+      "og_image": "/assets/petit-planet/frames/heyu-official-art.webp",
+      "related": [
+        "medowlyn",
+        "tika",
+        "neighbors",
+        "starsea-voyage",
+        "materials",
         ""
       ]
     },
@@ -621,7 +667,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-26",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/frames/flower-layout.webp",
       "related": [
         "flower-breeding",
@@ -702,7 +748,7 @@
       "nav": false,
       "footer": false,
       "plain": true,
-      "updated": "2026-12-18",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/planet.webp"
     },
     {
@@ -715,7 +761,7 @@
       "nav": false,
       "footer": false,
       "plain": true,
-      "updated": "2026-12-16",
+      "updated": "2026-12-30",
       "og_image": "/assets/petit-planet/planet.webp"
     }
   ],

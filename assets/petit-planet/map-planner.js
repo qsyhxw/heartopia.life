@@ -100,7 +100,7 @@
     }
   }
 
-  function update() {
+  function getState() {
     var level = clampInt(levelInput.value, 1, Number(farmCfg.max_level || 40), 23);
     var maxPlots = farmPlotsAt(level);
     var crops = clampInt(cropsInput.value, 0, 90, 0);
@@ -108,63 +108,80 @@
     var fences = clampInt(fencesInput.value, 0, 120, 0);
     var decor = clampInt(decorInput.value, 0, 150, 0);
     var spanned = clampInt(chunksSelect.value, 1, 4, 1);
-
     var totalLoad = crops * Number(weights.crop) + trees * Number(weights.tree) + fences * Number(weights.fence) + decor * Number(weights.decor);
     var perChunk = Math.ceil(totalLoad / spanned);
-    var minChunks = Math.max(1, Math.ceil(totalLoad / chunkCap));
     var pct = Math.round((perChunk / chunkCap) * 100);
+    return {
+      preset: activePresetId,
+      level: level,
+      maxPlots: maxPlots,
+      crops: crops,
+      trees: trees,
+      fences: fences,
+      decor: decor,
+      chunks: spanned,
+      totalLoad: totalLoad,
+      perChunk: perChunk,
+      pct: pct
+    };
+  }
 
-    if (outMaxPlots) outMaxPlots.textContent = maxPlots + ' plots (Lv. ' + level + ')';
-    if (outToolTier) outToolTier.textContent = toolTierFor(level);
-    if (outNeighborSlots) outNeighborSlots.textContent = neighborTierFor(level);
-    if (outTotalLoad) outTotalLoad.textContent = fmt(totalLoad) + ' est. load';
-    if (outPerChunk) outPerChunk.textContent = fmt(perChunk) + ' / ' + fmt(chunkCap) + ' (' + pct + '%)';
+  function update() {
+    var st = getState();
+    var minChunks = Math.max(1, Math.ceil(st.totalLoad / chunkCap));
+
+    if (outMaxPlots) outMaxPlots.textContent = st.maxPlots + ' plots (Lv. ' + st.level + ')';
+    if (outToolTier) outToolTier.textContent = toolTierFor(st.level);
+    if (outNeighborSlots) outNeighborSlots.textContent = neighborTierFor(st.level);
+    if (outTotalLoad) outTotalLoad.textContent = fmt(st.totalLoad) + ' est. load';
+    if (outPerChunk) outPerChunk.textContent = fmt(st.perChunk) + ' / ' + fmt(chunkCap) + ' (' + st.pct + '%)';
 
     if (outMeterBar) {
-      outMeterBar.style.width = Math.min(100, pct) + '%';
+      outMeterBar.style.width = Math.min(100, st.pct) + '%';
       outMeterBar.classList.remove('is-safe', 'is-tight', 'is-over');
-      outMeterBar.classList.add(perChunk > chunkCap ? 'is-over' : (perChunk >= chunkCap * 0.75 ? 'is-tight' : 'is-safe'));
+      outMeterBar.classList.add(st.perChunk > chunkCap ? 'is-over' : (st.perChunk >= chunkCap * 0.75 ? 'is-tight' : 'is-safe'));
     }
 
     var notes = [];
-    if (crops > maxPlots) {
-      notes.push('Planned crops (' + crops + ') exceed your Lv. ' + level + ' planet limit (' + maxPlots + ' plots)—raise Luca Arbor or trim ' + (crops - maxPlots) + ' plots.');
+    if (st.crops > st.maxPlots) {
+      notes.push('Planned crops (' + st.crops + ') exceed your Lv. ' + st.level + ' planet limit (' + st.maxPlots + ' plots)—raise Luca Arbor or trim ' + (st.crops - st.maxPlots) + ' plots.');
     }
-    if (perChunk > chunkCap) {
+    if (st.perChunk > chunkCap) {
       if (outStatus) {
         outStatus.textContent = 'Over 10,000 Chunk Limit';
         outStatus.className = 'pp-load-pill is-over';
       }
       notes.push('Exceeds 10,000 load per 16x16 chunk. Straddle at least ' + minChunks + ' chunks (e.g., a 4-chunk cross intersection) or spread trees and crops out.');
-    } else if (perChunk >= chunkCap * 0.75) {
+    } else if (st.perChunk >= chunkCap * 0.75) {
       if (outStatus) {
-        outStatus.textContent = 'Tight Budget (' + pct + '%)';
+        outStatus.textContent = 'Tight Budget (' + st.pct + '%)';
         outStatus.className = 'pp-load-pill is-tight';
       }
-      notes.push('Fits inside ' + spanned + (spanned === 1 ? ' chunk' : ' chunks') + ', leaving ' + fmt(chunkCap - perChunk) + ' load headroom per chunk for paths or extra furniture.');
+      notes.push('Fits inside ' + st.chunks + (st.chunks === 1 ? ' chunk' : ' chunks') + ', leaving ' + fmt(chunkCap - st.perChunk) + ' load headroom per chunk for paths or extra furniture.');
     } else {
       if (outStatus) {
-        outStatus.textContent = 'Safe Budget (' + pct + '%)';
+        outStatus.textContent = 'Safe Budget (' + st.pct + '%)';
         outStatus.className = 'pp-load-pill is-safe';
       }
-      notes.push('Fits comfortably across ' + spanned + (spanned === 1 ? ' chunk' : ' chunks') + ' with ' + fmt(chunkCap - perChunk) + ' load headroom per chunk.');
+      notes.push('Fits comfortably across ' + st.chunks + (st.chunks === 1 ? ' chunk' : ' chunks') + ' with ' + fmt(chunkCap - st.perChunk) + ' load headroom per chunk.');
     }
 
     if (outAdvice) outAdvice.textContent = notes.join(' ');
-    setPressed(levelBtns, 'data-level-btn', level);
+    setPressed(levelBtns, 'data-level-btn', st.level);
     setPressed(presetBtns, 'data-preset-btn', activePresetId);
-    renderChunkGrid(perChunk, spanned);
+    renderChunkGrid(st.perChunk, st.chunks);
   }
 
   function applyPreset(id) {
+    var cleanId = String(id || '').trim().toLowerCase();
     var found = null;
     for (var i = 0; i < presets.length; i++) {
-      if (presets[i].id === id) {
+      if (presets[i].id === cleanId) {
         found = presets[i];
         break;
       }
     }
-    if (!found) return;
+    if (!found) return false;
     activePresetId = found.id;
     levelInput.value = String(found.recommended_level);
     cropsInput.value = String(found.crops);
@@ -174,6 +191,60 @@
     chunksSelect.value = String(found.chunks);
     if (presetTitle) presetTitle.textContent = found.name + ': ' + found.summary;
     update();
+    return true;
+  }
+
+  function applyQueryParams() {
+    var appliedPreset = false;
+    var hasCustom = false;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var initPreset = (params.get('preset') || '').trim().toLowerCase();
+      if (initPreset && applyPreset(initPreset)) {
+        appliedPreset = true;
+      } else if (presets.length) {
+        applyPreset(presets[0].id);
+      }
+
+      var maxLv = Number(farmCfg.max_level || 40);
+      var overrides = [
+        ['level', levelInput, 1, maxLv],
+        ['crops', cropsInput, 0, 90],
+        ['trees', treesInput, 0, 60],
+        ['fences', fencesInput, 0, 120],
+        ['decor', decorInput, 0, 150],
+        ['chunks', chunksSelect, 1, 4]
+      ];
+      for (var i = 0; i < overrides.length; i++) {
+        var key = overrides[i][0];
+        var el = overrides[i][1];
+        var minV = overrides[i][2];
+        var maxV = overrides[i][3];
+        var raw = params.get(key);
+        if (raw !== null && raw !== '' && el) {
+          var parsed = parseInt(raw, 10);
+          if (!isNaN(parsed)) {
+            el.value = String(Math.max(minV, Math.min(maxV, parsed)));
+            hasCustom = true;
+          }
+        }
+      }
+      if (hasCustom) {
+        if (!appliedPreset) activePresetId = '';
+        if (presetTitle && !appliedPreset) {
+          presetTitle.textContent = 'Custom layout preloaded from URL parameters (community-reported Area Load estimates).';
+        }
+        update();
+      } else if (!appliedPreset && !presets.length) {
+        update();
+      }
+    } catch (e) {
+      if (presets.length) {
+        applyPreset(presets[0].id);
+      } else {
+        update();
+      }
+    }
   }
 
   levelBtns.forEach(function (btn) {
@@ -204,17 +275,10 @@
     });
   });
 
-  var initialPresetId = presets.length ? presets[0].id : '';
-  try {
-    var urlPreset = (new URLSearchParams(window.location.search || '').get('preset') || '').trim().toLowerCase();
-    if (urlPreset && presets.some(function (p) { return p.id === urlPreset; })) {
-      initialPresetId = urlPreset;
-    }
-  } catch (e) {}
+  window.__ppMapPlanner = {
+    getState: getState,
+    applyPreset: applyPreset
+  };
 
-  if (initialPresetId) {
-    applyPreset(initialPresetId);
-  } else {
-    update();
-  }
+  applyQueryParams();
 })();
