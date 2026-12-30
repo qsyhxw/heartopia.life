@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "assets": [
     {
       "file": "assets/loftia/world.jpg",
@@ -228,14 +228,29 @@
     },
     {
       "file": "assets/loftia/icons/*.webp",
-      "count": 124,
-      "role": "124 in-game Loftia item, fish, crop, dish, tool, and Estella Holiday Shop icons",
-      "source": "101 icons from images.loftiacodex.com/icons/ (96 verified 2026-12-16 + 5 Gridfall material icons verified 2026-12-24: gears, rusted-metal, rust-resistant-alloy, circuit-boards, glass) + 23 Estella Holiday Shop item thumbnails cropped from chillinwithchi gameplay frame (USq_SGrZINo @ 1:15, verified 2026-12-21)"
+      "count": 139,
+      "role": "139 in-game Loftia item, fish, crop, dish, tool, energy station, battery, irrigation, and Estella Holiday Shop icons",
+      "source": "116 icons from images.loftiacodex.com/icons/ (96 verified 2026-12-16 + 5 Gridfall material icons verified 2026-12-24 + 15 energy/battery/irrigation/trellis icons verified 2026-12-30: small/medium wind-turbine, solar-panel, hydro-station, biofuel-station, battery lv1-4, drip-irrigator, straight/arched-trellis) + 23 Estella Holiday Shop item thumbnails cropped from chillinwithchi gameplay frame (USq_SGrZINo @ 1:15, verified 2026-12-21)"
     },
     {
       "file": "assets/loftia/frames/architect-exterior-colors.webp",
       "role": "In-game Architect Board Exterior & Edit Colors UI (House/Island/Bridge/Sign, Roof/Walls/Trims/Windows/Door swatches & HEX input)",
       "source": "YouTube gameplay frame from It's Lady Shari (https://www.youtube.com/watch?v=Uo7F3Ac_2SE @ 0:18, reviewed 2026-12-29)"
+    },
+    {
+      "file": "assets/loftia/frames/official-airborne-wind-turbines-island.webp",
+      "role": "Steam AppID 2320980 official screenshot #8 (Airborne Wind Turbines floating above cooperative player island with garden beds and energy devices)",
+      "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2320980/6e203e8f660c83c2f80231de50bc7f4e4967a4a7/ss_6e203e8f660c83c2f80231de50bc7f4e4967a4a7.1920x1080.jpg?t=1797992159 (reviewed 2026-12-30, 960x540 WebP)"
+    },
+    {
+      "file": "assets/loftia/frames/official-world-project-construction-ui.webp",
+      "role": "Steam AppID 2320980 official screenshot #10 (Wind Turbine World Project construction site & Carbon Frame 23% stage progress UI)",
+      "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2320980/a10514e23c59791c05b00405b501a236fb2a626b/ss_a10514e23c59791c05b00405b501a236fb2a626b.1920x1080.jpg?t=1797992159 (reviewed 2026-12-30, 960x540 WebP)"
+    },
+    {
+      "file": "assets/loftia/frames/official-garden-beds-trellises-island.webp",
+      "role": "Steam AppID 2320980 official screenshot #13 (Island Garden Beds, climbing grape Trellises, and cliffside Wind Turbines)",
+      "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2320980/47a117bd996b81a153902ce78cd2bfdeec7e0b0d/ss_47a117bd996b81a153902ce78cd2bfdeec7e0b0d.1920x1080.jpg?t=1797992159 (reviewed 2026-12-30, 960x540 WebP)"
     }
   ]
 }

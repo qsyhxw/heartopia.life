@@ -5295,5 +5295,197 @@
       "works": "No",
       "notes": "Shipping Bins only accept crops, dishes, and eligible resources, and NPC vendors like Estella do not buy used furniture back."
     }
+  ],
+  "energyStations": [
+    {
+      "name": "Small Wind Turbine",
+      "icon": "small-wind-turbine",
+      "cat": "wind",
+      "capacity": 10,
+      "capacityLabel": "10 Energy",
+      "weather": "Fastest in windy / overcast skies (slower in rain, snow, or direct sun)",
+      "station": "Project Station Lv.2 (5 Energy)",
+      "materials": "2 Aluminium Bar, 2 Hard Lumber, 2 Plastic Sheet",
+      "unlock": "World Project finished: Build Turbine",
+      "notes": "Core mid-game renewable charger once your server completes Build Turbine; recycles back into full base materials."
+    },
+    {
+      "name": "Medium Wind Turbine",
+      "icon": "medium-wind-turbine",
+      "cat": "wind",
+      "capacity": 20,
+      "capacityLabel": "20 Energy",
+      "weather": "Faster recharge on windy / overcast days",
+      "station": "Project Station Lv.3 (5 Energy)",
+      "materials": "5 Bricks, 3 Circuit Boards, 3 Rust Resistant Alloy",
+      "unlock": "World Project finished: Build Turbine",
+      "notes": "High-capacity 20-charge turbine ideal for pairing with Battery Lv.3–4 late-game crafting bursts."
+    },
+    {
+      "name": "Small Solar Panel",
+      "icon": "small-solar-panel",
+      "cat": "solar",
+      "capacity": 5,
+      "capacityLabel": "5 Energy",
+      "weather": "Fastest in clear sunny daylight; slows under overcast/rain/snow and at night",
+      "station": "Project Station Lv.1 (5 Energy)",
+      "materials": "5 Metal Scraps, 5 Scrap Wire, 5 Glass Cullets",
+      "unlock": "Early Loftia City starter tier",
+      "notes": "Starter charger placed outside your house; Kickstarter Loftech and Mushroom variants share the same 5-Energy cap."
+    },
+    {
+      "name": "Medium Solar Panel",
+      "icon": "medium-solar-panel",
+      "cat": "solar",
+      "capacity": 10,
+      "capacityLabel": "10 Energy",
+      "weather": "Faster clear-daylight generation than Small Solar Panel",
+      "station": "Project Station Lv.2 (7 Energy)",
+      "materials": "3 Metal Plate, 10 Scrap Wire, 10 Glass Cullets",
+      "unlock": "Central Lake Research Station (Land and Lake bundle)",
+      "notes": "Requires 7 Energy to craft—upgrade to Battery Lv.2 (10 cap) first. Loftech and Mushroom skins keep the 10-Energy cap."
+    },
+    {
+      "name": "Small Hydro Station",
+      "icon": "small-hydro-station",
+      "cat": "hydro",
+      "capacity": 10,
+      "capacityLabel": "10 Energy",
+      "weather": "Fastest during rain, thunderstorms, and snow",
+      "station": "Project Station Lv.2 (5 Energy)",
+      "materials": "2 Aluminium Bar, 2 Hard Lumber, 2 Plastic Sheet",
+      "unlock": "Central Lake Research Station (Masters of Disguise bundle)",
+      "notes": "Same material cost as Small Wind Turbine; covers rainy or snowy days when solar and wind slow down."
+    },
+    {
+      "name": "Medium Hydro Station",
+      "icon": "medium-hydro-station",
+      "cat": "hydro",
+      "capacity": 20,
+      "capacityLabel": "20 Energy",
+      "weather": "High-speed recharge during rain, storms, and snow",
+      "station": "Project Station Lv.3 (5 Energy)",
+      "materials": "5 Eco Plank, 2 Rust Resistant Alloy, 2 Circuit Boards",
+      "unlock": "Museum Research Station (Spinning Machines bundle)",
+      "notes": "Best high-capacity wet-weather generator; pairs cleanly with a Medium Wind Turbine for 24/7 weather coverage."
+    },
+    {
+      "name": "Small Biofuel Station",
+      "icon": "small-biofuel-station",
+      "cat": "biofuel",
+      "capacity": 10,
+      "capacityLabel": "Instant (Algae)",
+      "weather": "Weather-independent (on-demand instant battery boost)",
+      "station": "Project Station Lv.2 (5 Energy)",
+      "materials": "2 Aluminium Bar, 10 Glass Cullets, 2 Plastic Sheet",
+      "unlock": "Central Lake Research Station (Still Standing bundle)",
+      "notes": "Converts harvested Algae biomass straight into battery energy (community-reported ~2 Algae per charge) at any hour."
+    },
+    {
+      "name": "Medium Biofuel Station",
+      "icon": "medium-biofuel-station",
+      "cat": "biofuel",
+      "capacity": 20,
+      "capacityLabel": "Instant (High Eff.)",
+      "weather": "Weather-independent (improved Algae-to-energy conversion)",
+      "station": "Project Station Lv.3 (5 Energy)",
+      "materials": "2 Circuit Boards, 3 Glass, 2 Rust Resistant Alloy",
+      "unlock": "Museum Research Station (Groovy Gadgets bundle)",
+      "notes": "Doubles Algae efficiency (community-reported ~1 Algae per charge); best emergency charger for heavy Lv.3 crafting."
+    }
+  ],
+  "batteryTiers": [
+    {
+      "tier": "Battery (Lv.1)",
+      "icon": "battery",
+      "capacity": "5 Energy",
+      "station": "Starter item (no craft)",
+      "materials": "Given by Pebble in Loftia City",
+      "unlock": "Early Loftia City tutorial",
+      "role": "Covers basic Lv.1 crafts (up to 5 Energy), but blocks 7-Energy recipes such as Medium Solar Panel."
+    },
+    {
+      "tier": "Battery Lv.2",
+      "icon": "battery-lv-2",
+      "capacity": "10 Energy",
+      "station": "Project Station Lv.1 (3 Energy)",
+      "materials": "1 Battery, 10 Scrap Wire, 2 Mushroom Leather",
+      "unlock": "Loftia City progression",
+      "role": "First mandatory energy upgrade—clears the 7-Energy Medium Solar Panel wall and all 10-Energy Lv.2–3 tools."
+    },
+    {
+      "tier": "Battery Lv.3",
+      "icon": "battery-lv-3",
+      "capacity": "20 Energy",
+      "station": "Project Station Lv.2 (10 Energy)",
+      "materials": "1 Battery Lv.2, 3 Copper Bar, 2 Lignin",
+      "unlock": "Overgrowth Research Station (Elemental Earth bundle)",
+      "role": "Matches Medium Wind Turbine and Medium Hydro Station 20-Energy pools and unlocks crafting Battery Lv.4 (15 Energy)."
+    },
+    {
+      "tier": "Battery Lv.4",
+      "icon": "battery-lv-4",
+      "capacity": "30 Energy",
+      "station": "Project Station Lv.3 (15 Energy)",
+      "materials": "1 Battery Lv.3, 10 Power Cable, 5 Circuit Boards, 10 Vines",
+      "unlock": "Overgrowth Research Station (Sightless Seekers bundle: 5 each of all 4 Secret Lake cave fish)",
+      "role": "Maximum portable capacity (30 charges) for batch crafting stations, furniture, and Hydrofarms without constant recharging."
+    }
+  ],
+  "windTurbineStages": [
+    {
+      "stage": "Prerequisite: Build the Dome",
+      "icon": "propeller",
+      "goal": "Server completes Dome project first",
+      "donations": "Finish earlier Loftia City World Project queue",
+      "unlocks": "Activates the Build Turbine World Project bins and Community Pass tab"
+    },
+    {
+      "stage": "Stage 1: Scaffolding",
+      "icon": "scrap-wood",
+      "goal": "10 community stage points",
+      "donations": "Early salvage basics (Scrap Wood, Metal Scraps, Screws & everyday materials)",
+      "unlocks": "Page 1 rewards: Propeller Jacket (60 Sols), Wind Turbine Under Construction (30 Sols), Wind Catcher Hat & Pedestal Streamer Fan (Paid Pass)"
+    },
+    {
+      "stage": "Stage 2: Core Structure",
+      "icon": "copper-scraps",
+      "goal": "14 community stage points",
+      "donations": "Mid-tier refined parts (Copper Scraps, Jute, Aluminium Bar, Lumber)",
+      "unlocks": "Page 2 rewards: Propeller Shorts (60 Sols), Propeller Boots (30 Sols), Wind Catcher Jacket/Shorts & Goldfish Turbine Plushie (Paid Pass)"
+    },
+    {
+      "stage": "Stage 3: Final Touches & Completion",
+      "icon": "gears",
+      "goal": "14 community stage points",
+      "donations": "Gridfall hardware (Gears, Magnets, Circuit Boards, Alloy)",
+      "unlocks": "Permanently unlocks Small & Medium Wind Turbine recipes + Page 3/4 rewards (Propeller Hat, Cloudy Fish Ceiling Light, Windy Day, Wind Turbine Completed)"
+    }
+  ],
+  "irrigationTrellises": [
+    {
+      "item": "Drip Irrigator",
+      "icon": "drip-irrigator",
+      "unlock": "Community Farms Research Station (complete every Page 1 bundle)",
+      "station": "Project Station Lv.2 (2 Energy)",
+      "materials": "2 Copper Bar, 2 Lignin, 5 Recycled Polyester",
+      "effect": "Installs onto a Garden Bed to keep soil hydrated 150% longer. You still must water crops at least once—it slows drying rather than acting as a hands-free sprinkler."
+    },
+    {
+      "item": "Straight Trellis",
+      "icon": "straight-trellis",
+      "unlock": "Community Farms Research Station (Sweet and Spicy bundle)",
+      "station": "Project Station Lv.2 (2 Energy)",
+      "materials": "5 Clay, 8 Scrap Wood",
+      "effect": "Vertical climbing crop structure for grapes and yard borders (counts toward your Trellises Permit cap, start 2 up to 6)."
+    },
+    {
+      "item": "Arched Trellis",
+      "icon": "arched-trellis",
+      "unlock": "Community Farms Research Station (Sweet and Spicy bundle)",
+      "station": "Project Station Lv.2 (2 Energy)",
+      "materials": "10 Clay, 16 Scrap Wood",
+      "effect": "Overhead arch trellis for vertical gardening walkways and decorative island entrances (uses Trellises Permit slots)."
+    }
   ]
 }

@@ -666,6 +666,48 @@ function renderFurnitureDisposalTable() {
   return `<div class="table-wrap"><table><thead><tr><th>Method / Channel</th><th>Works for Furniture?</th><th>How It Works &amp; Best Use</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
+
+function renderEnergyStationsTable() {
+  const items = catalog.energyStations || [];
+  const windCount = items.filter(e => e.cat === 'wind').length;
+  const solarCount = items.filter(e => e.cat === 'solar').length;
+  const hydroCount = items.filter(e => e.cat === 'hydro').length;
+  const bioCount = items.filter(e => e.cat === 'biofuel').length;
+  const rows = items.map((e, idx) => `<tr data-idx="${idx}" data-num="${assertFiniteNum(e.capacity, `${e.name}.capacity`)}" data-cat="${esc(e.cat)}"><td>${iconHtml(e.icon, e.name)}</td><td><strong>${esc(e.capacityLabel)}</strong></td><td>${esc(e.unlock)}</td><td>${esc(e.station)} — ${esc(e.materials)}</td><td>${esc(e.weather)} — ${esc(e.notes)}</td></tr>`).join('');
+  return `
+  <div class="lf-filter-bar filter-bar" data-table="lf-energy-table">
+    <input type="search" placeholder="Search all ${items.length} energy stations (e.g., Wind Turbine, Solar Panel, Hydro, Biofuel, Algae)..." aria-label="Search Loftia energy stations">
+    <select data-sort aria-label="Sort energy stations"><option value="default">Sort: Featured order</option><option value="num-desc">Sort: Highest capacity first</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+    <div class="lf-filter-btns">
+      <button type="button" data-filter="all" class="is-active" aria-pressed="true">All (${items.length})</button>
+      <button type="button" data-filter="wind" aria-pressed="false">Wind (${windCount})</button>
+      <button type="button" data-filter="solar" aria-pressed="false">Solar (${solarCount})</button>
+      <button type="button" data-filter="hydro" aria-pressed="false">Hydro (${hydroCount})</button>
+      <button type="button" data-filter="biofuel" aria-pressed="false">Biofuel (${bioCount})</button>
+    </div>
+    <span class="lf-filter-count" data-count aria-live="polite">${items.length} of ${items.length} entries</span>
+  </div>
+  <div class="table-wrap"><table id="lf-energy-table"><thead><tr><th>Energy Station</th><th>Capacity</th><th>Unlock Source</th><th>Station &amp; Recipe</th><th>Weather &amp; Usage Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderBatteryTiersTable() {
+  const items = catalog.batteryTiers || [];
+  const rows = items.map(b => `<tr><td>${iconHtml(b.icon, b.tier)}</td><td><strong>${esc(b.capacity)}</strong></td><td>${esc(b.unlock)}</td><td>${esc(b.station)} — ${esc(b.materials)}</td><td>${esc(b.role)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Battery Tier</th><th>Max Cap</th><th>Unlock Source</th><th>Craft Cost &amp; Materials</th><th>Why It Matters</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderWindTurbineStagesTable() {
+  const items = catalog.windTurbineStages || [];
+  const rows = items.map(w => `<tr><td>${iconHtml(w.icon, w.stage)}</td><td><strong>${esc(w.goal)}</strong></td><td>${esc(w.donations)}</td><td>${esc(w.unlocks)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Build Turbine Phase</th><th>Target</th><th>Contribution Focus</th><th>Unlocks &amp; Rewards</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderIrrigationTrellisesTable() {
+  const items = catalog.irrigationTrellises || [];
+  const rows = items.map(r => `<tr><td>${iconHtml(r.icon, r.item)}</td><td>${esc(r.unlock)}</td><td>${esc(r.station)} — ${esc(r.materials)}</td><td>${esc(r.effect)}</td></tr>`).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>Farming Item</th><th>Research Unlock</th><th>Craft Cost &amp; Materials</th><th>Actual Effect</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 const estellaItems = catalog.estellaHolidayShop || [];
 const estellaCountStr = String(estellaItems.length);
 const estellaTotalDewStr = `${estellaItems.reduce((sum, item) => sum + assertFiniteNum(item.priceDew, `${item.name}.priceDew`), 0).toLocaleString('en-US')} Dew`;
@@ -691,6 +733,7 @@ const fragmentOutfitsCountStr = String((catalog.fragmentOutfits || []).length);
 const dailyTasksCountStr = String((catalog.dailyTasks || []).length);
 const petStyleBundlesCountStr = String((catalog.petStyleBundles || []).length);
 const housingPermitsCountStr = String((catalog.housingPermits || []).length);
+const energyStationsCountStr = String((catalog.energyStations || []).length);
 
 function expandDynamicText(str) {
   return String(str ?? '')
@@ -715,7 +758,8 @@ function expandDynamicText(str) {
     .replaceAll('{{FRAGMENT_OUTFITS_COUNT}}', fragmentOutfitsCountStr)
     .replaceAll('{{DAILY_TASKS_COUNT}}', dailyTasksCountStr)
     .replaceAll('{{PET_STYLES_COUNT}}', petStyleBundlesCountStr)
-    .replaceAll('{{HOUSING_PERMITS_COUNT}}', housingPermitsCountStr);
+    .replaceAll('{{HOUSING_PERMITS_COUNT}}', housingPermitsCountStr)
+    .replaceAll('{{ENERGY_STATIONS_COUNT}}', energyStationsCountStr);
 }
 
 function expandTokens(html) {
@@ -770,7 +814,11 @@ function expandTokens(html) {
     .replaceAll('{{PHOTO_MODE_TABLE}}', renderPhotoModeTable)
     .replaceAll('{{HOUSING_PERMITS_TABLE}}', renderHousingPermitsTable)
     .replaceAll('{{HOUSING_OPTIONS_TABLE}}', renderHousingOptionsTable)
-    .replaceAll('{{FURNITURE_DISPOSAL_TABLE}}', renderFurnitureDisposalTable);
+    .replaceAll('{{FURNITURE_DISPOSAL_TABLE}}', renderFurnitureDisposalTable)
+    .replaceAll('{{ENERGY_STATIONS_TABLE}}', renderEnergyStationsTable)
+    .replaceAll('{{BATTERY_TIERS_TABLE}}', renderBatteryTiersTable)
+    .replaceAll('{{WIND_TURBINE_STAGES_TABLE}}', renderWindTurbineStagesTable)
+    .replaceAll('{{IRRIGATION_TRELLISES_TABLE}}', renderIrrigationTrellisesTable);
 }
 
 const pageBySlug = new Map(pages.map(p => [p.slug, p]));

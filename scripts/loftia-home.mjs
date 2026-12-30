@@ -123,6 +123,7 @@ export function renderHome({headScripts, adUnits}) {
   const dailyTasksCount = String((catalog.dailyTasks || []).length);
   const petStyleBundlesCount = String((catalog.petStyleBundles || []).length);
   const housingPermitsCount = String((catalog.housingPermits || []).length);
+  const energyStationsCount = String((catalog.energyStations || []).length);
   const expandMetricText = s => String(s ?? '')
     .replaceAll('{{ESTELLA_COUNT}}', estellaCount)
     .replaceAll('{{ESTELLA_TOTAL_DEW}}', estellaTotalDew)
@@ -143,7 +144,8 @@ export function renderHome({headScripts, adUnits}) {
     .replaceAll('{{FRAGMENT_OUTFITS_COUNT}}', fragmentOutfitsCount)
     .replaceAll('{{DAILY_TASKS_COUNT}}', dailyTasksCount)
     .replaceAll('{{PET_STYLES_COUNT}}', petStyleBundlesCount)
-    .replaceAll('{{HOUSING_PERMITS_COUNT}}', housingPermitsCount);
+    .replaceAll('{{HOUSING_PERMITS_COUNT}}', housingPermitsCount)
+    .replaceAll('{{ENERGY_STATIONS_COUNT}}', energyStationsCount);
 
   // Compute economy highlights dynamically from catalog.json (M-02)
   const topCrop = [...catalog.crops].sort((a, b) => b.dewPerHour - a.dewPerHour)[0];
