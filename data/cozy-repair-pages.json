@@ -102,7 +102,7 @@
       "slug": "christmas-event",
       "url": "/cozy-repair/christmas-event/",
       "title": "Cozy Repair Christmas Event: Santa Mailbox & Nutcracker",
-      "description": "Cozy Repair Christmas Tree event (introduced Dec 14 in iOS v1.0.153, Lv 5, 7 items): Santa Mailbox (10/10), Nutcracker hidden screws & Wi-Fi fix.",
+      "description": "Cozy Repair Christmas Tree event (introduced Dec 14 in iOS v1.0.153, Lv 5, 7 items): Santa Mailbox (10/10), Nutcracker hidden screws & online fix.",
       "h1": "Cozy Repair Christmas Event: Santa Mailbox, Nutcracker & Train",
       "format": "location",
       "section": "Events",
@@ -215,7 +215,7 @@
       "slug": "christmas-event",
       "kicker": "Dec 14 Event · Lv 5 · 7 Items",
       "title": "Christmas Event & Santa Mailbox",
-      "desc": "Fix Santa Mailbox (10/10 parts), Amara's Nutcracker hidden screws, and Santa Train (iOS v1.0.153+, Wi-Fi needed).",
+      "desc": "Fix Santa Mailbox (10/10 parts), Amara's Nutcracker hidden screws, and Santa Train (iOS v1.0.153+, internet needed).",
       "thumb": "/assets/cozy-repair/frames/frame-christmas-santa-mailbox.webp",
       "icon": "/assets/cozy-repair/icons/icon-santa-mailbox.webp",
       "tier": "wide"
@@ -641,7 +641,7 @@
       "name": "Old Bram",
       "group": "mystery",
       "group_label": "Bram Mystery",
-      "first_day": "Mentioned Day 2-3",
+      "first_day": "Mentioned Day 2",
       "items": "Former shop owner",
       "icon": "/assets/cozy-repair/icons/icon-gramophone.webp",
       "story_role": "Previous owner of Ellie's workshop. Lyra confirms the shop belonged to old Bram, and Oscar reveals he heard shouting the night Bram died."

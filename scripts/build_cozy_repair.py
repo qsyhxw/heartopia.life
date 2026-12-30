@@ -1058,7 +1058,7 @@ def build_christmas_event(page: dict) -> str:
     faqs = [
         {
             "q": "Why does Cozy Repair say 'The item is still on its way' in the Christmas event?",
-            "a": "The Christmas Tree event fetches seasonal order assets online. In recorded gameplay, turning off Wi-Fi or mobile data triggered that message, and turning the connection back on allowed the holiday order to load."
+            "a": "The Christmas Tree event fetches seasonal order assets online. In recorded gameplay, playing offline triggered that message, and reconnecting Wi-Fi allowed the holiday order to load."
         },
         {
             "q": "How many items do you need to fix to win the Christmas Tree event?",
