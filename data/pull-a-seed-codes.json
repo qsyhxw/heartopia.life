@@ -3,31 +3,38 @@
   "place_id": "102393510184784",
   "universe_id": "10780753471",
   "live": true,
-  "updated": "2026-12-30",
-  "updated_long": "December 30, 2026",
+  "updated": "2026-12-31",
+  "updated_long": "December 31, 2026",
   "next_milestone": {
-    "target_likes": 5000,
-    "current_likes": 3850,
-    "down_votes": 602,
-    "like_ratio_pct": 86,
-    "label": "NEXT CODE AT 5k LIKES!",
-    "snapshot_date": "2026-12-29",
-    "snapshot_utc": "2026-12-29T22:02:20Z"
+    "target_likes": 10000,
+    "current_likes": 5313,
+    "down_votes": 822,
+    "like_ratio_pct": 87,
+    "label": "NEXT CODE AT 10k LIKES!",
+    "snapshot_date": "2026-12-31",
+    "snapshot_utc": "2026-12-31T10:07:02Z"
   },
   "codes": [
     {
-      "code": "PULL",
-      "reward": "1x Lucky Pull",
-      "reward_type": "Lucky Pull",
+      "code": "2027",
+      "reward": "1x Lucky Egg",
+      "reward_type": "Lucky Egg",
       "quantity": 1,
       "category": "milestone",
-      "added": "2026-12-27",
+      "added": "2026-12-31",
       "expires_at": null,
-      "review_by": "2027-01-04",
-      "status_note": "Listed by the developer on Dec 27, 2026 (1k likes milestone)"
+      "review_by": "2027-01-07",
+      "status_note": "Listed by the developer on Dec 31, 2026 (5k likes milestone)"
     }
   ],
   "expired_codes": [
+    {
+      "code": "PULL",
+      "reward": "1x Lucky Pull",
+      "added": "2026-12-27",
+      "expired_on": "2026-12-31",
+      "note": "Marked as 'Old codes: LUCKY, PULL' in the official Roblox description on Dec 31, 2026"
+    },
     {
       "code": "LUCKY",
       "reward": "1x Lucky Seed",

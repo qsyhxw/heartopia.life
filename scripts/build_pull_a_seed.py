@@ -203,7 +203,14 @@ def resolve_codes_state(codes_data: dict, as_of_dt: datetime) -> dict:
     ms_snap_long = fmt_long_date(ms_snap_date)
     ms_snap_utc = parse_iso_utc(ms["snapshot_utc"]) if ms.get("snapshot_utc") else parse_iso_utc(ms["snapshot_date"] + "T00:00:00Z")
     ms_is_different_instant = (as_of_date != ms_snap_date) or (as_of_utc < ms_snap_utc)
-    pct = min(100, int(round((ms["current_likes"] * 100) / ms["target_likes"])))
+    target_likes = int(ms["target_likes"])
+    pct = min(100, int(round((ms["current_likes"] * 100) / target_likes)))
+    milestone_short = (
+        f"{target_likes // 1000}K"
+        if target_likes >= 1000 and target_likes % 1000 == 0
+        else f"{target_likes:,}"
+    )
+    milestone_target_fmt = f"{target_likes:,}"
 
     if not live:
         latest_label = "not live yet"
@@ -229,8 +236,10 @@ def resolve_codes_state(codes_data: dict, as_of_dt: datetime) -> dict:
         "needs_review_count": needs_review_count,
         "latest_code_label": latest_label,
         "milestone_current": ms["current_likes"],
-        "milestone_target": ms["target_likes"],
-        "milestone_remaining": max(0, ms["target_likes"] - ms["current_likes"]),
+        "milestone_target": target_likes,
+        "milestone_short": milestone_short,
+        "milestone_target_fmt": milestone_target_fmt,
+        "milestone_remaining": max(0, target_likes - ms["current_likes"]),
         "milestone_pct": pct,
         "milestone_label": ms["label"],
         "milestone_snapshot_long": ms_snap_long,
@@ -249,6 +258,7 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of_dt: datetime) -> dic
     most_expensive = max(passes, key=lambda p: p["price"])
 
     pass_count = len(passes)
+    ms_short = cs["milestone_short"]
     # Unified 3-state descriptions so Hub cards, meta/OG, and Related cards stay 100% consistent (B02)
     if not cs["live"]:
         hub_desc = (
@@ -256,11 +266,11 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of_dt: datetime) -> dic
             f"12 soil layers & all {pass_count} game passes."
         )
         codes_desc = (
-            "Pull a Seed Roblox code status (redemption panel not live yet), 5K likes milestone tracker, "
+            f"Pull a Seed Roblox code status (redemption panel not live yet), {ms_short} likes milestone tracker, "
             "7-day daily rewards & free Lucky Seed."
         )
         codes_card_desc = (
-            "Code redemption is not live yet; track the 5K likes milestone, 7-day daily rewards, "
+            f"Code redemption is not live yet; track the {ms_short} likes milestone, 7-day daily rewards, "
             "and free group Lucky Seed."
         )
         hub_hero_lead = (
@@ -279,11 +289,11 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of_dt: datetime) -> dic
             f"7-day rewards, weather mutations, 12 soil layers & all {pass_count} game passes."
         )
         codes_desc = (
-            f"Pull a Seed Roblox codes ({n} developer-listed: {cs['latest_code_label']}), 5K likes tracker, "
+            f"Pull a Seed Roblox codes ({n} developer-listed: {cs['latest_code_label']}), {ms_short} likes tracker, "
             "reported Shop redeem steps, 7-day rewards & free Lucky Seed."
         )
         codes_card_desc = (
-            f"{n} developer-listed {word} ({cs['latest_code_label']}), 5K likes progress tracker, "
+            f"{n} developer-listed {word} ({cs['latest_code_label']}), {ms_short} likes progress tracker, "
             "and community-reported Shop redeem steps."
         )
         hub_hero_lead = (
@@ -300,11 +310,11 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of_dt: datetime) -> dic
             f"12 soil layers & all {pass_count} game passes."
         )
         codes_desc = (
-            "Pull a Seed Roblox codes: 0 active codes listed right now, 5K likes tracker, archived codes, "
+            f"Pull a Seed Roblox codes: 0 active codes listed right now, {ms_short} likes tracker, archived codes, "
             "7-day daily rewards & free Lucky Seed."
         )
         codes_card_desc = (
-            "0 active codes listed right now; track the 5K likes goal, archived codes, and free 7-day rewards."
+            f"0 active codes listed right now; track the {ms_short} likes goal, archived codes, and free 7-day rewards."
         )
         hub_hero_lead = (
             "Code milestone tracker, 7-day free rewards, HUD walkthrough, weather mutations, "
@@ -800,7 +810,7 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
         status_banner = (
             f'<p><strong>0 active codes</strong> currently listed in the official Roblox description &middot; Checked {esc(st["status_date_long"])}</p>'
         )
-        active_rows = '<tr><td colspan="4">0 active codes are currently listed by the developer. Watch the 5,000-like milestone bar below for the next drop.</td></tr>'
+        active_rows = f'<tr><td colspan="4">0 active codes are currently listed by the developer. Watch the {esc(st["milestone_target_fmt"])}-like milestone bar below for the next drop.</td></tr>'
 
     if st["expired"]:
         exp_rows = "".join(
@@ -872,7 +882,7 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
 
     if not st["live"]:
         lead_text = (
-            "Track the Pull a Seed Roblox code release status, 5,000-like milestone countdown, "
+            f"Track the Pull a Seed Roblox code release status, {st['milestone_target_fmt']}-like milestone countdown, "
             "all 7 Daily Rewards, and the free Grows Underground group Lucky Seed."
         )
         redeem_section = (
@@ -885,7 +895,7 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
         )
     elif st["active_code_count"] > 0:
         lead_text = (
-            "Copy the latest developer-listed Pull a Seed Roblox code, track the 5,000-like milestone countdown, "
+            f"Copy the latest developer-listed Pull a Seed Roblox code, track the {st['milestone_target_fmt']}-like milestone countdown, "
             "and claim all 7 Daily Rewards plus the free Grows Underground group Lucky Seed."
         )
         redeem_section = (
@@ -903,7 +913,7 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
         )
     else:
         lead_text = (
-            "Track the 5,000-like Pull a Seed Roblox code milestone, review archived codes, "
+            f"Track the {st['milestone_target_fmt']}-like Pull a Seed Roblox code milestone, review archived codes, "
             "and claim all 7 Daily Rewards plus the free Grows Underground group Lucky Seed while 0 codes are active."
         )
         redeem_section = (
@@ -1421,10 +1431,11 @@ def run_self_test() -> None:
     # 1. Baseline stats & single source of truth checks
     as_of_updated = parse_iso_utc(CODES_DATA["updated"] + "T12:00:00Z")
     st = compute_stats(PAGES_DATA, CODES_DATA, as_of_updated)
+    expected_code = CODES_DATA["codes"][0]["code"]
     if st["pass_count"] != 8 or st["total_robux"] != 3222:
         raise RuntimeError(f"Expected 8 passes totaling 3222, got {st['pass_count']} / {st['total_robux']}")
-    if st["active_code_count"] != 1 or st["active"][0]["code"] != "PULL":
-        raise RuntimeError(f"Expected 1 active code PULL, got {st['active_code_count']}")
+    if st["active_code_count"] != 1 or st["active"][0]["code"] != expected_code:
+        raise RuntimeError(f"Expected 1 active code {expected_code}, got {st['active_code_count']}")
 
     # 2. Mutation test: delete 1 Game Pass in memory & verify dynamic derivation (00 §0.2 #5)
     mut_pages = copy.deepcopy(PAGES_DATA)
@@ -1475,7 +1486,7 @@ def run_self_test() -> None:
     at_snap = resolve_codes_state(CODES_DATA, ms_snap_dt)
     if not pre_snap["milestone_is_replay_note"] or at_snap["milestone_is_replay_note"]:
         raise RuntimeError("Same-day pre-snapshot vs at-snapshot milestone label boundary failed")
-    for dstr in ("2026-12-27T12:00:00Z", "2026-12-28T12:00:00Z"):
+    for dstr in ("2026-12-27T12:00:00Z", "2026-12-28T12:00:00Z", "2026-12-30T12:00:00Z"):
         rep = resolve_codes_state(CODES_DATA, parse_iso_utc(dstr))
         if [c["code"] for c in rep["active"]] != ["PULL"]:
             raise RuntimeError(f"Replay {dstr} expected active=['PULL'], got {rep['active']}")
@@ -1484,6 +1495,12 @@ def run_self_test() -> None:
     rep_html_27 = render_all_in_memory(PAGES_DATA, CODES_DATA, parse_iso_utc("2026-12-27T12:00:00Z"))["codes"]
     if ">LUCKY<" not in rep_html_27 or ">PULL<" not in rep_html_27:
         raise RuntimeError("Rendered 2026-12-27 codes HTML missing PULL or archived LUCKY")
+    rep_31 = resolve_codes_state(CODES_DATA, parse_iso_utc("2026-12-31T12:00:00Z"))
+    if [c["code"] for c in rep_31["active"]] != ["2027"]:
+        raise RuntimeError(f"Replay 2026-12-31 expected active=['2027'], got {rep_31['active']}")
+    exp_31_codes = {e["code"] for e in rep_31["expired"]}
+    if not {"PULL", "LUCKY"}.issubset(exp_31_codes):
+        raise RuntimeError(f"Replay 2026-12-31 missing archived PULL/LUCKY: {exp_31_codes}")
 
     # 5. Past review_by warning check (2027-01-10 > 2027-01-04)
     past_rev = resolve_codes_state(CODES_DATA, parse_iso_utc("2027-01-10T12:00:00Z"))
@@ -1545,8 +1562,11 @@ def run_self_test() -> None:
         ):
             if bad in low:
                 raise RuntimeError(f"live=True+active state leaked '{bad}' in slug={slug!r}")
-    if "data-copy-code=\"PULL\"" not in html_active["codes"] or "data-copy-code=\"PULL\"" not in html_active[""]:
-        raise RuntimeError("live=True+active missing PULL copy buttons")
+    copy_marker = f'data-copy-code="{expected_code}"'
+    if copy_marker not in html_active["codes"] or copy_marker not in html_active[""]:
+        raise RuntimeError(f"live=True+active missing {expected_code} copy buttons")
+    if f"{st['milestone_short']} likes" not in html_active["codes"] or f"{st['milestone_target_fmt']}-like" not in html_active["codes"]:
+        raise RuntimeError("Active codes HTML missing dynamic milestone target labels")
 
     print(
         f"SELF-TEST PASS: {st['pass_count']} passes ({st['total_robux_fmt']}), "

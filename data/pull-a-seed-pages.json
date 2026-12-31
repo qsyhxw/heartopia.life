@@ -12,8 +12,8 @@
   "universe_id": "10780753471",
   "platform": "Roblox (PC, Mobile, Console)",
   "price": "Free-to-Play",
-  "updated": "2026-12-30",
-  "updated_long": "December 30, 2026",
+  "updated": "2026-12-31",
+  "updated_long": "December 31, 2026",
   "contact_email": "contact@heartopia.life",
   "stats_snapshot": {
     "soil_layers": 12,
@@ -22,9 +22,9 @@
     "manual_water_mult": "5x",
     "index_luck_bonus": "+10%",
     "max_server_players": 6,
-    "playing": 10382,
-    "visits": "3.71M+",
-    "group_members": "130K+"
+    "playing": 10557,
+    "visits": "5.36M+",
+    "group_members": "178K+"
   },
   "nav": [
     {"slug": "", "label": "Home", "href": "/pull-a-seed/"},
@@ -35,7 +35,7 @@
   "hub_cards": [
     {
       "id": "card-codes",
-      "title": "Active Codes & 5K Milestone",
+      "title": "Active Codes & {milestone_short} Milestone",
       "href": "/pull-a-seed/codes/",
       "icon": "/assets/pull-a-seed/icons/lucky-gloves.webp",
       "badge": "F1 Codes",
@@ -90,10 +90,10 @@
   ],
   "latest_updates": [
     {
-      "date": "2026-12-30",
-      "title": "Pull a Seed Codes, GROW THE FIRE WORK Event & 5K Milestone",
+      "date": "2026-12-31",
+      "title": "New Pull a Seed Code 2027 (Lucky Egg) & 10K Milestone",
       "href": "/pull-a-seed/codes/",
-      "summary": "PULL stays active (3,850/5,000 likes toward next code); Dec 29 update launched GROW THE FIRE WORK (through Jan 1 UTC) ahead of Update 3 on Jan 2."
+      "summary": "Code 2027 launched for 1x Lucky Egg as PULL moved to Old codes; 5,313/10,000 likes toward the next code ahead of Update 3 on Jan 2."
     },
     {
       "date": "2026-12-28",
@@ -250,7 +250,7 @@
       "description": "{hub_desc}",
       "section": "Hub",
       "plain": false,
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "related": ["codes", "beginner-guide", "game-passes"]
     },
     {
@@ -262,7 +262,7 @@
       "description": "{codes_desc}",
       "section": "Codes",
       "plain": false,
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "related": ["beginner-guide", "game-passes", ""]
     },
     {
@@ -317,7 +317,7 @@
   "footer": {
     "tagline": "{footer_tagline}",
     "disclaimer": "Unofficial fan guide on Heartopia.Life. Not affiliated with or endorsed by Grows Underground or Roblox Corporation.",
-    "version": "Verified Dec 30, 2026 · Place 102393510184784",
+    "version": "Verified Dec 31, 2026 · Place 102393510184784",
     "columns": [
       {
         "title": "Core Guides",
