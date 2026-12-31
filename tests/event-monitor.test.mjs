@@ -200,6 +200,11 @@ test('December compensation messages expire independently at 17:00 UTC-5', () =>
   assert.match(dec16, /December 19, 2026 at 17:00/);
   assert.match(dec16, /5 Wishing Stars/);
   assert.equal(decemberMailbox(Date.parse('2026-12-19T22:00:00Z')), '');
+  const dec30 = decemberMailbox(Date.parse('2026-12-31T00:00:00Z'));
+  assert.match(dec30, /January 2, 2027 at 17:00 UTC−5/);
+  assert.match(dec30, /8,000 Gold and 5 Wishing Stars/);
+  assert.match(dec30, /Rolling Snowball/);
+  assert.equal(decemberMailbox(Date.parse('2027-01-02T22:00:00Z')), '');
 });
 
 test('official website revision fingerprint ignores build timestamps but catches asset updates', () => {

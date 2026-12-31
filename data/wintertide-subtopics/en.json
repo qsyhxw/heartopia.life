@@ -761,6 +761,8 @@
     "slug": "beta-controller-support-on-pc",
     "shortTitle": "PC Controller Support (Beta)",
     "badge": "PC Controls Update",
+    "dateModified": "2026-12-31",
+    "updatedBadge": "Updated 2026-12-31 · Dec 30 Flash Update",
     "title": "Heartopia PC Controller Support Beta: Setup & Settings",
     "description": "Official Heartopia PC Controller Support Beta guide: supported modes, Camera Sensitivity, Cursor Speed, Invert Y-Axis, and keyboard/mouse fallback.",
     "h1": "Heartopia PC Controller Support (Beta): Setup & Settings Guide",
@@ -872,6 +874,10 @@
           {
             "title": "Watch Graphics restart prompts",
             "body": "When tweaking visual settings on PC alongside controller options, settings that require a restart now show a clear notice and take effect on next launch (or right after login if changed on the login screen)."
+          },
+          {
+            "title": "Relogin for Dec 30 camera & photo fixes",
+            "body": "The December 30, 2026 Flash Update fixed two PC control issues: target identification frames disappearing after adjusting the camera with the right stick while taking a photo, and the PC camera failing to rotate during Home Construction when Mouse Control is set to Mode A."
           }
         ]
       }
