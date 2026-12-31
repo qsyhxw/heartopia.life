@@ -21,7 +21,7 @@
     "Log in during the event window to unlock the next sequential Santa's Trail photo clue (8 targets total).",
     "Travel to the matching landmark in town and locate the Climbing Santa display shown in the clue.",
     "Aim your in-game Camera at Climbing Santa until the white recognition box and target name appear, then snap the photo.",
-    "Return to the Santa's Trail event page to claim that day's reward (Day 1 awards the Milu Turtleneck Sweater Dress; Day 2 awards the Xmas Partner Loose Socks; Day 3 awards 20 Wishing Stars; Day 4 awards the Inflatable Santa Ornament; Day 5 awards 20 Wishing Stars; Day 6 awards the Inflatable Santa Ornament; Day 7 awards 20 Wishing Stars) and advance toward additional Wishing Stars."
+    "Return to the Santa's Trail event page to claim that day's reward (Day 1 awards the Milu Turtleneck Sweater Dress; Day 2 awards the Xmas Partner Loose Socks; Day 3 awards 20 Wishing Stars; Day 4 awards the Inflatable Santa Ornament; Day 5 awards 20 Wishing Stars; Day 6 awards the Inflatable Santa Ornament; Day 7 awards 20 Wishing Stars; Day 8 awards the Green Inflatable Santa Ornament) and advance toward additional Wishing Stars."
   ],
   "redditKeywords": [
     "santa's trail",
@@ -328,11 +328,11 @@
       "day": 8,
       "id": "day-8-santas-trail",
       "unlockDate": "2026-12-31",
-      "name": "Day 8 Climbing Santa",
-      "color": "Pending verification",
-      "status": "unlocked_pending",
-      "location": "",
-      "rewardBubble": ""
+      "name": "Day 8 Climbing Santa (Art Street Fork)",
+      "color": "Art Street · Three-Way Fork",
+      "status": "verified",
+      "location": "Just outside Central Square (Town Center) — unlike the earlier days, the final Climbing Santa is not in the middle of town. Walk out of the square toward Art Street and stop at the three-way fork in the road; Climbing Santa is tucked behind the buildings around that junction.",
+      "rewardBubble": "Open your Camera at the Art Street fork and look around and above the buildings behind the junction until the white focus frame and \"Climbing Santa\" label lock on (shift your angle or step around the corner if a wall blocks the view), snap the photo, then claim the Green Inflatable Santa Ornament on the Santa's Trail page to complete the 8-day trail."
     }
   ]
 }
