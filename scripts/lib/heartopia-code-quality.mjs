@@ -37,6 +37,7 @@ function htmlToLines(html) {
   return decodeHtml(html)
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<(script|style|noscript|svg|header|nav|footer|aside)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<(t[dh])\b[^>]*>[\s\S]*?<\/\1>/gi, (cell) => cell.replace(/<br\s*\/?>/gi, ' '))
     .replace(/<h[1-6][^>]*>/gi, '\n[[HEADING]] ')
     .replace(/<\/(?:h[1-6]|p|li|tr|div|section|article|br)>/gi, '\n')
     .replace(/<(?:br|hr)\s*\/?>/gi, '\n')
@@ -133,6 +134,7 @@ const REWARD_PATTERNS = [
   { key: 'premium_fertilizer', singular: 'Premium Fertilizer', plural: 'Premium Fertilizer', max: 500, pattern: '(?:premium\\s+fertilizers?|良質肥料)' },
   { key: 'quality_fertilizer', singular: 'Quality Fertilizer', plural: 'Quality Fertilizer', max: 500, pattern: '(?:quality\\s+fertilizers?)' },
   { key: 'fertilizer', singular: 'Fertilizer', plural: 'Fertilizer', max: 500, pattern: '(?:fertilizers?|肥料)' },
+  { key: 'bird_food', singular: 'Bird Food', plural: 'Bird Food', max: 500, pattern: '(?:bird\\s+foods?|鳥のエサ|새\\s*모이|鳥飼料|鸟饲料)' },
   { key: 'growth_booster', singular: 'Growth Booster', plural: 'Growth Boosters', max: 500, pattern: '(?:growth\\s+boosters?|栄養剤)' },
   { key: 'rainbow_bouquet', singular: 'Rainbow Bouquet', plural: 'Rainbow Bouquet', max: 500, pattern: '(?:rainbow\\s+bouquets?)' },
   { key: 'surprise_gacha', singular: 'Surprise Gacha', plural: 'Surprise Gacha', max: 500, pattern: '(?:surprise\\s+gachas?)' },
@@ -161,7 +163,7 @@ export function extractRewardSummary(line) {
 
   for (const def of REWARD_PATTERNS) {
     const afterRe = new RegExp(`(${def.pattern})\\s*(?:[×✕x]\\s*|\\s+)(\\d[\\d,]{0,6})\\b(?!\\s*[-/:]|\\s*(?:am|pm)\\b)`, 'gi');
-    const beforeRe = new RegExp(`(?<![-/:\\d])(\\d[\\d,]{0,6})\\s*(?:[×✕x]\\s*)?(${def.pattern})`, 'gi');
+    const beforeRe = new RegExp(`(?<![-/:\\dx×✕])(\\d[\\d,]{0,6})\\s*(?:[×✕x]\\s*)?(${def.pattern})`, 'gi');
     const matches = [];
     for (const m of work.matchAll(afterRe)) {
       const formatted = formatRewardAmount(m[2], def);

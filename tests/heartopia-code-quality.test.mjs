@@ -215,3 +215,25 @@ test('extracts compound rewards without duplicating overlapping item names and i
   assert.equal(preferredReward(multi.get('bigdeals')), null);
   assert.equal(preferredReward(multi.get('fullhouse')), null);
 });
+
+test('preserves multi-line rewards and deadlines split by <br> inside table cells', () => {
+  const jp = extractCandidateSignals(
+    '<h2>配布中のギフトコード</h2><table><tr><td>2027/01/31 11:00</td><td>LUCKY27RP9T</td><td>月の水晶 ×68<br>願い星 ×10<br>コイン ×6000</td></tr><tr><td>2027/01/31 11:00</td><td>ny2027happy</td><td>願い星 ×50<br>マーメイドの魚寄せ装置 ×3<br>肥料 ×3<br>鳥のエサ ×3<br>修理箱 ×3</td></tr></table>',
+    'https://jp.example/giftcode/',
+    known,
+    stopwords
+  );
+  const en = extractCandidateSignals(
+    '<h2>Active codes</h2><table><tr><td>LUCKY27RP9T</td><td>Moonlight Crystal x68<br>Wishing Star x10<br>Gold x6,000</td><td>January 31, 2027, 4:59 PM (UTC+1)</td></tr><tr><td>ny2027happy</td><td>Wishing Star x50<br>Mermaid Fish Attractor x3<br>Fertilizer x3<br>Bird Food x3<br>Repair Kit x3</td><td>January 31, 2027, 10:00 (UTC+8)</td></tr><tr><td>pumpkin2026</td><td>Pumpkin Seeds x10<br>Quality Fertilizer x10</td><td>Valid Until: November 30, 2026, 10:59 AM (UTC-5)</td></tr></table>',
+    'https://en.example/codes/',
+    known,
+    stopwords
+  );
+  const lucky = mergeSignal(mergeSignal(null, jp.get('lucky27rp9t')), en.get('lucky27rp9t'));
+  const ny = mergeSignal(mergeSignal(null, jp.get('ny2027happy')), en.get('ny2027happy'));
+  assert.equal(preferredReward(lucky), '68 Moonlight Crystals, 10 Wishing Stars, 6,000 Gold');
+  assert.equal(earliestExpiry(lucky), '2027-01-31T02:00:00.000Z');
+  assert.equal(preferredReward(ny), '50 Wishing Stars, 3 Mermaid Fish Attractor, 3 Fertilizer, 3 Bird Food, 3 Repair Kits');
+  assert.equal(earliestExpiry(ny), '2027-01-31T02:00:00.000Z');
+  assert.deepEqual([...en.get('pumpkin2026').expiryHints], ['2026-11-30T15:59:00.000Z']);
+});
