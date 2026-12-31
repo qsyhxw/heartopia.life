@@ -346,6 +346,52 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of_dt: datetime) -> dic
     }
 
 
+def default_as_of_updated(codes_data: dict) -> datetime:
+    noon = parse_iso_utc(codes_data["updated"] + "T12:00:00Z")
+    ms_snap = codes_data.get("next_milestone", {}).get("snapshot_utc")
+    if ms_snap:
+        snap_dt = parse_iso_utc(str(ms_snap))
+        if snap_dt.date() == noon.date() and snap_dt > noon:
+            return snap_dt
+    return noon
+
+
+def render_official_events_section(pages_data: dict) -> str:
+    events = pages_data.get("official_events", [])
+    if not events:
+        return ""
+    rows = "".join(
+        "<tr>"
+        f"<td><strong>{esc(ev['title'])}</strong><br><span style=\"font-size:0.84rem;color:var(--muted)\">{esc(ev['subtitle'])}</span></td>"
+        f"<td>{esc(ev['window_utc'])}</td>"
+        f"<td>{esc(ev['note'])}</td>"
+        "</tr>"
+        for ev in events
+    )
+    return (
+        '  <section id="official-events" class="pas-section">\n'
+        '    <h2>Upcoming Official Roblox Events</h2>\n'
+        '    <div class="pas-table-wrap">\n'
+        '      <table class="pas-table">\n'
+        '        <thead><tr><th>Official Event</th><th>Scheduled UTC Window</th><th>Why It Matters</th></tr></thead>\n'
+        f'        <tbody>{rows}</tbody>\n'
+        '      </table>\n'
+        '    </div>\n'
+        '  </section>\n'
+    )
+
+
+def render_events_inline_note(pages_data: dict) -> str:
+    events = pages_data.get("official_events", [])
+    if not events:
+        return ""
+    parts = [f"<strong>{esc(ev['title'])}</strong> ({esc(ev['window_utc'])})" for ev in events]
+    return (
+        '<p style="margin:8px 0 0;font-size:0.86rem;color:var(--muted)">'
+        f'Scheduled Roblox events: {" &middot; ".join(parts)}.</p>'
+    )
+
+
 def fmt(text: str, st: dict) -> str:
     return str(text).format(**st)
 
@@ -748,6 +794,7 @@ def build_hub(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
         '    <h2>Latest Guide Updates</h2>\n'
         f'    <div class="pas-updates-list">{updates_html}</div>\n'
         '  </section>\n'
+        f'{render_official_events_section(pages_data)}'
         f'  {faq_html}\n'
         '</div>'
     )
@@ -953,6 +1000,7 @@ def build_codes(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str
         '      </div>\n'
         f'      <div class="pas-bar-track" role="progressbar" aria-valuenow="{st["milestone_pct"]}" aria-valuemin="0" aria-valuemax="100"><div class="pas-bar-fill" style="width:{st["milestone_pct"]}%"></div></div>\n'
         f'      <p style="margin:8px 0 0;font-size:0.86rem;color:var(--muted)">{st["milestone_remaining"]:,} likes remaining to unlock the next developer milestone code ({st["like_ratio_pct"]}% approval ratio on Roblox{esc(st["milestone_is_replay_note"])}).</p>\n'
+        f'      {render_events_inline_note(pages_data)}\n'
         '    </div>\n'
         '  </div>\n'
         '  <nav class="pas-toc" aria-label="Page sections">'
@@ -1131,6 +1179,7 @@ def build_beginner(page: dict, pages_data: dict, codes_data: dict, st: dict) -> 
         '      </table>\n'
         '    </div>\n'
         f'    <figure class="pas-figure">{weather_img}<figcaption>Ember Shower lights up the sky and shows "Pull now: Scorched chance" in the bottom-right timer while hovering a seed displays its soil layer and current Luck bonus.</figcaption></figure>\n'
+        f'    {render_events_inline_note(pages_data)}\n'
         '  </section>\n'
         '  <section id="mistakes" class="pas-section">\n'
         '    <h2>Five Beginner Mistakes to Avoid</h2>\n'
@@ -1429,7 +1478,7 @@ def render_all_in_memory(pages_data: dict, codes_data: dict, as_of_dt: datetime)
 
 def run_self_test() -> None:
     # 1. Baseline stats & single source of truth checks
-    as_of_updated = parse_iso_utc(CODES_DATA["updated"] + "T12:00:00Z")
+    as_of_updated = default_as_of_updated(CODES_DATA)
     st = compute_stats(PAGES_DATA, CODES_DATA, as_of_updated)
     expected_code = CODES_DATA["codes"][0]["code"]
     if st["pass_count"] != 8 or st["total_robux"] != 3222:
@@ -1590,7 +1639,7 @@ if __name__ == "__main__":
     else:
         as_of_arg = None
         if "--as-of-updated" in sys.argv:
-            as_of_arg = parse_iso_utc(CODES_DATA["updated"] + "T12:00:00Z")
+            as_of_arg = default_as_of_updated(CODES_DATA)
         elif "--as-of" in sys.argv:
             idx = sys.argv.index("--as-of")
             if idx + 1 >= len(sys.argv):

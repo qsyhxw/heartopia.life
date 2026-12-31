@@ -22,10 +22,30 @@
     "manual_water_mult": "5x",
     "index_luck_bonus": "+10%",
     "max_server_players": 6,
-    "playing": 10557,
-    "visits": "5.36M+",
-    "group_members": "178K+"
+    "playing": 7217,
+    "visits": "5.91M+",
+    "group_members": "190K+"
   },
+  "official_events": [
+    {
+      "id": "1581010784281035372",
+      "title": "2x LUCK ALL DAY",
+      "subtitle": "NEW YEARS LUCK EVENT",
+      "window_utc": "Jan 1, 2027 05:00 UTC - Jan 2, 2027 05:00 UTC",
+      "start_utc": "2027-01-01T05:00:15Z",
+      "end_utc": "2027-01-02T05:00:15Z",
+      "note": "24-hour New Year luck event opening right after Grow the Fire Work ends; hold high-luck roots for this window."
+    },
+    {
+      "id": "5939218105453642506",
+      "title": "ADMIN ABUSE + UPDATE 3",
+      "subtitle": "CLICK NOTIFY ME",
+      "window_utc": "Jan 2, 2027 15:30 UTC - Jan 2, 2027 16:00 UTC",
+      "start_utc": "2027-01-02T15:30:05Z",
+      "end_utc": "2027-01-02T16:00:05Z",
+      "note": "Official 30-minute live Admin Abuse and Update 3 rollout hosted by Grows Underground."
+    }
+  ],
   "nav": [
     {"slug": "", "label": "Home", "href": "/pull-a-seed/"},
     {"slug": "codes", "label": "Codes", "href": "/pull-a-seed/codes/"},
@@ -91,9 +111,9 @@
   "latest_updates": [
     {
       "date": "2026-12-31",
-      "title": "New Pull a Seed Code 2027 (Lucky Egg) & 10K Milestone",
+      "title": "Code 2027 (Lucky Egg), 2x Luck All Day Event & 10K Milestone",
       "href": "/pull-a-seed/codes/",
-      "summary": "Code 2027 launched for 1x Lucky Egg as PULL moved to Old codes; 5,313/10,000 likes toward the next code ahead of Update 3 on Jan 2."
+      "summary": "Code 2027 grants 1x Lucky Egg (5,689/10,000 likes toward the next code), with the 24-hour 2x LUCK ALL DAY New Years event on Jan 1-2 UTC ahead of Update 3 on Jan 2."
     },
     {
       "date": "2026-12-28",
@@ -274,7 +294,7 @@
       "description": "First-30-minute Pull a Seed Roblox guide: Barlow sell strategy, x10,000 luck timing, 12 soil layers, Sunflare & Ember Shower mutations, and Index bonus.",
       "section": "Guides",
       "plain": false,
-      "updated": "2026-12-28",
+      "updated": "2026-12-31",
       "related": ["codes", "game-passes", ""]
     },
     {
