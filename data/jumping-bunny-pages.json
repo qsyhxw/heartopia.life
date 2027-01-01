@@ -1,0 +1,528 @@
+{
+  "game": "Jumping Bunny",
+  "slug": "jumping-bunny",
+  "hub_url": "/jumping-bunny/",
+  "brand_title": "Jumping Bunny",
+  "subtitle": "WORLDS, MINIGAMES & BADGES",
+  "developer": "SLSX",
+  "group_id": "35617513",
+  "group_url": "https://www.roblox.com/communities/35617513/SLSX",
+  "roblox_url": "https://www.roblox.com/games/130940610813861/Jumping-Bunny",
+  "place_id": "130940610813861",
+  "universe_id": "10782927425",
+  "platform": "Roblox (PC, Mobile, Console + Controller)",
+  "price": "Free-to-Play",
+  "updated": "2027-01-02",
+  "updated_long": "January 2, 2027",
+  "version_label": "Dec 31 Build (4 Islands & Bunny Arcade)",
+  "contact_email": "contact@heartopia.life",
+  "stats_snapshot": {
+    "playing": "12,191",
+    "peak_7d": "12,498",
+    "visits": "11.76M+",
+    "favorites": "56,960",
+    "likes_pct": "84.9%",
+    "group_members": "80,827",
+    "max_players": 20,
+    "party_max_players": 8,
+    "worlds_count": 4,
+    "party_modes_count": 6,
+    "arcade_arenas": 15,
+    "badges_count": 15,
+    "active_codes": 0,
+    "live_passes_count": 8,
+    "total_passes_count": 10
+  },
+  "nav": [
+    {"slug": "", "label": "Home", "href": "/jumping-bunny/"},
+    {"slug": "controls-and-beginner-guide", "label": "Controls", "href": "/jumping-bunny/controls-and-beginner-guide/"},
+    {"slug": "hoppy-hills", "label": "Worlds", "href": "/jumping-bunny/hoppy-hills/"},
+    {"slug": "party-mode-and-minigames", "label": "Party Mode", "href": "/jumping-bunny/party-mode-and-minigames/"},
+    {"slug": "badges-and-tracker", "label": "Badges (15)", "href": "/jumping-bunny/badges-and-tracker/"},
+    {"slug": "codes-and-free-rewards", "label": "Codes & Free", "href": "/jumping-bunny/codes-and-free-rewards/"}
+  ],
+  "hub_cards": [
+    {
+      "id": "card-tracker",
+      "title": "All 15 Badges & Progress Tracker",
+      "href": "/jumping-bunny/badges-and-tracker/",
+      "icon": "/assets/jumping-bunny/icons/badge-crystal-champion.webp",
+      "badge": "Interactive Tool",
+      "desc": "Filter all 15 official Roblox badges, track your Story and Champion clears, and copy a zero-storage share link.",
+      "featured": true
+    },
+    {
+      "id": "card-party",
+      "title": "Party Mode, 5 New Minigames & Power-Ups",
+      "href": "/jumping-bunny/party-mode-and-minigames/",
+      "icon": "/assets/jumping-bunny/icons/badge-party-time.webp",
+      "badge": "Dec 26 Update",
+      "desc": "Hot Potato, Knockout, Carrot King, Floor Is Lava, Ice Breaker across 15 arenas plus Deathmatch and all 5 power-ups.",
+      "featured": true
+    },
+    {
+      "id": "card-controls",
+      "title": "PC Controls HUD & Physics Beginner Guide",
+      "href": "/jumping-bunny/controls-and-beginner-guide/",
+      "icon": "/assets/jumping-bunny/icons/badge-1-1.webp",
+      "badge": "Starter",
+      "desc": "Complete in-game Roll, Jump, Grab, Respawn, and Pause keys plus edge-leap and mid-air landing recovery rules.",
+      "featured": false
+    },
+    {
+      "id": "card-codes",
+      "title": "Codes Status (0 Active) & Free Winter Gift",
+      "href": "/jumping-bunny/codes-and-free-rewards/",
+      "icon": "/assets/jumping-bunny/icons/badge-winter-gift.webp",
+      "badge": "Free Rewards",
+      "desc": "Verified no-code-box status, how to unlock the 1.9% Santa Hat and Frozen Carrot Skin, and all 10 official passes.",
+      "featured": false
+    },
+    {
+      "id": "card-hoppy",
+      "title": "World 1: Hoppy Hills (1-1 to 1-10)",
+      "href": "/jumping-bunny/hoppy-hills/",
+      "icon": "/assets/jumping-bunny/icons/badge-hoppy-champion.webp",
+      "badge": "World 1",
+      "desc": "Full 10-level clear-rate funnel from 50.2% on 1-1 down to 11.8% Champion, plus co-op carrot grab routes.",
+      "featured": false
+    },
+    {
+      "id": "card-snowy",
+      "title": "World 2: Snowy Summit (1.7% Clear)",
+      "href": "/jumping-bunny/snowy-summit/",
+      "icon": "/assets/jumping-bunny/icons/badge-snowy-champion.webp",
+      "badge": "World 2",
+      "desc": "Beat the 7x difficulty spike on icy platforms, read red arrow signs past pine trees, and stick spike flips.",
+      "featured": false
+    },
+    {
+      "id": "card-crystal",
+      "title": "World 3: Crystal Caves (0.2%) & Tropic Lagoon",
+      "href": "/jumping-bunny/crystal-caves/",
+      "icon": "/assets/jumping-bunny/icons/badge-crystal-champion.webp",
+      "badge": "Worlds 3-4",
+      "desc": "Conquer the rarest 0.2% badge under twisting minecart tracks, grab hidden cave carrots, and prep for Island 4.",
+      "featured": false
+    },
+    {
+      "id": "card-champions",
+      "title": "World Champion Badges Filter",
+      "href": "/jumping-bunny/badges-and-tracker/?cat=champions#badge-database",
+      "icon": "/assets/jumping-bunny/icons/pass-storm-dj.webp",
+      "badge": "Direct Filter",
+      "desc": "Jump straight to the 3 World Champion milestones (11.8%, 1.7%, and 0.2%) inside the interactive tracker.",
+      "featured": false
+    }
+  ],
+  "latest_updates": [
+    {
+      "date": "2026-12-31",
+      "title": "Dec 31 Build & Winter Set 5-Level Requirement",
+      "href": "/jumping-bunny/codes-and-free-rewards/",
+      "summary": "Verified 0 active promo codes, confirmed the in-game Winter Set X/5 banner (clear 5 levels + join SLSX) for the free Santa Hat & Frozen Carrot, and logged all 10 passes."
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Bunny Arcade: 5 New Minigames Across 15 Arenas",
+      "href": "/jumping-bunny/party-mode-and-minigames/",
+      "summary": "Added Hot Potato, Knockout, Carrot King (20s hold), Floor Is Lava, and Ice Breaker with Quick Play arena voting, bot practice, and 8-player lobbies."
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Tropic Lagoon (4th Island) & Crystal Caves 0.2% Clear",
+      "href": "/jumping-bunny/crystal-caves/",
+      "summary": "Island 4 Tropic Lagoon opened with sunny beach parkour routes while World 3 Crystal Caves Champion stays the rarest badge at 0.2% (4,350 clears)."
+    }
+  ],
+  "controls_pc": [
+    {"key": "A / Left, D / Right", "action": "Roll & Mid-Air Rotate", "note": "Builds horizontal momentum on flat ground and tilts your bunny in mid-air so your feet touch down first."},
+    {"key": "W / Space / Up", "action": "Jump", "note": "Leap right off platform edges for maximum gap distance, or jump early when you need extra landing space."},
+    {"key": "E / S / Down / LMB", "action": "Grab", "note": "Latch onto hidden orange carrots, hold teammates during co-op cliff saves, or steady yourself on ledges."},
+    {"key": "R", "action": "Respawn", "note": "Instantly reset after a bad tumble or spike hit without waiting through a slow roll-off."},
+    {"key": "Esc / P / Backspace", "action": "Pause", "note": "Opens the pause overlay to adjust settings or switch modes between attempts."},
+    {"key": "M", "action": "Music Toggle", "note": "Mutes or restores background music while keeping physics sound cues active."},
+    {"key": "Y", "action": "Hide Tips", "note": "Toggles the bottom-left control tips overlay once you have memorized the keybinds."}
+  ],
+  "controls_platforms": [
+    {"platform": "PC (Keyboard + Mouse)", "movement": "A/D or Left/Right Arrows", "jump": "W / Space / Up Arrow", "grab": "E / S / Down / Left Click", "extra": "R Respawn, P/Backspace Pause, M Music, Y Hide Tips"},
+    {"platform": "Controller (Console / PC)", "movement": "Left Stick horizontal roll & air rotation", "jump": "Primary jump face button", "grab": "Dedicated grab trigger/button", "extra": "Official controller support confirmed in SLSX game updates"},
+    {"platform": "Mobile (iOS / Android)", "movement": "On-screen directional roll controls", "jump": "On-screen Jump button", "grab": "On-screen Grab button", "extra": "Same 20-player servers and 8-player Party Mode cross-play"}
+  ],
+  "worlds": [
+    {
+      "id": "hoppy-hills",
+      "world_num": 1,
+      "name": "Hoppy Hills",
+      "released": "2026-12-09",
+      "url": "/jumping-bunny/hoppy-hills/",
+      "icon": "/assets/jumping-bunny/icons/badge-hoppy-champion.webp",
+      "frame": "/assets/jumping-bunny/frames/hoppy-hills-gap-jump.webp",
+      "levels": "10 Story Levels (1-1 to 1-10)",
+      "champion_badge": "Hoppy Hills Champion",
+      "champion_rate": "11.8%",
+      "champion_awarded": 416906,
+      "theme_hazards": "Green grassy ledges, cliff pits, rolling momentum gaps, and introductory co-op carrot carries.",
+      "focus": "Core physics training: build roll speed, leap from edges, and recover from tumbles before World 2."
+    },
+    {
+      "id": "snowy-summit",
+      "world_num": 2,
+      "name": "Snowy Summit Island",
+      "released": "2026-12-10",
+      "url": "/jumping-bunny/snowy-summit/",
+      "icon": "/assets/jumping-bunny/icons/badge-snowy-champion.webp",
+      "frame": "/assets/jumping-bunny/frames/world-snowy-summit.webp",
+      "levels": "Full Winter Island Course",
+      "champion_badge": "Snowy Summit Champion",
+      "champion_rate": "1.7%",
+      "champion_awarded": 53360,
+      "theme_hazards": "Snow-covered platforms, silver spike clusters, frosty pine trees, and wooden red-arrow directional signs.",
+      "focus": "Controlled air rotation over spikes and shorter brake windows on winter ledges (7x rarer than World 1)."
+    },
+    {
+      "id": "crystal-caves",
+      "world_num": 3,
+      "name": "Crystal Caves Island",
+      "released": "2026-12-12",
+      "url": "/jumping-bunny/crystal-caves/",
+      "icon": "/assets/jumping-bunny/icons/badge-crystal-champion.webp",
+      "frame": "/assets/jumping-bunny/frames/world-crystal-caves.webp",
+      "levels": "Underground Cave Island Course",
+      "champion_badge": "Crystal Caves Champion",
+      "champion_rate": "0.2%",
+      "champion_awarded": 4350,
+      "theme_hazards": "Crystal-lined tunnels, low ceilings with overhead minecart tracks, spike pits, and tucked-away carrot ledges.",
+      "focus": "Low-arc flips under overhead rails and optional carrot detours without blowing your speedrun timer."
+    },
+    {
+      "id": "tropic-lagoon",
+      "world_num": 4,
+      "name": "Tropic Lagoon",
+      "released": "2026-12-19",
+      "url": "/jumping-bunny/crystal-caves/#tropic-lagoon",
+      "icon": "/assets/jumping-bunny/icons/badge-party-time.webp",
+      "frame": "/assets/jumping-bunny/frames/world-tropic-lagoon.webp",
+      "levels": "4th Story Island (Beach Parkour)",
+      "champion_badge": "None listed yet (as of Jan 2, 2027)",
+      "champion_rate": "No badge yet",
+      "champion_awarded": 0,
+      "theme_hazards": "Sunny beach shores, tropical obstacle courses, multi-path lagoon routes, and wide coastal jumps.",
+      "focus": "High-momentum beach leaps and alternate route exploration across the newest Story island."
+    }
+  ],
+  "party_modes": [
+    {
+      "id": "hot-potato",
+      "name": "Hot Potato",
+      "category": "arcade",
+      "category_label": "Bunny Arcade (Dec 26)",
+      "players": "Up to 8 players or bots",
+      "goal": "Tag another bunny before the fuse runs out.",
+      "tip": "Keep rolling at medium speed instead of stalling in corners; jump-flip over incoming chasers when the timer gets low."
+    },
+    {
+      "id": "knockout",
+      "name": "Knockout",
+      "category": "arcade",
+      "category_label": "Bunny Arcade (Dec 26)",
+      "players": "Up to 8 players or bots",
+      "goal": "Send rival bunnies flying out of the ring.",
+      "tip": "Hold the center ring so a single tumble does not carry you off the edge, and use edge momentum to bump distracted players."
+    },
+    {
+      "id": "carrot-king",
+      "name": "Carrot King",
+      "category": "arcade",
+      "category_label": "Bunny Arcade (Dec 26)",
+      "players": "Up to 8 players or bots",
+      "goal": "Hold the golden carrot for 20 seconds total to win.",
+      "tip": "Grab with E/S/Down/LMB cleanly, then chain elevated platforms instead of staying on flat ground where packs can swarm you."
+    },
+    {
+      "id": "floor-is-lava",
+      "name": "Floor Is Lava",
+      "category": "arcade",
+      "category_label": "Bunny Arcade (Dec 26)",
+      "players": "Up to 8 players or bots",
+      "goal": "Keep climbing higher as the lava rises below.",
+      "tip": "Prioritize upright landings over greedy max-distance jumps; one bad tumble wipes out multiple vertical ledges."
+    },
+    {
+      "id": "ice-breaker",
+      "name": "Ice Breaker",
+      "category": "arcade",
+      "category_label": "Bunny Arcade (Dec 26)",
+      "players": "Up to 8 players or bots",
+      "goal": "Stay moving as ice tiles crack beneath your feet.",
+      "tip": "Use continuous rolling arcs along the outer ring first to preserve intact center tiles for the final seconds."
+    },
+    {
+      "id": "deathmatch",
+      "name": "Deathmatch Mode",
+      "category": "deathmatch",
+      "category_label": "Party Mode Core (Dec 13)",
+      "players": "Up to 8 players or bots",
+      "goal": "10 rounds, 1 life per round — last bunny standing scores points.",
+      "tip": "Contest power-up bubbles early each round and avoid brawling near cliff edges without a Jetpack or Balloon."
+    }
+  ],
+  "power_ups": [
+    {
+      "id": "jetpack",
+      "name": "Jetpack",
+      "category": "powerup",
+      "role": "Vertical recovery & high-ground control",
+      "use": "Saves you from knockback tumbles over cliffs and lets you bypass contested ground lanes."
+    },
+    {
+      "id": "blaster",
+      "name": "Blaster",
+      "category": "powerup",
+      "role": "Ranged disruption",
+      "use": "Pressure rivals from a safe distance without risking a close-range physics collision."
+    },
+    {
+      "id": "balloon",
+      "name": "Balloon",
+      "category": "powerup",
+      "role": "Low-gravity air hangtime",
+      "use": "Extends jump arcs so you have extra time to rotate your bunny feet-down before landing."
+    },
+    {
+      "id": "hot-potato-bomb",
+      "name": "Hot Potato Bomb",
+      "category": "powerup",
+      "role": "Explosive close-range threat",
+      "use": "Forces bunched-up bunnies to scatter off safe platforms before detonation."
+    },
+    {
+      "id": "stalactite",
+      "name": "Stalactite",
+      "category": "powerup",
+      "role": "Hazard area denial",
+      "use": "Drops deadly obstacles to punish predictable routes and deny high-value bubbles."
+    }
+  ],
+  "badges": [
+    {"id": 699061997860554, "slug": "hoppy-hills-1-1", "name": "Hoppy Hills 1-1", "category": "story", "category_label": "Story Level", "icon": "/assets/jumping-bunny/icons/badge-1-1.webp", "desc": "Complete level 1-1 in Story mode.", "awarded": 1646756, "rate": 50.2, "world": "World 1", "guide_url": "/jumping-bunny/hoppy-hills/#level-funnel"},
+    {"id": 49486365283272, "slug": "hoppy-hills-1-2", "name": "Hoppy Hills 1-2", "category": "story", "category_label": "Story Level", "icon": "/assets/jumping-bunny/icons/badge-1-2.webp", "desc": "Complete level 1-2 in Story mode.", "awarded": 1323925, "rate": 39.3, "world": "World 1", "guide_url": "/jumping-bunny/hoppy-hills/#level-funnel"},
+    {"id": 3466086277606931, "slug": "hoppy-hills-1-3", "name": "Hoppy Hills 1-3", "category": "story", "category_label": "Story Level", "icon": "/assets/jumping-bunny/icons/badge-1-3.webp", "desc": "Complete level 1-3 in Story mode.", "awarded": 1206554, "rate": 35.5, "world": "World 1", "guide_url": "/jumping-bunny/hoppy-hills/#level-funnel"},
+    {"id": 3326972216058035, "slug": "hoppy-hills-1-4", "name": "Hoppy Hills 1-4", "category": "story", "category_label": "Story Level", "icon": "/assets/jumping-bunny/icons/badge-1-4.webp", "desc": "Complete level 1-4 in Story mode.", "awarded": 1103719, "rate": 32.2, "world": "World 1", "guide_url": "/jumping-bunny/hoppy-hills/#level-funnel"},
+    {"id": 2129516579662801, "slug": "hoppy-hills-1-5", "name": "Hoppy Hills 1-5", "category": "story", "category_label": "Story Level", "icon": "/assets/jumping-bunny/icons/badge-1-5.webp", "desc": "Complete level 1-5 in Story mode.", "awarded": 914063, "rate": 26.1, "world": "World 1", "guide_url": "/jumping-bunny/hoppy-hills/#level-funnel"},
+    {"id": 686095282326212, "slug": "hoppy-hills-1-6", "name": "Hoppy Hills 1-6", "category": "story", "category_label": "Story Level", "icon": "/assets/jumping-bunny/icons/badge-1-6.webp", "desc": "Complete level 1-6 in Story mode.", "awarded": 852475, "rate": 24.3, "world": "World 1", "guide_url": "/jumping-bunny/hoppy-hills/#level-funnel"},
+    {"id": 2451428493419346, "slug": "hoppy-hills-1-7", "name": "Hoppy Hills 1-7", "category": "story", "category_label": "Story Level", "icon": "/assets/jumping-bunny/icons/badge-1-7.webp", "desc": "Complete level 1-7 in Story mode.", "awarded": 796306, "rate": 22.6, "world": "World 1", "guide_url": "/jumping-bunny/hoppy-hills/#level-funnel"},
+    {"id": 4359697468165963, "slug": "hoppy-hills-1-8", "name": "Hoppy Hills 1-8", "category": "story", "category_label": "Story Level", "icon": "/assets/jumping-bunny/icons/badge-1-8.webp", "desc": "Complete level 1-8 in Story mode.", "awarded": 668936, "rate": 18.9, "world": "World 1", "guide_url": "/jumping-bunny/hoppy-hills/#level-funnel"},
+    {"id": 2644875285136838, "slug": "hoppy-hills-1-9", "name": "Hoppy Hills 1-9", "category": "story", "category_label": "Story Level", "icon": "/assets/jumping-bunny/icons/badge-1-9.webp", "desc": "Complete level 1-9 in Story mode.", "awarded": 552348, "rate": 15.6, "world": "World 1", "guide_url": "/jumping-bunny/hoppy-hills/#level-funnel"},
+    {"id": 2590410092828073, "slug": "hoppy-hills-1-10", "name": "Hoppy Hills 1-10", "category": "story", "category_label": "Story Level", "icon": "/assets/jumping-bunny/icons/badge-1-10.webp", "desc": "Complete level 1-10 in Story mode.", "awarded": 465398, "rate": 13.2, "world": "World 1", "guide_url": "/jumping-bunny/hoppy-hills/#level-funnel"},
+    {"id": 447151114722566, "slug": "hoppy-hills-champion", "name": "Hoppy Hills Champion", "category": "champions", "category_label": "World Champion", "icon": "/assets/jumping-bunny/icons/badge-hoppy-champion.webp", "desc": "Finished every level of Hoppy Hills (World 1).", "awarded": 416906, "rate": 11.8, "world": "World 1", "guide_url": "/jumping-bunny/hoppy-hills/"},
+    {"id": 1113036121449145, "slug": "snowy-summit-champion", "name": "Snowy Summit Champion", "category": "champions", "category_label": "World Champion", "icon": "/assets/jumping-bunny/icons/badge-snowy-champion.webp", "desc": "Finished every level of Snowy Summit (World 2).", "awarded": 53360, "rate": 1.7, "world": "World 2", "guide_url": "/jumping-bunny/snowy-summit/"},
+    {"id": 1896241428395104, "slug": "crystal-caves-champion", "name": "Crystal Caves Champion", "category": "champions", "category_label": "World Champion", "icon": "/assets/jumping-bunny/icons/badge-crystal-champion.webp", "desc": "Finished every level of Crystal Caves (World 3).", "awarded": 4350, "rate": 0.2, "world": "World 3", "guide_url": "/jumping-bunny/crystal-caves/"},
+    {"id": 3959775938862140, "slug": "party-time", "name": "Party Time!", "category": "party-holiday", "category_label": "Party & Holiday", "icon": "/assets/jumping-bunny/icons/badge-party-time.webp", "desc": "Played Party Mode for the first time.", "awarded": 209983, "rate": 5.7, "world": "Party Mode", "guide_url": "/jumping-bunny/party-mode-and-minigames/"},
+    {"id": 573893351411403, "slug": "winter-gift", "name": "Winter Gift", "category": "party-holiday", "category_label": "Party & Holiday", "icon": "/assets/jumping-bunny/icons/badge-winter-gift.webp", "desc": "Claimed the holiday reward: the Santa Hat and the Frozen Carrot.", "awarded": 60252, "rate": 1.9, "world": "Holiday Reward", "guide_url": "/jumping-bunny/codes-and-free-rewards/#winter-gift"}
+  ],
+  "game_passes": [
+    {"id": 2133483784, "name": "Storm DJ Starter Pack", "price": 299, "status": "Live", "type": "Cosmetic + 3 Skips", "icon": "/assets/jumping-bunny/icons/pass-storm-dj.webp", "desc": "Storm DJ suit, Pulse Mix carrot, plus 3 one-time Level Skips for eligible Story and co-op levels. Equip each item separately in Customize."},
+    {"id": 2116424055, "name": "Rainbow Suit", "price": 149, "status": "Live", "type": "Cosmetic Suit", "icon": "/assets/jumping-bunny/icons/pass-rainbow-suit.webp", "desc": "A shimmering rainbow bunny suit equipped through the Customize menu."},
+    {"id": 2116622621, "name": "100rbsupport", "price": 100, "status": "Live", "type": "Developer Support", "icon": "/assets/jumping-bunny/icons/pass-support-heart.webp", "desc": "Optional 100 Robux donation supporting SLSX updates; grants no gameplay boost."},
+    {"id": 2118398673, "name": "250rbsupport", "price": 250, "status": "Live", "type": "Developer Support", "icon": "/assets/jumping-bunny/icons/pass-support-heart.webp", "desc": "Optional 250 Robux donation supporting SLSX updates; grants no gameplay boost."},
+    {"id": 2117936656, "name": "500rb support", "price": 500, "status": "Live", "type": "Developer Support", "icon": "/assets/jumping-bunny/icons/pass-support-heart.webp", "desc": "Optional 500 Robux donation supporting SLSX updates; grants no gameplay boost."},
+    {"id": 2116622636, "name": "1000rb support", "price": 1000, "status": "Live", "type": "Developer Support", "icon": "/assets/jumping-bunny/icons/pass-support-heart.webp", "desc": "Optional 1,000 Robux donation supporting SLSX updates; grants no gameplay boost."},
+    {"id": 2117612742, "name": "10000rb support", "price": 10000, "status": "Live", "type": "Developer Support", "icon": "/assets/jumping-bunny/icons/pass-support-heart.webp", "desc": "Optional 10,000 Robux donation supporting SLSX updates; grants no gameplay boost."},
+    {"id": 2117282438, "name": "50.000support", "price": 50000, "status": "Live", "type": "Developer Support", "icon": "/assets/jumping-bunny/icons/pass-support-heart.webp", "desc": "Meme-tier 50,000 Robux donation where the developer jokes about finishing all islands and modes in one day."},
+    {"id": 2133193188, "name": "Eclipse Pack", "price": null, "status": "Off-sale", "type": "Bundle (Off-sale)", "icon": "/assets/jumping-bunny/icons/pass-eclipse-pack.webp", "desc": "Listed off-sale in the Roblox API: Eclipse Bunny with cosmic trail, Comet Carrot, 3 one-time Level Skips, and 1 co-op Boom a Friend use."},
+    {"id": 2117000133, "name": "Gold Suit (retired)", "price": null, "status": "Retired", "type": "Retired Cosmetic", "icon": "/assets/jumping-bunny/icons/pass-gold-suit.webp", "desc": "Retired golden bunny suit previously equipped in Customize; no longer purchasable."}
+  ],
+  "footer": {
+    "tagline": "Independent Roblox physics platformer wiki for Jumping Bunny (SLSX): 4 Story islands, 6 Party Mode games, all 15 official badges, and free Winter Gift unlocks.",
+    "disclaimer": "Unofficial fan guide hosted on Heartopia.Life. Not affiliated with SLSX or Roblox Corporation.",
+    "columns": [
+      {
+        "title": "Worlds & Guides",
+        "links": [
+          {"label": "Hub & Overview", "href": "/jumping-bunny/"},
+          {"label": "Controls & Beginner Guide", "href": "/jumping-bunny/controls-and-beginner-guide/"},
+          {"label": "World 1: Hoppy Hills (1-10)", "href": "/jumping-bunny/hoppy-hills/"},
+          {"label": "World 2: Snowy Summit", "href": "/jumping-bunny/snowy-summit/"},
+          {"label": "World 3: Crystal Caves & Island 4", "href": "/jumping-bunny/crystal-caves/"}
+        ]
+      },
+      {
+        "title": "Modes, Badges & Freebies",
+        "links": [
+          {"label": "Party Mode & 5 Minigames", "href": "/jumping-bunny/party-mode-and-minigames/"},
+          {"label": "All 15 Badges Tracker", "href": "/jumping-bunny/badges-and-tracker/"},
+          {"label": "Codes Status & Free Winter Gift", "href": "/jumping-bunny/codes-and-free-rewards/"},
+          {"label": "World Champion Badges", "href": "/jumping-bunny/badges-and-tracker/?cat=champions#badge-database"}
+        ]
+      }
+    ],
+    "official": [
+      {"label": "Play Jumping Bunny on Roblox", "href": "https://www.roblox.com/games/130940610813861/Jumping-Bunny"},
+      {"label": "SLSX Roblox Community", "href": "https://www.roblox.com/communities/35617513/SLSX"}
+    ],
+    "info": [
+      {"label": "About", "href": "/jumping-bunny/about/"},
+      {"label": "Contact", "href": "/jumping-bunny/contact/"},
+      {"label": "Privacy", "href": "/privacy/#jumping-bunny"},
+      {"label": "More games", "href": "/#more-games"}
+    ]
+  },
+  "pages": [
+    {
+      "slug": "",
+      "url": "/jumping-bunny/",
+      "title": "Jumping Bunny Guide & Wiki: Worlds, Minigames & Badges",
+      "description": "Complete Jumping Bunny Roblox guide (SLSX): PC controls HUD, all 4 Story islands, 5 new Bunny Arcade minigames, 15-badge tracker, and free Winter Gift.",
+      "h1": "Jumping Bunny Guide & Wiki",
+      "data_format": "hub",
+      "og_image": "/assets/jumping-bunny/promo/hero-winter-slide.webp",
+      "plain": false,
+      "footer": true,
+      "faqs": [
+        {"q": "Are there any active Jumping Bunny codes right now?", "a": "No. As of January 2, 2027, SLSX has not added a code redemption menu to Jumping Bunny, so there are 0 active promo codes. Instead, you can claim the free Winter Gift (Santa Hat and Frozen Carrot Skin) in Customize after joining the SLSX group, liking the game, and clearing 5 levels."},
+        {"q": "How many islands are in Jumping Bunny?", "a": "Jumping Bunny has 4 official Story islands as of the December 31 build: World 1 Hoppy Hills (levels 1-1 through 1-10), World 2 Snowy Summit Island, World 3 Crystal Caves Island, and World 4 Tropic Lagoon."},
+        {"q": "What are the 5 new minigames in Party Mode?", "a": "The December 26 Bunny Arcade update added Hot Potato, Knockout, Carrot King (hold the golden carrot for 20 seconds total), Floor Is Lava, and Ice Breaker across 15 new arenas alongside the original 8-player Deathmatch mode."},
+        {"q": "What is the rarest badge in Jumping Bunny?", "a": "Crystal Caves Champion (finishing every level of World 3) is the rarest badge at 0.2% (4,350 players), followed by Snowy Summit Champion at 1.7% (53,360 players) and Winter Gift at 1.9% (60,252 players)."},
+        {"q": "Does Jumping Bunny support controllers and co-op?", "a": "Yes. Jumping Bunny supports PC keyboard, mobile touch controls, and controllers, with up to 20 players per server and up to 8 players (or bots) in Party Mode lobbies."},
+        {"q": "How do you grab carrots or teammates on PC?", "a": "Press and hold E, S, Down Arrow, or Left Mouse Button (LMB) to grab carrots, ledges, or co-op partners, while using A/D to roll and W/Space/Up to jump."}
+      ]
+    },
+    {
+      "slug": "controls-and-beginner-guide",
+      "url": "/jumping-bunny/controls-and-beginner-guide/",
+      "title": "Jumping Bunny Controls & Beginner Physics Guide",
+      "description": "Every Jumping Bunny PC keybind (Roll, Jump, Grab, Respawn, Pause), controller tips, mid-air landing recovery, and your first 15-minute route to World 2.",
+      "h1": "Jumping Bunny Controls & Beginner Physics Guide",
+      "data_format": "beginner",
+      "og_image": "/assets/jumping-bunny/frames/controls-hud-hoppy.webp",
+      "plain": false,
+      "footer": true,
+      "faqs": [
+        {"q": "How do I stop tumbling after every jump in Jumping Bunny?", "a": "Use A/D (or Left/Right) while airborne to spin your bunny upright so both feet hit the platform first. Jumping slightly earlier on short ledges also gives you more room to stabilize."},
+        {"q": "What key grabs carrots and teammates on PC?", "a": "The live PC controls HUD lists four Grab bindings: E, S, Down Arrow, and Left Mouse Button (LMB). Hold any of them near an orange carrot or another bunny to latch on."},
+        {"q": "How do I hide the controls overlay or mute music?", "a": "Press Y to toggle the bottom-left tips box on or off, press M to toggle background music, and press R anytime you want an instant respawn without rolling off a ledge."}
+      ]
+    },
+    {
+      "slug": "hoppy-hills",
+      "url": "/jumping-bunny/hoppy-hills/",
+      "title": "Jumping Bunny Hoppy Hills (1-1 to 1-10) & Champion Guide",
+      "description": "Complete World 1 Hoppy Hills walkthrough with official clear-rate drop-offs from 1-1 (50.2%) to 1-10 (13.2%), co-op carrot grabs, and Champion badge tips.",
+      "h1": "Hoppy Hills (World 1): Levels 1-1 to 1-10 & Champion Guide",
+      "data_format": "location",
+      "og_image": "/assets/jumping-bunny/frames/hoppy-hills-gap-jump.webp",
+      "plain": false,
+      "footer": true,
+      "faqs": [
+        {"q": "How many levels are in Hoppy Hills?", "a": "World 1 Hoppy Hills contains 10 Story levels (1-1 through 1-10), each with its own official Roblox badge, plus the Hoppy Hills Champion badge once all 10 levels are finished."},
+        {"q": "Where do most players get stuck in Hoppy Hills?", "a": "Official badge completion rates show three main drop-offs: 1-1 to 1-2 (50.2% down to 39.3%), 1-4 to 1-5 (32.2% down to 26.1%), and the late stretch from 1-7 to 1-10 (22.6% down to 13.2%)."},
+        {"q": "Do Hoppy Hills clears count toward the free Winter Set?", "a": "Yes. The in-game Winter Set banner tracks level clears out of 5 alongside joining the SLSX Roblox group, so clearing levels 1-1 through 1-5 finishes the level requirement right inside World 1."}
+      ]
+    },
+    {
+      "slug": "snowy-summit",
+      "url": "/jumping-bunny/snowy-summit/",
+      "title": "Jumping Bunny Snowy Summit (World 2) Champion Guide",
+      "description": "Beat World 2 Snowy Summit Island in Jumping Bunny: navigate snow platforms, flip cleanly over silver spikes, follow red arrows, and join the 1.7% Champion club.",
+      "h1": "Snowy Summit (World 2): Winter Course & 1.7% Champion Guide",
+      "data_format": "location",
+      "og_image": "/assets/jumping-bunny/frames/world-snowy-summit.webp",
+      "plain": false,
+      "footer": true,
+      "faqs": [
+        {"q": "Why is Snowy Summit Champion so much rarer than Hoppy Hills Champion?", "a": "Only 1.7% of players (53,360 clears) hold Snowy Summit Champion compared with 11.8% for Hoppy Hills Champion because snow-covered ledges punish over-rolling directly into tightly placed spike clusters."},
+        {"q": "What do the wooden red arrow signs mean in Snowy Summit?", "a": "The red arrow signs placed beside snow-dusted pine trees mark the forward path across split ledges and blind jumps so you can pre-align your roll speed before leaving the platform."},
+        {"q": "Can I use Level Skips on Snowy Summit?", "a": "According to the Storm DJ Starter Pack description, Level Skips work in eligible Story and co-op levels, and individual in-run Skip Level popups cost 29 Robux if you hit a hard wall."}
+      ]
+    },
+    {
+      "slug": "crystal-caves",
+      "url": "/jumping-bunny/crystal-caves/",
+      "title": "Jumping Bunny Crystal Caves (0.2%) & Tropic Lagoon Guide",
+      "description": "Conquer World 3 Crystal Caves (0.2% Champion badge) under overhead minecart tracks, grab hidden cave carrots, and explore World 4 Tropic Lagoon beach routes.",
+      "h1": "Crystal Caves (World 3) & Tropic Lagoon (World 4) Guide",
+      "data_format": "location",
+      "og_image": "/assets/jumping-bunny/frames/world-crystal-caves.webp",
+      "plain": false,
+      "footer": true,
+      "faqs": [
+        {"q": "How rare is the Crystal Caves Champion badge?", "a": "Crystal Caves Champion is the rarest official badge in Jumping Bunny at 0.2% (4,350 players as of January 2, 2027), requiring completion of every World 3 cave course."},
+        {"q": "What makes Crystal Caves harder than Snowy Summit?", "a": "Crystal Caves combines floor spike pits with low ceilings and twisting overhead minecart tracks, punishing tall panic jumps that bounce your bunny straight downward into hazards."},
+        {"q": "Does World 4 Tropic Lagoon have a Champion badge yet?", "a": "No. Tropic Lagoon launched on December 19, 2026 as the 4th Story island with beach parkour routes, and as of January 2, 2027 no Tropic Lagoon Champion badge is listed in the official Roblox Badges API."}
+      ]
+    },
+    {
+      "slug": "party-mode-and-minigames",
+      "url": "/jumping-bunny/party-mode-and-minigames/",
+      "title": "Jumping Bunny Party Mode, 5 Minigames & Power-Ups",
+      "description": "All 6 Jumping Bunny Party Mode games across 15 arenas (Hot Potato, Knockout, Carrot King, Floor Is Lava, Ice Breaker, Deathmatch) plus all 5 power-up bubbles.",
+      "h1": "Party Mode, 5 New Minigames & Power-Ups Guide",
+      "data_format": "database",
+      "og_image": "/assets/jumping-bunny/promo/hero-minigames.webp",
+      "plain": false,
+      "footer": true,
+      "faqs": [
+        {"q": "How many players can join a Jumping Bunny Party Mode lobby?", "a": "Party Mode supports up to 8 players (you plus up to 7 friends), or you can queue into Quick Play and practice against bots while voting on the next arena."},
+        {"q": "How do you win Carrot King in Bunny Arcade?", "a": "Hold the golden carrot for 20 seconds total across the round. You do not need all 20 seconds in one unbroken streak, so stealing it back late still wins."},
+        {"q": "Which power-ups spawn in Party Mode Deathmatch?", "a": "The official Party Mode update lists 5 temporary bubble power-ups: Jetpack, Blaster, Balloon, Hot Potato Bomb, and Stalactite."}
+      ]
+    },
+    {
+      "slug": "badges-and-tracker",
+      "url": "/jumping-bunny/badges-and-tracker/",
+      "title": "Jumping Bunny All 15 Badges Database & Progress Tracker",
+      "description": "Searchable database of all 15 official Jumping Bunny Roblox badges with live clear rates, icons, and a zero-storage shareable completion checklist.",
+      "h1": "All 15 Jumping Bunny Badges & Progress Tracker",
+      "data_format": "database",
+      "og_image": "/assets/jumping-bunny/frames/world-crystal-caves.webp",
+      "plain": false,
+      "footer": true,
+      "faqs": [
+        {"q": "How many badges does Jumping Bunny have?", "a": "Jumping Bunny has 15 official Roblox badges as of January 2, 2027: 10 Hoppy Hills level badges (1-1 to 1-10), 3 World Champion badges, Party Time!, and Winter Gift."},
+        {"q": "Does the badge tracker save data to cookies or local storage?", "a": "No. Your checked badges are stored only in memory while the page is open. Click Copy Share Link to encode your progress into the URL query string (?done=...) with zero cookies or local storage."},
+        {"q": "Which badge should I unlock after Hoppy Hills 1-10?", "a": "Most players grab Party Time! (5.7%) by playing one quick Party Mode round and Winter Gift (1.9%) via the SLSX group + 5-level requirement before tackling Snowy Summit Champion (1.7%)."}
+      ]
+    },
+    {
+      "slug": "codes-and-free-rewards",
+      "url": "/jumping-bunny/codes-and-free-rewards/",
+      "title": "Jumping Bunny Codes Status, Free Winter Gift & Passes",
+      "description": "Jumping Bunny has 0 active codes (checked Jan 2, 2027). Claim the free Santa Hat & Frozen Carrot via Winter Set 5/5 + SLSX group, and compare all 10 passes.",
+      "h1": "Jumping Bunny Codes Status, Free Winter Gift & Game Passes",
+      "data_format": "codes",
+      "og_image": "/assets/jumping-bunny/frames/party-mode-free-rewards.webp",
+      "plain": false,
+      "footer": true,
+      "faqs": [
+        {"q": "Why can I not find a Codes button in Jumping Bunny?", "a": "SLSX has not added a promo code redemption box to Jumping Bunny as of January 2, 2027. Any site listing working letter codes for this experience is either fake or mixing it up with another Roblox game."},
+        {"q": "Why did joining SLSX alone not unlock my Santa Hat and Frozen Carrot?", "a": "Live gameplay shows a top-center Winter Set progress bar (Winter Set X/5: clear 5 levels + join SLSX). Join the SLSX group, like the game, finish 5 Story levels, then open Customize to claim both rewards."},
+        {"q": "Is the Storm DJ Starter Pack worth 299 Robux compared with individual skips?", "a": "A single in-run Skip Level popup costs 29 Robux (87 Robux for 3 skips), so the extra 212 Robux in the 299-Robux Storm DJ Starter Pack pays for the permanent Storm DJ suit and Pulse Mix carrot cosmetic."}
+      ]
+    },
+    {
+      "slug": "about",
+      "url": "/jumping-bunny/about/",
+      "title": "About This Jumping Bunny Guide Hub",
+      "description": "Editorial scope, official Roblox API verification method, gameplay capture standards, and correction policy for the Heartopia.Life Jumping Bunny hub.",
+      "h1": "About the Jumping Bunny Guide Hub",
+      "data_format": "other",
+      "og_image": "/assets/jumping-bunny/promo/hero-winter-slide.webp",
+      "plain": true,
+      "footer": false,
+      "faqs": []
+    },
+    {
+      "slug": "contact",
+      "url": "/jumping-bunny/contact/",
+      "title": "Contact the Jumping Bunny Guide Editors",
+      "description": "Report new Jumping Bunny islands, newly launched promo codes, Game Pass changes, or tracker bugs to the Heartopia.Life editorial team.",
+      "h1": "Contact Jumping Bunny Guide Editors",
+      "data_format": "other",
+      "og_image": "/assets/jumping-bunny/promo/hero-winter-slide.webp",
+      "plain": true,
+      "footer": false,
+      "faqs": []
+    }
+  ]
+}

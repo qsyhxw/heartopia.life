@@ -1,0 +1,513 @@
+/* Jumping Bunny Hub Layout — Edge-to-Edge Arcade Sky Hero & Elastic Grid (Hub Only) */
+.jb-hero-band {
+  width: 100%;
+  background: linear-gradient(135deg, #dff3ff 0%, #f7fafd 55%, #fff3df 100%);
+  border-bottom: 3px solid var(--jb-border);
+  padding: 26px 20px 30px;
+}
+
+.jb-hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.jb-hero-copy,
+.jb-hero-media {
+  min-width: 0;
+}
+
+.jb-status-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #ffffff;
+  border: 2px solid var(--jb-border);
+  border-radius: 14px;
+  box-shadow: var(--jb-shadow-sm);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--jb-ink);
+  margin-bottom: 12px;
+}
+
+.jb-status-tag {
+  background: var(--jb-pink);
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+}
+
+.jb-status-date {
+  white-space: nowrap;
+}
+
+.jb-hero-copy h1 {
+  margin: 0 0 10px;
+  font-family: var(--jb-font-display);
+  font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+  line-height: 1.12;
+  color: var(--jb-ink);
+}
+
+.jb-hero-lead {
+  margin: 0 0 16px;
+  font-size: 1.02rem;
+  color: var(--jb-muted);
+  max-width: 58ch;
+}
+
+.jb-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.jb-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.jb-kpi {
+  background: #ffffff;
+  border: 2px solid var(--jb-border);
+  border-radius: var(--jb-radius-sm);
+  box-shadow: var(--jb-shadow-sm);
+  padding: 9px 11px;
+}
+
+.jb-kpi strong {
+  display: block;
+  font-family: var(--jb-font-display);
+  font-size: 1.18rem;
+  line-height: 1.15;
+  color: var(--jb-ink);
+}
+
+.jb-kpi span {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--jb-muted);
+}
+
+.jb-hero-art-card {
+  background: #ffffff;
+  border: 3px solid var(--jb-border);
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--jb-border);
+  overflow: hidden;
+}
+
+.jb-hero-art-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: cover;
+}
+
+.jb-funnel-preview {
+  padding: 14px 16px;
+  background: var(--jb-dark);
+  color: #f8fafc;
+}
+
+.jb-funnel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.jb-funnel-title {
+  font-family: var(--jb-font-display);
+  font-size: 0.94rem;
+  color: #ffffff;
+}
+
+.jb-funnel-link {
+  color: var(--jb-dark-link);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.jb-funnel-link:hover {
+  color: #ffffff;
+}
+
+.jb-funnel-rows {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.jb-funnel-step {
+  background: #1b2845;
+  border: 1.5px solid #3c5483;
+  border-radius: 8px;
+  padding: 7px 8px;
+  text-align: center;
+}
+
+.jb-funnel-step strong {
+  display: block;
+  font-family: var(--jb-font-display);
+  font-size: 1rem;
+  color: #ffd166;
+}
+
+.jb-funnel-step span {
+  display: block;
+  font-size: 0.72rem;
+  color: #dce7f7;
+  line-height: 1.25;
+}
+
+/* Hub Content Container */
+.jb-hub-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 26px 20px 52px;
+}
+
+.jb-hub-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.jb-hub-section-head h2 {
+  margin: 0;
+  font-family: var(--jb-font-display);
+  font-size: 1.48rem;
+  color: var(--jb-ink);
+}
+
+.jb-hub-section-head p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--jb-muted);
+  font-weight: 600;
+}
+
+/* Elastic Entry Grid (v3.144: 2 featured cards on top + balanced multi-column grid below) */
+.jb-featured-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.jb-entries-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.jb-hub-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--jb-surface);
+  border: 2px solid var(--jb-border);
+  border-radius: var(--jb-radius);
+  box-shadow: var(--jb-shadow);
+  text-decoration: none;
+  color: var(--jb-ink);
+  min-width: 0;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.jb-hub-card:hover {
+  background: var(--jb-cream);
+  transform: translate(-1px, -1px);
+  color: var(--jb-ink);
+}
+
+.jb-hub-card--featured {
+  background: var(--jb-cream);
+  border-width: 2.5px;
+}
+
+.jb-hub-card--featured:hover {
+  background: #ffefd2;
+}
+
+.jb-hub-card-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 2px solid var(--jb-border);
+  background: #ffffff;
+  object-fit: cover;
+  display: block;
+}
+
+.jb-hub-card-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.jb-hub-card-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--jb-sky-soft);
+  color: var(--jb-link);
+  border: 1.5px solid var(--jb-border);
+  margin-bottom: 6px;
+}
+
+.jb-hub-card--featured .jb-hub-card-badge {
+  background: var(--jb-pink);
+  color: #ffffff;
+}
+
+.jb-hub-card-title {
+  display: block;
+  font-family: var(--jb-font-display);
+  font-size: 1.08rem;
+  line-height: 1.25;
+  color: var(--jb-ink);
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.jb-hub-card-desc {
+  display: block;
+  font-size: 0.89rem;
+  color: var(--jb-muted);
+  line-height: 1.48;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* Updates & Worlds Strip */
+.jb-updates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.jb-update-card {
+  background: var(--jb-bg);
+  border: 2px solid var(--jb-border);
+  border-radius: var(--jb-radius-sm);
+  box-shadow: var(--jb-shadow-sm);
+  padding: 15px 16px;
+  min-width: 0;
+}
+
+.jb-update-date {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--jb-dark);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.jb-update-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.04rem;
+}
+
+.jb-update-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--jb-muted);
+}
+
+.jb-worlds-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.jb-world-tile {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 2px solid var(--jb-border);
+  border-radius: var(--jb-radius-sm);
+  box-shadow: var(--jb-shadow-sm);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--jb-ink);
+  min-width: 0;
+}
+
+.jb-world-tile:hover {
+  background: var(--jb-cream);
+  color: var(--jb-ink);
+}
+
+.jb-world-tile img {
+  display: block;
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-bottom: 2px solid var(--jb-border);
+}
+
+.jb-world-tile-body {
+  padding: 12px;
+}
+
+.jb-world-tile-title {
+  display: block;
+  font-family: var(--jb-font-display);
+  font-size: 0.98rem;
+  color: var(--jb-ink);
+  margin-bottom: 4px;
+}
+
+.jb-world-tile-meta {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--jb-pink);
+  margin-bottom: 4px;
+}
+
+.jb-world-tile-desc {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--jb-muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 960px) {
+  .jb-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .jb-entries-grid,
+  .jb-updates-grid,
+  .jb-worlds-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .jb-hero-band {
+    padding: 12px 14px 14px;
+  }
+
+  .jb-hero-inner {
+    gap: 12px;
+  }
+
+  .jb-status-pill {
+    padding: 3px 9px;
+    font-size: 0.74rem;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  .jb-hero-copy h1 {
+    font-size: 1.55rem;
+    margin-bottom: 6px;
+  }
+
+  .jb-hero-lead {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+
+  .jb-hero-ctas {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .jb-hero-ctas .jb-btn {
+    min-height: 44px;
+    padding: 6px 11px;
+    font-size: 0.84rem;
+  }
+
+  .jb-hub-main {
+    padding: 14px 14px 40px;
+  }
+
+  .jb-kpi-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .jb-kpi {
+    padding: 6px 5px;
+    text-align: center;
+  }
+
+  .jb-kpi strong {
+    font-size: 0.92rem;
+  }
+
+  .jb-kpi span {
+    font-size: 0.68rem;
+  }
+
+  .jb-funnel-preview {
+    padding: 9px 10px;
+  }
+
+  .jb-funnel-head {
+    margin-bottom: 6px;
+  }
+
+  .jb-funnel-rows {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .jb-funnel-step {
+    padding: 4px 3px;
+  }
+
+  .jb-funnel-step strong {
+    font-size: 0.84rem;
+  }
+
+  .jb-funnel-step span {
+    font-size: 0.64rem;
+  }
+
+  .jb-hero-art-card img {
+    max-height: 140px;
+  }
+
+  .jb-featured-row,
+  .jb-entries-grid,
+  .jb-updates-grid,
+  .jb-worlds-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
