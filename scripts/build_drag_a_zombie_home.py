@@ -1332,7 +1332,7 @@ def build_about(page: dict) -> str:
   <h2>How Guides &amp; Numbers Are Verified</h2>
   <ul>
     <li><strong>Official Roblox metadata:</strong> Experience IDs (Place <code>{esc(PAGES_DATA["place_id"])}</code>, Universe <code>{esc(PAGES_DATA["universe_id"])}</code>), official PC controls, server limits, weekly update timestamps, and anti-cheat rules are read directly from the official Roblox API and experience listing.</li>
-    <li><strong>Gameplay footage &amp; community-reported data:</strong> Live HUD captures confirm core UI elements such as the Rebirth 1 banner (<code>$1.2M</code>, Fatty, and Bruiser) and pen slot counters, while weapon skill trees, perk prices, zone unlock levels (Level 13 and Level 33 gates), pen expansion costs, Rebirth 2 targets (<code>~$15M</code>, Watcher, and <code>$690+/s</code> Brawler), and Lost Presents rewards are compiled from community-reported gameplay runs and labeled accordingly.</li>
+    <li><strong>Gameplay footage &amp; community-reported data:</strong> Live HUD captures confirm core UI elements such as the Rebirth 1 banner (<code>$1.2M</code>, Fatty, and Bruiser) and pen slot counters, while weapon skill trees, perk prices, zone unlock levels (Level 13 and Level 33 gates), zombie <code>$/s</code> income ranges, pen expansion costs, Rebirth 2 targets (<code>~$15M</code>, Watcher, and <code>$690+/s</code> Brawler), and Lost Presents rewards are compiled from community-reported gameplay runs and labeled accordingly.</li>
     <li><strong>Weekly update coverage:</strong> Because Drag a Zombie Home receives weekly updates, pages list their latest verification date at the top and separate official facts from community-reported balance tiers.</li>
   </ul>
 </section>
