@@ -64,8 +64,15 @@ body.dzh-theme *::after {
 }
 
 :where(body.dzh-theme a:focus-visible, body.dzh-theme button:focus-visible, body.dzh-theme input:focus-visible, body.dzh-theme select:focus-visible, body.dzh-theme summary:focus-visible) {
+  outline: 3px solid var(--dzh-night);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+:where(.dzh-header a:focus-visible, .dzh-header button:focus-visible, .dzh-hero-band a:focus-visible, .dzh-hero-band button:focus-visible, .site-footer a:focus-visible) {
   outline: 3px solid var(--dzh-amber);
   outline-offset: 2px;
+  box-shadow: none;
 }
 
 .dzh-skip {

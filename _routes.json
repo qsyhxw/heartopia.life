@@ -2,6 +2,7 @@
   "version": 1,
   "include": [
     "/ads.txt",
+    "/data/drag-a-zombie-home-pages.json",
     "/scripts",
     "/scripts/*",
     "/tests",

@@ -58,8 +58,8 @@
       }, 3500);
     }
     function tryExecCommand() {
+      var ta = document.createElement("textarea");
       try {
-        var ta = document.createElement("textarea");
         ta.value = text;
         ta.setAttribute("readonly", "readonly");
         ta.style.position = "fixed";
@@ -68,7 +68,6 @@
         ta.focus();
         ta.select();
         var ok = document.execCommand("copy") === true;
-        document.body.removeChild(ta);
         if (ok) {
           markSuccess();
         } else {
@@ -76,6 +75,8 @@
         }
       } catch (_err) {
         markManual();
+      } finally {
+        if (ta.parentNode) ta.parentNode.removeChild(ta);
       }
     }
     if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
@@ -304,20 +305,25 @@
       var effRate = baseIncome * mult * pass;
       var hourly = effRate * 3600;
       var remaining = Math.max(0, targetCost - curCash);
-      var etaSec = effRate > 0 ? remaining / effRate : Infinity;
+      var etaSec = remaining === 0 ? 0 : (effRate > 0 ? remaining / effRate : Infinity);
 
       outRate.textContent = fmtCash(effRate) + "/s";
       outHour.textContent = fmtCash(hourly) + "/hr";
       outEta.textContent = fmtDuration(etaSec);
 
-      if (effRate <= 0) {
+      if (remaining === 0 && effRate <= 0) {
+        outVerdict.textContent = "Your current banked cash already covers the selected target. Enter your pen $/s to estimate higher milestones.";
+      } else if (effRate <= 0) {
         outVerdict.textContent = "Enter your current pen $/s above to estimate milestone wait times and Rebirth 1 payback.";
       } else if (mult === 1) {
-        var r1Sec = Math.max(0, 1200000 - curCash) / effRate;
+        var r1Rem = Math.max(0, 1200000 - curCash);
+        var r1Sec = r1Rem === 0 ? 0 : r1Rem / effRate;
         var postRate = effRate * 2;
         outVerdict.textContent =
-          "At " + fmtCash(effRate) + "/s, $1.2M Rebirth 1 takes " + fmtDuration(r1Sec) +
-          ". Rebirthing immediately doubles future base earnings to " + fmtCash(postRate) +
+          (r1Rem === 0
+            ? "Your banked cash already covers $1.2M Rebirth 1. "
+            : "At " + fmtCash(effRate) + "/s, $1.2M Rebirth 1 takes " + fmtDuration(r1Sec) + ". ") +
+          "Rebirthing immediately doubles future base earnings to " + fmtCash(postRate) +
           "/s (plus +1 pen slot and 5x XP Rush to Lv. 22), beating a $4M pen slot purchase.";
       } else {
         outVerdict.textContent =
@@ -330,7 +336,7 @@
         for (var i = 0; i < MILESTONES.length; i++) {
           var m = MILESTONES[i];
           var rem = Math.max(0, m.cost - curCash);
-          var sec = effRate > 0 ? rem / effRate : Infinity;
+          var sec = rem === 0 ? 0 : (effRate > 0 ? rem / effRate : Infinity);
           var tr = document.createElement("tr");
           var td1 = document.createElement("td");
           td1.textContent = m.name;
@@ -354,9 +360,13 @@
       if (shouldSync) syncCalcUrl(presetKey || "");
     }
 
+    function hasPreset(name) {
+      return Boolean(name) && Object.prototype.hasOwnProperty.call(PRESETS, name);
+    }
+
     function applyPreset(name, shouldSync) {
+      if (!hasPreset(name)) return false;
       var p = PRESETS[name];
-      if (!p) return false;
       incomeEl.value = String(p.income);
       cashEl.value = String(p.cash);
       setSelectSafe(multEl, p.mult);
@@ -368,8 +378,10 @@
 
     var qp = new URLSearchParams(window.location.search);
     var loadedPreset = qp.get("preset");
-    if (loadedPreset && PRESETS[loadedPreset]) {
+    if (hasPreset(loadedPreset)) {
       applyPreset(loadedPreset, false);
+    } else {
+      loadedPreset = "";
     }
     if (qp.has("inc")) {
       var incV = Number(qp.get("inc"));

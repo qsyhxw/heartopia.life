@@ -3,7 +3,7 @@ export default {
     const url = new URL(request.url);
     let pathname;
     try { pathname = decodeURIComponent(url.pathname); } catch { return new Response('Not found', {status:404}); }
-    if (/(^|\/)\./.test(pathname) || /^\/(?:scripts|tests|config|src|outputs|_private|_tmp[^/]*)(?:\/|$)/i.test(pathname) || /\.(?:md|mjs|py|toml|ya?ml)$/i.test(pathname)) {
+    if (/(^|\/)\./.test(pathname) || pathname.toLowerCase() === '/data/drag-a-zombie-home-pages.json' || /^\/(?:scripts|tests|config|src|outputs|_private|_tmp[^/]*)(?:\/|$)/i.test(pathname) || /\.(?:md|mjs|py|toml|ya?ml)$/i.test(pathname)) {
       return new Response('Not found', {status:404, headers:{'Content-Type':'text/plain; charset=utf-8','X-Content-Type-Options':'nosniff'}});
     }
     if (pathname === '/ads.txt') {

@@ -374,7 +374,7 @@ def build_hub(page: dict) -> str:
         <div class="dzh-metric-box"><strong>{esc(s["playing"])}</strong><span>Playing snapshot</span></div>
         <div class="dzh-metric-box"><strong>{esc(s["visits"])}</strong><span>Total visits</span></div>
         <div class="dzh-metric-box"><strong>{esc(s["rebirth_1_cash"])}</strong><span>Rebirth 1 cash</span></div>
-        <div class="dzh-metric-box"><strong>{esc(s["active_codes"])} Codes</strong><span>15-step winter event</span></div>
+        <div class="dzh-metric-box"><strong>{esc(s["active_codes"])} Codes (Jan 1)</strong><span>No code box · 15-step event</span></div>
       </div>
     </div>
     <div class="dzh-hero-visual">
@@ -453,6 +453,8 @@ def build_hub(page: dict) -> str:
     <p><strong>Drag a Zombie Home</strong> is a free-to-play Roblox combat and tycoon simulation developed by <strong>Press Cult</strong> (released December 5, 2026; weekly content updates; up to 12 players per server). Instead of surviving waves, you stun zombies with weapon combos and parries, press <code>G</code> to drag them back to your base pen, and collect passive cash per second to fund stronger weapons, perks, and Rebirths. <a href="{esc(PAGES_DATA["roblox_url"])}" rel="noopener noreferrer" target="_blank">Launch Drag a Zombie Home on Roblox</a> or check the <a href="{esc(PAGES_DATA["group_url"])}" rel="noopener noreferrer" target="_blank">Press Cult Roblox Group</a> for weekly patch notes.</p>
   </section>
 
+  <div id="heartopia_in_content_3" class="dzh-ad-slot"></div>
+
   {faq_html}
 </div>
 </main>"""
@@ -525,7 +527,7 @@ def build_beginner(page: dict) -> str:
 
 <section id="controls" class="dzh-section">
   <h2>Complete PC &amp; Mobile Controls</h2>
-  <p>Official PC bindings come directly from the Press Cult Roblox experience description. Mobile players use the dedicated right-hand radial skill ring, dodge shield icon, and grab/drop toggle shown in the combat HUD below.</p>
+  <p>The nine core combat and menu bindings below come directly from the official Press Cult Roblox experience description, while the <code>1</code> weapon-equip step and <code>Shift</code> sprint distinction reflect in-game gameplay verification. Mobile players use the dedicated right-hand radial skill ring, dodge shield icon, and grab/drop toggle shown in the combat HUD below.</p>
   <div class="dzh-table-wrap">
     <table class="dzh-table">
       <thead>
@@ -590,6 +592,8 @@ def build_beginner(page: dict) -> str:
     <li><strong>Ignoring daily Lost Presents quests:</strong> Breaking 35 ice blocks on the forest walls as you walk past pays 270 presents toward free cosmetics and the Santa Hat (15 presents). See the <a href="/drag-a-zombie-home/codes-and-lost-presents/">Codes &amp; Lost Presents guide</a>.</li>
   </ul>
 </section>
+
+<div id="heartopia_in_content_3" class="dzh-ad-slot"></div>
 
 {faq_html}
 {render_related(["weapons-and-perks", "zombies-and-zones", "rebirth-calculator"])}
@@ -656,8 +660,8 @@ def build_weapons(page: dict) -> str:
 </div>
 
 <div class="dzh-answer-box">
-  <span class="dzh-answer-kicker">Best Weapon &amp; Perk Progression</span>
-  <p>Follow the shortest damage-per-dollar path: <strong>Knuckles + Leaping Kick ($900)</strong> &rarr; <strong>Dagger ($40,000)</strong> &rarr; <strong>Rebirth 1 ($1.2M)</strong> &rarr; <strong>Katana (skills $100K-$400K) + Long Dash ($200K)</strong> &rarr; <strong>Greatsword ($7,000,000) + Drag 2 Zombies ($5,000,000)</strong>. Search or filter all {len(items)} verified weapons and perks below.</p>
+  <span class="dzh-answer-kicker">Recommended Weapon &amp; Perk Progression</span>
+  <p>Recommended upgrade path based on live shop prices observed on January 1, 2027: <strong>Knuckles + Leaping Kick ($900)</strong> &rarr; <strong>Dagger ($40,000)</strong> &rarr; <strong>Rebirth 1 ($1.2M)</strong> &rarr; <strong>Katana (skills $100K-$400K) + Long Dash ($200K)</strong> &rarr; <strong>Greatsword ($7,000,000) + Drag 2 Zombies ($5,000,000)</strong>. Search or filter all {len(items)} verified weapons and perks below.</p>
 </div>
 
 {action_strip}
@@ -749,6 +753,8 @@ def build_weapons(page: dict) -> str:
     {figure_frame("/assets/drag-a-zombie-home/frames/snowy-zone-drag.webp", "Player carrying a large red brute zombie across the upper snowy zone bridge with expanded skill HUD", "Once you unlock Drag 2 Zombies ($5M) and expanded slots, high-zone hauls scale your cash per hour dramatically.")}
   </div>
 </section>
+
+<div id="heartopia_in_content_3" class="dzh-ad-slot"></div>
 
 {faq_html}
 {render_related(["rebirth-calculator", "zombies-and-zones", "beginner-guide"])}
@@ -925,6 +931,8 @@ def build_zones(page: dict) -> str:
   </div>
 </section>
 
+<div id="heartopia_in_content_3" class="dzh-ad-slot"></div>
+
 {faq_html}
 {render_related(["rebirth-calculator", "weapons-and-perks", "beginner-guide"])}
 </main>"""
@@ -977,7 +985,7 @@ def build_rebirth(page: dict) -> str:
 
 <section id="dzh-rebirth-calc" class="dzh-section">
   <h2>Interactive Rebirth &amp; Milestone Income Calculator</h2>
-  <p>Pick a preset matching your stage or type your current pen $/s and cash. Click <strong>Copy Share Link</strong> to bookmark or share your exact setup—no cookies or local storage required.</p>
+  <p>Pick a preset matching your stage or type your current pen $/s and cash. Enter your <strong>unboosted base $/s</strong> to model Rebirth and 2x Cash Gamepass multipliers—or if your overhead pen sign already displays boosted earnings, leave both multiplier dropdowns at <strong>1x</strong> so you do not double-count. Click <strong>Copy Share Link</strong> to bookmark or share your setup with zero cookies or local storage.</p>
 
   <div class="dzh-btn-row" aria-label="Calculator presets">
     <button type="button" class="dzh-btn dzh-btn-ghost" data-preset="starter-pen">Starter Pen ($18/s)</button>
@@ -988,7 +996,7 @@ def build_rebirth(page: dict) -> str:
 
   <div class="dzh-controls">
     <div class="dzh-field">
-      <label for="calc-income">Base Pen Income ($/s)</label>
+      <label for="calc-income">Pen Income ($/s — base, or use 1x if boosted)</label>
       <input id="calc-income" type="number" min="0" step="1" value="620">
     </div>
     <div class="dzh-field">
@@ -1074,7 +1082,7 @@ def build_rebirth(page: dict) -> str:
   <h2>Rebirth 1 vs. Rebirth 2 Requirements &amp; Reset Rules</h2>
   <div class="dzh-media-grid">
     {figure_frame("/assets/drag-a-zombie-home/frames/rebirth-req-hud.webp", "In-game HUD banner displaying REBIRTH $1.2M, FATTY, and BRUISER requirements above captured pen zombies", "Live in-game Rebirth 1 tracker confirming the $1.2M cash target alongside Fatty and Bruiser captures.", loading="eager")}
-    {figure_frame("/assets/drag-a-zombie-home/frames/pen-full-income.webp", "Full 6/6 zombie pen generating $178/s with $18.6K ready on the golden pad", "Read your live $/s figure on your pen sign and plug it into the calculator above to plan your Rebirth window.")}
+    {figure_frame("/assets/drag-a-zombie-home/frames/pen-full-income.webp", "Full 6/6 zombie pen generating $178/s with $18.6K ready on the golden pad", "Plug your pen $/s into the calculator above (keep multipliers at 1x if your pen sign already includes active boosts).")}
   </div>
   <div class="dzh-table-wrap">
     <table class="dzh-table">
@@ -1102,7 +1110,12 @@ def build_rebirth(page: dict) -> str:
       </tbody>
     </table>
   </div>
-  <h3>Fastest 10-Minute Recovery After Rebirth 1</h3>
+</section>
+
+<div id="heartopia_in_content_2" class="dzh-ad-slot"></div>
+
+<section id="rebirth-recovery" class="dzh-section">
+  <h2>Fastest 10-Minute Recovery After Rebirth 1</h2>
   <ol>
     <li><strong>Abuse 5x XP Rush immediately:</strong> Right after resetting to Level 1, defeat 2-3 quick forest zombies to hit Level 5+ speed, then knock down a Fatty or Bruiser to leap straight toward Level 11-13.</li>
     <li><strong>Buy Dagger ($40K) before spending on perks:</strong> With 2x Money active, filling 7 pen slots with Misty zombies funds Dagger in minutes.</li>
@@ -1114,7 +1127,7 @@ def build_rebirth(page: dict) -> str:
   </div>
 </section>
 
-<div id="heartopia_in_content_2" class="dzh-ad-slot"></div>
+<div id="heartopia_in_content_3" class="dzh-ad-slot"></div>
 
 {faq_html}
 {render_related(["zombies-and-zones", "weapons-and-perks", "beginner-guide"])}
@@ -1287,10 +1300,12 @@ def build_codes(page: dict) -> str:
 <section id="script-warning" class="dzh-section">
   <h2>Where Future Codes Will Drop &amp; Official Anti-Script Warning</h2>
   <div class="dzh-callout dzh-callout-warn">
-    <strong>Official Ban Warning:</strong> The Press Cult Roblox game page states verbatim: <strong>&ldquo;Cheats and scripts = ban.&rdquo;</strong> Do not paste third-party auto-farm or kill-aura scripts into executors—getting banned wipes your entire pen and Rebirth multiplier.
+    <strong>Official Ban Warning:</strong> The Press Cult Roblox game page states verbatim: <strong>&ldquo;Cheats and scripts = ban.&rdquo;</strong> Avoid third-party auto-farm or kill-aura scripts and exploit hubs to keep your Roblox account in good standing.
   </div>
   <p>Press Cult ships weekly updates (most recently updated December 31, 2026). Whenever a promo code box is added, new codes will appear on the <a href="{esc(PAGES_DATA["roblox_url"])}" rel="noopener noreferrer" target="_blank">official Drag a Zombie Home Roblox page</a> and the <a href="{esc(PAGES_DATA["group_url"])}" rel="noopener noreferrer" target="_blank">Press Cult Roblox Group</a>. This page checks those official sources and will publish verified active codes immediately when released.</p>
 </section>
+
+<div id="heartopia_in_content_3" class="dzh-ad-slot"></div>
 
 {faq_html}
 {render_related(["beginner-guide", "rebirth-calculator", "weapons-and-perks"])}

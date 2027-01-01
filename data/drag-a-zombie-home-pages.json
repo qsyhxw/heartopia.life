@@ -95,9 +95,9 @@
   "latest_updates": [
     {
       "date": "2027-01-01",
-      "title": "Rebirth Calculator & Rebirth 1/2 Requirements Verified",
+      "title": "Rebirth 1 HUD & Community-Reported Rebirth 2 Guide",
       "href": "/drag-a-zombie-home/rebirth-calculator/",
-      "summary": "Confirmed $1.2M + Fatty ($68+/s) + Bruiser ($87+/s) HUD check for Rebirth 1, 5x XP Rush to Lv.22, and Rebirth 2 Watcher/Brawler targets."
+      "summary": "HUD-confirmed $1.2M + Fatty + Bruiser Rebirth 1 checklist (community-reported $68+/s & $87+/s thresholds), 5x XP Rush to Lv.22, and community-reported Rebirth 2 targets."
     },
     {
       "date": "2027-01-01",
@@ -394,7 +394,7 @@
     {"step": 15, "reward": "Gift Hunter (Final Reward)", "req": "Step 15 milestone", "notes": "Top completion reward before the event closes around January 19, 2027."}
   ],
   "daily_quests": [
-    {"quest": "Break 35 Ice Blocks on forest walls", "presents": 270, "tip": "Hit blue ice crystals while running past forest perimeter walls; highest payout per minute."},
+    {"quest": "Break 35 Ice Blocks on forest walls", "presents": 270, "tip": "Hit blue ice crystals while running past forest perimeter walls; highest single-quest payout (270 of 450 daily presents)."},
     {"quest": "Drag 8 zombies home in one day", "presents": 130, "tip": "Small First Forest zombies count equally—clear fast if you only need quest credit."},
     {"quest": "Find 10 Presents in one day", "presents": 50, "tip": "Walk over dropped presents near red sacks and Santa's sleigh path."}
   ],

@@ -121,8 +121,11 @@ def verify_pages() -> None:
             require("heartopia_in_content" not in html, f"Trust page {rel} must have ZERO ad slots")
         else:
             require(has_nitro and has_create_ad, f"Regular page {rel} missing NitroPay baseline")
-            for slot in ("heartopia_in_content", "heartopia_in_content_2"):
-                require(f'id="{slot}"' in html, f"Regular page {rel} missing slot {slot}")
+            configured_slots = re.findall(r"createAd\('(heartopia_in_content[^']*)'", html)
+            require(len(configured_slots) == 3, f"Expected 3 configured in-content ad slots in {rel}, got {configured_slots}")
+            for slot in configured_slots:
+                hits = len(re.findall(rf'id="{re.escape(slot)}"', html))
+                require(hits == 1, f"Regular page {rel} expected exactly 1 DOM slot id='{slot}', got {hits}")
         require("G-FRJ91G3VRR" in html, f"Missing GA4 in {rel}")
         require("c26db431-b7f2-41af-8453-25f9017d12ff" in html, f"Missing Umami in {rel}")
 
