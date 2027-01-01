@@ -40,6 +40,8 @@
     "幻彩": "Iridescent",
     "彩虹": "Rainbow",
     "米白": "Ivory",
+    "奶油色": "Cream",
+    "奶油": "Cream",
     "米色": "Beige",
     "浅棕": "Beige",
     "淺棕": "Beige",
@@ -88,7 +90,7 @@
   "enColors": [
     "Classic", "Golden", "Gold", "Silver", "Light Green", "Deep Green", "Yellow-Green",
     "Sky Blue", "Light Blue", "Deep Blue", "Blue-Purple", "Light Purple", "Deep Purple",
-    "Peach-Green", "Iridescent", "Rainbow", "Ivory", "Beige", "White", "Black", "Gray", "Grey",
+    "Peach-Green", "Iridescent", "Rainbow", "Ivory", "Cream", "Beige", "White", "Black", "Gray", "Grey",
     "Red", "Crimson", "Orange", "Yellow", "Green", "Cyan", "Teal", "Blue", "Purple", "Pink", "Brown"
   ],
   "areas": [
@@ -134,6 +136,9 @@
     { "patterns": ["游艇", "遊艇", "小船", "船"], "value": "boat" },
     { "patterns": ["咖啡厅", "咖啡廳", "咖啡店", "美食广场", "美食廣場"], "value": "café" },
     { "patterns": ["咖啡桌", "餐桌"], "value": "café table" },
+    { "patterns": ["野餐桌", "木桌"], "value": "picnic table" },
+    { "patterns": ["舞台", "舞臺"], "value": "stage" },
+    { "patterns": ["钢琴", "鋼琴"], "value": "piano" },
     { "patterns": ["尖塔", "小塔"], "value": "rooftop turret" },
     { "patterns": ["购物车", "購物車", "推车", "推車"], "value": "shopping cart" },
     { "patterns": ["窗户", "窗戶", "窗口"], "value": "window" },
