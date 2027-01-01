@@ -1,0 +1,525 @@
+{
+  "game": "Drag a Zombie Home",
+  "slug": "drag-a-zombie-home",
+  "hub_url": "/drag-a-zombie-home/",
+  "brand_title": "Drag a Zombie Home",
+  "subtitle": "ZOMBIES, WEAPONS & REBIRTH",
+  "developer": "Press Cult",
+  "group_id": "396343611",
+  "group_url": "https://www.roblox.com/communities/396343611/Press-Cult",
+  "roblox_url": "https://www.roblox.com/games/110301899020581/Drag-a-Zombie-Home",
+  "place_id": "110301899020581",
+  "universe_id": "10781594103",
+  "platform": "Roblox (PC, Mobile, Console)",
+  "price": "Free-to-Play",
+  "updated": "2027-01-01",
+  "updated_long": "January 1, 2027",
+  "version_label": "Winter Lost Presents Update (Dec 31, 2026)",
+  "contact_email": "contact@heartopia.life",
+  "stats_snapshot": {
+    "playing": "24.7K",
+    "visits": "4.41M+",
+    "favorites": "26.9K+",
+    "likes_pct": "86.6%",
+    "max_players": 12,
+    "starter_pen_slots": 6,
+    "active_codes": 0,
+    "event_steps": 15,
+    "daily_presents": 450,
+    "rebirth_1_cash": "$1.2M"
+  },
+  "nav": [
+    {"slug": "", "label": "Home", "href": "/drag-a-zombie-home/"},
+    {"slug": "beginner-guide", "label": "Beginner", "href": "/drag-a-zombie-home/beginner-guide/"},
+    {"slug": "weapons-and-perks", "label": "Weapons & Perks", "href": "/drag-a-zombie-home/weapons-and-perks/"},
+    {"slug": "zombies-and-zones", "label": "Zones & Zombies", "href": "/drag-a-zombie-home/zombies-and-zones/"},
+    {"slug": "rebirth-calculator", "label": "Rebirth Calc", "href": "/drag-a-zombie-home/rebirth-calculator/"},
+    {"slug": "codes-and-lost-presents", "label": "Codes & Event", "href": "/drag-a-zombie-home/codes-and-lost-presents/"}
+  ],
+  "hub_cards": [
+    {
+      "id": "card-rebirth",
+      "title": "Rebirth Calculator & $1.2M Plan",
+      "href": "/drag-a-zombie-home/rebirth-calculator/",
+      "icon": "/assets/drag-a-zombie-home/icons/pen-cash.webp",
+      "badge": "Tool + Guide",
+      "desc": "Live pen $/s countdown to $1.2M Rebirth 1 (Fatty + Bruiser), Rebirth 2 prep, and shareable presets.",
+      "featured": true
+    },
+    {
+      "id": "card-weapons",
+      "title": "Weapons, Skills & Perks Database",
+      "href": "/drag-a-zombie-home/weapons-and-perks/",
+      "icon": "/assets/drag-a-zombie-home/icons/heavy-blade.webp",
+      "badge": "Filterable DB",
+      "desc": "Compare Knuckles, Dagger ($40K), Katana, Greatsword ($7M), Early Access Axe, and all 7 Perks.",
+      "featured": true
+    },
+    {
+      "id": "card-zones",
+      "title": "Zones, Zombies & Pen Income Table",
+      "href": "/drag-a-zombie-home/zombies-and-zones/",
+      "icon": "/assets/drag-a-zombie-home/icons/zone-signpost.webp",
+      "badge": "Zone DB",
+      "desc": "Income tiers from $2/s First Forest up through Misty Forest, Lv.13 Gate, and Lv.33 Sky Islands.",
+      "featured": false
+    },
+    {
+      "id": "card-codes",
+      "title": "Codes Status & Lost Presents (15 Steps)",
+      "href": "/drag-a-zombie-home/codes-and-lost-presents/",
+      "icon": "/assets/drag-a-zombie-home/icons/lost-present.webp",
+      "badge": "0 Codes / Event",
+      "desc": "Verified no-code-box status, anti-script ban warning, free Santa Hat (15 presents), and 450/day route.",
+      "featured": false
+    },
+    {
+      "id": "card-beginner",
+      "title": "Beginner 30-Minute Playbook & Controls",
+      "href": "/drag-a-zombie-home/beginner-guide/",
+      "icon": "/assets/drag-a-zombie-home/icons/home-sign.webp",
+      "badge": "Starter",
+      "desc": "Press 1 to equip, perfect F parry timing, 10-second grab protection, self-revive, and first-hour cash loop.",
+      "featured": false
+    },
+    {
+      "id": "card-perks",
+      "title": "Shop Upgrades & Perks Priority",
+      "href": "/drag-a-zombie-home/weapons-and-perks/?cat=perk#gear-database",
+      "icon": "/assets/drag-a-zombie-home/icons/shop-booth.webp",
+      "badge": "Direct Filter",
+      "desc": "Jump straight to all 7 Perks (Triple Jump $15K, Zombie Throw $75K, Long Dash $200K, Drag 2 $5M).",
+      "featured": false
+    }
+  ],
+  "latest_updates": [
+    {
+      "date": "2027-01-01",
+      "title": "Rebirth Calculator & Rebirth 1/2 Requirements Verified",
+      "href": "/drag-a-zombie-home/rebirth-calculator/",
+      "summary": "Confirmed $1.2M + Fatty ($68+/s) + Bruiser ($87+/s) HUD check for Rebirth 1, 5x XP Rush to Lv.22, and Rebirth 2 Watcher/Brawler targets."
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Weapons, R/T/Z/X Skills & 7 Perks Searchable Database",
+      "href": "/drag-a-zombie-home/weapons-and-perks/",
+      "summary": "Mapped Knuckles, Dagger ($40K), Katana skills ($100K-$400K), Greatsword ($7M), Early Access Axe, and Drag 2 Zombies ($5M)."
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Codes Status (0 Active) & Lost Presents 15-Step Route",
+      "href": "/drag-a-zombie-home/codes-and-lost-presents/",
+      "summary": "Checked Dec 31 update menus for any code box and charted the 450 presents/day Ice Blocks and zombie capture loop."
+    }
+  ],
+  "controls": [
+    {"key": "1", "action": "Equip / unequip active weapon", "note": "Clicks do zero damage until your weapon is drawn with key 1."},
+    {"key": "Left Click", "action": "Basic attack combo", "note": "Chain light hits between skill cooldowns to build stun."},
+    {"key": "F", "action": "Block / Perfect Parry", "note": "Tap F right before a zombie swing connects to parry and open a counter window."},
+    {"key": "Q", "action": "Dash / Dodge", "note": "Escape red ground telegraph arcs; upgrades further with Long Dash ($200K)."},
+    {"key": "Ctrl / C", "action": "Slide", "note": "Low-profile burst slide to close gaps or disengage packs while dragging."},
+    {"key": "R / T / Z / X", "action": "Weapon skills (4 slots)", "note": "Unlocked individually per weapon in the Shop; switching weapons changes skill trees."},
+    {"key": "G", "action": "Grab / Drop knocked-out zombie", "note": "Press G once stars circle a downed zombie, walk into your pen, then press G to release."},
+    {"key": "E", "action": "Shop, Sell zombie, or Revive teammate", "note": "Hold E inside your pen to sell weak zombies and free slots for stronger earners."},
+    {"key": "K", "action": "Open main menu", "note": "Access settings, customization, and Rebirth progress."},
+    {"key": "Alt / Caps Lock", "action": "Toggle Shift Lock", "note": "Shift sprints instead of toggling camera lock; use Alt or Caps Lock on PC."}
+  ],
+  "weapons_and_perks": [
+    {
+      "id": "knuckles",
+      "name": "Knuckles",
+      "category": "weapon",
+      "cat_label": "Weapon",
+      "cost_text": "Free (Starter)",
+      "cost_num": 0,
+      "tier": "C",
+      "stage": "Early (Lv. 1-6)",
+      "skills_or_effect": "R: Spinning Kick (starter) · T: Leaping Kick ($900) · Z: Suplex stun · X: Heavy finisher ($12,000, 8s CD)",
+      "notes": "Reliable for filling your initial 6 pen slots and farming Misty Forest entry zombies before saving $40,000."
+    },
+    {
+      "id": "dagger",
+      "name": "Dagger",
+      "category": "weapon",
+      "cat_label": "Weapon",
+      "cost_text": "$40,000",
+      "cost_num": 40000,
+      "tier": "A",
+      "stage": "Early-Mid (Lv. 6-13)",
+      "skills_or_effect": "Fast melee swings (50-80 dmg range); unlocks Viper's Trick ($100,000) and Barrage multi-hit burst",
+      "notes": "Top value first cash weapon; melts Misty Forest Fatty and Bruiser targets needed for Rebirth 1."
+    },
+    {
+      "id": "katana",
+      "name": "Katana",
+      "category": "weapon",
+      "cat_label": "Weapon",
+      "cost_text": "Shop tier (Skills $100K-$400K)",
+      "cost_num": 100000,
+      "tier": "S",
+      "stage": "Mid-Late (Lv. 10-33)",
+      "skills_or_effect": "Z: Dash Slash ($100,000) · T: Swift Assault ($175,000) · X: Blade Counter ($400,000) · R: Starter slash",
+      "notes": "High reach and counter window excel in 1v1 fights at the Level 13 Gate zone; check live shop price after weekly balance patches."
+    },
+    {
+      "id": "greatsword",
+      "name": "Greatsword",
+      "category": "weapon",
+      "cat_label": "Weapon",
+      "cost_text": "$7,000,000",
+      "cost_num": 7000000,
+      "tier": "S",
+      "stage": "Late / Post-Rebirth",
+      "skills_or_effect": "Heavy AoE ground slams including Landsplitter for massive burst damage against 2,000+ HP elites",
+      "notes": "Best cash endgame cleaver for Lv. 13+ brutes and Lv. 33 Sky Islands; pair with Long Dash to cancel recovery."
+    },
+    {
+      "id": "early-access-axe",
+      "name": "Early Access Heavy Axe",
+      "category": "weapon",
+      "cat_label": "Weapon (Robux)",
+      "cost_text": "Robux Early Access Pass",
+      "cost_num": 99999999,
+      "tier": "S",
+      "stage": "All Stages (Persists)",
+      "skills_or_effect": "Ranged axe throw & pull, spin cleave, high crit (35 light / 111 crit sample), persists across Rebirths",
+      "notes": "Optional paid shortcut; does not reset when you Rebirth unlike cash-bought weapons."
+    },
+    {
+      "id": "perk-triple-jump",
+      "name": "Triple Jump",
+      "category": "perk",
+      "cat_label": "Perk",
+      "cost_text": "$15,000",
+      "cost_num": 15000,
+      "tier": "B",
+      "stage": "Early-Mid",
+      "skills_or_effect": "Adds a third mid-air jump to clear trees, climb rocky ledges, and speed up return routes",
+      "notes": "Skip before your $40K Dagger; pick up once your pen makes $150+/s to speed up map traversal."
+    },
+    {
+      "id": "perk-zombie-throw",
+      "name": "Zombie Throw",
+      "category": "perk",
+      "cat_label": "Perk",
+      "cost_text": "$75,000",
+      "cost_num": 75000,
+      "tier": "B",
+      "stage": "Mid",
+      "skills_or_effect": "Launches a grabbed zombie forward instead of gently dropping it at your feet",
+      "notes": "Useful for tossing stunned zombies clear of pack aggro or sliding them toward your pen gate."
+    },
+    {
+      "id": "perk-two-footed-kick",
+      "name": "Two-Footed Kick",
+      "category": "perk",
+      "cat_label": "Perk",
+      "cost_text": "$120,000",
+      "cost_num": 120000,
+      "tier": "B",
+      "stage": "Mid",
+      "skills_or_effect": "Unarmed heavy dropkick that knocks zombies away while repositioning without a weapon drawn",
+      "notes": "Requires weapon unequipped (press 1) to trigger cleanly; situational crowd-control upgrade."
+    },
+    {
+      "id": "perk-long-dash",
+      "name": "Long Dash",
+      "category": "perk",
+      "cat_label": "Perk",
+      "cost_text": "$200,000",
+      "cost_num": 200000,
+      "tier": "S",
+      "stage": "Mid-Late",
+      "skills_or_effect": "Significantly extends Q dash distance for dodging red AoE cones and cutting drag-home travel time",
+      "notes": "Highest-priority survival and speed perk before pushing deep into Level 13 and Level 33 zones."
+    },
+    {
+      "id": "perk-second-wind",
+      "name": "Second Wind",
+      "category": "perk",
+      "cat_label": "Perk",
+      "cost_text": "Mid-Late Shop Perk",
+      "cost_num": 300000,
+      "tier": "A",
+      "stage": "Mid-Late",
+      "skills_or_effect": "Provides an automatic/extra stand-up recovery once every 3 minutes when knocked down",
+      "notes": "Prevents losing a nearly stunned Bruiser or Brawler to a surprise Venom Spitter third-party hit."
+    },
+    {
+      "id": "perk-drag-two",
+      "name": "Drag 2 Zombies",
+      "category": "perk",
+      "cat_label": "Perk",
+      "cost_text": "$5,000,000",
+      "cost_num": 5000000,
+      "tier": "S",
+      "stage": "Late / Post-Rebirth",
+      "skills_or_effect": "Lets you grab and haul two knocked-out zombies home in a single trip",
+      "notes": "Cuts long-distance Lv. 13 and Lv. 33 return trips in half; prioritize right alongside Greatsword."
+    },
+    {
+      "id": "perk-return-home",
+      "name": "Return Home (Teleport)",
+      "category": "perk",
+      "cat_label": "Perk",
+      "cost_text": "Shop / Robux Unlock",
+      "cost_num": 1000000,
+      "tier": "B",
+      "stage": "Mid-Late",
+      "skills_or_effect": "Teleports you back to your base when empty-handed; cannot teleport while dragging a zombie",
+      "notes": "Handy after scouting high zones or banking XP, but you still must walk or dash-hop captured zombies home."
+    }
+  ],
+  "zones_and_zombies": [
+    {
+      "id": "first-forest-walker",
+      "zone": "first-forest",
+      "zone_label": "Zone 1: First Forest",
+      "req_level": "Level 1",
+      "zombie_name": "Starter Forest Zombie",
+      "income_text": "$2 - $3.20/s",
+      "income_min": 2,
+      "role": "Fill initial 6 pen slots fast",
+      "combat_note": "Low HP, light drag weight. Replace immediately once you can survive Misty Forest."
+    },
+    {
+      "id": "misty-mid",
+      "zone": "misty-forest",
+      "zone_label": "Zone 2: Misty Forest",
+      "req_level": "Open after Base",
+      "zombie_name": "Misty Runner & Variant Zombies",
+      "income_text": "$13 - $49/s",
+      "income_min": 13,
+      "role": "Bridge income to $40K Dagger",
+      "combat_note": "Faster aggro radius; isolate 1v1 near trees so stray $13/s zombies do not interrupt your combo."
+    },
+    {
+      "id": "misty-spitter",
+      "zone": "misty-forest",
+      "zone_label": "Zone 2: Misty Forest",
+      "req_level": "Open after Base",
+      "zombie_name": "Venom / Acid Spitter",
+      "income_text": "$20 - $53/s",
+      "income_min": 20,
+      "role": "Ranged hazard to avoid or corner",
+      "combat_note": "Spits ranged poison while you fight melee brutes; dash sideways (Q) or corner it first."
+    },
+    {
+      "id": "misty-fatty",
+      "zone": "misty-forest",
+      "zone_label": "Zone 2: Misty Forest",
+      "req_level": "Open after Base",
+      "zombie_name": "Fatty (Rebirth 1 Required)",
+      "income_text": "$68+/s",
+      "income_min": 68,
+      "role": "Mandatory Rebirth 1 capture",
+      "combat_note": "Heavy belly-slam telegraph; parry (F) or dash behind, then hold in your pen until Rebirth 1."
+    },
+    {
+      "id": "misty-bruiser",
+      "zone": "misty-forest",
+      "zone_label": "Zone 2: Misty Forest",
+      "req_level": "Open after Base",
+      "zombie_name": "Bruiser (Rebirth 1 Required)",
+      "income_text": "$87 - $110/s",
+      "income_min": 87,
+      "role": "Mandatory Rebirth 1 capture & top Zone 2 earner",
+      "combat_note": "One Bruiser out-earns 25+ starter zombies. Can two-tap low-level players; isolate before engaging."
+    },
+    {
+      "id": "lv13-standard",
+      "zone": "level-13-gate",
+      "zone_label": "Zone 3: Level 13 Gate",
+      "req_level": "Level 13",
+      "zombie_name": "Upper Gate Standard & Purple Variants",
+      "income_text": "$150 - $330/s",
+      "income_min": 150,
+      "role": "Rapid cash jump to $1.2M & $4M",
+      "combat_note": "Unlocks right behind the Lv. 13 barrier. High HP pool with strong regeneration if you disengage."
+    },
+    {
+      "id": "lv13-watcher-brawler",
+      "zone": "level-13-gate",
+      "zone_label": "Zone 3: Level 13 Gate",
+      "req_level": "Level 13",
+      "zombie_name": "Watcher & Brawler (Rebirth 2 Targets)",
+      "income_text": "$568 - $690+/s",
+      "income_min": 568,
+      "role": "Rebirth 2 requirements (Brawler $690+/s)",
+      "combat_note": "Check exact $/s over head before dragging—Rebirth 2 requires a qualifying $690+/s Brawler and Watcher."
+    },
+    {
+      "id": "lv13-elite",
+      "zone": "level-13-gate",
+      "zone_label": "Zone 3: Level 13 Gate",
+      "req_level": "Level 13",
+      "zombie_name": "Zone 3 Heavy Brute / Red Skull Elite",
+      "income_text": "$1,600 - $3,100/s",
+      "income_min": 1600,
+      "role": "Late-mid powerhouse earner",
+      "combat_note": "Red skull warns lethal burst damage; bring Katana Counter or $7M Greatsword and Long Dash."
+    },
+    {
+      "id": "lv33-sky-islands",
+      "zone": "level-33-sky",
+      "zone_label": "Zone 4: Level 33 Gate & Sky Islands",
+      "req_level": "Level 33",
+      "zombie_name": "Sky Islands Endgame & Pristine Elites",
+      "income_text": "$10,000 - $30,000+/s (up to $170K rare)",
+      "income_min": 10000,
+      "role": "Endgame cash & huge single-capture XP jump",
+      "combat_note": "Accessible after Lv. 33 gate (trampolines & bridges). Banking one pristine elite can jump dozens of levels."
+    }
+  ],
+  "pen_upgrades": [
+    {"tier": "Base Starter", "slots": "6 slots", "cost": "Free", "how": "Default pen capacity on new save."},
+    {"tier": "Early Cash Expansion", "slots": "7-8 slots", "cost": "$3,000+", "how": "Affordable first pen upgrades right outside your wooden gate."},
+    {"tier": "Mid Cash Expansion", "slots": "8 -> 9 slots", "cost": "$120,000", "how": "Buy only after replacing sub-$15/s zombies in your existing slots."},
+    {"tier": "Late Cash Expansion", "slots": "9 -> 10 slots", "cost": "$4,000,000", "how": "Skip before Rebirth 1; save your $1.2M for Rebirth 1's permanent +1 slot first."},
+    {"tier": "Rebirth Bonus", "slots": "+1 slot / Rebirth", "cost": "Permanent reward", "how": "Every Rebirth permanently adds +1 pen slot alongside 2x+ cash and XP multipliers."},
+    {"tier": "Optional Robux Pass", "slots": "+2 Pen Slots", "cost": "Robux Gamepass", "how": "Stacks with cash and Rebirth slots and persists permanently."}
+  ],
+  "event_rewards": [
+    {"step": 1, "reward": "Santa Hat", "req": "15 Presents", "notes": "Claimable in 2 minutes from red sacks beside the forest Christmas tree."},
+    {"step": 2, "reward": "Festive Dance Emote", "req": "Step 2 milestone", "notes": "Unlocks holiday dance emote via the K / emote wheel."},
+    {"step": 3, "reward": "Neck Candy Cane", "req": "Step 3 milestone", "notes": "Wearable winter accessory."},
+    {"step": 4, "reward": "Holiday Aura", "req": "Step 4 milestone", "notes": "Cosmetic character aura."},
+    {"step": 5, "reward": "Lights for Zombies", "req": "Step 5 milestone", "notes": "Decorates zombies locked inside your home pen."},
+    {"step": 6, "reward": "Back Bow", "req": "Step 6 milestone", "notes": "Wearable festive back accessory."},
+    {"step": "7-10", "reward": "Mid-track Winter Cosmetics (incl. Festive Rope / Ice Crown)", "req": "Steps 7-10", "notes": "Includes custom drag rope visual and winter cosmetics unlocked along the track."},
+    {"step": 11, "reward": "Candy Cane Gate", "req": "Step 11 milestone", "notes": "Replaces your base pen entrance gate skin."},
+    {"step": 12, "reward": "Winter Fence", "req": "Step 12 milestone", "notes": "Custom perimeter fence style for your zombie pen."},
+    {"step": 13, "reward": "Snow Globe Head", "req": "Step 13 milestone", "notes": "Head cosmetic unlocked near the top of the event ladder."},
+    {"step": 14, "reward": "Event Title", "req": "Step 14 milestone", "notes": "Equipable overhead winter title."},
+    {"step": 15, "reward": "Gift Hunter (Final Reward)", "req": "Step 15 milestone", "notes": "Top completion reward before the event closes around January 19, 2027."}
+  ],
+  "daily_quests": [
+    {"quest": "Break 35 Ice Blocks on forest walls", "presents": 270, "tip": "Hit blue ice crystals while running past forest perimeter walls; highest payout per minute."},
+    {"quest": "Drag 8 zombies home in one day", "presents": 130, "tip": "Small First Forest zombies count equally—clear fast if you only need quest credit."},
+    {"quest": "Find 10 Presents in one day", "presents": 50, "tip": "Walk over dropped presents near red sacks and Santa's sleigh path."}
+  ],
+  "home_faq": [
+    {
+      "q": "Are there any working Drag a Zombie Home codes right now?",
+      "a": "No. As of January 1, 2027, Drag a Zombie Home has zero active codes and no code redemption box in the shop, settings, or K menu. Use the free Lost Presents Event instead—15 presents unlock the free Santa Hat."
+    },
+    {
+      "q": "Why can I not hit zombies when I left click?",
+      "a": "You must press 1 on PC (or tap your weapon slot on mobile) to equip your weapon first. Left-clicking with empty hands does not register attacks."
+    },
+    {
+      "q": "What do you need for Rebirth 1 in Drag a Zombie Home?",
+      "a": "Rebirth 1 requires $1.2 million cash plus a Fatty ($68+/s) and a Bruiser ($87+/s) from Misty Forest. In return you keep permanent 2x cash, 2x XP, +1 pen slot, and 5x XP Rush until Level 22, while resetting level, money, cash weapons, and pen zombies."
+    },
+    {
+      "q": "How many zombies fit in your pen at the start?",
+      "a": "Every player starts with 6 pen slots. You can expand capacity with cash upgrades, gain +1 permanent slot on every Rebirth, or add +2 slots via the optional Robux pass."
+    },
+    {
+      "q": "Do you lose your zombies if you get knocked down?",
+      "a": "No. Zombies already locked in your pen stay safe if you go down or give up to respawn at base. Only a knocked-out zombie left on the ground in the forest can wake up after about a minute or be grabbed by another player after the ~10-second protection window."
+    },
+    {
+      "q": "When does the Lost Presents Event end?",
+      "a": "The winter Lost Presents Event runs through roughly January 19, 2027. Completing all three daily quests awards 450 presents per day toward the 15-step reward ladder."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "url": "/drag-a-zombie-home/",
+      "format": "hub",
+      "title": "Drag a Zombie Home Guide & Wiki: Rebirth, Weapons & Zones",
+      "h1": "Drag a Zombie Home Guide & Wiki",
+      "description": "Drag a Zombie Home Roblox wiki: $1.2M Rebirth calculator, Knuckles to $7M Greatsword & Perks DB, Misty Forest to Lv.33 zones, and 0-code Lost Presents guide.",
+      "og_image": "/assets/drag-a-zombie-home/promo/hero-winter-drag.webp",
+      "section": "Hub",
+      "footer": false,
+      "plain": false
+    },
+    {
+      "slug": "beginner-guide",
+      "url": "/drag-a-zombie-home/beginner-guide/",
+      "format": "beginner",
+      "title": "Drag a Zombie Home Beginner Guide: Controls, Parry & Loop",
+      "h1": "Drag a Zombie Home Beginner Guide & Controls",
+      "description": "First 30 minutes in Drag a Zombie Home: press 1 to equip, F perfect parry timing, 10s steal protection, self-revive, and fastest route to Misty Forest.",
+      "og_image": "/assets/drag-a-zombie-home/frames/pen-full-income.webp",
+      "section": "Core Guides",
+      "footer": true,
+      "plain": false
+    },
+    {
+      "slug": "weapons-and-perks",
+      "url": "/drag-a-zombie-home/weapons-and-perks/",
+      "format": "database",
+      "title": "Drag a Zombie Home Weapons, Skills & Perks Tier List (2027)",
+      "h1": "Drag a Zombie Home Weapons, Skills & Perks Guide",
+      "description": "Filterable Drag a Zombie Home weapons and perks list: Knuckles, Dagger ($40K), Katana skills ($100K-$400K), Greatsword ($7M), and all 7 shop Perks ranked.",
+      "og_image": "/assets/drag-a-zombie-home/frames/katana-ice-crystal.webp",
+      "section": "Core Guides",
+      "footer": true,
+      "plain": false
+    },
+    {
+      "slug": "zombies-and-zones",
+      "url": "/drag-a-zombie-home/zombies-and-zones/",
+      "format": "database",
+      "title": "Drag a Zombie Home Zones, Zombies & Pen Income Table",
+      "h1": "Drag a Zombie Home Zones, Zombies & Pen Upgrades",
+      "description": "Complete zone and zombie $/s table from $2/s First Forest to Fatty ($68+/s), Bruiser ($87+/s), Lv.13 Gate ($150-$3.1K/s), Lv.33 Sky Islands & pen costs.",
+      "og_image": "/assets/drag-a-zombie-home/frames/signpost-shop-misty.webp",
+      "section": "Core Guides",
+      "footer": true,
+      "plain": false
+    },
+    {
+      "slug": "rebirth-calculator",
+      "url": "/drag-a-zombie-home/rebirth-calculator/",
+      "format": "other",
+      "title": "Drag a Zombie Home Rebirth Calculator & Requirements",
+      "h1": "Drag a Zombie Home Rebirth Calculator & Guide",
+      "description": "Interactive Drag a Zombie Home Rebirth calculator with shareable presets: $1.2M Fatty + Bruiser Rebirth 1 checklist, 5x XP Rush, and Rebirth 2 targets.",
+      "og_image": "/assets/drag-a-zombie-home/frames/rebirth-req-hud.webp",
+      "section": "Tools & Events",
+      "footer": true,
+      "plain": false
+    },
+    {
+      "slug": "codes-and-lost-presents",
+      "url": "/drag-a-zombie-home/codes-and-lost-presents/",
+      "format": "codes",
+      "title": "Drag a Zombie Home Codes (Jan 2027) & Lost Presents Event",
+      "h1": "Drag a Zombie Home Codes Status & Lost Presents Rewards",
+      "description": "Verified Drag a Zombie Home codes status (0 active, no code box), official script ban warning, free Santa Hat (15 presents), and 450/day Lost Presents route.",
+      "og_image": "/assets/drag-a-zombie-home/frames/ice-block-presents.webp",
+      "section": "Tools & Events",
+      "footer": true,
+      "plain": false
+    },
+    {
+      "slug": "about",
+      "url": "/drag-a-zombie-home/about/",
+      "format": "other",
+      "title": "About Drag a Zombie Home Guide Hub | Heartopia.Life",
+      "h1": "About This Drag a Zombie Home Guide Hub",
+      "description": "Independent fan guide hub for Roblox Drag a Zombie Home by Press Cult: methodology, Roblox API and gameplay frame verification, and update scope.",
+      "og_image": "/assets/drag-a-zombie-home/promo/game-icon.webp",
+      "section": "Trust",
+      "footer": false,
+      "plain": true
+    },
+    {
+      "slug": "contact",
+      "url": "/drag-a-zombie-home/contact/",
+      "format": "other",
+      "title": "Contact Drag a Zombie Home Guide Hub | Heartopia.Life",
+      "h1": "Contact the Drag a Zombie Home Editors",
+      "description": "Report new Drag a Zombie Home codes, weekly patch changes, weapon price updates, or Rebirth corrections to the Heartopia.Life guide editors.",
+      "og_image": "/assets/drag-a-zombie-home/promo/game-icon.webp",
+      "section": "Trust",
+      "footer": false,
+      "plain": true
+    }
+  ]
+}
