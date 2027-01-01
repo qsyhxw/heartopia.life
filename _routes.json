@@ -3,6 +3,7 @@
   "include": [
     "/ads.txt",
     "/data/drag-a-zombie-home-pages.json",
+    "/data/jumping-bunny-pages.json",
     "/scripts",
     "/scripts/*",
     "/tests",
