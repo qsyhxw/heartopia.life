@@ -122,7 +122,11 @@ def verify_pages() -> None:
         else:
             require(has_nitro and has_create_ad, f"Regular page {rel} missing NitroPay baseline")
             configured_slots = re.findall(r"createAd\('(heartopia_in_content[^']*)'", html)
-            require(len(configured_slots) == 3, f"Expected 3 configured in-content ad slots in {rel}, got {configured_slots}")
+            expected_slots = {"heartopia_in_content", "heartopia_in_content_2", "heartopia_in_content_3"}
+            require(
+                len(configured_slots) == 3 and set(configured_slots) == expected_slots,
+                f"Expected exact 3 unique in-content ad slots {sorted(expected_slots)} in {rel}, got {configured_slots}",
+            )
             for slot in configured_slots:
                 hits = len(re.findall(rf'id="{re.escape(slot)}"', html))
                 require(hits == 1, f"Regular page {rel} expected exactly 1 DOM slot id='{slot}', got {hits}")

@@ -1165,7 +1165,7 @@ def build_codes(page: dict) -> str:
         },
         {
             "q": "Are Drag a Zombie Home scripts safe to use for auto farming?",
-            "a": "No. The official Press Cult Roblox game page explicitly states 'Cheats and scripts = ban'. Avoid keyless script links or exploit hubs to protect your Roblox account and Rebirth progress."
+            "a": "No. The official Press Cult Roblox game page explicitly states 'Cheats and scripts = ban'. Avoid keyless script links or exploit hubs to avoid an account ban."
         },
         {
             "q": "How many presents can you earn per day in the Lost Presents Event?",
@@ -1253,7 +1253,7 @@ def build_codes(page: dict) -> str:
 <div id="heartopia_in_content" class="dzh-ad-slot"></div>
 
 <section id="daily-presents" class="dzh-section">
-  <h2>Fastest Daily Present Route (450 Presents / Day)</h2>
+  <h2>Daily Present Quest Route (450 Presents / Day)</h2>
   <p>Do all three daily quests before settling into an AFK cash grind. Together they guarantee <strong>450 presents per day</strong>—enough to clear multiple event tiers cleanly before the winter event closes around January 19, 2027.</p>
   <div class="dzh-table-wrap">
     <table class="dzh-table">
@@ -1261,7 +1261,7 @@ def build_codes(page: dict) -> str:
         <tr>
           <th>Daily Quest</th>
           <th class="col-nowrap">Payout</th>
-          <th>Fastest Way to Finish</th>
+          <th>Practical Tip</th>
         </tr>
       </thead>
       <tbody>
@@ -1332,7 +1332,7 @@ def build_about(page: dict) -> str:
   <h2>How Guides &amp; Numbers Are Verified</h2>
   <ul>
     <li><strong>Official Roblox metadata:</strong> Experience IDs (Place <code>{esc(PAGES_DATA["place_id"])}</code>, Universe <code>{esc(PAGES_DATA["universe_id"])}</code>), official PC controls, server limits, weekly update timestamps, and anti-cheat rules are read directly from the official Roblox API and experience listing.</li>
-    <li><strong>Gameplay footage &amp; HUD verification:</strong> Weapon skills, perk prices, zone unlock levels (Level 13 and Level 33 gates), pen expansion costs, Rebirth 1/2 thresholds, and Lost Presents rewards are cross-checked across multiple full gameplay runs and in-game UI captures.</li>
+    <li><strong>Gameplay footage &amp; community-reported data:</strong> Live HUD captures confirm core UI elements such as the Rebirth 1 banner (<code>$1.2M</code>, Fatty, and Bruiser) and pen slot counters, while weapon skill trees, perk prices, zone unlock levels (Level 13 and Level 33 gates), pen expansion costs, Rebirth 2 targets (<code>~$15M</code>, Watcher, and <code>$690+/s</code> Brawler), and Lost Presents rewards are compiled from community-reported gameplay runs and labeled accordingly.</li>
     <li><strong>Weekly update coverage:</strong> Because Drag a Zombie Home receives weekly updates, pages list their latest verification date at the top and separate official facts from community-reported balance tiers.</li>
   </ul>
 </section>
