@@ -577,6 +577,7 @@ body.jumping-bunny-theme {
   padding: 10px 12px;
   border-bottom: 1px solid var(--jb-line);
   vertical-align: middle;
+  min-width: 112px;
 }
 
 .jb-table tbody tr:nth-child(even) {

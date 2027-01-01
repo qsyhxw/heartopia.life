@@ -452,7 +452,7 @@ def build_hub(page: dict) -> str:
           <tbody>
             <tr><td class="col-nowrap"><strong>Developer / Group</strong></td><td><a href="{esc(PAGES_DATA["group_url"])}" target="_blank" rel="noopener noreferrer">{esc(PAGES_DATA["developer"])}</a> ({esc(s["group_members"])} members)</td></tr>
             <tr><td class="col-nowrap"><strong>Platforms &amp; Server Size</strong></td><td>{esc(PAGES_DATA["platform"])} · Up to {s["max_players"]} players per server ({s["party_max_players"]} in Party Mode)</td></tr>
-            <tr><td class="col-nowrap"><strong>Activity Snapshot ({esc(s["captured_utc"])})</strong></td><td>{esc(s["playing"])} concurrent · {esc(s["visits"])} visits · {esc(s["favorites"])} favorites · {esc(s["likes_pct"])} positive rating</td></tr>
+            <tr><td class="col-nowrap"><strong>Roblox API Snapshot</strong></td><td>{esc(s["playing"])} concurrent (21:51 UTC) · {esc(s["visits"])} visits · {esc(s["favorites"])} favorites · {esc(s["likes_pct"])} positive</td></tr>
             <tr><td class="col-nowrap"><strong>Promo Codes &amp; Freebies</strong></td><td>0 active text codes; free Santa Hat + Frozen Carrot unlocked via <a href="/jumping-bunny/codes-and-free-rewards/#winter-gift">Winter Gift (5 levels + SLSX group)</a></td></tr>
           </tbody>
         </table>
