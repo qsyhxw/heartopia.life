@@ -1,0 +1,394 @@
+{
+  "game": {
+    "id": "jazz-band-simulator",
+    "name": "Jazz Band Simulator",
+    "official_title": "Jazz Band Simulator (Winter Update)",
+    "creator": "gumballsnakeman",
+    "creator_id": 32080182,
+    "group_name": "Gumballs Studios'",
+    "group_id": 792585862,
+    "place_id": 115705328300641,
+    "universe_id": 10779613180,
+    "roblox_url": "https://www.roblox.com/games/115705328300641/Jazz-Band-Simulator",
+    "platform": "Roblox (PC, Mobile, Tablet, Console)",
+    "price": "Free to Play",
+    "max_players": 21,
+    "created_date": "2026-11-28",
+    "client_updated": "2026-12-31",
+    "version_label": "Winter Update (Dec 31, 2026)",
+    "updated_iso": "2027-01-02",
+    "updated_display": "Jan 2, 2027",
+    "contact_email": "contact@heartopia.life",
+    "codes_active_count": 0,
+    "badges_count": 0,
+    "snapshot_date": "Jan 2, 2027",
+    "snapshot_playing": "13,761",
+    "snapshot_visits": "17.05M",
+    "snapshot_favorites": "272.7K",
+    "snapshot_rating": "92.85%"
+  },
+  "nav": [
+    {"label": "Hub", "href": "/jazz-band-simulator/", "slug": "hub"},
+    {"label": "Song List", "href": "/jazz-band-simulator/songs/", "slug": "songs"},
+    {"label": "Solos & Passes", "href": "/jazz-band-simulator/solos-and-encore/", "slug": "solos-and-encore"},
+    {"label": "Settings", "href": "/jazz-band-simulator/settings-and-controls/", "slug": "settings-and-controls"},
+    {"label": "Instruments", "href": "/jazz-band-simulator/instruments/", "slug": "instruments"},
+    {"label": "Piano", "href": "/jazz-band-simulator/piano/", "slug": "piano"}
+  ],
+  "footer": {
+    "tagline": "Unofficial Roblox guide hub for Jazz Band Simulator song charts, solos, passes, keybinds, and seat mastery.",
+    "disclaimer": "Independent fan guide on Heartopia.Life. Not affiliated with gumballsnakeman or Roblox Corporation.",
+    "version": "Winter Update (Dec 31, 2026) · Checked Jan 2, 2027",
+    "columns": [
+      {
+        "title": "Core Guides & Tools",
+        "links": [
+          {"label": "Jazz Band Simulator Hub", "href": "/jazz-band-simulator/"},
+          {"label": "Song List & Chart Filter (22)", "href": "/jazz-band-simulator/songs/"},
+          {"label": "Solos, Passes & Codes Status", "href": "/jazz-band-simulator/solos-and-encore/"},
+          {"label": "Best Settings & Controls", "href": "/jazz-band-simulator/settings-and-controls/"}
+        ]
+      },
+      {
+        "title": "Instruments & Seats",
+        "links": [
+          {"label": "Instrument Tier List & Seats", "href": "/jazz-band-simulator/instruments/"},
+          {"label": "Piano Seat Guide", "href": "/jazz-band-simulator/piano/"},
+          {"label": "Lead Trumpet Guide", "href": "/jazz-band-simulator/trumpet/"},
+          {"label": "Trombone & Bass Guide", "href": "/jazz-band-simulator/trombone-and-bass/"}
+        ]
+      }
+    ],
+    "official": [
+      {"label": "Play on Roblox", "href": "https://www.roblox.com/games/115705328300641/Jazz-Band-Simulator"}
+    ],
+    "info": [
+      {"label": "About", "href": "/jazz-band-simulator/about/"},
+      {"label": "Contact", "href": "/jazz-band-simulator/contact/"},
+      {"label": "Privacy", "href": "/privacy/#jazz-band-simulator"},
+      {"label": "More games", "href": "/#more-games"}
+    ]
+  },
+  "latest_updates": [
+    {
+      "date": "Jan 2, 2027",
+      "title": "22 Documented Songs & Filterable Setlist",
+      "href": "/jazz-band-simulator/songs/",
+      "summary": "Added searchable 22-track catalog with confirmed in-game titles such as Chick's Pain, Carnival Kerfuffle, Bloody Stream, and Winter songs."
+    },
+    {
+      "date": "Jan 2, 2027",
+      "title": "Solos, 3 Official Passes & Codes Status",
+      "href": "/jazz-band-simulator/solos-and-encore/",
+      "summary": "Verified 0 active promo codes, live Robux costs (15R Guaranteed Solo, 36R Featured Encore, 89R-119R passes), and interactive budget calculator."
+    },
+    {
+      "date": "Jan 2, 2027",
+      "title": "PC D/F/J/K Keybinds & Mobile Timing Guide",
+      "href": "/jazz-band-simulator/settings-and-controls/",
+      "summary": "Mapped four-lane shape cues, +/-ms hit offset tuning, community-reported audio mix, and safe Practice Room drills."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "hub",
+      "url": "/jazz-band-simulator/",
+      "file": "jazz-band-simulator/index.html",
+      "format": "hub",
+      "plain": false,
+      "title": "Jazz Band Simulator Guide & Wiki (2027 Songs, Solos, Seats)",
+      "description": "Jazz Band Simulator Roblox guide: 22 documented songs with filter tool, improvised solos, 3 Game Passes, codes status, D/F/J/K settings, and seat guides.",
+      "h1": "Jazz Band Simulator Guide & Wiki",
+      "card_title": "Jazz Band Simulator Hub",
+      "card_summary": "Overview, verified song snapshot, pass pricing, and quick links.",
+      "thumb": "/assets/jazz-band-simulator/promo/hero-jazz-club.webp",
+      "og_image": "/assets/jazz-band-simulator/promo/hero-jazz-club.webp",
+      "section": "Core",
+      "card_order": 0,
+      "related": ["songs", "solos-and-encore", "settings-and-controls", "instruments"]
+    },
+    {
+      "slug": "songs",
+      "url": "/jazz-band-simulator/songs/",
+      "file": "jazz-band-simulator/songs/index.html",
+      "format": "database",
+      "plain": false,
+      "title": "Jazz Band Simulator Song List & Hardest Songs (22 Tracks)",
+      "description": "Filterable Jazz Band Simulator song list with 22 documented tracks, in-game titles like Chick's Pain and Caravan, difficulty tiers, and shareable links.",
+      "h1": "Jazz Band Simulator Song List & Hardest Songs",
+      "card_title": "Song List & Hardest Tracks",
+      "card_summary": "Filter 22 documented songs by genre or difficulty, spot hardest charts, and copy shareable filter links.",
+      "thumb": "/assets/jazz-band-simulator/promo/card-piano-stage.webp",
+      "og_image": "/assets/jazz-band-simulator/frames/vote-next-song-panel.webp",
+      "section": "Database",
+      "card_order": 1,
+      "featured_card": true,
+      "related": ["solos-and-encore", "instruments", "trumpet", "piano"]
+    },
+    {
+      "slug": "solos-and-encore",
+      "url": "/jazz-band-simulator/solos-and-encore/",
+      "file": "jazz-band-simulator/solos-and-encore/index.html",
+      "format": "beginner",
+      "plain": false,
+      "title": "Jazz Band Simulator Solos, Passes & Codes Status (2027)",
+      "description": "Written vs 8-note improvised solos, Featured Encore, 15R/36R solo boosts, 3 official Game Passes, Jazz Cash planner, and codes status (0 listed Jan 2, 2027).",
+      "h1": "Jazz Band Simulator Solos, Game Passes & Codes Status",
+      "card_title": "Solos, Passes & Codes Status",
+      "card_summary": "Written vs 8-note improv, 15R/36R solo buttons, VIP payback calculator, and 0 listed codes (Jan 2, 2027).",
+      "thumb": "/assets/jazz-band-simulator/promo/card-solo-spotlight.webp",
+      "og_image": "/assets/jazz-band-simulator/frames/encore-100-perfect.webp",
+      "section": "Systems",
+      "card_order": 2,
+      "featured_card": true,
+      "related": ["songs", "settings-and-controls", "instruments", "piano"]
+    },
+    {
+      "slug": "settings-and-controls",
+      "url": "/jazz-band-simulator/settings-and-controls/",
+      "file": "jazz-band-simulator/settings-and-controls/index.html",
+      "format": "fix",
+      "plain": false,
+      "title": "Best Settings & Controls in Jazz Band Simulator (2027)",
+      "description": "Best Jazz Band Simulator settings: D/F/J/K keybinds, 4-lane shape cues, +/-ms timing fixes, community-reported audio mix & difficulties, and Practice drills.",
+      "h1": "Best Settings & Controls in Jazz Band Simulator",
+      "card_title": "Best Settings & Controls",
+      "card_summary": "D/F/J/K keybinds, mobile thumb setup, community-reported audio mix, difficulty tiers, and Practice routing.",
+      "thumb": "/assets/jazz-band-simulator/promo/card-winter-sax.webp",
+      "og_image": "/assets/jazz-band-simulator/frames/highway-dfjk-flyme.webp",
+      "section": "Systems",
+      "card_order": 3,
+      "featured_card": false,
+      "related": ["songs", "solos-and-encore", "instruments", "trombone-and-bass"]
+    },
+    {
+      "slug": "instruments",
+      "url": "/jazz-band-simulator/instruments/",
+      "file": "jazz-band-simulator/instruments/index.html",
+      "format": "other",
+      "plain": false,
+      "title": "Jazz Band Simulator Instrument Tier List & Hardest Seat",
+      "description": "Community-reported Jazz Band Simulator instrument tier list comparing all 7 instrument groups and bandstand seats by solo impact, accuracy, and starter ease.",
+      "h1": "Jazz Band Simulator Instrument Tier List & Seats",
+      "card_title": "Instrument Tier List & Seats",
+      "card_summary": "Compare all 7 instrument groups and hardest bandstand seats for beginners vs S+ score chasers.",
+      "thumb": "/assets/jazz-band-simulator/promo/card-band-stage.webp",
+      "og_image": "/assets/jazz-band-simulator/frames/caravan-trio-charts.webp",
+      "section": "Instruments",
+      "card_order": 4,
+      "featured_card": false,
+      "related": ["piano", "trumpet", "trombone-and-bass", "songs"]
+    },
+    {
+      "slug": "piano",
+      "url": "/jazz-band-simulator/piano/",
+      "file": "jazz-band-simulator/piano/index.html",
+      "format": "entry",
+      "plain": false,
+      "title": "Jazz Band Simulator Piano Guide: Seats, Solos & Songs",
+      "description": "Grand Piano guide for Jazz Band Simulator: chord comping, solo spotlight prep, best tracks like Misty and Il Vento d'Oro, audio mix, and backup chairs.",
+      "h1": "Jazz Band Simulator Piano Guide",
+      "card_title": "Grand Piano Seat Guide",
+      "card_summary": "Chord comping, dense rhythm charts, solo prep, and top piano tracks like Il Vento d'Oro and Misty.",
+      "thumb": "/assets/jazz-band-simulator/promo/card-piano-stage.webp",
+      "og_image": "/assets/jazz-band-simulator/frames/whiplash-grand-piano-solo.webp",
+      "section": "Instruments",
+      "card_order": 5,
+      "featured_card": false,
+      "related": ["instruments", "trumpet", "trombone-and-bass", "songs"]
+    },
+    {
+      "slug": "trumpet",
+      "url": "/jazz-band-simulator/trumpet/",
+      "file": "jazz-band-simulator/trumpet/index.html",
+      "format": "entry",
+      "plain": false,
+      "title": "Jazz Band Simulator Trumpet Guide: Lead Chair & S+ Runs",
+      "description": "Master Lead Trumpet and 2nd Trumpet in Jazz Band Simulator: Rest-bar timing, fast bursts on Death By Glamour and Caravan, custom binds, and Encore tips.",
+      "h1": "Jazz Band Simulator Lead Trumpet Guide",
+      "card_title": "Lead Trumpet Seat Guide",
+      "card_summary": "High-ceiling melody chair tips, Rest-bar cues, burst streams, and 99%+ S+ run habits.",
+      "thumb": "/assets/jazz-band-simulator/promo/card-solo-spotlight.webp",
+      "og_image": "/assets/jazz-band-simulator/frames/lead-trumpet-custom-keys.webp",
+      "section": "Instruments",
+      "card_order": 6,
+      "featured_card": false,
+      "related": ["instruments", "piano", "songs", "solos-and-encore"]
+    },
+    {
+      "slug": "trombone-and-bass",
+      "url": "/jazz-band-simulator/trombone-and-bass/",
+      "file": "jazz-band-simulator/trombone-and-bass/index.html",
+      "format": "entry",
+      "plain": false,
+      "title": "Jazz Band Simulator Trombone & Bass Guide (Starter Seats)",
+      "description": "Trombone and Bass guide for Jazz Band Simulator: why Bass and Bass Trombone climb from D to B/A fastest, 3rd Trombone Virtuoso path, and starter songs.",
+      "h1": "Jazz Band Simulator Trombone & Bass Guide",
+      "card_title": "Trombone & Bass Guide",
+      "card_summary": "Fastest starter seats for steady B/A clears plus 3rd Trombone Virtuoso progression.",
+      "thumb": "/assets/jazz-band-simulator/promo/card-crowd-roses.webp",
+      "og_image": "/assets/jazz-band-simulator/frames/mobile-highway-rest-bars.webp",
+      "section": "Instruments",
+      "card_order": 7,
+      "featured_card": false,
+      "related": ["instruments", "settings-and-controls", "piano", "songs"]
+    },
+    {
+      "slug": "about",
+      "url": "/jazz-band-simulator/about/",
+      "file": "jazz-band-simulator/about/index.html",
+      "format": "other",
+      "plain": true,
+      "title": "About the Jazz Band Simulator Guide Section | Heartopia.Life",
+      "description": "How Heartopia.Life verifies Jazz Band Simulator Roblox facts from official Roblox APIs, Game Pass records, and gameplay frames.",
+      "h1": "About This Jazz Band Simulator Guide Section",
+      "card_title": "About",
+      "card_summary": "Scope and verification method.",
+      "thumb": "/assets/jazz-band-simulator/icons/jbs-badge.webp",
+      "og_image": "/assets/jazz-band-simulator/promo/hero-jazz-club.webp",
+      "section": "Info",
+      "card_order": 99,
+      "related": []
+    },
+    {
+      "slug": "contact",
+      "url": "/jazz-band-simulator/contact/",
+      "file": "jazz-band-simulator/contact/index.html",
+      "format": "other",
+      "plain": true,
+      "title": "Contact the Jazz Band Simulator Guide Team | Heartopia.Life",
+      "description": "Report new Jazz Band Simulator songs, code launches, Game Pass changes, or chart corrections to Heartopia.Life.",
+      "h1": "Contact & Corrections for Jazz Band Simulator",
+      "card_title": "Contact",
+      "card_summary": "Report updates or errors.",
+      "thumb": "/assets/jazz-band-simulator/icons/jbs-badge.webp",
+      "og_image": "/assets/jazz-band-simulator/promo/hero-jazz-club.webp",
+      "section": "Info",
+      "card_order": 100,
+      "related": []
+    }
+  ],
+  "game_passes": [
+    {
+      "id": "improvised-solos",
+      "pass_id": 2104912292,
+      "name": "Improvised Solos",
+      "robux": 89,
+      "icon": "/assets/jazz-band-simulator/icons/gp-improvised-solos.webp",
+      "official_desc": "Improvise your own solos on stage and in practice.",
+      "priority": "Top Gameplay Pick",
+      "verdict": "Best first purchase if you play horns or piano regularly—unlocks live 8-note chord-adaptive improvisation both on stage and inside the Practice Room."
+    },
+    {
+      "id": "vip",
+      "pass_id": 2105548287,
+      "name": "VIP",
+      "robux": 99,
+      "icon": "/assets/jazz-band-simulator/icons/gp-vip.webp",
+      "official_desc": "1,750 Jazz Cash, the VIP Lounge, +50% Jazz Cash from songs and a gold name tag.",
+      "priority": "Best Economy Pick",
+      "verdict": "Best value if you collect Wardrobe outfits, instrument skins, or throwable stacks; grants 1,750 Jazz Cash upfront plus a permanent +50% song payout multiplier."
+    },
+    {
+      "id": "throwables",
+      "pass_id": 2116586831,
+      "name": "Throwables",
+      "robux": 119,
+      "icon": "/assets/jazz-band-simulator/icons/gp-throwables.webp",
+      "official_desc": "Upgrade your audience reactions with 8 exclusive animated throwables: golden roses, cash, stars, confetti, banana peels, folding chairs, flip-flops, and bricks.",
+      "priority": "Social / Cosmetic",
+      "verdict": "Pure crowd-interaction flair—skip until you own Improvised Solos or VIP unless you spend most sessions socializing at front-row tables."
+    }
+  ],
+  "dev_products": [
+    {
+      "id": "guaranteed-solo",
+      "name": "Guaranteed Solo",
+      "robux": 15,
+      "scope": "Single song trigger",
+      "where": "Top-left gameplay HUD button during a track",
+      "note": "Guarantees you receive a spotlight solo turn in the current performance without waiting on random band selection."
+    },
+    {
+      "id": "featured-encore",
+      "name": "Featured Encore",
+      "robux": 36,
+      "scope": "Single song trigger",
+      "where": "Top-left gameplay HUD button next to Guaranteed Solo",
+      "note": "Triggers a high-pressure closing spotlight solo after the main song while the full club listens and votes with applause."
+    }
+  ],
+  "songs": [
+    {"slug": "caravan", "title": "Caravan", "category": "jazz-standard", "category_label": "Jazz Standard", "tier": "Extreme", "stars": "5-Star (Community)", "best_seats": "Drums, Lead Trumpet, Grand Piano", "evidence": "frames/caravan-trio-charts.webp (sirroze Ui01DoBl2bU)", "notes": "Fast swing tempo with long combo streams; one of the highest-ceiling charts for drums and horns."},
+    {"slug": "whiplash", "title": "Whiplash", "category": "jazz-standard", "category_label": "Jazz Standard", "tier": "Extreme", "stars": "5-Star (Community)", "best_seats": "Drums, Grand Piano, Alto Sax", "evidence": "frames/whiplash-grand-piano-solo.webp (gamingwithrj22 KAQnbi6Va9M)", "notes": "Relentless odd-feel rhythm accents and quick transitions into Grand Piano and horn solos."},
+    {"slug": "chicks-pain", "title": "Chick's Pain (Spain)", "category": "jazz-standard", "category_label": "Jazz Fusion", "tier": "Extreme", "stars": "5-Star (Community)", "best_seats": "Grand Piano, Lead Trumpet, Bass", "evidence": "frames/chicks-pain-mobile-combo.webp (gamingwithrj22 KAQnbi6Va9M)", "notes": "Labeled CHICK'S PAIN on the in-game banner (a nod to Chick Corea's Spain); rapid unison runs punish sloppy offset."},
+    {"slug": "death-by-glamour", "title": "Death By Glamour", "category": "game-ost", "category_label": "Game OST", "tier": "Hard", "stars": "4-Star (Community)", "best_seats": "Lead Trumpet, Alto Sax, Drums", "evidence": "frames/lead-trumpet-custom-keys.webp (bear26tiger IMeBT-UXq1c)", "notes": "Upbeat Undertale arrangement with tight brass phrases and sustained hold notes on Lead Trumpet."},
+    {"slug": "il-vento-doro", "title": "Il Vento d'Oro", "category": "anime", "category_label": "Anime / JoJo", "tier": "Hard", "stars": "4-Star (Community)", "best_seats": "Grand Piano, Alto Sax, Lead Trumpet", "evidence": "_private/jazz-band-simulator-20270102/song-evidence/6A_PPNIVEGw_hq3_il-vento-doro.webp (ChillyRobby 6A_PPNIVEGw)", "notes": "Iconic JoJo Golden Wind theme; famous for its mid-track piano spotlight and punchy horn stabs."},
+    {"slug": "bloody-stream", "title": "Bloody Stream", "category": "anime", "category_label": "Anime / JoJo", "tier": "Hard", "stars": "4-Star (Community)", "best_seats": "Alto Sax, Lead Trumpet, Bass", "evidence": "frames/highway-bloody-stream.webp (SiIverista eDWNq7Fvme0)", "notes": "JoJo Part 2 opening arranged for big band; bouncy syncopated horn phrases and frequent 50+ combo bursts."},
+    {"slug": "rush", "title": "Rush!", "category": "anime", "category_label": "Anime / Bebop", "tier": "Extreme", "stars": "5-Star (Community)", "best_seats": "Alto Sax, Drums, Upright Bass", "evidence": "frames/full-club-stage-rush.webp (AccelToWin Re7dn275t6o)", "notes": "High-BPM bebop sprint where steady lane reading matters more than reacting to individual falling shapes."},
+    {"slug": "megalovania", "title": "Megalovania", "category": "game-ost", "category_label": "Game OST", "tier": "Hard", "stars": "4-Star (Community)", "best_seats": "Trumpet, Trombone, Drums", "evidence": "_private/jazz-band-simulator-20270102/song-evidence/6A_PPNIVEGw_hq1_megalovania.webp (ChillyRobby 6A_PPNIVEGw)", "notes": "Fast repetitive motifs that reward locked-in D/F/J/K alternating taps rather than single-hand mashing."},
+    {"slug": "dummy", "title": "Dummy!", "category": "game-ost", "category_label": "Game OST", "tier": "Hard", "stars": "4-Star (Community)", "best_seats": "Alto Sax, Piano, Drums", "evidence": "frames/solo-listen-dummy-throw.webp (SiIverista eDWNq7Fvme0)", "notes": "Swing-heavy Undertale chart with tricky off-beat holds and lively Alto Saxophone solo breaks."},
+    {"slug": "carnival-kerfuffle", "title": "Carnival Kerfuffle", "category": "game-ost", "category_label": "Game OST", "tier": "Hard", "stars": "4-Star (Community)", "best_seats": "Trumpet, Trombone, Piano", "evidence": "frames/practice-room-door.webp (Yoitscj rk-7dAPFE4M)", "notes": "Big-band Cuphead theme packed with theatrical brass swells and crowd-pleasing Featured Encore moments."},
+    {"slug": "in-the-mood", "title": "In the Mood", "category": "jazz-standard", "category_label": "Jazz Standard", "tier": "Hard", "stars": "4-Star (Verified Vote Card)", "best_seats": "Saxophone Section, Trumpet, Drums", "evidence": "frames/vote-next-song-panel.webp (ItsChalls kAUYVhmaZO4)", "notes": "Classic swing standard confirmed at 4 stars on the in-game vote screen; crisp repetitive saxophone riffs."},
+    {"slug": "sing-sing-sing", "title": "Sing, Sing, Sing", "category": "jazz-standard", "category_label": "Jazz Standard", "tier": "Hard", "stars": "4-Star (Community)", "best_seats": "Drums, Trumpet, Saxophone", "evidence": "frames/solo-score-96-great.webp (Cinimodes ziwU-je2D-0)", "notes": "Driving tom-heavy swing groove where rhythm chairs carry the entire club's momentum."},
+    {"slug": "wild-side", "title": "Wild Side", "category": "anime", "category_label": "Anime / Jazz", "tier": "Medium", "stars": "3-Star (Community)", "best_seats": "Alto Sax, Trumpet, Bass", "evidence": "YouTube Short title & gameplay clip (gumbal.r0 eAMvizEKMh8, full short)", "notes": "Groovy funk-jazz Beastars opening; balanced note spacing makes it ideal for bridging Intermediate to Hard."},
+    {"slug": "isnt-she-lovely", "title": "Isn't She Lovely", "category": "pop-funk", "category_label": "Pop & Soul", "tier": "Medium", "stars": "3-Star (Community)", "best_seats": "3rd Trombone, Piano, Bass", "evidence": "frames/mobile-highway-rest-bars.webp (ImpertinentlyMade G3ofNtzD3tI)", "notes": "Smooth shuffle groove frequently picked on Virtuoso mode for clean 88%-98% accuracy practice."},
+    {"slug": "feelin-good", "title": "Feelin' Good", "category": "pop-funk", "category_label": "Pop & Soul", "tier": "Medium", "stars": "3-Star (Community)", "best_seats": "Lead Trumpet, Trombone, Piano", "evidence": "frames/feelin-good-lead-trumpet.webp (Quiet G-qdni4sdxA)", "notes": "Dramatic slow-burn intro building into big horn chords; forgiving tempo for learning hold-note releases."},
+    {"slug": "hit-the-road-jack", "title": "Hit the Road Jack", "category": "pop-funk", "category_label": "Pop & Soul", "tier": "Medium", "stars": "3-Star (Community)", "best_seats": "Bass, Piano, Trombone", "evidence": "_private/jazz-band-simulator-20270102/song-evidence/Re7dn275t6o_hq3_hit-the-road-jack.webp (AccelToWin Re7dn275t6o)", "notes": "Repeating descending bassline makes this one of the easiest charts for landing your first B or A rank."},
+    {"slug": "fly-me-to-the-moon", "title": "Fly Me to the Moon", "category": "jazz-standard", "category_label": "Jazz Standard", "tier": "Easy", "stars": "2-Star (Community)", "best_seats": "Piano, Bass, 2nd/3rd Alto", "evidence": "frames/highway-dfjk-flyme.webp (SiIverista eDWNq7Fvme0)", "notes": "Relaxed swing standard with clean spacing and readable 4-lane patterns for dialing in timing offset."},
+    {"slug": "misty", "title": "Misty", "category": "jazz-standard", "category_label": "Jazz Standard", "tier": "Easy", "stars": "2-Star (Community)", "best_seats": "Grand Piano, Bass, Tenor Sax", "evidence": "_private/jazz-band-simulator-20270102/song-evidence/6A_PPNIVEGw_hq2_misty.webp (ChillyRobby 6A_PPNIVEGw)", "notes": "Slow ballad tempo ideal for first-time players practicing long hold notes and gentle improvised solos."},
+    {"slug": "on-the-sunny-side-of-the-street", "title": "On the Sunny Side of the Street", "category": "jazz-standard", "category_label": "Jazz Standard", "tier": "Easy", "stars": "2-Star (Community)", "best_seats": "Trombone, Bass, Alto Sax", "evidence": "frames/full-club-sunny-side.webp (AccelToWin Re7dn275t6o)", "notes": "Mid-tempo upbeat swing standard; great warm-up track for busy 21-player clubs."},
+    {"slug": "dazzling", "title": "Dazzling", "category": "pop-funk", "category_label": "Club Groove", "tier": "Medium", "stars": "3-Star (Verified Vote Card)", "best_seats": "Piano, Saxophone, Drums", "evidence": "frames/vote-next-song-panel.webp (ItsChalls kAUYVhmaZO4)", "notes": "Confirmed 3-star vote option offering balanced melody and rhythm hand-offs."},
+    {"slug": "youre-a-mean-one", "title": "You're a Mean One", "category": "winter", "category_label": "Winter Event", "tier": "Medium", "stars": "3-Star (Verified Vote Card)", "best_seats": "Bass Trombone, Bass, Trombone", "evidence": "frames/vote-next-song-panel.webp (ItsChalls kAUYVhmaZO4)", "notes": "Seasonal Winter Update favorite confirmed at 3 stars; playful low-brass phrasing fits beginners well."},
+    {"slug": "christmas-time-is-here", "title": "Christmas Time Is Here", "category": "winter", "category_label": "Winter Event", "tier": "Easy", "stars": "2-Star (Community)", "best_seats": "Grand Piano, Bass, Percussion", "evidence": "ItsChalls transcript at 7:42 (kAUYVhmaZO4)", "notes": "Calm holiday waltz in the Winter Update rotation; low note density makes it a stress-free Jazz Cash earner."}
+  ],
+  "instruments": [
+    {"slug": "piano", "name": "Grand Piano", "family": "Rhythm Section", "tier": "S", "starter_ease": "High", "solo_impact": "High", "seats": "Grand Piano (1 chair)", "guide_url": "/jazz-band-simulator/piano/", "summary": "Consistent chord comping, unmistakable audio presence, and iconic anime/ballad solo features without extreme rest-bar whiplash."},
+    {"slug": "saxophone", "name": "Saxophone (Alto / Tenor)", "family": "Horns", "tier": "S", "starter_ease": "Medium", "solo_impact": "Very High", "seats": "1st/2nd/3rd Alto, Tenor Sax chairs", "guide_url": "/jazz-band-simulator/instruments/#horns", "summary": "Prime spotlight melody line with multiple chairs so you can still grab 2nd or 3rd Alto in full 21-player clubs."},
+    {"slug": "trumpet", "name": "Trumpet (Lead / 2nd)", "family": "Horns", "tier": "A", "starter_ease": "Low (Lead) / Medium (2nd)", "solo_impact": "Very High", "seats": "Lead Trumpet, 2nd Trumpet", "guide_url": "/jazz-band-simulator/trumpet/", "summary": "Highest mechanical ceiling in the band—fast burst streams and dramatic high-note encores, demanding clean Rest-bar entries."},
+    {"slug": "bass", "name": "Bass (Upright / Rhythm)", "family": "Rhythm Section", "tier": "A", "starter_ease": "Very High", "solo_impact": "Medium", "seats": "Bass chair", "guide_url": "/jazz-band-simulator/trombone-and-bass/", "summary": "Steadiest pulse in the game; predictable walking grooves let new players hit B and A accuracy grades almost immediately."},
+    {"slug": "drums", "name": "Drums", "family": "Rhythm Section", "tier": "A", "starter_ease": "Medium", "solo_impact": "High", "seats": "Drums chair", "guide_url": "/jazz-band-simulator/instruments/#rhythm", "summary": "Drives Caravan, Whiplash, and Sing, Sing, Sing—manageable on Easy/Intermediate, brutally dense on Virtuoso and Jazz Legend."},
+    {"slug": "trombone", "name": "Trombone (1st-3rd / Bass)", "family": "Horns", "tier": "B", "starter_ease": "High (Bass) / Medium (3rd)", "solo_impact": "Medium", "seats": "1st, 2nd, 3rd & Bass Trombone", "guide_url": "/jazz-band-simulator/trombone-and-bass/", "summary": "Underrated climbing ladder: Bass Trombone gives forgiving low-note charts while 3rd Trombone scales smoothly into Virtuoso."},
+    {"slug": "percussion", "name": "Percussion", "family": "Rhythm Section", "tier": "B", "starter_ease": "Very High", "solo_impact": "Low", "seats": "Percussion chair", "guide_url": "/jazz-band-simulator/instruments/#rhythm", "summary": "Relaxed rhythmic accents with longer rest gaps—safe warm-up seat when primary chairs are taken."}
+  ],
+  "difficulties": [
+    {"tier": "Easy", "target": "First 2-3 songs & mobile onboarding", "chart_feel": "Sparse single notes, slow scroll speed, forgiving rests", "when_to_move": "Move up once you consistently clear 90%+ (A/B) without losing combo."},
+    {"tier": "Intermediate", "target": "Casual sessions & learning new charts", "chart_feel": "Balanced hold notes and syncopated swing rhythms", "when_to_move": "Move up after holding 92%+ on 3-star songs like Wild Side or Dazzling."},
+    {"tier": "Hard", "target": "Standard club performance & solo prep", "chart_feel": "Full melody/chord phrasing with clear solo spikes", "when_to_move": "Move up once you survive Hard Solos above 90% without relying on slow ballads."},
+    {"tier": "Virtuoso", "target": "Experienced 4K rhythm players", "chart_feel": "Dense multi-lane runs, rapid hold releases, unforgiving mistimes", "when_to_move": "Move up after 95%+ clears on Virtuoso tracks such as Isn't She Lovely."},
+    {"tier": "Jazz Legend", "target": "Leaderboard & Top Musicians chasers", "chart_feel": "Peak note density on Caravan, Whiplash, and Chick's Pain", "when_to_move": "Requires tuned audio balance, custom keybinds, and memorized solo patterns."}
+  ],
+  "audio_sliders": [
+    {"slider": "Overall", "recommended": "80%-90%", "why": "Keeps master headroom clean without distorting loud brass tuttis."},
+    {"slider": "Band", "recommended": "65%-75%", "why": "Loud enough to lock into the swing pulse and chord changes during improv."},
+    {"slider": "Instrument", "recommended": "95%-100%", "why": "Makes your own hits and misses immediately audible so you self-correct +/-ms drift."},
+    {"slider": "Crowd", "recommended": "35%-50%", "why": "Prevents tomato splats, rose cheers, and snowballs from masking fast note cues."},
+    {"slider": "Menus", "recommended": "40%-60%", "why": "Keeps song voting and UI clicks subtle between sets."}
+  ],
+  "home_faq": [
+    {
+      "q": "Are there any working Jazz Band Simulator codes in January 2027?",
+      "a": "No active codes were listed on the official Roblox experience page as of January 2, 2027, and no code redemption button was observed on the standard in-game bottom action bar. Earn free Jazz Cash by finishing songs cleanly, leveling individual instruments (for example, Level 3 Alto Saxophone grants bonus Jazz Cash), and receiving crowd tips during solos."
+    },
+    {
+      "q": "What are the hardest songs in Jazz Band Simulator?",
+      "a": "Caravan, Whiplash, Chick's Pain (labeled in-game for Chick Corea's Spain), and Rush! sit at the top of community difficulty rankings because of rapid swing tempos and dense Virtuoso/Jazz Legend note streams, followed closely by Death By Glamour and Il Vento d'Oro."
+    },
+    {
+      "q": "Do you need a Game Pass to play improvised solos?",
+      "a": "You can play written solos for free whenever the spotlight lands on you. To unlock freeform 8-note chord-adaptive improvisation on stage and in the Practice Room, you need the official Improvised Solos Game Pass (89 Robux). Single-song Guaranteed Solo (15 Robux) and Featured Encore (36 Robux) boosts are also available on the left HUD."
+    },
+    {
+      "q": "What are the default PC controls and how do you change difficulty?",
+      "a": "PC uses four falling-note lanes bound by default to D, F, J, and K (mapped to gold circle, pink diamond, blue square, and purple hexagon notes), and you can rebind keys in Settings. To change across the five community-reported difficulty tiers (Easy, Intermediate, Hard, Virtuoso, or Jazz Legend), click Change Instruments on the bottom action bar or pick your tier before locking into an open chair."
+    },
+    {
+      "q": "What is the best instrument for beginners vs high scores?",
+      "a": "Beginners climb from D to B/A fastest on Upright Bass, Bass Trombone, or Grand Piano because their note spacing stays steady. Score chasers aiming for Top Musicians leaderboards gravitate toward Lead Trumpet, 1st Alto Saxophone, Drums, and Grand Piano on Hard through Jazz Legend."
+    },
+    {
+      "q": "Are Jazz Band Simulator auto-play scripts or macros safe to use?",
+      "a": "No. Third-party script panels (such as Barmage or Xeno auto-play scripts) violate Roblox Terms of Service and risk account bans or malware. Use the built-in soundproof Practice Room and lower difficulty tiers instead to learn tough charts safely."
+    }
+  ]
+}

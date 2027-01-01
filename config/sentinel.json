@@ -501,6 +501,31 @@
       ]
     },
     {
+      "id": "jazz-band-simulator-roblox-api",
+      "name": "Jazz Band Simulator Roblox 官方体验描述与更新哨兵 (Universe 10779613180)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10779613180",
+      "fields": [
+        "data.0.name",
+        "data.0.description",
+        "data.0.updated"
+      ],
+      "optional_fields": [
+        "data.0.isContentRestricted"
+      ],
+      "note": "仅监测 Jazz Band Simulator 官方体验标题、简介（新兑换码系统、新活动或核心机制变更）、客户端更新时间与公开可访问性状态，不自动改写页面。",
+      "affected": [
+        "/jazz-band-simulator/ (专区首页状态栏、硬核曲目速览与 FAQ)",
+        "/jazz-band-simulator/songs/ (22 首实证曲目可筛选数据库与最难曲目)",
+        "/jazz-band-simulator/solos-and-encore/ (独奏/即兴/Encore、15R&36R直购、3官方通行证、Codes Status 与计算器)",
+        "/jazz-band-simulator/settings-and-controls/ (PC D/F/J/K 键位、社区音频混音、难度阶梯与练习室)",
+        "/jazz-band-simulator/instruments/ (7 大乐器门类排行与多声部席位总览)",
+        "/jazz-band-simulator/piano/ (Grand Piano 单乐器专页)",
+        "/jazz-band-simulator/trumpet/ (Lead Trumpet 单乐器专页)",
+        "/jazz-band-simulator/trombone-and-bass/ (Trombone & Bass 单乐器专页)"
+      ]
+    },
+    {
       "id": "jumping-bunny-roblox-api",
       "name": "Jumping Bunny Roblox 官方体验描述与更新哨兵 (Universe 10782927425)",
       "type": "json",

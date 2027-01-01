@@ -2,8 +2,9 @@
   "version": 1,
   "include": [
     "/ads.txt",
-    "/data/drag-a-zombie-home-pages.json",
     "/data/jumping-bunny-pages.json",
+    "/data/drag-a-zombie-home-pages.json",
+    "/data/jazz-band-simulator-pages.json",
     "/scripts",
     "/scripts/*",
     "/tests",
