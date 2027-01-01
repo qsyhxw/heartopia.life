@@ -54,3 +54,7 @@ assets/cozy-repair/*.css text eol=lf
 assets/cozy-repair/*.js text eol=lf
 data/cozy-repair-*.json text eol=lf
 games/index.html text eol=lf
+barber-empire/**/*.html text eol=lf
+assets/barber-empire/*.css text eol=lf
+assets/barber-empire/*.js text eol=lf
+data/barber-empire-pages.json text eol=lf

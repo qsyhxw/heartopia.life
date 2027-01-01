@@ -1,6 +1,6 @@
 {
   "site": "heartopia.life",
-  "reviewed": "2026-12-31",
+  "reviewed": "2027-01-02",
   "authorization": "SITE_PROFILE 2026-10-26 Nitro; existing GA4 G-FRJ91G3VRR, Tailwind, Ko-fi and local functional scripts retained. 00 §2.1 trust-page ad exclusion.; Umami inherited from user commit 6192025, exact script-only delta verified. 2026-12-24 GA4-SITEWIDE: added GA4 G-FRJ91G3VRR to 404.html and site-wide GA4 assertion. 2026-12-24 NITRO-BACKFILL: backfilled NitroPay Site 2368 across all 55 missing indexable content pages (events/whimsy-business-wave/roly-poly-acorn-locations + id/ja/pt-br/zh-tw localized pages) and enforced site-wide NitroPay audit guard.",
   "allowedChanges": [
     "about/index.html",
@@ -359,6 +359,42 @@
         "heartopia_in_content_2"
       ]
     },
+    "bake-or-die/mad-scientist-build/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/bake-or-die/app.js?v=fe8869eb\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
     "bake-or-die/recipes/index.html": {
       "scripts": [
         {
@@ -383,6 +419,372 @@
         },
         {
           "attributes": "defer src=\"/assets/bake-or-die/app.js?v=fe8869eb\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "bake-or-die/santa-class-build/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/bake-or-die/app.js?v=fe8869eb\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "barber-empire/about/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "defer src=\"/assets/barber-empire/app.js?v=d8776698\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": []
+    },
+    "barber-empire/beginner-guide/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/barber-empire/app.js?v=d8776698\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "barber-empire/codes-and-free-cash/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/barber-empire/app.js?v=d8776698\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "barber-empire/contact/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "defer src=\"/assets/barber-empire/app.js?v=d8776698\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": []
+    },
+    "barber-empire/hair-dye-and-game-passes/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/barber-empire/app.js?v=d8776698\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "barber-empire/hair-products/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/barber-empire/app.js?v=d8776698\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "barber-empire/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/barber-empire/app.js?v=d8776698\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "barber-empire/profit-calculator/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/barber-empire/app.js?v=d8776698\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "barber-empire/tier-list/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/barber-empire/app.js?v=d8776698\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "barber-empire/tools-guide/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/barber-empire/app.js?v=d8776698\"",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -423,6 +825,228 @@
         },
         {
           "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "build-a-power-grid/about/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "defer src=\"/assets/build-a-power-grid/app.js?v=001112fc\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": []
+    },
+    "build-a-power-grid/beginner-wiring-guide/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/build-a-power-grid/app.js?v=001112fc\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "build-a-power-grid/codes/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/build-a-power-grid/app.js?v=001112fc\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "build-a-power-grid/contact/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "defer src=\"/assets/build-a-power-grid/app.js?v=001112fc\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": []
+    },
+    "build-a-power-grid/gamepasses-profit-calculator/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/build-a-power-grid/app.js?v=001112fc\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "build-a-power-grid/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/build-a-power-grid/app.js?v=001112fc\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "build-a-power-grid/night-report-contracts/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/build-a-power-grid/app.js?v=001112fc\"",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -1346,6 +1970,552 @@
         },
         {
           "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-repair/about/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": []
+    },
+    "cozy-repair/bubble-machine/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-repair/christmas-event/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-repair/contact/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": []
+    },
+    "cozy-repair/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-repair/levels/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-repair/mini-arcade/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-repair/mini-games-fan-led-fix/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-repair/platforms-no-ads-ai/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-repair/radio/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-repair/robot-cat/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-repair/story-characters-bram/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-repair/teal-tv/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-repair/toaster/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-repair/walkthrough/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "cozy-repair/water-purifier/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -5648,6 +6818,264 @@
         "heartopia_in_content_2"
       ]
     },
+    "drag-a-zombie-home/about/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "defer src=\"/assets/drag-a-zombie-home/app.js?v=b06de92a\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": []
+    },
+    "drag-a-zombie-home/beginner-guide/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/drag-a-zombie-home/app.js?v=b06de92a\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "drag-a-zombie-home/codes-and-lost-presents/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/drag-a-zombie-home/app.js?v=b06de92a\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "drag-a-zombie-home/contact/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "defer src=\"/assets/drag-a-zombie-home/app.js?v=b06de92a\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": []
+    },
+    "drag-a-zombie-home/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/drag-a-zombie-home/app.js?v=b06de92a\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "drag-a-zombie-home/rebirth-calculator/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/drag-a-zombie-home/app.js?v=b06de92a\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "drag-a-zombie-home/weapons-and-perks/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/drag-a-zombie-home/app.js?v=b06de92a\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "drag-a-zombie-home/zombies-and-zones/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/drag-a-zombie-home/app.js?v=b06de92a\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
     "dreadmoor/bloodgill/index.html": {
       "scripts": [
         {
@@ -7628,6 +9056,228 @@
         "heartopia_in_content"
       ]
     },
+    "evolve-a-pet/about/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "defer src=\"/assets/evolve-a-pet/app.js?v=37ddc54b\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": []
+    },
+    "evolve-a-pet/beginner-guide/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/evolve-a-pet/app.js?v=37ddc54b\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "evolve-a-pet/codes/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/evolve-a-pet/app.js?v=37ddc54b\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "evolve-a-pet/contact/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "defer src=\"/assets/evolve-a-pet/app.js?v=37ddc54b\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": []
+    },
+    "evolve-a-pet/how-to-fuse-and-evolve/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/evolve-a-pet/app.js?v=37ddc54b\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "evolve-a-pet/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/evolve-a-pet/app.js?v=37ddc54b\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "evolve-a-pet/zones-pets-calculator/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/evolve-a-pet/app.js?v=37ddc54b\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
     "faq/ai-controversy/index.html": {
       "scripts": [
         {
@@ -8063,6 +9713,23 @@
         "heartopia_in_content"
       ]
     },
+    "games/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "26acf34b6e2cc993ffbf72eeb49460ceabc490944471c401988cf69facbd8072"
+        }
+      ],
+      "containers": []
+    },
     "garden-horizons-calculator/about/index.html": {
       "scripts": [
         {
@@ -8083,6 +9750,42 @@
         }
       ],
       "containers": []
+    },
+    "garden-horizons-calculator/cabbage-sprinkler-guide/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d5f71359\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
     },
     "garden-horizons-calculator/codes/index.html": {
       "scripts": [
@@ -8254,6 +9957,42 @@
       ]
     },
     "garden-horizons-calculator/plants-tier-list/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d5f71359\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "garden-horizons-calculator/watermelon-value-guide/index.html": {
       "scripts": [
         {
           "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
@@ -14245,6 +15984,46 @@
         "heartopia_in_content_2"
       ]
     },
+    "ja/troubleshooting/home-door-permission-strangers-entering/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "fec07f9c76fe6f078928cf5bdf6fe65a2962c56775520da8f1ffaf337d0679cf"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
     "ko/database/index.html": {
       "scripts": [
         {
@@ -14889,6 +16668,42 @@
         "heartopia_in_content_2"
       ]
     },
+    "loftia/download/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/loftia/table-filter.js?v=5ba902c7fc\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
     "loftia/fishing/index.html": {
       "scripts": [
         {
@@ -14962,6 +16777,42 @@
       ]
     },
     "loftia/gauntlets/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/loftia/table-filter.js?v=5ba902c7fc\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "loftia/housing/index.html": {
       "scripts": [
         {
           "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
@@ -15433,6 +17284,42 @@
         "heartopia_in_content_2"
       ]
     },
+    "loftia/research-stations/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/loftia/table-filter.js?v=5ba902c7fc\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
     "loftia/review/index.html": {
       "scripts": [
         {
@@ -15825,6 +17712,264 @@
         },
         {
           "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "loftia/wind-turbine/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "src=\"/assets/loftia/table-filter.js?v=5ba902c7fc\" defer",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "my-ramen-factory/about/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "defer src=\"/assets/my-ramen-factory/app.js?v=dfd8183c\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": []
+    },
+    "my-ramen-factory/beginner-guide/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/my-ramen-factory/app.js?v=dfd8183c\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "my-ramen-factory/codes/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/my-ramen-factory/app.js?v=dfd8183c\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "my-ramen-factory/contact/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "defer src=\"/assets/my-ramen-factory/app.js?v=dfd8183c\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": []
+    },
+    "my-ramen-factory/game-passes/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/my-ramen-factory/app.js?v=dfd8183c\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "my-ramen-factory/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/my-ramen-factory/app.js?v=dfd8183c\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "my-ramen-factory/upgrades-profit-calculator/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/my-ramen-factory/app.js?v=dfd8183c\"",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -16488,6 +18633,42 @@
         "heartopia_in_content_2"
       ]
     },
+    "petit-planet/build-ideas/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        },
+        {
+          "attributes": "defer src=\"/assets/petit-planet/build-ideas-filter.js?v=bddbc82e30\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
     "petit-planet/codes/index.html": {
       "scripts": [
         {
@@ -16638,6 +18819,38 @@
       ]
     },
     "petit-planet/hexia-vs-taffeh/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "petit-planet/heyu/index.html": {
       "scripts": [
         {
           "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
@@ -16901,7 +19114,7 @@
         "heartopia_in_content_2"
       ]
     },
-    "petit-planet/build-ideas/index.html": {
+    "petit-planet/materials/index.html": {
       "scripts": [
         {
           "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
@@ -16926,10 +19139,38 @@
         {
           "attributes": "",
           "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "petit-planet/medowlyn/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "attributes": "defer src=\"/assets/petit-planet/build-ideas-filter.js?v=bddbc82e30\"",
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
         }
       ],
       "containers": [
@@ -16938,74 +19179,6 @@
       ]
     },
     "petit-planet/mods/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "petit-planet/review/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        },
-        {
-          "attributes": "defer src=\"/assets/petit-planet/review-fit.js?v=e9fba3f4ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "petit-planet/materials/index.html": {
       "scripts": [
         {
           "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
@@ -17241,6 +19414,42 @@
         "heartopia_in_content_2"
       ]
     },
+    "petit-planet/review/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        },
+        {
+          "attributes": "defer src=\"/assets/petit-planet/review-fit.js?v=e9fba3f4ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
     "petit-planet/snowberry-islet/index.html": {
       "scripts": [
         {
@@ -17306,70 +19515,6 @@
       ]
     },
     "petit-planet/tika/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "petit-planet/medowlyn/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "petit-planet/heyu/index.html": {
       "scripts": [
         {
           "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
@@ -19819,6 +21964,86 @@
         "heartopia_in_content_2"
       ]
     },
+    "troubleshooting/cant-place-furniture-house-load-limit/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "fec07f9c76fe6f078928cf5bdf6fe65a2962c56775520da8f1ffaf337d0679cf"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "troubleshooting/cooking-glitch-stove-burnt-food/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "fec07f9c76fe6f078928cf5bdf6fe65a2962c56775520da8f1ffaf337d0679cf"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
     "troubleshooting/fail-to-acquire-resource-hotfix-configuration/index.html": {
       "scripts": [
         {
@@ -19852,6 +22077,46 @@
         {
           "attributes": "",
           "sha256": "f0b0beab9eb5fc201f1fbbb9b46cc3cbf9f056d9d52721fa9a8c1cd2b41bae9b"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "troubleshooting/home-door-permission-strangers-entering/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "fec07f9c76fe6f078928cf5bdf6fe65a2962c56775520da8f1ffaf337d0679cf"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
         }
       ],
       "containers": [
@@ -19940,6 +22205,46 @@
       ]
     },
     "troubleshooting/lost-progress-new-uid-wrong-server/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "src=\"https://cdn.tailwindcss.com\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "fec07f9c76fe6f078928cf5bdf6fe65a2962c56775520da8f1ffaf337d0679cf"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "troubleshooting/merge-two-accounts-transfer-items/index.html": {
       "scripts": [
         {
           "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
@@ -21441,1981 +23746,6 @@
         "heartopia_in_content",
         "heartopia_in_content_2"
       ]
-    },
-    "loftia/housing/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/loftia/table-filter.js?v=5ba902c7fc\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "build-a-power-grid/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/build-a-power-grid/app.js?v=001112fc\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "build-a-power-grid/codes/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/build-a-power-grid/app.js?v=001112fc\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "build-a-power-grid/beginner-wiring-guide/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/build-a-power-grid/app.js?v=001112fc\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "build-a-power-grid/night-report-contracts/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/build-a-power-grid/app.js?v=001112fc\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "build-a-power-grid/gamepasses-profit-calculator/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/build-a-power-grid/app.js?v=001112fc\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "build-a-power-grid/about/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "defer src=\"/assets/build-a-power-grid/app.js?v=001112fc\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "containers": []
-    },
-    "build-a-power-grid/contact/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "defer src=\"/assets/build-a-power-grid/app.js?v=001112fc\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "containers": []
-    },
-    "my-ramen-factory/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/my-ramen-factory/app.js?v=dfd8183c\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "my-ramen-factory/codes/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/my-ramen-factory/app.js?v=dfd8183c\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "my-ramen-factory/beginner-guide/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/my-ramen-factory/app.js?v=dfd8183c\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "my-ramen-factory/game-passes/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/my-ramen-factory/app.js?v=dfd8183c\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "my-ramen-factory/upgrades-profit-calculator/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/my-ramen-factory/app.js?v=dfd8183c\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "my-ramen-factory/about/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "defer src=\"/assets/my-ramen-factory/app.js?v=dfd8183c\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "containers": []
-    },
-    "my-ramen-factory/contact/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "defer src=\"/assets/my-ramen-factory/app.js?v=dfd8183c\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "containers": []
-    },
-    "evolve-a-pet/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/evolve-a-pet/app.js?v=37ddc54b\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "evolve-a-pet/codes/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/evolve-a-pet/app.js?v=37ddc54b\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "evolve-a-pet/how-to-fuse-and-evolve/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/evolve-a-pet/app.js?v=37ddc54b\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "evolve-a-pet/beginner-guide/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/evolve-a-pet/app.js?v=37ddc54b\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "evolve-a-pet/zones-pets-calculator/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/evolve-a-pet/app.js?v=37ddc54b\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "evolve-a-pet/about/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "defer src=\"/assets/evolve-a-pet/app.js?v=37ddc54b\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "containers": []
-    },
-    "evolve-a-pet/contact/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "defer src=\"/assets/evolve-a-pet/app.js?v=37ddc54b\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "containers": []
-    },
-    "bake-or-die/mad-scientist-build/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/bake-or-die/app.js?v=fe8869eb\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "bake-or-die/santa-class-build/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/bake-or-die/app.js?v=fe8869eb\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "garden-horizons-calculator/cabbage-sprinkler-guide/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d5f71359\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "garden-horizons-calculator/watermelon-value-guide/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/garden-horizons-calculator/app.js?v=d5f71359\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "troubleshooting/home-door-permission-strangers-entering/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "src=\"https://cdn.tailwindcss.com\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "fec07f9c76fe6f078928cf5bdf6fe65a2962c56775520da8f1ffaf337d0679cf"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "ja/troubleshooting/home-door-permission-strangers-entering/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "src=\"https://cdn.tailwindcss.com\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "fec07f9c76fe6f078928cf5bdf6fe65a2962c56775520da8f1ffaf337d0679cf"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "troubleshooting/merge-two-accounts-transfer-items/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "src=\"https://cdn.tailwindcss.com\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "fec07f9c76fe6f078928cf5bdf6fe65a2962c56775520da8f1ffaf337d0679cf"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "troubleshooting/cooking-glitch-stove-burnt-food/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "src=\"https://cdn.tailwindcss.com\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "fec07f9c76fe6f078928cf5bdf6fe65a2962c56775520da8f1ffaf337d0679cf"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "troubleshooting/cant-place-furniture-house-load-limit/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "src=\"https://cdn.tailwindcss.com\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "fec07f9c76fe6f078928cf5bdf6fe65a2962c56775520da8f1ffaf337d0679cf"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "loftia/wind-turbine/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/loftia/table-filter.js?v=5ba902c7fc\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-repair/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-repair/walkthrough/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-repair/mini-games-fan-led-fix/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-repair/bubble-machine/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-repair/robot-cat/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-repair/toaster/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-repair/water-purifier/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-repair/christmas-event/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-repair/platforms-no-ads-ai/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-repair/story-characters-bram/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-repair/about/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "containers": []
-    },
-    "cozy-repair/contact/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "containers": []
-    },
-    "games/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "26acf34b6e2cc993ffbf72eeb49460ceabc490944471c401988cf69facbd8072"
-        }
-      ],
-      "containers": []
-    },
-    "loftia/download/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/loftia/table-filter.js?v=5ba902c7fc\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "loftia/research-stations/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "src=\"/assets/loftia/table-filter.js?v=5ba902c7fc\" defer",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-repair/levels/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-repair/radio/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-repair/teal-tv/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "cozy-repair/mini-arcade/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/cozy-repair/app.js?v=3304672d\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "drag-a-zombie-home/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/drag-a-zombie-home/app.js?v=b06de92a\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "drag-a-zombie-home/beginner-guide/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/drag-a-zombie-home/app.js?v=b06de92a\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "drag-a-zombie-home/weapons-and-perks/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/drag-a-zombie-home/app.js?v=b06de92a\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "drag-a-zombie-home/zombies-and-zones/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/drag-a-zombie-home/app.js?v=b06de92a\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "drag-a-zombie-home/rebirth-calculator/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/drag-a-zombie-home/app.js?v=b06de92a\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "drag-a-zombie-home/codes-and-lost-presents/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "data-cfasync=\"false\"",
-          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
-        },
-        {
-          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "defer src=\"/assets/drag-a-zombie-home/app.js?v=b06de92a\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
-        }
-      ],
-      "containers": [
-        "heartopia_in_content",
-        "heartopia_in_content_2"
-      ]
-    },
-    "drag-a-zombie-home/about/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "defer src=\"/assets/drag-a-zombie-home/app.js?v=b06de92a\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "containers": []
-    },
-    "drag-a-zombie-home/contact/index.html": {
-      "scripts": [
-        {
-          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "attributes": "",
-          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
-        },
-        {
-          "attributes": "defer src=\"/assets/drag-a-zombie-home/app.js?v=b06de92a\"",
-          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ],
-      "containers": []
     },
     "jumping-bunny/index.html": {
       "scripts": [

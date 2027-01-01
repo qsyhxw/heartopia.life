@@ -475,6 +475,55 @@
         "/drag-a-zombie-home/zombies-and-zones/ (4 阶区域门槛、僵尸 $/s 收益与围栏扩容阶梯)",
         "/drag-a-zombie-home/rebirth-calculator/ (Rebirth 1/2 条件与零存储收益倒计时计算器)"
       ]
+    },
+    {
+      "id": "barber-empire-roblox-api",
+      "name": "Barber Empire Roblox 官方体验描述与更新哨兵 (Universe 10773971368)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10773971368",
+      "fields": [
+        "data.0.description",
+        "data.0.updated"
+      ],
+      "optional_fields": [
+        "data.0.isContentRestricted"
+      ],
+      "note": "仅监测 Barber Empire 官方体验简介（新兑换码、群组 +10% 福利或新玩法变动）、客户端更新时间与公开可访问性状态，不自动改写页面。",
+      "affected": [
+        "/barber-empire/ (专区首页状态栏、S-Tier 工具速查与 FAQ)",
+        "/barber-empire/tier-list/ (全 25 档工具与 7 种护发产品梯度榜)",
+        "/barber-empire/profit-calculator/ (零存储收益与护发配对计算器)",
+        "/barber-empire/tools-guide/ (全 25 档工具倍率与 Shop Lv.1-11 解锁库)",
+        "/barber-empire/hair-products/ (7 种护发产品与 20 种发型反查表)",
+        "/barber-empire/hair-dye-and-game-passes/ (Hair Dye 解锁与全 18 官方 Game Passes 预算规划器)",
+        "/barber-empire/beginner-guide/ (新手 5 星理发、装饰 3x、Skill Tree 与 ClipTok 指南)",
+        "/barber-empire/codes-and-free-cash/ (兑换码上线状态、防错游戏码与免费 +10% 群组加成)"
+      ]
+    },
+    {
+      "id": "jumping-bunny-roblox-api",
+      "name": "Jumping Bunny Roblox 官方体验描述与更新哨兵 (Universe 10782927425)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10782927425",
+      "fields": [
+        "data.0.name",
+        "data.0.description",
+        "data.0.updated"
+      ],
+      "optional_fields": [
+        "data.0.isContentRestricted"
+      ],
+      "note": "仅监测 Jumping Bunny 官方体验标题（新岛屿/新小游戏标签）、简介（新兑换码或玩法变动）、客户端更新时间与公开可访问性状态，不自动改写页面。",
+      "affected": [
+        "/jumping-bunny/ (专区首页状态栏、4 座岛屿与 FAQ)",
+        "/jumping-bunny/controls-and-beginner-guide/ (PC 实机按键 HUD、手柄支持与物理技巧)",
+        "/jumping-bunny/hoppy-hills/ (World 1 Hoppy Hills 1-1 至 1-10 与 Champion 徽章)",
+        "/jumping-bunny/snowy-summit/ (World 2 Snowy Summit 冬季雪山路线)",
+        "/jumping-bunny/crystal-caves/ (World 3 Crystal Caves 与 World 4 Tropic Lagoon)",
+        "/jumping-bunny/party-mode-and-minigames/ (Deathmatch 5 道具与 Bunny Arcade 5 小游戏/15 竞技场)",
+        "/jumping-bunny/badges-and-tracker/ (全 15 官方徽章与零存储 URL 进度追踪器)",
+        "/jumping-bunny/codes-and-free-rewards/ (兑换码现状、免费 Winter Gift 与全 10 Game Passes)"
+      ]
     }
   ]
 }

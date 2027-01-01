@@ -1,0 +1,389 @@
+/* Barber Empire Hub — Edge-to-edge Vintage Barbershop Marquee & Asymmetric Showcase */
+.be-hub-main {
+  padding: 0 0 56px;
+}
+
+.be-marquee {
+  background:
+    linear-gradient(135deg, rgba(19, 35, 58, 0.96) 0%, rgba(25, 48, 82, 0.94) 60%, rgba(19, 35, 58, 0.98) 100%);
+  color: #ffffff;
+  border-bottom: 3px solid var(--be-navy);
+  position: relative;
+}
+
+.be-marquee-inner {
+  max-width: var(--be-max);
+  margin: 0 auto;
+  padding: 28px 20px 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.be-marquee-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--be-gold-badge);
+  color: var(--be-navy);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.be-marquee h1 {
+  font-family: "BE Display", system-ui, sans-serif;
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  line-height: 1.12;
+  margin: 0 0 10px;
+  color: #ffffff;
+}
+
+.be-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.be-status-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(246, 203, 91, 0.48);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.be-marquee-lead {
+  margin: 0 0 16px;
+  color: var(--be-dark-text);
+  font-size: 1rem;
+  max-width: 58ch;
+}
+
+.be-marquee-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.be-marquee-actions .be-btn {
+  border-color: var(--be-gold-badge);
+}
+
+.be-marquee-actions .be-btn-secondary {
+  background: #ffffff;
+  color: var(--be-navy);
+  border-color: #ffffff;
+}
+
+.be-marquee-actions .be-btn-secondary:hover {
+  background: var(--be-gold-badge);
+  color: var(--be-navy);
+}
+
+/* Right visual + live meta preview panel inside marquee */
+.be-marquee-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.be-hero-art {
+  background: var(--be-navy-deep);
+  border: 3px solid var(--be-gold-badge);
+  border-radius: var(--be-radius);
+  overflow: hidden;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.be-hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 245px;
+  object-fit: cover;
+}
+
+.be-meta-snapshot {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.be-snap-box {
+  background: rgba(12, 23, 38, 0.85);
+  border: 1.5px solid rgba(246, 203, 91, 0.5);
+  border-radius: var(--be-radius-sm);
+  padding: 9px 10px;
+  min-width: 0;
+}
+
+.be-snap-box span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--be-dark-muted);
+}
+
+.be-snap-box strong {
+  display: block;
+  font-family: "BE Display", system-ui, sans-serif;
+  font-size: 0.98rem;
+  color: var(--be-gold-badge);
+  margin-top: 2px;
+}
+
+/* Hub Content Container */
+.be-hub-wrap {
+  max-width: var(--be-max);
+  margin: 0 auto;
+  padding: 24px 20px 0;
+}
+
+/* Featured 2-col lead cards + 5-card equal grid (v3.144 elastic grid rule) */
+.be-featured-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.be-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.be-entry-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  background: var(--be-surface);
+  border: 2px solid var(--be-line);
+  border-radius: var(--be-radius);
+  box-shadow: var(--be-shadow);
+  padding: 15px;
+  text-decoration: none;
+  color: var(--be-navy);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.be-entry-card:hover {
+  background: var(--be-surface-alt);
+}
+
+.be-entry-card-lead {
+  border-left: 7px solid var(--be-crimson);
+}
+
+.be-entry-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 9px;
+  border: 2px solid var(--be-navy);
+  flex-shrink: 0;
+  display: block;
+  background: var(--be-surface-alt);
+}
+
+.be-entry-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.be-entry-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--be-crimson);
+}
+
+.be-entry-title {
+  font-family: "BE Display", system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  color: var(--be-blue);
+}
+
+.be-entry-card:hover .be-entry-title {
+  color: var(--be-crimson);
+}
+
+.be-entry-desc {
+  font-size: 0.88rem;
+  color: var(--be-muted);
+  line-height: 1.42;
+}
+
+/* Live S-Tier Preview Band */
+.be-preview-band {
+  background: var(--be-surface);
+  border: 2px solid var(--be-line);
+  border-radius: var(--be-radius);
+  box-shadow: var(--be-shadow);
+  padding: 18px 20px;
+}
+
+.be-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.be-preview-head h2 {
+  margin: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.be-preview-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.be-update-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.be-update-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--be-surface);
+  border: 2px solid var(--be-line);
+  border-radius: var(--be-radius-sm);
+  padding: 11px 14px;
+}
+
+.be-update-item a {
+  font-weight: 800;
+  color: var(--be-blue);
+}
+
+.be-update-date {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--be-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .be-marquee-inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 16px 22px;
+    gap: 16px;
+  }
+
+  .be-entry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .be-hub-wrap {
+    padding: 12px 14px 0;
+  }
+
+  .be-hub-wrap > .be-section:first-child {
+    margin-top: 6px;
+  }
+
+  .be-marquee-inner {
+    padding: 12px 14px 14px;
+    gap: 10px;
+  }
+
+  .be-marquee-kicker {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    margin-bottom: 6px;
+  }
+
+  .be-marquee h1 {
+    font-size: 1.55rem;
+    margin-bottom: 6px;
+  }
+
+  .be-status-strip {
+    gap: 5px;
+    margin-bottom: 8px;
+    font-size: 0.76rem;
+  }
+
+  .be-status-pill {
+    padding: 2px 8px;
+  }
+
+  .be-marquee-lead {
+    font-size: 0.9rem;
+    line-height: 1.44;
+    margin-bottom: 10px;
+  }
+
+  .be-marquee-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .be-marquee-actions .be-btn,
+  .be-marquee-actions .be-btn-secondary {
+    padding: 8px 10px;
+    font-size: 0.84rem;
+    white-space: normal;
+    text-align: center;
+    min-height: 44px;
+  }
+
+  .be-marquee-showcase {
+    gap: 8px;
+  }
+
+  .be-hero-art img {
+    max-height: 125px;
+  }
+
+  .be-featured-pair,
+  .be-entry-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .be-meta-snapshot {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .be-snap-box {
+    padding: 6px 7px;
+  }
+
+  .be-snap-box strong {
+    font-size: 0.82rem;
+  }
+}
