@@ -58,3 +58,7 @@ barber-empire/**/*.html text eol=lf
 assets/barber-empire/*.css text eol=lf
 assets/barber-empire/*.js text eol=lf
 data/barber-empire-pages.json text eol=lf
+jazz-band-simulator/**/*.html text eol=lf
+assets/jazz-band-simulator/*.css text eol=lf
+assets/jazz-band-simulator/*.js text eol=lf
+data/jazz-band-simulator-pages.json text eol=lf
