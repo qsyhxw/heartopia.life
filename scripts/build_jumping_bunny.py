@@ -1330,7 +1330,7 @@ def build_codes_rewards(page: dict) -> str:
 
 <section id="winter-gift" class="jb-section">
   <h2>How to Claim the Free Winter Gift (Santa Hat &amp; Frozen Carrot)</h2>
-  <p>As of the January 2 snapshot, <strong>60,319 accounts</strong> hold the Winter Gift badge (<strong>1.9% past-day win rate</strong>). Official materials list two paired requirements: the Dec 13 Party Mode announcement notes liking the game, joining SLSX, and claiming in Customize, while live gameplay displays a top-center <code>Winter Set X/5</code> progress bar requiring 5 level clears plus joining SLSX.</p>
+  <p>As of the January 2 snapshot, the Winter Gift badge records <strong>60,319 total awards</strong> (<strong>1.9% past-day win rate</strong>). Official materials list two paired requirements: the Dec 13 Party Mode announcement notes liking the game, joining SLSX, and claiming in Customize, while live gameplay displays a top-center <code>Winter Set X/5</code> progress bar requiring 5 level clears plus joining SLSX.</p>
   <div class="jb-grid-2">
     <div>
       {figure_frame(
