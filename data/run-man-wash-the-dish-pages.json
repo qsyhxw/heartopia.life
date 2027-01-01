@@ -13,7 +13,7 @@
   "demo_release_date": "Oct 4, 2026",
   "latest_patch_date": "Dec 22, 2026",
   "latest_patch_title": "Your left hand joins in, and plate patterns come to life!",
-  "updated": "2026-12-24",
+  "updated": "2027-01-01",
   "contact_email": "contact@heartopia.life",
   "steam_reviews_total": 18,
   "steam_reviews_positive_pct": 94,
@@ -21,10 +21,10 @@
   "demo_dishes_cap": 10,
   "demo_bills_cap": 10,
   "talent_nodes_shown": 27,
-  "intro_discount_pct": 25,
+  "intro_discount_pct": 0,
   "intro_discount_ends": "Jan 1, 2027",
   "steam_price_us_base": "$2.99",
-  "steam_price_us_sale": "$2.24",
+  "steam_price_us_sale": "$2.99",
   "platforms_summary": "Windows (64-bit) & Linux / SteamOS (no native macOS)",
   "ai_disclosure_verbatim": "I developed this game on my own. To manage the workload, I used tools including generative AI to help with some of the game’s artwork, promotional art, story text, and localization. Some trailers feature synthesized voiceovers. The game does not use generative AI during play.",
   "official_links": [
@@ -131,7 +131,7 @@
       "h1": "Run Man: Wash the Dish Guide & Wiki",
       "description": "Complete Run Man: Wash the Dish guide: searchable {ach_total} achievements, {hidden_total} hidden endings, {tool_total} tools, {skill_total} skill slots, Dec 22 combos, and Demo vs Full.",
       "format": "hub",
-      "updated": "2026-12-24",
+      "updated": "2027-01-01",
       "footer": false,
       "plain": false,
       "og_image": "/assets/run-man-wash-the-dish/promo/hero-diner.webp",
@@ -199,7 +199,7 @@
       "h1": "Platforms, Steam Deck, Demo vs Full & Crash Fixes",
       "description": "Check Run Man: Wash the Dish Windows and Linux native support, no-Mac status, {region_total}-region Steam prices, Demo vs Full differences, and startup fixes.",
       "format": "platform",
-      "updated": "2026-12-24",
+      "updated": "2027-01-01",
       "footer": true,
       "plain": false,
       "og_image": "/assets/run-man-wash-the-dish/frames/private-apartment-day38.webp",
@@ -237,6 +237,11 @@
   ],
   "latest_updates": [
     {
+      "date": "2027-01-01",
+      "slug": "platforms-demo-faq",
+      "note": "Updated {region_total}-region Steam prices to standard full price ({steam_price_us_base} USD) after the -25% launch discount ended on {intro_discount_ends}; Windows/Linux and no-Mac status unchanged."
+    },
+    {
       "date": "2026-12-24",
       "slug": "achievements",
       "note": "Indexed all {ach_total} Steam achievements, {hidden_total} hidden endings, real icons, {full_only_total} full-game exclusives, and the {early_demo_note_total} Oct 4 early-demo notes."
@@ -245,11 +250,6 @@
       "date": "2026-12-24",
       "slug": "tools-skills-guide",
       "note": "Added Dec 22 patch mechanics: left-hand auto-skills, right-click plate spinning, Bubble Burst evolution, and Gold + Bomb plate combos."
-    },
-    {
-      "date": "2026-12-24",
-      "slug": "platforms-demo-faq",
-      "note": "Verified {region_total}-region intro sale prices (ends {intro_discount_ends}), Windows/Linux vs no-Mac status, and 360 antivirus launch fix."
     }
   ],
   "achievements": [
@@ -753,11 +753,11 @@
     }
   ],
   "regional_prices": [
-    {"region": "United States (USD)", "base": "$2.99", "sale": "$2.24", "discount": "-25%"},
-    {"region": "United Kingdom (GBP)", "base": "£2.39", "sale": "£1.79", "discount": "-25%"},
-    {"region": "European Union (EUR)", "base": "2,89€", "sale": "2,16€", "discount": "-25%"},
-    {"region": "Japan (JPY)", "base": "¥420", "sale": "¥315", "discount": "-25%"},
-    {"region": "China (CNY)", "base": "¥13.00", "sale": "¥9.75", "discount": "-25%"}
+    {"region": "United States (USD)", "base": "$2.99", "sale": "$2.99", "discount": "0%"},
+    {"region": "United Kingdom (GBP)", "base": "£2.39", "sale": "£2.39", "discount": "0%"},
+    {"region": "European Union (EUR)", "base": "2,89€", "sale": "2,89€", "discount": "0%"},
+    {"region": "Japan (JPY)", "base": "¥420", "sale": "¥420", "discount": "0%"},
+    {"region": "China (CNY)", "base": "¥13.00", "sale": "¥13.00", "discount": "0%"}
   ],
   "supported_languages": [
     "English", "Simplified Chinese", "Traditional Chinese", "French", "Italian", "German",
@@ -799,7 +799,7 @@
     },
     {
       "q": "How much does Run Man: Wash the Dish cost on Steam?",
-      "a": "The base price is {steam_price_us_base} USD (£2.39 / 2,89€ / ¥420 / ¥13.00), discounted {intro_discount_pct}% to {steam_price_us_sale} USD during the launch sale ending {intro_discount_ends}.",
+      "a": "{price_faq_answer}",
       "link_href": "/run-man-wash-the-dish/platforms-demo-faq/#regional-pricing",
       "link_label": "Check all {region_total} regional Steam prices"
     }
