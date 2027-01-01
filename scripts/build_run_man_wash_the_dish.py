@@ -120,6 +120,12 @@ def compute_stats(data: dict) -> dict:
         "steam_price_us_sale": data["steam_price_us_sale"],
         "intro_discount_pct": data["intro_discount_pct"],
         "intro_discount_ends": data["intro_discount_ends"],
+        "price_faq_answer": (
+            f"The base price is {data['steam_price_us_base']} USD (£2.39 / 2,89€ / ¥420 / ¥13.00), "
+            f"discounted {data['intro_discount_pct']}% to {data['steam_price_us_sale']} USD during the launch sale ending {data['intro_discount_ends']}."
+            if data["intro_discount_pct"] > 0
+            else f"Run Man: Wash the Dish costs {data['steam_price_us_base']} USD (£2.39 / 2,89€ / ¥420 / ¥13.00) on Steam at standard full price. Its -25% launch sale ($2.24 USD) ended on {data['intro_discount_ends']}."
+        ),
         "reviews_total": data["steam_reviews_total"],
         "reviews_pct": data["steam_reviews_positive_pct"],
         "guide_count": sum(1 for p in data["pages"] if p["slug"] and not p.get("plain")),
@@ -427,13 +433,21 @@ def build_hub(data: dict, st: dict, page: dict) -> str:
         faq_schema(url, data["hub_faqs"], st),
     ]
 
+    on_sale = st["intro_discount_pct"] > 0
+    hero_price_status = (
+        f"<strong>{esc(data['steam_price_us_sale'])}</strong> (-{st['intro_discount_pct']}% until {esc(data['intro_discount_ends'])})"
+        if on_sale
+        else f"<strong>{esc(data['steam_price_us_base'])}</strong> (Standard Price)"
+    )
+    ach_updated = pm["achievements"]["updated"]
+
     main_html = f"""<main id="main-content" class="rm-hub-main">
   <section class="rm-hero">
     <div class="rm-hero-inner">
       <div>
         <div class="rm-hero-kicker">
           <span class="rm-hero-pill">Unofficial Fan Wiki</span>
-          <span class="rm-hero-status">Steam PC &amp; Linux · <strong>{esc(data['steam_price_us_sale'])}</strong> (-{st['intro_discount_pct']}% until {esc(data['intro_discount_ends'])}) · Patch {esc(data['latest_patch_date'])} · Updated {esc(data['updated'])}</span>
+          <span class="rm-hero-status">Steam PC &amp; Linux · {hero_price_status} · Patch {esc(data['latest_patch_date'])} · Updated {esc(page['updated'])}</span>
         </div>
         <h1>{esc(page['h1'])}</h1>
         <p class="rm-hero-lead">Track all {st['ach_total']} Steam achievements and {st['hidden_total']} hidden endings, master the {st['tool_total']} tools and {st['skill_total']} active skill slots refreshed in the Dec 22 patch, and compare the free demo against the {st['full_cabinet_total']}-plate full game.</p>
@@ -472,7 +486,7 @@ def build_hub(data: dict, st: dict, page: dict) -> str:
     <div class="rm-split-board">
       <section class="rm-panel">
         <h2>{st['hidden_total']} Hidden Endings &amp; Global Steam Rates</h2>
-        <p style="margin:0 0 12px;font-size:0.92rem;color:#3f5c64;">Every hidden achievement in Run Man: Wash the Dish corresponds to a story ending. Rates below reflect Steam global stats as of {esc(data['updated'])}.</p>
+        <p style="margin:0 0 12px;font-size:0.92rem;color:#3f5c64;">Every hidden achievement in Run Man: Wash the Dish corresponds to a story ending. Rates below reflect Steam global stats as of {esc(ach_updated)}.</p>
         <ul class="rm-ending-list">
           {"".join(hidden_rows)}
         </ul>
@@ -605,7 +619,7 @@ def build_achievements(data: dict, st: dict, page: dict) -> str:
     <p class="rm-meta-line">
       <span>Heartopia.Life</span>
       <span>·</span>
-      <span class="rm-meta-date">Updated {esc(data['updated'])}</span>
+      <span class="rm-meta-date">Updated {esc(page['updated'])}</span>
       <span>·</span>
       <span>Patch {esc(data['latest_patch_date'])}</span>
       <span class="rm-badge-unofficial">Unofficial Guide</span>
@@ -681,7 +695,7 @@ def build_achievements(data: dict, st: dict, page: dict) -> str:
         </tbody>
       </table>
     </div>
-    <p style="font-size:0.86rem;color:#3f5c64;margin:8px 0 0;">Data: Steam Community global achievement schema for AppID {data['steam_appid']} (checked {esc(data['updated'])}). Binary milestones without a numeric Steam progress bar display Goal 1.</p>
+    <p style="font-size:0.86rem;color:#3f5c64;margin:8px 0 0;">Data: Steam Community global achievement schema for AppID {data['steam_appid']} (checked {esc(page['updated'])}). Binary milestones without a numeric Steam progress bar display Goal 1.</p>
   </section>
 
   <div class="rm-ad-slot"><div id="heartopia_in_content"></div></div>
@@ -802,7 +816,7 @@ def build_tools_skills(data: dict, st: dict, page: dict) -> str:
     <p class="rm-meta-line">
       <span>Heartopia.Life</span>
       <span>·</span>
-      <span class="rm-meta-date">Updated {esc(data['updated'])}</span>
+      <span class="rm-meta-date">Updated {esc(page['updated'])}</span>
       <span>·</span>
       <span>Patch {esc(data['latest_patch_date'])}</span>
       <span class="rm-badge-unofficial">Unofficial Guide</span>
@@ -1016,7 +1030,7 @@ def build_dishes_endings(data: dict, st: dict, page: dict) -> str:
     <p class="rm-meta-line">
       <span>Heartopia.Life</span>
       <span>·</span>
-      <span class="rm-meta-date">Updated {esc(data['updated'])}</span>
+      <span class="rm-meta-date">Updated {esc(page['updated'])}</span>
       <span>·</span>
       <span>Patch {esc(data['latest_patch_date'])}</span>
       <span class="rm-badge-unofficial">Unofficial Guide</span>
@@ -1155,12 +1169,32 @@ def build_dishes_endings(data: dict, st: dict, page: dict) -> str:
 
 def build_platforms_demo(data: dict, st: dict, page: dict) -> str:
     url = SITE + route_for("platforms-demo-faq")
+    on_sale = st["intro_discount_pct"] > 0
+    sale_end = esc(data["intro_discount_ends"])
 
     price_rows = "".join(
         f"<tr><td><strong>{esc(r['region'])}</strong></td><td>{esc(r['base'])}</td>"
-        f"<td><strong>{esc(r['sale'])}</strong></td><td>{esc(r['discount'])} (ends {esc(data['intro_discount_ends'])})</td></tr>"
+        f"<td><strong>{esc(r['sale'] if on_sale else r['base'])}</strong></td>"
+        f"<td>{esc(r['discount']) + f' (ends {sale_end})' if on_sale else f'0% (launch sale ended {sale_end})'}</td></tr>"
         for r in data["regional_prices"]
     )
+    platform_price_cell = (
+        f"Steam · {esc(data['steam_price_us_base'])} ({esc(data['steam_price_us_sale'])} sale)"
+        if on_sale
+        else f"Steam · {esc(data['steam_price_us_base'])} (standard)"
+    )
+    answer_price_clause = (
+        f"at <strong>{esc(data['steam_price_us_base'])} USD</strong> (<strong>{esc(data['steam_price_us_sale'])}</strong> during the -{st['intro_discount_pct']}% launch sale ending {esc(data['intro_discount_ends'])})"
+        if on_sale
+        else f"at <strong>{esc(data['steam_price_us_base'])} USD</strong> (standard full price; the -25% launch sale ended {esc(data['intro_discount_ends'])})"
+    )
+    pricing_intro = (
+        f"Verified directly from Steam Store regional APIs on {esc(page['updated'])}. The introductory -{st['intro_discount_pct']}% launch discount runs through <strong>{esc(data['intro_discount_ends'])}</strong>."
+        if on_sale
+        else f"Verified directly from Steam Store regional APIs on {esc(page['updated'])}. The introductory -25% launch discount ended on <strong>{esc(data['intro_discount_ends'])}</strong>; all {st['region_total']} storefronts are back at standard full price (0% discount)."
+    )
+    price_col_head = "Launch Sale Price" if on_sale else "Current Price"
+    discount_col_head = "Discount Window" if on_sale else "Discount Status"
     langs_html = "".join(f"<li>{esc(lang)}</li>" for lang in data["supported_languages"])
 
     img_first = img_tag(
@@ -1205,7 +1239,7 @@ def build_platforms_demo(data: dict, st: dict, page: dict) -> str:
     <p class="rm-meta-line">
       <span>Heartopia.Life</span>
       <span>·</span>
-      <span class="rm-meta-date">Updated {esc(data['updated'])}</span>
+      <span class="rm-meta-date">Updated {esc(page['updated'])}</span>
       <span>·</span>
       <span>Steam AppID {data['steam_appid']}</span>
       <span class="rm-badge-unofficial">Unofficial Guide</span>
@@ -1214,7 +1248,7 @@ def build_platforms_demo(data: dict, st: dict, page: dict) -> str:
 
   <div class="rm-answer">
     <p class="rm-answer-kicker">Platform &amp; Buying Summary</p>
-    <p><strong>Run Man: Wash the Dish</strong> is available exclusively on <strong>Steam</strong> for <strong>Windows (64-bit)</strong> and <strong>native Linux / SteamOS</strong> at <strong>{esc(data['steam_price_us_base'])} USD</strong> (<strong>{esc(data['steam_price_us_sale'])}</strong> during the -{st['intro_discount_pct']}% launch sale ending {esc(data['intro_discount_ends'])}). There is <strong>no native macOS version</strong> and no announced console or mobile release.</p>
+    <p><strong>Run Man: Wash the Dish</strong> is available exclusively on <strong>Steam</strong> for <strong>Windows (64-bit)</strong> and <strong>native Linux / SteamOS</strong> {answer_price_clause}. There is <strong>no native macOS version</strong> and no announced console or mobile release.</p>
   </div>
 
   <div class="rm-table-wrap">
@@ -1231,13 +1265,13 @@ def build_platforms_demo(data: dict, st: dict, page: dict) -> str:
         <tr>
           <td><strong>Windows PC (64-bit)</strong></td>
           <td>Available ({esc(data['release_date'])})</td>
-          <td>Steam · {esc(data['steam_price_us_base'])} ({esc(data['steam_price_us_sale'])} sale)</td>
+          <td>{platform_price_cell}</td>
           <td>Win 10/11 64-bit, 4 GB RAM, 2 GB storage, Mouse Only, Steam Cloud, Family Sharing</td>
         </tr>
         <tr>
           <td><strong>Linux / Steam Deck (SteamOS)</strong></td>
           <td>Native Linux build (Deck badge unlisted)</td>
-          <td>Steam · {esc(data['steam_price_us_base'])} ({esc(data['steam_price_us_sale'])} sale)</td>
+          <td>{platform_price_cell}</td>
           <td>Native Linux support; Touch Only Option &amp; Adjustable Difficulty suit handheld controls</td>
         </tr>
         <tr>
@@ -1250,7 +1284,7 @@ def build_platforms_demo(data: dict, st: dict, page: dict) -> str:
           <td><strong>Consoles &amp; Mobile</strong></td>
           <td>Not announced</td>
           <td>N/A</td>
-          <td>No Switch, PlayStation, Xbox, iOS, or Android version announced as of {esc(data['updated'])}</td>
+          <td>No Switch, PlayStation, Xbox, iOS, or Android version announced as of {esc(page['updated'])}</td>
         </tr>
       </tbody>
     </table>
@@ -1319,7 +1353,7 @@ def build_platforms_demo(data: dict, st: dict, page: dict) -> str:
   <section id="regional-pricing" class="rm-section">
     <h2>Steam Regional Pricing ({st['region_total']} Checked Storefronts)</h2>
     <div class="rm-prose-col">
-      <p>Verified directly from Steam Store regional APIs on {esc(data['updated'])}. The introductory -{st['intro_discount_pct']}% launch discount runs through <strong>{esc(data['intro_discount_ends'])}</strong>.</p>
+      <p>{pricing_intro}</p>
     </div>
     <div class="rm-table-wrap">
       <table class="rm-table">
@@ -1327,8 +1361,8 @@ def build_platforms_demo(data: dict, st: dict, page: dict) -> str:
           <tr>
             <th>Storefront Region</th>
             <th>Base Price</th>
-            <th>Launch Sale Price</th>
-            <th>Discount Window</th>
+            <th>{price_col_head}</th>
+            <th>{discount_col_head}</th>
           </tr>
         </thead>
         <tbody>
@@ -1414,7 +1448,7 @@ def build_about(data: dict, st: dict, page: dict) -> str:
     <p class="rm-meta-line">
       <span>Heartopia.Life</span>
       <span>·</span>
-      <span class="rm-meta-date">Updated {esc(data['updated'])}</span>
+      <span class="rm-meta-date">Updated {esc(page['updated'])}</span>
       <span>·</span>
       <span>Editorial Scope</span>
     </p>
@@ -1447,7 +1481,7 @@ def build_contact(data: dict, st: dict, page: dict) -> str:
     <p class="rm-meta-line">
       <span>Heartopia.Life</span>
       <span>·</span>
-      <span class="rm-meta-date">Updated {esc(data['updated'])}</span>
+      <span class="rm-meta-date">Updated {esc(page['updated'])}</span>
       <span>·</span>
       <span>Corrections &amp; Updates</span>
     </p>
@@ -1455,7 +1489,7 @@ def build_contact(data: dict, st: dict, page: dict) -> str:
   <section class="rm-section">
     <h2>How to Reach the Editorial Team</h2>
     <div class="rm-prose-col">
-      <p>Found a verified trigger sequence for one of the {st['hidden_total']} hidden endings, a new Steam patch balance change, an updated regional price after {esc(data['intro_discount_ends'])}, or a broken link in our Run Man: Wash the Dish section? Email us at <a href="mailto:{esc(email)}">{esc(email)}</a>.</p>
+      <p>Found a verified trigger sequence for one of the {st['hidden_total']} hidden endings, a new Steam patch balance change, an updated regional Steam price, or a broken link in our Run Man: Wash the Dish section? Email us at <a href="mailto:{esc(email)}">{esc(email)}</a>.</p>
       <p>To help us verify updates quickly, include the guide URL, your platform (Windows or Linux / SteamOS), whether you are playing the full release or the free demo, and a short note describing what changed.</p>
       <p>For site-wide analytics and hosting disclosures covering this section, read our <a href="/privacy/#run-man-wash-the-dish">Privacy Policy notice</a>.</p>
     </div>
@@ -1610,10 +1644,30 @@ def run_self_test() -> None:
         if re.search(r"(?<![0-9.])5\.4%", mh_pages[slug]):
             raise RuntimeError(f"Self-test failed: stale 5.4% leaked on '{slug}' after HOME mutation")
 
+    # Mutation 4: Discount state toggle (0% standard vs 25% active sale)
+    if DATA["intro_discount_pct"] == 0:
+        for stale in ["(-25% until", "($2.24 sale)", "runs through <strong>Jan 1, 2027</strong>"]:
+            if stale in base_pages[""] or stale in base_pages["platforms-demo-faq"]:
+                raise RuntimeError(f"Self-test failed: stale launch-sale text leaked at 0% discount: {stale}")
+        if "<strong>$2.99</strong> (Standard Price)" not in base_pages[""]:
+            raise RuntimeError("Self-test failed: hub missing standard price status at 0% discount")
+        if "0% (launch sale ended Jan 1, 2027)" not in base_pages["platforms-demo-faq"]:
+            raise RuntimeError("Self-test failed: platforms-demo-faq missing ended launch-sale status")
+        mut_sale = copy.deepcopy(DATA)
+        mut_sale["intro_discount_pct"] = 25
+        mut_sale["steam_price_us_sale"] = "$2.24"
+        for rp in mut_sale["regional_prices"]:
+            rp["discount"] = "-25%"
+        ms_pages = build_all(mut_sale)
+        if "<strong>$2.24</strong> (-25% until Jan 1, 2027)" not in ms_pages[""]:
+            raise RuntimeError("Self-test failed: hub did not switch to sale state when intro_discount_pct=25")
+        if "Steam · $2.99 ($2.24 sale)" not in ms_pages["platforms-demo-faq"]:
+            raise RuntimeError("Self-test failed: platforms-demo-faq did not switch to sale state when intro_discount_pct=25")
+
     filter_src = (ROOT / "assets/run-man-wash-the-dish/achievements-filter.js").read_text(encoding="utf-8")
     if "(5 hidden endings)" in filter_src or "hiddenTotal" not in filter_src or "hasOptionValue" not in filter_src:
         raise RuntimeError("Self-test failed: achievements-filter.js missing dynamic hiddenTotal or safe hasOptionValue check")
-    print("PASS build_run_man_wash_the_dish --self-test (count + ALL_TOOL_TYPES pct + HOME pct mutations + JS verified)")
+    print("PASS build_run_man_wash_the_dish --self-test (count + ALL_TOOL_TYPES pct + HOME pct + discount state mutations + JS verified)")
 
 
 def main() -> None:
