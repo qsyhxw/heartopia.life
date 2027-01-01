@@ -1,0 +1,48 @@
+{
+  "game": "Bento Off!",
+  "live": true,
+  "updated": "2027-01-02",
+  "updated_long": "January 2, 2027",
+  "redeem_path": "Shop -> Codes",
+  "codes": [
+    {
+      "code": "BENTO",
+      "reward": "300 Coins + 1 Theme Ticket",
+      "coins": 300,
+      "ticket_type": "Theme Ticket",
+      "ticket_qty": 1,
+      "source": "Official Roblox experience description (Sticker Desk Studio)",
+      "added": "2026-12-29",
+      "expires_at": null,
+      "review_by": "2027-01-16",
+      "notes": "Listed directly in the official Roblox description. Use the Theme Ticket during voting to pick the next round theme or write a custom prompt."
+    },
+    {
+      "code": "XMAS26",
+      "reward": "200 Coins + 1 Time Ticket",
+      "coins": 200,
+      "ticket_type": "Time Ticket",
+      "ticket_qty": 1,
+      "source": "Official Christmas Season 2026 Roblox Virtual Event",
+      "added": "2026-12-23",
+      "expires_at": null,
+      "review_by": "2027-01-06",
+      "notes": "Official Christmas Season 2026 event code. Grants a Time Ticket (+30s packing time), not a Theme Ticket. Associated Season Card event runs until January 6, 2027 (00:00:13 UTC); re-verify in-game after the season ends."
+    }
+  ],
+  "expired": [],
+  "fake_code_warnings": [
+    {
+      "string": "MOCHI / BENTOTIME",
+      "reason": "Belong to a different Roblox experience named Bento Match! by Kawaii Co! (Place ID 89428469489848), not Bento Off! by Sticker Desk Studio."
+    },
+    {
+      "string": "XMAS26 = 1 Theme Ticket",
+      "reason": "Some third-party code lists mislabel the XMAS26 ticket. Sticker Desk Studio's official Christmas Season 2026 event notice specifies 200 Coins + 1 Time Ticket."
+    },
+    {
+      "string": "THRIFT / NEWYEAR2027",
+      "reason": "Mixed in from unrelated Roblox titles such as Thrift Off in YouTube search results. Not listed on Bento Off!'s official Roblox page or Events tab."
+    }
+  ]
+}

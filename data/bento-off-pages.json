@@ -1,0 +1,746 @@
+{
+  "game": "Bento Off!",
+  "slug": "bento-off",
+  "hub_url": "/bento-off/",
+  "brand_title": "Bento Off!",
+  "subtitle": "CODES, SERVERS, EVENTS & PASSES",
+  "developer": "Sticker Desk Studio",
+  "group_id": "441539585",
+  "group_url": "https://www.roblox.com/communities/441539585/Sticker-Desk-Studio",
+  "roblox_url": "https://www.roblox.com/games/126847746773315/Bento-Off",
+  "place_id": "126847746773315",
+  "universe_id": "10787410522",
+  "platform": "Roblox (PC, Mobile, Console)",
+  "price": "Free-to-Play",
+  "patch_label": "Jan 1, 2027 (New Servers & Custom Tables)",
+  "updated": "2027-01-02",
+  "updated_long": "January 2, 2027",
+  "contact_email": "contact@heartopia.life",
+  "stats_snapshot": {
+    "snapshot_utc": "2027-01-01 21:47 UTC",
+    "playing": 4530,
+    "peak_tracked": "12,517 (Dec 30)",
+    "visits": "5.33M+",
+    "favorites": "21.8K+",
+    "approval_pct": "77.3%",
+    "max_players": 13,
+    "group_members": "10.8K+",
+    "welcome_24h": "374K+ new players/24h",
+    "last_game_update": "Jan 1, 2027"
+  },
+  "nav": [
+    {"slug": "", "label": "Home", "href": "/bento-off/"},
+    {"slug": "codes", "label": "Codes", "href": "/bento-off/codes/"},
+    {"slug": "beginner-guide", "label": "Beginner & Servers", "href": "/bento-off/beginner-guide/"},
+    {"slug": "events-and-themes", "label": "Events & Themes", "href": "/bento-off/events-and-themes/"},
+    {"slug": "gamepasses-and-tables", "label": "Passes & Tables", "href": "/bento-off/gamepasses-and-tables/"}
+  ],
+  "hub_cards": [
+    {
+      "id": "card-codes",
+      "title": "Active Codes & Redeem Steps",
+      "href": "/bento-off/codes/",
+      "icon": "/assets/bento-off/icons/pass-starter-bundle.webp",
+      "badge": "F1 Codes",
+      "desc": "{codes_card_desc}",
+      "featured": true
+    },
+    {
+      "id": "card-passes",
+      "title": "All {total_pass_count} Game Passes, Living Tables & Calculator",
+      "href": "/bento-off/gamepasses-and-tables/",
+      "icon": "/assets/bento-off/icons/pass-vip-pass.webp",
+      "badge": "F4 + Tool",
+      "desc": "Filter all {active_pass_count} live passes ({total_robux_str} R$ total) plus {upcoming_pass_count} upcoming Kitsune items, avoid 49-148 R$ bundle traps, and share Robux budgets via URL.",
+      "featured": true
+    },
+    {
+      "id": "card-beginner",
+      "title": "Beginner Guide, Workbench & 3 Server Modes",
+      "href": "/bento-off/beginner-guide/",
+      "icon": "/assets/bento-off/icons/pass-starter-pack.webp",
+      "badge": "F8 Guide",
+      "desc": "Master the 5 workbench tabs, 30-item cap, +10% friend bonus, Free practice mode, and Pro Server (300+ Stars, 1.5x Coins, strict voting).",
+      "featured": false
+    },
+    {
+      "id": "card-events",
+      "title": "Christmas Season 2026, Events & Theme List",
+      "href": "/bento-off/events-and-themes/",
+      "icon": "/assets/bento-off/icons/pass-snow-crystal-bundle.webp",
+      "badge": "F4 Events",
+      "desc": "Track all {event_count} live official events (20-tier Snowflakes Season Card, Snow Crystal Week, Custom Tables, New Servers) and filter verified themes.",
+      "featured": false
+    },
+    {
+      "id": "card-tables-filter",
+      "title": "Living Tables Bundle Savings (Save 148 R$)",
+      "href": "/bento-off/gamepasses-and-tables/?cat=Living+Table#passes-table",
+      "icon": "/assets/bento-off/icons/pass-fluffy-friends-tables.webp",
+      "badge": "Quick Filter",
+      "desc": "Jump straight to all 6 live Living Tables (Cat Cafe, Otter Beach, Sakura Picnic, Princess Vanity, Fairy Tea Garden, Cozy Melody) and upcoming Kitsune Shrine.",
+      "featured": false
+    },
+    {
+      "id": "card-budget-calc",
+      "title": "Robux Budget & Coin Multiplier Planner",
+      "href": "/bento-off/gamepasses-and-tables/?preset=starter-value#robux-calculator",
+      "icon": "/assets/bento-off/icons/pass-2x-coins.webp",
+      "badge": "Calculator",
+      "desc": "Compare Starter Bundle (49 R$) vs Rainbow Steam (49 R$), Exclusives Pass 11-round breakeven, and Pro Server + VIP + 2x Coins payouts.",
+      "featured": false
+    }
+  ],
+  "latest_updates": [
+    {
+      "date": "2027-01-02",
+      "title": "{latest_codes_title}",
+      "href": "/bento-off/codes/",
+      "summary": "{latest_codes_summary}"
+    },
+    {
+      "date": "2027-01-02",
+      "title": "New Servers Guide: Free Practice, Pro (300+ Stars) & Private Rooms",
+      "href": "/bento-off/beginner-guide/",
+      "summary": "Covers the Dec 30 Server switcher, Pro Server 1.5x Coins & missed-vote Star penalty, 30-item workbench cap, and Box Base Fill / Liners tabs."
+    },
+    {
+      "date": "2027-01-02",
+      "title": "All 22 Game Passes Ranked + Upcoming Kitsune Shrine Set Preview",
+      "href": "/bento-off/gamepasses-and-tables/",
+      "summary": "Full breakdown of 19 live passes (19 R$ to 299 R$), bundle overlap traps, and 3 newly uploaded off-sale Kitsune passes."
+    }
+  ],
+  "active_events": [
+    {
+      "id": "christmas-season-2026",
+      "title": "Christmas Season 2026",
+      "subtitle": "20-Tier Snowflakes Season Card",
+      "start_iso": "2026-12-23T00:00:13Z",
+      "end_iso": "2027-01-06T00:00:13Z",
+      "start_utc": "2026-12-23 00:00:13 UTC",
+      "end_utc": "2027-01-06 00:00:13 UTC",
+      "category": "Seasonal Pass",
+      "banner": "/assets/bento-off/events/event-christmas-2026.webp",
+      "banner_alt": "Bento Off Christmas Season 2026 banner featuring Santa onigiri, star tamagoyaki, Snow Globe box, and Santa Sleigh",
+      "highlights": [
+        "Complete quests to collect Snowflakes and climb 20 Season Card tiers.",
+        "Earn the Snow Globe and Santa's Sack bento boxes plus 8 Christmas items (including Gift Onigiri and Star Tamagoyaki).",
+        "Reach Tier 20 for the permanent Santa Sleigh Reveal effect.",
+        "Adds 3 free holiday themes: Christmas Party, Santa's Lunchbox, and Gingerbread House.",
+        "Includes official event code XMAS26 (200 Coins + 1 Time Ticket). Everything earned stays permanently."
+      ]
+    },
+    {
+      "id": "snow-crystal-week",
+      "title": "SNOW CRYSTAL WEEK",
+      "subtitle": "Limited Bundle + 2 Free Themes",
+      "start_iso": "2026-12-26T11:00:49Z",
+      "end_iso": "2027-01-02T11:00:49Z",
+      "start_utc": "2026-12-26 11:00:49 UTC",
+      "end_utc": "2027-01-02 11:00:49 UTC",
+      "category": "Limited Bundle",
+      "banner": "/assets/bento-off/events/event-snow-crystal.webp",
+      "banner_alt": "Bento Off Snow Crystal Week banner showing the icy crystal bento box with Baby Seal Onigiri and Ice Fairy Wings",
+      "highlights": [
+        "Limited-week Snow Crystal Bundle game pass (149 R$): frosty cracking lid with snowflake burst plus 8 exclusive pieces.",
+        "Confirmed bundle pieces include Baby Seal Onigiri and Ice Fairy Wings.",
+        "Adds 2 permanent free themes for every player: Ice Palace and Fireworks Night."
+      ]
+    },
+    {
+      "id": "custom-tables",
+      "title": "Custom Tables Update",
+      "subtitle": "Living Tables, Coin Tables & 12 New Themes",
+      "start_iso": "2026-12-29T10:00:07Z",
+      "end_iso": "2027-01-05T10:00:07Z",
+      "start_utc": "2026-12-29 10:00:07 UTC",
+      "end_utc": "2027-01-05 10:00:07 UTC",
+      "category": "Feature Drop",
+      "banner": "/assets/bento-off/events/event-custom-tables.webp",
+      "banner_alt": "Bento Off Custom Tables banner displaying the Cat Cafe, Otter Beach, Sakura Picnic, Princess Vanity, Cozy Melody, and Fairy Tea Garden interactive tables",
+      "highlights": [
+        "Equip your own voting backdrop table so the entire server sees it when your bento opens.",
+        "Interactive Living Tables let voters tap the cat, otter, shiba, mirror, or fairy during rating.",
+        "Adds 4 tables purchasable with Coins (free-to-play progression) plus 2 royal tables and new boxes for VIP.",
+        "Ships with 12 new themes and 8 new free items."
+      ]
+    },
+    {
+      "id": "new-servers",
+      "title": "New Servers!",
+      "subtitle": "Free, Pro & Private Server Switcher",
+      "start_iso": "2026-12-30T15:00:45Z",
+      "end_iso": "2027-01-06T15:00:45Z",
+      "start_utc": "2026-12-30 15:00:45 UTC",
+      "end_utc": "2027-01-06 15:00:45 UTC",
+      "category": "Game Modes",
+      "banner": "/assets/bento-off/events/event-new-servers.webp",
+      "banner_alt": "Bento Off New Servers banner illustrating Free, Pro, and Private server modes with cute onigiri characters",
+      "highlights": [
+        "Free Server: no timer, no voting, and every released item is free to try inside the room.",
+        "Pro Server: unlocks at 300+ Stars, boosts payouts to 1.5x Coins, and penalizes Stars if you skip voting on any bento.",
+        "Private Server: invite-only rooms for friends and group bento sessions.",
+        "Switch anytime via the top-left Server button or tap New server to hop lobbies."
+      ]
+    }
+  ],
+  "server_modes": [
+    {
+      "mode": "Standard Public",
+      "requirement": "None (0 Stars)",
+      "timer_voting": "4:00 packing timer + 1-5 star server voting",
+      "coin_rate": "1.0x Base (+10% per friend invite prompt)",
+      "item_access": "Owned items + free starter catalog + optional 9 R$ theme exclusives",
+      "best_for": "Earning your first 300 Stars, clearing Christmas quests, and casual rounds."
+    },
+    {
+      "mode": "Free Server",
+      "requirement": "None (0 Stars)",
+      "timer_voting": "No timer, no voting",
+      "coin_rate": "Practice only (no competitive vote payouts)",
+      "item_access": "Every released item is unlocked free to test in-server",
+      "best_for": "Previewing paid bundles/items before spending Coins or Robux, and saving showcase designs to Bento Book."
+    },
+    {
+      "mode": "Pro Server",
+      "requirement": "300+ Stars",
+      "timer_voting": "Timed packing + mandatory voting (skipping any vote deducts Stars)",
+      "coin_rate": "1.5x Coins",
+      "item_access": "Owned items + free starter catalog + passes",
+      "best_for": "Fastest free-to-play Coin farming and competitive Chef Rank climbs once you pass 300 Stars."
+    },
+    {
+      "mode": "Private Server",
+      "requirement": "Invite / Private room",
+      "timer_voting": "Play with invited friends only",
+      "coin_rate": "Base + Friend Bonus Coins",
+      "item_access": "Owned items + passes",
+      "best_for": "Content creators, friend lobbies, and using Theme Tickets to run custom theme nights."
+    }
+  ],
+  "workbench_tabs": [
+    {
+      "tab": "Box",
+      "sub_sections": "Box Shape, Box Color (Outer Box & Inside), Custom Tint wheel, Base Fill (13+ bases like White/Sakura/Matcha/Curry/Yakisoba), Liners & Cups (9 dividers like Shiso Leaf, Wax Paper, Silicone Cup)",
+      "tip": "Set your Base Fill and Outer/Inside box colors in the first 25 seconds so every topping contrasts cleanly against the tray."
+    },
+    {
+      "tab": "Food",
+      "sub_sections": "Theme Exclusives (3 prompt-specific pieces: 9 R$/round or 99 R$ forever), Rice, Fried, Balls, Veg, Fruit, Sweets, Other",
+      "tip": "Use the Rice category for your main focal silhouette (Bear Rice, Cat Rice, Onigiri) before filling gaps with Veg and Fruit."
+    },
+    {
+      "tab": "Faces",
+      "sub_sections": "Cut-out nori eyes, blushes, mouths, and expressions",
+      "tip": "Nori faces immediately turn plain rice balls into characters that read clearly during the fast 1-5 star reveal."
+    },
+    {
+      "tab": "Toppings",
+      "sub_sections": "Garnishes, small accents, color-tintable details, and decorative picks",
+      "tip": "Watch the bottom-left counter (max 30 pieces per bento). Save 4-6 slots for crisp accents instead of cluttering early."
+    },
+    {
+      "tab": "VIP",
+      "sub_sections": "VIP-exclusive items, Golden Lid, and royal boxes unlocked by the 199 R$ VIP Pass",
+      "tip": "Test VIP pieces inside a Free Server first before buying the 199 R$ VIP Pass."
+    }
+  ],
+  "verified_themes": [
+    {"theme": "Sleepy Cat", "category": "Animals", "source": "Official Description", "release": "Launch (50+ Core)", "design_tip": "Pair Cat Rice with closed-eye nori faces, pink inside box tint, and a soft tamagoyaki blanket."},
+    {"theme": "Spooky Lunch", "category": "Fantasy & Seasonal", "source": "Official Description", "release": "Launch (50+ Core)", "design_tip": "Start with Spooky Rice base fill, Ghost Onigiri, and high-contrast orange/purple accents."},
+    {"theme": "Lunch for a Dinosaur", "category": "Animals", "source": "Official Description", "release": "Launch (50+ Core)", "design_tip": "Build leafy greens using Lettuce Bed + Broccoli/Okra trees around oversized egg or fried pieces."},
+    {"theme": "Christmas Party", "category": "Holiday", "source": "Christmas Season 2026 Event", "release": "Dec 23, 2026", "design_tip": "Combine Gift Onigiri, Star Tamagoyaki, and red/green berry garnishes over a warm wood or Snow Globe box."},
+    {"theme": "Santa's Lunchbox", "category": "Holiday", "source": "Christmas Season 2026 Event", "release": "Dec 23, 2026", "design_tip": "Center a Santa rice face framed by Gingerbread Cookie, Mitten Cookie, and Strawberry Santa pieces."},
+    {"theme": "Gingerbread House", "category": "Holiday", "source": "Christmas Season 2026 Event", "release": "Dec 23, 2026", "design_tip": "Use warm tan box tinting with Sweets tab cookies, waffles, frosting accents, and candy rings."},
+    {"theme": "Ice Palace", "category": "Winter", "source": "Snow Crystal Week Event", "release": "Dec 26, 2026", "design_tip": "Switch Base Fill to Blue Tea Rice and layer cool white/pastel toppings or Snow Crystal pieces."},
+    {"theme": "Fireworks Night", "category": "Festival", "source": "Snow Crystal Week Event", "release": "Dec 26, 2026", "design_tip": "Use dark lacquer or deep-tinted box interiors so bright star and flower slices pop like fireworks."},
+    {"theme": "Hanami Picnic", "category": "Japanese Classic", "source": "Gameplay Capture", "release": "Core Pool", "design_tip": "Pair Sakura Rice with three-color dango skewers, sakura mochi, heart macarons, and flower carrots."},
+    {"theme": "Fruit Party", "category": "Food Focus", "source": "Gameplay Capture", "release": "Core Pool", "design_tip": "Color-block sliced strawberries, kiwi, oranges, and fruit jellies inside Silicone Cups or Lace Doilies."},
+    {"theme": "Zoo Day", "category": "Animals", "source": "Gameplay Capture", "release": "Core Pool", "design_tip": "Group 2-3 distinct animal rice faces (Bear, Cat, Penguin) separated by Bamboo Leaf or Grass Dividers."},
+    {"theme": "Movie Star", "category": "Lifestyle", "source": "Gameplay Capture", "release": "Core Pool", "design_tip": "Frame Star Onigiri and golden fried snacks on a dark red or gold-accented box layout."},
+    {"theme": "Custom Player Prompt (e.g. Everything Blue)", "category": "Theme Ticket", "source": "Gameplay Capture", "release": "Any Round", "design_tip": "Triggered when a player spends 1 Theme Ticket or 49 R$ in Next Theme to type a custom prompt for the whole lobby."}
+  ],
+  "game_passes": [
+    {
+      "id": 2128964065,
+      "slug": "starter-pack",
+      "name": "Starter Pack",
+      "category": "Starter & Value",
+      "price": 19,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "A",
+      "created": "2026-12-24",
+      "icon": "/assets/bento-off/icons/pass-starter-pack.webp",
+      "official_desc": "Bunny Bento box · 300 Coins",
+      "verdict": "Cheapest entry pass (19 R$). Good if you want a cute animal box plus quick Coins on a tiny budget."
+    },
+    {
+      "id": 2128944109,
+      "slug": "starter-bundle",
+      "name": "Starter Bundle",
+      "category": "Starter & Value",
+      "price": 49,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "S",
+      "created": "2026-12-21",
+      "icon": "/assets/bento-off/icons/pass-starter-bundle.webp",
+      "official_desc": "Picnic Basket · Rainbow Steam · 1,000 Coins · Theme & Time Tickets",
+      "verdict": "Best overall value in Bento Off!. Costs the exact same 49 R$ as standalone Rainbow Steam while adding Picnic Basket, 1,000 Coins, and both Ticket types."
+    },
+    {
+      "id": 2134032095,
+      "slug": "exclusives-pass",
+      "name": "Exclusives Pass",
+      "category": "Gameplay & Economy",
+      "price": 99,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "S",
+      "created": "2026-12-28",
+      "icon": "/assets/bento-off/icons/pass-exclusives-pass.webp",
+      "official_desc": "Every Theme's 3 special foods, every round, forever",
+      "verdict": "Top competitive pick for voting scores. Breaks even at 11 rounds (99 R$ vs 99 R$) and saves 9 R$ per round from round 12 onward across all 50+ themes."
+    },
+    {
+      "id": 2120646665,
+      "slug": "custom-tint",
+      "name": "Custom Tint",
+      "category": "Gameplay & Economy",
+      "price": 99,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "A",
+      "created": "2026-12-14",
+      "icon": "/assets/bento-off/icons/pass-custom-tint.webp",
+      "official_desc": "Any color you like from the full wheel",
+      "verdict": "Huge creative upgrade for color-specific prompts (like Everything Blue or Spooky Lunch) on both box walls and colorable toppings."
+    },
+    {
+      "id": 2121570549,
+      "slug": "2x-coins",
+      "name": "2x Coins",
+      "category": "Gameplay & Economy",
+      "price": 149,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "A",
+      "created": "2026-12-14",
+      "icon": "/assets/bento-off/icons/pass-2x-coins.webp",
+      "official_desc": "Double Coins, forever",
+      "verdict": "Strongest pure Coin farming pass—especially paired with Pro Server (1.5x Coins) and the 72-item Shop Collections grind."
+    },
+    {
+      "id": 2121078707,
+      "slug": "vip-pass",
+      "name": "VIP Pass",
+      "category": "Gameplay & Economy",
+      "price": 199,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "A",
+      "created": "2026-12-14",
+      "icon": "/assets/bento-off/icons/pass-vip-pass.webp",
+      "official_desc": "VIP items, Golden Lid, +25% Coins & more",
+      "verdict": "Broad all-rounder: unlocks the VIP workbench tab, Golden Lid, +25% Coins, plus 2 royal tables and new boxes added in the Custom Tables update."
+    },
+    {
+      "id": 2122080885,
+      "slug": "fireworks-reveal",
+      "name": "Fireworks Reveal",
+      "category": "Reveal Effect",
+      "price": 49,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "B",
+      "created": "2026-12-14",
+      "icon": "/assets/bento-off/icons/pass-fireworks-reveal.webp",
+      "official_desc": "A Reveal Effect: fireworks pop over your bento when its lid opens.",
+      "verdict": "Cosmetic reveal animation; great match for Fireworks Night, though Christmas Tier 20 grants a free Santa Sleigh Reveal."
+    },
+    {
+      "id": 2120658538,
+      "slug": "rainbow-steam",
+      "name": "Rainbow Steam",
+      "category": "Reveal Effect",
+      "price": 49,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "C",
+      "created": "2026-12-14",
+      "icon": "/assets/bento-off/icons/pass-rainbow-steam.webp",
+      "official_desc": "A Reveal Effect: your bento's steam rises in every colour when its lid opens.",
+      "verdict": "Skip standalone purchase: Starter Bundle costs the exact same 49 R$ and already includes Rainbow Steam plus a box, 1,000 Coins, and Tickets."
+    },
+    {
+      "id": 2133070669,
+      "slug": "animal-bundle",
+      "name": "Animal Bundle",
+      "category": "Themed Bundle",
+      "price": 129,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "B",
+      "created": "2026-12-24",
+      "icon": "/assets/bento-off/icons/pass-animal-bundle.webp",
+      "official_desc": "Axolotl Bento box · 8 exclusive pieces",
+      "verdict": "High versatility across frequent animal themes (Sleepy Cat, Zoo Day, Dinosaur)."
+    },
+    {
+      "id": 2129080188,
+      "slug": "kawaii-bundle",
+      "name": "Kawaii Bundle",
+      "category": "Themed Bundle",
+      "price": 129,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "B",
+      "created": "2026-12-24",
+      "icon": "/assets/bento-off/icons/pass-kawaii-bundle.webp",
+      "official_desc": "Magic Compact box · 8 exclusive pieces",
+      "verdict": "Pastel cute set with heart sweets and Magic Compact box; strong for pastel and sweets prompts."
+    },
+    {
+      "id": 2133053529,
+      "slug": "snow-crystal-bundle",
+      "name": "Snow Crystal Bundle",
+      "category": "Themed Bundle",
+      "price": 149,
+      "for_sale": true,
+      "status": "Live (Limited)",
+      "tier": "A",
+      "created": "2026-12-25",
+      "icon": "/assets/bento-off/icons/pass-snow-crystal-bundle.webp",
+      "official_desc": "Snow Crystal box with a snow effect · 8 exclusive pieces",
+      "verdict": "Limited Snow Crystal Week bundle (event ends Jan 2, 2027 11:00:49 UTC). Includes frost-crack reveal lid, Baby Seal Onigiri, and Ice Fairy Wings."
+    },
+    {
+      "id": 2134900708,
+      "slug": "fluffy-friends-tables",
+      "name": "Fluffy Friends Tables",
+      "category": "Living Table",
+      "price": 299,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "A",
+      "created": "2026-12-29",
+      "icon": "/assets/bento-off/icons/pass-fluffy-friends-tables.webp",
+      "official_desc": "3 living tables: Cat Cafe, Otter Beach and Sakura Picnic",
+      "verdict": "Bundle of 3 living tables (447 R$ separately) — saves 148 R$ if you want more than one pet table."
+    },
+    {
+      "id": 2134631396,
+      "slug": "fairytale-tables",
+      "name": "Fairytale Tables",
+      "category": "Living Table",
+      "price": 299,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "A",
+      "created": "2026-12-29",
+      "icon": "/assets/bento-off/icons/pass-fairytale-tables.webp",
+      "official_desc": "3 living tables: Princess Vanity, Fairy Tea Garden and Cozy Melody",
+      "verdict": "Bundle of 3 fairytale living tables (447 R$ separately) — saves 148 R$ over single purchases."
+    },
+    {
+      "id": 2134561326,
+      "slug": "cat-cafe-table",
+      "name": "Cat Cafe Table",
+      "category": "Living Table",
+      "price": 149,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "B",
+      "created": "2026-12-29",
+      "icon": "/assets/bento-off/icons/pass-cat-cafe-table.webp",
+      "official_desc": "A living table with a sleepy cat",
+      "verdict": "Interactive voting table included in Fluffy Friends Tables (299 R$). Buy alone only if you strictly want the cat."
+    },
+    {
+      "id": 2134485617,
+      "slug": "otter-beach-table",
+      "name": "Otter Beach Table",
+      "category": "Living Table",
+      "price": 149,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "B",
+      "created": "2026-12-29",
+      "icon": "/assets/bento-off/icons/pass-otter-beach-table.webp",
+      "official_desc": "A living table with a baby otter",
+      "verdict": "Interactive beach table included in Fluffy Friends Tables (299 R$). Voters can tap the otter during rating."
+    },
+    {
+      "id": 2134922712,
+      "slug": "sakura-picnic-table",
+      "name": "Sakura Picnic Table",
+      "category": "Living Table",
+      "price": 149,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "B",
+      "created": "2026-12-29",
+      "icon": "/assets/bento-off/icons/pass-sakura-picnic-table.webp",
+      "official_desc": "A living table with a Shiba puppy",
+      "verdict": "Interactive Shiba basket table included in Fluffy Friends Tables (299 R$)."
+    },
+    {
+      "id": 2134505630,
+      "slug": "princess-vanity-table",
+      "name": "Princess Vanity Table",
+      "category": "Living Table",
+      "price": 149,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "B",
+      "created": "2026-12-29",
+      "icon": "/assets/bento-off/icons/pass-princess-vanity-table.webp",
+      "official_desc": "A living table with a magic mirror",
+      "verdict": "Interactive mirror table included in Fairytale Tables (299 R$)."
+    },
+    {
+      "id": 2134382020,
+      "slug": "fairy-tea-garden-table",
+      "name": "Fairy Tea Garden Table",
+      "category": "Living Table",
+      "price": 149,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "B",
+      "created": "2026-12-29",
+      "icon": "/assets/bento-off/icons/pass-fairy-tea-garden-table.webp",
+      "official_desc": "A living table with a tulip fairy",
+      "verdict": "Interactive flower fairy table included in Fairytale Tables (299 R$)."
+    },
+    {
+      "id": 2134513526,
+      "slug": "cozy-melody-table",
+      "name": "Cozy Melody Table",
+      "category": "Living Table",
+      "price": 149,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "B",
+      "created": "2026-12-29",
+      "icon": "/assets/bento-off/icons/pass-cozy-melody-table.webp",
+      "official_desc": "A living table with your reflection",
+      "verdict": "Interactive pastel music mirror table included in Fairytale Tables (299 R$)."
+    },
+    {
+      "id": 2134825208,
+      "slug": "kitsune-bundle",
+      "name": "Kitsune Bundle",
+      "category": "Upcoming (Off-Sale)",
+      "price": null,
+      "for_sale": false,
+      "status": "Off-Sale",
+      "tier": "TBD",
+      "created": "2026-12-29",
+      "icon": "/assets/bento-off/icons/pass-kitsune-bundle.webp",
+      "official_desc": "Kitsune box with moving tails and fox-fires · 8 exclusive pieces",
+      "verdict": "Uploaded to Sticker Desk Studio's Roblox catalog on Dec 29 while off-sale; official release timing and Robux pricing are unannounced."
+    },
+    {
+      "id": 2136019098,
+      "slug": "kitsune-shrine-table",
+      "name": "Kitsune Shrine Table",
+      "category": "Upcoming (Off-Sale)",
+      "price": null,
+      "for_sale": false,
+      "status": "Off-Sale",
+      "tier": "TBD",
+      "created": "2026-12-31",
+      "icon": "/assets/bento-off/icons/pass-kitsune-shrine-table.webp",
+      "official_desc": "A living table with a little nine-tailed fox",
+      "verdict": "Uploaded Dec 31 while off-sale; upcoming interactive Living Table entry with unannounced release date and price."
+    },
+    {
+      "id": 2136086972,
+      "slug": "kitsune-set",
+      "name": "Kitsune Set",
+      "category": "Upcoming (Off-Sale)",
+      "price": null,
+      "for_sale": false,
+      "status": "Off-Sale",
+      "tier": "TBD",
+      "created": "2026-12-31",
+      "icon": "/assets/bento-off/icons/pass-kitsune-set.webp",
+      "official_desc": "Kitsune box, 8 exclusive pieces and the living Kitsune Shrine table",
+      "verdict": "Combined box + 8 pieces + living table bundle uploaded Dec 31 (price pending official release)."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "url": "/bento-off/",
+      "format": "hub",
+      "title": "Bento Off! Roblox Guide: Codes, Servers, Events & Passes",
+      "h1": "Bento Off! Guide & Wiki",
+      "description": "Bento Off! Roblox hub with {hub_meta_codes}, Free/Pro/Private server rules, Christmas Season 2026 rewards, and all 22 Game Passes.",
+      "og_image": "/assets/bento-off/promo/hero-main.webp",
+      "plain": false,
+      "faq": [
+        {
+          "q": "What are the active Bento Off! codes right now?",
+          "a": "{codes_faq_answer}"
+        },
+        {
+          "q": "What is the difference between a Theme Ticket and a Time Ticket?",
+          "a": "A Theme Ticket lets you pick the next round's theme or type a custom prompt in the Next Theme box (saving 49 Robux). A Time Ticket adds +30 seconds to your packing timer (saving 25 Robux)."
+        },
+        {
+          "q": "How do you unlock Pro Servers in Bento Off!?",
+          "a": "Reach 300 Stars and click the Server button in the top-left corner to switch into a Pro Server. Pro Servers award 1.5x Coins, but skipping votes on any player's bento deducts Stars."
+        },
+        {
+          "q": "Can you try paid items for free before buying?",
+          "a": "Yes. Switch to a Free Server from the top-left Server menu—there is no timer or voting, and every released item in the game is free to use inside that room."
+        },
+        {
+          "q": "When does Christmas Season 2026 end in Bento Off!?",
+          "a": "The Christmas Season 2026 Season Card runs through January 6, 2027 (00:00 UTC). Any boxes, Christmas items, and the Tier 20 Santa Sleigh Reveal you unlock remain in your inventory permanently."
+        },
+        {
+          "q": "Is Bento Off! free to play on Roblox?",
+          "a": "Yes. Bento Off! by Sticker Desk Studio is free to play on PC, mobile, and console with 13 players per server, optional Robux passes, and free Coin-unlockable collections and tables."
+        }
+      ]
+    },
+    {
+      "slug": "codes",
+      "url": "/bento-off/codes/",
+      "format": "codes",
+      "title": "Bento Off! Codes (Jan 2027): Coins, Theme & Time Tickets",
+      "h1": "Bento Off! Codes & Redeem Guide",
+      "description": "{codes_meta_desc}",
+      "og_image": "/assets/bento-off/frames/shop-codes-ui.webp",
+      "plain": false,
+      "faq": [
+        {
+          "q": "Where do I redeem codes in Bento Off!?",
+          "a": "Open Bento Off! on Roblox, click the Shop icon in the top-right corner, switch to the Codes tab inside the Bento Shop window, paste an active code, and press Redeem."
+        },
+        {
+          "q": "Does XMAS26 give a Theme Ticket or a Time Ticket?",
+          "a": "XMAS26 gives 200 Coins and 1 Time Ticket (+30 seconds during packing), per Sticker Desk Studio's official Christmas Season 2026 event notice. BENTO is the code that awards 1 Theme Ticket."
+        },
+        {
+          "q": "Why did a Bento Off! code say invalid?",
+          "a": "Codes are case-sensitive and single-use per account. Also make sure you are not typing codes from unrelated Roblox games like Bento Match! (MOCHI, BENTOTIME) or Thrift Off."
+        },
+        {
+          "q": "How should I spend Coins from codes and early rounds?",
+          "a": "{codes_spend_faq}"
+        }
+      ]
+    },
+    {
+      "slug": "beginner-guide",
+      "url": "/bento-off/beginner-guide/",
+      "format": "beginner",
+      "title": "How to Play Bento Off!: Servers, Workbench & Chef Ranks",
+      "h1": "Bento Off! Beginner Guide: Workbench & Servers",
+      "description": "Learn Bento Off! controls, 5 workbench tabs, 30-item cap, 1-5 star voting, Free vs Pro Servers (300+ Stars, 1.5x Coins), and Bento Book tips.",
+      "og_image": "/assets/bento-off/frames/workbench-packing.webp",
+      "plain": false,
+      "faq": [
+        {
+          "q": "How many items can you place in one bento box?",
+          "a": "Each bento box holds up to 30 pieces, tracked by the counter in the bottom-right corner next to the yellow Done! button."
+        },
+        {
+          "q": "Can I keep editing after clicking Done!?",
+          "a": "Yes. While the lobby waits for remaining chefs to finish packing, the bottom-right button switches to Keep packing so you can reopen your lid and adjust pieces until the timer hits zero."
+        },
+        {
+          "q": "Why did I lose Stars in a Pro Server?",
+          "a": "Pro Servers (300+ Stars) enforce mandatory voting during the reveal phase. If you fail to rate another player's bento before the timer ends, the server deducts Stars."
+        },
+        {
+          "q": "How does the friend Coin bonus work?",
+          "a": "Use the bottom-left Invite +10% button or play in the same server with Roblox friends to boost Coin payouts each round, and save favorite lunches to your Bento Book between rounds."
+        }
+      ]
+    },
+    {
+      "slug": "events-and-themes",
+      "url": "/bento-off/events-and-themes/",
+      "format": "other",
+      "title": "Bento Off! Events, Christmas Season 2026 & Theme List",
+      "h1": "Bento Off! Events, Christmas Season & Themes",
+      "description": "Track all 4 live Bento Off! Roblox events (Christmas Season 2026, Snow Crystal Week, Custom Tables, New Servers), verified themes, and Kitsune leaks.",
+      "og_image": "/assets/bento-off/events/event-christmas-2026.webp",
+      "plain": false,
+      "faq": [
+        {
+          "q": "Do Christmas Season 2026 rewards disappear after January 6?",
+          "a": "No. Sticker Desk Studio's official event description confirms that every box, Christmas food item, and the Tier 20 Santa Sleigh Reveal you earn stays permanently."
+        },
+        {
+          "q": "When does Snow Crystal Week end?",
+          "a": "Snow Crystal Week is scheduled to end on January 2, 2027 at 11:00:49 UTC. The Snow Crystal Bundle (149 R$) is advertised for that week only, while Ice Palace and Fireworks Night are free themes for everyone."
+        },
+        {
+          "q": "How many themes are in Bento Off!?",
+          "a": "The core game launches with 50+ themes, and recent official updates added 3 Christmas themes, 2 Snow Crystal themes, and 12 Custom Tables themes, plus custom player prompts via Theme Tickets."
+        },
+        {
+          "q": "What are the off-sale Kitsune passes in the Bento Off! catalog?",
+          "a": "Three off-sale Kitsune passes (Kitsune Bundle, Kitsune Shrine Table, and Kitsune Set) were uploaded to Sticker Desk Studio's Roblox catalog on December 29-31, 2026. Official pricing, release order, and launch dates have not been announced yet."
+        }
+      ]
+    },
+    {
+      "slug": "gamepasses-and-tables",
+      "url": "/bento-off/gamepasses-and-tables/",
+      "format": "database",
+      "title": "Bento Off! Game Passes, Living Tables & Robux Calculator",
+      "h1": "All 22 Bento Off! Game Passes & Robux Calculator",
+      "description": "Compare all 19 live Bento Off! Game Passes (19-299 R$) plus 3 upcoming Kitsune passes, skip 148 R$ table traps, and share budgets via URL.",
+      "og_image": "/assets/bento-off/events/event-custom-tables.webp",
+      "plain": false,
+      "faq": [
+        {
+          "q": "Which Bento Off! Game Pass is the best first purchase?",
+          "a": "Starter Bundle (49 R$) is the strongest budget buy because it includes Rainbow Steam (49 R$ alone) plus the Picnic Basket, 1,000 Coins, and Theme and Time Tickets. For scoring higher every round, Exclusives Pass (99 R$) pays for itself after 11 rounds."
+        },
+        {
+          "q": "Should I buy Rainbow Steam separately for 49 Robux?",
+          "a": "No. Starter Bundle also costs 49 Robux and includes Rainbow Steam along with the Picnic Basket, 1,000 Coins, and both Ticket types."
+        },
+        {
+          "q": "How much do the Living Table bundles save?",
+          "a": "Fluffy Friends Tables (299 R$) and Fairytale Tables (299 R$) each include three 149 R$ Living Tables (447 R$ separately), saving 148 Robux per bundle."
+        },
+        {
+          "q": "Are there free Custom Tables you can buy with Coins?",
+          "a": "Yes. The December 29 Custom Tables update added 4 tables purchasable with Coins, alongside 2 royal tables for VIP Pass owners and the 6 Robux Living Tables."
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "url": "/bento-off/about/",
+      "format": "other",
+      "title": "About Bento Off! Guide Hub | Heartopia.Life",
+      "h1": "About the Bento Off! Guide Hub",
+      "description": "Independent fan guide for Bento Off! on Roblox (Sticker Desk Studio): data sources, Roblox API checks, gameplay frame verification, and update policy.",
+      "og_image": "/assets/bento-off/promo/card-thumb.webp",
+      "plain": true,
+      "faq": []
+    },
+    {
+      "slug": "contact",
+      "url": "/bento-off/contact/",
+      "format": "other",
+      "title": "Contact & Corrections — Bento Off! Guide Hub",
+      "h1": "Contact & Bento Off! Corrections",
+      "description": "Report expired Bento Off! codes, new Roblox themes, Kitsune pass prices, or guide corrections to the Heartopia.Life editorial inbox.",
+      "og_image": "/assets/bento-off/promo/card-thumb.webp",
+      "plain": true,
+      "faq": []
+    }
+  ]
+}
