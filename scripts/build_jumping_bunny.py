@@ -341,7 +341,7 @@ def build_hub(page: dict) -> str:
 
     worlds_html = "".join(
         f'<a class="jb-world-tile" href="{esc(w["url"])}">'
-        f'{img_tag(w["frame"], w["name"] + " gameplay preview", loading="lazy")}'
+        f'{img_tag(w["frame"], w["frame_alt"], loading="lazy")}'
         '<span class="jb-world-tile-body">'
         f'<span class="jb-world-tile-title">World {w["world_num"]}: {esc(w["name"])}</span>'
         f'<span class="jb-world-tile-meta">{esc(w["champion_rate"])} · {esc(w["released"])}</span>'
@@ -383,9 +383,9 @@ def build_hub(page: dict) -> str:
           <a class="jb-btn" href="{esc(PAGES_DATA["roblox_url"])}" target="_blank" rel="noopener noreferrer">Play on Roblox</a>
         </div>
         <div class="jb-kpi-strip">
-          <div class="jb-kpi"><strong>{esc(s["playing"])}</strong><span>Playing Now</span></div>
+          <div class="jb-kpi"><strong>{esc(s["playing"])}</strong><span>Playing ({esc(s["captured_utc"])})</span></div>
           <div class="jb-kpi"><strong>{esc(s["worlds_count"])} Worlds</strong><span>Hoppy to Tropic</span></div>
-          <div class="jb-kpi"><strong>{esc(s["party_modes_count"])} Modes</strong><span>15 Arcade Arenas</span></div>
+          <div class="jb-kpi"><strong>{esc(s["party_modes_count"])} Modes</strong><span>5 Arcade + DM</span></div>
           <div class="jb-kpi"><strong>{esc(s["active_codes"])} Codes</strong><span>Free Winter Gift</span></div>
         </div>
       </div>
@@ -394,14 +394,14 @@ def build_hub(page: dict) -> str:
           {hero_img}
           <div class="jb-funnel-preview">
             <div class="jb-funnel-head">
-              <span class="jb-funnel-title">Official Clear-Rate Funnel (15 Badges)</span>
+              <span class="jb-funnel-title">Official Past-Day Badge Win Rates (Jan 2)</span>
               <a class="jb-funnel-link" href="/jumping-bunny/badges-and-tracker/?cat=champions#badge-database">Filter Champions &rarr;</a>
             </div>
             <div class="jb-funnel-rows">
-              <div class="jb-funnel-step"><strong>50.2%</strong><span>1-1 Start</span></div>
-              <div class="jb-funnel-step"><strong>11.8%</strong><span>World 1 Clear</span></div>
-              <div class="jb-funnel-step"><strong>1.7%</strong><span>World 2 Clear</span></div>
-              <div class="jb-funnel-step"><strong>0.2%</strong><span>World 3 Clear</span></div>
+              <div class="jb-funnel-step"><strong>50.2%</strong><span>1-1 Clear</span></div>
+              <div class="jb-funnel-step"><strong>11.8%</strong><span>World 1 Champ</span></div>
+              <div class="jb-funnel-step"><strong>1.7%</strong><span>World 2 Champ</span></div>
+              <div class="jb-funnel-step"><strong>0.2%</strong><span>World 3 Champ</span></div>
             </div>
           </div>
         </div>
@@ -452,7 +452,7 @@ def build_hub(page: dict) -> str:
           <tbody>
             <tr><td class="col-nowrap"><strong>Developer / Group</strong></td><td><a href="{esc(PAGES_DATA["group_url"])}" target="_blank" rel="noopener noreferrer">{esc(PAGES_DATA["developer"])}</a> ({esc(s["group_members"])} members)</td></tr>
             <tr><td class="col-nowrap"><strong>Platforms &amp; Server Size</strong></td><td>{esc(PAGES_DATA["platform"])} · Up to {s["max_players"]} players per server ({s["party_max_players"]} in Party Mode)</td></tr>
-            <tr><td class="col-nowrap"><strong>Activity Snapshot</strong></td><td>{esc(s["visits"])} visits · {esc(s["favorites"])} favorites · {esc(s["likes_pct"])} positive rating · 7-day peak {esc(s["peak_7d"])} concurrent</td></tr>
+            <tr><td class="col-nowrap"><strong>Activity Snapshot ({esc(s["captured_utc"])})</strong></td><td>{esc(s["playing"])} concurrent · {esc(s["visits"])} visits · {esc(s["favorites"])} favorites · {esc(s["likes_pct"])} positive rating</td></tr>
             <tr><td class="col-nowrap"><strong>Promo Codes &amp; Freebies</strong></td><td>0 active text codes; free Santa Hat + Frozen Carrot unlocked via <a href="/jumping-bunny/codes-and-free-rewards/#winter-gift">Winter Gift (5 levels + SLSX group)</a></td></tr>
           </tbody>
         </table>
@@ -499,7 +499,7 @@ def build_controls(page: dict) -> str:
 <div class="jb-answer-box answer-box">
   <span class="jb-answer-label">First 15 Minutes — 6 Steps to Master Movement</span>
   <ol>
-    <li><strong>Join the SLSX group before playing</strong> so your first 5 Hoppy Hills clears count straight toward the free <em>Winter Set (5/5)</em> Santa Hat and Frozen Carrot Skin.</li>
+    <li><strong>Join the SLSX group &amp; like the game</strong> alongside clearing 5 Story levels to work toward the free <em>Winter Gift</em> (Santa Hat and Frozen Carrot Skin in Customize).</li>
     <li><strong>Roll before every wide gap</strong> with <code>A/D</code> (or Left/Right) rather than jumping from a standstill; momentum decides jump distance.</li>
     <li><strong>Leap off the platform lip</strong> with <code>W / Space / Up</code> for long pits, or jump a split-second earlier when landing on narrow ledges.</li>
     <li><strong>Rotate in mid-air</strong> using <code>A/D</code> so your bunny&rsquo;s white feet point straight down before touchdown; flat-back landings cause full-body tumbles.</li>
@@ -541,7 +541,7 @@ def build_controls(page: dict) -> str:
 
 <section id="platform-controls" class="jb-section">
   <h2>Controller &amp; Mobile Control Comparison</h2>
-  <p>SLSX added official controller support alongside full cross-play in 20-player servers and 8-player Party Mode lobbies. All platforms share identical physics and momentum rules.</p>
+  <p>SLSX lists Controller Support in official updates alongside 20-player servers and up to 8-player Party Mode lobbies. PC keybinds below are verified from the live HUD, while console/mobile prompts adapt to your active Roblox input device.</p>
   <div class="jb-table-wrap">
     <table class="jb-table">
       <thead>
@@ -603,22 +603,22 @@ def build_hoppy_hills(page: dict) -> str:
     champ_badge = next(b for b in PAGES_DATA["badges"] if b["slug"] == "hoppy-hills-champion")
 
     level_notes = {
-        "hoppy-hills-1-1": "First momentum roll and basic carrot grab; clears 1/5 of the Winter Set progress bar.",
-        "hoppy-hills-1-2": "First major player drop (-10.9 percentage points); practice edge-leap timing before jumping.",
-        "hoppy-hills-1-3": "Introduces uneven elevation landings where rotating feet-down prevents roll-offs.",
+        "hoppy-hills-1-1": "First momentum roll and basic carrot grab; clears 1/5 on the Winter Set banner.",
+        "hoppy-hills-1-2": "Past-day win rate steps down by 10.9 percentage points vs. 1-1; build roll speed before jumping.",
+        "hoppy-hills-1-3": "Uneven elevation landings where rotating feet-down prevents roll-offs.",
         "hoppy-hills-1-4": "Steeper rhythm jumps; keep moderate roll speed instead of over-spinning.",
-        "hoppy-hills-1-5": "Second steep cliff (-6.1 percentage points); finishes the 5-level Winter Set requirement!",
+        "hoppy-hills-1-5": "Past-day win rate sits 6.1 percentage points below 1-4; hits the 5-level Winter Set mark.",
         "hoppy-hills-1-6": "Longer sequential gaps that reward chaining two clean upright landings in a row.",
         "hoppy-hills-1-7": "Tighter platforms where jumping slightly earlier leaves safe braking distance.",
-        "hoppy-hills-1-8": "Late-world precision gaps (-3.7 percentage points); use R to reset fast on mistimed flips.",
+        "hoppy-hills-1-8": "Late-world precision gaps (-3.7 pp vs. 1-7); use R to reset fast on mistimed flips.",
         "hoppy-hills-1-9": "High-momentum finale prep; avoid grabbing teammates accidentally during mid-air arcs.",
-        "hoppy-hills-1-10": "Final World 1 course (13.2% clear); clearing all 10 unlocks Hoppy Hills Champion (11.8%).",
+        "hoppy-hills-1-10": "Final World 1 level (13.2% past-day win rate, 465,812 total awards); finishes World 1 for Champion.",
     }
 
     rows_html = []
     prev_rate = None
     for b in story_badges:
-        delta = "Baseline" if prev_rate is None else f"{b['rate'] - prev_rate:+.1f}%"
+        delta = "Baseline" if prev_rate is None else f"{b['rate'] - prev_rate:+.1f} pp"
         prev_rate = b["rate"]
         icon = img_tag(b["icon"], "", loading="lazy", cls="jb-item-icon")
         rows_html.append(
@@ -657,7 +657,7 @@ def build_hoppy_hills(page: dict) -> str:
 
 <div class="jb-answer-box answer-box">
   <span class="jb-answer-label">World 1 Quick Route</span>
-  <p><strong>Hoppy Hills</strong> spans 10 Story levels (<code>1-1</code> to <code>1-10</code>): clear rates drop from <strong>50.2%</strong> on <code>1-1</code> to <strong>11.8%</strong> Champion. Beat <code>1-1</code> to <code>1-5</code> first to finish the free Winter Set quota.</p>
+  <p><strong>Hoppy Hills</strong> spans 10 Story levels (<code>1-1</code> to <code>1-10</code>): official Roblox past-day win rates step from <strong>50.2%</strong> on <code>1-1</code> to <strong>11.8%</strong> Champion (417,277 total awards). Clear <code>1-1</code> to <code>1-5</code> first for the Winter Set banner.</p>
 </div>
 
 {figure_frame(
@@ -668,19 +668,19 @@ def build_hoppy_hills(page: dict) -> str:
 )}
 
 <section id="level-funnel" class="jb-section">
-  <h2>All 10 Hoppy Hills Levels &amp; Official Clear-Rate Funnel</h2>
+  <h2>All 10 Hoppy Hills Levels &amp; Official Badge Metrics (Jan 2 Snapshot)</h2>
   {action_strip}
   <nav class="jb-toc" aria-label="On this page">
-    <a href="#level-funnel">1-1 to 1-10 Clear Funnel</a>
-    <a href="#three-chokepoints">3 Main Difficulty Spikes</a>
+    <a href="#level-funnel">1-1 to 1-10 Badge Metrics</a>
+    <a href="#three-chokepoints">3 Key Practice Segments</a>
     <a href="#carrot-and-skip">Carrots, Skips &amp; Winter Set</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <p>Every Story level in World 1 grants its own official Roblox badge, making it easy to spot exactly where runs stall. Track your own progress in the <a href="/jumping-bunny/badges-and-tracker/?cat=story#badge-database">interactive 15-badge checklist</a>.</p>
+  <p>Each World 1 level has its own official Roblox badge. Note Roblox&rsquo;s official metric definitions: <strong>All-Time Awarded</strong> is the cumulative badge count, while <strong>Daily Win Rate</strong> reflects past-day player awards (not a single-cohort conversion funnel). Track your unlocks in our <a href="/jumping-bunny/badges-and-tracker/?cat=story#badge-database">15-badge checklist</a>.</p>
   <div class="jb-table-wrap">
     <table class="jb-table">
       <thead>
-        <tr><th>Badge / Level</th><th>Awarded</th><th>Clear Rate</th><th>Step Drop</th><th>Key Focus</th></tr>
+        <tr><th>Badge / Level</th><th>All-Time Awarded</th><th>Daily Win Rate</th><th>Rate Step (pp)</th><th>Key Focus</th></tr>
       </thead>
       <tbody>{"".join(rows_html)}</tbody>
     </table>
@@ -690,19 +690,19 @@ def build_hoppy_hills(page: dict) -> str:
 <div id="heartopia_in_content" class="jb-ad-slot"></div>
 
 <section id="three-chokepoints" class="jb-section">
-  <h2>How to Beat the 3 Biggest Hoppy Hills Drop-Offs</h2>
+  <h2>3 Key Hoppy Hills Segments Where Movement Habits Matter Most</h2>
   <div class="jb-grid-3">
     <div class="jb-mini-card">
-      <h3>1. Levels 1-1 to 1-2 (-10.9%)</h3>
-      <p>New players tap Jump from a dead stop and fall short of the first wider pit. Hold <code>D / Right</code> for half a second to build roll speed before jumping off the edge.</p>
+      <h3>1. Levels 1-1 to 1-2 (-10.9 pp daily rate)</h3>
+      <p>Jumping from a standstill falls short of early wider pits. Hold <code>D / Right</code> briefly to build roll speed before jumping off the grass edge.</p>
     </div>
     <div class="jb-mini-card">
-      <h3>2. Levels 1-4 to 1-5 (-6.1%)</h3>
-      <p>Over-rotating causes bunnies to land on their ears and bounce backward into pits. Make smaller mid-air adjustments with <code>A/D</code> instead of holding a spin key all the way down.</p>
+      <h3>2. Levels 1-4 to 1-5 (-6.1 pp daily rate)</h3>
+      <p>Over-rotating lands bunnies on their ears and bounces them backward. Use small mid-air taps on <code>A/D</code> to square your feet before touchdown.</p>
     </div>
     <div class="jb-mini-card">
-      <h3>3. Levels 1-7 to 1-10 (-9.4% total)</h3>
-      <p>Consecutive jumps punish sloppy recoveries. Pause for half a beat after each landing to square your feet, or team up in co-op so one player anchors while grabbing a teammate across.</p>
+      <h3>3. Levels 1-7 to 1-10 (-9.4 pp span)</h3>
+      <p>Consecutive jumps punish rushed recoveries. Pause briefly after landing to stabilize, or team up in co-op so one bunny anchors while grabbing a partner across.</p>
     </div>
   </div>
 </section>
@@ -717,7 +717,7 @@ def build_hoppy_hills(page: dict) -> str:
       "Use Grab (E / S / Down / LMB) to secure bonus carrots or stabilize co-op partners across ledges.",
   )}
   <ul>
-    <li><strong>Finish 1-5 for the Free Winter Set:</strong> Live gameplay confirms the top-center banner requires <code>5 level clears + join SLSX</code>. Clearing Hoppy Hills <code>1-1</code> through <code>1-5</code> unlocks the free <a href="/jumping-bunny/codes-and-free-rewards/#winter-gift">Santa Hat and Frozen Carrot Skin</a> in Customize.</li>
+    <li><strong>Finish 5 Levels + Join SLSX + Like for Winter Gift:</strong> Live Hoppy Hills gameplay displays the <code>Winter Set X/5</code> banner (clear 5 levels + join SLSX), while the Dec 13 update also lists liking the game and claiming in Customize for the free <a href="/jumping-bunny/codes-and-free-rewards/#winter-gift">Santa Hat and Frozen Carrot Skin</a>.</li>
     <li><strong>Skip Level Economics:</strong> Clicking <code>Skip...</code> on a hard late Hoppy Hills level offers an instant skip for <strong>29 Robux</strong> (granting Coin, Carrot, and 2 medals), or you can use one of the 3 skips bundled inside the Storm DJ Starter Pack. Save skips for World 2 or World 3 where clear rates plunge below 2%.</li>
     <li><strong>Next Destination:</strong> Once Hoppy Hills Champion unlocks, head directly into <a href="/jumping-bunny/snowy-summit/">World 2: Snowy Summit Island</a> or launch <a href="{esc(PAGES_DATA["roblox_url"])}" target="_blank" rel="noopener noreferrer">Jumping Bunny on Roblox</a>.</li>
   </ul>
@@ -753,7 +753,7 @@ def build_snowy_summit(page: dict) -> str:
 
 <div class="jb-answer-box answer-box">
   <span class="jb-answer-label">World 2 Quick Route</span>
-  <p><strong>Snowy Summit Island</strong> cuts clear rates nearly 7x down to <strong>1.7%</strong> (53,360 players). Follow wooden <strong>red arrow signs</strong> past pine trees and use shorter roll-ups before silver spike clusters.</p>
+  <p><strong>Snowy Summit Island</strong> posts a <strong>1.7% past-day win rate</strong> (53,427 total awards as of Jan 2). Follow wooden <strong>red arrow signs</strong> past pine trees and use shorter roll-ups before silver spike clusters.</p>
 </div>
 
 {figure_frame(
@@ -775,7 +775,7 @@ def build_snowy_summit(page: dict) -> str:
   <div class="jb-table-wrap">
     <table class="jb-table">
       <thead>
-        <tr><th>Official Badge</th><th>World</th><th>Awarded</th><th>Clear Rate</th><th>Release Date</th></tr>
+        <tr><th>Official Badge</th><th>World</th><th>All-Time Awarded</th><th>Daily Win Rate (Jan 2)</th><th>Event Date</th></tr>
       </thead>
       <tbody>
         <tr>
@@ -859,7 +859,7 @@ def build_crystal_caves(page: dict) -> str:
 
 <div class="jb-answer-box answer-box">
   <span class="jb-answer-label">Worlds 3 &amp; 4 Quick Route</span>
-  <p><strong>Crystal Caves</strong> holds Jumping Bunny&rsquo;s rarest badge at <strong>0.2%</strong> (4,350 clears). Keep jump arcs low under overhead minecart tracks, skip risky carrot detours on clear runs, then explore <strong>World 4: Tropic Lagoon</strong>.</p>
+  <p><strong>Crystal Caves</strong> holds Jumping Bunny&rsquo;s rarest badge at a <strong>0.2% past-day win rate</strong> (4,357 total awards as of Jan 2). Keep jump arcs low under overhead minecart tracks, skip risky carrot detours on clear runs, then explore <strong>World 4: Tropic Lagoon</strong>.</p>
 </div>
 
 {figure_frame(
@@ -881,7 +881,7 @@ def build_crystal_caves(page: dict) -> str:
   <div class="jb-table-wrap">
     <table class="jb-table">
       <thead>
-        <tr><th>Island</th><th>Release Date</th><th>Official Badge</th><th>Awarded</th><th>Clear Rate</th></tr>
+        <tr><th>Island</th><th>Event Date</th><th>Official Badge</th><th>All-Time Awarded</th><th>Daily Win Rate (Jan 2)</th></tr>
       </thead>
       <tbody>
         <tr>
@@ -930,8 +930,8 @@ def build_crystal_caves(page: dict) -> str:
   <h2>World 4: Tropic Lagoon (4th Story Island)</h2>
   {figure_frame(
       "/assets/jumping-bunny/frames/world-tropic-lagoon.webp",
-      "Official Tropic Lagoon 4th Island artwork showing pink and yellow bunnies racing across a sunny beach and blue lagoon toward a waterfall island",
-      "World 4 Tropic Lagoon launched December 19, 2026 with sunny beaches, coastal obstacles, and alternate parkour routes.",
+      "Official Tropic Lagoon 4th Island artwork showing a pink bunny running along a sandy beach while a yellow bunny rides a jet ski across the blue lagoon",
+      "Official Tropic Lagoon 4th Island event artwork (launched Dec 19, 2026) featuring sunny beaches and lagoon parkour routes.",
   )}
   <p><strong>Tropic Lagoon</strong> opened on December 19, 2026 as the 4th Story island referenced in the game&rsquo;s <code>[1-4]</code> title tag. Official SLSX release notes highlight four core changes compared with the underground caves:</p>
   <ul>
@@ -1007,7 +1007,7 @@ def build_party_mode(page: dict) -> str:
 
 <div class="jb-answer-box answer-box">
   <span class="jb-answer-label">Party Mode Summary</span>
-  <p><strong>Party Mode</strong> supports up to <strong>8 players</strong> (you + 7 friends, Quick Play, or bots) across <strong>6 multiplayer modes</strong>: the original 10-round <strong>Deathmatch</strong> (with 5 bubble power-ups) plus <strong>5 new Bunny Arcade minigames across 15 arenas</strong>—Hot Potato, Knockout, Carrot King, Floor Is Lava, and Ice Breaker. Playing a single match also unlocks the <strong>Party Time!</strong> badge (5.7%).</p>
+  <p><strong>Party Mode</strong> supports up to <strong>8 players</strong> (you + 7 friends, Quick Play, or bots) across <strong>5 new Bunny Arcade minigames spanning 15 new arenas</strong> (Hot Potato, Knockout, Carrot King, Floor Is Lava, Ice Breaker), plus the 10-round <strong>Deathmatch</strong> mode and its <strong>5 bubble power-ups</strong>. Playing Party Mode for the first time unlocks the <strong>Party Time!</strong> badge (5.7% daily win rate, 210,155 awards).</p>
 </div>
 
 {action_strip}
@@ -1079,7 +1079,7 @@ def build_party_mode(page: dict) -> str:
     </div>
     <div class="jb-mini-card">
       <h3>Bot Practice Mode</h3>
-      <p>Practice Carrot King escapes, Jetpack air saves, and Ice Breaker tile routing against AI bots—this also quickly unlocks your <strong>Party Time!</strong> badge.</p>
+      <p>Practice Carrot King escapes, Jetpack air saves, and Ice Breaker tile routing against AI bots. Note: the official <strong>Party Time!</strong> badge description states &ldquo;Played Party Mode for the first time&rdquo;—if a bot-only room does not trigger it, queue one Quick Play match.</p>
     </div>
   </div>
 </section>
@@ -1157,7 +1157,7 @@ def build_badges_tracker(page: dict) -> str:
 
 <div class="jb-answer-box answer-box">
   <span class="jb-answer-label">Zero-Storage Interactive Tracker</span>
-  <p>Jumping Bunny currently has <strong>15 official badges</strong>: 10 Hoppy Hills level clears, 3 World Champion badges (11.8%, 1.7%, and 0.2%), <strong>Party Time!</strong> (5.7%), and <strong>Winter Gift</strong> (1.9%). Check off your unlocks below and click <strong>Copy Share Link</strong> to save or share your progress strictly via the URL—zero cookies and zero local storage.</p>
+  <p>Jumping Bunny lists <strong>15 official badges</strong> (Jan 2 API snapshot): 10 Hoppy Hills levels, 3 World Champions (11.8%, 1.7%, and 0.2% past-day win rates), <strong>Party Time!</strong> (5.7%), and <strong>Winter Gift</strong> (1.9%). Check off your unlocks and click <strong>Copy Share Link</strong>—your active filter and checked badge slugs are encoded directly into the page URL query string (<code>?done=...</code>) with zero cookies or local storage.</p>
 </div>
 
 {action_strip}
@@ -1208,7 +1208,7 @@ def build_badges_tracker(page: dict) -> str:
     <div class="jb-table-wrap">
       <table class="jb-table">
         <thead>
-          <tr><th>Done</th><th>Official Badge</th><th>Category</th><th>Unlock Condition</th><th>Awarded</th><th>Rate</th><th>Route</th></tr>
+          <tr><th>Done</th><th>Official Badge</th><th>Category</th><th>Unlock Condition</th><th>All-Time Awarded</th><th>Daily Win Rate</th><th>Route</th></tr>
         </thead>
         <tbody id="jb-badge-tbody">
           {"".join(rows_html)}
@@ -1294,7 +1294,7 @@ def build_codes_rewards(page: dict) -> str:
 
 <div class="jb-answer-box answer-box">
   <span class="jb-answer-label">Live Codes &amp; Free Reward Status</span>
-  <p><strong>0 active codes · verified {esc(PAGES_DATA["updated_long"])}.</strong> Jumping Bunny does not have a promo code redemption box yet. Instead, claim the official free <strong>Winter Gift</strong> (Santa Hat + Frozen Carrot Skin)—currently owned by only <strong>1.9%</strong> of players.</p>
+  <p><strong>0 active codes · checked {esc(PAGES_DATA["updated_long"])}.</strong> No verified promo code redemption box or active text codes were found in Jumping Bunny. Instead, claim the official free <strong>Winter Gift</strong> (Santa Hat + Frozen Carrot Skin)—currently at a <strong>1.9% past-day win rate</strong> (60,319 total awards).</p>
   <div class="jb-table-wrap">
     <table class="jb-table">
       <thead>
@@ -1304,8 +1304,8 @@ def build_codes_rewards(page: dict) -> str:
         <tr>
           <td class="col-nowrap"><strong>Promo Code Box</strong></td>
           <td class="col-nowrap"><span class="jb-badge-pill">0 Active Codes</span></td>
-          <td>None (no code input in menu)</td>
-          <td>Watch the official SLSX Roblox page; ignore fake code websites.</td>
+          <td>None found (as of Jan 2, 2027)</td>
+          <td>Check the official SLSX Roblox page for updates; ignore unverified code websites.</td>
         </tr>
         <tr class="is-checked">
           <td class="col-nowrap"><strong>Winter Gift (Free)</strong></td>
@@ -1330,7 +1330,7 @@ def build_codes_rewards(page: dict) -> str:
 
 <section id="winter-gift" class="jb-section">
   <h2>How to Claim the Free Winter Gift (Santa Hat &amp; Frozen Carrot)</h2>
-  <p>Only <strong>60,252 players (1.9%)</strong> hold the Winter Gift badge because many players miss the live in-game level requirement shown at the top of the screen.</p>
+  <p>As of the January 2 snapshot, <strong>60,319 accounts</strong> hold the Winter Gift badge (<strong>1.9% past-day win rate</strong>). Official materials list two paired requirements: the Dec 13 Party Mode announcement notes liking the game, joining SLSX, and claiming in Customize, while live gameplay displays a top-center <code>Winter Set X/5</code> progress bar requiring 5 level clears plus joining SLSX.</p>
   <div class="jb-grid-2">
     <div>
       {figure_frame(
@@ -1389,7 +1389,7 @@ def build_codes_rewards(page: dict) -> str:
   <div class="jb-callout jb-callout-warn">
     <strong>Avoid Fake Code Generators &amp; Scripts:</strong> Because Jumping Bunny currently has 0 active text codes, any YouTube comment or third-party site asking for your Roblox login or offering auto-clear scripts to "unlock codes" is a scam. Never install untrusted scripts on your Roblox account.
   </div>
-  <p>SLSX updates Jumping Bunny rapidly (5 major updates between December 9 and December 31, 2026). If a code box is added in a future patch, verified codes will be posted directly in the official Roblox description and SLSX community shout, and we will add a live copyable table to the top of this page.</p>
+  <p>SLSX updates Jumping Bunny rapidly (5 official events between December 10 and December 26, 2026, plus a December 31 client update). If SLSX introduces promo codes in a future patch, we will verify them against official Roblox channels before adding a copyable table at the top of this page.</p>
 </section>
 
 {faq_html}

@@ -119,13 +119,17 @@
 
     if (!tbody) return;
     var rows = Array.prototype.slice.call(tbody.querySelectorAll("tr[data-slug]"));
-    var validSlugs = {};
-    var checkedSlugs = {};
+    var validSlugs = Object.create(null);
+    var checkedSlugs = Object.create(null);
 
     rows.forEach(function (tr) {
       var slug = tr.getAttribute("data-slug") || "";
       if (slug) validSlugs[slug] = true;
     });
+
+    function isValidSlug(s) {
+      return Boolean(s && Object.prototype.hasOwnProperty.call(validSlugs, s));
+    }
 
     function rowSearchText(tr) {
       var cells = tr.querySelectorAll("td");
@@ -158,7 +162,7 @@
       for (var i = 0; i < rows.length; i += 1) {
         var tr = rows[i];
         var slug = tr.getAttribute("data-slug");
-        var isDone = Boolean(checkedSlugs[slug]);
+        var isDone = Boolean(slug && Object.prototype.hasOwnProperty.call(checkedSlugs, slug) && checkedSlugs[slug]);
         var cb = tr.querySelector('input[type="checkbox"]');
         if (cb) cb.checked = isDone;
         tr.classList.toggle("is-checked", isDone);
@@ -180,7 +184,9 @@
       var q = searchEl ? searchEl.value.trim() : "";
       var cat = catEl ? catEl.value : "all";
       var sort = sortEl ? sortEl.value : "order";
-      var doneList = Object.keys(checkedSlugs).filter(function (s) { return checkedSlugs[s]; });
+      var doneList = Object.keys(checkedSlugs).filter(function (s) {
+        return isValidSlug(s) && checkedSlugs[s] === true;
+      });
       if (q) params.set("q", q);
       if (cat && cat !== "all") params.set("cat", cat);
       if (sort && sort !== "order") params.set("sort", sort);
@@ -242,7 +248,7 @@
     if (doneParam) {
       doneParam.split(",").forEach(function (raw) {
         var s = raw.trim();
-        if (validSlugs[s]) checkedSlugs[s] = true;
+        if (isValidSlug(s)) checkedSlugs[s] = true;
       });
     }
 
@@ -252,7 +258,7 @@
       var tr = target.closest("tr[data-slug]");
       if (!tr) return;
       var slug = tr.getAttribute("data-slug");
-      if (validSlugs[slug]) {
+      if (isValidSlug(slug)) {
         checkedSlugs[slug] = target.checked;
         updateProgressUI();
         syncUrl();
@@ -268,7 +274,7 @@
         if (searchEl) searchEl.value = "";
         safeSetSelect(catEl, "all", "all");
         safeSetSelect(sortEl, "order", "order");
-        checkedSlugs = {};
+        checkedSlugs = Object.create(null);
         if (statusEl) statusEl.textContent = "";
         if (fallbackWrap) fallbackWrap.hidden = true;
         render(true);
