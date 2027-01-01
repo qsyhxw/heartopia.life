@@ -3,7 +3,7 @@
   "name": "Petit Planet",
   "subtitle": "LAUNCH & GAME GUIDES",
   "hub_url": "/petit-planet/",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "version": "Version 1.0 (Season of Snowfall)",
   "release_date": "December 4, 2026",
   "release_short": "Dec 4, 2026",
@@ -100,7 +100,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-30",
+      "updated": "2027-01-01",
       "og_image": "/assets/petit-planet/planet.webp"
     },
     {
@@ -113,7 +113,7 @@
       "nav": true,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-30",
+      "updated": "2027-01-01",
       "og_image": "/assets/petit-planet/store-ui/redeem-portal.webp",
       "related": [
         "updates",
@@ -378,7 +378,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-31",
+      "updated": "2027-01-01",
       "og_image": "/assets/petit-planet/frames/snowfall-rewards.webp",
       "related": [
         "loomix-mart",
@@ -418,7 +418,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-30",
+      "updated": "2027-01-01",
       "og_image": "/assets/petit-planet/frames/recipes-cooking-ui.webp",
       "related": [
         "dough-farming",
@@ -522,7 +522,7 @@
       "nav": false,
       "footer": true,
       "plain": false,
-      "updated": "2026-12-26",
+      "updated": "2027-01-01",
       "og_image": "/assets/petit-planet/store-ui/redeem-portal.webp",
       "related": [
         "ja",
@@ -797,6 +797,22 @@
       "ja_reward": "キュリオの海笛 ×5",
       "ja_expiry": "未公表（早めの入力推奨）",
       "ja_note": "リリース記念ギフト"
+    },
+    {
+      "code": "9ANAGW395R5Z",
+      "reward": "60× Lucasprouts",
+      "whistles": 0,
+      "lucasprouts": 60,
+      "dough": 0,
+      "added": "2027-01-01",
+      "expiry": "Feb 14, 2027 (23:59 UTC+8)",
+      "expires_iso": "2027-02-14",
+      "expires_at": "2027-02-14T23:59:59+08:00",
+      "status": "active",
+      "note": "New Year holiday code",
+      "ja_reward": "ルカの芽 ×60",
+      "ja_expiry": "2027年2月14日 23:59 (UTC+8)／翌0:59 JST",
+      "ja_note": "新年ギフトコード"
     },
     {
       "code": "PEPXMAS1225",
@@ -1355,6 +1371,114 @@
     }
   ],
   "recipes": [
+    {
+      "name": "Mille-Feuille Cabbage Pot",
+      "level": 6,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Purple/Rare Cabbage (Plump or Strange), 1× Meat, 1× Garlic",
+      "strength": 60,
+      "effect": "Quick Tilling I",
+      "tier": "Signature",
+      "hot": true,
+      "aliases": "Mille Feuille Cabbage Pot Mille-Feuille Cabbage Pot Rare Cabbage Meat Garlic"
+    },
+    {
+      "name": "Seasonal Veggie BBQ Party",
+      "level": 8,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Purple/Rare Potato, 1× Purple/Rare Tomato, 1× Purple/Rare Carrot, 1× Purple/Rare Cucumber",
+      "strength": 100,
+      "effect": "Quick Tilling II",
+      "tier": "Banquet",
+      "hot": true,
+      "aliases": "Seasonal Veggie BBQ Party Banquet Oven Rare Potato Tomato Carrot Cucumber"
+    },
+    {
+      "name": "Granny's Veggie Fried Rice",
+      "level": 8,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Carrot, 1× Tomato, 1× Cabbage, 1× Purple/Rare Grain",
+      "strength": 110,
+      "effect": "Quick Tilling II (Yunguo Loved Gift)",
+      "tier": "Banquet",
+      "hot": true,
+      "aliases": "Granny Veggie Fried Rice Yunguo Loved Gift Banquet"
+    },
+    {
+      "name": "Seabreeze Lobster Stew",
+      "level": 8,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Purple/Rare Lobster, 1× Freshwater Fish, 1× Shellfish, 1× Mushroom",
+      "strength": 120,
+      "effect": "Angler's Strength II",
+      "tier": "Banquet",
+      "hot": true,
+      "aliases": "Seabreeze Lobster Stew Banquet Lobster"
+    },
+    {
+      "name": "Fruity Rice Cake Trio",
+      "level": 8,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Purple/Rare Rice, 1× Green Fruit, 1× Red Fruit, 1× Yellow Fruit",
+      "strength": 100,
+      "effect": "Power Spread II",
+      "tier": "Banquet",
+      "hot": true,
+      "aliases": "Fresh Fruit Rice Cake Fruity Rice Cake Trio Banquet"
+    },
+    {
+      "name": "Dreamy Miracle Garlic Lobster",
+      "level": 7,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Gold/Stellar Lobster, 1× Vegetable, 1× Garlic",
+      "strength": 140,
+      "effect": "Lightfoot III",
+      "tier": "Signature",
+      "hot": true,
+      "aliases": "Dreamy Miracle Garlic Lobster Gold Stellar Lobster Garlic"
+    },
+    {
+      "name": "Dreamy Fish Trio",
+      "level": 7,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Gold/Stellar Saltwater Fish, 1× Mushroom, 1× Tomato",
+      "strength": 130,
+      "effect": "Angler's Strength III",
+      "tier": "Signature",
+      "hot": true,
+      "aliases": "Dreamy Fish Trio Gold Stellar Fish"
+    },
+    {
+      "name": "Blueberry Souffle",
+      "level": 7,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Purple/Rare Blueberry (Plump or Strange), 1× Wheat, 1× Milk",
+      "strength": 70,
+      "effect": "Quick Tilling I",
+      "tier": "Signature",
+      "hot": true,
+      "aliases": "Blueberry Souffle Oven Rare Blueberry"
+    },
+    {
+      "name": "Cream Cheese Garlic Bun",
+      "level": 7,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Purple/Rare Garlic (Plump or Strange), 1× Grain, 1× Milk",
+      "strength": 50,
+      "effect": "Quick Tilling I",
+      "tier": "Signature",
+      "hot": true,
+      "aliases": "Cream Cheese Garlic Bun Oven Rare Garlic"
+    },
     {
       "name": "Pitaya Berry Bowl",
       "level": 7,
@@ -1933,6 +2057,108 @@
       "effect": "None",
       "tier": "Signature",
       "hot": false
+    },
+    {
+      "name": "Spicy Lobster Soup",
+      "level": 6,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Fruit, 1× Pepper, 1× Purple/Rare Lobster",
+      "strength": 90,
+      "effect": "Lightfoot II",
+      "tier": "Signature",
+      "hot": false
+    },
+    {
+      "name": "Strawberry Shortcake",
+      "level": 6,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Milk, 1× Wheat, 1× Strawberry",
+      "strength": 50,
+      "effect": "Spreading Joy I",
+      "tier": "Signature",
+      "hot": false
+    },
+    {
+      "name": "Fried Fish and Tomato Pizza",
+      "level": 5,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Tomato, 1× Fish, 1× Wheat",
+      "strength": 60,
+      "effect": "Angler's Strength I",
+      "tier": "Signature",
+      "hot": false
+    },
+    {
+      "name": "Fruity Wheat Milk",
+      "level": 5,
+      "cookware": "Blender",
+      "cookware_key": "blender",
+      "ingredients": "1× Purple/Rare Fruit, 1× Wheat, 1× Milk",
+      "strength": 60,
+      "effect": "Spreading Joy I",
+      "tier": "Signature",
+      "hot": false
+    },
+    {
+      "name": "Wheat Cake",
+      "level": 4,
+      "cookware": "Oven",
+      "cookware_key": "oven",
+      "ingredients": "1× Grain, 1× Egg",
+      "strength": 35,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Country-Style Congee",
+      "level": 3,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Vegetable, 1× Grain",
+      "strength": 40,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": false,
+      "aliases": "Country Style Congee"
+    },
+    {
+      "name": "Shellfish Congee",
+      "level": 3,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Shellfish, 1× Grain",
+      "strength": 45,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Steamed Eggs with Meat Patty",
+      "level": 1,
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Meat, 1× Egg",
+      "strength": 35,
+      "effect": "None",
+      "tier": "Simple",
+      "hot": false
+    },
+    {
+      "name": "Waffle Fruit Tea",
+      "level": null,
+      "unlock_label": "Secret Recipe (The Most Important Customer Memo)",
+      "cookware": "Cooking Pot",
+      "cookware_key": "pot",
+      "ingredients": "1× Wheat, 1× Fruit",
+      "strength": 35,
+      "effect": "None (Secret Recipe)",
+      "tier": "Secret",
+      "hot": false,
+      "aliases": "Waffle Fruit Tea Secret Recipe"
     }
   ],
   "voice_actors": [

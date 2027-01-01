@@ -6,9 +6,36 @@
   var rows = Array.prototype.slice.call(document.querySelectorAll("[data-recipe-row]"));
   var status = document.getElementById("recipe-filter-status");
   var clearBtn = document.getElementById("recipe-filter-clear");
+  var shareBtn = document.getElementById("recipe-share-btn");
+  var shareStatus = document.getElementById("recipe-share-status");
   var emptyRow = document.getElementById("recipe-empty-row");
   if (!rows.length) return;
   var activeCookware = "all";
+
+  function buildShareUrl() {
+    var base = window.location.origin + window.location.pathname;
+    var sp = new URLSearchParams();
+    if (activeCookware && activeCookware !== "all") sp.set("cookware", activeCookware);
+    var qVal = (search ? search.value : "").trim();
+    if (qVal) sp.set("q", qVal);
+    var sortVal = sortSel ? sortSel.value : "default";
+    if (sortVal && sortVal !== "default") sp.set("sort", sortVal);
+    var qs = sp.toString();
+    return base + (qs ? "?" + qs : "") + "#recipe-table";
+  }
+
+  function copyShareLink() {
+    var url = buildShareUrl();
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(url).then(function () {
+        if (shareStatus) shareStatus.textContent = "Copied shareable filter link!";
+      }, function () {
+        if (shareStatus) shareStatus.textContent = url;
+      });
+    } else if (shareStatus) {
+      shareStatus.textContent = url;
+    }
+  }
 
   function applySort() {
     if (!sortSel || !tbody) return;
@@ -118,9 +145,13 @@
       activeCookware = "all";
       if (search) search.value = "";
       if (sortSel) sortSel.value = "default";
+      if (shareStatus) shareStatus.textContent = "";
       syncChipState();
       applyFilter();
     });
+  }
+  if (shareBtn) {
+    shareBtn.addEventListener("click", copyShareLink);
   }
 
   window.addEventListener("hashchange", function () {
