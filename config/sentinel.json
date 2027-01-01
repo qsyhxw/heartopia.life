@@ -453,6 +453,28 @@
         "/cozy-repair/platforms-no-ads-ai/ (双端商店版本、去广告、AI 与无码现状)",
         "/cozy-repair/story-characters-bram/ (Bram 剧情线索与 15 角色目录)"
       ]
+    },
+    {
+      "id": "drag-a-zombie-home-roblox-api",
+      "name": "Drag a Zombie Home Roblox 官方体验描述与更新哨兵 (Universe 10781594103)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10781594103",
+      "fields": [
+        "data.0.description",
+        "data.0.updated"
+      ],
+      "optional_fields": [
+        "data.0.isContentRestricted"
+      ],
+      "note": "仅监测 Drag a Zombie Home 官方体验简介（新兑换码系统、新按键或每周更新变动）、客户端更新时间与公开可访问性状态，不自动改写页面。",
+      "affected": [
+        "/drag-a-zombie-home/ (专区首页状态栏、Rebirth 1 速览与 FAQ)",
+        "/drag-a-zombie-home/codes-and-lost-presents/ (兑换码上线状态、防脚本警告与 15 阶冬日活动)",
+        "/drag-a-zombie-home/beginner-guide/ (PC/Mobile 按键、前 30 分钟开局与格挡防抢规则)",
+        "/drag-a-zombie-home/weapons-and-perks/ (5 大武器技能树与 7 项 Perks 筛选数据库)",
+        "/drag-a-zombie-home/zombies-and-zones/ (4 阶区域门槛、僵尸 $/s 收益与围栏扩容阶梯)",
+        "/drag-a-zombie-home/rebirth-calculator/ (Rebirth 1/2 条件与零存储收益倒计时计算器)"
+      ]
     }
   ]
 }
