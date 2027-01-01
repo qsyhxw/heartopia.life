@@ -14,12 +14,12 @@
   "price": "Free-to-Play",
   "updated": "2027-01-01",
   "updated_long": "January 1, 2027",
-  "version_label": "Winter Lost Presents Update (Dec 31, 2026)",
+  "version_label": "Winter Lost Presents & Jan 1 Update (Jan 1, 2027)",
   "contact_email": "contact@heartopia.life",
   "stats_snapshot": {
-    "playing": "24.7K",
-    "visits": "4.41M+",
-    "favorites": "26.9K+",
+    "playing": "43.0K",
+    "visits": "5.64M+",
+    "favorites": "31.5K+",
     "likes_pct": "86.6%",
     "max_players": 12,
     "starter_pen_slots": 6,
@@ -95,21 +95,21 @@
   "latest_updates": [
     {
       "date": "2027-01-01",
-      "title": "Rebirth 1 HUD & Community-Reported Rebirth 2 Guide",
-      "href": "/drag-a-zombie-home/rebirth-calculator/",
-      "summary": "HUD-confirmed $1.2M + Fatty + Bruiser Rebirth 1 checklist (community-reported $68+/s & $87+/s thresholds), 5x XP Rush to Lv.22, and community-reported Rebirth 2 targets."
+      "title": "Jan 1 Update: FAST TELEPORT Pass (149 R$) & 7 Official Passes",
+      "href": "/drag-a-zombie-home/weapons-and-perks/#game-passes",
+      "summary": "Verified Press Cult's Jan 1 build (01:05 UTC): FAST TELEPORT (149 Robux) halves Teleport Home cooldown from 5 min to 2.5 min, plus all 7 live passes mapped."
     },
     {
       "date": "2027-01-01",
-      "title": "Weapons, R/T/Z/X Skills & 7 Perks Searchable Database",
-      "href": "/drag-a-zombie-home/weapons-and-perks/",
-      "summary": "Mapped Knuckles, Dagger ($40K), Katana skills ($100K-$400K), Greatsword ($7M), Early Access Axe, and Drag 2 Zombies ($5M)."
+      "title": "Rebirth 1 HUD & Community-Reported Rebirth 2 Guide",
+      "href": "/drag-a-zombie-home/rebirth-calculator/",
+      "summary": "HUD-confirmed $1.2M + Fatty + Bruiser Rebirth 1 checklist (community-reported $68+/s & $87+/s thresholds), 5x XP Rush to Lv.22, and x2 Money (199 R$) stacking."
     },
     {
       "date": "2027-01-01",
       "title": "Codes Status (0 Active) & Lost Presents 15-Step Route",
       "href": "/drag-a-zombie-home/codes-and-lost-presents/",
-      "summary": "Checked Dec 31 update menus for any code box and charted the 450 presents/day Ice Blocks and zombie capture loop."
+      "summary": "Re-checked Jan 1 update for any code box (still 0 active codes) and confirmed the official Lost Presents window (ends Jan 19, 2027 22:00 UTC)."
     }
   ],
   "controls": [
@@ -178,12 +178,12 @@
       "name": "Early Access Heavy Axe",
       "category": "weapon",
       "cat_label": "Weapon (Robux)",
-      "cost_text": "Robux Early Access Pass",
+      "cost_text": "199 Robux (Early Access)",
       "cost_num": 99999999,
       "tier": "S",
-      "stage": "All Stages (Persists)",
-      "skills_or_effect": "Ranged axe throw & pull, spin cleave, high crit (35 light / 111 crit sample), persists across Rebirths",
-      "notes": "Optional paid shortcut; does not reset when you Rebirth unlike cash-bought weapons."
+      "stage": "All Stages (Rotating Pass)",
+      "skills_or_effect": "Ranged axe throw & pull, spin cleave, high crit (35 light / 111 crit sample); unlocks every upcoming weapon before release",
+      "notes": "Official EARLY ACCESS pass (199 R$): once an Early Access weapon releases publicly, you buy and upgrade it normally and the pass shifts to the next unreleased weapon."
     },
     {
       "id": "perk-triple-jump",
@@ -259,15 +259,73 @@
     },
     {
       "id": "perk-return-home",
-      "name": "Return Home (Teleport)",
+      "name": "Teleport Home (Return Home)",
       "category": "perk",
       "cat_label": "Perk",
-      "cost_text": "Shop / Robux Unlock",
+      "cost_text": "In-Game Shop (Fast CD: 149 R$)",
       "cost_num": 1000000,
       "tier": "B",
       "stage": "Mid-Late",
-      "skills_or_effect": "Teleports you back to your base when empty-handed; cannot teleport while dragging a zombie",
-      "notes": "Handy after scouting high zones or banking XP, but you still must walk or dash-hop captured zombies home."
+      "skills_or_effect": "Teleports you back to base when empty-handed on a 5-minute cooldown (2.5 minutes with the optional 149 R$ FAST TELEPORT pass); cannot teleport while dragging",
+      "notes": "Must buy the base TELEPORT HOME perk in the in-game shop first; handy after scouting high zones, though captured zombies still must be dragged home."
+    }
+  ],
+  "official_gamepasses": [
+    {
+      "id": 2123867423,
+      "name": "x2 Money",
+      "price_robux": 199,
+      "updated": "2026-12-16",
+      "effect": "Your pen earns double money forever; officially stacks with Rebirth multipliers.",
+      "priority": "Top paid economy pick if you plan to push past Rebirth 1."
+    },
+    {
+      "id": 2123679792,
+      "name": "+2 Pen Slots",
+      "price_robux": 49,
+      "updated": "2026-12-16",
+      "effect": "Adds two permanent zombie slots on top of your max pen capacity.",
+      "priority": "Highest value low-cost pass (49 R$); stacks with cash and Rebirth slots."
+    },
+    {
+      "id": 2130105658,
+      "name": "2ND WEAPON SLOT",
+      "price_robux": 149,
+      "updated": "2026-12-19",
+      "effect": "Carry two weapons at once and swap with keys 1 and 2 to chain skills across both weapons.",
+      "priority": "Strong combat upgrade once you unlock Katana and Greatsword."
+    },
+    {
+      "id": 2130411789,
+      "name": "EARLY ACCESS",
+      "price_robux": 199,
+      "updated": "2026-12-27",
+      "effect": "Play every unreleased weapon early with completed skills; when it launches publicly, you buy it normally and the pass moves to the next weapon.",
+      "priority": "Optional rotating preview pass rather than a permanent fixed weapon unlock."
+    },
+    {
+      "id": 2134074953,
+      "name": "FAST TELEPORT",
+      "price_robux": 149,
+      "updated": "2027-01-01",
+      "effect": "Halves the TELEPORT HOME perk recharge from 5 minutes to 2.5 minutes forever (requires owning TELEPORT HOME from the in-game shop first).",
+      "priority": "Updated Jan 1, 2027; skip unless you already own Teleport Home and scout Lv. 33 often."
+    },
+    {
+      "id": 2132904691,
+      "name": "LOST PRESENTS PREMIUM",
+      "price_robux": 149,
+      "updated": "2026-12-24",
+      "effect": "Unlocks the premium row of the Lost Presents track (freeze dragged zombies in ice, Ice Fence & Ice Sign, SPARK SHUFFLE dance). Event ends Jan 19-20; unlocked items stay forever.",
+      "priority": "Cosmetic seasonal track; skip if you only care about cash progression."
+    },
+    {
+      "id": 2127944300,
+      "name": "Supporter",
+      "price_robux": 49,
+      "updated": "2026-12-16",
+      "effect": "Grants the SUPPORTER overhead/chat tag plus the Dark Aura.",
+      "priority": "Pure cosmetic support badge."
     }
   ],
   "zones_and_zombies": [
@@ -377,7 +435,7 @@
     {"tier": "Mid Cash Expansion", "slots": "8 -> 9 slots", "cost": "$120,000", "how": "Buy only after replacing sub-$15/s zombies in your existing slots."},
     {"tier": "Late Cash Expansion", "slots": "9 -> 10 slots", "cost": "$4,000,000", "how": "Skip before Rebirth 1; save your $1.2M for Rebirth 1's permanent +1 slot first."},
     {"tier": "Rebirth Bonus", "slots": "+1 slot / Rebirth", "cost": "Permanent reward", "how": "Every Rebirth permanently adds +1 pen slot alongside 2x+ cash and XP multipliers."},
-    {"tier": "Optional Robux Pass", "slots": "+2 Pen Slots", "cost": "Robux Gamepass", "how": "Stacks with cash and Rebirth slots and persists permanently."}
+    {"tier": "Optional Robux Pass", "slots": "+2 Pen Slots", "cost": "49 Robux", "how": "Official +2 Pen Slots pass (49 R$); stacks on top of cash and Rebirth max slots permanently."}
   ],
   "event_rewards": [
     {"step": 1, "reward": "Santa Hat", "req": "15 Presents", "notes": "Claimable in 2 minutes from red sacks beside the forest Christmas tree."},
@@ -413,7 +471,7 @@
     },
     {
       "q": "How many zombies fit in your pen at the start?",
-      "a": "Every player starts with 6 pen slots. You can expand capacity with cash upgrades, gain +1 permanent slot on every Rebirth, or add +2 slots via the optional Robux pass."
+      "a": "Every player starts with 6 pen slots. You can expand capacity with cash upgrades, gain +1 permanent slot on every Rebirth, or add +2 permanent slots via the optional 49 Robux +2 Pen Slots pass."
     },
     {
       "q": "Do you lose your zombies if you get knocked down?",
@@ -421,7 +479,7 @@
     },
     {
       "q": "When does the Lost Presents Event end?",
-      "a": "The winter Lost Presents Event runs through roughly January 19, 2027. Completing all three daily quests awards 450 presents per day toward the 15-step reward ladder."
+      "a": "The official Lost Presents virtual event runs through January 19, 2027 (22:00 UTC; the optional 149 Robux Premium pass notes January 20). Completing all three daily quests awards 450 presents per day toward the 15-step reward ladder, and every unlocked reward stays on your account permanently."
     }
   ],
   "pages": [

@@ -404,7 +404,7 @@ def build_hub(page: dict) -> str:
 
   <section class="dzh-section">
     <h2>Quick-Reference Meta Snapshot</h2>
-    <p>Key progression thresholds cross-checked against the December 31, 2026 weekly update and live Roblox gameplay footage.</p>
+    <p>Key progression thresholds cross-checked against the January 1, 2027 (01:05 UTC) Press Cult update, official Roblox Game Passes API, and live gameplay footage.</p>
     <div class="dzh-preview-grid">
       <div class="dzh-preview-card">
         <h3>Rebirth 1 Checklist</h3>
@@ -432,7 +432,7 @@ def build_hub(page: dict) -> str:
           <li><strong>Working Codes:</strong> 0 (no redemption menu exists)</li>
           <li><strong>Free Santa Hat:</strong> 15 presents from forest red sacks</li>
           <li><strong>Daily Quests:</strong> 450 presents/day (35 ice blocks = 270)</li>
-          <li><strong>Event Window:</strong> Runs through roughly Jan 19, 2027</li>
+          <li><strong>Event Window:</strong> Ends Jan 19, 2027 (22:00 UTC)</li>
         </ul>
         <a href="/drag-a-zombie-home/codes-and-lost-presents/">See all 15 event steps</a>
       </div>
@@ -640,10 +640,20 @@ def build_weapons(page: dict) -> str:
         },
         {
             "q": "Do you keep weapons after a Rebirth?",
-            "a": "Cash-bought weapons reset when you Rebirth, so do not buy a $7,000,000 Greatsword right before hitting Rebirth 1. Optional Robux items such as the Early Access Heavy Axe and 2 Weapon Slots pass persist."
+            "a": "Cash-bought weapons reset when you Rebirth, so do not buy a $7,000,000 Greatsword right before hitting Rebirth 1. Optional Robux passes such as 2ND WEAPON SLOT (149 R$), x2 Money (199 R$), +2 Pen Slots (49 R$), and FAST TELEPORT (149 R$) persist permanently—while EARLY ACCESS (199 R$) rotates to whichever new weapon is unreleased."
         }
     ]
     faq_html, faq_ld = render_faq(faqs)
+
+    gp_rows = "".join(
+        f'<tr><td class="col-nowrap"><strong>{esc(gp["name"])}</strong></td>'
+        f'<td class="col-nowrap"><strong>{gp["price_robux"]} R$</strong></td>'
+        f'<td class="col-nowrap">{esc(gp["updated"])}</td>'
+        f'<td>{esc(gp["effect"])}</td>'
+        f'<td>{esc(gp["priority"])}</td></tr>'
+        for gp in PAGES_DATA["official_gamepasses"]
+    )
+    gp_total = sum(gp["price_robux"] for gp in PAGES_DATA["official_gamepasses"])
 
     action_strip = render_action_strip([
         ("/drag-a-zombie-home/rebirth-calculator/?preset=misty-grind", "Calc Time to $40K / $7M", "Estimate weapon farm ETA"),
@@ -728,8 +738,8 @@ def build_weapons(page: dict) -> str:
   <h3>2. Katana vs. Greatsword ($7,000,000)</h3>
   <p>Katana shines in mid-to-late 1v1 duels behind the Level 13 Gate thanks to its three-tier skill ladder: <code>Z</code> Dash Slash ($100,000), <code>T</code> <strong>Swift Assault</strong> ($175,000), and <code>X</code> <strong>Blade Counter</strong> ($400,000). Once your post-Rebirth pen clears $1,000+/s, save $7,000,000 for <strong>Greatsword</strong> (featuring heavy cleaves like <strong>Landsplitter</strong>) to melt 2,000+ HP Level 13 and Level 33 elites. Because weekly Press Cult balance updates occasionally shift mid-tier shop pricing, always confirm the live shop tag before resetting cash.</p>
 
-  <h3>3. Early Access Heavy Axe &amp; Dual Weapon Slots (Optional Robux)</h3>
-  <p>The optional Early Access Axe adds ranged axe throws, spin cleaves, and high critical hits (35 light / 111 crit sample), and pairs with the 2 Weapon Slots pass so you can swap mid-combo. Unlike cash weapons, Robux-unlocked gear survives Rebirth resets.</p>
+  <h3>3. Early Access Pass (199 R$) &amp; 2nd Weapon Slot (149 R$)</h3>
+  <p>The optional <strong>EARLY ACCESS</strong> pass (199 Robux) lets you test every upcoming weapon and its finished skills before public release (such as the Heavy Axe with ranged throws and 35 light / 111 crit hits). Per the official Roblox store description, once a weapon releases publicly you buy and upgrade it like everyone else while your pass moves on to the next unreleased weapon. Pairing it with <strong>2ND WEAPON SLOT</strong> (149 Robux) lets you carry two weapons simultaneously and swap with keys <code>1</code> and <code>2</code> to chain skills across both trees.</p>
 
   <div class="dzh-media-grid">
     {figure_frame("/assets/drag-a-zombie-home/frames/shop-plaza-winter.webp", "Central winter plaza SHOP wooden booth beside the decorated tree in Drag a Zombie Home", "Press E at the wooden SHOP booth in the central plaza to purchase weapons, individual R/T/Z/X skills, and Perks.")}
@@ -746,11 +756,32 @@ def build_weapons(page: dict) -> str:
     <li><strong>Second Wind — Safety Net for Solo Farming:</strong> Grants an extra recovery every 3 minutes when knocked down, preventing a stray hit from resetting a high-HP elite fight.</li>
     <li><strong>Drag 2 Zombies ($5,000,000) — Endgame Multiplier:</strong> Halves round-trip walking time from Level 13 Gate and Level 33 Sky Islands once your income scales after Rebirth 1.</li>
     <li><strong>Triple Jump ($15K) &amp; Zombie Throw ($75K) — Mobility Convenience:</strong> Helpful for hopping logs, clearing cliffs, and throwing stunned zombies past aggressive packs, but never delay your $40K Dagger for them.</li>
-    <li><strong>Return Home (Teleport) — Know the Limit:</strong> Teleports you straight to base when empty-handed, but <strong>does not work while dragging a zombie</strong>. You still need to walk or dash-hop captured targets home.</li>
+    <li><strong>Teleport Home (Return Home) &amp; FAST TELEPORT (149 R$) — Know the Limit:</strong> The base <code>TELEPORT HOME</code> perk sold in the in-game shop teleports you back to base on a <strong>5-minute cooldown</strong> when empty-handed, and <strong>does not work while dragging a zombie</strong>. Press Cult's January 1, 2027 update refreshed the optional <strong>FAST TELEPORT</strong> pass (149 Robux), which permanently cuts that recharge in half to <strong>2.5 minutes</strong>—you still must buy <code>TELEPORT HOME</code> in the shop first and still must walk or dash-hop captured zombies home.</li>
   </ol>
   <div class="dzh-media-grid">
     {figure_frame("/assets/drag-a-zombie-home/frames/boss-red-telegraph.webp", "Heavy zombie ground attack telegraph cone during forest melee combat", "Long Dash ($200,000) clears wide red attack cones in a single Q press.")}
     {figure_frame("/assets/drag-a-zombie-home/frames/snowy-zone-drag.webp", "Player carrying a large red brute zombie across the upper snowy zone bridge with expanded skill HUD", "Once you unlock Drag 2 Zombies ($5M) and expanded slots, high-zone hauls scale your cash per hour dramatically.")}
+  </div>
+</section>
+
+<section id="game-passes" class="dzh-section">
+  <h2>Official Roblox Game Passes ({len(PAGES_DATA["official_gamepasses"])} Passes · {gp_total} R$ Total)</h2>
+  <p>Verified directly from the official Roblox Game Passes API on January 1, 2027 (following the 00:56 UTC <strong>FAST TELEPORT</strong> refresh and 01:05 UTC experience update). None of these passes are required to reach Rebirth 1 or Level 33 Sky Islands.</p>
+  <div class="dzh-table-wrap">
+    <table class="dzh-table">
+      <thead>
+        <tr>
+          <th class="col-nowrap">Game Pass</th>
+          <th class="col-nowrap">Price</th>
+          <th class="col-nowrap">Last Updated</th>
+          <th>Official Effect</th>
+          <th>Value Take</th>
+        </tr>
+      </thead>
+      <tbody>
+        {gp_rows}
+      </tbody>
+    </table>
   </div>
 </section>
 
@@ -1025,10 +1056,10 @@ def build_rebirth(page: dict) -> str:
       </select>
     </div>
     <div class="dzh-field">
-      <label for="calc-pass">Optional 2x Cash Gamepass</label>
+      <label for="calc-pass">Optional x2 Money Pass (199 R$)</label>
       <select id="calc-pass">
         <option value="1" selected>No Pass (1x)</option>
-        <option value="2">2x Cash Pass Owned (2x)</option>
+        <option value="2">x2 Money Pass Owned (2x, stacks)</option>
       </select>
     </div>
     <div class="dzh-field" style="justify-content:flex-end;">
@@ -1277,7 +1308,7 @@ def build_codes(page: dict) -> str:
 
 <section id="event-ladder" class="dzh-section">
   <h2>Lost Presents Event: Full 15-Step Free Reward Ladder</h2>
-  <p>Every cosmetic unlocked in the Lost Presents track (hats, emotes, zombie lights, Festive Rope, Candy Cane Gate, and titles) stays on your account even when you perform a <a href="/drag-a-zombie-home/rebirth-calculator/">Rebirth</a>.</p>
+  <p>The official <strong>LOST PRESENTS</strong> Roblox virtual event runs through <strong>January 19, 2027 (22:00 UTC)</strong>. Every cosmetic unlocked in the free track (hats, emotes, zombie lights, Festive Rope, Candy Cane Gate, and titles) stays on your account even when you perform a <a href="/drag-a-zombie-home/rebirth-calculator/">Rebirth</a>. Players who want the bonus row can optionally buy <strong>LOST PRESENTS PREMIUM</strong> (149 Robux) for ice-block zombie dragging, Ice Fence &amp; Ice Sign pen skins, and the <code>SPARK SHUFFLE</code> dance—everything unlocked before the event ends remains yours permanently.</p>
   <div class="dzh-table-wrap">
     <table class="dzh-table">
       <thead>
@@ -1302,7 +1333,7 @@ def build_codes(page: dict) -> str:
   <div class="dzh-callout dzh-callout-warn">
     <strong>Official Ban Warning:</strong> The Press Cult Roblox game page states verbatim: <strong>&ldquo;Cheats and scripts = ban.&rdquo;</strong> Avoid third-party auto-farm or kill-aura scripts and exploit hubs to keep your Roblox account in good standing.
   </div>
-  <p>Press Cult ships weekly updates (most recently updated December 31, 2026). Whenever a promo code box is added, new codes will appear on the <a href="{esc(PAGES_DATA["roblox_url"])}" rel="noopener noreferrer" target="_blank">official Drag a Zombie Home Roblox page</a> and the <a href="{esc(PAGES_DATA["group_url"])}" rel="noopener noreferrer" target="_blank">Press Cult Roblox Group</a>. This page checks those official sources and will publish verified active codes immediately when released.</p>
+  <p>Press Cult ships weekly updates (most recently updated January 1, 2027 at 01:05 UTC). Whenever a promo code box is added, new codes will appear on the <a href="{esc(PAGES_DATA["roblox_url"])}" rel="noopener noreferrer" target="_blank">official Drag a Zombie Home Roblox page</a> and the <a href="{esc(PAGES_DATA["group_url"])}" rel="noopener noreferrer" target="_blank">Press Cult Roblox Group</a>. This page checks those official sources and will publish verified active codes immediately when released.</p>
 </section>
 
 <div id="heartopia_in_content_3" class="dzh-ad-slot"></div>
@@ -1402,6 +1433,7 @@ def run_self_test() -> None:
     assert len(pages) == 8, f"Expected 8 pages, got {len(pages)}"
     assert len(PAGES_DATA["hub_cards"]) == 6, "Expected 6 hub cards"
     assert len(PAGES_DATA["weapons_and_perks"]) == 12, "Expected 12 weapons & perks entries"
+    assert len(PAGES_DATA["official_gamepasses"]) == 7, "Expected 7 official gamepasses"
     assert len(PAGES_DATA["zones_and_zombies"]) == 9, "Expected 9 zone zombie tiers"
     assert len(PAGES_DATA["event_rewards"]) == 12, "Expected 12 grouped event ladder rows (Steps 1-15)"
     assert sum(q["presents"] for q in PAGES_DATA["daily_quests"]) == 450, "Daily quests must sum to 450 presents"
