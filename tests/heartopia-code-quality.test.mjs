@@ -12,6 +12,7 @@ import {
   shouldRetire,
   sourceIdentity
 } from '../scripts/lib/heartopia-code-quality.mjs';
+import { replaceJsonLdDates } from '../scripts/update-heartopia-codes.mjs';
 
 const stopwords = new Set(['heartopia', 'codes', 'code', 'active', 'expired']);
 const known = new Set();
@@ -236,4 +237,34 @@ test('preserves multi-line rewards and deadlines split by <br> inside table cell
   assert.equal(preferredReward(ny), '50 Wishing Stars, 3 Mermaid Fish Attractor, 3 Fertilizer, 3 Bird Food, 3 Repair Kits');
   assert.equal(earliestExpiry(ny), '2027-01-31T02:00:00.000Z');
   assert.deepEqual([...en.get('pumpkin2026').expiryHints], ['2026-11-30T15:59:00.000Z']);
+});
+
+test('refreshes FAQPage JSON-LD month heading and recovers from an empty code list', () => {
+  const broken = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [{
+      '@type': 'Question',
+      name: 'Are there any new Heartopia codes for July 2026?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'As of December 13, 2026, the newest codes to try first include .'
+      }
+    }]
+  });
+  const fixed = replaceJsonLdDates(broken, '2027-01-01', 'January 1, 2027', 'HOPE27RA9G, CHEER27PM4W');
+  const parsed = JSON.parse(fixed);
+  assert.equal(parsed.mainEntity[0].name, 'Are there any new Heartopia codes for January 2027?');
+  assert.equal(
+    parsed.mainEntity[0].acceptedAnswer.text,
+    'As of January 1, 2027, the newest codes to try first include HOPE27RA9G, CHEER27PM4W.'
+  );
+
+  const updatedAgain = replaceJsonLdDates(fixed, '2027-02-02', 'February 2, 2027', 'FRESH2027');
+  const reparsed = JSON.parse(updatedAgain);
+  assert.equal(reparsed.mainEntity[0].name, 'Are there any new Heartopia codes for February 2027?');
+  assert.equal(
+    reparsed.mainEntity[0].acceptedAnswer.text,
+    'As of February 2, 2027, the newest codes to try first include FRESH2027.'
+  );
 });

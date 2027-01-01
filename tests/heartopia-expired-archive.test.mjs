@@ -16,3 +16,21 @@ test('archive contains every expired code and no active code cards', () => {
   for (const item of data.expired) assert.ok(archivePage.includes(`data-expired-code="${item.code.toLowerCase()}"`));
   for (const item of data.active) assert.ok(!archivePage.includes(`data-expired-code="${item.code.toLowerCase()}"`));
 });
+
+test('codes page FAQPage JSON-LD stays synced with lastChecked and active codes', () => {
+  const blocks = [...currentPage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.ok(blocks.length >= 4);
+  const parsedBlocks = blocks.map((match) => JSON.parse(match[1]));
+  const faq = parsedBlocks.find((item) => item['@type'] === 'FAQPage');
+  assert.ok(faq);
+  const newestQuestion = faq.mainEntity.find((item) => /^Are there any new Heartopia codes for /.test(item.name));
+  assert.ok(newestQuestion);
+  const expectedMonthYear = new Intl.DateTimeFormat('en-US', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC'
+  }).format(new Date(`${data.lastChecked}T12:00:00Z`));
+  assert.equal(newestQuestion.name, `Are there any new Heartopia codes for ${expectedMonthYear}?`);
+  assert.ok(!newestQuestion.acceptedAnswer.text.includes('include .'));
+  assert.ok(newestQuestion.acceptedAnswer.text.includes(data.active[0].code));
+});

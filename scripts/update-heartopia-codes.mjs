@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   checkPublication,
   earliestExpiry,
@@ -47,6 +48,13 @@ function longDate(isoDate) {
   const date = new Date(`${isoDate}T12:00:00Z`);
   return new Intl.DateTimeFormat('en-US', {
     month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+  }).format(date);
+}
+
+function monthYear(isoDate) {
+  const date = new Date(`${isoDate}T12:00:00Z`);
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'long', year: 'numeric', timeZone: 'UTC'
   }).format(date);
 }
 
@@ -306,11 +314,14 @@ function renderExpiredList(data) {
                     </div>`;
 }
 
-function replaceJsonLdDates(html, isoDate, displayDate, newestCodes) {
+export function replaceJsonLdDates(html, isoDate, displayDate, newestCodes) {
+  const safeCodes = JSON.stringify(String(newestCodes || '')).slice(1, -1);
   return html
     .replace(/"dateModified":\s*"\d{4}-\d{2}-\d{2}"/g, `"dateModified": "${isoDate}"`)
-    .replace(/As of [A-Z][a-z]+ \d{1,2}, \d{4}, the newest codes to try first include [^"]+\./g,
-      `As of ${displayDate}, the newest codes to try first include ${newestCodes}.`);
+    .replace(/Are there any new Heartopia codes for [A-Z][a-z]+ \d{4}\?/g,
+      `Are there any new Heartopia codes for ${monthYear(isoDate)}?`)
+    .replace(/As of [A-Z][a-z]+ \d{1,2}, \d{4}, the newest codes to try first include [^"]*\./g,
+      `As of ${displayDate}, the newest codes to try first include ${safeCodes}.`);
 }
 
 function renderPage(html, data) {
@@ -443,7 +454,10 @@ async function main() {
   console.log(`Updated codes page: ${data.active.length} active, ${data.expired.length} expired, ${data.pending.length} pending`);
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+const isDirectExecution = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectExecution) {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}
