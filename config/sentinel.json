@@ -475,6 +475,30 @@
         "/drag-a-zombie-home/zombies-and-zones/ (4 阶区域门槛、僵尸 $/s 收益与围栏扩容阶梯)",
         "/drag-a-zombie-home/rebirth-calculator/ (Rebirth 1/2 条件与零存储收益倒计时计算器)"
       ]
+    },
+    {
+      "id": "barber-empire-roblox-api",
+      "name": "Barber Empire Roblox 官方体验描述与更新哨兵 (Universe 10773971368)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10773971368",
+      "fields": [
+        "data.0.description",
+        "data.0.updated"
+      ],
+      "optional_fields": [
+        "data.0.isContentRestricted"
+      ],
+      "note": "仅监测 Barber Empire 官方体验简介（新兑换码、群组 +10% 福利或新玩法变动）、客户端更新时间与公开可访问性状态，不自动改写页面。",
+      "affected": [
+        "/barber-empire/ (专区首页状态栏、S-Tier 工具速查与 FAQ)",
+        "/barber-empire/tier-list/ (全 25 档工具与 7 种护发产品梯度榜)",
+        "/barber-empire/profit-calculator/ (零存储收益与护发配对计算器)",
+        "/barber-empire/tools-guide/ (全 25 档工具倍率与 Shop Lv.1-11 解锁库)",
+        "/barber-empire/hair-products/ (7 种护发产品与 20 种发型反查表)",
+        "/barber-empire/hair-dye-and-game-passes/ (Hair Dye 解锁与全 18 官方 Game Passes 预算规划器)",
+        "/barber-empire/beginner-guide/ (新手 5 星理发、装饰 3x、Skill Tree 与 ClipTok 指南)",
+        "/barber-empire/codes-and-free-cash/ (兑换码上线状态、防错游戏码与免费 +10% 群组加成)"
+      ]
     }
   ]
 }

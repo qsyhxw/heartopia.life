@@ -1,0 +1,358 @@
+{
+  "game": "Barber Empire",
+  "slug": "barber-empire",
+  "brand_title": "Barber Empire",
+  "subtitle": "Tools, Tier List & Profit Guides",
+  "developer": "had to get bro right",
+  "group_id": 406621119,
+  "group_url": "https://www.roblox.com/communities/406621119/had-to-get-bro-right",
+  "place_id": 129516203408961,
+  "universe_id": 10773971368,
+  "roblox_url": "https://www.roblox.com/games/129516203408961/Barber-Empire",
+  "contact_email": "contact@heartopia.life",
+  "updated_iso": "2027-01-02",
+  "updated_long": "Jan 2, 2027",
+  "version_label": "Roblox Updated Dec 29, 2026",
+  "live_snapshot": {
+    "playing": "10,304",
+    "visits": "57.3M",
+    "favorites": "2.63M",
+    "group_members": "2.71M",
+    "group_bonus": "+10% Cash"
+  },
+  "nav": [
+    { "slug": "", "label": "Hub", "href": "/barber-empire/" },
+    { "slug": "tier-list", "label": "Tier List", "href": "/barber-empire/tier-list/" },
+    { "slug": "profit-calculator", "label": "Calculator", "href": "/barber-empire/profit-calculator/" },
+    { "slug": "tools-guide", "label": "Tools", "href": "/barber-empire/tools-guide/" },
+    { "slug": "hair-products", "label": "Hair Products", "href": "/barber-empire/hair-products/" },
+    { "slug": "hair-dye-and-game-passes", "label": "Dye & Passes", "href": "/barber-empire/hair-dye-and-game-passes/" }
+  ],
+  "latest_updates": [
+    {
+      "date": "2027-01-02",
+      "title": "All 25 Tools & 7 Hair Products Tier List",
+      "href": "/barber-empire/tier-list/",
+      "note": "Master Clippers 3.3x, Gold Serum +80%/+120%, and complete Beard Oil stats."
+    },
+    {
+      "date": "2027-01-02",
+      "title": "Hair Dye Unlock & All 18 Game Passes Value Check",
+      "href": "/barber-empire/hair-dye-and-game-passes/",
+      "note": "Verified Hair Dye (49R) and Everything bundle (399R vs 1,094R individual)."
+    },
+    {
+      "date": "2027-01-02",
+      "title": "Codes Status (0 Active) & Free Cash Multipliers",
+      "href": "/barber-empire/codes-and-free-cash/",
+      "note": "Verified no active promo codes plus +10% group bonus and 3x decor stack."
+    }
+  ],
+  "hub_cards": [
+    {
+      "slug": "tier-list",
+      "lead": true,
+      "tag": "Most Searched",
+      "title": "Tools & Hair Products Tier List",
+      "desc": "S-to-D rankings for all 25 tool upgrades (Master Clippers 3.3x) and all 7 finishing products including Gold Serum and Beard Oil.",
+      "icon": "/assets/barber-empire/icons/golden-tools.webp"
+    },
+    {
+      "slug": "profit-calculator",
+      "lead": true,
+      "tag": "Interactive Tool",
+      "title": "Profit & Hair Product Calculator",
+      "desc": "Stack clippers, tools, 20 haircut styles, finishing products, +10% group bonus, and Game Passes with shareable URL presets.",
+      "icon": "/assets/barber-empire/icons/2x-cash.webp"
+    },
+    {
+      "slug": "tools-guide",
+      "lead": false,
+      "tag": "Database",
+      "title": "All 25 Tools & Shop Level Unlocks",
+      "desc": "Filterable database of Clippers, Trimmers, Razors, Scissors, and Sponges from Rusty (Lv.1) to Master (Lv.5-11).",
+      "icon": "/assets/barber-empire/icons/mirror.webp"
+    },
+    {
+      "slug": "hair-products",
+      "lead": false,
+      "tag": "20 Cut Pairings",
+      "title": "Hair Products & Hairstyle Pairings",
+      "desc": "Exact Cash and ClipTok View bonuses for all 7 finishing products plus a 20-haircut lookup table before Gold Serum.",
+      "icon": "/assets/barber-empire/icons/pro-products.webp"
+    },
+    {
+      "slug": "hair-dye-and-game-passes",
+      "lead": false,
+      "tag": "Dye Unlock + 18 Passes",
+      "title": "Hair Dye & All 18 Game Passes",
+      "desc": "How to get Hair Dye (49 Robux), every official pass price, and exact Everything bundle math (save 695 Robux).",
+      "icon": "/assets/barber-empire/icons/hair-dye.webp"
+    },
+    {
+      "slug": "beginner-guide",
+      "lead": false,
+      "tag": "5-Star Loop",
+      "title": "Beginner Guide: 5-Star Cuts & Cash",
+      "desc": "First 30 minutes: fades, scissor trims, PC controls, +12% shop decorations (3x full), Skill Tree, staff, and ClipTok.",
+      "icon": "/assets/barber-empire/icons/barber-pass.webp"
+    },
+    {
+      "slug": "codes-and-free-cash",
+      "lead": false,
+      "tag": "Status Board",
+      "title": "Codes Status & Free Cash Bonuses",
+      "desc": "Live Jan 2027 codes status (0 active), fake-code mix-ups to skip, and 5 free cash boosts including the +10% group perk.",
+      "icon": "/assets/barber-empire/icons/2x-daily.webp"
+    }
+  ],
+  "tools": [
+    { "id": "master-clippers", "category": "Clippers", "tier_name": "Master", "rank": "S", "tool_tier": 5, "shop_level": 5, "mult": 3.3, "mult_str": "3.3x", "icon": "/assets/barber-empire/icons/golden-tools.webp", "role": "Highest cash multiplier in the entire game; top upgrade target once you hit Shop Level 5." },
+    { "id": "elite-clippers", "category": "Clippers", "tier_name": "Elite", "rank": "A", "tool_tier": 4, "shop_level": 4, "mult": 2.4, "mult_str": "2.4x", "icon": "/assets/barber-empire/icons/golden-tools.webp", "role": "Major mid-game spike at Shop Level 4; bridges Pro Clippers straight to Master Clippers." },
+    { "id": "pro-clippers", "category": "Clippers", "tier_name": "Pro", "rank": "B", "tool_tier": 3, "shop_level": 3, "mult": 1.75, "mult_str": "1.75x", "icon": "/assets/barber-empire/icons/golden-tools.webp", "role": "Strong Shop Level 3 upgrade that out-earns every Master-tier secondary tool." },
+    { "id": "rookie-clippers", "category": "Clippers", "tier_name": "Rookie", "rank": "C", "tool_tier": 2, "shop_level": 1, "mult": 1.3, "mult_str": "1.3x", "icon": "/assets/barber-empire/icons/golden-tools.webp", "role": "First tool buy at Shop Level 1; immediate +30% cut payout with zero level gate." },
+    { "id": "rusty-clippers", "category": "Clippers", "tier_name": "Rusty", "rank": "D", "tool_tier": 1, "shop_level": 1, "mult": 1.0, "mult_str": "1.0x", "icon": "/assets/barber-empire/icons/golden-tools.webp", "role": "Starter clippers with no cash bonus; replace with Rookie Clippers as soon as possible." },
+
+    { "id": "master-trimmer", "category": "Trimmer", "tier_name": "Master", "rank": "S", "tool_tier": 5, "shop_level": 9, "mult": 1.35, "mult_str": "1.35x", "icon": "/assets/barber-empire/icons/mirror.webp", "role": "Best outline and lineup tool; unlocks one level earlier than Master Razor and Scissors." },
+    { "id": "elite-trimmer", "category": "Trimmer", "tier_name": "Elite", "rank": "A", "tool_tier": 4, "shop_level": 6, "mult": 1.25, "mult_str": "1.25x", "icon": "/assets/barber-empire/icons/mirror.webp", "role": "Solid late-mid upgrade at Shop Level 6 right after finishing Master Clippers." },
+    { "id": "pro-trimmer", "category": "Trimmer", "tier_name": "Pro", "rank": "B", "tool_tier": 3, "shop_level": 3, "mult": 1.16, "mult_str": "1.16x", "icon": "/assets/barber-empire/icons/mirror.webp", "role": "Clean Shop Level 3 boost for crisp fades, ear edges, and hairline orders." },
+    { "id": "rookie-trimmer", "category": "Trimmer", "tier_name": "Rookie", "rank": "C", "tool_tier": 2, "shop_level": 1, "mult": 1.08, "mult_str": "1.08x", "icon": "/assets/barber-empire/icons/mirror.webp", "role": "Unlocked from Shop Level 1; buy after Rookie Clippers for a cheap early bump." },
+    { "id": "rusty-trimmer", "category": "Trimmer", "tier_name": "Rusty", "rank": "D", "tool_tier": 1, "shop_level": 1, "mult": 1.0, "mult_str": "1.0x", "icon": "/assets/barber-empire/icons/mirror.webp", "role": "Default edging trimmer with no cash multiplier." },
+
+    { "id": "master-razor", "category": "Razor", "tier_name": "Master", "rank": "S", "tool_tier": 5, "shop_level": 10, "mult": 1.35, "mult_str": "1.35x", "icon": "/assets/barber-empire/icons/vip.webp", "role": "Top shaving tool for Clean Shave and Clean Head Shave orders at Shop Level 10." },
+    { "id": "elite-razor", "category": "Razor", "tier_name": "Elite", "rank": "A", "tool_tier": 4, "shop_level": 7, "mult": 1.25, "mult_str": "1.25x", "icon": "/assets/barber-empire/icons/vip.webp", "role": "Shop Level 7 upgrade matching Elite Trimmer and Elite Scissors multipliers." },
+    { "id": "pro-razor", "category": "Razor", "tier_name": "Pro", "rank": "B", "tool_tier": 3, "shop_level": 4, "mult": 1.16, "mult_str": "1.16x", "icon": "/assets/barber-empire/icons/vip.webp", "role": "Mid-game razor unlock at Shop Level 4; buy after Elite Clippers." },
+    { "id": "rookie-razor", "category": "Razor", "tier_name": "Rookie", "rank": "C", "tool_tier": 2, "shop_level": 2, "mult": 1.08, "mult_str": "1.08x", "icon": "/assets/barber-empire/icons/vip.webp", "role": "Unlocks at Shop Level 2 for a +8% skin-shave payout lift." },
+    { "id": "rusty-razor", "category": "Razor", "tier_name": "Rusty", "rank": "D", "tool_tier": 1, "shop_level": 1, "mult": 1.0, "mult_str": "1.0x", "icon": "/assets/barber-empire/icons/vip.webp", "role": "Starter razor with no cash bonus; handles skin-close shaves until Shop Level 2." },
+
+    { "id": "master-scissors", "category": "Scissors", "tier_name": "Master", "rank": "S", "tool_tier": 5, "shop_level": 10, "mult": 1.35, "mult_str": "1.35x", "icon": "/assets/barber-empire/icons/speedy-barbers.webp", "role": "Top scissor upgrade at Shop Level 10 for long hair shaping and Scissor Trim tickets." },
+    { "id": "elite-scissors", "category": "Scissors", "tier_name": "Elite", "rank": "A", "tool_tier": 4, "shop_level": 7, "mult": 1.25, "mult_str": "1.25x", "icon": "/assets/barber-empire/icons/speedy-barbers.webp", "role": "Strong Shop Level 7 scissor tier delivering +25% cash." },
+    { "id": "pro-scissors", "category": "Scissors", "tier_name": "Pro", "rank": "B", "tool_tier": 3, "shop_level": 4, "mult": 1.16, "mult_str": "1.16x", "icon": "/assets/barber-empire/icons/speedy-barbers.webp", "role": "Shop Level 4 scissor upgrade; prioritize after Elite Clippers." },
+    { "id": "rookie-scissors", "category": "Scissors", "tier_name": "Rookie", "rank": "C", "tool_tier": 2, "shop_level": 2, "mult": 1.08, "mult_str": "1.08x", "icon": "/assets/barber-empire/icons/speedy-barbers.webp", "role": "Early Shop Level 2 scissor upgrade (+8% cash)." },
+    { "id": "rusty-scissors", "category": "Scissors", "tier_name": "Rusty", "rank": "D", "tool_tier": 1, "shop_level": 1, "mult": 1.0, "mult_str": "1.0x", "icon": "/assets/barber-empire/icons/speedy-barbers.webp", "role": "Starting scissors with zero bonus multiplier." },
+
+    { "id": "master-sponge", "category": "Sponge", "tier_name": "Master", "rank": "S", "tool_tier": 5, "shop_level": 11, "mult": 1.2, "mult_str": "1.2x", "icon": "/assets/barber-empire/icons/pro-products.webp", "role": "Final tool unlock at Shop Level 11; lowest ceiling of the five Master tools (1.2x)." },
+    { "id": "elite-sponge", "category": "Sponge", "tier_name": "Elite", "rank": "A", "tool_tier": 4, "shop_level": 8, "mult": 1.15, "mult_str": "1.15x", "icon": "/assets/barber-empire/icons/pro-products.webp", "role": "Shop Level 8 texture upgrade for Twists and Sponge Twists orders." },
+    { "id": "pro-sponge", "category": "Sponge", "tier_name": "Pro", "rank": "B", "tool_tier": 3, "shop_level": 5, "mult": 1.1, "mult_str": "1.1x", "icon": "/assets/barber-empire/icons/pro-products.webp", "role": "Shop Level 5 sponge tier; always buy Master Clippers first at Lv.5." },
+    { "id": "rookie-sponge", "category": "Sponge", "tier_name": "Rookie", "rank": "C", "tool_tier": 2, "shop_level": 2, "mult": 1.05, "mult_str": "1.05x", "icon": "/assets/barber-empire/icons/pro-products.webp", "role": "Smallest early boost (+5% cash) at Shop Level 2; buy last among Lv.2 tools." },
+    { "id": "rusty-sponge", "category": "Sponge", "tier_name": "Rusty", "rank": "D", "tool_tier": 1, "shop_level": 1, "mult": 1.0, "mult_str": "1.0x", "icon": "/assets/barber-empire/icons/pro-products.webp", "role": "Starter texture sponge with no cash bonus." }
+  ],
+  "hair_products": [
+    {
+      "id": "gold-serum",
+      "name": "Gold Serum",
+      "rank": "S",
+      "cash_pct": 80,
+      "views_pct": 120,
+      "perfect_on": ["Every haircut (universal)"],
+      "icon": "/assets/barber-empire/icons/2x-cash.webp",
+      "notes": "Undisputed best finishing product: works on every cut with +80% cash and +120% ClipTok views (+120% cash / +180% views with Pro Products)."
+    },
+    {
+      "id": "pomade",
+      "name": "Pomade",
+      "rank": "A",
+      "cash_pct": 35,
+      "views_pct": 40,
+      "perfect_on": ["Crew Cut", "Low Fade", "Side Part", "Skin Fade", "Slick Back", "Taper"],
+      "icon": "/assets/barber-empire/icons/pro-products.webp",
+      "notes": "Best pre-Gold-Serum all-rounder, covering six of the most common fade and classic style tickets."
+    },
+    {
+      "id": "aftershave",
+      "name": "Aftershave",
+      "rank": "B",
+      "cash_pct": 25,
+      "views_pct": 35,
+      "perfect_on": ["Clean Head Shave", "Clean Shave"],
+      "icon": "/assets/barber-empire/icons/mirror.webp",
+      "notes": "Outperforms Hot Towel on both cash (+25% vs +20%) and views (+35% vs +20%) for clean razor shaves."
+    },
+    {
+      "id": "beard-oil",
+      "name": "Beard Oil",
+      "rank": "B",
+      "cash_pct": 25,
+      "views_pct": 25,
+      "perfect_on": ["Beard Trim", "Short Beard", "Stubble"],
+      "icon": "/assets/barber-empire/icons/golden-tools.webp",
+      "notes": "Unlocks at Shop Level 2 in the Tool Shop Products tab; the top dedicated product for facial hair cuts."
+    },
+    {
+      "id": "hold-spray",
+      "name": "Hold Spray",
+      "rank": "C",
+      "cash_pct": 10,
+      "views_pct": 50,
+      "perfect_on": ["High Top Fade", "Low Fade", "Twists", "Mohawk", "Sponge Twists", "Taper"],
+      "icon": "/assets/barber-empire/icons/2x-followers.webp",
+      "notes": "Second-highest video view multiplier (+50%) behind Gold Serum; pick it when farming ClipTok followers on twists or mohawks."
+    },
+    {
+      "id": "hot-towel",
+      "name": "Hot Towel",
+      "rank": "C",
+      "cash_pct": 20,
+      "views_pct": 20,
+      "perfect_on": ["Clean Head Shave", "Clean Shave", "Stubble"],
+      "icon": "/assets/barber-empire/icons/auto-tips.webp",
+      "notes": "Balanced shave/stubble option (+20%/+20%), outclassed by Aftershave on clean shaves and Beard Oil on stubble."
+    },
+    {
+      "id": "hair-wax",
+      "name": "Hair Wax",
+      "rank": "D",
+      "cash_pct": 15,
+      "views_pct": 20,
+      "perfect_on": ["Buzz Cut", "Crew Cut", "Number 2 Buzz", "Scissor Trim", "Shape Up", "Short Back & Sides"],
+      "icon": "/assets/barber-empire/icons/barber-pass.webp",
+      "notes": "Starter finishing product covering basic buzz cuts, Shape Up, and Scissor Trim until you unlock Pomade or Gold Serum."
+    }
+  ],
+  "haircut_pairings": [
+    { "slug": "low-fade", "name": "Low Fade", "category": "Fade", "best_product": "Pomade", "alt_product": "Hold Spray (+50% Views)", "cash_pct": 35, "views_pct": 40, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "skin-fade", "name": "Skin Fade", "category": "Fade", "best_product": "Pomade", "alt_product": "Gold Serum", "cash_pct": 35, "views_pct": 40, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "taper", "name": "Taper", "category": "Fade", "best_product": "Pomade", "alt_product": "Hold Spray (+50% Views)", "cash_pct": 35, "views_pct": 40, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "high-top-fade", "name": "High Top Fade", "category": "Fade", "best_product": "Hold Spray", "alt_product": "Gold Serum", "cash_pct": 10, "views_pct": 50, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "crew-cut", "name": "Crew Cut", "category": "Classic", "best_product": "Pomade", "alt_product": "Hair Wax (+15% / +20%)", "cash_pct": 35, "views_pct": 40, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "side-part", "name": "Side Part", "category": "Classic", "best_product": "Pomade", "alt_product": "Gold Serum", "cash_pct": 35, "views_pct": 40, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "slick-back", "name": "Slick Back", "category": "Classic", "best_product": "Pomade", "alt_product": "Gold Serum", "cash_pct": 35, "views_pct": 40, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "short-back-sides", "name": "Short Back & Sides", "category": "Classic", "best_product": "Hair Wax", "alt_product": "Gold Serum", "cash_pct": 15, "views_pct": 20, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "buzz-cut", "name": "Buzz Cut", "category": "Short & Trim", "best_product": "Hair Wax", "alt_product": "Gold Serum", "cash_pct": 15, "views_pct": 20, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "number-2-buzz", "name": "Number 2 Buzz", "category": "Short & Trim", "best_product": "Hair Wax", "alt_product": "Gold Serum", "cash_pct": 15, "views_pct": 20, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "scissor-trim", "name": "Scissor Trim", "category": "Short & Trim", "best_product": "Hair Wax", "alt_product": "Gold Serum", "cash_pct": 15, "views_pct": 20, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "shape-up", "name": "Shape Up", "category": "Short & Trim", "best_product": "Hair Wax", "alt_product": "Gold Serum", "cash_pct": 15, "views_pct": 20, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "mohawk", "name": "Mohawk", "category": "Texture & Style", "best_product": "Hold Spray", "alt_product": "Gold Serum", "cash_pct": 10, "views_pct": 50, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "twists", "name": "Twists", "category": "Texture & Style", "best_product": "Hold Spray", "alt_product": "Gold Serum", "cash_pct": 10, "views_pct": 50, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "sponge-twists", "name": "Sponge Twists", "category": "Texture & Style", "best_product": "Hold Spray", "alt_product": "Gold Serum", "cash_pct": 10, "views_pct": 50, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "clean-shave", "name": "Clean Shave", "category": "Shave & Beard", "best_product": "Aftershave", "alt_product": "Hot Towel (+20% / +20%)", "cash_pct": 25, "views_pct": 35, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "clean-head-shave", "name": "Clean Head Shave", "category": "Shave & Beard", "best_product": "Aftershave", "alt_product": "Hot Towel (+20% / +20%)", "cash_pct": 25, "views_pct": 35, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "beard-trim", "name": "Beard Trim", "category": "Shave & Beard", "best_product": "Beard Oil", "alt_product": "Gold Serum", "cash_pct": 25, "views_pct": 25, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "short-beard", "name": "Short Beard", "category": "Shave & Beard", "best_product": "Beard Oil", "alt_product": "Gold Serum", "cash_pct": 25, "views_pct": 25, "universal": "Gold Serum (+80% / +120%)" },
+    { "slug": "stubble", "name": "Stubble", "category": "Shave & Beard", "best_product": "Beard Oil", "alt_product": "Hot Towel (+20% / +20%)", "cash_pct": 25, "views_pct": 25, "universal": "Gold Serum (+80% / +120%)" }
+  ],
+  "game_passes": [
+    { "id": 2070295882, "slug": "hair-dye", "name": "Hair Dye", "price": 49, "category": "Tools & Chair", "in_everything": true, "rank": "A", "icon": "/assets/barber-empire/icons/hair-dye.webp", "official_desc": "A dye brush at your chair: paint any hair any colour - it shows in your videos too.", "value_note": "Required to unlock the Hair Dye brush at your barber chair; shows up in ClipTok videos." },
+    { "id": 2068196112, "slug": "everything", "name": "Everything", "price": 399, "category": "Bundle", "in_everything": false, "rank": "S", "icon": "/assets/barber-empire/icons/everything.webp", "official_desc": "Every pass in the shop (all except the Barber Pass) - for a lot less than buying them one by one.", "value_note": "Covers all 16 non-Barber shop passes (1,094 Robux individually), saving 695 Robux (63.5% off)." },
+    { "id": 2068340083, "slug": "2x-cash", "name": "2x Cash", "price": 99, "category": "Income", "in_everything": true, "rank": "S", "icon": "/assets/barber-empire/icons/2x-cash.webp", "official_desc": "Every haircut - and every barber - pays double. Forever, in every server.", "value_note": "Best single-purchase pass; doubles both manual cuts and all hired barber earnings permanently." },
+    { "id": 2075439851, "slug": "mirror", "name": "Mirror", "price": 49, "category": "Tools & Chair", "in_everything": true, "rank": "S", "icon": "/assets/barber-empire/icons/mirror.webp", "official_desc": "The MIRROR tool at your chair: every cut copies to the other side of the head - even, and twice as fast.", "value_note": "Top low-cost quality-of-life pass; doubles manual cutting speed and keeps symmetrical fades 5-star." },
+    { "id": 2066714199, "slug": "pro-products", "name": "Pro Products", "price": 49, "category": "Income", "in_everything": true, "rank": "S", "icon": "/assets/barber-empire/icons/pro-products.webp", "official_desc": "Finishing products work 50% better - more cash and more views.", "value_note": "Scales Gold Serum from +80%/+120% up to +120% Cash and +180% Views for only 49 Robux." },
+    { "id": 2067776145, "slug": "24h-offline", "name": "24H Offline", "price": 49, "category": "Automation", "in_everything": true, "rank": "A", "icon": "/assets/barber-empire/icons/24h-offline.webp", "official_desc": "Your barbers keep earning for 24 hours while you're away - not 8.", "value_note": "Triples the default 8-hour offline earnings cap to 24 hours; ideal for daily check-in players." },
+    { "id": 2067998056, "slug": "speedy-barbers", "name": "Speedy Barbers", "price": 69, "category": "Automation", "in_everything": true, "rank": "A", "icon": "/assets/barber-empire/icons/speedy-barbers.webp", "official_desc": "Your hired barbers cut 50% faster - online and offline.", "value_note": "Compounds strongly with 2x Cash and 24H Offline once you hire multiple barbers." },
+    { "id": 2070301938, "slug": "plus-1-barber", "name": "+1 Barber", "price": 79, "category": "Automation", "in_everything": true, "rank": "A", "icon": "/assets/barber-empire/icons/plus-1-barber.webp", "official_desc": "Room for one more hired barber - with their own chair at your shop.", "value_note": "Adds a permanent extra automated chair for higher active and offline cash flow." },
+    { "id": 2068304125, "slug": "vip", "name": "VIP", "price": 149, "category": "Customers", "in_everything": true, "rank": "A", "icon": "/assets/barber-empire/icons/vip.webp", "official_desc": "VIP customers walk in twice as often - and every VIP pays 25% more.", "value_note": "High individual price (149R); better acquired inside the 399R Everything bundle once your non-Barber Pass wishlist exceeds 399 Robux." },
+    { "id": 2067014126, "slug": "lucky-guests", "name": "Lucky Guests", "price": 59, "category": "Customers", "in_everything": true, "rank": "A", "icon": "/assets/barber-empire/icons/lucky-guests.webp", "official_desc": "Special guests - critics, influencers and celebrities - come twice as often.", "value_note": "Cheaper than VIP (59R) and doubles high-payout special guest appearances." },
+    { "id": 2070121905, "slug": "2x-followers", "name": "2x Followers", "price": 79, "category": "Customers", "in_everything": true, "rank": "B", "icon": "/assets/barber-empire/icons/2x-followers.webp", "official_desc": "Your ClipTok videos get double the views and followers.", "value_note": "Accelerates follower milestones for VIP spawns and leaderboard climbing." },
+    { "id": 2070972567, "slug": "golden-tools", "name": "Golden Tools", "price": 99, "category": "Tools & Chair", "in_everything": true, "rank": "B", "icon": "/assets/barber-empire/icons/golden-tools.webp", "official_desc": "Gold clippers, scissors, razor and comb - and 10% more cash from every haircut you do.", "value_note": "Mostly cosmetic plus +10% cash; same price as 2x Cash (99R), so always buy 2x Cash first." },
+    { "id": 2071002582, "slug": "barber-pass", "name": "Barber Pass", "price": 149, "category": "Season Track", "in_everything": false, "rank": "B", "icon": "/assets/barber-empire/icons/barber-pass.webp", "official_desc": "Unlocks the PREMIUM track of the Barber Pass: mega boosts, celebrity customers and exclusive titles.", "value_note": "Important: NOT included in the Everything bundle; only buy if you actively clear Barber Pass tiers." },
+    { "id": 2067482081, "slug": "auto-call", "name": "Auto Call", "price": 39, "category": "Automation", "in_everything": true, "rank": "B", "icon": "/assets/barber-empire/icons/auto-call.webp", "official_desc": "Customers walk straight to your chair - no calling them over.", "value_note": "Cheapest pass (39R); smooths out repetitive chair seating during long cutting sessions." },
+    { "id": 2068676098, "slug": "auto-tips", "name": "Auto Tips", "price": 49, "category": "Automation", "in_everything": true, "rank": "B", "icon": "/assets/barber-empire/icons/auto-tips.webp", "official_desc": "Tips go straight into your cash - no walking to the tip jar.", "value_note": "Nice convenience for active grinding; lower priority than 2x Cash or Mirror." },
+    { "id": 2067080197, "slug": "2x-daily", "name": "2x Daily", "price": 49, "category": "Income", "in_everything": true, "rank": "B", "icon": "/assets/barber-empire/icons/2x-daily.webp", "official_desc": "Double daily rewards and double playtime rewards.", "value_note": "Good passive value if you log in daily for session timers." },
+    { "id": 2067740051, "slug": "shop-pet", "name": "Shop Pet", "price": 79, "category": "Cosmetic & Tips", "in_everything": true, "rank": "C", "icon": "/assets/barber-empire/icons/shop-pet.webp", "official_desc": "A puppy that lives in your shop. Customers tip 5% more.", "value_note": "Cute shop pet with a modest +5% tip perk; best treated as a bonus inside Everything." },
+    { "id": 2071158540, "slug": "paint-pro", "name": "Paint Pro", "price": 49, "category": "Cosmetic & Tips", "in_everything": true, "rank": "C", "icon": "/assets/barber-empire/icons/paint-pro.webp", "official_desc": "Every paint finish right away - plus the GOLD and CHROME finishes.", "value_note": "Purely decorative shop styling (Paint tab inside Build Your Shop)." }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "url": "/barber-empire/",
+      "title": "Barber Empire Guide & Wiki: Tier List, Tools & Calculator",
+      "description": "Barber Empire Roblox wiki: 25 tools & 7 hair products tier list, profit calculator, Hair Dye & 18 Game Passes, 5-star cuts, and live codes status.",
+      "h1": "Barber Empire Guide & Wiki",
+      "format": "hub",
+      "og_image": "/assets/barber-empire/promo/hero-one-star-cut.webp",
+      "related": ["tier-list", "profit-calculator", "tools-guide", "hair-products", "hair-dye-and-game-passes", "beginner-guide"]
+    },
+    {
+      "slug": "tier-list",
+      "url": "/barber-empire/tier-list/",
+      "title": "Barber Empire Tier List: All 25 Tools & 7 Hair Products",
+      "description": "Complete Barber Empire tier list ranking all 25 Clippers, Trimmers, Razors, Scissors, Sponges, and all 7 Hair Products including Gold Serum and Beard Oil.",
+      "h1": "Barber Empire Tools & Hair Products Tier List",
+      "format": "tier",
+      "og_image": "/assets/barber-empire/frames/frame-tool-shop-products.webp",
+      "related": ["profit-calculator", "tools-guide", "hair-products", "hair-dye-and-game-passes", "beginner-guide"]
+    },
+    {
+      "slug": "profit-calculator",
+      "url": "/barber-empire/profit-calculator/",
+      "title": "Barber Empire Profit & Hair Product Calculator (2027)",
+      "description": "Interactive Barber Empire cash & ClipTok views calculator: match 20 haircuts to the best product, stack tools, +10% group perk, and share URL presets.",
+      "h1": "Barber Empire Profit & Hair Product Calculator",
+      "format": "other",
+      "og_image": "/assets/barber-empire/frames/frame-five-star-confetti.webp",
+      "related": ["tier-list", "tools-guide", "hair-products", "hair-dye-and-game-passes", "codes-and-free-cash"]
+    },
+    {
+      "slug": "tools-guide",
+      "url": "/barber-empire/tools-guide/",
+      "title": "Barber Empire All Tools Guide: Multipliers & Shop Levels",
+      "description": "Searchable database of all 25 Barber Empire tools from Rusty (Lv.1) to Master Clippers (3.3x, Lv.5) and Master Sponge (1.2x, Lv.11), plus upgrade order.",
+      "h1": "All 25 Barber Empire Tools & Shop Level Unlocks",
+      "format": "database",
+      "og_image": "/assets/barber-empire/frames/frame-tool-shop-products.webp",
+      "related": ["tier-list", "profit-calculator", "hair-products", "beginner-guide", "hair-dye-and-game-passes"]
+    },
+    {
+      "slug": "hair-products",
+      "url": "/barber-empire/hair-products/",
+      "title": "Barber Empire Hair Products & Best Cuts Pairing Guide",
+      "description": "All 7 Barber Empire finishing products ranked by Cash and ClipTok Views, plus a 20-haircut pairing lookup for Pomade, Beard Oil, and Gold Serum.",
+      "h1": "Barber Empire Hair Products & 20-Haircut Pairing Table",
+      "format": "database",
+      "og_image": "/assets/barber-empire/frames/frame-order-razor-shave.webp",
+      "related": ["tier-list", "profit-calculator", "tools-guide", "beginner-guide", "hair-dye-and-game-passes"]
+    },
+    {
+      "slug": "hair-dye-and-game-passes",
+      "url": "/barber-empire/hair-dye-and-game-passes/",
+      "title": "How to Get Hair Dye in Barber Empire & All 18 Game Passes",
+      "description": "How to unlock Hair Dye in Barber Empire (49 Robux Pass), all 18 official Game Passes compared, Everything bundle math (save 695R), and budget planner.",
+      "h1": "How to Unlock Hair Dye & All 18 Barber Empire Game Passes",
+      "format": "database",
+      "og_image": "/assets/barber-empire/frames/frame-hair-dye-order.webp",
+      "related": ["profit-calculator", "tier-list", "codes-and-free-cash", "tools-guide", "beginner-guide"]
+    },
+    {
+      "slug": "beginner-guide",
+      "url": "/barber-empire/beginner-guide/",
+      "title": "Barber Empire Beginner Guide: 5-Star Cuts, Fades & Cash",
+      "description": "First 30 minutes in Barber Empire: how to fade and scissor trim for 5 stars, PC controls, +12% shop decorations (3x full), Skill Tree, staff, and ClipTok.",
+      "h1": "Barber Empire Beginner Guide: 5-Star Cuts & Fast Cash",
+      "format": "beginner",
+      "og_image": "/assets/barber-empire/frames/frame-mohawk-cut-hud.webp",
+      "related": ["tools-guide", "tier-list", "hair-products", "codes-and-free-cash", "profit-calculator"]
+    },
+    {
+      "slug": "codes-and-free-cash",
+      "url": "/barber-empire/codes-and-free-cash/",
+      "title": "Barber Empire Codes (Jan 2027) & Free Cash Multipliers",
+      "description": "Checked Jan 2027 Barber Empire codes status (0 active, expired 1MILLION), wrong-game mix-ups, redeem steps, and 5 free cash boosts (+10% group perk).",
+      "h1": "Barber Empire Codes Status & Free Cash Boosts",
+      "format": "codes",
+      "og_image": "/assets/barber-empire/frames/frame-barbershop-exterior.webp",
+      "related": ["beginner-guide", "tier-list", "profit-calculator", "hair-dye-and-game-passes", "tools-guide"]
+    },
+    {
+      "slug": "about",
+      "url": "/barber-empire/about/",
+      "title": "About the Barber Empire Guide Hub on Heartopia.Life",
+      "description": "Editorial methodology, official Roblox data verification, and scope for the unofficial Barber Empire guide hub hosted on Heartopia.Life.",
+      "h1": "About the Barber Empire Guide Hub",
+      "format": "other",
+      "plain": true,
+      "og_image": "/assets/barber-empire/promo/hero-one-star-cut.webp",
+      "related": []
+    },
+    {
+      "slug": "contact",
+      "url": "/barber-empire/contact/",
+      "title": "Contact the Barber Empire Guide Editors",
+      "description": "Report new Barber Empire codes, balance changes, tool multiplier updates, or broken links to the Heartopia.Life editorial desk.",
+      "h1": "Contact Barber Empire Guide Editors",
+      "format": "other",
+      "plain": true,
+      "og_image": "/assets/barber-empire/promo/hero-one-star-cut.webp",
+      "related": []
+    }
+  ]
+}
