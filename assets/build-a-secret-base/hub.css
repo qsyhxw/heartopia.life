@@ -1,0 +1,318 @@
+/* Build a Secret Base — Hub Homepage Layout (Edge-to-Edge Island & Bunker Hero) */
+
+body.bsb-hub .bsb-hero {
+  background: linear-gradient(135deg, #0b4a62 0%, #0f2b3a 55%, #16303d 100%);
+  color: #eff7fa;
+  border-bottom: 4px solid var(--gold-bright);
+  padding: 28px 0 32px;
+}
+body.bsb-hub .bsb-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+  gap: 26px;
+  align-items: center;
+}
+body.bsb-hub .bsb-hero-grid > * {
+  min-width: 0;
+}
+body.bsb-hub .bsb-hero-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.84rem;
+  color: #cde8f3;
+}
+body.bsb-hub .bsb-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--gold-bright);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+body.bsb-hub .bsb-hero-date {
+  white-space: nowrap;
+}
+body.bsb-hub .bsb-hero h1 {
+  font-family: "BSB Display", system-ui, sans-serif;
+  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+  line-height: 1.16;
+  margin: 0 0 10px;
+  color: #ffffff;
+}
+body.bsb-hub .bsb-hero-lead {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #dceef5;
+  margin: 0 0 16px;
+}
+body.bsb-hub .bsb-hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+}
+body.bsb-hub .bsb-metric {
+  background: rgba(9, 29, 40, 0.72);
+  border: 1px solid rgba(127, 227, 248, 0.3);
+  border-radius: 9px;
+  padding: 9px 10px;
+}
+body.bsb-hub .bsb-metric strong {
+  display: block;
+  font-family: "BSB Display", system-ui, sans-serif;
+  font-size: 1.12rem;
+  color: var(--gold-bright);
+  line-height: 1.2;
+}
+body.bsb-hub .bsb-metric span {
+  font-size: 0.76rem;
+  color: #c5e2ee;
+}
+body.bsb-hub .bsb-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+body.bsb-hub .bsb-hero-actions .bsb-btn-outline {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1.5px solid var(--accent-light);
+}
+body.bsb-hub .bsb-hero-actions .bsb-btn-outline:hover {
+  background: rgba(127, 227, 248, 0.22);
+  color: #ffffff;
+}
+
+body.bsb-hub .bsb-hero-visual {
+  background: rgba(9, 29, 40, 0.55);
+  border: 2px solid rgba(245, 184, 65, 0.7);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+body.bsb-hub .bsb-hero-visual img {
+  width: 100%;
+  height: auto;
+  max-height: 310px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+body.bsb-hub .bsb-hero-cap {
+  margin: 8px 4px 2px;
+  font-size: 0.82rem;
+  color: #cde3ec;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* Hub Quick Entries (2 featured top + full-width 2-col flexible grid below) */
+body.bsb-hub .bsb-hub-main {
+  padding: 26px 0 54px;
+}
+body.bsb-hub .bsb-entries-featured {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+body.bsb-hub .bsb-entries-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+body.bsb-hub .bsb-entry-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+body.bsb-hub .bsb-entry-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+body.bsb-hub .bsb-entry-card.is-featured {
+  background: linear-gradient(180deg, #ffffff 0%, #f3fafc 100%);
+  border-color: #7ab3c6;
+  border-left: 5px solid var(--amber);
+}
+body.bsb-hub .bsb-entry-card img {
+  width: 52px;
+  height: 52px;
+  max-width: 52px;
+  border-radius: 50%;
+  border: 2px solid #d4a64a;
+  flex-shrink: 0;
+  object-fit: cover;
+  display: block;
+}
+body.bsb-hub .bsb-entry-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.bsb-hub .bsb-entry-badge {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pale);
+  color: var(--accent-hover);
+}
+body.bsb-hub .bsb-entry-card.is-featured .bsb-entry-badge {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+body.bsb-hub .bsb-entry-title {
+  font-family: "BSB Display", system-ui, sans-serif;
+  font-size: 1.05rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+body.bsb-hub .bsb-entry-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Live Data Preview Band */
+body.bsb-hub .bsb-preview-band {
+  background: var(--sand);
+  border: 1.5px solid #dfc89d;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 26px 0;
+}
+body.bsb-hub .bsb-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+body.bsb-hub .bsb-preview-head h2 {
+  margin: 0;
+  border: none;
+  padding: 0;
+  font-size: 1.28rem;
+}
+body.bsb-hub .bsb-updates-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+body.bsb-hub .bsb-update-card {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 15px 16px;
+  min-width: 0;
+}
+body.bsb-hub .bsb-update-date {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--amber);
+  display: block;
+  margin-bottom: 4px;
+}
+body.bsb-hub .bsb-update-card h3 {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+}
+body.bsb-hub .bsb-update-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  body.bsb-hub .bsb-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  body.bsb-hub .bsb-updates-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  body.bsb-hub .bsb-hero {
+    padding: 14px 0 16px;
+  }
+  body.bsb-hub .bsb-hero-eyebrow {
+    margin-bottom: 6px;
+    font-size: 0.78rem;
+  }
+  body.bsb-hub .bsb-hero h1 {
+    font-size: 1.48rem;
+    margin-bottom: 6px;
+  }
+  body.bsb-hub .bsb-hero-lead {
+    font-size: 0.88rem;
+    line-height: 1.42;
+    margin-bottom: 10px;
+  }
+  body.bsb-hub .bsb-hero-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  body.bsb-hub .bsb-metric {
+    padding: 6px 8px;
+  }
+  body.bsb-hub .bsb-metric strong {
+    font-size: 0.98rem;
+  }
+  body.bsb-hub .bsb-metric span {
+    font-size: 0.72rem;
+  }
+  body.bsb-hub .bsb-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  body.bsb-hub .bsb-hero-actions .bsb-btn {
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
+  body.bsb-hub .bsb-hero-visual {
+    padding: 5px;
+  }
+  body.bsb-hub .bsb-hero-visual img {
+    max-height: 138px;
+  }
+  body.bsb-hub .bsb-hero-cap {
+    display: none;
+  }
+  body.bsb-hub .bsb-hub-main {
+    padding-top: 16px;
+  }
+  body.bsb-hub .bsb-entries-featured,
+  body.bsb-hub .bsb-entries-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
