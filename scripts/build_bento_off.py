@@ -105,6 +105,14 @@ def parse_iso_utc(raw: str) -> datetime:
     return dt.astimezone(timezone.utc)
 
 
+def fmt_long_date(dt: datetime) -> str:
+    months = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+    ]
+    return f"{months[dt.month - 1]} {dt.day}, {dt.year}"
+
+
 def resolve_codes_state(codes_data: dict, as_of: datetime) -> dict:
     live = bool(codes_data.get("live"))
     active = []
@@ -151,6 +159,7 @@ def resolve_codes_state(codes_data: dict, as_of: datetime) -> dict:
         "updated": codes_data["updated"],
         "updated_long": codes_data["updated_long"],
         "as_of_date": as_of.date().isoformat(),
+        "as_of_long": fmt_long_date(as_of),
     }
 
 
@@ -202,12 +211,12 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of: datetime) -> dict:
         beginner_step1 = "Check the Codes page via Shop -> Codes in case Sticker Desk Studio has posted a fresh reward drop, then start collecting round Coins."
     elif cs["active_count"] == 0:
         codes_card_desc = f"0 active codes right now ({cs['expired_count']} expired). See Shop -> Codes steps and how to farm Coins fast in Pro Servers."
-        codes_faq_answer = f"There are 0 active Bento Off! codes listed as of {cs['updated_long']} ({cs['expired_count']} expired). Check Sticker Desk Studio's Roblox description and Events tab for new drops."
+        codes_faq_answer = f"There are 0 active Bento Off! codes listed as of {cs['as_of_long']} ({cs['expired_count']} expired). Check Sticker Desk Studio's Roblox description and Events tab for new drops."
         hub_meta_codes = "0 active codes tracked"
         codes_meta_desc = "Check Bento Off! Roblox codes (0 active right now), review expired event codes, skip fake Bento Match strings, and farm Coins."
         latest_codes_title = "Bento Off! Codes Tracker (0 Active) & Expired Archive"
         latest_codes_summary = "Tracks official Roblox description and Virtual Event drops, expired codes archive, and fake-code warnings."
-        codes_lead_action = f"0 active official codes are listed as of {cs['updated_long']}. Review the expired archive below and build Coin income through Pro Servers (1.5x Coins)."
+        codes_lead_action = f"0 active official codes are listed as of {cs['as_of_long']}. Review the expired archive below and build Coin income through Pro Servers (1.5x Coins)."
         codes_spend_heading = "Smartest Way to Spend Early Round Coins"
         codes_spend_intro = "With 0 active codes listed right now, put your early round and friend-bonus Coins toward high-reuse items first:"
         codes_spend_faq = "With 0 active codes right now, invest your early match Coins into versatile Bento Shop Collections (75-150 Coins each) or save toward one of the 4 Coin-purchasable Custom Tables."
@@ -215,7 +224,7 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of: datetime) -> dict:
     elif cs["active_count"] == 1:
         c0 = cs["active"][0]
         codes_card_desc = f"1 active code ({c0['code']} for {c0['reward']}), Shop -> Codes steps, Theme vs Time Ticket guide, and fake code warnings."
-        codes_faq_answer = f"There is 1 active official Bento Off! code as of {cs['updated_long']}: {c0['code']} ({c0['reward']}). Redeem it via Shop -> Codes."
+        codes_faq_answer = f"There is 1 active official Bento Off! code as of {cs['as_of_long']}: {c0['code']} ({c0['reward']}). Redeem it via Shop -> Codes."
         hub_meta_codes = f"active {c0['code']} code ({c0['reward']})"
         codes_meta_desc = f"Copy active Bento Off! Roblox code {c0['code']} ({c0['reward']}), follow Shop -> Codes steps, and avoid fake Bento Match codes."
         latest_codes_title = f"Bento Off! Active Code ({c0['code']}) & Redeem Steps"
@@ -229,7 +238,7 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of: datetime) -> dict:
         joined = " and ".join(c["code"] for c in cs["active"])
         summary_parts = [f"{c['code']} ({c['reward']})" for c in cs["active"]]
         codes_card_desc = f"{cs['active_count']} active official codes ({joined} = {cs['total_coins']} Coins + {cs['tickets_summary']}), one-click copy, and Shop -> Codes steps."
-        codes_faq_answer = f"There are {cs['active_count']} active official Bento Off! codes as of {cs['updated_long']}: {'; '.join(summary_parts)}. Redeem them via Shop -> Codes."
+        codes_faq_answer = f"There are {cs['active_count']} active official Bento Off! codes as of {cs['as_of_long']}: {'; '.join(summary_parts)}. Redeem them via Shop -> Codes."
         hub_meta_codes = f"{cs['active_count']} active codes ({joined})"
         codes_meta_desc = f"Copy {cs['active_count']} active Bento Off! Roblox codes ({joined} for {cs['total_coins']} Coins + {cs['tickets_summary']}), Shop -> Codes steps, and fake-code checks."
         latest_codes_title = f"Bento Off! Active Codes ({joined}) & Ticket Guide"
@@ -240,6 +249,35 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of: datetime) -> dict:
         codes_spend_faq = f"Redeeming {joined} gives {cs['total_coins']} Coins; prioritize versatile Bento Shop Collections (75-150 Coins each) or save toward one of the 4 Coin-purchasable Custom Tables."
         code_tags = " and ".join(f"<code>{esc(c['code'])}</code>" for c in cs["active"])
         beginner_step1 = f'Redeem <a href="/bento-off/codes/">{code_tags}</a> in <strong>Shop &rarr; Codes</strong> for {cs["total_coins"]} Coins and {esc(cs["tickets_summary"])}.'
+
+    ev_by_id = {ev["id"]: ev for ev in es["all"]}
+    xmas_ev = ev_by_id["christmas-season-2026"]
+    snow_ev = ev_by_id["snow-crystal-week"]
+    xmas_clause = (
+        f"Christmas Season 2026 runs through {xmas_ev['end_utc']}"
+        if xmas_ev["status"] == "Live"
+        else f"Christmas Season 2026 ended on {xmas_ev['end_utc']}"
+    )
+    snow_clause = (
+        f"Snow Crystal Week ends {snow_ev['end_utc']}"
+        if snow_ev["status"] == "Live"
+        else f"Snow Crystal Week ended {snow_ev['end_utc']}"
+    )
+    events_lead_clauses = f"{xmas_clause}; {snow_clause}"
+    if snow_ev["status"] == "Live":
+        snow_crystal_faq = (
+            f"Snow Crystal Week is scheduled to end on {snow_ev['end_utc']}. "
+            "The Snow Crystal Bundle (149 R$) is advertised for that week only, while Ice Palace and Fireworks Night are free themes for everyone."
+        )
+    else:
+        snow_crystal_faq = (
+            f"Snow Crystal Week ended on {snow_ev['end_utc']}. "
+            "Its two free themes (Ice Palace and Fireworks Night) were released for everyone, while the Snow Crystal Bundle was advertised for that event week."
+        )
+    events_meta_desc = (
+        f"Track {es['live_count']} live of {es['total_count']} Bento Off! Roblox events "
+        f"(Christmas Season 2026, Snow Crystal Week, Custom Tables, New Servers), verified themes, and Kitsune catalog."
+    )
 
     return {
         "codes": cs,
@@ -263,6 +301,9 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of: datetime) -> dict:
         "codes_spend_intro": codes_spend_intro,
         "codes_spend_faq": codes_spend_faq,
         "beginner_step1": beginner_step1,
+        "events_lead_clauses": events_lead_clauses,
+        "snow_crystal_faq": snow_crystal_faq,
+        "events_meta_desc": events_meta_desc,
     }
 
 
@@ -273,6 +314,8 @@ def fmt_text(tpl: str, stats: dict) -> str:
         codes_spend_faq=stats["codes_spend_faq"],
         hub_meta_codes=stats["hub_meta_codes"],
         codes_meta_desc=stats["codes_meta_desc"],
+        events_meta_desc=stats["events_meta_desc"],
+        snow_crystal_faq=stats["snow_crystal_faq"],
         latest_codes_title=stats["latest_codes_title"],
         latest_codes_summary=stats["latest_codes_summary"],
         total_pass_count=stats["total_pass_count"],
@@ -626,7 +669,10 @@ def render_codes_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
             "</tr>"
         )
     if not expired_rows:
-        expired_rows.append('<tr><td colspan="3">No official Bento Off! codes are marked expired yet as of January 2, 2027 (re-check XMAS26 after Christmas Season 2026 closes on January 6, 2027 00:00:13 UTC).</td></tr>')
+        expired_rows.append(
+            f'<tr><td colspan="3">No official Bento Off! codes are marked expired as of {esc(cs["as_of_long"])} '
+            '(re-check XMAS26 after Christmas Season 2026 closes on January 6, 2027 00:00:13 UTC).</td></tr>'
+        )
 
     fake_rows = []
     for f in CODES_DATA["fake_code_warnings"]:
@@ -670,7 +716,7 @@ def render_codes_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
 </p>
 
 <div class="bo-answer-box">
-  <p class="bo-answer-lead"><strong>{cs["active_count"]} active {"code" if cs["active_count"] == 1 else "codes"} · listed by Sticker Desk Studio as of {esc(PAGES_DATA["updated_long"])}.</strong> {esc(stats["codes_lead_action"])}</p>
+  <p class="bo-answer-lead"><strong>{cs["active_count"]} active {"code" if cs["active_count"] == 1 else "codes"} · listed by Sticker Desk Studio as of {esc(cs["as_of_long"])}.</strong> {esc(stats["codes_lead_action"])}</p>
   <div class="bo-table-wrap">
     <table class="bo-table">
       <thead><tr><th class="col-nowrap">Code</th><th>Reward &amp; Official Source</th><th class="col-nowrap">Added / Status</th><th class="col-nowrap">Action</th></tr></thead>
@@ -956,12 +1002,13 @@ def render_events_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
     for ev in es["all"]:
         bullets = "".join(f"<li>{esc(h)}</li>" for h in ev["highlights"])
         st_cls = "bo-pill-green" if ev["status"] == "Live" else ""
+        time_prefix = "Ended" if ev["status"] == "Ended" else "Ends"
         event_cards.append(
             f'<article class="bo-card" id="{esc(ev["id"])}">'
             f'{img_tag(ev["banner"], ev["banner_alt"], cls="bo-banner")}'
             f'<span class="bo-pill {st_cls}">{esc(ev["status"])}</span> '
             f'<span class="bo-pill bo-pill-red">{esc(ev["category"])}</span> '
-            f'<span class="bo-pill">Ends {esc(ev["end_utc"])}</span>'
+            f'<span class="bo-pill">{time_prefix} {esc(ev["end_utc"])}</span>'
             f'<h3 style="margin-top:10px">{esc(ev["title"])} — {esc(ev["subtitle"])}</h3>'
             f'<ul class="bo-steps">{bullets}</ul>'
             '</article>'
@@ -998,7 +1045,7 @@ def render_events_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
 </p>
 
 <div class="bo-answer-box" data-filter-root id="themes-table">
-  <p class="bo-answer-lead"><strong>{es["live_count"]} of {es["total_count"]} tracked Bento Off! events are active as of {esc(stats["codes"]["as_of_date"])}</strong> (Christmas Season 2026 runs through 2027-01-06 00:00:13 UTC; Snow Crystal Week ends 2027-01-02 11:00:49 UTC). Search and filter our 12 verified named themes plus 1 custom-prompt example below.</p>
+  <p class="bo-answer-lead"><strong>{es["live_count"]} of {es["total_count"]} tracked Bento Off! events are active as of {esc(stats["codes"]["as_of_date"])}</strong> ({esc(stats["events_lead_clauses"])}). Search and filter our 12 verified named themes plus 1 custom-prompt example below.</p>
   <div class="bo-filter-bar">
     <div class="bo-field">
       <label for="theme-search">Search Verified Themes</label>
@@ -1460,13 +1507,16 @@ def run_self_test() -> None:
     pages_by_slug = {p["slug"]: p for p in PAGES_DATA["pages"]}
     tv, hv, av = "00000000", "00000000", "00000000"
 
-    # 1. Historical replay before Dec 23 -> 0 codes, full HTML check (no stale 500 Coins / Redeem all 2)
+    # 1. Historical replay before Dec 23 -> 0 codes, full HTML check (no stale 500 Coins / Redeem all 2 / Jan 2 date)
     st0 = compute_stats(PAGES_DATA, CODES_DATA, parse_iso_utc("2026-12-20T00:00:00Z"))
     assert st0["codes"]["active_count"] == 0 and st0["codes"]["total_coins"] == 0
     html0_codes = build_page_html(pages_by_slug["codes"], st0, tv, hv, av)
     html0_beg = build_page_html(pages_by_slug["beginner-guide"], st0, tv, hv, av)
     assert "500 Code Coins" not in html0_codes and "Redeem all 2" not in html0_codes
     assert "0 active codes" in html0_codes.lower()
+    assert "as of December 20, 2026" in html0_codes
+    assert "listed by Sticker Desk Studio as of January 2, 2027" not in html0_codes
+    assert "marked expired as of December 20, 2026" in html0_codes
     assert "500 Coins" not in html0_beg
 
     # 2. Current state Jan 2 00:00 UTC -> 2 active codes (500 Coins), 4 live events
@@ -1484,12 +1534,19 @@ def run_self_test() -> None:
     html1_codes = build_page_html(pages_by_slug["codes"], st1, tv, hv, av)
     assert "300 Code Coins" in html1_codes and "500 Code Coins" not in html1_codes
     assert "Redeem BENTO inside Shop" in html1_codes
+    assert "as of January 7, 2027" in html1_codes
 
-    # 4. Event exact-UTC boundary check: after Snow Crystal Week ends (2027-01-02 11:00:49Z) -> 3 live, 1 ended
+    # 4. Event exact-millisecond UTC boundary check:
+    #    At 11:00:49.200Z (before .476Z) Snow Crystal Week is still Live; at 12:00:00Z it is Ended
+    st_pre = compute_stats(PAGES_DATA, CODES_DATA, parse_iso_utc("2027-01-02T11:00:49.200+00:00"))
+    assert st_pre["events"]["live_count"] == 4, f"Millisecond boundary failed: {st_pre['events']['live_count']}"
     st_ev = compute_stats(PAGES_DATA, CODES_DATA, parse_iso_utc("2027-01-02T12:00:00Z"))
     assert st_ev["events"]["live_count"] == 3 and st_ev["events"]["ended_count"] == 1
     html_ev = build_page_html(pages_by_slug["events-and-themes"], st_ev, tv, hv, av)
     assert "3 Live / 4 Tracked Events" in html_ev and ">Ended<" in html_ev
+    assert "Track 3 live of 4 Bento Off! Roblox events" in html_ev
+    assert "Snow Crystal Week ended 2027-01-02 11:00:49 UTC" in html_ev
+    assert "Ended 2027-01-02 11:00:49 UTC" in html_ev
 
     # 5. review_by past check & live=False check
     st_rev = resolve_codes_state(CODES_DATA, parse_iso_utc("2027-01-20T00:00:00Z"))
