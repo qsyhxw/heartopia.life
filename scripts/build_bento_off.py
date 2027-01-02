@@ -1188,7 +1188,7 @@ def render_passes_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
 {render_crumb(page)}
 <h1>{esc(page["h1"])}</h1>
 <p class="bo-byline">
-  <span>Heartopia.Life · Updated {esc(PAGES_DATA["updated_long"])} · {esc(PAGES_DATA["patch_label"])}</span>
+  <span>Heartopia.Life · Updated {esc(stats["codes"]["as_of_long"])} · {esc(PAGES_DATA["patch_label"])}</span>
   <span class="bo-pill bo-pill-green">{stats["active_pass_count"]} Live ({stats["total_robux_str"]} R$ Total)</span>
   <span class="bo-pill">{stats["upcoming_pass_count"]} Off-Sale Kitsune</span>
 </p>
@@ -1357,7 +1357,7 @@ def render_about_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
     body = f"""
 {render_crumb(page)}
 <h1>{esc(page["h1"])}</h1>
-<p class="bo-byline"><span>Heartopia.Life · Updated {esc(PAGES_DATA["updated_long"])} · Zero-Ad Trust Page</span></p>
+<p class="bo-byline"><span>Heartopia.Life · Updated {esc(stats["codes"]["as_of_long"])} · Zero-Ad Trust Page</span></p>
 
 <section class="bo-section">
   <h2>Independent Fan Guide Statement</h2>
@@ -1398,7 +1398,7 @@ def render_contact_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
     body = f"""
 {render_crumb(page)}
 <h1>{esc(page["h1"])}</h1>
-<p class="bo-byline"><span>Heartopia.Life · Updated {esc(PAGES_DATA["updated_long"])} · Zero-Ad Trust Page</span></p>
+<p class="bo-byline"><span>Heartopia.Life · Updated {esc(stats["codes"]["as_of_long"])} · Zero-Ad Trust Page</span></p>
 
 <section class="bo-section">
   <h2>Editorial Inbox for Bento Off! Updates</h2>
@@ -1521,14 +1521,20 @@ def run_self_test() -> None:
     st0 = compute_stats(PAGES_DATA, CODES_DATA, parse_iso_utc("2026-12-20T00:00:00Z"))
     assert st0["codes"]["active_count"] == 0 and st0["codes"]["total_coins"] == 0
     assert st0["events"]["live_count"] == 0 and st0["events"]["ended_count"] == 0
-    html0_codes = build_page_html(pages_by_slug["codes"], st0, tv, hv, av)
-    html0_beg = build_page_html(pages_by_slug["beginner-guide"], st0, tv, hv, av)
-    html0_ev = build_page_html(pages_by_slug["events-and-themes"], st0, tv, hv, av)
+    html0_all = {slug: build_page_html(page, st0, tv, hv, av) for slug, page in pages_by_slug.items()}
+    for slug, page_html in html0_all.items():
+        assert "January 2, 2027" not in page_html, f"Stale Jan 2 date leaked into {slug or 'hub'}"
+        assert "Checked 2026-12-20" in page_html, f"Footer as_of date missing in {slug or 'hub'}"
+        if slug == "":
+            assert "Updated 2026-12-20" in page_html, "Hub hero badge did not reflect as_of date"
+        else:
+            assert "Updated December 20, 2026" in page_html, f"Byline as_of date missing in {slug}"
+    html0_codes = html0_all["codes"]
+    html0_beg = html0_all["beginner-guide"]
+    html0_ev = html0_all["events-and-themes"]
     assert "500 Code Coins" not in html0_codes and "Redeem all 2" not in html0_codes
     assert "0 active codes" in html0_codes.lower()
     assert "as of December 20, 2026" in html0_codes
-    assert "Updated December 20, 2026" in html0_codes
-    assert "January 2, 2027" not in html0_codes
     assert "marked expired as of December 20, 2026" in html0_codes
     assert "500 Coins" not in html0_beg
     assert ">Upcoming<" in html0_ev
