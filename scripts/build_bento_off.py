@@ -253,27 +253,32 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of: datetime) -> dict:
     ev_by_id = {ev["id"]: ev for ev in es["all"]}
     xmas_ev = ev_by_id["christmas-season-2026"]
     snow_ev = ev_by_id["snow-crystal-week"]
-    xmas_clause = (
-        f"Christmas Season 2026 runs through {xmas_ev['end_utc']}"
-        if xmas_ev["status"] == "Live"
-        else f"Christmas Season 2026 ended on {xmas_ev['end_utc']}"
-    )
-    snow_clause = (
-        f"Snow Crystal Week ends {snow_ev['end_utc']}"
-        if snow_ev["status"] == "Live"
-        else f"Snow Crystal Week ended {snow_ev['end_utc']}"
-    )
-    events_lead_clauses = f"{xmas_clause}; {snow_clause}"
-    if snow_ev["status"] == "Live":
+    if xmas_ev["status"] == "Upcoming":
+        xmas_clause = f"Christmas Season 2026 starts {xmas_ev['start_utc']}"
+    elif xmas_ev["status"] == "Live":
+        xmas_clause = f"Christmas Season 2026 runs through {xmas_ev['end_utc']}"
+    else:
+        xmas_clause = f"Christmas Season 2026 ended on {xmas_ev['end_utc']}"
+
+    if snow_ev["status"] == "Upcoming":
+        snow_clause = f"Snow Crystal Week starts {snow_ev['start_utc']}"
+        snow_crystal_faq = (
+            f"Snow Crystal Week starts on {snow_ev['start_utc']} and runs through {snow_ev['end_utc']}. "
+            "The Snow Crystal Bundle (149 R$) is scheduled for that week, while Ice Palace and Fireworks Night are free themes for everyone."
+        )
+    elif snow_ev["status"] == "Live":
+        snow_clause = f"Snow Crystal Week ends {snow_ev['end_utc']}"
         snow_crystal_faq = (
             f"Snow Crystal Week is scheduled to end on {snow_ev['end_utc']}. "
             "The Snow Crystal Bundle (149 R$) is advertised for that week only, while Ice Palace and Fireworks Night are free themes for everyone."
         )
     else:
+        snow_clause = f"Snow Crystal Week ended {snow_ev['end_utc']}"
         snow_crystal_faq = (
             f"Snow Crystal Week ended on {snow_ev['end_utc']}. "
             "Its two free themes (Ice Palace and Fireworks Night) were released for everyone, while the Snow Crystal Bundle was advertised for that event week."
         )
+    events_lead_clauses = f"{xmas_clause}; {snow_clause}"
     events_meta_desc = (
         f"Track {es['live_count']} live of {es['total_count']} Bento Off! Roblox events "
         f"(Christmas Season 2026, Snow Crystal Week, Custom Tables, New Servers), verified themes, and Kitsune catalog."
@@ -362,7 +367,7 @@ def render_footer(stats: dict) -> str:
         f'      <strong>{esc(PAGES_DATA["brand_title"])} Guide Hub</strong>\n'
         '      <p>Independent Roblox player guides for Bento Off!: verified official codes, Free/Pro/Private servers, Christmas Season 2026 events, and all 22 Game Passes.</p>\n'
         f'      <p>Unofficial fan resource hosted on Heartopia.Life. Not affiliated with or endorsed by {esc(PAGES_DATA["developer"])} or Roblox Corporation.</p>\n'
-        f'      <span class="footer-version">Checked {esc(PAGES_DATA["updated"])} · {esc(PAGES_DATA["patch_label"])}</span>\n'
+        f'      <span class="footer-version">Checked {esc(stats["codes"]["as_of_date"])} · {esc(PAGES_DATA["patch_label"])}</span>\n'
         '    </div>\n'
         '    <div class="footer-col">\n'
         '      <h2>Core Guides</h2>\n'
@@ -548,7 +553,7 @@ def render_hub_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
     <div class="bo-hero-copy">
       <div class="bo-hero-status">
         <span class="bo-hero-badge bo-hero-badge-gold">Roblox · Free-to-Play</span>
-        <span class="bo-hero-badge">Updated {esc(PAGES_DATA["updated"])}</span>
+        <span class="bo-hero-badge">Updated {esc(cs["as_of_date"])}</span>
         <span class="bo-hero-badge">Unofficial Fan Guide</span>
       </div>
       <h1>{esc(page["h1"])}</h1>
@@ -710,7 +715,7 @@ def render_codes_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
 {render_crumb(page)}
 <h1>{esc(page["h1"])}</h1>
 <p class="bo-byline">
-  <span>Heartopia.Life · Updated {esc(PAGES_DATA["updated_long"])} · {esc(PAGES_DATA["patch_label"])}</span>
+  <span>Heartopia.Life · Updated {esc(cs["as_of_long"])} · {esc(PAGES_DATA["patch_label"])}</span>
   <span class="bo-pill bo-pill-green">{cs["active_count"]} Active {"Code" if cs["active_count"] == 1 else "Codes"}</span>
   <span class="bo-pill">{cs["total_coins"]} Total Coins</span>
 </p>
@@ -863,7 +868,7 @@ def render_beginner_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
 {render_crumb(page)}
 <h1>{esc(page["h1"])}</h1>
 <p class="bo-byline">
-  <span>Heartopia.Life · Updated {esc(PAGES_DATA["updated_long"])} · {esc(PAGES_DATA["patch_label"])}</span>
+  <span>Heartopia.Life · Updated {esc(cs["as_of_long"])} · {esc(PAGES_DATA["patch_label"])}</span>
   <span class="bo-pill bo-pill-green">30-Item Cap</span>
   <span class="bo-pill">Pro Server: 300+ Stars</span>
 </p>
@@ -1002,13 +1007,18 @@ def render_events_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
     for ev in es["all"]:
         bullets = "".join(f"<li>{esc(h)}</li>" for h in ev["highlights"])
         st_cls = "bo-pill-green" if ev["status"] == "Live" else ""
-        time_prefix = "Ended" if ev["status"] == "Ended" else "Ends"
+        if ev["status"] == "Upcoming":
+            time_pill = f"Starts {ev['start_utc']}"
+        elif ev["status"] == "Ended":
+            time_pill = f"Ended {ev['end_utc']}"
+        else:
+            time_pill = f"Ends {ev['end_utc']}"
         event_cards.append(
             f'<article class="bo-card" id="{esc(ev["id"])}">'
             f'{img_tag(ev["banner"], ev["banner_alt"], cls="bo-banner")}'
             f'<span class="bo-pill {st_cls}">{esc(ev["status"])}</span> '
             f'<span class="bo-pill bo-pill-red">{esc(ev["category"])}</span> '
-            f'<span class="bo-pill">{time_prefix} {esc(ev["end_utc"])}</span>'
+            f'<span class="bo-pill">{esc(time_pill)}</span>'
             f'<h3 style="margin-top:10px">{esc(ev["title"])} — {esc(ev["subtitle"])}</h3>'
             f'<ul class="bo-steps">{bullets}</ul>'
             '</article>'
@@ -1039,7 +1049,7 @@ def render_events_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
 {render_crumb(page)}
 <h1>{esc(page["h1"])}</h1>
 <p class="bo-byline">
-  <span>Heartopia.Life · Updated {esc(PAGES_DATA["updated_long"])} · {esc(PAGES_DATA["patch_label"])}</span>
+  <span>Heartopia.Life · Updated {esc(stats["codes"]["as_of_long"])} · {esc(PAGES_DATA["patch_label"])}</span>
   <span class="bo-pill bo-pill-red">{es["live_count"]} Live / {es["total_count"]} Tracked Events</span>
   <span class="bo-pill bo-pill-green">12 Named Themes + 1 Custom Example</span>
 </p>
@@ -1507,17 +1517,25 @@ def run_self_test() -> None:
     pages_by_slug = {p["slug"]: p for p in PAGES_DATA["pages"]}
     tv, hv, av = "00000000", "00000000", "00000000"
 
-    # 1. Historical replay before Dec 23 -> 0 codes, full HTML check (no stale 500 Coins / Redeem all 2 / Jan 2 date)
+    # 1. Historical replay before Dec 23 -> 0 codes + Upcoming events, full HTML check (zero Jan 2 date leakage)
     st0 = compute_stats(PAGES_DATA, CODES_DATA, parse_iso_utc("2026-12-20T00:00:00Z"))
     assert st0["codes"]["active_count"] == 0 and st0["codes"]["total_coins"] == 0
+    assert st0["events"]["live_count"] == 0 and st0["events"]["ended_count"] == 0
     html0_codes = build_page_html(pages_by_slug["codes"], st0, tv, hv, av)
     html0_beg = build_page_html(pages_by_slug["beginner-guide"], st0, tv, hv, av)
+    html0_ev = build_page_html(pages_by_slug["events-and-themes"], st0, tv, hv, av)
     assert "500 Code Coins" not in html0_codes and "Redeem all 2" not in html0_codes
     assert "0 active codes" in html0_codes.lower()
     assert "as of December 20, 2026" in html0_codes
-    assert "listed by Sticker Desk Studio as of January 2, 2027" not in html0_codes
+    assert "Updated December 20, 2026" in html0_codes
+    assert "January 2, 2027" not in html0_codes
     assert "marked expired as of December 20, 2026" in html0_codes
     assert "500 Coins" not in html0_beg
+    assert ">Upcoming<" in html0_ev
+    assert "Christmas Season 2026 starts 2026-12-23" in html0_ev
+    assert "Snow Crystal Week starts 2026-12-26" in html0_ev
+    assert "Snow Crystal Week ended" not in html0_ev
+    assert "Starts 2026-12-23 00:00:13 UTC" in html0_ev
 
     # 2. Current state Jan 2 00:00 UTC -> 2 active codes (500 Coins), 4 live events
     st2 = compute_stats(PAGES_DATA, CODES_DATA, parse_iso_utc("2027-01-02T00:00:00Z"))
