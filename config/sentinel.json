@@ -592,6 +592,30 @@
         "/build-a-secret-base/bombs-and-upgrades/ (Bomb Shop 50 Gems/19 R$/199 R$ 数值与 8 块搬运提速)",
         "/build-a-secret-base/boat-dock-and-blueprints/ (Boat Dock、Deep Sea Vault 与 5 项 API 非在售蓝图)"
       ]
+    },
+    {
+      "id": "mud-fishing-roblox-api",
+      "name": "Mud Fishing Roblox 官方体验描述与更新哨兵 (Universe 10780191915)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10780191915",
+      "fields": [
+        "data.0.name",
+        "data.0.description",
+        "data.0.updated"
+      ],
+      "optional_fields": [
+        "data.0.isContentRestricted"
+      ],
+      "note": "仅监测 Mud Fishing 官方体验标题（Update 2 AFTERLIFE 与新版本标签）、简介（新兑换码与新区域变动）、客户端更新时间与公开可访问性状态，不自动改写页面。",
+      "affected": [
+        "/mud-fishing/ (专区首页状态栏、活跃码预览与 9 页分区导航)",
+        "/mud-fishing/codes/ (活跃兑换码 RELEASE、Update 2 预告 3 码与过期/假码排雷)",
+        "/mud-fishing/beginner-guide/ (新手倾倒循环、$750 起步路线与免费群组奖励)",
+        "/mud-fishing/drinks-baskets-zones/ (饮品/竹篮目录与 10 大区域 4 道实证门票)",
+        "/mud-fishing/mutations-events-fish/ (变异倍率、世界活动与稀有鱼类图鉴)",
+        "/mud-fishing/game-passes/ (5 项在售 995R 通行证与 2 项未上架目录)",
+        "/mud-fishing/income-calculator/ (分段 BigInt 收益与 10 区域解锁时间估算器)"
+      ]
     }
   ]
 }
