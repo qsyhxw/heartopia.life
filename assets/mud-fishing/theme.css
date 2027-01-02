@@ -1129,6 +1129,17 @@ body.mud-fishing-theme h3,
     padding: 6px 10px;
   }
 
+  .mf-table-wrap::before {
+    content: "Swipe table sideways \2192";
+    display: block;
+    padding: 4px 10px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--mf-mud-mid);
+    background: var(--mf-amber-bg);
+    border-bottom: 1px solid var(--mf-border);
+  }
+
   .mf-section {
     padding: 15px 14px;
     margin-bottom: 16px;

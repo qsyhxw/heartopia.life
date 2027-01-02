@@ -136,7 +136,7 @@
       "href": "/mud-fishing/update-2-afterlife/",
       "icon": "/assets/mud-fishing/icons/x2-gems.webp",
       "badge": "Patch Tracker",
-      "desc": "Official {u2_window_short} schedule, 9 announced Afterlife changes, Olympus rework prep, live Gems HUD clue & {u3_title} ({u3_date_short}).",
+      "desc": "Official {u2_window_short} schedule, {u2_changes_count} announced Afterlife changes, Olympus rework prep, live Gems HUD clue & {u3_title} ({u3_date_short}).",
       "featured": false
     },
     {
@@ -371,9 +371,9 @@
       "name": "Toxic Sludge",
       "category": "Drink",
       "stage": "Mid-Late",
-      "cost": "Mid-late shop tier (check in-game)",
-      "cost_num": 5000000,
-      "effect": "High-Luck mid-to-late drink used in Misty Swamp ($20M) runs to push Luck past 100x alongside boosters for Mythical pulls.",
+      "cost": "Mid-late shop tier (unverified price)",
+      "cost_num": 0,
+      "effect": "Mid-to-late drink used alongside Luck boosters during Misty Swamp ($20M) Mythical runs (exact base Luck multiplier unverified publicly).",
       "source": "Gameplay Verified"
     },
     {

@@ -132,6 +132,8 @@ def derive_u2_context(u2_raw: dict) -> dict:
     date_short = f"{start_dt.strftime('%b')} {start_dt.day}"
     date_long = f"{start_dt.strftime('%B')} {start_dt.day}, {start_dt.year}"
     api_updated_short = f"{api_dt.strftime('%b')} {api_dt.day}"
+    api_updated_long = f"{api_dt.strftime('%B')} {api_dt.day}, {api_dt.year}"
+    api_updated_hm = f"{api_dt.strftime('%H:%M')} UTC"
     start_hm = start_dt.strftime("%H:%M")
     end_hm = end_dt.strftime("%H:%M")
     est_str = f"{_fmt_12h(est_dt)} EST"
@@ -144,9 +146,13 @@ def derive_u2_context(u2_raw: dict) -> dict:
         "title": str(u2_raw["title"]),
         "window_utc": str(u2_raw["window_utc"]),
         "promised_new_codes": int(u2_raw["promised_new_codes"]),
+        "changes_count": int(u2_raw.get("announced_changes_count", 0)),
+        "start_hm": start_hm,
         "date_short": date_short,
         "date_long": date_long,
         "api_updated_short": api_updated_short,
+        "api_updated_long": api_updated_long,
+        "api_updated_hm": api_updated_hm,
         "window_short": window_short,
         "window_long": window_long,
         "window_label": window_label,
@@ -158,9 +164,13 @@ def interpolate_u2(obj: object, u2: dict, u3: dict | None = None) -> object:
     tokens = {
         "{u2_title}": u2["title"],
         "{u2_codes_count}": str(u2["promised_new_codes"]),
+        "{u2_changes_count}": str(u2["changes_count"]),
+        "{u2_start_hm}": u2["start_hm"],
         "{u2_date_short}": u2["date_short"],
         "{u2_date_long}": u2["date_long"],
         "{u2_api_updated_short}": u2["api_updated_short"],
+        "{u2_api_updated_long}": u2["api_updated_long"],
+        "{u2_api_updated_hm}": u2["api_updated_hm"],
         "{u2_window_short}": u2["window_short"],
         "{u2_window_long}": u2["window_long"],
         "{u2_window_label}": u2["window_label"],
@@ -734,7 +744,7 @@ def build_codes(page: dict, codes_state: dict) -> str:
           <td>Hold the code—do not redeem yet</td>
         </tr>
         <tr>
-          <td>1 Shiny Rare Mossy Rudd</td>
+          <td>1 Shiny Mossy Rudd</td>
           <td class="col-nowrap">$58/s</td>
           <td class="col-nowrap">+$104,400</td>
           <td>Instant Sunset Canyon ($10K) + Frozen Tundra ($50K)</td>
@@ -759,7 +769,7 @@ def build_codes(page: dict, codes_state: dict) -> str:
 <section id="update-2-codes" class="mf-section">
   <h2>{u2["promised_new_codes"]} Announced Codes for {esc(u2["title"])}</h2>
   <p>Official Roblox virtual-event notes for <strong>{esc(u2["title"])}</strong> announce the patch is scheduled for <strong>{esc(u2["window_label"])}</strong> and list <strong>{u2["promised_new_codes"]} new codes</strong> alongside the planned Afterlife zone, 5 new fish, 1 new drink, 1 new basket, 1 new mutation, and planned reworks for Olympus Basket and Olympus Nectar.</p>
-  <p>Save space on your highest-paying aquarium pads before the patch drops so any new Cash or Luck boost codes hit maximum return. Track all 9 announced patch changes, Olympus rework prep, and {esc(U3_CTX["title"])} ({esc(U3_CTX["date_short"])}) on our dedicated <a href="/mud-fishing/update-2-afterlife/">Update 2 Afterlife Patch Guide</a>, or check the <a href="{esc(PAGES_DATA["group_url"])}" rel="noopener noreferrer" target="_blank">VoyageFlop Roblox community</a>.</p>
+  <p>Save space on your highest-paying aquarium pads before the patch drops so any new Cash or Luck boost codes hit maximum return. Track all {u2["changes_count"]} announced patch changes, Olympus rework prep, and {esc(U3_CTX["title"])} ({esc(U3_CTX["date_short"])}) on our dedicated <a href="/mud-fishing/update-2-afterlife/">Update 2 Afterlife Patch Guide</a>, or check the <a href="{esc(PAGES_DATA["group_url"])}" rel="noopener noreferrer" target="_blank">VoyageFlop Roblox community</a>.</p>
 </section>
 
 <section id="free-group-epic" class="mf-section">
@@ -900,7 +910,7 @@ def build_beginner(page: dict, codes_state: dict) -> str:
           <td class="col-nowrap">2</td>
           <td>Classic Cola</td>
           <td class="col-nowrap">$150</td>
-          <td>Raises pour Luck to x1.5 so Rare catches like Rudd ($26/s) and Lionfish ($40/s) appear faster.</td>
+          <td>Raises pour Luck to x1.5 so Uncommon and Rare catches like Rudd ($26/s) and Lionfish ($40/s) appear faster.</td>
         </tr>
         <tr>
           <td class="col-nowrap">3</td>
@@ -1712,7 +1722,7 @@ def build_about(page: dict, codes_state: dict) -> str:
   <h2>What This Section Covers</h2>
   <ul>
     <li><a href="/mud-fishing/codes/">Codes &amp; Update 2 Drop</a> — working codes, 30-minute RELEASE profit timing, and free group Epic fish steps.</li>
-    <li><a href="/mud-fishing/update-2-afterlife/">Update 2 Afterlife &amp; Update 3 Guide</a> — official UTC event windows, 9 announced patch changes, Olympus reworks, and Gems HUD tracking.</li>
+    <li><a href="/mud-fishing/update-2-afterlife/">Update 2 Afterlife &amp; Update 3 Guide</a> — official UTC event windows, {U2_CTX["changes_count"]} announced patch changes, Olympus reworks, and Gems HUD tracking.</li>
     <li><a href="/mud-fishing/beginner-guide/">Beginner Guide</a> — exact $750 tutorial order, Pen Level/Index shortcuts, and early progression tips.</li>
     <li><a href="/mud-fishing/auto-farm-afk-guide/">Safe AFK &amp; Auto-Farm Guide</a> — Roblox script ban risks plus 5 legal offline and passive cash methods.</li>
     <li><a href="/mud-fishing/drinks-baskets-zones/">Drinks, Baskets &amp; Zones Database</a> — searchable unlock ladder (5 verified gates) and Olympus rework tracking.</li>
@@ -1775,7 +1785,7 @@ def build_update2(page: dict, codes_state: dict) -> str:
     faqs = [
         {
             "q": "What time does Mud Fishing Update 2 (Afterlife) release?",
-            "a": f"Per the official Roblox Virtual Events API (updated {u2['api_updated_short']}), {u2['title']} is scheduled for {u2['window_label']}. Earlier third-party recaps still cache an older 17:00 UTC estimate from before the Jan 1 official API update."
+            "a": f"Per the official Roblox Virtual Events API (updated {u2['api_updated_short']}), {u2['title']} is scheduled for {u2['window_label']}. Earlier third-party recaps still cache an older 17:00 UTC estimate from before the {u2['api_updated_short']} official API update."
         },
         {
             "q": "Should I buy Olympus Basket or Olympus Nectar before Update 2?",
@@ -1800,7 +1810,7 @@ def build_update2(page: dict, codes_state: dict) -> str:
 <div class="mf-page-head">
   <h1>{esc(page["h1"])}</h1>
   <p class="mf-meta-line">Heartopia.Life · Updated {esc(PAGES_DATA["updated_long"])} · Official Roblox Event API Verified</p>
-  <p class="mf-lead">{esc(u2["title"])} ({esc(u2["window_short"])}): 9 announced changes, 15:00 vs 17:00 UTC fix, Olympus rework prep, Gems HUD clue &amp; {esc(u3["title"])} ({esc(u3["date_short"])}).</p>
+  <p class="mf-lead">{esc(u2["title"])} ({esc(u2["window_short"])}): {u2["changes_count"]} announced changes, {esc(u2["start_hm"])} vs 17:00 UTC fix, Olympus rework prep, Gems HUD clue &amp; {esc(u3["title"])} ({esc(u3["date_short"])}).</p>
 </div>
 
 <div class="mf-answer-box">
@@ -1811,8 +1821,8 @@ def build_update2(page: dict, codes_state: dict) -> str:
 {action_bar}
 
 <nav class="mf-toc" aria-label="On this page">
-  <a href="#u2-changes">9 Changes</a>
-  <a href="#u2-schedule-clarification">15:00 vs 17:00 UTC</a>
+  <a href="#u2-changes">{u2["changes_count"]} Changes</a>
+  <a href="#u2-schedule-clarification">{esc(u2["start_hm"])} vs 17:00 UTC</a>
   <a href="#u2-prep-checklist">Pre-Patch Prep</a>
   <a href="#u2-roadmap">U1–U3 Timeline</a>
   <a href="#gems-clue">Gems HUD</a>
@@ -1820,7 +1830,7 @@ def build_update2(page: dict, codes_state: dict) -> str:
 </nav>
 
 <section id="u2-changes" class="mf-section">
-  <h2>All 9 Announced Changes in {esc(u2["title"])}</h2>
+  <h2>All {u2["changes_count"]} Announced Changes in {esc(u2["title"])}</h2>
   <p>VoyageFlop published the exact Update 2 feature list directly inside Roblox Event <code>8262811642868400915</code>:</p>
   <div class="mf-table-wrap">
     <table class="mf-table">
@@ -1859,8 +1869,8 @@ def build_update2(page: dict, codes_state: dict) -> str:
 {ad_slot("heartopia_in_content")}
 
 <section id="u2-schedule-clarification" class="mf-section">
-  <h2>Why Some Sites Say 17:00 UTC Instead of 15:00 UTC</h2>
-  <p>Early December 30 third-party recaps cached an older <strong>17:00 UTC (12:00 PM EST)</strong> estimate. However, VoyageFlop updated official Roblox Virtual Event <code>8262811642868400915</code> on <strong>January 1, 2027 (15:04 UTC)</strong>, moving the start window two hours earlier to <strong>{esc(u2["window_range"])}</strong>. Log in 10 minutes before <strong>15:00 UTC</strong> so you do not miss the launch-hour exclusive event or initial code drop.</p>
+  <h2>Why Some Sites Say 17:00 UTC Instead of {esc(u2["start_hm"])} UTC</h2>
+  <p>Early December 30 third-party recaps cached an older <strong>17:00 UTC (12:00 PM EST)</strong> estimate. However, VoyageFlop updated official Roblox Virtual Event <code>8262811642868400915</code> on <strong>{esc(u2["api_updated_long"])} ({esc(u2["api_updated_hm"])})</strong>, adjusting the start window to <strong>{esc(u2["window_range"])}</strong>. Log in 10 minutes before <strong>{esc(u2["start_hm"])} UTC</strong> so you do not miss the launch-hour exclusive event or initial code drop.</p>
 </section>
 
 <section id="u2-prep-checklist" class="mf-section">
@@ -2026,7 +2036,7 @@ def build_auto_farm(page: dict, codes_state: dict) -> str:
   <ol>
     <li><strong>Before logging off:</strong> Open your <strong>Fish</strong> bag, walk to every aquarium stand, press <strong>E</strong> to swap out any weaker fish, and sell unneeded low-tier duplicates.</li>
     <li><strong>Upgrade Pen Level when affordable:</strong> Extra stand slots scale your offline multiplier permanently (live mid-to-late plots reach Pen Level 6+ with glass tanks).</li>
-    <li><strong>Log back in for short high-value bursts:</strong> Collect your accumulated offline cash (instant if you own <strong>Auto Collect</strong>), unlock the next zone gate (<a href="/mud-fishing/drinks-baskets-zones/?cat=Zone#gear-database">$10K Sunset Canyon through $1B Cosmic Abyss</a>), and pour during active weather events.</li>
+    <li><strong>Log back in for short high-value bursts:</strong> Collect your accumulated offline cash (or let <strong>Auto Collect</strong> gather from your pads automatically), unlock the next zone gate (<a href="/mud-fishing/drinks-baskets-zones/?cat=Zone#gear-database">$10K Sunset Canyon through $1B Cosmic Abyss</a>), and pour during active weather events.</li>
   </ol>
 </section>
 
@@ -2039,7 +2049,7 @@ def build_auto_farm(page: dict, codes_state: dict) -> str:
     </div>
     <div class="mf-card">
       <h3>Best Legal Auto-Farm Duo (298 Robux)</h3>
-      <p>Pair <strong>Auto Collect (R$99) + x2 Cash (R$199)</strong>. Every green pad drains automatically at double speed while you camp high-Luck Golden Spots and weather events on PC, Mobile, or Console. Compare exact unlock timers in our <a href="/mud-fishing/income-calculator/?preset=mid&amp;x2cash=1">Income Calculator</a>.</p>
+      <p>Pair <strong>Auto Collect (R$99) + x2 Cash (R$199)</strong> so your fish earn double cash while Auto Collect gathers pad payouts automatically as you camp high-Luck Golden Spots and weather events on PC, Mobile, or Console. Compare exact unlock timers in our <a href="/mud-fishing/income-calculator/?preset=mid&amp;x2cash=1">Income Calculator</a>.</p>
     </div>
   </div>
 </section>
@@ -2107,8 +2117,9 @@ def run_self_test() -> None:
         "title": "TEST PATCH [ U9 ]",
         "window_utc": "2027-02-14T18:30:00Z",
         "window_end_utc": "2027-02-14T19:30:00Z",
-        "api_updated": "2027-02-13",
+        "api_updated": "2027-02-13T09:15:00Z",
         "promised_new_codes": 5,
+        "announced_changes_count": 12,
     })
     alt_u3 = derive_u2_context({
         "title": "UPDATE 10",
@@ -2119,12 +2130,15 @@ def run_self_test() -> None:
     })
     assert alt_u2["window_short"] == "Feb 14, 18:30 UTC", alt_u2
     assert alt_u2["window_long"] == "February 14, 2027 at 18:30 UTC", alt_u2
+    assert alt_u2["start_hm"] == "18:30" and alt_u2["api_updated_hm"] == "09:15 UTC", alt_u2
+    assert alt_u2["changes_count"] == 12, alt_u2
     assert "1:30 PM EST / 6:30 PM GMT" in alt_u2["window_label"], alt_u2
     assert "18:30-19:30 UTC" in alt_u2["window_range"], alt_u2
     assert alt_u3["date_short"] == "Feb 21" and "17:00-18:00 UTC" in alt_u3["window_range"], alt_u3
     alt_pages = interpolate_u2(json.loads(PAGES_PATH.read_text(encoding="utf-8")), alt_u2, alt_u3)
     assert "Feb 14, 18:30 UTC" in alt_pages["patch_label"]
     assert "5 Announced Codes" in alt_pages["latest_updates"][0]["title"]
+    assert "12 announced Afterlife changes" in alt_pages["hub_cards"][6]["desc"]
     assert "UPDATE 10" in alt_pages["latest_updates"][0]["title"]
     assert "TEST PATCH [ U9 ]" in alt_pages["hub_faqs"][0]["a"]
     assert "February 14, 2027 at 18:30 UTC" in alt_pages["hub_faqs"][0]["a"]
