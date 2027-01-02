@@ -570,6 +570,28 @@
         "/bento-off/events-and-themes/ (4 大官方活动精确 UTC 窗口、圣诞 20 阶、主题库与未售 Kitsune 目录)",
         "/bento-off/gamepasses-and-tables/ (22 项官方通行证、互动桌面与零存储 Robux 计算器)"
       ]
+    },
+    {
+      "id": "build-a-secret-base-roblox-api",
+      "name": "Build a Secret Base Roblox 官方体验描述与更新哨兵 (Universe 10790356186)",
+      "type": "json",
+      "url": "https://games.roblox.com/v1/games?universeIds=10790356186",
+      "fields": [
+        "data.0.description",
+        "data.0.updated"
+      ],
+      "optional_fields": [
+        "data.0.isContentRestricted"
+      ],
+      "note": "仅监测 Build a Secret Base (project #a) 官方体验简介（新兑换码系统、新蓝图或房间更新）、客户端更新时间与公开可访问性状态，不自动改写页面。",
+      "affected": [
+        "/build-a-secret-base/ (专区首页状态栏、Live Store 速览与 FAQ)",
+        "/build-a-secret-base/codes-and-free-rewards/ (兑换码上线状态、同名假码排雷与 5 条免费福利)",
+        "/build-a-secret-base/beginner-guide/ (新手前 30 分钟路线、PC 键位与 Steps 1-7)",
+        "/build-a-secret-base/game-passes-calculator/ (12 在售 + 6 非在售通行证库与 Robux 避坑计算器)",
+        "/build-a-secret-base/bombs-and-upgrades/ (Bomb Shop 50 Gems/19 R$/199 R$ 数值与 8 块搬运提速)",
+        "/build-a-secret-base/boat-dock-and-blueprints/ (Boat Dock、Deep Sea Vault 与 5 项 API 非在售蓝图)"
+      ]
     }
   ]
 }

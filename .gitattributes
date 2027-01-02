@@ -62,3 +62,7 @@ jazz-band-simulator/**/*.html text eol=lf
 assets/jazz-band-simulator/*.css text eol=lf
 assets/jazz-band-simulator/*.js text eol=lf
 data/jazz-band-simulator-pages.json text eol=lf
+build-a-secret-base/**/*.html text eol=lf
+assets/build-a-secret-base/*.css text eol=lf
+assets/build-a-secret-base/*.js text eol=lf
+data/build-a-secret-base-*.json text eol=lf
