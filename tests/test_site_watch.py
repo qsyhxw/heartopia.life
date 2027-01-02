@@ -591,6 +591,108 @@ class SiteWatchTests(unittest.TestCase):
         self.assertEqual(site_watch._format_steam_release_date({"is_coming_soon": True, "coming_soon_display": "date_quarter", "steam_release_date": 1801137600}), "Q1 2027")
         self.assertEqual(site_watch._format_steam_release_date({"coming_soon_display": "text_tba"}), "To be announced")
 
+    def test_long_json_description_produces_short_readable_issue_title(self):
+        long_desc = ("🍱 Pack the cutest bento! " + "⭐" * 30 + "\n") * 20
+        src = {
+            "id": "bento-off-roblox-api",
+            "name": "Bento Off! Roblox API",
+            "type": "json",
+            "url": "https://games.roblox.com/v1/games?universeIds=10787410522",
+            "fields": ["data.0.description", "data.0.updated"],
+            "optional_fields": ["data.0.isContentRestricted"],
+            "affected": ["/bento-off/"],
+        }
+        old_payload = {
+            "data": [{
+                "description": long_desc,
+                "updated": "2027-01-01T15:58:29.711Z",
+                "isContentRestricted": False,
+            }]
+        }
+        new_payload_updated_only = {
+            "data": [{
+                "description": long_desc,
+                "updated": "2027-01-02T06:48:52.048Z",
+                "isContentRestricted": False,
+            }]
+        }
+        new_payload_both = {
+            "data": [{
+                "description": long_desc + "\nNEW CODE: YUM",
+                "updated": "2027-01-02T08:00:00.000Z",
+                "isContentRestricted": False,
+            }]
+        }
+        with mock.patch.object(site_watch, "http_get", return_value=json.dumps(old_payload).encode("utf-8")):
+            fp_old, sum_old, _ = site_watch.snapshot(src)
+        self.assertGreater(len(fp_old), 1024)
+
+        cfg = {"site": "heartopia.life", "label": "auto-sentinel", "sources": [src]}
+        prev_state = {"fp": fp_old, "summary": sum_old, "at": "2027-01-02T00:37Z"}
+
+        # Case 1: Only updated timestamp changed -> title shows concise field -> value
+        issues1 = FakeIssues({"sentinel:bento-off-roblox-api": (prev_state, "https://example.invalid/issues/98")})
+        with mock.patch.object(site_watch, "http_get", return_value=json.dumps(new_payload_updated_only).encode("utf-8")):
+            failures1 = site_watch.run_sentinel(cfg, issues1)
+        self.assertEqual(failures1, [])
+        self.assertEqual(len(issues1.created), 1)
+        title1 = issues1.created[0]["title"]
+        self.assertLessEqual(len(title1), site_watch.TITLE_LIMIT)
+        self.assertIn("data.0.updated → 2027-01-02T06:48:52.048Z", title1)
+        self.assertNotIn("\\ud83c", title1)
+
+        # Case 2: Both description and updated changed -> title lists changed keys concisely
+        site_watch.NOTICES.clear()
+        issues2 = FakeIssues({"sentinel:bento-off-roblox-api": (prev_state, "https://example.invalid/issues/98")})
+        with mock.patch.object(site_watch, "http_get", return_value=json.dumps(new_payload_both).encode("utf-8")):
+            failures2 = site_watch.run_sentinel(cfg, issues2)
+        self.assertEqual(failures2, [])
+        title2 = issues2.created[0]["title"]
+        self.assertLessEqual(len(title2), site_watch.TITLE_LIMIT)
+        self.assertIn("data.0.description", title2)
+        self.assertIn("data.0.updated", title2)
+        self.assertNotIn("\\ud83c", title2)
+
+    def test_issues_create_sanitizes_and_truncates_title_and_http_error_includes_detail(self):
+        # sanitize_title collapses newlines and truncates at TITLE_LIMIT
+        raw = "line1\nline2\t" + "x" * 500
+        cleaned = site_watch.sanitize_title(raw)
+        self.assertNotIn("\n", cleaned)
+        self.assertLessEqual(len(cleaned), site_watch.TITLE_LIMIT)
+        self.assertTrue(cleaned.endswith("…"))
+
+        # Issues.create sends sanitized title to GitHub API
+        issues = site_watch.Issues(dry_run=False)
+        issues.repo = "qsyhxw/heartopia.life"
+        issues.token = "tok"
+        issues.dry = False
+        captured = {}
+
+        def fake_call(method, path, payload=None):
+            captured["method"] = method
+            captured["path"] = path
+            captured["payload"] = payload
+            return {"number": 999, "html_url": "https://example.invalid/issues/999"}
+
+        with mock.patch.object(issues, "_call", side_effect=fake_call):
+            issues.create(raw, "body", "auto-sentinel", "sentinel:test", {"fp": "abc"})
+        self.assertLessEqual(len(captured["payload"]["title"]), site_watch.TITLE_LIMIT)
+        self.assertNotIn("\n", captured["payload"]["title"])
+
+        # Issues._call preserves HTTPError code while attaching response body detail
+        err = site_watch.urllib.error.HTTPError(
+            "https://api.github.com/repos/a/b/issues",
+            422,
+            "Unprocessable Entity",
+            {},
+            io.BytesIO(b'{"message":"Validation Failed","errors":[{"field":"title"}]}'),
+        )
+        with mock.patch.object(site_watch.urllib.request, "urlopen", side_effect=err):
+            with self.assertRaises(site_watch.urllib.error.HTTPError) as ctx:
+                issues._call("POST", "/repos/a/b/issues", {"title": "x"})
+        self.assertEqual(ctx.exception.code, 422)
+        self.assertIn("Validation Failed", str(ctx.exception))
+
 
 if __name__ == "__main__":
     unittest.main()

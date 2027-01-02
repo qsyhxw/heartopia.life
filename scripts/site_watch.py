@@ -17,7 +17,40 @@ from datetime import datetime, timedelta, timezone
 UA = "site-watch/1.0 (+notify-only; fan site content freshness)"
 API = "https://api.github.com"
 BODY_LIMIT = 60000
+TITLE_LIMIT = 200
 STATE_RE = re.compile(r"<!-- site-watch-state (\S+) -->")
+
+
+def sanitize_title(title, limit=TITLE_LIMIT):
+    """Collapse whitespace to single line and enforce GitHub Issue title length limit."""
+    clean = re.sub(r"\s+", " ", str(title or "")).strip()
+    if len(clean) <= limit:
+        return clean
+    return clean[: max(1, limit - 1)].rstrip() + "…"
+
+
+def summarize_value_changes(prev_values, cur_values, fallback="", limit=80):
+    """Build a concise human-readable title hint for json/json_keys diffs."""
+    prev_values = prev_values or {}
+    cur_values = cur_values or {}
+    changed = [k for k, v in cur_values.items() if prev_values.get(k) != v]
+    removed = [k for k in prev_values if k not in cur_values]
+    all_keys = changed + removed
+    if len(all_keys) == 1:
+        k = all_keys[0]
+        if k in changed:
+            val = cur_values[k]
+            if isinstance(val, (str, int, float, bool)) or val is None:
+                val_text = re.sub(r"\s+", " ", str(val)).strip()
+                if val_text and len(val_text) <= 40:
+                    return sanitize_title(f"{k} → {val_text}", limit)
+            return sanitize_title(f"{k} 已变更", limit)
+        return sanitize_title(f"{k} 已移除", limit)
+    if len(all_keys) > 1:
+        shown = ", ".join(all_keys[:3])
+        suffix = f" 等 {len(all_keys)} 项" if len(all_keys) > 3 else ""
+        return sanitize_title(f"{shown}{suffix}", limit)
+    return sanitize_title(fallback, limit)
 
 
 class WatchError(Exception):
@@ -60,8 +93,18 @@ class Issues:
             headers={"Authorization": "Bearer " + self.token, "User-Agent": UA,
                      "Accept": "application/vnd.github+json",
                      "X-GitHub-Api-Version": "2022-11-28"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.loads(r.read() or b"null")
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read() or b"null")
+        except urllib.error.HTTPError as e:
+            detail = ""
+            try:
+                detail = e.read().decode("utf-8", "replace").strip()[:300]
+            except Exception:
+                pass
+            if detail:
+                e.msg = f"{e.msg} ({detail})"
+            raise
 
     def last_state(self, label, key):
         """Newest issue (open or closed) carrying this key's state block."""
@@ -85,6 +128,7 @@ class Issues:
                 raise
 
     def create(self, title, body, label, key, state, close=False):
+        title = sanitize_title(title)
         blob = base64.b64encode(json.dumps(state, separators=(",", ":")).encode()).decode()
         tail = f"\n\n<!-- site-watch-key {key} -->\n<!-- site-watch-state {blob} -->\n"
         if len(body) + len(tail) > BODY_LIMIT:
@@ -527,7 +571,14 @@ def run_sentinel(cfg, issues):
             body += ["", "### 建议处理分类（处理时勾选）", "- [ ] 数值直接修改（生成源/data 中的字段）",
                      "- [ ] 需要人工判断（推荐、Tier、路线、机制解释）", "- [ ] 可能需要新建页面（进 01 题库评估）",
                      "- [ ] 无需改动（说明原因）", handoff(cfg, "weihu")]
-            title_hint = rows[0]["title"][:60] if rows else fp
+            if rows:
+                title_hint = sanitize_title(rows[0]["title"], limit=60)
+            elif "values" in summary:
+                title_hint = summarize_value_changes(
+                    prev.get("summary", {}).get("values", {}), summary["values"], fallback=fp, limit=80
+                )
+            else:
+                title_hint = sanitize_title(fp, limit=60)
             url = issues.create(f"[哨兵] {src['id']} 有更新：{title_hint}", "\n".join(body), label, key, state)
             changes = body[body.index("### 变化") + 1: body.index("### 可能受影响的页面") - 1]
             note(f"{src.get('name', src['id'])} 有更新", url,
