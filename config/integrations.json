@@ -24620,7 +24620,7 @@
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=eeae7ab7\"",
+          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=c0e7e719\"",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -24628,7 +24628,10 @@
           "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
     },
     "build-a-secret-base/beginner-guide/index.html": {
       "scripts": [
@@ -24653,7 +24656,7 @@
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=eeae7ab7\"",
+          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=c0e7e719\"",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -24661,7 +24664,10 @@
           "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
     },
     "build-a-secret-base/codes-and-free-rewards/index.html": {
       "scripts": [
@@ -24686,7 +24692,7 @@
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=eeae7ab7\"",
+          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=c0e7e719\"",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -24694,7 +24700,10 @@
           "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
     },
     "build-a-secret-base/game-passes-calculator/index.html": {
       "scripts": [
@@ -24719,7 +24728,7 @@
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=eeae7ab7\"",
+          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=c0e7e719\"",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -24727,7 +24736,10 @@
           "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
     },
     "build-a-secret-base/bombs-and-upgrades/index.html": {
       "scripts": [
@@ -24752,7 +24764,7 @@
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=eeae7ab7\"",
+          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=c0e7e719\"",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -24760,7 +24772,10 @@
           "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
     },
     "build-a-secret-base/boat-dock-and-blueprints/index.html": {
       "scripts": [
@@ -24785,7 +24800,7 @@
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=eeae7ab7\"",
+          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=c0e7e719\"",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -24793,7 +24808,10 @@
           "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
         }
       ],
-      "containers": []
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
     },
     "build-a-secret-base/about/index.html": {
       "scripts": [
@@ -24810,7 +24828,7 @@
           "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
         },
         {
-          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=eeae7ab7\"",
+          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=c0e7e719\"",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         }
       ],
@@ -24831,7 +24849,7 @@
           "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
         },
         {
-          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=eeae7ab7\"",
+          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=c0e7e719\"",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         }
       ],
@@ -25191,6 +25209,42 @@
         },
         {
           "attributes": "defer src=\"/assets/mud-fishing/app.js?v=e77dbfc1\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "4dc1ed979536c1a5b1fd2f456ace5e3c67aec9a34998023b2af9e303eecf9be9"
+        }
+      ],
+      "containers": [
+        "heartopia_in_content",
+        "heartopia_in_content_2"
+      ]
+    },
+    "build-a-secret-base/multiplayer-party-guide/index.html": {
+      "scripts": [
+        {
+          "attributes": "defer src=\"https://stats.megabonk.org/script.js\" data-website-id=\"c26db431-b7f2-41af-8453-25f9017d12ff\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "async src=\"https://www.googletagmanager.com/gtag/js?id=G-FRJ91G3VRR\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "",
+          "sha256": "5d5e6e5561a5be447d12bc493d1b9e859d4da9f429ffc11147fba938ae47c243"
+        },
+        {
+          "attributes": "data-cfasync=\"false\"",
+          "sha256": "9028819fdaba58b944901a6e4bacfc615ec6591faf42ab1bc45229615804a53e"
+        },
+        {
+          "attributes": "data-cfasync=\"false\" async src=\"https://s.nitropay.com/ads-2368.js\"",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "attributes": "defer src=\"/assets/build-a-secret-base/app.js?v=c0e7e719\"",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
