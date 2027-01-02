@@ -567,10 +567,107 @@
     }
   }
 
+  /* 5. Zero-Storage Co-op Party Role & Carry Throughput Planner */
+  function initPartyPlanner() {
+    var root = document.getElementById("party-planner");
+    if (!root) return;
+
+    var sizeBtns = Array.prototype.slice.call(root.querySelectorAll("[data-party-size]"));
+    var dockCb = document.getElementById("party-opt-dock");
+    var infCb = document.getElementById("party-opt-inf");
+    var carryEl = document.getElementById("party-carry-out");
+    var robuxEl = document.getElementById("party-robux-out");
+    var rolesEl = document.getElementById("party-roles-out");
+    var shareBtn = document.getElementById("party-share-btn");
+    var statusEl = document.getElementById("party-share-status");
+
+    var ROLES = {
+      1: "Solo loop: Use the yellow 1/1 pad -> Start Now. Combine 40 starting Gems with two +5 ticks for a Step 4 Bomb, and prioritize Speed (29 R$) or Builder Bot (49 R$) if spending.",
+      2: "Duo split: 1 player stays underground mining green blocks and placing Lights/Frames; 1 runner hauls 8 units per trip from beach pallets (up to 16 units if both haul together) and drops 50-Gem Bombs.",
+      3: "Trio split: 1 dedicated digger (Pickaxe + 50-Gem Bombs), 1 beach pallet runner (8 units per trip), and 1 interior fitter placing Timber and Tiles (up to 24 units if all three haul together).",
+      4: "Full 4-player squad: 2 front-line diggers work green blocks together while 2 runners haul 16 units per trip from the beach (up to 32 units per wave if all four players haul at once)."
+    };
+
+    var currentSize = 4;
+
+    function syncPartyUrl() {
+      if (!window.history || typeof window.history.replaceState !== "function") return;
+      var url = new URL(window.location.href);
+      url.searchParams.set("party", String(currentSize));
+      url.searchParams.set("dock", dockCb && dockCb.checked ? "1" : "0");
+      url.searchParams.set("inf", infCb && infCb.checked ? "1" : "0");
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+
+    function renderParty() {
+      for (var i = 0; i < sizeBtns.length; i++) {
+        var s = parseInt(sizeBtns[i].getAttribute("data-party-size") || "1", 10);
+        sizeBtns[i].classList.toggle("is-active", s === currentSize);
+        sizeBtns[i].setAttribute("aria-pressed", s === currentSize ? "true" : "false");
+      }
+      var hasDock = !!(dockCb && dockCb.checked);
+      var hasInf = !!(infCb && infCb.checked);
+      var carryText = hasInf
+        ? "Full step in 1 trip (owner) + " + ((currentSize - 1) * 8) + " units (friends)"
+        : String(currentSize * 8) + " units / wave (" + currentSize + " x 8 cap)";
+      var minRobux = (hasDock ? 49 : 0) + (hasInf ? 199 : 0);
+      var robuxLabel = " (F2P party)";
+      if (hasDock && hasInf) {
+        robuxLabel = " (Boat Dock + Infinite Storage)";
+      } else if (hasDock) {
+        robuxLabel = " (1 owner shares Boat Dock)";
+      } else if (hasInf) {
+        robuxLabel = " (1 owner has Infinite Storage)";
+      }
+      var robuxText = "R$ " + minRobux + robuxLabel;
+
+      if (carryEl) carryEl.textContent = carryText;
+      if (robuxEl) robuxEl.textContent = robuxText;
+      if (rolesEl) {
+        var extra = hasInf && currentSize > 1
+          ? " Tip: Put the Infinite Storage owner on beach supply runs so teammates never leave the tunnel."
+          : (hasDock ? " Boat Dock tip: Only one party member needs to buy Boat Dock (49 R$) for everyone to build and sail the boat." : "");
+        rolesEl.textContent = (ROLES[currentSize] || ROLES[4]) + extra;
+      }
+      syncPartyUrl();
+    }
+
+    for (var b = 0; b < sizeBtns.length; b++) {
+      sizeBtns[b].addEventListener("click", function (ev) {
+        var s = parseInt(ev.currentTarget.getAttribute("data-party-size") || "4", 10);
+        if (s >= 1 && s <= 4) {
+          currentSize = s;
+          renderParty();
+        }
+      });
+    }
+    if (dockCb) dockCb.addEventListener("change", renderParty);
+    if (infCb) infCb.addEventListener("change", renderParty);
+    if (shareBtn) {
+      shareBtn.addEventListener("click", function () {
+        safeCopyText(window.location.href, function (ok) {
+          if (statusEl) {
+            statusEl.textContent = ok
+              ? "Co-op plan link copied (zero-storage URL)."
+              : "Copy manually from your browser address bar.";
+          }
+        });
+      });
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var rawParty = (params.get("party") || "").trim();
+    if (/^[1-4]$/.test(rawParty)) currentSize = parseInt(rawParty, 10);
+    if (dockCb && params.get("dock") === "1") dockCb.checked = true;
+    if (infCb && params.get("inf") === "1") infCb.checked = true;
+    renderParty();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
     initCodeCopy();
     initDatabaseFilters();
     initPassCalculator();
+    initPartyPlanner();
   });
 })();

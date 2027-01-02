@@ -55,7 +55,7 @@ def verify_js_zero_storage() -> None:
 
 def verify_pages() -> None:
     pages = PAGES_DATA["pages"]
-    require(len(pages) == 8, f"Expected 8 pages, got {len(pages)}")
+    require(len(pages) == 9, f"Expected 9 pages, got {len(pages)}")
 
     seen_titles: set[str] = set()
     seen_descs: set[str] = set()
@@ -140,18 +140,19 @@ def verify_pages() -> None:
         require("/#more-games" in f_links, f"Footer missing /#more-games in {rel}")
         require("/privacy/#build-a-secret-base" in f_links, f"Footer missing privacy anchor in {rel}")
 
-        # Ad isolation check (strict 6-unit createAd set & order check + 3 content slots)
+        # Ad isolation check (strict 6-unit createAd set & order check + exact 3 in-content slots matching createAd targets)
         is_plain = bool(page.get("plain"))
         has_nitro = "s.nitropay.com/ads-2368.js" in html
         create_ads = re.findall(r"createAd\('([^']+)'", html)
-        slots = re.findall(r'id="(heartopia_content_[123])"', html)
+        slots = re.findall(r'<div\s+id="(heartopia_in_content(?:_[23])?)"\s+class="bsb-ad-slot"></div>', html)
         if is_plain:
             require(not has_nitro and not create_ads and not slots, f"Trust page {rel} must have ZERO ad scripts/slots")
         else:
             require(has_nitro, f"Regular page {rel} missing NitroPay loader")
             ref_ads = re.findall(r"createAd\('([^']+)'", (ROOT / "loftia/fishing/index.html").read_text(encoding="utf-8"))
             require(len(create_ads) == 6 and create_ads == ref_ads, f"createAd sequence mismatch in {rel}: {create_ads} != {ref_ads}")
-            require(slots == ["heartopia_content_1", "heartopia_content_2", "heartopia_content_3"], f"Expected 3 ordered ad slots in {rel}, got {slots}")
+            expected_slots = [u for u in create_ads if u.startswith("heartopia_in_content")]
+            require(slots == expected_slots, f"In-content slot IDs mismatch createAd targets in {rel}: {slots} != {expected_slots}")
 
         # JSON-LD parse & exact 1:1 visible FAQ text consistency
         ld_blocks = re.findall(r'<script type="application/ld\+json">([\s\S]*?)</script>', html)
@@ -304,6 +305,93 @@ const s2 = runAppWithSearch(clearedUrl.search);
 if (s2.totalEl.textContent !== 'R$ 0' || s2.optEl.textContent !== 'R$ 0' || s2.cbs.some(c => c.checked)) {
   throw new Error('A01 ?passes=none reload failed: ' + s2.totalEl.textContent);
 }
+
+// Verify #party-planner URL roundtrip (?party=3&dock=1&inf=0)
+function runPartyWithSearch(search) {
+  let currentUrl = 'https://heartopia.life/build-a-secret-base/multiplayer-party-guide/' + search;
+  const listeners = {};
+  const elsById = {};
+  const makeEl = (id, props) => {
+    const el = Object.assign({ id, textContent: '', value: '', checked: false, listeners: {},
+      addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); },
+      dispatch(ev) { (this.listeners[ev] || []).forEach(fn => fn({ currentTarget: this })); },
+      getAttribute(k) { return this[k] || ''; },
+      setAttribute(k, v) { this[k] = v; },
+      classList: { toggle() {}, add() {}, remove() {}, contains() { return false; } }
+    }, props || {});
+    if (id) elsById[id] = el;
+    return el;
+  };
+  const btns = [1, 2, 3, 4].map(n => makeEl('', { 'data-party-size': String(n) }));
+  const dockCb = makeEl('party-opt-dock');
+  const infCb = makeEl('party-opt-inf');
+  const carryEl = makeEl('party-carry-out');
+  const robuxEl = makeEl('party-robux-out');
+  const rolesEl = makeEl('party-roles-out');
+  const shareBtn = makeEl('party-share-btn');
+  const statusEl = makeEl('party-share-status');
+  makeEl('party-planner', {
+    querySelectorAll(sel) { return sel.includes('data-party-size') ? btns : []; }
+  });
+  const win = {
+    location: new URL(currentUrl),
+    history: { replaceState(_s, _t, u) { currentUrl = new URL(u, 'https://heartopia.life').href; win.location = new URL(currentUrl); } },
+    addEventListener() {},
+    setTimeout(fn) { fn(); }
+  };
+  const doc = {
+    addEventListener(ev, fn) { (listeners[ev] = listeners[ev] || []).push(fn); },
+    getElementById(id) { return elsById[id] || null; },
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
+    createElement() { return makeEl(''); },
+    body: { appendChild() {}, removeChild() {} },
+    execCommand() { return true; }
+  };
+  const sandbox = { window: win, document: doc, navigator: {}, URL, URLSearchParams, Math, parseInt, isNaN, Object, Array, String };
+  vm.runInNewContext(code, sandbox);
+  (listeners['DOMContentLoaded'] || []).forEach(fn => fn());
+  return { btns, dockCb, infCb, carryEl, robuxEl, rolesEl, getUrl: () => currentUrl };
+}
+const p1 = runPartyWithSearch('');
+p1.btns[2].dispatch('click');
+p1.dockCb.checked = true;
+p1.dockCb.dispatch('change');
+const pUrl = new URL(p1.getUrl());
+if (pUrl.searchParams.get('party') !== '3' || pUrl.searchParams.get('dock') !== '1') {
+  throw new Error('Party planner URL sync failed: ' + p1.getUrl());
+}
+const p2 = runPartyWithSearch(pUrl.search);
+if (!p2.carryEl.textContent.includes('24 units') || !p2.robuxEl.textContent.includes('R$ 49')) {
+  throw new Error('Party planner reload failed: ' + p2.carryEl.textContent + ' | ' + p2.robuxEl.textContent);
+}
+// B02 guards: malformed party params fall back to 4; all 16 combos produce exact carry & non-misleading labels
+for (const bad of ['?party=2junk', '?party=2.9', '?party=0', '?party=9']) {
+  const pb = runPartyWithSearch(bad);
+  if (new URL(pb.getUrl()).searchParams.get('party') !== '4') {
+    throw new Error('B02 malformed party accepted: ' + bad + ' -> ' + pb.getUrl());
+  }
+}
+for (let n = 1; n <= 4; n++) {
+  for (const d of [0, 1]) {
+    for (const inf of [0, 1]) {
+      const pr = runPartyWithSearch(`?party=${n}&dock=${d}&inf=${inf}`);
+      const expRobux = d * 49 + inf * 199;
+      if (!pr.robuxEl.textContent.startsWith('R$ ' + expRobux + ' ')) {
+        throw new Error(`B02 robux mismatch for ${n}/${d}/${inf}: ${pr.robuxEl.textContent}`);
+      }
+      if (expRobux > 0 && pr.robuxEl.textContent.includes('F2P')) {
+        throw new Error(`B02 paid combo mislabeled F2P for ${n}/${d}/${inf}: ${pr.robuxEl.textContent}`);
+      }
+      if (inf === 0 && !pr.carryEl.textContent.startsWith(`${n * 8} units`)) {
+        throw new Error(`B02 carry mismatch for ${n}/${d}/${inf}: ${pr.carryEl.textContent}`);
+      }
+      if (inf === 1 && !pr.carryEl.textContent.includes(`+ ${(n - 1) * 8} units`)) {
+        throw new Error(`B02 inf carry mismatch for ${n}/${d}/${inf}: ${pr.carryEl.textContent}`);
+      }
+    }
+  }
+}
 """
     proc = subprocess.run(["node", "-e", node_script], cwd=str(ROOT), capture_output=True, text=True)
     require(proc.returncode == 0, f"Node VM 4096-subset calculator check failed: {proc.stderr or proc.stdout}")
@@ -314,7 +402,7 @@ def main() -> int:
     verify_calculator_truth_table()
     verify_pages()
     verify_sitemap_and_privacy()
-    print("PASS check_build_a_secret_base.py (8 pages, zero-storage JS, B01/A01 calculator guard, 6-unit Nitro/trust ads, exact FAQPage, anchors, sitemap, privacy)")
+    print("PASS check_build_a_secret_base.py (9 pages, zero-storage JS, B01/A01 calculator + party planner guard, 6-unit Nitro/trust ads, exact FAQPage, anchors, sitemap, privacy)")
     return 0
 
 

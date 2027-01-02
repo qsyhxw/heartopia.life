@@ -149,10 +149,11 @@ def render_header(current_slug: str) -> str:
 
 
 def render_footer() -> str:
-    # 5-block footer with 18 links (strictly within 15-25 links, includes /#more-games & /privacy/#build-a-secret-base)
+    # 5-block footer with 19 links (strictly within 15-25 links, includes /#more-games & /privacy/#build-a-secret-base)
     core_links = [
         ("/build-a-secret-base/", "Build a Secret Base Hub"),
         ("/build-a-secret-base/beginner-guide/", "Beginner Guide & Controls"),
+        ("/build-a-secret-base/multiplayer-party-guide/", "Multiplayer & Party Co-op"),
         ("/build-a-secret-base/codes-and-free-rewards/", "Codes Status & Free Rewards"),
         ("/build-a-secret-base/bombs-and-upgrades/", "Bomb Shop & Digging Speed"),
     ]
@@ -385,16 +386,15 @@ def render_hub_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         f'{hero_img}'
         '<div class="bsb-hero-cap">'
         f'<span>Place ID {esc(PAGES_DATA["place_id"])} &middot; {esc(snap["party_size"])} Player Parties</span>'
-        f'<span>Live Snapshot: {esc(snap["playing"])} playing &middot; {esc(snap["visits"])} visits</span>'
+        f'<span>Jan 2, 2027 Snapshot: {esc(snap["playing"])} playing &middot; {esc(snap["visits"])} visits</span>'
         '</div></div></div></section>'
         '<div class="bsb-wrap bsb-hub-main">'
-        '<section id="start-here" class="bsb-section" style="margin-top:0">'
+        '<section id="start-here" class="bsb-section" style="margin-top:0" data-hub-entries>'
         '<h2>Core Guides &amp; Interactive Tools</h2>'
-        '<div data-hub-entries>'
         f'<div class="bsb-entries-featured">{"".join(card_html(c) for c in featured_cards)}</div>'
         f'<div class="bsb-entries-grid">{"".join(card_html(c) for c in regular_cards)}</div>'
-        '</div></section>'
-        f'{ad_slot("heartopia_content_1")}'
+        '</section>'
+        f'{ad_slot("heartopia_in_content")}'
         '<section id="live-preview" class="bsb-preview-band">'
         '<div class="bsb-preview-head">'
         '<h2>Live Store Snapshot: Best-Value Passes &amp; Savings Check</h2>'
@@ -409,7 +409,7 @@ def render_hub_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         '<h2>Latest Verified Updates</h2>'
         f'<div class="bsb-updates-list">{"".join(updates_html)}</div>'
         '</section>'
-        f'{ad_slot("heartopia_content_2")}'
+        f'{ad_slot("heartopia_in_content_2")}'
         '<section id="about-game" class="bsb-section">'
         '<h2>How Build a Secret Base Works (Official Experience Facts)</h2>'
         '<div class="bsb-card-grid">'
@@ -422,7 +422,7 @@ def render_hub_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         f'<p>Several Roblox games share similar titles (such as <em>Secret Base Tycoon</em> or <em>Build a Base and Steal</em>). This wiki specifically covers <strong>Build a Secret Base</strong> by <a href="{esc(PAGES_DATA["group_url"])}" target="_blank" rel="noopener noreferrer">project #a</a> on <a href="{esc(PAGES_DATA["roblox_url"])}" target="_blank" rel="noopener noreferrer">Roblox (Place ID 99114191936317)</a>.</p>'
         '</article>'
         '</div></section>'
-        f'{ad_slot("heartopia_content_3")}'
+        f'{ad_slot("heartopia_in_content_3")}'
         f'{faq_html}'
         '</div>'
     )
@@ -454,11 +454,16 @@ def render_beginner_page(page: dict) -> tuple[str, list[dict]]:
         for s in PAGES_DATA["build_steps"]
     )
 
+    harbor_rows = "".join(
+        f'<tr><td><strong>{esc(h["name"])}</strong></td><td>{esc(h["location"])}</td><td>{esc(h["function"])}</td></tr>'
+        for h in PAGES_DATA["harbor_facilities"]
+    )
+
     action_strip = render_action_strip([
-        ("Check 0-Code Status", "Claim $100 + Class & free Gems", "/build-a-secret-base/codes-and-free-rewards/"),
-        ("Bomb Shop Guide", "50-Gem 5-stud Bomb for Step 4", "/build-a-secret-base/bombs-and-upgrades/"),
-        ("Robux Pass Calculator", "Check Speed & Builder Bot ROI", "/build-a-secret-base/game-passes-calculator/?preset=budget-starter#pass-calculator"),
-        ("Jan 1 Boat Dock", "New 49 R$ sea tunnel & boat", "/build-a-secret-base/boat-dock-and-blueprints/"),
+        ("Multiplayer & Co-op", "Yellow 1/1 vs cyan 4-player pads", "/build-a-secret-base/multiplayer-party-guide/"),
+        ("Check 0-Code Status", "40 Gems + $100 & Class freebies", "/build-a-secret-base/codes-and-free-rewards/"),
+        ("Bomb Shop Guide", "2 timer ticks to 1st 50-Gem Bomb", "/build-a-secret-base/bombs-and-upgrades/"),
+        ("Robux Pass Calculator", "Regional prices & overlap check", "/build-a-secret-base/game-passes-calculator/?preset=budget-starter#pass-calculator"),
     ])
 
     body = (
@@ -472,11 +477,11 @@ def render_beginner_page(page: dict) -> tuple[str, list[dict]]:
         '<p class="bsb-box-title">First 30 Minutes: 7-Step Starter Checklist</p>'
         '<ol class="bsb-step-list" style="margin-bottom:0">'
         '<li><strong>Claim the free Harbor bag first:</strong> Join the project #a Roblox community, like the game, and walk over the glowing <strong>JOIN + LIKE FREE ($100 + Class)</strong> bag on the beach before starting a run.</li>'
-        '<li><strong>Check the Classes booth and launch a 1-4 player party:</strong> Step onto any 0/4 Create a Party pad, choose 1-4 players (or hit green <strong>START NOW</strong> for solo), and load onto your island.</li>'
-        '<li><strong>Learn key V immediately on PC:</strong> First-person digging locks your cursor; tap <strong>V</strong> whenever you need to click Shop, Upgrades, Daily, or the hourglass Claim button.</li>'
+        '<li><strong>Check the Classes booth and launch a 1-4 player party:</strong> Step onto a yellow <strong>1/1</strong> pad for instant solo or a cyan <strong>0/4</strong> pad for co-op (see our <a href="/build-a-secret-base/multiplayer-party-guide/">Multiplayer &amp; Party Guide</a>), then ride the escape rowboat to your island.</li>'
+        '<li><strong>Learn key V on PC (or Hold on mobile):</strong> First-person PC digging locks your cursor—tap <strong>V</strong> whenever you need to click Shop, Upgrades, Daily, or CLAIM!. Mobile players use the dedicated bottom-right <strong>Hold</strong> button and tap HUD menus directly.</li>'
         '<li><strong>Place Lights on Step 02 using cyan outlines:</strong> Grab up to 8 Lights from the beach crates and click each glowing cyan wall frame inside your entry tunnel.</li>'
-        '<li><strong>Follow the green highlight on Step 03 and Step 04:</strong> Only mine blocks inside the green zone (<em>Follow the slope</em>, then <em>Hollow out the hall</em>) so you finish steps faster and trigger the free timed Builder Bot helper.</li>'
-        '<li><strong>Spend your first 50 passive Gems on a Bomb:</strong> Press <strong>B</strong>, open the <strong>Bombs</strong> tab, buy a 5-stud Bomb for 50 Gems, equip key <strong>2</strong>, and blast the Step 4 hall rock face.</li>'
+        '<li><strong>Maximize the free 1:24 Builder Bot on Steps 03-04:</strong> Mine only blocks inside the green zone (<em>Follow the slope</em>, then <em>Hollow out the hall</em>) so your early free Builder Bot trial (~1:24) helps dig the entire slope. Skip the <strong>R (Skip step)</strong> Robux button early so you do not lose Cash ticks.</li>'
+        '<li><strong>Turn your 40 starting Gems into a 50-Gem Bomb:</strong> New runs start with <strong>40 Gems</strong> and add <strong>+5 Gems</strong> per short timer cycle. After two ticks, press <strong>B &rarr; Bombs</strong>, buy a 5-stud Bomb for 50 Gems, equip key <strong>2</strong>, and blast Step 4 rock.</li>'
         '<li><strong>Hold Shift on 8-plank Timber runs:</strong> Default carry capacity is 8 units per trip (<em>Timber 0/8</em>). Sprint between beach supply pallets and underground rooms, then spend Cash under <strong>U (Upgrades)</strong>.</li>'
         '</ol>'
         '</div>'
@@ -489,18 +494,22 @@ def render_beginner_page(page: dict) -> tuple[str, list[dict]]:
         '<a href="#faq">FAQ</a>'
         '</nav>'
         '<section id="pc-controls" class="bsb-section">'
-        '<h2>PC Controls &amp; HUD Hotkeys</h2>'
-        '<p>Build a Secret Base locks your mouse in first-person digging mode so you can aim accurately at underground voxel faces. Use these verified hotkeys to move through menus and tools without getting stuck:</p>'
+        '<h2>PC &amp; Mobile Controls + HUD Hotkeys</h2>'
+        '<p>On PC, Build a Secret Base locks your mouse in first-person digging mode so you can aim cleanly at underground blocks—press <strong>V</strong> to toggle cursor lock anytime. On mobile touchscreens, use the dedicated bottom-right <strong>Hold</strong> button to swing your Pickaxe continuously and tap Shop, Upgrades, Daily, or Bomb shop directly without unlocking a cursor.</p>'
         '<div class="bsb-table-wrap"><table class="bsb-table">'
         '<thead><tr><th class="col-nowrap">Key</th><th>Action</th><th>Why It Matters</th></tr></thead>'
         f'<tbody>{controls_rows}</tbody>'
         '</table></div>'
         f'{figure_frame("/assets/build-a-secret-base/frames/step3-dig-slope-hud.webp", "Step 3 Follow the slope underground HUD showing green dig blocks, PC hotkeys B Shop, T Rewards, Shift Sprint, U Upgrades, V Unlock mouse, and 1-4 hotbar", "Step 3 (Follow the slope, 23%): underground HUD showing the bright green dig boundary, pickaxe, 1-4 hotbar, and PC hotkey labels (B, T, Shift, U, V).", loading="eager")}'
         '</section>'
-        f'{ad_slot("heartopia_content_1")}'
+        f'{ad_slot("heartopia_in_content")}'
         '<section id="harbor-lobby" class="bsb-section">'
-        '<h2>Harbor Lobby, Classes &amp; 1-4 Player Parties</h2>'
-        '<p>Every session starts on the Harbor beach. You can check the <strong>Cash Earned</strong> and <strong>Pieces Placed</strong> leaderboards on the left, browse the <strong>Shop</strong> and <strong>Classes</strong> booths on the right, and group up with 1 to 4 players on the glowing launch pads. If you prefer solo progress without waiting for random teammates, select <strong>1</strong> in the Create Party popup or click <strong>START NOW</strong>.</p>'
+        '<h2>Harbor Lobby Facilities, Leaderboards &amp; 1-4 Player Parties</h2>'
+        '<p>Every session starts on the Harbor beach with <strong>40 Gems</strong> ready in your HUD. Before boarding the rowboat escape intro, visit the free reward bag and review every interactive zone in Harbor (for full squad role splits and pass sharing, open our <a href="/build-a-secret-base/multiplayer-party-guide/">Multiplayer &amp; Party Guide</a>):</p>'
+        '<div class="bsb-table-wrap"><table class="bsb-table">'
+        '<thead><tr><th>Harbor Zone</th><th>Where to Find It</th><th>What It Does</th></tr></thead>'
+        f'<tbody>{harbor_rows}</tbody>'
+        '</table></div>'
         '<div class="bsb-media-grid">'
         f'{figure_frame("/assets/build-a-secret-base/frames/harbor-party-lobby.webp", "Harbor lobby beach showing Shop and Classes booths, Infinite Storage display, Cash and Pieces leaderboards, and the green START NOW launch button", "Harbor lobby showing Shop and Classes booths, Cash and Pieces leaderboards, and the green START NOW launch pad.")}'
         f'{figure_frame("/assets/build-a-secret-base/frames/create-party-slots.webp", "Create Party modal popup displaying selectable 1, 2, 3, and 4 player buttons with a green Confirm button", "Create Party popup displaying selectable 1, 2, 3, and 4 player slots with a green Confirm button.")}'
@@ -518,7 +527,7 @@ def render_beginner_page(page: dict) -> tuple[str, list[dict]]:
         f'{figure_frame("/assets/build-a-secret-base/frames/step7-collect-timber.webp", "Island beach supply pallets showing Collect timber prompt with Timber 0 of 8 counter next to white tile stacks and yellow light crates", "Island beach supply pallets showing Collect timber (Timber 0/8 counter) alongside white tile stacks and light crates.")}'
         '</div>'
         '</section>'
-        f'{ad_slot("heartopia_content_2")}'
+        f'{ad_slot("heartopia_in_content_2")}'
         '<section id="common-mistakes" class="bsb-section">'
         '<h2>5 Beginner Mistakes That Slow Down Your First Base</h2>'
         '<div class="bsb-card-grid">'
@@ -529,7 +538,7 @@ def render_beginner_page(page: dict) -> tuple[str, list[dict]]:
         '</div>'
         f'<p>Need the exact store link to join the right experience? Launch <a href="{esc(PAGES_DATA["roblox_url"])}" target="_blank" rel="noopener noreferrer">Build a Secret Base on Roblox (Place ID 99114191936317)</a>.</p>'
         '</section>'
-        f'{ad_slot("heartopia_content_3")}'
+        f'{ad_slot("heartopia_in_content_3")}'
         f'{faq_html}'
         f'{render_related(page["related"])}'
         '</div>'
@@ -622,7 +631,7 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         f'{action_strip}'
         '<nav class="bsb-toc" aria-label="On this page">'
         '<a href="#fake-codes">Why SECRETBASE Fails</a>'
-        '<a href="#free-rewards">5 Real Free Reward Channels</a>'
+        '<a href="#free-rewards">7 Real Free Reward Channels</a>'
         '<a href="#how-to-claim">How to Claim Harbor Freebies</a>'
         '<a href="#official-tracking">Where Official Codes Will Appear</a>'
         '<a href="#faq">FAQ</a>'
@@ -635,17 +644,17 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         f'<tbody>{fake_rows}</tbody>'
         '</table></div>'
         '</section>'
-        f'{ad_slot("heartopia_content_1")}'
+        f'{ad_slot("heartopia_in_content")}'
         '<section id="free-rewards" class="bsb-section">'
-        '<h2>5 Free Reward Channels That Actually Work Right Now</h2>'
-        '<p>Even without a promo code menu, free-to-play builders can stack five in-game reward sources from minute one:</p>'
+        '<h2>7 Free Reward Channels That Actually Work Right Now</h2>'
+        '<p>Even without a promo code menu, free-to-play builders can stack seven verified zero-Robux reward and update channels from minute one—starting with the <strong>40 Gems</strong> already waiting in your Harbor HUD:</p>'
         '<div class="bsb-table-wrap"><table class="bsb-table">'
         '<thead><tr><th>Source</th><th>Reward</th><th>Location</th><th>How to Unlock</th><th class="col-nowrap">Cadence</th></tr></thead>'
         f'<tbody>{free_rows}</tbody>'
         '</table></div>'
         f'{figure_frame("/assets/build-a-secret-base/frames/harbor-free-join-reward.webp", "Harbor beach showing the glowing JOIN + LIKE FREE $100 + CLASS reward bag, Daily crate icon, Classes button, and 0/4 Create a Party pads", "Harbor beach showing the JOIN + LIKE FREE ($100 + CLASS) reward bag, Daily crate icon, Classes button, and 0/4 party pads.", loading="eager")}'
         '</section>'
-        f'{ad_slot("heartopia_content_2")}'
+        f'{ad_slot("heartopia_in_content_2")}'
         '<section id="how-to-claim" class="bsb-section">'
         '<h2>How to Claim Every Free Reward in 2 Minutes</h2>'
         '<ol class="bsb-step-list">'
@@ -661,7 +670,7 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         '<h2>Where New Official Codes Will Be Posted</h2>'
         f'<p>If project #a adds a code redemption menu in an upcoming patch, official codes will appear on the <a href="{esc(PAGES_DATA["roblox_url"])}" target="_blank" rel="noopener noreferrer">Build a Secret Base Roblox experience page</a> and the project #a community shout. We track the official Roblox Games API description for Universe ID <code>10790356186</code> daily and will convert the top table into one-click Copy buttons as soon as a real code launches.</p>'
         '</section>'
-        f'{ad_slot("heartopia_content_3")}'
+        f'{ad_slot("heartopia_in_content_3")}'
         f'{faq_html}'
         f'{render_related(page["related"])}'
         '</div>'
@@ -729,11 +738,22 @@ def render_passes_calculator_page(page: dict) -> tuple[str, list[dict]]:
             '</tr>'
         )
 
+    timed_rows = "".join(
+        f'<tr><td><strong>{esc(tb["name"])}</strong></td><td class="col-nowrap">{esc(tb["observed_price"])}</td>'
+        f'<td class="col-nowrap">{esc(tb["duration"])}</td><td>{esc(tb["permanent_alt"])}</td><td>{esc(tb["break_even"])}</td></tr>'
+        for tb in PAGES_DATA["timed_boosts"]
+    )
+    regional_rows = "".join(
+        f'<tr><td><strong>{esc(rp["item"])}</strong></td><td class="col-nowrap">{esc(rp["api_price"])}</td>'
+        f'<td>{esc(rp["observed_ingame"])}</td><td>{esc(rp["note"])}</td></tr>'
+        for rp in PAGES_DATA["regional_pricing_examples"]
+    )
+
     action_strip = render_action_strip([
         ("Budget Starter (78 R$)", "Pre-load Speed + Builder Bot", "/build-a-secret-base/game-passes-calculator/?preset=budget-starter#pass-calculator"),
         ("Solo Max (576 R$)", "Zero-overlap endgame combo", "/build-a-secret-base/game-passes-calculator/?preset=solo-max#pass-calculator"),
-        ("Boat Dock & Vaults", "Deep Sea Vault & 5 API passes", "/build-a-secret-base/boat-dock-and-blueprints/"),
-        ("Free 50-Gem Bombs", "Speed up digging for 0 Robux", "/build-a-secret-base/bombs-and-upgrades/"),
+        ("Co-op Pass Sharing", "Which passes share with friends", "/build-a-secret-base/multiplayer-party-guide/#pass-sharing"),
+        ("Regional & Timed ROI", "Why in-game prices can look lower", "#regional-and-timed"),
     ])
 
     body = (
@@ -776,7 +796,7 @@ def render_passes_calculator_page(page: dict) -> tuple[str, list[dict]]:
         '</aside>'
         '</div></div>'
         '</section>'
-        f'{ad_slot("heartopia_content_1")}'
+        f'{ad_slot("heartopia_in_content")}'
         '<section id="pass-database" class="bsb-section">'
         '<h2>All 12 Live Game Passes (Searchable Database)</h2>'
         '<p>Data: Roblox Game Passes API for Universe ID <code>10790356186</code> (live store export). All 12 live rows use their official in-game pass badges and exact store pricing.</p>'
@@ -807,7 +827,7 @@ def render_passes_calculator_page(page: dict) -> tuple[str, list[dict]]:
         f'<tbody>{"".join(live_rows)}</tbody>'
         '</table></div>'
         '</section>'
-        f'{ad_slot("heartopia_content_2")}'
+        f'{ad_slot("heartopia_in_content_2")}'
         '<section id="off-sale-passes" class="bsb-section">'
         '<h2>6 Off-Sale Pass Records in the Roblox API</h2>'
         '<p>Older external tracker snapshots still quote R$1,548 total because they listed <strong>Deep Sea Vault</strong> at 199 R$ while omitting <strong>Boat Dock</strong> (49 R$). In the January 2, 2027 Roblox API snapshot, Boat Dock is live and six pass records are marked <code>isForSale: false</code>:</p>'
@@ -816,9 +836,23 @@ def render_passes_calculator_page(page: dict) -> tuple[str, list[dict]]:
         '<thead><tr><th>Pass Name</th><th class="col-nowrap">Status</th><th class="col-nowrap">Category</th><th>Official API Description</th><th>Current Alternative</th></tr></thead>'
         f'<tbody>{"".join(off_sale_rows)}</tbody>'
         '</table></div>'
-        f'<p>Want details on how the live Boat Dock and off-sale blueprints work in co-op? Read our <a href="/build-a-secret-base/boat-dock-and-blueprints/">Boat Dock &amp; Blueprints Guide</a> or check the live store tab on <a href="{esc(PAGES_DATA["roblox_url"])}" target="_blank" rel="noopener noreferrer">Roblox</a>.</p>'
+        f'<p>Want details on how the live Boat Dock and off-sale blueprints work in co-op? Read our <a href="/build-a-secret-base/boat-dock-and-blueprints/">Boat Dock &amp; Blueprints Guide</a>, check the <a href="/build-a-secret-base/multiplayer-party-guide/#pass-sharing">Co-op Pass Sharing Matrix</a>, or verify live store tags on <a href="{esc(PAGES_DATA["roblox_url"])}" target="_blank" rel="noopener noreferrer">Roblox</a>.</p>'
         '</section>'
-        f'{ad_slot("heartopia_content_3")}'
+        '<section id="regional-and-timed" class="bsb-section">'
+        '<h2>Observed In-Game Pricing &amp; Timed Boosts vs Permanent Passes</h2>'
+        '<p>Two common surprises catch players off guard in-game: observed HUD prompts can show different Robux prices than the global Roblox API base price (possibly due to Roblox regional pricing or in-game dynamic offers), and temporary single-run boosts (like 15-minute 3x digging or step skips) cost more than permanent passes if you play multiple islands.</p>'
+        '<h3>Observed In-Game HUD Prompts vs API Base Prices</h3>'
+        '<div class="bsb-table-wrap"><table class="bsb-table">'
+        '<thead><tr><th>Item</th><th class="col-nowrap">Roblox API Base Price</th><th>Observed In-Game Prompt</th><th>What to Check Before Buying</th></tr></thead>'
+        f'<tbody>{regional_rows}</tbody>'
+        '</table></div>'
+        '<h3>Timed Single-Run Boosts vs Permanent Pass Break-Even</h3>'
+        '<div class="bsb-table-wrap"><table class="bsb-table">'
+        '<thead><tr><th>Timed Option</th><th class="col-nowrap">Observed Cost</th><th class="col-nowrap">Duration</th><th>Permanent Alternative</th><th>Break-Even Verdict</th></tr></thead>'
+        f'<tbody>{timed_rows}</tbody>'
+        '</table></div>'
+        '</section>'
+        f'{ad_slot("heartopia_in_content_3")}'
         f'{faq_html}'
         f'{render_related(page["related"])}'
         '</div>'
@@ -881,6 +915,7 @@ def render_bombs_page(page: dict) -> tuple[str, list[dict]]:
         f'{action_strip}'
         '<nav class="bsb-toc" aria-label="On this page">'
         '<a href="#bomb-shop-ui">How Bomb Shop Works</a>'
+        '<a href="#gem-bomb-cycle">40 Starting Gems &amp; Free OP Drill</a>'
         '<a href="#step4-excavation">Step 4 Hollow Out the Hall Strategy</a>'
         '<a href="#carry-bottleneck">Solving the 8-Item Carry Bottleneck</a>'
         '<a href="#upgrades-priority">Upgrade &amp; Tool Priority</a>'
@@ -892,13 +927,19 @@ def render_bombs_page(page: dict) -> tuple[str, list[dict]]:
         f'{figure_frame("/assets/build-a-secret-base/frames/bomb-shop-menu.webp", "In-game SHOP Bombs tab listing Bomb 5 stud radius for 50 gems, Golden Bomb 8 stud radius for 19 Robux, and Nuke 14 stud radius for 199 Robux", "SHOP -> Bombs tab showing Bomb (5 stud radius, 50 gems, Owned 2), Golden Bomb (8 stud radius, 19 Robux, Owned 0), and Nuke (14 stud radius, 199 Robux, Owned 0).", loading="eager")}'
         '<p>By geometric cross-sectional blast area (proportional to radius squared, <code>r&sup2; / 25</code>), a Golden Bomb has a <strong>2.56x</strong> cross-section ratio (64 vs 25) and a Nuke has a <strong>7.84x</strong> cross-section ratio (196 vs 25)&mdash;actual blocks cleared per detonation still depend on tunnel walls and remaining target blocks. Because passive Gems regenerate automatically during normal play, chaining 50-Gem Bombs gives repeatable free excavation across every island run.</p>'
         '</section>'
-        f'{ad_slot("heartopia_content_1")}'
+        '<section id="gem-bomb-cycle" class="bsb-section">'
+        '<h2>40 Starting Gems, +5 Timer &amp; Timed Boost Math</h2>'
+        '<p>You do not have to grind from zero Gems for your first explosive. Fresh sessions spawn in Harbor with <strong>40 Gems</strong>, and the bottom-left island Gems bar automatically pays <strong>+5 Gems</strong> per short countdown cycle—meaning just two passive ticks (plus any Playtime Hourglass <strong>CLAIM!</strong> chest) unlock your first <strong>50-Gem Bomb</strong> right as Step 4 opens.</p>'
+        '<p>During early excavation, you will also spot timed boost prompts such as the underground <strong>OP DRILL</strong> trial countdown (0:47 observed), <strong>OP Drill 15 SEC (3 R$, Ends on leave)</strong>, and <strong>Dig 3x faster (15 min, 9 R$)</strong>. Always use the free trial and 50-Gem Bombs first; buying 17 timed 9 R$ boosts (153 R$) already exceeds permanent <strong>Turbo Tools (149 R$)</strong>, which covers digging, fitting, and sawing permanently.</p>'
+        f'{figure_frame("/assets/build-a-secret-base/frames/mobile-coop-digging.webp", "First-person mobile Step 04 view with one visible teammate by the green dig blocks, showing the +5 Gems countdown bar at 81 Gems, Bomb shop 50 gems wall sign, OP Drill 15 SEC 3 Robux prompt, Skip step 19 Robux, and bottom-right Hold button", "First-person mobile Step 04 view with one visible teammate (@hazez756), showing the +5 Gems countdown bar (81 Gems), Bomb shop 50 gems sign, OP Drill 15 SEC (3 R$, Ends on leave) prompt, and Hold dig button.")}'
+        '</section>'
+        f'{ad_slot("heartopia_in_content")}'
         '<section id="step4-excavation" class="bsb-section">'
         '<h2>Step 4 Strategy: Clearing &ldquo;Hollow Out the Hall&rdquo; Fast</h2>'
         '<p>Step 03 (<em>Follow the slope</em>) is narrow enough to clear smoothly with your starter Pickaxe, especially while the timed free <strong>Builder Bot</strong> assists nearby. Step 04 (<em>Hollow out the hall</em>) opens into a much wider subterranean chamber where hand-mining slows down sharply. Save your passive Gems from Steps 1-3, buy 1 to 2 standard Bombs at the start of Step 4, equip slot <strong>2</strong>, and detonate directly against the center of the green dig face so the full 5-stud radius hits target blocks.</p>'
         f'{figure_frame("/assets/build-a-secret-base/frames/step4-hollow-hall-drill.webp", "Step 4 Hollow out the hall underground cavern at 41 percent showing the pickaxe, 4-slot bomb hotbar, OP DRILL 0:47 overlay, Infinite Storage prompt, and Builder Bot timer", "Step 4 (Hollow out the hall, 41%): underground chamber showing the pickaxe, 4-slot bomb hotbar, OP DRILL 0:47 prompt, and Builder Bot timer.")}'
         '</section>'
-        f'{ad_slot("heartopia_content_2")}'
+        f'{ad_slot("heartopia_in_content_2")}'
         '<section id="carry-bottleneck" class="bsb-section">'
         '<h2>Beating the 8-Item Supply Carry Bottleneck (Steps 5-7+)</h2>'
         '<p>Once excavation finishes, your main slowdown shifts from digging speed to walking back and forth between the beach pallets and underground rooms. Base carry capacity is <strong>8 units per trip</strong> (shown at the bottom bar as <code>Lights 0/8</code> or <code>Timber 0/8</code>).</p>'
@@ -916,7 +957,7 @@ def render_bombs_page(page: dict) -> tuple[str, list[dict]]:
         '<li><strong>Skip timed Robux boosters and Nukes:</strong> Timed 15-minute boosts and 199 R$ Nukes expire after one run. Check exact permanent alternatives in our <a href="/build-a-secret-base/game-passes-calculator/">Game Passes Savings Calculator</a>.</li>'
         '</ol>'
         '</section>'
-        f'{ad_slot("heartopia_content_3")}'
+        f'{ad_slot("heartopia_in_content_3")}'
         f'{faq_html}'
         f'{render_related(page["related"])}'
         '</div>'
@@ -986,13 +1027,13 @@ def render_boat_dock_page(page: dict) -> tuple[str, list[dict]]:
         '</div>'
         '<p>Updated on January 1, 2027, <strong>Boat Dock</strong> extends the underground secret base loop all the way out to the ocean shoreline. Instead of stopping at interior rooms like swimming pools and gaming rooms, you dig a tunnel to the sea, construct a wooden dock and your own boat, and sail away.</p>'
         '<ul>'
-        '<li><strong>Party-friendly sharing:</strong> Official pass text confirms &ldquo;Yours forever, and your friends build too&rdquo;&mdash;only one player in your 1-4 player Harbor party needs to own Boat Dock for everyone to help construct the dock and boat.</li>'
+        '<li><strong>Party-friendly sharing:</strong> Official pass text confirms &ldquo;Yours forever, and your friends build too&rdquo;&mdash;only one player in your 1-4 player Harbor party needs to own Boat Dock for everyone to help construct the dock and boat (see full squad sharing rules in our <a href="/build-a-secret-base/multiplayer-party-guide/#pass-sharing">Multiplayer &amp; Party Guide</a>).</li>'
         '<li><strong>Best budget pairing:</strong> Pair Boat Dock (49 R$) with <strong>Speed (29 R$)</strong> and <strong>Builder Bot (49 R$)</strong> for a 127 R$ co-op setup—load it directly in our <a href="/build-a-secret-base/game-passes-calculator/?preset=coop-sea#pass-calculator">Robux Pass Calculator</a>.</li>'
         '</ul>'
         '</div>'
         f'{figure_frame("/assets/build-a-secret-base/frames/harbor-party-lobby.webp", "Harbor launch beach where 1 to 4 players group up on glowing party pads before starting an island run", "Harbor lobby beach showing party launch pads, Shop and Classes booths, and Cash/Pieces leaderboards.", loading="eager")}'
         '</section>'
-        f'{ad_slot("heartopia_content_1")}'
+        f'{ad_slot("heartopia_in_content")}'
         '<section id="deep-sea-vault" class="bsb-section">'
         '<h2>Deep Sea Vault Status in the Live API Snapshot</h2>'
         '<div class="bsb-card">'
@@ -1004,7 +1045,7 @@ def render_boat_dock_page(page: dict) -> tuple[str, list[dict]]:
         '<p>Its official description outlines a shared undersea vault blueprint featuring illuminated trim, ocean glass floors, and a vault display, while letting the crew keep the original blueprint. We monitor the official Roblox experience update timestamp daily and re-check the live pass catalog on the <a href="/build-a-secret-base/game-passes-calculator/#off-sale-passes">Game Passes page</a> whenever project #a ships an update.</p>'
         '</div>'
         '</section>'
-        f'{ad_slot("heartopia_content_2")}'
+        f'{ad_slot("heartopia_in_content_2")}'
         '<section id="off-sale-api-passes" class="bsb-section">'
         '<h2>5 Other Off-Sale Room Styles &amp; Utility Passes in the API</h2>'
         '<p>Beyond Deep Sea Vault, five additional pass records exist under Universe ID <code>10790356186</code> marked <code>isForSale: false</code> in the January 2, 2027 API snapshot. Note that December 30 gameplay footage also showed an in-game HUD prompt reading <em>OP Drill Forever 59 R$</em>, though its live purchase state is unverified and its public store pass record remains off-sale. Always verify active items on the official <a href="' + esc(PAGES_DATA["roblox_url"]) + '" target="_blank" rel="noopener noreferrer">Roblox Store tab</a>:</p>'
@@ -1016,7 +1057,125 @@ def render_boat_dock_page(page: dict) -> tuple[str, list[dict]]:
         '</div>'
         f'{figure_frame("/assets/build-a-secret-base/frames/create-party-slots.webp", "In-game Create Party dialog displaying selectable 1, 2, 3, and 4 player buttons with a green Confirm button", "In-game Create Party modal showing selectable 1, 2, 3, and 4 player party sizes.")}'
         '</section>'
-        f'{ad_slot("heartopia_content_3")}'
+        f'{ad_slot("heartopia_in_content_3")}'
+        f'{faq_html}'
+        f'{render_related(page["related"])}'
+        '</div>'
+    )
+    schemas: list[dict] = [bc_ld]
+    if faq_ld:
+        schemas.append(faq_ld)
+    return body, schemas
+
+
+def render_multiplayer_page(page: dict) -> tuple[str, list[dict]]:
+    bc_html, bc_ld = render_breadcrumb(page)
+    faq_html, faq_ld = render_faq(page["faqs"])
+
+    sharing_rows = "".join(
+        f'<tr><td><strong>{esc(r["pass_name"])}</strong></td>'
+        f'<td class="col-nowrap">{esc(r["status"])}</td>'
+        f'<td class="col-nowrap"><span class="bsb-pill {"bsb-pill-ok" if "Shared" in r["scope"] else ""}">{esc(r["scope"])}</span></td>'
+        f'<td>{esc(r["detail"])}</td></tr>'
+        for r in PAGES_DATA["coop_sharing"]
+    )
+    role_rows = "".join(
+        f'<tr><td class="col-nowrap"><strong>{esc(r["size"])}</strong></td>'
+        f'<td>{esc(r["pad"])}</td>'
+        f'<td class="col-nowrap">{esc(r["carry_per_wave"])}</td>'
+        f'<td>{esc(r["roles"])}</td></tr>'
+        for r in PAGES_DATA["party_roles"]
+    )
+
+    action_strip = render_action_strip([
+        ("Co-op + Boat Dock Preset", "127 R$ shared sea build setup", "/build-a-secret-base/game-passes-calculator/?preset=coop-sea#pass-calculator"),
+        ("Beginner Controls", "PC V unlock mouse & mobile Hold", "/build-a-secret-base/beginner-guide/"),
+        ("50-Gem Bomb Guide", "Clear Step 4 hall fast together", "/build-a-secret-base/bombs-and-upgrades/"),
+        ("Boat Dock & Vaults", "Check live vs off-sale blueprints", "/build-a-secret-base/boat-dock-and-blueprints/"),
+    ])
+
+    body = (
+        '<div class="bsb-prose-wrap">'
+        f'{bc_html}'
+        '<div class="bsb-page-head">'
+        f'<h1>{esc(page["h1"])}</h1>'
+        f'<p class="bsb-byline"><span>Heartopia.Life &middot; Updated {esc(PAGES_DATA["updated_long"])} &middot; {esc(PAGES_DATA["version_label"])}</span><span class="bsb-pill bsb-pill-ok">1-4 Co-op &amp; Planner</span></p>'
+        '</div>'
+        '<div class="bsb-answer-box">'
+        '<p class="bsb-box-title">Quick Co-op Answer</p>'
+        '<p>Harbor splits up to 18 players into <strong>1-4 player parties</strong>: use a <strong>yellow 1/1 pad</strong> for instant solo or a <strong>cyan 0/4 pad</strong> + <strong>INVITE FRIENDS</strong> for co-op. Only one owner needs <strong>Boat Dock (49 R$)</strong> for the whole squad.</p>'
+        '</div>'
+        '<section id="party-planner" class="bsb-section">'
+        '<h2>Interactive Co-op Party Planner (Zero-Storage)</h2>'
+        '<div class="bsb-calc-panel">'
+        '<div class="bsb-preset-row" aria-label="Select party size">'
+        '<button type="button" class="bsb-preset-btn" data-party-size="1" aria-pressed="false">1 Player (Solo)</button>'
+        '<button type="button" class="bsb-preset-btn" data-party-size="2" aria-pressed="false">2 Players (Duo)</button>'
+        '<button type="button" class="bsb-preset-btn" data-party-size="3" aria-pressed="false">3 Players (Trio)</button>'
+        '<button type="button" class="bsb-preset-btn is-active" data-party-size="4" aria-pressed="true">4 Players (Squad)</button>'
+        '</div>'
+        '<div class="bsb-calc-grid">'
+        '<div>'
+        '<h3 style="margin-top:0">Optional Party Passes (1 Owner)</h3>'
+        '<div class="bsb-pass-checks">'
+        '<label class="bsb-pass-option"><input type="checkbox" id="party-opt-dock"><span class="bsb-pass-option-info"><strong>Boat Dock (49 R$)</strong><span>Shared sea dock &amp; boat for entire party</span></span></label>'
+        '<label class="bsb-pass-option"><input type="checkbox" id="party-opt-inf"><span class="bsb-pass-option-info"><strong>1 Player Has Infinite Storage (199 R$)</strong><span>Dedicated runner carries full step in 1 trip</span></span></label>'
+        '</div>'
+        '</div>'
+        '<aside class="bsb-calc-summary" aria-live="polite">'
+        '<h3>Squad Carry &amp; Role Plan</h3>'
+        '<div class="bsb-stat-pair">'
+        '<div class="bsb-stat-box"><span class="lbl">Carry Throughput</span><span id="party-carry-out" class="val" style="font-size:1rem">32 units / wave (4 x 8 cap)</span></div>'
+        '<div class="bsb-stat-box"><span class="lbl">Minimum Squad Robux</span><span id="party-robux-out" class="val" style="font-size:1rem">R$ 0 (F2P party)</span></div>'
+        '</div>'
+        '<div id="party-roles-out" class="bsb-roi-out"></div>'
+        '<div class="bsb-share-row">'
+        '<button type="button" id="party-share-btn" class="bsb-share-btn">Copy Co-op Link</button>'
+        '</div>'
+        '<div id="party-share-status" class="bsb-share-status" aria-live="polite"></div>'
+        '</aside>'
+        '</div></div>'
+        '</section>'
+        f'{action_strip}'
+        '<nav class="bsb-toc" aria-label="On this page">'
+        '<a href="#party-planner">Co-op Party Planner</a>'
+        '<a href="#queue-pads">Solo vs Co-op Pads</a>'
+        '<a href="#pass-sharing">Pass Sharing Matrix</a>'
+        '<a href="#role-splits">1-4 Player Roles &amp; Mobile</a>'
+        '<a href="#faq">FAQ</a>'
+        '</nav>'
+        f'{ad_slot("heartopia_in_content")}'
+        '<section id="queue-pads" class="bsb-section">'
+        '<h2>Yellow Solo Pads vs Cyan Co-op Pads &amp; Boat Escape Intro</h2>'
+        '<p>On the Harbor beach, glowing floor frames control who boards the same island run. Stepping onto an empty cyan pad opens the <strong>Create Party</strong> popup where you choose <strong>1, 2, 3, or 4</strong> players and hit Confirm. Once queued on a cyan co-op pad, the UI displays the live headcount (for example, <code>3 / 4 &bull; STARTING IN 1</code>) alongside three controls: <strong>Start Now</strong> (launch immediately without waiting for the 4th slot), <strong>LEAVE</strong>, and <strong>INVITE FRIENDS</strong>. Solo players can skip the popup by stepping onto a <strong>yellow 1/1 pad</strong> and pressing <strong>Start Now</strong>.</p>'
+        '<div class="bsb-media-grid">'
+        f'{figure_frame("/assets/build-a-secret-base/frames/party-3-of-4-invite.webp", "Harbor beach cyan co-op queue pad displaying 3 of 4 players Starting in 1 with green Start Now, red LEAVE, and orange INVITE FRIENDS buttons", "Cyan co-op pad displaying 3/4 players, a 1-second launch countdown, and Start Now, LEAVE, and INVITE FRIENDS buttons.", loading="eager")}'
+        f'{figure_frame("/assets/build-a-secret-base/frames/lobby-solo-pad.webp", "Harbor beach yellow 1 of 1 solo launch pad with Start Now and LEAVE buttons beside the server Cash leaderboard", "Yellow 1/1 solo launch pad with Start Now and LEAVE controls next to the Harbor leaderboard.")}'
+        '</div>'
+        '<p>Once the timer hits zero, your crew plays through a brief rowboat escape intro fleeing a pirate ship (<em>&ldquo;Row! Get us out of here!&rdquo;</em>) before landing on your shared island beach to start digging Step 01.</p>'
+        f'{figure_frame("/assets/build-a-secret-base/frames/boat-escape-intro.webp", "Two Roblox avatars rowing a wooden boat away from a dark pirate ship on open ocean with subtitle Row! Get us out of here!", "Co-op boat escape cutscene launching players from Harbor toward their secret base island.")}'
+        '</section>'
+        f'{ad_slot("heartopia_in_content_2")}'
+        '<section id="pass-sharing" class="bsb-section">'
+        '<h2>Which Game Passes Share With Friends vs Personal Only</h2>'
+        '<p>Before your squad buys duplicate Game Passes, check official Roblox API sharing rules. Only blueprint and lobby-size passes unlock features for teammates; speed, carry storage, automation, and cash passes apply exclusively to the player who owns them:</p>'
+        '<p class="bsb-table-hint">Swipe horizontally to view all columns on mobile.</p>'
+        '<div class="bsb-table-wrap"><table class="bsb-table">'
+        '<thead><tr><th>Game Pass</th><th class="col-nowrap">Store Status</th><th class="col-nowrap">Sharing Scope</th><th>Verified Official Rule &amp; Co-op Strategy</th></tr></thead>'
+        f'<tbody>{sharing_rows}</tbody>'
+        '</table></div>'
+        '<p>Planning a group Robux budget? Test exact totals and Builder Bundle R$147 savings in our <a href="/build-a-secret-base/game-passes-calculator/?preset=coop-sea#pass-calculator">Robux Pass Calculator</a>.</p>'
+        '</section>'
+        '<section id="role-splits" class="bsb-section">'
+        '<h2>1-4 Player Role Splits &amp; PC/Mobile Cross-Play Tips</h2>'
+        '<p>Because base backpack capacity is locked at <strong>8 supply units per player</strong>, splitting excavation and beach hauling across 2 to 4 friends is the strongest free-to-play speed boost in the game. PC and mobile players queue seamlessly into the same island—mobile teammates hold the bottom-right <strong>Hold</strong> button to dig smoothly beside PC players on Step 03 and Step 04.</p>'
+        '<div class="bsb-table-wrap"><table class="bsb-table">'
+        '<thead><tr><th class="col-nowrap">Squad Size</th><th>How to Queue</th><th class="col-nowrap">Carry / Wave</th><th>Optimal Role Split</th></tr></thead>'
+        f'<tbody>{role_rows}</tbody>'
+        '</table></div>'
+        f'{figure_frame("/assets/build-a-secret-base/frames/mobile-coop-digging.webp", "First-person mobile Step 04 view with one visible teammate beside green target blocks, showing the yellow Hold dig button, +5 Gems timer, and Bomb shop prompt", "First-person mobile Step 04 view with one visible teammate (@hazez756) beside green target blocks, showing the Hold dig button and +5 Gems HUD.")}'
+        '</section>'
+        f'{ad_slot("heartopia_in_content_3")}'
         f'{faq_html}'
         f'{render_related(page["related"])}'
         '</div>'
@@ -1108,6 +1267,8 @@ def build_html(page: dict, codes_state: dict, css_v: str, hub_css_v: str, js_v: 
         main_inner, schemas = render_bombs_page(page)
     elif slug == "boat-dock-and-blueprints":
         main_inner, schemas = render_boat_dock_page(page)
+    elif slug == "multiplayer-party-guide":
+        main_inner, schemas = render_multiplayer_page(page)
     elif slug == "about":
         main_inner, schemas = render_about_page(page)
     elif slug == "contact":
