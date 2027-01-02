@@ -690,7 +690,7 @@ def build_hub(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
         ("What are the current Pull a Seed codes?", faq_code_a),
         (
             "Do seeds grow offline in Pull a Seed?",
-            "Yes. Your planted mystery seeds continue growing and building up to x10,000 Luck while you are offline. Buying the Sprinkler pass (R$449) keeps all plants watered at 5x growth speed even while you are away.",
+            "Yes. Your planted mystery seeds continue growing and building up to x10,000 Luck while you are offline. Buying Sprinkler (R$449, 5x), Gold Sprinkler (R$699, 15x), or Diamond Sprinkler (R$1,299, 35x) keeps all plants automatically watered even while you are away.",
         ),
         (
             "How is Pull a Seed different from Throw a Seed on Roblox?",
@@ -706,7 +706,7 @@ def build_hub(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
         ),
         (
             "Which Pull a Seed game pass gives the best value first?",
-            "Green Thumb (R$99) is the cheapest permanent boost (+25% root growth), Gold Bucket (R$199) offers the highest active watering speed per Robux (40x), and Sprinkler (R$449) is the top upgrade for offline and AFK players.",
+            "Green Thumb (R$99) is the cheapest permanent boost (+25% root growth), Gold Bucket (R$199) offers the highest active watering speed per Robux (40x), and Gold Sprinkler (R$699, 15x AFK) delivers nearly double the offline speed per Robux of the base Sprinkler (R$449, 5x).",
         ),
     ]
     faq_html, faq_schema = render_faq(faqs)
@@ -767,6 +767,10 @@ def build_hub(page: dict, pages_data: dict, codes_data: dict, st: dict) -> str:
         '            <option value="f2p-water" selected>Free Manual Water (5x)</option>\n'
         '            <option value="sprinkler-afk">Sprinkler Offline (5x)</option>\n'
         '            <option value="sprinkler-gt">Sprinkler + Green Thumb (6.25x)</option>\n'
+        '            <option value="gold-sprinkler-afk">Gold Sprinkler Offline (15x)</option>\n'
+        '            <option value="gold-sprinkler-gt">Gold Sprinkler + Green Thumb (18.75x)</option>\n'
+        '            <option value="diamond-sprinkler-afk">Diamond Sprinkler Offline (35x)</option>\n'
+        '            <option value="diamond-sprinkler-gt">Diamond Sprinkler + Green Thumb (43.75x)</option>\n'
         '            <option value="gold-bucket">Gold Bucket Active (40x)</option>\n'
         '            <option value="gold-gt">Gold Bucket + Green Thumb (50x)</option>\n'
         '            <option value="diamond-bucket">Diamond Bucket Active (70x)</option>\n'
@@ -1110,7 +1114,7 @@ def build_beginner(page: dict, pages_data: dict, codes_data: dict, st: dict) -> 
         ),
         (
             "Does watering help while I am offline?",
-            "Manual watering speeds growth by 5x only while you actively water. To keep 5x watered speed running while offline, you need the Sprinkler pass (R$449), though unwatered seeds still grow and gain luck offline at 1x speed.",
+            "Manual watering speeds growth by 5x only while you actively water. To keep watered speed running while offline, you need Sprinkler (R$449, 5x), Gold Sprinkler (R$699, 15x), or Diamond Sprinkler (R$1,299, 35x), though unwatered seeds still grow and gain luck offline at 1x speed.",
         ),
         (
             "How many soil layers and rarities are in Pull a Seed?",
@@ -1216,10 +1220,12 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
     pass_rows = []
     planner_checks = []
     bucket_rows = []
+    sprinkler_rows = []
 
     for p in pages_data["game_passes"]:
         icon_html = img_tag(p["icon"], "", loading="eager", cls="pas-item-icon")
         b_mult = int(p.get("bucket_mult", 0))
+        s_mult = int(p.get("afk_mult", 0)) if p.get("is_sprinkler") else 0
         eff_note = ""
         if b_mult > 0:
             per_r = b_mult / p["price"]
@@ -1230,6 +1236,18 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
                 f'<td><strong>R${p["price"]:,}</strong></td>'
                 f'<td><strong>{b_mult}x</strong> ({b_mult // 5}x faster than free 5x)</td>'
                 f'<td><strong>{per_r:.3f}x / R$</strong></td>'
+                f'<td>{esc(p["verdict"])}</td>'
+                '</tr>'
+            )
+        elif s_mult > 0:
+            per_r = s_mult / p["price"]
+            eff_note = f"{per_r:.4f}x AFK speed per R$"
+            sprinkler_rows.append(
+                '<tr>'
+                f'<td><div class="pas-item-cell">{icon_html}<strong>{esc(p["name"])}</strong></div></td>'
+                f'<td><strong>R${p["price"]:,}</strong></td>'
+                f'<td><strong>{s_mult}x</strong> ({s_mult}x faster than 1x offline)</td>'
+                f'<td><strong>{per_r:.4f}x / R$</strong></td>'
                 f'<td>{esc(p["verdict"])}</td>'
                 '</tr>'
             )
@@ -1247,7 +1265,7 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         planner_checks.append(
             '<label class="pas-pass-toggle">'
             f'<input type="checkbox" data-pass-id="{esc(p["id"])}" data-name="{esc(p["name"])}" '
-            f'data-price="{p["price"]}" data-bucket-mult="{b_mult}">'
+            f'data-price="{p["price"]}" data-bucket-mult="{b_mult}" data-sprinkler-mult="{s_mult}">'
             '<span class="pas-pass-toggle-text">'
             f'<strong>{esc(p["name"])}</strong>'
             f'<span>R${p["price"]:,} &middot; {esc(p["category"])}</span>'
@@ -1262,11 +1280,11 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
     faqs = [
         (
             "How much do all Pull a Seed game passes cost together?",
-            f"All {st['pass_count']} official game passes total {st['total_robux_fmt']}, ranging from {st['cheapest_pass_name']} ({st['cheapest_pass_price']}) to {st['most_expensive_name']} ({st['most_expensive_price']}). However, you never need all three buckets at once because only your highest bucket applies while watering.",
+            f"All {st['pass_count']} official game passes total {st['total_robux_fmt']}, ranging from {st['cheapest_pass_name']} ({st['cheapest_pass_price']}) to {st['most_expensive_name']} ({st['most_expensive_price']}). However, you never need all three buckets or all three sprinklers at once—picking only one top tier in each line saves R$1,796.",
         ),
         (
-            "Should I buy Sprinkler or a Water Bucket first?",
-            "Buy Sprinkler (R$449) first if you rely on offline or AFK growth, since it applies 5x watering 24/7 even when Roblox is closed. Buy Gold Bucket (R$199) or Rainbow Bucket (R$629) first only if you actively water plants on screen.",
+            "Should I buy Sprinkler, Gold Sprinkler, or a Water Bucket first?",
+            "Buy Gold Sprinkler (R$699, 15x) or Diamond Sprinkler (R$1,299, 35x) if you rely on offline AFK growth, since both deliver far higher offline speed per Robux than base Sprinkler (R$449, 5x). Buy Gold Bucket (R$199, 40x) or Rainbow Bucket (R$629, 100x) first if you actively water plants on screen.",
         ),
         (
             "Why is Gold Bucket rated higher value per Robux than Diamond Bucket?",
@@ -1295,7 +1313,7 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         '  <div class="pas-page-head">\n'
         f'    <h1>{esc(fmt(page["h1"], st))}</h1>\n'
         f'    <p class="pas-byline">Heartopia.Life &middot; Updated {esc(st["updated_long"])} &middot; Official Roblox Store Prices ({st["pass_count"]} Passes)</p>\n'
-        f'    <p class="pas-lead">All {st["pass_count"]} official Pull a Seed passes cost {st["total_robux_fmt"]} combined, but buying smart saves hundreds of Robux: start with <strong>Green Thumb (R$99)</strong>, pick <strong>Sprinkler (R$449)</strong> for offline 5x growth or <strong>Gold Bucket (R$199)</strong> for active speed, and never stack multiple buckets.</p>\n'
+        f'    <p class="pas-lead">All {st["pass_count"]} official Pull a Seed passes cost {st["total_robux_fmt"]} combined (updated Jan 2, 2027 with <strong>Gold Sprinkler</strong> and <strong>Diamond Sprinkler</strong>), but buying smart saves up to R$1,796: start with <strong>Green Thumb (R$99)</strong>, pick one Sprinkler tier (5x / 15x / 35x AFK) or <strong>Gold Bucket (R$199)</strong> for active speed, and avoid stacking lower tiers.</p>\n'
         '  </div>\n'
         '  <div class="pas-filter-bar" role="region" aria-label="Filter game passes">\n'
         '    <div class="pas-filter-field">\n'
@@ -1327,6 +1345,7 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         '  </div>\n'
         '  <nav class="pas-toc" aria-label="Page sections">'
         '    <a href="#pass-planner">Interactive Budget Planner</a>'
+        '    <a href="#sprinkler-math">Sprinkler AFK Math</a>'
         '    <a href="#bucket-math">Bucket Efficiency Math</a>'
         '    <a href="#budget-tiers">Best Order by Budget</a>'
         '    <a href="#faq">FAQ</a>'
@@ -1355,6 +1374,16 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         '    </div>\n'
         '  </section>\n'
         f'  {render_ad_slot("heartopia_in_content_2")}\n'
+        '  <section id="sprinkler-math" class="pas-section">\n'
+        '    <h2>Sprinkler Comparison: Offline Growth per Robux (New Jan 2, 2027)</h2>\n'
+        '    <p>Grows Underground expanded the Automation line on January 2, 2027 with <strong>Gold Sprinkler (15x)</strong> and <strong>Diamond Sprinkler (35x)</strong>. Both new tiers deliver roughly double to 2.4x the offline growth per Robux compared to the base Sprinkler, so buy directly at the tier that matches your budget:</p>\n'
+        '    <div class="pas-table-wrap">\n'
+        '      <table class="pas-table">\n'
+        '        <thead><tr><th>Sprinkler Pass</th><th>Price</th><th>Offline Speed</th><th>AFK Speed / R$</th><th>Verdict</th></tr></thead>\n'
+        f'        <tbody>{"".join(sprinkler_rows)}</tbody>\n'
+        '      </table>\n'
+        '    </div>\n'
+        '  </section>\n'
         '  <section id="bucket-math" class="pas-section">\n'
         '    <h2>Water Bucket Comparison: Speed per Robux</h2>\n'
         '    <p>Free manual watering gives <strong>5x</strong> growth speed, while each paid bucket lists its own watering rate (40x, 70x, or 100x). Because you water with one equipped bucket at a time in our planner model, compare exact speed-per-Robux (<code>Bucket Multiplier / Robux Price</code>) before purchasing:</p>\n'
@@ -1373,9 +1402,9 @@ def build_game_passes(page: dict, pages_data: dict, codes_data: dict, st: dict) 
         '        <tbody>\n'
         '          <tr><td><strong>Free-to-Play</strong></td><td>No passes needed</td><td>R$0</td><td>Claim <a href="/pull-a-seed/codes/">active codes</a>, 7-day rewards, and the free group Lucky Seed; rely on offline growth plus active 5x watering during <a href="/pull-a-seed/beginner-guide/#weather-mutations">weather events</a>.</td></tr>\n'
         '          <tr><td><strong>Starter (Under R$350)</strong></td><td>Green Thumb + Gold Bucket</td><td>R$298</td><td>Combines permanent +25% root growth with the highest-efficiency active watering bucket (modeled at 50x combined active speed).</td></tr>\n'
-        '          <tr><td><strong>Best AFK / Overnight</strong></td><td>Green Thumb + Sprinkler</td><td>R$548</td><td>Pairs offline 5x Sprinkler watering with permanent +25% root growth (modeled at 6.25x AFK speed).</td></tr>\n'
-        '          <tr><td><strong>Endgame Hunter</strong></td><td>Green Thumb + Sprinkler + Lucky Gloves</td><td>R$897</td><td>Pairs 24/7 watered growth with permanent 2x luck on every pull for deeper soil layers and Secret hunts.</td></tr>\n'
-        '          <tr><td><strong>Complete Store (No Dupes)</strong></td><td>All non-bucket passes + Rainbow Bucket</td><td>R$2,574</td><td>Saves R$648 versus buying every pass (R$3,222) by skipping Gold and Diamond Buckets.</td></tr>\n'
+        '          <tr><td><strong>Best Mid-Tier AFK</strong></td><td>Green Thumb + Gold Sprinkler</td><td>R$798</td><td>Pairs 15x offline Gold Sprinkler watering with +25% root growth (modeled at 18.75x AFK speed)—skips base Sprinkler to save R$449.</td></tr>\n'
+        '          <tr><td><strong>Endgame Hunter</strong></td><td>Green Thumb + Gold Sprinkler + Lucky Gloves</td><td>R$1,147</td><td>Pairs 24/7 15x watered growth with permanent 2x luck on every pull for deeper soil layers and Secret hunts.</td></tr>\n'
+        '          <tr><td><strong>Complete Store (No Dupes)</strong></td><td>All utility passes + Rainbow Bucket + Diamond Sprinkler</td><td>R$3,424</td><td>Saves R$1,796 versus buying all 10 passes (R$5,220) by skipping lower buckets (R$648) and lower sprinklers (R$1,148).</td></tr>\n'
         '        </tbody>\n'
         '      </table>\n'
         '    </div>\n'
@@ -1481,8 +1510,8 @@ def run_self_test() -> None:
     as_of_updated = default_as_of_updated(CODES_DATA)
     st = compute_stats(PAGES_DATA, CODES_DATA, as_of_updated)
     expected_code = CODES_DATA["codes"][0]["code"]
-    if st["pass_count"] != 8 or st["total_robux"] != 3222:
-        raise RuntimeError(f"Expected 8 passes totaling 3222, got {st['pass_count']} / {st['total_robux']}")
+    if st["pass_count"] != 10 or st["total_robux"] != 5220:
+        raise RuntimeError(f"Expected 10 passes totaling 5220, got {st['pass_count']} / {st['total_robux']}")
     if st["active_code_count"] != 1 or st["active"][0]["code"] != expected_code:
         raise RuntimeError(f"Expected 1 active code {expected_code}, got {st['active_code_count']}")
 
@@ -1490,8 +1519,8 @@ def run_self_test() -> None:
     mut_pages = copy.deepcopy(PAGES_DATA)
     removed = mut_pages["game_passes"].pop()
     mut_html = render_all_in_memory(mut_pages, CODES_DATA, as_of_updated)
-    expect_robux = f"R${3222 - removed['price']:,}"
-    if "All 7 Game Passes" not in mut_html[""] or expect_robux not in mut_html["game-passes"]:
+    expect_robux = f"R${5220 - removed['price']:,}"
+    if "All 9 Game Passes" not in mut_html[""] or expect_robux not in mut_html["game-passes"]:
         raise RuntimeError("Dynamic Game Pass count/total mutation test failed")
 
     # 3. Dual-clock timezone parity & timestamped added lower bound (00 §0.2 #8)

@@ -218,11 +218,21 @@ eq(M.formatDurationSeconds(576n), '9m 36s', 'format 9m 36s');
 const fr2 = M.computeMultiplierFraction({ activeBucketMult: 100, hasGreenThumb: true, hasSprinkler: false });
 eq(M.formatMultRatio(fr2.activeNum, fr2.activeDen), '125x', 'Rainbow+GT ratio');
 eq(M.calcEffectiveSeconds(60n, fr2.activeNum, fr2.activeDen), 29n, '60m at 125x half-up');
+// 4b. Gold Sprinkler (15x) + Green Thumb => 18.75x => 60m = 192s = 3m 12s
+const fr3 = M.computeMultiplierFraction({ activeBucketMult: 5, hasGreenThumb: true, afkSprinklerMult: 15 });
+eq(M.formatMultRatio(fr3.afkNum, fr3.afkDen), '18.75x', 'GoldSprinkler+GT ratio');
+eq(M.calcEffectiveSeconds(60n, fr3.afkNum, fr3.afkDen), 192n, '60m at 18.75x');
+eq(M.formatDurationSeconds(192n), '3m 12s', 'format 3m 12s');
+// 4c. Diamond Sprinkler (35x) + Green Thumb => 43.75x => 60m = 82s = 1m 22s
+const fr4 = M.computeMultiplierFraction({ activeBucketMult: 5, hasGreenThumb: true, afkSprinklerMult: 35 });
+eq(M.formatMultRatio(fr4.afkNum, fr4.afkDen), '43.75x', 'DiamondSprinkler+GT ratio');
+eq(M.calcEffectiveSeconds(60n, fr4.afkNum, fr4.afkDen), 82n, '60m at 43.75x');
+eq(M.formatDurationSeconds(82n), '1m 22s', 'format 1m 22s');
 // 5. Clamp bounds [1, 10080]
 eq(M.clampBaseMinutes('0'), 1n, 'lower clamp 0->1');
 eq(M.clampBaseMinutes('999999999999'), 10080n, 'upper clamp 10080');
 eq(M.clampBaseMinutes('abc'), 60n, 'invalid string fallback 60');
-console.log('PAS_MATH_TRUTH_TABLE_PASS (11/11 cases)');
+console.log('PAS_MATH_TRUTH_TABLE_PASS (17/17 cases)');
 """
     res = subprocess.run(["node", "-e", js_test], cwd=str(ROOT), capture_output=True, text=True)
     if res.returncode != 0:

@@ -34,12 +34,16 @@
   }
 
   function computeMultiplierFraction(opts) {
-    // opts: { activeBucketMult: 1|5|40|70|100, hasGreenThumb: bool, hasSprinkler: bool }
+    // opts: { activeBucketMult: 1|5|40|70|100, hasGreenThumb: bool, hasSprinkler: bool, afkSprinklerMult?: 1|5|15|35 }
     // Official rules: Green Thumb = +25% (5/4). Manual water = 5x. Buckets replace manual water (40x/70x/100x).
-    // Sprinkler = permanent 5x even offline.
-    var activeNum = BigInt(opts.activeBucketMult || 5);
+    // Sprinklers provide permanent offline watering (5x Sprinkler, 15x Gold Sprinkler, 35x Diamond Sprinkler).
+    var afkBase = opts.afkSprinklerMult != null ? Number(opts.afkSprinklerMult) : (opts.hasSprinkler ? 5 : 1);
+    if (!afkBase || afkBase < 1) afkBase = 1;
+    var activeBase = Number(opts.activeBucketMult || 5);
+    if (afkBase > activeBase) activeBase = afkBase;
+    var activeNum = BigInt(activeBase);
     var activeDen = 1n;
-    var afkNum = opts.hasSprinkler ? 5n : 1n;
+    var afkNum = BigInt(afkBase);
     var afkDen = 1n;
     if (opts.hasGreenThumb) {
       activeNum *= 5n;
@@ -187,6 +191,10 @@
       "f2p-water": { label: "Free Manual Watering (5x)", num: 5n, den: 1n },
       "sprinkler-afk": { label: "Sprinkler Offline (5x)", num: 5n, den: 1n },
       "sprinkler-gt": { label: "Sprinkler + Green Thumb (6.25x)", num: 25n, den: 4n },
+      "gold-sprinkler-afk": { label: "Gold Sprinkler Offline (15x)", num: 15n, den: 1n },
+      "gold-sprinkler-gt": { label: "Gold Sprinkler + Green Thumb (18.75x)", num: 75n, den: 4n },
+      "diamond-sprinkler-afk": { label: "Diamond Sprinkler Offline (35x)", num: 35n, den: 1n },
+      "diamond-sprinkler-gt": { label: "Diamond Sprinkler + Green Thumb (43.75x)", num: 175n, den: 4n },
       "gold-bucket": { label: "Gold Bucket Active (40x)", num: 40n, den: 1n },
       "gold-gt": { label: "Gold Bucket + Green Thumb (50x)", num: 50n, den: 1n },
       "diamond-bucket": { label: "Diamond Bucket Active (70x)", num: 70n, den: 1n },
@@ -322,17 +330,21 @@
     function recalc() {
       var totalRobux = 0;
       var buckets = [];
+      var sprinklers = [];
       var hasGreenThumb = false;
-      var hasSprinkler = false;
       checks.forEach(function (cb) {
         if (!cb.checked) return;
-        totalRobux += parseInt(cb.getAttribute("data-price") || "0", 10);
+        var price = parseInt(cb.getAttribute("data-price") || "0", 10);
+        totalRobux += price;
         var pid = cb.getAttribute("data-pass-id");
         if (pid === "green-thumb") hasGreenThumb = true;
-        if (pid === "sprinkler") hasSprinkler = true;
         var bMult = parseInt(cb.getAttribute("data-bucket-mult") || "0", 10);
         if (bMult > 0) {
-          buckets.push({ name: cb.getAttribute("data-name") || pid, mult: bMult, price: parseInt(cb.getAttribute("data-price") || "0", 10) });
+          buckets.push({ name: cb.getAttribute("data-name") || pid, mult: bMult, price: price });
+        }
+        var sMult = parseInt(cb.getAttribute("data-sprinkler-mult") || "0", 10);
+        if (sMult > 0) {
+          sprinklers.push({ name: cb.getAttribute("data-name") || pid, mult: sMult, price: price });
         }
       });
 
@@ -340,10 +352,14 @@
       buckets.forEach(function (b) {
         if (b.mult > bestBucket) bestBucket = b.mult;
       });
+      var bestSprinkler = 1;
+      sprinklers.forEach(function (s) {
+        if (s.mult > bestSprinkler) bestSprinkler = s.mult;
+      });
       var fr = computeMultiplierFraction({
         activeBucketMult: bestBucket,
         hasGreenThumb: hasGreenThumb,
-        hasSprinkler: hasSprinkler
+        afkSprinklerMult: bestSprinkler
       });
       var baseMins = clampBaseMinutes(minutesEl ? minutesEl.value : "60");
       var activeSec = calcEffectiveSeconds(baseMins, fr.activeNum, fr.activeDen);
@@ -354,11 +370,20 @@
       if (afkOut) afkOut.textContent = formatMultRatio(fr.afkNum, fr.afkDen) + " (" + formatDurationSeconds(afkSec) + ")";
 
       if (warnOut) {
+        var warns = [];
         if (buckets.length > 1) {
           buckets.sort(function (a, b) { return b.mult - a.mult; });
-          var extraRobux = buckets.slice(1).reduce(function (s, b) { return s + b.price; }, 0);
+          var extraBucketR = buckets.slice(1).reduce(function (s, b) { return s + b.price; }, 0);
+          warns.push("Bucket overlap warning: You only water with one bucket at a time. Keeping only " + buckets[0].name + " (" + buckets[0].mult + "x) saves R$" + extraBucketR.toLocaleString("en-US") + ".");
+        }
+        if (sprinklers.length > 1) {
+          sprinklers.sort(function (a, b) { return b.mult - a.mult; });
+          var extraSprinklerR = sprinklers.slice(1).reduce(function (s, b) { return s + b.price; }, 0);
+          warns.push("Sprinkler overlap warning: Higher Sprinklers replace lower offline rates in our model. Buying only " + sprinklers[0].name + " (" + sprinklers[0].mult + "x AFK) saves R$" + extraSprinklerR.toLocaleString("en-US") + ".");
+        }
+        if (warns.length > 0) {
           warnOut.hidden = false;
-          warnOut.textContent = "Bucket overlap warning: You can only water with one bucket at a time. Keeping only " + buckets[0].name + " (" + buckets[0].mult + "x) saves R$" + extraRobux.toLocaleString("en-US") + " in duplicate bucket cost.";
+          warnOut.textContent = warns.join(" ");
         } else {
           warnOut.hidden = true;
           warnOut.textContent = "";

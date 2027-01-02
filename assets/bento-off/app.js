@@ -311,6 +311,12 @@
       } else if (!pickedMap["fairytale-tables"] && fairySingles >= 2) {
         warnings.push("Bundle savings: Fairytale Tables (299 R$) covers all 3 tables for " + (fairySingles === 3 ? "148 R$ less" : "only 1 R$ more") + " than " + fairySingles + " single tables (" + (fairySingles * 149) + " R$).");
       }
+      var kitsuneSingles = ["kitsune-bundle", "kitsune-shrine-table"].filter(function (s) { return pickedMap[s]; }).length;
+      if (pickedMap["kitsune-set"] && kitsuneSingles > 0) {
+        warnings.push("Overlap alert: Kitsune Set (249 R$) already includes Kitsune Bundle and Kitsune Shrine Table. Uncheck the separate Kitsune items to save " + (kitsuneSingles * 149) + " R$.");
+      } else if (!pickedMap["kitsune-set"] && kitsuneSingles === 2) {
+        warnings.push("Bundle savings: Buy Kitsune Set (249 R$) instead of Kitsune Bundle + Kitsune Shrine Table separately (298 R$) to save 49 R$.");
+      }
       if (!warnings.length) {
         warnings.push("No bundle overlaps detected. Use Free Server first to test items in-game before spending Robux.");
       }

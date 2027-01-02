@@ -12,21 +12,21 @@
   "universe_id": "10787410522",
   "platform": "Roblox (PC, Mobile, Console)",
   "price": "Free-to-Play",
-  "patch_label": "Jan 1, 2027 (New Servers & Custom Tables)",
+  "patch_label": "Jan 2, 2027 (Kitsune Passes Live + New Servers)",
   "updated": "2027-01-02",
   "updated_long": "January 2, 2027",
   "contact_email": "contact@heartopia.life",
   "stats_snapshot": {
-    "snapshot_utc": "2027-01-01 21:47 UTC",
-    "playing": 4530,
+    "snapshot_utc": "2027-01-02 09:50 UTC",
+    "playing": 8190,
     "peak_tracked": "12,517 (Dec 30)",
-    "visits": "5.33M+",
-    "favorites": "21.8K+",
+    "visits": "5.77M+",
+    "favorites": "23.1K+",
     "approval_pct": "77.3%",
     "max_players": 13,
-    "group_members": "10.8K+",
+    "group_members": "11.6K+",
     "welcome_24h": "374K+ new players/24h",
-    "last_game_update": "Jan 1, 2027"
+    "last_game_update": "Jan 2, 2027"
   },
   "nav": [
     {"slug": "", "label": "Home", "href": "/bento-off/"},
@@ -51,7 +51,7 @@
       "href": "/bento-off/gamepasses-and-tables/",
       "icon": "/assets/bento-off/icons/pass-vip-pass.webp",
       "badge": "F4 + Tool",
-      "desc": "Filter all {active_pass_count} live passes ({total_robux_str} R$ total) plus {upcoming_pass_count} upcoming Kitsune items, avoid 49-148 R$ bundle traps, and share Robux budgets via URL.",
+      "desc": "Filter all {active_pass_count} live passes ({total_robux_str} R$ total, including the newly released Kitsune Set at 249 R$), avoid 49-148 R$ bundle traps, and share Robux budgets via URL.",
       "featured": true
     },
     {
@@ -78,7 +78,7 @@
       "href": "/bento-off/gamepasses-and-tables/?cat=Living+Table#passes-table",
       "icon": "/assets/bento-off/icons/pass-fluffy-friends-tables.webp",
       "badge": "Quick Filter",
-      "desc": "Jump straight to all 6 live Living Tables (Cat Cafe, Otter Beach, Sakura Picnic, Princess Vanity, Fairy Tea Garden, Cozy Melody) and upcoming Kitsune Shrine.",
+      "desc": "Jump straight to all 7 live Living Tables (Cat Cafe, Otter Beach, Sakura Picnic, Princess Vanity, Fairy Tea Garden, Cozy Melody, and Kitsune Shrine).",
       "featured": false
     },
     {
@@ -106,9 +106,9 @@
     },
     {
       "date": "2027-01-02",
-      "title": "All 22 Game Passes Ranked + Upcoming Kitsune Shrine Set Preview",
+      "title": "Kitsune Passes Now Live (149-249 R$) + All 22 Game Passes Ranked",
       "href": "/bento-off/gamepasses-and-tables/",
-      "summary": "Full breakdown of 19 live passes (19 R$ to 299 R$), bundle overlap traps, and 3 newly uploaded off-sale Kitsune passes."
+      "summary": "Kitsune Bundle (149 R$), Kitsune Shrine Table (149 R$), and Kitsune Set (249 R$, saves 49 R$) went live Jan 2 — all 22 official passes are now on sale."
     }
   ],
   "active_events": [
@@ -532,43 +532,43 @@
       "id": 2134825208,
       "slug": "kitsune-bundle",
       "name": "Kitsune Bundle",
-      "category": "Upcoming (Off-Sale)",
-      "price": null,
-      "for_sale": false,
-      "status": "Off-Sale",
-      "tier": "TBD",
+      "category": "Themed Bundle",
+      "price": 149,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "B",
       "created": "2026-12-29",
       "icon": "/assets/bento-off/icons/pass-kitsune-bundle.webp",
       "official_desc": "Kitsune box with moving tails and fox-fires · 8 exclusive pieces",
-      "verdict": "Uploaded to Sticker Desk Studio's Roblox catalog on Dec 29 while off-sale; official release timing and Robux pricing are unannounced."
+      "verdict": "Went live Jan 2, 2027 at 149 R$. Buy standalone only if you skip the table—if you also want Kitsune Shrine Table (149 R$), buy Kitsune Set (249 R$) to save 49 R$."
     },
     {
       "id": 2136019098,
       "slug": "kitsune-shrine-table",
       "name": "Kitsune Shrine Table",
-      "category": "Upcoming (Off-Sale)",
-      "price": null,
-      "for_sale": false,
-      "status": "Off-Sale",
-      "tier": "TBD",
+      "category": "Living Table",
+      "price": 149,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "B",
       "created": "2026-12-31",
       "icon": "/assets/bento-off/icons/pass-kitsune-shrine-table.webp",
       "official_desc": "A living table with a little nine-tailed fox",
-      "verdict": "Uploaded Dec 31 while off-sale; upcoming interactive Living Table entry with unannounced release date and price."
+      "verdict": "Went live Jan 2, 2027 at 149 R$ (7th live Living Table). Included inside Kitsune Set (249 R$) alongside Kitsune Bundle (149 R$), saving 49 R$ over buying both separately."
     },
     {
       "id": 2136086972,
       "slug": "kitsune-set",
       "name": "Kitsune Set",
-      "category": "Upcoming (Off-Sale)",
-      "price": null,
-      "for_sale": false,
-      "status": "Off-Sale",
-      "tier": "TBD",
+      "category": "Themed Bundle",
+      "price": 249,
+      "for_sale": true,
+      "status": "Live",
+      "tier": "A",
       "created": "2026-12-31",
       "icon": "/assets/bento-off/icons/pass-kitsune-set.webp",
       "official_desc": "Kitsune box, 8 exclusive pieces and the living Kitsune Shrine table",
-      "verdict": "Combined box + 8 pieces + living table bundle uploaded Dec 31 (price pending official release)."
+      "verdict": "Went live Jan 2, 2027 at 249 R$: bundles Kitsune Bundle (149 R$) plus Kitsune Shrine Table (149 R$) to save 49 R$ versus 298 R$ separately."
     }
   ],
   "pages": [
@@ -687,8 +687,8 @@
           "a": "The core game launches with 50+ themes, and recent official updates added 3 Christmas themes, 2 Snow Crystal themes, and 12 Custom Tables themes, plus custom player prompts via Theme Tickets."
         },
         {
-          "q": "What are the off-sale Kitsune passes in the Bento Off! catalog?",
-          "a": "Three off-sale Kitsune passes (Kitsune Bundle, Kitsune Shrine Table, and Kitsune Set) were uploaded to Sticker Desk Studio's Roblox catalog on December 29-31, 2026. Official pricing, release order, and launch dates have not been announced yet."
+          "q": "How much do the Kitsune passes cost in Bento Off!?",
+          "a": "{kitsune_faq}"
         }
       ]
     },
@@ -698,7 +698,7 @@
       "format": "database",
       "title": "Bento Off! Game Passes, Living Tables & Robux Calculator",
       "h1": "All 22 Bento Off! Game Passes & Robux Calculator",
-      "description": "Compare all 19 live Bento Off! Game Passes (19-299 R$) plus 3 upcoming Kitsune passes, skip 148 R$ table traps, and share budgets via URL.",
+      "description": "Compare all 22 live Bento Off! Game Passes (19-299 R$), including Kitsune Set (249 R$), skip 49-148 R$ traps, and share budgets via URL.",
       "og_image": "/assets/bento-off/events/event-custom-tables.webp",
       "plain": false,
       "faq": [
@@ -716,7 +716,7 @@
         },
         {
           "q": "Are there free Custom Tables you can buy with Coins?",
-          "a": "Yes. The December 29 Custom Tables update added 4 tables purchasable with Coins, alongside 2 royal tables for VIP Pass owners and the 6 Robux Living Tables."
+          "a": "Yes. The December 29 Custom Tables update added 4 tables purchasable with Coins, alongside 2 royal tables for VIP Pass owners and the 7 live Robux Living Tables (including Kitsune Shrine Table)."
         }
       ]
     },

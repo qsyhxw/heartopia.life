@@ -284,9 +284,24 @@ def compute_stats(pages_data: dict, codes_data: dict, as_of: datetime) -> dict:
         f"(Christmas Season 2026, Snow Crystal Week, Custom Tables, New Servers), verified themes, and Kitsune catalog."
     )
 
+    kitsune_live = as_of >= parse_iso_utc("2027-01-02T00:00:00Z")
+    if kitsune_live:
+        kitsune_faq = (
+            "All three Kitsune passes went on sale on January 2, 2027: Kitsune Bundle costs 149 Robux, "
+            "Kitsune Shrine Table costs 149 Robux, and the combined Kitsune Set costs 249 Robux "
+            "(saving 49 Robux compared with buying both separately for 298 Robux)."
+        )
+    else:
+        kitsune_faq = (
+            "The three Kitsune catalog passes (Kitsune Bundle, Kitsune Shrine Table, and Kitsune Set) "
+            "are not on sale yet at this historical snapshot date."
+        )
+
     return {
         "codes": cs,
         "events": es,
+        "kitsune_live": kitsune_live,
+        "kitsune_faq": kitsune_faq,
         "total_pass_count": len(all_passes),
         "active_pass_count": len(active_passes),
         "upcoming_pass_count": len(upcoming_passes),
@@ -321,6 +336,7 @@ def fmt_text(tpl: str, stats: dict) -> str:
         codes_meta_desc=stats["codes_meta_desc"],
         events_meta_desc=stats["events_meta_desc"],
         snow_crystal_faq=stats["snow_crystal_faq"],
+        kitsune_faq=stats["kitsune_faq"],
         latest_codes_title=stats["latest_codes_title"],
         latest_codes_summary=stats["latest_codes_summary"],
         total_pass_count=stats["total_pass_count"],
@@ -433,7 +449,7 @@ def render_related(current_slug: str, stats: dict) -> str:
         ("codes", "Active Codes & Tickets", f"{stats['codes']['active_count']} active codes ({stats['codes']['total_coins']} Coins) & Shop -> Codes steps", "/bento-off/codes/", "/assets/bento-off/icons/pass-starter-bundle.webp"),
         ("beginner-guide", "Beginner & 3 Server Modes", "5 workbench tabs, 30-item cap, Free practice & Pro Server 1.5x Coins", "/bento-off/beginner-guide/", "/assets/bento-off/icons/pass-starter-pack.webp"),
         ("events-and-themes", "Events, Christmas & Themes", f"{stats['events']['live_count']} live events, 20-tier Season Card & verified themes filter", "/bento-off/events-and-themes/", "/assets/bento-off/icons/pass-snow-crystal-bundle.webp"),
-        ("gamepasses-and-tables", "All 22 Passes & Calculator", "19 live passes + 3 off-sale Kitsune entries, bundle traps & URL share planner", "/bento-off/gamepasses-and-tables/", "/assets/bento-off/icons/pass-vip-pass.webp"),
+        ("gamepasses-and-tables", "All 22 Passes & Calculator", f"{stats['active_pass_count']} live passes ({stats['total_robux_str']} R$), Kitsune Set savings & URL share planner", "/bento-off/gamepasses-and-tables/", "/assets/bento-off/icons/pass-vip-pass.webp"),
         ("", "Bento Off! Guide Hub", "Live player snapshot, quick code tray, and full directory", "/bento-off/", "/assets/bento-off/icons/game-icon.webp"),
     ]
     cards = []
@@ -566,7 +582,7 @@ def render_hub_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
       <div class="bo-hero-stats">
         <div class="bo-hero-stat"><strong>{cs["active_count"]} Active</strong><span>{cs["total_coins"]} Coins via Codes</span></div>
         <div class="bo-hero-stat"><strong>{esc(snap["visits"])}</strong><span>Total Roblox Visits</span></div>
-        <div class="bo-hero-stat"><strong>{stats["active_pass_count"]} + {stats["upcoming_pass_count"]}</strong><span>Live + Off-Sale Passes</span></div>
+        <div class="bo-hero-stat"><strong>{stats["active_pass_count"]} Live</strong><span>All Official Game Passes</span></div>
         <div class="bo-hero-stat"><strong>{es["live_count"]} Live</strong><span>Active Roblox Events</span></div>
       </div>
     </div>
@@ -616,7 +632,7 @@ def render_hub_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
     <h2>What Is Bento Off! on Roblox?</h2>
     <div class="bo-prose">
       <p><strong>Bento Off!</strong> (Place ID <code>126847746773315</code>) is a multiplayer party and lunch-packing game by <strong>{esc(PAGES_DATA["developer"])}</strong> for up to 13 players per server. Each round selects one of 50+ prompts—such as Sleepy Cat, Spooky Lunch, Hanami Picnic, or Gingerbread House—and gives chefs a timed workbench with up to 30 item slots to layer rice, proteins, nori faces, and toppings before live 1-5 star server voting.</p>
-      <p>Recent updates expanded the game far beyond standard lobbies: you can practice with every item unlocked in a <a href="/bento-off/beginner-guide/#server-modes">Free Server</a>, grind 1.5x Coins in 300-Star <a href="/bento-off/beginner-guide/#server-modes">Pro Servers</a>, customize your voting backdrop with <a href="/bento-off/gamepasses-and-tables/?cat=Living+Table#passes-table">Living Tables</a>, and track the off-sale <a href="/bento-off/events-and-themes/#kitsune-preview">Kitsune Shrine</a> catalog entries.</p>
+      <p>Recent updates expanded the game far beyond standard lobbies: you can practice with every item unlocked in a <a href="/bento-off/beginner-guide/#server-modes">Free Server</a>, grind 1.5x Coins in 300-Star <a href="/bento-off/beginner-guide/#server-modes">Pro Servers</a>, customize your voting backdrop with <a href="/bento-off/gamepasses-and-tables/?cat=Living+Table#passes-table">Living Tables</a>, and grab the newly released <a href="/bento-off/events-and-themes/#kitsune-preview">Kitsune Shrine</a> bundle and living table.</p>
     </div>
     <div class="bo-gallery-3">
       <figure>
@@ -1024,23 +1040,36 @@ def render_events_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
             '</article>'
         )
 
-    kitsune_passes = [p for p in PAGES_DATA["game_passes"] if not p.get("for_sale")]
+    kitsune_passes = [p for p in PAGES_DATA["game_passes"] if p["slug"].startswith("kitsune-")]
     kitsune_rows = []
+    kitsune_live = stats["kitsune_live"]
     for kp in kitsune_passes:
+        kp_price = f'{kp["price"]} R$' if (kitsune_live and kp.get("price") is not None) else "TBD"
+        kp_pill_cls = "bo-pill-green" if (kitsune_live and kp.get("for_sale")) else ""
+        kp_status = f'Live ({kp_price})' if (kitsune_live and kp.get("for_sale")) else "Off-Sale (Upcoming)"
         kitsune_rows.append(
             "<tr>"
             f'<td><div class="bo-icon-cell">{img_tag(kp["icon"], "", cls="bo-pass-icon")}<strong>{esc(kp["name"])}</strong></div></td>'
             f'<td>{esc(kp["official_desc"])}</td>'
-            f'<td class="col-nowrap">{esc(kp["created"])}</td>'
-            f'<td class="col-nowrap"><span class="bo-pill">Off-Sale (Upcoming)</span></td>'
+            f'<td class="col-nowrap">{esc(kp_price)}</td>'
+            f'<td class="col-nowrap"><span class="bo-pill {kp_pill_cls}">{esc(kp_status)}</span></td>'
             "</tr>"
         )
+    kitsune_heading = "Kitsune Shrine Catalog (Now Live as of Jan 2, 2027)" if kitsune_live else "Kitsune Shrine Catalog Preview"
+    kitsune_intro = (
+        'All three Kitsune passes went live in Sticker Desk Studio\'s official Roblox store on January 2, 2027 (06:20 UTC). '
+        'Buying <strong>Kitsune Set (249 R$)</strong> bundles both Kitsune Bundle (149 R$) and Kitsune Shrine Table (149 R$), '
+        'saving <strong>49 R$</strong> compared with purchasing them separately (298 R$). Compare them in the '
+        '<a href="/bento-off/gamepasses-and-tables/#robux-calculator">Robux Budget Calculator</a>.'
+        if kitsune_live
+        else 'Kitsune catalog passes are tracked below and will unlock pricing in the <a href="/bento-off/gamepasses-and-tables/#robux-calculator">Robux Budget Calculator</a> once released.'
+    )
 
     next_strip = render_next_strip([
         ("Holiday Code", "Claim Active Codes & Tickets", "/bento-off/codes/"),
         ("All 22 Passes", "Snow Crystal & Kitsune Catalog", "/bento-off/gamepasses-and-tables/"),
         ("Pro Farming", "Free vs Pro Server Guide", "/bento-off/beginner-guide/#server-modes"),
-        ("Living Tables", "Filter All 6 Live Tables", "/bento-off/gamepasses-and-tables/?cat=Living+Table#passes-table"),
+        ("Living Tables", "Filter All 7 Live Tables", "/bento-off/gamepasses-and-tables/?cat=Living+Table#passes-table"),
     ])
 
     faq_html, faq_resolved = render_faq_section(page["faq"], stats)
@@ -1094,7 +1123,7 @@ def render_events_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
   <a href="#live-events">Tracked Official Events</a>
   <a href="#christmas-season-2026">Christmas Season 2026</a>
   <a href="#snow-crystal-week">Snow Crystal Week</a>
-  <a href="#kitsune-preview">Off-Sale Kitsune Catalog</a>
+  <a href="#kitsune-preview">Kitsune Shrine Catalog (Live)</a>
   <a href="#faq">FAQ</a>
 </nav>
 
@@ -1120,11 +1149,11 @@ def render_events_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
 {render_ad_slot("heartopia_in_content_2", False)}
 
 <section class="bo-section" id="kitsune-preview">
-  <h2>Upcoming Catalog Preview: Off-Sale Kitsune Shrine Passes</h2>
-  <p>Three currently off-sale passes appeared in Sticker Desk Studio's official Roblox catalog between December 29 and December 31, 2026. Official pricing, launch order, and release dates have not been announced yet; we will update this page and the <a href="/bento-off/gamepasses-and-tables/">Game Passes Calculator</a> once they go on sale.</p>
+  <h2>{esc(kitsune_heading)}</h2>
+  <p>{kitsune_intro}</p>
   <div class="bo-table-wrap">
     <table class="bo-table">
-      <thead><tr><th>Off-Sale Catalog Entry</th><th>Official Catalog Description</th><th class="col-nowrap">Uploaded</th><th class="col-nowrap">Status</th></tr></thead>
+      <thead><tr><th>Kitsune Catalog Entry</th><th>Official Catalog Description</th><th class="col-nowrap">Price</th><th class="col-nowrap">Status</th></tr></thead>
       <tbody>{"".join(kitsune_rows)}</tbody>
     </table>
   </div>
@@ -1179,7 +1208,7 @@ def render_passes_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
         ("Free Coins First", "Check Active Codes & Tickets", "/bento-off/codes/"),
         ("Try Free First", "Test All Items in Free Server", "/bento-off/beginner-guide/#server-modes"),
         ("Snow Crystal", "Event Ends Jan 2 11:00:49 UTC", "/bento-off/events-and-themes/#snow-crystal-week"),
-        ("Off-Sale Kitsune", "3 Unreleased Catalog Entries", "/bento-off/events-and-themes/#kitsune-preview"),
+        ("Kitsune Live", "Set (249 R$) Saves 49 R$", "/bento-off/events-and-themes/#kitsune-preview"),
     ])
 
     faq_html, faq_resolved = render_faq_section(page["faq"], stats)
@@ -1190,7 +1219,7 @@ def render_passes_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
 <p class="bo-byline">
   <span>Heartopia.Life · Updated {esc(stats["codes"]["as_of_long"])} · {esc(PAGES_DATA["patch_label"])}</span>
   <span class="bo-pill bo-pill-green">{stats["active_pass_count"]} Live ({stats["total_robux_str"]} R$ Total)</span>
-  <span class="bo-pill">{stats["upcoming_pass_count"]} Off-Sale Kitsune</span>
+  <span class="bo-pill">Kitsune Set Live (249 R$)</span>
 </p>
 
 <div class="bo-answer-box" data-filter-root id="passes-table">
@@ -1294,7 +1323,7 @@ def render_passes_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
 {render_ad_slot("heartopia_in_content", False)}
 
 <section class="bo-section" id="bundle-traps">
-  <h2>Three Robux Bundle Traps to Avoid</h2>
+  <h2>Four Robux Bundle Traps to Avoid</h2>
   <div class="bo-table-wrap">
     <table class="bo-table">
       <thead><tr><th>Avoid Buying</th><th>Buy Instead</th><th class="col-nowrap">Exact Savings</th><th>Why</th></tr></thead>
@@ -1304,6 +1333,12 @@ def render_passes_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
           <td><strong>Starter Bundle</strong> (49 R$)</td>
           <td class="col-nowrap">Free Box + 1,000 Coins + 2 Tickets</td>
           <td>Same 49 R$ price, and Starter Bundle already bundles Rainbow Steam inside.</td>
+        </tr>
+        <tr>
+          <td><strong>Kitsune Bundle</strong> (149 R$) + <strong>Kitsune Shrine Table</strong> (149 R$) separately</td>
+          <td><strong>Kitsune Set</strong> (249 R$)</td>
+          <td class="col-nowrap">Save 49 R$ (vs 298 R$)</td>
+          <td>Kitsune Set (live Jan 2, 2027) includes both the Kitsune box + 8 exclusive pieces and the living Kitsune Shrine Table.</td>
         </tr>
         <tr>
           <td>2-3 single pet tables (Cat Cafe / Otter Beach / Sakura Picnic at 149 R$ each)</td>
@@ -1373,7 +1408,7 @@ def render_about_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
     <ul class="bo-steps">
       <li><strong>Official Roblox APIs:</strong> Place ID <code>126847746773315</code> / Universe ID <code>10787410522</code> experience description, live Virtual Events feed (Christmas Season 2026, Snow Crystal Week, Custom Tables, New Servers), and full Game Passes catalog (22 entries).</li>
       <li><strong>Gameplay Frame Checks:</strong> In-game UI screenshots are inspected to confirm real button paths (<code>Shop &rarr; Codes</code>), workbench tabs, the 30-piece box limit, and in-round pricing (9 R$ vs 99 R$ Exclusives, 25 R$ +30s Time Ticket, 49 R$ Theme Ticket).</li>
-      <li><strong>Explicit Limits:</strong> When the developer has not published an internal formula (such as exact additive vs. multiplicative Coin multiplier stacking or unreleased Kitsune Robux prices), our guides state that boundary clearly instead of guessing.</li>
+      <li><strong>Explicit Limits:</strong> When the developer has not published an internal formula (such as exact additive vs. multiplicative Coin multiplier stacking), our guides state that boundary clearly instead of guessing.</li>
     </ul>
     <p>Current verified patch baseline: <strong>{esc(PAGES_DATA["patch_label"])}</strong>.</p>
   </div>
@@ -1384,7 +1419,7 @@ def render_about_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
   <ul class="bo-steps">
     <li><a href="/bento-off/codes/">Active Codes &amp; Ticket Guide</a> — official codes, copy buttons, and wrong-game code warnings.</li>
     <li><a href="/bento-off/beginner-guide/">Beginner &amp; Server Modes Guide</a> — workbench tabs, 30-item cap, Free/Pro/Private server rules, and voting.</li>
-    <li><a href="/bento-off/events-and-themes/">Events, Christmas Season &amp; Themes</a> — live UTC event windows, verified theme filter, and off-sale Kitsune catalog tracking.</li>
+    <li><a href="/bento-off/events-and-themes/">Events, Christmas Season &amp; Themes</a> — live UTC event windows, verified theme filter, and live Kitsune catalog tracking.</li>
     <li><a href="/bento-off/gamepasses-and-tables/">All 22 Game Passes &amp; Robux Calculator</a> — searchable pass catalog, bundle overlap alerts, and URL-shareable planner.</li>
   </ul>
   <p>Spotted an expired code or a new theme? Reach us via <a href="/bento-off/contact/">Contact &amp; Corrections</a>.</p>
@@ -1403,7 +1438,7 @@ def render_contact_body(page: dict, stats: dict) -> tuple[str, list[dict]]:
 <section class="bo-section">
   <h2>Editorial Inbox for Bento Off! Updates</h2>
   <div class="bo-prose">
-    <p>If a Bento Off! code expires, a new Sticker Desk Studio seasonal update launches, or the off-sale Kitsune Shrine passes go live with final Robux prices, email our editorial team directly:</p>
+    <p>If a Bento Off! code expires, a new Sticker Desk Studio seasonal update launches, or Game Pass pricing changes, email our editorial team directly:</p>
     <p><a class="bo-btn bo-btn-secondary" href="mailto:{esc(email)}?subject=Bento%20Off%20Guide%20Correction">{esc(email)}</a></p>
   </div>
 </section>

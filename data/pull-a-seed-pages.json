@@ -12,8 +12,8 @@
   "universe_id": "10780753471",
   "platform": "Roblox (PC, Mobile, Console)",
   "price": "Free-to-Play",
-  "updated": "2026-12-31",
-  "updated_long": "December 31, 2026",
+  "updated": "2027-01-02",
+  "updated_long": "January 2, 2027",
   "contact_email": "contact@heartopia.life",
   "stats_snapshot": {
     "soil_layers": 12,
@@ -22,20 +22,11 @@
     "manual_water_mult": "5x",
     "index_luck_bonus": "+10%",
     "max_server_players": 6,
-    "playing": 7217,
-    "visits": "5.91M+",
-    "group_members": "190K+"
+    "playing": 10468,
+    "visits": "7.31M+",
+    "group_members": "227K+"
   },
   "official_events": [
-    {
-      "id": "1581010784281035372",
-      "title": "2x LUCK ALL DAY",
-      "subtitle": "NEW YEARS LUCK EVENT",
-      "window_utc": "Jan 1, 2027 05:00 UTC - Jan 2, 2027 05:00 UTC",
-      "start_utc": "2027-01-01T05:00:15Z",
-      "end_utc": "2027-01-02T05:00:15Z",
-      "note": "24-hour New Year luck event opening right after Grow the Fire Work ends; hold high-luck roots for this window."
-    },
     {
       "id": "5939218105453642506",
       "title": "ADMIN ABUSE + UPDATE 3",
@@ -43,7 +34,7 @@
       "window_utc": "Jan 2, 2027 15:30 UTC - Jan 2, 2027 16:00 UTC",
       "start_utc": "2027-01-02T15:30:05Z",
       "end_utc": "2027-01-02T16:00:05Z",
-      "note": "Official 30-minute live Admin Abuse and Update 3 rollout hosted by Grows Underground."
+      "note": "Official 30-minute live Admin Abuse and Update 3 rollout hosted by Grows Underground (follows the Jan 1-2 2x LUCK ALL DAY New Year event)."
     }
   ],
   "nav": [
@@ -104,28 +95,28 @@
       "href": "/pull-a-seed/game-passes/#pass-planner",
       "icon": "/assets/pull-a-seed/icons/gold-bucket.webp",
       "badge": "Tool",
-      "desc": "Compare manual 5x, Sprinkler 5x AFK, Green Thumb +25%, and Gold/Diamond/Rainbow Buckets without double-buying.",
+      "desc": "Compare manual 5x, all 3 Sprinklers (5x/15x/35x AFK), Green Thumb +25%, and Gold/Diamond/Rainbow Buckets without double-buying.",
       "featured": false
     }
   ],
   "latest_updates": [
     {
-      "date": "2026-12-31",
-      "title": "Code 2027 (Lucky Egg), 2x Luck All Day Event & 10K Milestone",
+      "date": "2027-01-02",
+      "title": "Gold Sprinkler (15x) & Diamond Sprinkler (35x) Added — 10 Passes Total",
+      "href": "/pull-a-seed/game-passes/",
+      "summary": "Grows Underground added Gold Sprinkler (R$699, 15x AFK) and Diamond Sprinkler (R$1,299, 35x AFK), expanding the store to 10 passes (R$5,220 total) with new Sprinkler overlap math."
+    },
+    {
+      "date": "2027-01-02",
+      "title": "Code 2027 (Lucky Egg), 10K Likes Progress (6,863) & Update 3 Window",
       "href": "/pull-a-seed/codes/",
-      "summary": "Code 2027 grants 1x Lucky Egg (5,689/10,000 likes toward the next code), with the 24-hour 2x LUCK ALL DAY New Years event on Jan 1-2 UTC ahead of Update 3 on Jan 2."
+      "summary": "Code 2027 remains active for 1x Lucky Egg (6,863/10,000 likes toward the next code), with ADMIN ABUSE + UPDATE 3 scheduled Jan 2, 15:30-16:00 UTC."
     },
     {
       "date": "2026-12-28",
       "title": "Beginner Guide, Soil Layers & Weather Mutations",
       "href": "/pull-a-seed/beginner-guide/",
       "summary": "In-game HUD walkthrough with Sunflare (Sunkissed) and Ember Shower (Scorched) mutation timing."
-    },
-    {
-      "date": "2026-12-28",
-      "title": "All 8 Game Passes & Growth Speed Planner",
-      "href": "/pull-a-seed/game-passes/",
-      "summary": "Official Robux pricing, per-Robux bucket math, and interactive budget planner with overlap warnings."
     }
   ],
   "weather_events": [
@@ -210,13 +201,14 @@
       "name": "Sprinkler",
       "price": 449,
       "category": "Automation",
-      "tier": "S",
+      "tier": "A",
       "is_bucket": false,
+      "is_sprinkler": true,
       "afk_mult": 5,
       "official_effect": "Waters all your plants for you, always: 5x growth, even while you're away!",
-      "playstyle": "Offline & AFK Players",
+      "playstyle": "Entry Offline / AFK Players",
       "icon": "/assets/pull-a-seed/icons/sprinkler.webp",
-      "verdict": "Top overall pass for offline progression. Turns every overnight session into 5x continuous watered growth with zero clicking."
+      "verdict": "Entry AFK pass (0.0111x per R$). Turns overnight sessions into 5x watered growth, though Gold Sprinkler (15x for R$699) nearly doubles speed per Robux if your budget stretches."
     },
     {
       "id": "diamond-bucket",
@@ -247,6 +239,21 @@
       "verdict": "Fastest manual watering in the game (20x faster than free watering). Buy directly without purchasing Gold or Diamond Bucket first."
     },
     {
+      "id": "gold-sprinkler",
+      "pass_id": 2136543815,
+      "name": "Gold Sprinkler",
+      "price": 699,
+      "category": "Automation",
+      "tier": "S",
+      "is_bucket": false,
+      "is_sprinkler": true,
+      "afk_mult": 15,
+      "official_effect": "Waters all your plants for you, always: 15x growth, even while you're away",
+      "playstyle": "Offline & AFK Players (Best Mid-Tier)",
+      "icon": "/assets/pull-a-seed/icons/gold-sprinkler.webp",
+      "verdict": "Added Jan 2, 2027: delivers 3x the offline growth rate of base Sprinkler for 56% more Robux (0.0215x per R$ vs. 0.0111x). Buy directly instead of buying base Sprinkler first."
+    },
+    {
       "id": "2x-cash",
       "pass_id": 2129858999,
       "name": "2x Cash",
@@ -257,7 +264,22 @@
       "official_effect": "x2 cash from selling and from your garden, forever!",
       "playstyle": "Fast Soil-Layer Unlocks",
       "icon": "/assets/pull-a-seed/icons/2x-cash.webp",
-      "verdict": "Doubles both Barlow sales and passive garden income permanently. Most expensive pass, so prioritize Sprinkler or Lucky Gloves first unless rushing deeper soil layers."
+      "verdict": "Doubles both Barlow sales and passive garden income permanently. Prioritize a Sprinkler or Lucky Gloves first unless rushing deeper soil layers."
+    },
+    {
+      "id": "diamond-sprinkler",
+      "pass_id": 2136641493,
+      "name": "Diamond Sprinkler",
+      "price": 1299,
+      "category": "Automation",
+      "tier": "A",
+      "is_bucket": false,
+      "is_sprinkler": true,
+      "afk_mult": 35,
+      "official_effect": "Waters all your plants for you, always: 35x growth, even while you're away",
+      "playstyle": "Endgame Offline / AFK Grinders",
+      "icon": "/assets/pull-a-seed/icons/diamond-sprinkler.webp",
+      "verdict": "Added Jan 2, 2027: highest offline growth speed (35x) and best AFK efficiency per Robux (0.0269x per R$), though it is the priciest pass at R$1,299. Skip base and Gold Sprinkler if targeting this directly."
     }
   ],
   "pages": [
@@ -270,7 +292,7 @@
       "description": "{hub_desc}",
       "section": "Hub",
       "plain": false,
-      "updated": "2026-12-31",
+      "updated": "2027-01-02",
       "related": ["codes", "beginner-guide", "game-passes"]
     },
     {
@@ -282,7 +304,7 @@
       "description": "{codes_desc}",
       "section": "Codes",
       "plain": false,
-      "updated": "2026-12-31",
+      "updated": "2027-01-02",
       "related": ["beginner-guide", "game-passes", ""]
     },
     {
@@ -294,7 +316,7 @@
       "description": "First-30-minute Pull a Seed Roblox guide: Barlow sell strategy, x10,000 luck timing, 12 soil layers, Sunflare & Ember Shower mutations, and Index bonus.",
       "section": "Guides",
       "plain": false,
-      "updated": "2026-12-31",
+      "updated": "2027-01-02",
       "related": ["codes", "game-passes", ""]
     },
     {
@@ -303,10 +325,10 @@
       "format": "database",
       "title": "Pull a Seed Game Passes: All {pass_count} Ranked & Planner",
       "h1": "Pull a Seed Game Passes & Growth Speed Planner",
-      "description": "Compare all {pass_count} Pull a Seed Roblox game passes ({total_robux_fmt} total): per-Robux bucket math, Sprinkler vs Rainbow Bucket & interactive budget planner.",
+      "description": "Compare all {pass_count} Pull a Seed Roblox game passes ({total_robux_fmt} total): Gold & Diamond Sprinklers, bucket math & interactive budget planner.",
       "section": "Database",
       "plain": false,
-      "updated": "2026-12-28",
+      "updated": "2027-01-02",
       "related": ["beginner-guide", "codes", ""]
     },
     {
@@ -337,7 +359,7 @@
   "footer": {
     "tagline": "{footer_tagline}",
     "disclaimer": "Unofficial fan guide on Heartopia.Life. Not affiliated with or endorsed by Grows Underground or Roblox Corporation.",
-    "version": "Verified Dec 31, 2026 · Place 102393510184784",
+    "version": "Verified Jan 2, 2027 · Place 102393510184784",
     "columns": [
       {
         "title": "Core Guides",
@@ -345,7 +367,7 @@
           {"label": "Pull a Seed Home", "href": "/pull-a-seed/"},
           {"label": "Active Codes & Freebies", "href": "/pull-a-seed/codes/"},
           {"label": "Beginner & Weather Guide", "href": "/pull-a-seed/beginner-guide/"},
-          {"label": "All 8 Game Passes", "href": "/pull-a-seed/game-passes/"}
+          {"label": "All {pass_count} Game Passes", "href": "/pull-a-seed/game-passes/"}
         ]
       },
       {
