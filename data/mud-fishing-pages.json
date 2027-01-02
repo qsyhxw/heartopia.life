@@ -13,7 +13,7 @@
   "universe_id": "10780191915",
   "platform": "Roblox (PC, Mobile, Console)",
   "price": "Free-to-Play",
-  "patch_label": "Pre-Update 2 (Afterlife {u2_window_short})",
+  "patch_label": "Update 2 Afterlife Live ({u2_window_short})",
   "updated": "2027-01-02",
   "updated_long": "January 2, 2027",
   "contact_email": "contact@heartopia.life",
@@ -24,8 +24,8 @@
     "max_drink_luck": "x100",
     "max_basket_capacity": 16,
     "max_server_players": 5,
-    "group_members": "281K+",
-    "visits": "3.02M+",
+    "group_members": "325K+",
+    "visits": "3.39M+",
     "approval": "94.9%"
   },
   "official_events": [
@@ -127,7 +127,7 @@
       "href": "/mud-fishing/game-passes/",
       "icon": "/assets/mud-fishing/icons/vip.webp",
       "badge": "Robux Value",
-      "desc": "Official API audit of all {active_pass_count} live passes ({total_robux_fmt} total) plus the unreleased x2 Gems pass—why x2 Cash beats VIP.",
+      "desc": "Official API audit of all {active_pass_count} live passes ({total_robux_fmt} total), including newly launched x2 Gems (R$149)—why x2 Cash beats VIP.",
       "featured": false
     },
     {
@@ -136,7 +136,7 @@
       "href": "/mud-fishing/update-2-afterlife/",
       "icon": "/assets/mud-fishing/icons/x2-gems.webp",
       "badge": "Patch Tracker",
-      "desc": "Official {u2_window_short} schedule, {u2_changes_count} announced Afterlife changes, Olympus rework prep, live Gems HUD clue & {u3_title} ({u3_date_short}).",
+      "desc": "Update 2 Afterlife rolled out {u2_window_short} ({u2_changes_count} announced Afterlife changes, live x2 Gems R$149, Olympus reworks) & {u3_title} ({u3_window_short}).",
       "featured": false
     },
     {
@@ -152,9 +152,9 @@
   "latest_updates": [
     {
       "date": "2027-01-02",
-      "title": "Update 2 Afterlife Schedule ({u2_codes_count} Announced Codes, Olympus Rework & {u3_title})",
-      "href": "/mud-fishing/update-2-afterlife/",
-      "summary": "Official Roblox event API (updated {u2_api_updated_short}) announces {u2_title} for {u2_window_short} with {u2_codes_count} planned codes, Olympus reworks, and {u3_title} on {u3_date_short}."
+      "title": "x2 Gems Live (R$149), Update 2 Rollout ({u2_codes_count} Announced Codes) & {u3_title}",
+      "href": "/mud-fishing/game-passes/",
+      "summary": "x2 Gems launched for sale at R$149 (6 live passes totaling R$1,144), {u2_title} rolled out {u2_window_short}, and {u3_title} moved to {u3_window_range}."
     },
     {
       "date": "2027-01-02",
@@ -234,12 +234,12 @@
       "id": "2136019120",
       "slug": "x2-gems",
       "name": "x2 Gems",
-      "price": 0,
-      "status": "Off-Sale (Added Dec 31)",
-      "tier": "Upcoming",
+      "price": 149,
+      "status": "For Sale",
+      "tier": "B",
       "icon": "/assets/mud-fishing/icons/x2-gems.webp",
       "official_desc": "Find 2x Gems when you fish!",
-      "verdict": "Registered in the official Roblox Game Passes API on Dec 31, 2026 (currently off-sale). Signals a Gems currency coming in Update 2 or a follow-up patch.",
+      "verdict": "Went live on Jan 2, 2027 (149 R$) alongside Update 2 Afterlife. Buy after Auto Collect (R$99) and x2 Cash (R$199) once Gems progression becomes your bottleneck.",
       "calc_preset": "none"
     },
     {
@@ -331,9 +331,9 @@
       "name": "Afterlife (Update 2)",
       "category": "Zone",
       "stage": "Update 2",
-      "cost": "Scheduled {u2_window_short}",
+      "cost": "Live ({u2_window_short}) — check gate",
       "cost_num": 3000000000,
-      "effect": "Planned Update 2 zone announced alongside 5 new fish, 1 new drink, 1 new basket, and 1 new mutation.",
+      "effect": "Update 2 zone rolled out alongside 5 new fish, 1 new drink, 1 new basket, and 1 new mutation.",
       "source": "Official Event API"
     },
     {
@@ -383,7 +383,7 @@
       "stage": "Endgame",
       "cost": "High-tier shop (Reworked in Update 2)",
       "cost_num": 50000000,
-      "effect": "High-end drink explicitly scheduled for a balance rework in {u2_title}; top drinks scale up to x100 Luck.",
+      "effect": "High-end drink reworked in {u2_title}; top drinks scale up to x100 Luck.",
       "source": "Official Event API + Description"
     },
     {
@@ -423,7 +423,7 @@
       "stage": "Endgame",
       "cost": "High-tier shop (Reworked in Update 2)",
       "cost_num": 50000000,
-      "effect": "Endgame basket explicitly scheduled for rework in {u2_title}; top baskets pull up to 16 fish at once.",
+      "effect": "Endgame basket reworked in {u2_title}; top baskets pull up to 16 fish at once.",
       "source": "Official Event API + Description"
     }
   ],
@@ -707,7 +707,7 @@
       "url": "/mud-fishing/",
       "format": "hub",
       "title": "Mud Fishing Guide & Wiki: Codes, Zones & Calculator",
-      "description": "Mud Fishing Roblox wiki: RELEASE code + {u2_codes_count} Update 2 codes ({u2_date_short}), $750 starter route, 10 zones, 13 mutations, 5 Game Passes & offline cash calculator.",
+      "description": "Mud Fishing Roblox wiki: RELEASE code, Update 2 Afterlife ({u2_date_short}), $750 starter route, 10+ zones, 13+ mutations, 6 Game Passes & offline cash calculator.",
       "h1": "Mud Fishing Guide & Wiki",
       "section": "Hub",
       "og_image": "/assets/mud-fishing/promo/hero-mud-pour.webp",
@@ -772,7 +772,7 @@
       "url": "/mud-fishing/game-passes/",
       "format": "database",
       "title": "Mud Fishing Game Passes Tier List & Robux Value",
-      "description": "All 5 live Mud Fishing Roblox Game Passes (995 Robux total) plus unreleased x2 Gems: official prices, icons, why x2 Cash beats VIP, and best low-Robux picks.",
+      "description": "All 6 live Mud Fishing Roblox Game Passes (1,144 Robux total, incl. x2 Gems R$149): official prices, icons, why x2 Cash beats VIP, and best low-Robux picks.",
       "h1": "Mud Fishing Game Passes Guide",
       "section": "Database",
       "og_image": "/assets/mud-fishing/frames/shop-menu-aquarium-pads.webp",
@@ -857,7 +857,7 @@
   "hub_faqs": [
     {
       "q": "What are the active Mud Fishing codes right now?",
-      "a": "As of January 2, 2027, RELEASE is the 1 active code and grants a 2x Cash Boost for 30 minutes. Official Roblox event listings (updated {u2_api_updated_short}) also announce {u2_codes_count} new codes scheduled with {u2_title} on {u2_window_long}."
+      "a": "As of January 2, 2027, RELEASE is the 1 active code listed in the official Roblox description and grants a 2x Cash Boost for 30 minutes. {u2_title} rolled out on {u2_window_long} with {u2_codes_count} announced codes in the event notes, which will be added here as soon as VoyageFlop publishes the exact strings."
     },
     {
       "q": "Why can I not see the Shop or Codes button in Mud Fishing?",
@@ -865,7 +865,7 @@
     },
     {
       "q": "How do you get a free Epic fish in Mud Fishing?",
-      "a": "Join the official VoyageFlop Roblox group (281K+ members), rejoin a server, and walk over to the Group Reward gift boxes on the right side of the Summer Forest hub to claim your free Epic fish."
+      "a": "Join the official VoyageFlop Roblox group (325K+ members), rejoin a server, and walk over to the Group Reward gift boxes on the right side of the Summer Forest hub to claim your free Epic fish."
     },
     {
       "q": "What does 'Save up for a better basketball' mean in the tutorial?",

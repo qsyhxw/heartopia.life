@@ -165,11 +165,11 @@ def resolve_codes_state(codes_data: dict, as_of: datetime) -> dict:
         }
     else:
         state_mode = "unlaunched"
-        card_desc = "0 active codes as of Dec 29, 2026 (no Codes HUD button yet). Skip fake Backyard Power Tycoon codes and claim the free Daily Crate."
+        card_desc = f"0 active codes as of {codes_data['updated']} (no Codes HUD button yet). Skip fake Backyard Power Tycoon codes and claim the free Lightning Rod & Daily Crate."
         status_banner = f"0 active codes · updated {codes_data['updated']}"
         meta_desc = (
-            "Verified Build a Power Grid codes status for Dec 29, 2026: no active codes or code menu yet, "
-            "fake codes to skip (UPDATE/CITY13), and free Daily Crate rewards."
+            "Build a Power Grid codes (Jan 2, 2027): no active codes or code menu yet, "
+            "fake codes to skip (UPDATE/CITY13), plus free Lightning Rod & Daily Crate."
         )
         home_faq_first = PAGES_DATA["home_faq"][0]
 
@@ -481,6 +481,23 @@ def render_hub_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         for b in rarest_badges
     )
 
+    events_cards = []
+    for ev in PAGES_DATA.get("official_events", []):
+        ev_lis = "".join(f"<li>{esc(h)}</li>" for h in ev["highlights"])
+        events_cards.append(
+            '<div class="bapg-preview-box">'
+            f'<h3>{esc(ev["title"])} ({esc(ev["status"])})</h3>'
+            f'<p><strong>Official UTC Window:</strong> {esc(ev["window_utc"])}</p>'
+            f'<ul>{ev_lis}</ul>'
+            '</div>'
+        )
+    events_section = (
+        '    <section class="bapg-section bapg-prose" id="lightning-update">\n'
+        '      <h2>Official Patch Tracker: Lightning Update (Jan 2-8, 2027)</h2>\n'
+        f'      <div class="bapg-preview-grid">{"".join(events_cards)}</div>\n'
+        '    </section>\n'
+    ) if events_cards else ""
+
     home_faq = [codes_state["home_faq_first"]] + PAGES_DATA["home_faq"][1:]
     main = (
         '<main id="main-content" class="bapg-hub-main">\n'
@@ -502,6 +519,7 @@ def render_hub_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         '        </div>\n'
         '        <div class="bapg-quick-jump" aria-label="Quick section links">\n'
         f'          <a href="/build-a-power-grid/codes/">Codes ({codes_state["active_count"]} Active)</a>\n'
+        '          <a href="#lightning-update">Lightning Update</a>\n'
         '          <a href="/build-a-power-grid/beginner-wiring-guide/#breaker-wiring">C1 Meter Wiring</a>\n'
         '          <a href="/build-a-power-grid/beginner-wiring-guide/#controls-table">PC Controls</a>\n'
         '          <a href="/build-a-power-grid/night-report-contracts/#badges-table">All 10 Badges</a>\n'
@@ -526,8 +544,9 @@ def render_hub_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         '    </div>\n'
         f'    <div class="bapg-entries-board" data-hub-entries="true">{"".join(cards_html)}</div>\n'
         '    <div id="heartopia_in_content" class="bapg-ad-slot"></div>\n'
+        f'{events_section}'
         '    <section class="bapg-section" id="live-data-preview">\n'
-        '      <h2>Live Grid Telemetry Snapshot (Dec 29, 2026)</h2>\n'
+        f'      <h2>Live Grid Telemetry Snapshot ({esc(PAGES_DATA["updated_long"])})</h2>\n'
         '      <div class="bapg-preview-grid">\n'
         '        <div class="bapg-preview-box">\n'
         '          <h3>Top Game Passes by Value</h3>\n'
@@ -644,13 +663,13 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         }
     else:
         active_tbody = (
-            '<tr><td colspan="4"><strong>No active promo codes released yet</strong> (checked Dec 29, 2026). '
-            'The current game HUD does not include a Codes redemption button; claim the free in-yard <strong>Daily Crate</strong> and <strong>Present</strong> box below instead.</td></tr>'
+            f'<tr><td colspan="4"><strong>No active promo codes released yet</strong> (checked {esc(PAGES_DATA["updated_long"])}). '
+            'The current game HUD does not include a Codes redemption button; claim the free in-yard <strong>Daily Crate</strong> and the Lightning Update <strong>free Lightning Rod</strong> on your driveway instead.</td></tr>'
         )
         lead_text = CODES_DATA["status_note"]
         redeem_heading = "How to Redeem Codes (Current HUD Verification)"
         redeem_intro = (
-            'Before wasting time hunting inside menus, check the real in-game interface below. The Dec 29, 2026 build includes four main left-hand icons (<strong>Shop [T]</strong>, <strong>Browser [B]</strong>, <strong>Phone [M]</strong>, and <strong>Grid [P]</strong>) plus five top-right utility buttons. None of them open a promo code box.'
+            f'Before wasting time hunting inside menus, check the real in-game interface below. Through the {esc(PAGES_DATA["patch_label"])}, the HUD includes four main left-hand icons (<strong>Shop [T]</strong>, <strong>Browser [B]</strong>, <strong>Phone [M]</strong>, and <strong>Grid [P]</strong>) plus five top-right utility buttons. None of them open a promo code box.'
         )
         redeem_steps = (
             '      <li>Launch <a href="https://www.roblox.com/games/121110271775177/Build-a-Power-Grid" target="_blank" rel="noopener noreferrer">Build a Power Grid on Roblox</a> and verify the developer reads <strong>Garage Startup</strong>.</li>\n'
@@ -694,7 +713,7 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         },
         {
             "q": "What free rewards can I claim right now without codes?",
-            "a": "Walk to the yard shelves to claim the free Daily Crate, click any spawned red Present box for bonus parts, check the top-left HUD for limited-time FREE 2x Cash promos, and open the free green Station Crate that arrives at Grid Level 2."
+            "a": "During the Lightning Update (Jan 2-8, 2027), grab the free Lightning Rod waiting on your driveway to catch 5 bolt colors for cash, claim the free yard Daily Crate, watch the top-left HUD for limited-time FREE 2x Cash promos, and unpack the free green Station Crate at Grid Level 2."
         },
         {
             "q": "Where will official Build a Power Grid codes appear first?",
@@ -737,8 +756,9 @@ def render_codes_page(page: dict, codes_state: dict) -> tuple[str, list[dict]]:
         '    <h2>Free Starter Rewards Available Right Now</h2>\n'
         '    <p>You can still accelerate your first 15 minutes without spending Robux or waiting for codes:</p>\n'
         '    <ul>\n'
-        '      <li><strong>Daily Crate (Free):</strong> Placed right in your yard next to the paid Backyard Crate (49) and limited Frost Core stock. Claim it as soon as you load in for free hardware.</li>\n'
-        '      <li><strong>In-Yard Present Box:</strong> Look for the large red gift box with yellow ribbon in your lot and click <strong>Open</strong> to unpack bonus parts while climbing toward Level 4.</li>\n'
+        '      <li><strong>Free Lightning Rod on Driveway (Lightning Update, Jan 2-8, 2027):</strong> Garage Startup&apos;s official Lightning Update places a free Lightning Rod on your driveway so you can catch Lightning Storm bolts (5 collectible bolt colors) for extra cash alongside new Beach and Mega Plant maps.</li>\n'
+        '      <li><strong>Daily Crate (Free):</strong> Placed right in your yard next to the paid Backyard Crate (49). Claim it as soon as you load in for free starter hardware.</li>\n'
+        '      <li><strong>Seasonal Driveway Gifts (Christmas Present Ended Jan 1):</strong> During the Dec 25-Jan 1 Christmas Update, a red Present box spawned in your yard for bonus parts; seasonal driveway freebies now rotate to the Lightning Rod event item.</li>\n'
         '      <li><strong>Level 2 Green Station Crate:</strong> Reaching Grid Level 2 delivers a free Battery Charger crate so you can start charging customer batteries for cash right away. Follow our <a href="/build-a-power-grid/beginner-wiring-guide/">Beginner &amp; Wiring Guide</a> to hit Level 2 in minutes.</li>\n'
         '      <li><strong>Top-Left FREE 2x Cash Banner:</strong> Keep an eye on the green cash prompt above the Shop button for limited-time free 2x income boosts before deciding on the permanent <a href="/build-a-power-grid/gamepasses-profit-calculator/">2x Cash Game Pass (179 R$)</a>.</li>\n'
         '    </ul>\n'
@@ -835,7 +855,7 @@ def render_beginner_page(page: dict, codes_state: dict) -> tuple[str, list[dict]
         '      <li><strong>Place your Flex Panel beside the shed (GO SOLAR):</strong> Press <strong>R</strong> (or <strong>L1</strong>) to aim its port toward the shed, and stay off the paved lane so you do not trigger <em>Keep the driveway clear</em>.</li>\n'
         '      <li><strong>Check the weather before dusk:</strong> Press <strong>M</strong> to open <strong>Phone</strong>, select <strong>Forecast</strong>, and build extra daytime battery charge whenever calm or dark weather is coming.</li>\n'
         '      <li><strong>Run the orange 1kW Outdoor Cord (SELL POWER):</strong> Wait for the delivery van, grab the orange cord reel, and wire Breaker Panel output <strong>C1</strong> to the blue meter socket on the driveway side of the house.</li>\n'
-        '      <li><strong>Claim free yard crates:</strong> Open the free <strong>Daily Crate</strong> and any red <strong>Present</strong> box for extra early hardware without spending your $200 cash reserve.</li>\n'
+        '      <li><strong>Claim free yard &amp; event gear:</strong> Open the free <strong>Daily Crate</strong> and claim the Lightning Update&apos;s free <strong>Lightning Rod</strong> on your driveway (Jan 2-8, 2027) to catch storm bolts for extra cash without spending your $200 reserve.</li>\n'
         '      <li><strong>Unpack the Level 2 Station Crate:</strong> At Grid Level 2, open the green crate to deploy your <strong>120 W Battery Charger</strong>, set a fair $/kWh rate, and plug the glowing green cord into customer batteries.</li>\n'
         '      <li><strong>Push straight to Level 4 and Level 5:</strong> Reinvest meter and charger cash into extra panels and storage to unlock <strong>Medium Cable (Level 4)</strong> and <strong>Contracts (Level 5)</strong>.</li>\n'
         '    </ol>\n'
@@ -931,7 +951,7 @@ def render_night_report_page(page: dict, codes_state: dict) -> tuple[str, list[d
     faq = [
         {
             "q": "Why is S Streak 10 the rarest badge in Build a Power Grid?",
-            "a": "Only 784 players (0.3%) held S Streak 10 at our Dec 29, 2026 snapshot because a single overnight blackout, dirty solar array, or overcommitted emergency contract resets your streak back to zero."
+            "a": "Only 1,979 players (0.9% daily win rate) held S Streak 10 at our Jan 2, 2027 API snapshot because a single overnight blackout, dirty solar array, or overcommitted emergency contract resets your streak back to zero."
         },
         {
             "q": "How do you earn the Clean Night badge?",
@@ -953,11 +973,11 @@ def render_night_report_page(page: dict, codes_state: dict) -> tuple[str, list[d
         '  <div class="bapg-page-head">\n'
         f'    <h1>{esc(page["h1"])}</h1>\n'
         f'    <div class="bapg-meta-line"><span>Heartopia.Life</span><span>Updated {esc(PAGES_DATA["updated"])}</span><span>Data: Official Roblox Badges API (10 Badges)</span></div>\n'
-        '    <p class="bapg-lead">Search and filter all 10 official Build a Power Grid badges with Dec 29, 2026 API completion counts, then follow verified strategies for Night Report S streaks, Clean Night, Contracts, First Fix maintenance, Workshop upgrades, and City Grid exports.</p>\n'
+        '    <p class="bapg-lead">Search and filter all 10 official Build a Power Grid badges with Jan 2, 2027 API completion counts, then follow verified strategies for Night Report S streaks, Clean Night, Contracts, First Fix maintenance, Workshop upgrades, and City Grid exports.</p>\n'
         '  </div>\n'
         '  <div class="bapg-answer-box">\n'
         '    <h2 class="bapg-answer-kicker">All 10 Official Badges Database (Early, Mid &amp; Endgame)</h2>\n'
-        '    <p>Four starter badges have 460K+ winners, while completion drops at <strong>First Fix (97.5K)</strong>, <strong>First Contract (82.9K)</strong>, <strong>First Upgrade (35.9K)</strong>, and the 3 endgame badges below 2.5K. Filter by stage below.</p>\n'
+        '    <p>Four starter badges have 687K+ winners (led by First Spark at 1.06M), while completion drops at <strong>First Fix (162.9K)</strong>, <strong>First Contract (139.0K)</strong>, <strong>First Upgrade (61.4K)</strong>, and the 3 endgame badges below 6.3K. Filter by stage below.</p>\n'
         '    <div data-filter-table="badges-table" data-param-name="stage" data-entity-param="badge">\n'
         '      <div class="bapg-filter-bar">\n'
         '        <div class="bapg-field"><label for="badge-search">Search badge or unlock</label><input id="badge-search" type="search" placeholder="e.g. City Grid, Clean Night, Workshop" data-filter-search></div>\n'
@@ -965,7 +985,7 @@ def render_night_report_page(page: dict, codes_state: dict) -> tuple[str, list[d
         '        <div class="bapg-field"><label for="badge-sort">Sort order</label><select id="badge-sort" data-filter-sort><option value="awarded-desc">Most unlocked first</option><option value="awarded-asc">Rarest first</option><option value="name-asc">Name A-Z</option></select></div>\n'
         '        <button type="button" class="bapg-btn bapg-btn-light" data-filter-reset>Reset</button>\n'
         '      </div>\n'
-        '      <div class="bapg-filter-meta"><span data-filter-count aria-live="polite">Showing 10 of 10 entries</span><span>Official snapshot: Dec 29, 2026</span></div>\n'
+        '      <div class="bapg-filter-meta"><span data-filter-count aria-live="polite">Showing 10 of 10 entries</span><span>Official snapshot: Jan 2, 2027</span></div>\n'
         '      <div class="bapg-table-wrap">\n'
         '        <table id="badges-table" class="bapg-table"><thead><tr><th>Badge</th><th>Stage</th><th>Awarded</th><th>Win Rate</th><th>Official Requirement</th><th>How to Unlock</th></tr></thead>'
         f'        <tbody>{"".join(badge_rows)}{empty_row}</tbody></table>\n'
@@ -982,7 +1002,7 @@ def render_night_report_page(page: dict, codes_state: dict) -> tuple[str, list[d
         '  </nav>\n'
         '  <section class="bapg-section bapg-prose" id="s-rank-strategy">\n'
         '    <h2>How to Consistently Earn S on Your Night Report (and S Streak 10)</h2>\n'
-        '    <p>Every night cycle grades your grid performance on the <strong>Night Report</strong>. Getting your <em>First S</em> happens quickly in the early backyard, but holding <strong>S Streak 10</strong> (only 784 completions) requires disciplined reserve planning:</p>\n'
+        '    <p>Every night cycle grades your grid performance on the <strong>Night Report</strong>. Getting your <em>First S</em> happens quickly in the early backyard, but holding <strong>S Streak 10</strong> (only 1,979 completions) requires disciplined reserve planning:</p>\n'
         '    <ol>\n'
         '      <li><strong>Check Phone (M) &rarr; Forecast every afternoon:</strong> Do not wait until the top timer says Night in 1:00. Check weather early so you know whether wind turbines will offset zero solar generation overnight.</li>\n'
         '      <li><strong>Enter sunset at 90%+ battery reserve:</strong> Before nightfall, ensure your top bar shows strong green surplus (for example, +724 W against -52 W load) and nearly full batteries. Model your exact safety margin in our <a href="/build-a-power-grid/gamepasses-profit-calculator/#grid-calculator">Grid Profit &amp; Night Battery Calculator</a>.</li>\n'
@@ -1008,7 +1028,7 @@ def render_night_report_page(page: dict, codes_state: dict) -> tuple[str, list[d
         '  <div id="heartopia_in_content_2" class="bapg-ad-slot"></div>\n'
         '  <section class="bapg-section bapg-prose" id="maintenance-workshop">\n'
         '    <h2>First Fix Maintenance &amp; Workshop Upgrades</h2>\n'
-        '    <p>Around mid-game, parts begin accumulating wear—dust on Flex Panels, lubrication needs on rotating hardware, and topping up fuel generators. This is why <strong>First Fix</strong> (97.5K) and <strong>First Upgrade</strong> (35.9K) separate casual starters from active builders.</p>\n'
+        '    <p>Around mid-game, parts begin accumulating wear—dust on Flex Panels, lubrication needs on rotating hardware, and topping up fuel generators. This is why <strong>First Fix</strong> (162.9K) and <strong>First Upgrade</strong> (61.4K) separate casual starters from active builders.</p>\n'
         '    <ul>\n'
         '      <li><strong>Spot issues fast with Tester (1):</strong> Equip the Tester and aim at low-output parts to inspect health and dust percentages.</li>\n'
         '      <li><strong>Automate maintenance later:</strong> Once your lot holds a dozen parts, <a href="/build-a-power-grid/gamepasses-profit-calculator/?pass=helper-bot#passes-table">Helper Bot (249 R$)</a> automatically cleans, greases, and tops up gear so wear never ruins a Night Report.</li>\n'
@@ -1018,7 +1038,7 @@ def render_night_report_page(page: dict, codes_state: dict) -> tuple[str, list[d
         '  </section>\n'
         '  <section class="bapg-section bapg-prose" id="city-grid">\n'
         '    <h2>Endgame Scaling: 1 MWh Delivered &amp; Sold to the City</h2>\n'
-        '    <p>Fewer than 2,500 players have crossed <strong>1 MWh Delivered</strong> (1,000 kWh total delivered to customers) or <strong>Sold to the City</strong> (1,584 winners). At 120 W per starter Battery Charger, reaching 1 MWh purely on a starter pad would take days—so focus on upgrading cables at Grid Level 4 (Medium Cable), upgrading output hardware at the Workshop, expanding charging lanes for electric cars and drones, and exporting high-watt surplus directly onto the <strong>City Grid</strong>. Review cabling basics anytime in our <a href="/build-a-power-grid/beginner-wiring-guide/#breaker-wiring">Breaker Panel &amp; Wiring Guide</a>.</p>\n'
+        '    <p>Fewer than 6,300 players have crossed <strong>1 MWh Delivered</strong> (6,263 winners; 1,000 kWh total delivered) or <strong>Sold to the City</strong> (4,104 winners). At 120 W per starter Battery Charger, reaching 1 MWh purely on a starter pad would take days—so focus on upgrading cables at Grid Level 4 (Medium Cable), upgrading output hardware at the Workshop, hiring workers and expanding into the Beach/Mega Plant maps from the Lightning Update, and exporting high-watt surplus directly onto the <strong>City Grid</strong>. Review cabling basics anytime in our <a href="/build-a-power-grid/beginner-wiring-guide/#breaker-wiring">Breaker Panel &amp; Wiring Guide</a>.</p>\n'
         '  </section>\n'
         '  <div id="heartopia_in_content_3" class="bapg-ad-slot"></div>\n'
         f'  {render_faq_section(faq, "Night Report & Badges FAQ")}\n'
@@ -1097,7 +1117,7 @@ def render_passes_calc_page(page: dict, codes_state: dict) -> tuple[str, list[di
         '        <div class="bapg-field"><label for="pass-sort">Sort order</label><select id="pass-sort" data-filter-sort><option value="rank-asc">Best buy priority</option><option value="price-asc">Cheapest Robux first</option><option value="price-desc">Highest Robux first</option><option value="name-asc">Name A-Z</option></select></div>\n'
         '        <button type="button" class="bapg-btn bapg-btn-light" data-filter-reset>Reset</button>\n'
         '      </div>\n'
-        '      <div class="bapg-filter-meta"><span data-filter-count aria-live="polite">Showing 7 of 7 entries</span><span>Official Robux prices verified Dec 29, 2026</span></div>\n'
+        '      <div class="bapg-filter-meta"><span data-filter-count aria-live="polite">Showing 7 of 7 entries</span><span>Official Robux prices verified Jan 2, 2027</span></div>\n'
         '      <div class="bapg-table-wrap">\n'
         '        <table id="passes-table" class="bapg-table"><thead><tr><th>Game Pass</th><th>Price</th><th>Category</th><th>Priority</th><th>Official Description</th><th>Value Verdict &amp; F2P Tip</th></tr></thead>'
         f'        <tbody>{"".join(pass_rows)}{empty_row}</tbody></table>\n'

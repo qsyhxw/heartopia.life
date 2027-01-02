@@ -13,21 +13,49 @@
   "universe_id": "10783460454",
   "platform": "Roblox (PC, Mobile, Console)",
   "price": "Free-to-Play",
-  "patch_label": "Dec 29, 2026 Build",
-  "updated": "2026-12-29",
-  "updated_long": "December 29, 2026",
+  "patch_label": "Lightning Update (Jan 2-8, 2027)",
+  "updated": "2027-01-02",
+  "updated_long": "January 2, 2027",
   "contact_email": "contact@heartopia.life",
   "stats_snapshot": {
-    "snapshot_utc": "2026-12-29 09:01 UTC",
-    "playing": 3045,
-    "visits": "1.33M+",
-    "favorites": "8.6K+",
-    "approval_pct": "80.1%",
+    "snapshot_utc": "2027-01-02 20:28 UTC",
+    "playing": 1897,
+    "visits": "2.14M+",
+    "favorites": "12.8K+",
+    "approval_pct": "80.8%",
     "max_players": 6,
-    "group_members": "105K+",
+    "group_members": "162K+",
     "created": "Dec 10, 2026",
-    "last_game_update": "Dec 29, 2026"
+    "last_game_update": "Jan 2, 2027"
   },
+  "official_events": [
+    {
+      "id": "8473125223080788561",
+      "title": "LIGHTNING UPDATE!",
+      "status": "Live Now",
+      "window_utc": "Jan 2, 2027 15:00 UTC - Jan 8, 2027 18:00 UTC",
+      "highlights": [
+        "Lightning Storms: catch bolts for bonus cash (5 bolt colors to collect)",
+        "New Map: the Beach",
+        "New Map: the Mega Plant",
+        "Power a Rocket launch event objective",
+        "New giant machines and a 2 GW panel",
+        "Hire Workers to help run your grid",
+        "Free Lightning Rod waiting on your driveway",
+        "The Farm pays more cash"
+      ]
+    },
+    {
+      "id": "7184578861208830552",
+      "title": "CHRISTMAS UPDATE!",
+      "status": "Ended Jan 1, 2027",
+      "window_utc": "Dec 25, 2026 15:00 UTC - Jan 1, 2027 18:00 UTC",
+      "highlights": [
+        "All-day snow, town lights, free driveway Present, Christmas tree, and free cable lights",
+        "Introduced 2-tap selling for placed gear"
+      ]
+    }
+  ],
   "nav": [
     {"slug": "", "label": "Home", "href": "/build-a-power-grid/"},
     {"slug": "codes", "label": "Codes", "href": "/build-a-power-grid/codes/"},
@@ -51,7 +79,7 @@
       "href": "/build-a-power-grid/night-report-contracts/",
       "icon": "/assets/build-a-power-grid/icons/badge-first-s.webp",
       "badge": "F4 Database",
-      "desc": "Filter all {badge_count} official badges from First Spark to S Streak 10 (784 winners), pass Clean Night, handle Hospital Emergency contracts, and sell to the City Grid.",
+      "desc": "Filter all {badge_count} official badges from First Spark to S Streak 10 (1,979 winners), pass Clean Night, handle Hospital Emergency contracts, and sell to the City Grid.",
       "featured": true
     },
     {
@@ -93,22 +121,22 @@
   ],
   "latest_updates": [
     {
-      "date": "2026-12-29",
-      "title": "Beginner Wiring & C1 House Meter Guide",
-      "href": "/build-a-power-grid/beginner-wiring-guide/",
-      "summary": "Step-by-step wiring from Hand Crank and Car Battery to Flex Panel, 1kW Outdoor Cord, Breaker Panel (C1-C4), Sunlight Sensor, and full PC/console controls."
+      "date": "2027-01-02",
+      "title": "Lightning Update Live (Jan 2-8): Beach & Mega Plant Maps, Workers & Free Lightning Rod",
+      "href": "/build-a-power-grid/#lightning-update",
+      "summary": "Official Lightning Update adds Lightning Storms (5 bolt colors), Beach & Mega Plant maps, Rocket launch, 2 GW panel, Hire Workers, Farm payout buff, and a free driveway Lightning Rod."
     },
     {
-      "date": "2026-12-29",
-      "title": "Night Report S Rank, Contracts & All 10 Badges",
+      "date": "2027-01-02",
+      "title": "Codes Status (Jan 2027) & Free Lightning Rod + Daily Crates",
+      "href": "/build-a-power-grid/codes/",
+      "summary": "Updated Lightning Update freebies (driveway Lightning Rod + Daily Crate) and wrong-game filter for Backyard Power Tycoon & Power a City."
+    },
+    {
+      "date": "2027-01-02",
+      "title": "All 10 Badges & 7 Game Passes Refreshed (2.14M+ Visits Snapshot)",
       "href": "/build-a-power-grid/night-report-contracts/",
-      "summary": "Complete filterable database of all 10 official badges with live award counts, Clean Night rules, Hospital Emergency uptime tips, and Workshop maintenance."
-    },
-    {
-      "date": "2026-12-29",
-      "title": "All 7 Game Passes Ranked + Live Grid Profit Calculator",
-      "href": "/build-a-power-grid/gamepasses-profit-calculator/",
-      "summary": "Official Robux pricing for Cable Colors (69 R$) through Helper Bot (249 R$), best buy order, and an interactive net-Watt, night-battery, and $/kWh calculator."
+      "summary": "Updated official Roblox API badge award counts (First Spark 1.06M, S Streak 10 at 1,979 winners) and re-verified all 7 Game Passes (1,093 R$ total)."
     }
   ],
   "badges": [
@@ -117,7 +145,7 @@
       "id": "1797174918279199",
       "name": "First Spark",
       "stage": "Early",
-      "awarded": 715130,
+      "awarded": 1062910,
       "win_rate_pct": 100.0,
       "icon": "/assets/build-a-power-grid/icons/badge-first-spark.webp",
       "official_desc": "Make your first power.",
@@ -128,7 +156,7 @@
       "id": "4413457082929428",
       "name": "First Night Survived",
       "stage": "Early",
-      "awarded": 484454,
+      "awarded": 723574,
       "win_rate_pct": 100.0,
       "icon": "/assets/build-a-power-grid/icons/badge-first-night-survived.webp",
       "official_desc": "Get through your first night.",
@@ -139,7 +167,7 @@
       "id": "688720578733814",
       "name": "First S",
       "stage": "Early",
-      "awarded": 466074,
+      "awarded": 696941,
       "win_rate_pct": 100.0,
       "icon": "/assets/build-a-power-grid/icons/badge-first-s.webp",
       "official_desc": "Get an S on a Night Report.",
@@ -150,7 +178,7 @@
       "id": "378887881424439",
       "name": "Clean Night",
       "stage": "Early",
-      "awarded": 460865,
+      "awarded": 687997,
       "win_rate_pct": 100.0,
       "icon": "/assets/build-a-power-grid/icons/badge-clean-night.webp",
       "official_desc": "Power your customers all night on 100% clean power.",
@@ -161,8 +189,8 @@
       "id": "2448139983404437",
       "name": "First Fix",
       "stage": "Mid",
-      "awarded": 97501,
-      "win_rate_pct": 32.5,
+      "awarded": 162862,
+      "win_rate_pct": 33.8,
       "icon": "/assets/build-a-power-grid/icons/badge-first-fix.webp",
       "official_desc": "Fix your first problem.",
       "how_to_unlock": "Equip the Tester (key 1) to inspect faulted or dusty equipment, clear dust off panels (for example, Clean the Flex Panel prompts), or repair broken connections."
@@ -172,8 +200,8 @@
       "id": "1454508058603070",
       "name": "First Contract",
       "stage": "Mid",
-      "awarded": 82874,
-      "win_rate_pct": 27.9,
+      "awarded": 139028,
+      "win_rate_pct": 29.1,
       "icon": "/assets/build-a-power-grid/icons/badge-first-contract.webp",
       "official_desc": "Finish a contract.",
       "how_to_unlock": "Reach Grid Level 5 to unlock Contracts (key N / alert popups such as Hospital Emergency), accept an offer your spare wattage can cover, and meet the uptime target."
@@ -183,8 +211,8 @@
       "id": "4300899347221286",
       "name": "First Upgrade",
       "stage": "Mid",
-      "awarded": 35867,
-      "win_rate_pct": 12.6,
+      "awarded": 61415,
+      "win_rate_pct": 12.8,
       "icon": "/assets/build-a-power-grid/icons/badge-first-upgrade.webp",
       "official_desc": "Upgrade a part at the Workshop.",
       "how_to_unlock": "Accumulate meter and charging cash, bring or select an eligible grid component at the Workshop station, and purchase your first part upgrade."
@@ -194,8 +222,8 @@
       "id": "1214096602865102",
       "name": "1 MWh Delivered",
       "stage": "Endgame",
-      "awarded": 2432,
-      "win_rate_pct": 1.2,
+      "awarded": 6263,
+      "win_rate_pct": 2.3,
       "icon": "/assets/build-a-power-grid/icons/badge-1-mwh-delivered.webp",
       "official_desc": "Deliver 1 MWh to your customers.",
       "how_to_unlock": "Scale past starter 120 W battery charging into multi-kW Medium Cable / upgraded breaker lines and keep customer chargers and grid sales running continuously until cumulative delivery hits 1,000 kWh (1 MWh)."
@@ -205,8 +233,8 @@
       "id": "4004679184622417",
       "name": "Sold to the City",
       "stage": "Endgame",
-      "awarded": 1584,
-      "win_rate_pct": 0.7,
+      "awarded": 4104,
+      "win_rate_pct": 1.8,
       "icon": "/assets/build-a-power-grid/icons/badge-sold-to-the-city.webp",
       "official_desc": "Sell power to the City Grid.",
       "how_to_unlock": "Expand from the backyard house meter to full-scale plant capacity and export surplus electricity directly onto the City Grid connection."
@@ -216,8 +244,8 @@
       "id": "1313226551155607",
       "name": "S Streak 10",
       "stage": "Endgame",
-      "awarded": 784,
-      "win_rate_pct": 0.3,
+      "awarded": 1979,
+      "win_rate_pct": 0.9,
       "icon": "/assets/build-a-power-grid/icons/badge-s-streak-10.webp",
       "official_desc": "Get S 10 nights in a row.",
       "how_to_unlock": "Keep heavy battery headroom, clean and maintain generators before dusk, check Phone -> Forecast every day, and dismiss risky emergency contracts if your reserve margin is tight."
@@ -344,7 +372,11 @@
   "home_faq": [
     {
       "q": "Are there any active Build a Power Grid codes right now?",
-      "a": "No. As of December 29, 2026, Garage Startup has not released any promo codes for Build a Power Grid, and the in-game HUD has no Codes button. Avoid codes like UPDATE, CITY, or CITY13, which belong to Backyard Power Tycoon and Power a City."
+      "a": "No. As of January 2, 2027 (Lightning Update), Garage Startup has not released any promo codes for Build a Power Grid, and the in-game HUD has no Codes button. Avoid codes like UPDATE, CITY, or CITY13, which belong to Backyard Power Tycoon and Power a City."
+    },
+    {
+      "q": "What is new in the Build a Power Grid Lightning Update?",
+      "a": "Running January 2 (15:00 UTC) through January 8, 2027 (18:00 UTC), the official Lightning Update adds Lightning Storms with 5 collectible bolt colors for cash, two new maps (the Beach and the Mega Plant), a Rocket launch objective, giant machines with a 2 GW panel, Hire Workers, higher Farm payouts, and a free Lightning Rod on your driveway."
     },
     {
       "q": "How do I start selling power to the house meter?",
@@ -385,9 +417,9 @@
       "slug": "codes",
       "url": "/build-a-power-grid/codes/",
       "format": "codes",
-      "title": "Build a Power Grid Codes (Dec 2026) & Free Daily Crates",
+      "title": "Build a Power Grid Codes (Jan 2027) & Free Daily Crates",
       "h1": "Build a Power Grid Codes & Free Crates",
-      "description": "Verified Build a Power Grid codes status for Dec 2026: no active codes or code menu yet, fake codes to skip (UPDATE/CITY13), and free Daily Crate rewards.",
+      "description": "Build a Power Grid codes (Jan 2, 2027): no active codes or code menu yet, fake codes to skip (UPDATE/CITY13), plus free Lightning Rod & Daily Crate.",
       "section": "Codes",
       "og_image": "/assets/build-a-power-grid/frames/hud-crates-free.webp",
       "footer": true,
@@ -463,7 +495,7 @@
   "footer": {
     "tagline": "Independent Roblox guide hub covering Build a Power Grid wiring, Night Report S streaks, contracts, badges, and Game Pass value.",
     "disclaimer": "Unofficial fan guide hosted on Heartopia.Life. Not affiliated with, endorsed by, or sponsored by Garage Startup, Kolvin, or Roblox Corporation.",
-    "version": "Checked Dec 29, 2026 · Place 121110271775177",
+    "version": "Checked Jan 2, 2027 · Place 121110271775177",
     "columns": [
       {
         "title": "Core Guides",

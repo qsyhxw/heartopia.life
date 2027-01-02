@@ -236,8 +236,8 @@ def resolve_codes_state(codes_data: dict, as_of_dt: datetime) -> dict:
     if active_count > 0:
         lead_code = active[0]["code"]
         card_desc = (
-            f"{active_count} working code ({lead_code}: 2x Cash for 30 min) plus {u2['promised_new_codes']} announced Update 2 codes "
-            f"scheduled for {u2['window_short']} and free VoyageFlop group Epic fish steps."
+            f"{active_count} working code ({lead_code}: 2x Cash for 30 min), Update 2 Afterlife ({u2['window_short']}) "
+            f"{u2['promised_new_codes']}-code rollout tracker, and free VoyageFlop group Epic fish steps."
         )
     else:
         card_desc = (
@@ -594,7 +594,7 @@ def build_hub(page: dict, codes_state: dict) -> str:
       <p><strong>{codes_state["active_count"]} active code</strong> verified on {esc(PAGES_DATA["updated_long"])}. Finish the 5-minute tutorial first so the Shop button unlocks.</p>
       {preview_rows}
       <div class="mf-callout">
-        <strong>{esc(u2["title"])} ({esc(u2["window_label"])}):</strong> Official Roblox event notes announce <strong>{u2["promised_new_codes"]} new codes</strong>, the Afterlife zone, 5 new fish, 1 new drink, 1 new basket, 1 new mutation, and planned reworks for Olympus Basket and Olympus Nectar.
+        <strong>{esc(u2["title"])} ({esc(u2["window_label"])}):</strong> Official Update 2 rolled out on {esc(u2["date_short"])} alongside the newly launched <strong>x2 Gems Game Pass (149 R$)</strong>, the Afterlife zone, 5 new fish, 1 new drink, 1 new basket, 1 new mutation, and Olympus Basket/Nectar reworks. Official Roblox event notes list <strong>{u2["promised_new_codes"]} new codes</strong>; the experience description currently lists <code>RELEASE</code> while the new strings post.
       </div>
       <p><a href="/mud-fishing/codes/">See full redemption steps, RELEASE timing math &amp; free group Epic fish &rarr;</a></p>
     </section>
@@ -649,7 +649,7 @@ def build_codes(page: dict, codes_state: dict) -> str:
     faqs = [
         {
             "q": "When do the next Mud Fishing codes release?",
-            "a": f"Official Roblox event notes for {u2['title']} announce {u2['promised_new_codes']} new codes scheduled for {u2['window_label']}."
+            "a": f"{u2['title']} rolled out on {u2['window_label']} with {u2['promised_new_codes']} new codes listed in the official event notes. As of Jan 2, 2027 (20:28 UTC), the official Roblox description still lists RELEASE only—new strings will be added immediately once VoyageFlop publishes them."
         },
         {
             "q": "Why does the Mud Fishing Shop button not show up yet?",
@@ -666,7 +666,7 @@ def build_codes(page: dict, codes_state: dict) -> str:
         ("/mud-fishing/income-calculator/?preset=early&release=1", "Simulate RELEASE Profit", "See exact 30-min cash gain"),
         ("/mud-fishing/beginner-guide/", "Finish Tutorial Fast", "Exact $750 opening order"),
         ("/mud-fishing/drinks-baskets-zones/?cat=Zone#gear-database", "Zone Unlock Prices", "$10K Canyon to $1B Abyss"),
-        ("/mud-fishing/game-passes/", "Compare x2 Cash vs VIP", "5 official passes ranked"),
+        ("/mud-fishing/game-passes/", "Compare x2 Cash vs VIP", "6 official passes ranked"),
     ])
 
     main_html = f"""<main id="main-content" class="mf-main">
@@ -674,12 +674,12 @@ def build_codes(page: dict, codes_state: dict) -> str:
 <div class="mf-page-head">
   <h1>{esc(page["h1"])}</h1>
   <p class="mf-meta-line">Heartopia.Life · Updated {esc(PAGES_DATA["updated_long"])} · {esc(PAGES_DATA["patch_label"])}</p>
-  <p class="mf-lead">Copy active Mud Fishing Roblox codes, check scheduled Update 2 times for {u2["promised_new_codes"]} announced codes, and avoid wasting your 30-minute 2x Cash boost on starter fish.</p>
+  <p class="mf-lead">Copy active Mud Fishing Roblox codes, track the {u2["promised_new_codes"]} Update 2 Afterlife codes ({esc(u2["window_short"])}), and avoid wasting your 30-minute 2x Cash boost on starter fish.</p>
 </div>
 
 <div class="mf-answer-box">
   <span class="mf-answer-label">{codes_state["active_count"]} active code · updated {esc(PAGES_DATA["updated_long"])}</span>
-  <p><strong>RELEASE</strong> is listed directly by VoyageFlop in the official Roblox description and grants <strong>2x Cash for 30 minutes</strong> immediately when claimed. Official event listings also announce <strong>{u2["promised_new_codes"]} new codes</strong> scheduled with <strong>{esc(u2["title"])}</strong> on <strong>{esc(u2["window_label"])}</strong>.</p>
+  <p><strong>RELEASE</strong> is listed directly by VoyageFlop in the official Roblox description and grants <strong>2x Cash for 30 minutes</strong> immediately when claimed. <strong>{esc(u2["title"])}</strong> rolled out on <strong>{esc(u2["window_label"])}</strong> with <strong>{u2["promised_new_codes"]} new codes</strong> listed in the event notes; as of Jan 2 (20:28 UTC), the official Roblox description still shows <code>RELEASE</code> only while the Update 2 code strings publish.</p>
   <div class="mf-table-wrap">
     <table class="mf-table">
       <thead>
@@ -768,8 +768,8 @@ def build_codes(page: dict, codes_state: dict) -> str:
 
 <section id="update-2-codes" class="mf-section">
   <h2>{u2["promised_new_codes"]} Announced Codes for {esc(u2["title"])}</h2>
-  <p>Official Roblox virtual-event notes for <strong>{esc(u2["title"])}</strong> announce the patch is scheduled for <strong>{esc(u2["window_label"])}</strong> and list <strong>{u2["promised_new_codes"]} new codes</strong> alongside the planned Afterlife zone, 5 new fish, 1 new drink, 1 new basket, 1 new mutation, and planned reworks for Olympus Basket and Olympus Nectar.</p>
-  <p>Save space on your highest-paying aquarium pads before the patch drops so any new Cash or Luck boost codes hit maximum return. Track all {u2["changes_count"]} announced patch changes, Olympus rework prep, and {esc(U3_CTX["title"])} ({esc(U3_CTX["date_short"])}) on our dedicated <a href="/mud-fishing/update-2-afterlife/">Update 2 Afterlife Patch Guide</a>, or check the <a href="{esc(PAGES_DATA["group_url"])}" rel="noopener noreferrer" target="_blank">VoyageFlop Roblox community</a>.</p>
+  <p><strong>{esc(u2["title"])}</strong> rolled out on <strong>{esc(u2["window_label"])}</strong> with <strong>{u2["promised_new_codes"]} new codes</strong> listed in the official event notes alongside the Afterlife zone, 5 new fish, 1 new drink, 1 new basket, 1 new mutation, Olympus Basket/Nectar reworks, and the newly launched <strong>x2 Gems Game Pass (149 R$)</strong>. As of our Jan 2 (20:28 UTC) check, the official Roblox experience description still displays only <code>RELEASE</code>; we will add the new strings here as soon as VoyageFlop posts them publicly.</p>
+  <p>Save space on your highest-paying aquarium pads so any new Cash or Luck boost codes hit maximum return. Track all {u2["changes_count"]} Update 2 changes, Olympus reworks, and {esc(U3_CTX["title"])} ({esc(U3_CTX["window_short"])}) on our dedicated <a href="/mud-fishing/update-2-afterlife/">Update 2 Afterlife Patch Guide</a>, or check the <a href="{esc(PAGES_DATA["group_url"])}" rel="noopener noreferrer" target="_blank">VoyageFlop Roblox community</a>.</p>
 </section>
 
 <section id="free-group-epic" class="mf-section">
@@ -932,7 +932,7 @@ def build_beginner(page: dict, codes_state: dict) -> str:
 <section id="ui-menu" class="mf-section">
   <h2>Menu Shortcuts, Aquarium Stands, Pen Level &amp; Gems HUD</h2>
   <p>After clearing the tutorial, six icons appear on the left side of your screen: <strong>Shop</strong> (Game Passes, boosts, and bottom Codes box), <strong>Fish</strong> (inventory management and selling low-tier duplicates to keep space clean), <strong>Index</strong> (collection progress across 100+ species and mutations), <strong>Daily</strong> (recurring rewards), <strong>Teleport</strong> (instant jump between <strong>Your Plot</strong> and unlocked zones), and <strong>Settings</strong>.</p>
-  <p>Press <strong>E</strong> near any aquarium stand to pick up and swap weaker fish whenever you pull a higher-$/s catch, and expand your plot by upgrading your <strong>Pen Level</strong> (scaling past Level 6 in mid-to-late aquariums). Notice the purple <strong>Gems</strong> counter in the bottom-left HUD beside your Cash and Friend Boost—VoyageFlop also registered an off-sale <code>x2 Gems</code> pass ahead of <a href="/mud-fishing/update-2-afterlife/">Update 2 Afterlife</a>. Want hands-free passive earnings without risking account bans? Read our <a href="/mud-fishing/auto-farm-afk-guide/">Safe AFK &amp; Offline Cash Guide</a>.</p>
+  <p>Press <strong>E</strong> near any aquarium stand to pick up and swap weaker fish whenever you pull a higher-$/s catch, and expand your plot by upgrading your <strong>Pen Level</strong> (scaling past Level 6 in mid-to-late aquariums). Notice the purple <strong>Gems</strong> counter in the bottom-left HUD beside your Cash and Friend Boost—VoyageFlop also launched the <a href="/mud-fishing/game-passes/#gp-x2-gems">x2 Gems Game Pass (149 R$)</a> alongside <a href="/mud-fishing/update-2-afterlife/">Update 2 Afterlife</a>. Want hands-free passive earnings without risking account bans? Read our <a href="/mud-fishing/auto-farm-afk-guide/">Safe AFK &amp; Offline Cash Guide</a>.</p>
   {figure_frame(
       "/assets/mud-fishing/frames/teleport-menu-ui.webp",
       "Mud Fishing in-game Teleport menu showing Your Plot and Summer Forest fast-travel buttons",
@@ -1330,11 +1330,11 @@ def build_game_passes(page: dict, codes_state: dict) -> str:
         },
         {
             "q": "How much do all live Mud Fishing Game Passes cost together?",
-            "a": "All 5 live Game Passes (Auto Collect R$99, Faster Fishing R$149, x2 Cash R$199, x2 Luck R$249, and VIP R$299) total 995 Robux."
+            "a": "All 6 live Game Passes (Auto Collect R$99, Faster Fishing R$149, x2 Gems R$149, x2 Cash R$199, x2 Luck R$249, and VIP R$299) total 1,144 Robux."
         },
         {
-            "q": "What is the unreleased x2 Gems Game Pass?",
-            "a": "Official Roblox Game Pass API metadata shows VoyageFlop created an x2 Gems pass ('Find 2x Gems when you fish!') on December 31, 2026, currently off-sale ahead of Update 2 or an upcoming Gems system."
+            "q": "Is the x2 Gems Game Pass (149 Robux) worth buying?",
+            "a": "x2 Gems launched for sale on January 2, 2027 at 149 Robux ('Find 2x Gems when you fish!'). Prioritize Auto Collect (R$99) and x2 Cash (R$199) first for core zone unlocks, then add x2 Gems once Gems upgrades become a main bottleneck."
         },
     ]
     faq_html, faq_ld = render_faq(faqs)
@@ -1351,12 +1351,12 @@ def build_game_passes(page: dict, codes_state: dict) -> str:
 <div class="mf-page-head">
   <h1>{esc(page["h1"])}</h1>
   <p class="mf-meta-line">Heartopia.Life · Updated {esc(PAGES_DATA["updated_long"])} · {esc(PAGES_DATA["patch_label"])}</p>
-  <p class="mf-lead">Official Roblox API audit of all {len(live)} live Mud Fishing Game Passes (R${total_robux:,} total) plus 2 off-sale API entries, ranked by progression value per Robux.</p>
+  <p class="mf-lead">Official Roblox API audit of all {len(live)} live Mud Fishing Game Passes (R${total_robux:,} total) plus {len(passes) - len(live)} legacy off-sale API entry, ranked by progression value per Robux.</p>
 </div>
 
 <div class="mf-answer-box">
   <span class="mf-answer-label">Best Robux Buy Order</span>
-  <p><strong>1. Auto Collect (R$99)</strong> for effortless AFK/pad pickup &rarr; <strong>2. x2 Cash (R$199)</strong> for the highest cash-per-Robux multiplier &rarr; <strong>3. Faster Fishing (R$149)</strong> to double event pulls &rarr; <strong>4. x2 Luck (R$249)</strong> for late-game Mythical/Divine hunting &rarr; <strong>5. VIP (R$299)</strong> last (1.5x Cash costs R$100 more than 2x Cash). Redeem free code <a href="/mud-fishing/codes/">RELEASE</a> before buying temporary Robux boosts.</p>
+  <p><strong>1. Auto Collect (R$99)</strong> for effortless AFK/pad pickup &rarr; <strong>2. x2 Cash (R$199)</strong> for the highest cash-per-Robux multiplier &rarr; <strong>3. Faster Fishing (R$149)</strong> to double event pulls &rarr; <strong>4. x2 Luck (R$249)</strong> for late-game Mythical/Divine hunting &rarr; <strong>5. x2 Gems (R$149, launched Jan 2)</strong> once you actively farm Gems &rarr; <strong>6. VIP (R$299)</strong> last (1.5x Cash costs R$100 more than 2x Cash). Redeem free code <a href="/mud-fishing/codes/">RELEASE</a> before buying temporary Robux boosts.</p>
 </div>
 
 {action_bar}
@@ -1372,8 +1372,7 @@ def build_game_passes(page: dict, codes_state: dict) -> str:
       <label for="mf-gp-cat">Filter availability</label>
       <select id="mf-gp-cat" data-mf-cat>
         <option value="all">All 7 API Passes</option>
-        <option value="For Sale">Live For Sale Only (5)</option>
-        <option value="Off-Sale (Added Dec 31)">Upcoming Off-Sale (x2 Gems)</option>
+        <option value="For Sale">Live For Sale Only ({len(live)})</option>
         <option value="Off-Sale (Legacy)">Legacy Off-Sale (x2 Strength)</option>
       </select>
     </div>
@@ -1420,7 +1419,7 @@ def build_game_passes(page: dict, codes_state: dict) -> str:
 {ad_slot("heartopia_in_content")}
 
 <section id="budget-plans" class="mf-section">
-  <h2>Recommended Robux Budgets (100 R$ to 995 R$)</h2>
+  <h2>Recommended Robux Budgets (99 R$ to 1,144 R$)</h2>
   <div class="mf-cards-2">
     <div class="mf-card">
       <h3>Budget Starter (99 Robux)</h3>
@@ -1727,7 +1726,7 @@ def build_about(page: dict, codes_state: dict) -> str:
     <li><a href="/mud-fishing/auto-farm-afk-guide/">Safe AFK &amp; Auto-Farm Guide</a> — Roblox script ban risks plus 5 legal offline and passive cash methods.</li>
     <li><a href="/mud-fishing/drinks-baskets-zones/">Drinks, Baskets &amp; Zones Database</a> — searchable unlock ladder (5 verified gates) and Olympus rework tracking.</li>
     <li><a href="/mud-fishing/mutations-events-fish/">Mutations, Fish &amp; Events</a> — verified fish $/s benchmarks, 13+ mutations, and 4 map events.</li>
-    <li><a href="/mud-fishing/game-passes/">Game Passes Guide</a> — all 5 live passes and 2 off-sale API entries ranked by Robux value.</li>
+    <li><a href="/mud-fishing/game-passes/">Game Passes Guide</a> — all 6 live passes (R$1,144 total, including x2 Gems R$149) and 1 legacy off-sale API entry ranked by Robux value.</li>
     <li><a href="/mud-fishing/income-calculator/">Offline Cash &amp; Zone Calculator</a> — zero-storage URL-shareable passive income planner.</li>
   </ul>
   <p>Spotted a new Update 2 code or shop price change? Reach our editors via the <a href="/mud-fishing/contact/">Contact page</a>.</p>
@@ -1784,16 +1783,16 @@ def build_update2(page: dict, codes_state: dict) -> str:
 
     faqs = [
         {
-            "q": "What time does Mud Fishing Update 2 (Afterlife) release?",
-            "a": f"Per the official Roblox Virtual Events API (updated {u2['api_updated_short']}), {u2['title']} is scheduled for {u2['window_label']}. Earlier third-party recaps still cache an older 17:00 UTC estimate from before the {u2['api_updated_short']} official API update."
+            "q": "What time did Mud Fishing Update 2 (Afterlife) release?",
+            "a": f"Per the official Roblox Virtual Events API (updated {u2['api_updated_short']}), {u2['title']} rolled out on {u2['window_range']} (client build updated Jan 2 at 18:55 UTC) alongside the 149 Robux x2 Gems Game Pass."
         },
         {
-            "q": "Should I buy Olympus Basket or Olympus Nectar before Update 2?",
-            "a": f"Wait until {u2['title']} goes live. Official event notes explicitly list both Olympus Basket and Olympus Nectar for a balance rework, so holding your cash lets you inspect the final post-patch stats first."
+            "q": "Were Olympus Basket and Olympus Nectar reworked in Update 2?",
+            "a": f"Yes. Official {u2['title']} event notes explicitly list reworked Olympus Basket and Olympus Nectar alongside 1 new drink and 1 new basket—check the updated in-game stand stats before spending endgame cash."
         },
         {
             "q": "When is Mud Fishing Update 3 scheduled?",
-            "a": f"VoyageFlop already registered {u3['title']} in the official Roblox Virtual Events API for {u3['window_range']} (Event ID 4543946896013656749), one week after Update 2."
+            "a": f"VoyageFlop updated {u3['title']} in the official Roblox Virtual Events API (Event ID 4543946896013656749) to {u3['window_range']}, one week after Update 2."
         },
     ]
     faq_html, faq_ld = render_faq(faqs)
@@ -1801,8 +1800,8 @@ def build_update2(page: dict, codes_state: dict) -> str:
     action_bar = render_action_bar([
         ("/mud-fishing/codes/", f"Track {u2['promised_new_codes']} New Codes", "Check live RELEASE + U2 drops"),
         ("/mud-fishing/drinks-baskets-zones/", "Olympus & Zone Ladder", "5 verified gates + Afterlife"),
-        ("/mud-fishing/game-passes/", "Check Off-Sale x2 Gems", "Official API pass audit"),
-        ("/mud-fishing/income-calculator/?preset=mid", "Prep Cash Before Patch", "Simulate zone unlock ETA"),
+        ("/mud-fishing/game-passes/", "Live x2 Gems (R$149)", "6 live passes ranked (R$1,144)"),
+        ("/mud-fishing/income-calculator/?preset=mid", "Plan Zone Unlock Cash", "Simulate zone unlock ETA"),
     ])
 
     main_html = f"""<main id="main-content" class="mf-main">
@@ -1810,12 +1809,12 @@ def build_update2(page: dict, codes_state: dict) -> str:
 <div class="mf-page-head">
   <h1>{esc(page["h1"])}</h1>
   <p class="mf-meta-line">Heartopia.Life · Updated {esc(PAGES_DATA["updated_long"])} · Official Roblox Event API Verified</p>
-  <p class="mf-lead">{esc(u2["title"])} ({esc(u2["window_short"])}): {u2["changes_count"]} announced changes, {esc(u2["start_hm"])} vs 17:00 UTC fix, Olympus rework prep, Gems HUD clue &amp; {esc(u3["title"])} ({esc(u3["date_short"])}).</p>
+  <p class="mf-lead">{esc(u2["title"])} rolled out {esc(u2["window_short"])}: {u2["changes_count"]} official changes, live x2 Gems (R$149), Olympus reworks &amp; {esc(u3["title"])} ({esc(u3["date_short"])}).</p>
 </div>
 
 <div class="mf-answer-box">
-  <span class="mf-answer-label">Official Patch Schedule · Verified {esc(PAGES_DATA["updated_long"])}</span>
-  <p><strong>{esc(u2["title"])}</strong> is scheduled for <strong>{esc(u2["window_label"])}</strong> with <strong>{u2["promised_new_codes"]} new codes</strong>, the <strong>Afterlife</strong> zone, 5 fish, 1 drink, 1 basket, 1 mutation, and Olympus Basket/Nectar reworks. <strong>{esc(u3["title"])}</strong> follows on <strong>{esc(u3["window_short"])}</strong>.</p>
+  <span class="mf-answer-label">Update 2 Live &amp; Update 3 Schedule</span>
+  <p><strong>{esc(u2["title"])}</strong> launched {esc(u2["window_range"])} with <strong>x2 Gems (149 R$)</strong>, Afterlife zone, 5 fish, new drink/basket/mutation, and Olympus reworks. <strong>{esc(u3["title"])}</strong> is set for <strong>{esc(u3["window_short"])}</strong>.</p>
 </div>
 
 {action_bar}
@@ -1893,12 +1892,12 @@ def build_update2(page: dict, codes_state: dict) -> str:
 </section>
 
 <section id="gems-clue" class="mf-section">
-  <h2>Live Gems HUD Counter &amp; Off-Sale x2 Gems Game Pass</h2>
-  <p>Live gameplay HUD captures already display a purple <strong>Gems</strong> counter in the bottom-left corner right above your Cash balance and <strong>Friend Boost</strong>, alongside VoyageFlop's off-sale <strong>x2 Gems</strong> Game Pass (<code>id 2136019120</code>, created December 31, 2026: <em>"Find 2x Gems when you fish!"</em>). Because it remains off-sale in the Roblox API before Update 2 launches, watch our <a href="/mud-fishing/game-passes/">Game Passes tracker</a> for official Robux pricing once Gems rewards expand.</p>
+  <h2>Live Gems HUD Counter &amp; Newly Launched x2 Gems Game Pass (149 R$)</h2>
+  <p>Live gameplay HUD captures already displayed a purple <strong>Gems</strong> counter in the bottom-left corner right above your Cash balance and <strong>Friend Boost</strong>. On January 2, 2027 (14:47 UTC), VoyageFlop officially switched the <strong>x2 Gems</strong> Game Pass (<code>id 2136019120</code>: <em>"Find 2x Gems when you fish!"</em>) from off-sale to <strong>For Sale at 149 Robux</strong>, bringing the store to 6 live passes (R$1,144 total). See where it ranks in our <a href="/mud-fishing/game-passes/#gp-x2-gems">Game Passes Tier List</a>.</p>
   {figure_frame(
       "/assets/mud-fishing/frames/candy-valley-tusked-octopus.webp",
       "Mud Fishing live HUD showing Pen Level 6, 39 purple Gems counter, $216.3M cash, Friend Boost, and Candy Valley $150M progress bar",
-      "Live gameplay HUD confirms the purple Gems counter and Pen Level scaling are already active alongside the off-sale x2 Gems API pass."
+      "Live gameplay HUD confirms the purple Gems counter and Pen Level scaling, now paired with the live 149 Robux x2 Gems Game Pass."
   )}
 </section>
 
@@ -1931,7 +1930,7 @@ def build_auto_farm(page: dict, codes_state: dict) -> str:
 
     action_bar = render_action_bar([
         ("/mud-fishing/income-calculator/?preset=early", "Calc 8-Hour Offline Cash", "Exact passive payout math"),
-        ("/mud-fishing/game-passes/", "Auto Collect (R$99) Audit", "All 5 live passes ranked"),
+        ("/mud-fishing/game-passes/", "Auto Collect (R$99) Audit", "All 6 live passes ranked"),
         ("/mud-fishing/codes/", "Free 2x Cash Code", "Redeem RELEASE legally"),
         ("/mud-fishing/beginner-guide/", "Swap Weak Stand Fish", "Maximize passive $/s fast"),
     ])
@@ -2083,8 +2082,8 @@ def run_self_test() -> None:
     assert len(pages) == 11, f"Expected 11 pages, got {len(pages)}"
     assert len(PAGES_DATA["hub_cards"]) == 8, f"Expected 8 hub cards, got {len(PAGES_DATA['hub_cards'])}"
     live_passes = [p for p in PAGES_DATA["official_gamepasses"] if p["status"] == "For Sale"]
-    assert len(live_passes) == 5, f"Expected 5 live passes, got {len(live_passes)}"
-    assert sum(p["price"] for p in live_passes) == 995, "Live passes must sum to 995 Robux"
+    assert len(live_passes) == 6, f"Expected 6 live passes, got {len(live_passes)}"
+    assert sum(p["price"] for p in live_passes) == 1144, "Live passes must sum to 1,144 Robux"
 
     # 3-tier dual-clock code regression tests (08 F1 / 00 §0.2 #8):
     # 1. Historical replay before RELEASE added (2026-12-29) -> 0 active
@@ -2159,7 +2158,7 @@ def run_self_test() -> None:
     # >10y cap label check
     assert fmt_duration_int(315_360_001) == ">10y (3,650d+)"
 
-    print("build_mud_fishing.py --self-test PASS (11 pages, 8 hub cards, 5 verified zones, 995 R$ pass math, 3-tier dual-clock codes, U2+U3 SSOT, piecewise B01 math, LF verified)")
+    print("build_mud_fishing.py --self-test PASS (11 pages, 8 hub cards, 5 verified zones, 1,144 R$ pass math, 3-tier dual-clock codes, U2+U3 SSOT, piecewise B01 math, LF verified)")
 
 
 def main() -> None:

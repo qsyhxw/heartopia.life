@@ -283,13 +283,14 @@
       "type": "json",
       "url": "https://games.roblox.com/v1/games?universeIds=10780753471",
       "fields": [
+        "data.0.name",
         "data.0.description",
         "data.0.updated"
       ],
       "optional_fields": [
         "data.0.isContentRestricted"
       ],
-      "note": "仅监测 Pull a Seed 官方体验简介（新兑换码与 Likes 里程碑变动）、客户端更新时间与公开可访问性状态，不自动改写页面。",
+      "note": "仅监测 Pull a Seed 官方体验标题、简介（新兑换码与 Likes 里程碑变动）、客户端更新时间与公开可访问性状态，不自动改写页面。",
       "affected": [
         "/pull-a-seed/codes/ (活跃兑换码、10K 里程碑与过期码归档)",
         "/pull-a-seed/ (专区首页活跃码预览与状态栏)",
@@ -374,8 +375,8 @@
       ],
       "note": "仅监测 Build a Power Grid 官方体验简介（新兑换码与新玩法系统变动）、客户端更新时间与公开可访问性状态，不自动改写页面。",
       "affected": [
-        "/build-a-power-grid/ (专区首页状态栏、数据快照与 FAQ)",
-        "/build-a-power-grid/codes/ (兑换码上线状态、假码排雷与免费箱子)",
+        "/build-a-power-grid/ (专区首页状态栏、Lightning Update 追踪、数据快照与 FAQ)",
+        "/build-a-power-grid/codes/ (兑换码上线状态、假码排雷、免费避雷针与每日箱子)",
         "/build-a-power-grid/beginner-wiring-guide/ (新手接线流程、C1 电表、Level 4-5 解锁与快捷键)",
         "/build-a-power-grid/night-report-contracts/ (10 枚官方徽章数据库、Night Report S 与紧急合约)",
         "/build-a-power-grid/gamepasses-profit-calculator/ (7 项官方通行证核对与电网收益计算器)"
@@ -616,7 +617,7 @@
         "/mud-fishing/auto-farm-afk-guide/ (脚本风险警示与 5 套合法离线挂机/自动收钱方案)",
         "/mud-fishing/drinks-baskets-zones/ (饮品/竹篮目录与 10 大区域 5 道实证门票含 Misty Swamp $20M)",
         "/mud-fishing/mutations-events-fish/ (变异倍率、世界活动与 25 条实证鱼类/变异图鉴)",
-        "/mud-fishing/game-passes/ (5 项在售 995R 通行证与 2 项未上架目录)",
+        "/mud-fishing/game-passes/ (6 项在售 1,144R 通行证含 x2 Gems 149R 与 1 项遗留未上架目录)",
         "/mud-fishing/income-calculator/ (分段 BigInt 收益与 5 道实证区域解锁时间估算器)"
       ]
     }

@@ -370,10 +370,10 @@ def render_official_events_section(pages_data: dict) -> str:
     )
     return (
         '  <section id="official-events" class="pas-section">\n'
-        '    <h2>Upcoming Official Roblox Events</h2>\n'
+        '    <h2>Recent Official Roblox Events</h2>\n'
         '    <div class="pas-table-wrap">\n'
         '      <table class="pas-table">\n'
-        '        <thead><tr><th>Official Event</th><th>Scheduled UTC Window</th><th>Why It Matters</th></tr></thead>\n'
+        '        <thead><tr><th>Official Event</th><th>Official UTC Window</th><th>Why It Matters</th></tr></thead>\n'
         f'        <tbody>{rows}</tbody>\n'
         '      </table>\n'
         '    </div>\n'
@@ -388,7 +388,7 @@ def render_events_inline_note(pages_data: dict) -> str:
     parts = [f"<strong>{esc(ev['title'])}</strong> ({esc(ev['window_utc'])})" for ev in events]
     return (
         '<p style="margin:8px 0 0;font-size:0.86rem;color:var(--muted)">'
-        f'Scheduled Roblox events: {" &middot; ".join(parts)}.</p>'
+        f'Latest Roblox event: {" &middot; ".join(parts)}.</p>'
     )
 
 

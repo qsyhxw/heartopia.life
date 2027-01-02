@@ -6,16 +6,17 @@
   "update2_notice": {
     "title": "AFTERLIFE [ UPDATE 2 ]",
     "window_utc": "2027-01-02T15:00:14Z",
-    "window_end_utc": "2027-01-02T16:00:14Z",
-    "api_updated": "2027-01-01T15:04:40Z",
+    "window_end_utc": "2027-01-02T15:30:14Z",
+    "api_updated": "2027-01-02T14:44:08Z",
+    "status": "live",
     "promised_new_codes": 3,
     "announced_changes_count": 9
   },
   "update3_notice": {
     "title": "UPDATE 3",
-    "window_utc": "2027-01-09T17:00:50Z",
-    "window_end_utc": "2027-01-09T18:00:50Z",
-    "api_updated": "2026-12-31",
+    "window_utc": "2027-01-09T15:00:50Z",
+    "window_end_utc": "2027-01-09T15:30:50Z",
+    "api_updated": "2027-01-02T14:44:20Z",
     "promised_new_codes": 0
   },
   "codes": [
