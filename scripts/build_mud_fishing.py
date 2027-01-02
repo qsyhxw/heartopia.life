@@ -154,7 +154,7 @@ def derive_u2_context(u2_raw: dict) -> dict:
     }
 
 
-def interpolate_u2(obj: object, u2: dict) -> object:
+def interpolate_u2(obj: object, u2: dict, u3: dict | None = None) -> object:
     tokens = {
         "{u2_title}": u2["title"],
         "{u2_codes_count}": str(u2["promised_new_codes"]),
@@ -166,6 +166,17 @@ def interpolate_u2(obj: object, u2: dict) -> object:
         "{u2_window_label}": u2["window_label"],
         "{u2_window_range}": u2["window_range"],
     }
+    if u3 is not None:
+        tokens.update({
+            "{u3_title}": u3["title"],
+            "{u3_date_short}": u3["date_short"],
+            "{u3_date_long}": u3["date_long"],
+            "{u3_api_updated_short}": u3["api_updated_short"],
+            "{u3_window_short}": u3["window_short"],
+            "{u3_window_long}": u3["window_long"],
+            "{u3_window_label}": u3["window_label"],
+            "{u3_window_range}": u3["window_range"],
+        })
     if isinstance(obj, str):
         out = obj
         for k, v in tokens.items():
@@ -173,14 +184,15 @@ def interpolate_u2(obj: object, u2: dict) -> object:
                 out = out.replace(k, v)
         return out
     if isinstance(obj, list):
-        return [interpolate_u2(x, u2) for x in obj]
+        return [interpolate_u2(x, u2, u3) for x in obj]
     if isinstance(obj, dict):
-        return {k: interpolate_u2(v, u2) for k, v in obj.items()}
+        return {k: interpolate_u2(v, u2, u3) for k, v in obj.items()}
     return obj
 
 
 U2_CTX = derive_u2_context(CODES_DATA["update2_notice"])
-PAGES_DATA = interpolate_u2(PAGES_DATA, U2_CTX)
+U3_CTX = derive_u2_context(CODES_DATA["update3_notice"])
+PAGES_DATA = interpolate_u2(PAGES_DATA, U2_CTX, U3_CTX)
 
 
 def resolve_codes_state(codes_data: dict, as_of_dt: datetime) -> dict:
@@ -373,8 +385,9 @@ def render_footer() -> str:
         "<ul>"
         '<li><a href="/mud-fishing/">Mud Fishing Hub</a></li>'
         '<li><a href="/mud-fishing/codes/">Active Codes &amp; Update 2</a></li>'
+        '<li><a href="/mud-fishing/update-2-afterlife/">Update 2 Afterlife &amp; U3</a></li>'
         '<li><a href="/mud-fishing/beginner-guide/">Beginner 30-Min Guide</a></li>'
-        '<li><a href="/mud-fishing/game-passes/">Game Passes Tier List</a></li>'
+        '<li><a href="/mud-fishing/auto-farm-afk-guide/">Safe AFK &amp; Auto-Farm</a></li>'
         "</ul>"
         "</div>"
         '<div class="footer-col">'
@@ -382,6 +395,7 @@ def render_footer() -> str:
         "<ul>"
         '<li><a href="/mud-fishing/drinks-baskets-zones/">Drinks, Baskets &amp; Zones</a></li>'
         '<li><a href="/mud-fishing/mutations-events-fish/">Mutations, Fish &amp; Events</a></li>'
+        '<li><a href="/mud-fishing/game-passes/">Game Passes Tier List</a></li>'
         '<li><a href="/mud-fishing/income-calculator/">Offline Cash Calculator</a></li>'
         '<li><a href="/mud-fishing/drinks-baskets-zones/?cat=Zone#gear-database">Zone Unlock Ladder</a></li>'
         "</ul>"
@@ -745,7 +759,7 @@ def build_codes(page: dict, codes_state: dict) -> str:
 <section id="update-2-codes" class="mf-section">
   <h2>{u2["promised_new_codes"]} Announced Codes for {esc(u2["title"])}</h2>
   <p>Official Roblox virtual-event notes for <strong>{esc(u2["title"])}</strong> announce the patch is scheduled for <strong>{esc(u2["window_label"])}</strong> and list <strong>{u2["promised_new_codes"]} new codes</strong> alongside the planned Afterlife zone, 5 new fish, 1 new drink, 1 new basket, 1 new mutation, and planned reworks for Olympus Basket and Olympus Nectar.</p>
-  <p>Save space on your highest-paying aquarium pads before the patch drops so any new Cash or Luck boost codes hit maximum return. New codes are announced in the official Roblox description and the <a href="{esc(PAGES_DATA["group_url"])}" rel="noopener noreferrer" target="_blank">VoyageFlop Roblox community</a>.</p>
+  <p>Save space on your highest-paying aquarium pads before the patch drops so any new Cash or Luck boost codes hit maximum return. Track all 9 announced patch changes, Olympus rework prep, and {esc(U3_CTX["title"])} ({esc(U3_CTX["date_short"])}) on our dedicated <a href="/mud-fishing/update-2-afterlife/">Update 2 Afterlife Patch Guide</a>, or check the <a href="{esc(PAGES_DATA["group_url"])}" rel="noopener noreferrer" target="_blank">VoyageFlop Roblox community</a>.</p>
 </section>
 
 <section id="free-group-epic" class="mf-section">
@@ -906,8 +920,9 @@ def build_beginner(page: dict, codes_state: dict) -> str:
 </section>
 
 <section id="ui-menu" class="mf-section">
-  <h2>Menu Shortcuts &amp; Fast Teleporting</h2>
-  <p>After clearing the tutorial, six icons appear on the left side of your screen: <strong>Shop</strong> (Game Passes, boosts, and bottom Codes box), <strong>Fish</strong> (inventory management), <strong>Index</strong> (collection progress across 100+ species), <strong>Daily</strong> (recurring rewards), <strong>Teleport</strong> (instant jump between <strong>Your Plot</strong> and unlocked zones), and <strong>Settings</strong>. Press <strong>E</strong> near any aquarium stand to pick up and swap weaker fish whenever you pull a higher-$/s catch.</p>
+  <h2>Menu Shortcuts, Aquarium Stands, Pen Level &amp; Gems HUD</h2>
+  <p>After clearing the tutorial, six icons appear on the left side of your screen: <strong>Shop</strong> (Game Passes, boosts, and bottom Codes box), <strong>Fish</strong> (inventory management and selling low-tier duplicates to keep space clean), <strong>Index</strong> (collection progress across 100+ species and mutations), <strong>Daily</strong> (recurring rewards), <strong>Teleport</strong> (instant jump between <strong>Your Plot</strong> and unlocked zones), and <strong>Settings</strong>.</p>
+  <p>Press <strong>E</strong> near any aquarium stand to pick up and swap weaker fish whenever you pull a higher-$/s catch, and expand your plot by upgrading your <strong>Pen Level</strong> (scaling past Level 6 in mid-to-late aquariums). Notice the purple <strong>Gems</strong> counter in the bottom-left HUD beside your Cash and Friend Boost—VoyageFlop also registered an off-sale <code>x2 Gems</code> pass ahead of <a href="/mud-fishing/update-2-afterlife/">Update 2 Afterlife</a>. Want hands-free passive earnings without risking account bans? Read our <a href="/mud-fishing/auto-farm-afk-guide/">Safe AFK &amp; Offline Cash Guide</a>.</p>
   {figure_frame(
       "/assets/mud-fishing/frames/teleport-menu-ui.webp",
       "Mud Fishing in-game Teleport menu showing Your Plot and Summer Forest fast-travel buttons",
@@ -961,8 +976,8 @@ def build_drinks_zones(page: dict, codes_state: dict) -> str:
             "a": f"Mud Fishing launches with 10 zones stretching from Summer Forest to Sakura Gardens, and official {u2['title']} event notes announce an 11th zone scheduled for {u2['window_label']}."
         },
         {
-            "q": "How much do Sunset Canyon and Frozen Tundra cost?",
-            "a": "Sunset Canyon is the first unlockable gate at $10,000 ($10K), followed directly by Frozen Tundra at $50,000 ($50K). Late-game gates jump to $150M (Candy Valley) and $1B (Cosmic Abyss)."
+            "q": "How much do Sunset Canyon, Frozen Tundra, and Misty Swamp cost?",
+            "a": "Sunset Canyon is the first unlockable gate at $10,000 ($10K), followed by Frozen Tundra at $50,000 ($50K) and Misty Swamp at $20,000,000 ($20M). Late-game gates jump to $150M (Candy Valley) and $1B (Cosmic Abyss)."
         },
         {
             "q": "What are the highest Drink Luck and Basket capacity caps?",
@@ -988,7 +1003,7 @@ def build_drinks_zones(page: dict, codes_state: dict) -> str:
 
 <div class="mf-answer-box">
   <span class="mf-answer-label">Quick Progression Summary</span>
-  <p>Mud Fishing features <strong>10 base zones</strong> (expanding to <strong>11 with Update 2 Afterlife</strong>), drinks scaling up to <strong>x100 Luck</strong>, and baskets hauling up to <strong>16 fish per pour</strong>. Confirmed cash gates jump from <strong>$10K (Sunset Canyon)</strong> and <strong>$50K (Frozen Tundra)</strong> to <strong>$150M (Candy Valley)</strong> and <strong>$1B (Cosmic Abyss)</strong>. Intermediate shop tiers without verified public pricing are flagged transparently so you can check the live stand in-game.</p>
+  <p>Mud Fishing features <strong>10 base zones</strong> (expanding to <strong>11 with Update 2 Afterlife</strong>), drinks scaling up to <strong>x100 Luck</strong>, and baskets hauling up to <strong>16 fish per pour</strong>. Five gameplay-verified cash gates jump from <strong>$10K (Sunset Canyon)</strong>, <strong>$50K (Frozen Tundra)</strong>, and <strong>$20M (Misty Swamp)</strong> to <strong>$150M (Candy Valley)</strong> and <strong>$1B (Cosmic Abyss)</strong>. Intermediate shop tiers without verified public pricing are flagged transparently so you can check the live stand in-game.</p>
 </div>
 
 {action_bar}
@@ -1062,9 +1077,14 @@ def build_drinks_zones(page: dict, codes_state: dict) -> str:
     {figure_frame(
         "/assets/mud-fishing/frames/frozen-tundra-50k-tarpon.webp",
         "Mud Fishing HUD displaying the Frozen Tundra 50K unlock notification alongside Epic Tarpon ($254/s) and Rare aquarium fish",
-        "Frozen Tundra ($50K) unlocks rapidly once you place Rare ($26-$40/s) and Epic ($254/s) fish on your wooden stands."
+        "Frozen Tundra ($50K) unlocks rapidly once you place Uncommon/Rare ($26-$40/s) and Epic ($254/s) fish on your wooden stands."
     )}
   </div>
+  {figure_frame(
+      "/assets/mud-fishing/frames/misty-swamp-gate-20m.webp",
+      "Mud Fishing live gameplay gate showing the Misty Swamp 20M Buy sign beside high-tier mutated fish",
+      "Misty Swamp ($20M) is a major mid-game gate paired with Toxic Sludge and high Luck setups before pushing into Candy Valley ($150M)."
+  )}
 </section>
 
 <section id="upgrade-priority" class="mf-section">
@@ -1146,7 +1166,7 @@ def build_mutations_fish(page: dict, codes_state: dict) -> str:
 
 <div class="mf-answer-box">
   <span class="mf-answer-label">Mutations &amp; Rarity Essentials</span>
-  <p>Fish scale from <strong>Common</strong> through <strong>Rare, Epic, Mythical, and Divine</strong> (topped by <strong>Eclipse Dragon</strong> and <strong>Coral Titan</strong>). Weight and mutations multiply aquarium $/s massively—and <strong>Shiny stacks with mutations</strong> (confirmed via <em>Shocked Shiny Ruffles</em>). Fish aggressively during <strong>Blood Moon, Aurora, Gold Rush, and Golden Spot</strong> beams for the highest mutation odds.</p>
+  <p>Fish scale from <strong>Common</strong> and <strong>Uncommon</strong> (Triggerfish $8/s, Rudd $26/s) up to <strong>Mythical</strong> ($6.1M/s) and <strong>Divine</strong> (Eclipse Dragon, Coral Titan). Weight, <code>TINY</code> rolls, and <strong>Shiny + mutation stacking</strong> (<em>Shocked Shiny Ruffles</em>, <em>Radioactive Leatherback Turtle</em>) multiply $/s—farm <strong>Blood Moon, Aurora, Gold Rush, and 5x Luck Golden Spots</strong>.</p>
 </div>
 
 {action_bar}
@@ -1239,11 +1259,18 @@ def build_mutations_fish(page: dict, codes_state: dict) -> str:
         "Mythical Tusked Octopus (140.7 kg, $6.1M/s) displayed in a glass aquarium with Candy Valley ($150M) tracked above."
     )}
   </div>
-  {figure_frame(
-      "/assets/mud-fishing/frames/multi-catch-mutations.webp",
-      "Multi-fish basket haul in Mud Fishing pulling Blazing Sculpin and Frozen Bitterling mutations simultaneously",
-      "Upgrading your basket lets a single mud pour roll multiple mutations at once, such as Blazing Sculpin and Frozen Bitterling."
-  )}
+  <div class="mf-media-grid">
+    {figure_frame(
+        "/assets/mud-fishing/frames/multi-catch-mutations.webp",
+        "Multi-fish basket haul in Mud Fishing pulling Blazing Sculpin and Frozen Bitterling mutations simultaneously",
+        "Upgrading your basket lets a single mud pour roll multiple mutations at once, such as Blazing Sculpin and Frozen Bitterling."
+    )}
+    {figure_frame(
+        "/assets/mud-fishing/frames/golden-spot-multicatch.webp",
+        "Mud Fishing gameplay pull inside a glowing Golden Spot showing Epic Red Gurnard TINY x0.61 ($122/s), Red Gurnard ($127/s), and Uncommon Triggerfish ($8/s)",
+        "Golden Spot luck beams boost multi-catch hauls—this single pull landed two Epic Red Gurnards ($122-$127/s, including TINY x0.61) alongside an Uncommon Triggerfish ($8/s)."
+    )}
+  </div>
 </section>
 
 {ad_slot("heartopia_in_content_2")}
@@ -1387,7 +1414,7 @@ def build_game_passes(page: dict, codes_state: dict) -> str:
   <div class="mf-cards-2">
     <div class="mf-card">
       <h3>Budget Starter (99 Robux)</h3>
-      <p>Pick <strong>Auto Collect (R$99)</strong>. It keeps every aquarium pad drained automatically while you camp Sunset Canyon, Frozen Tundra, and Golden Spot spawns.</p>
+      <p>Pick <strong>Auto Collect (R$99)</strong>. It keeps every aquarium pad drained automatically while you camp Sunset Canyon, Frozen Tundra, and Golden Spot spawns—see our <a href="/mud-fishing/auto-farm-afk-guide/">Safe AFK &amp; Auto-Farm Guide</a> for full passive setups.</p>
     </div>
     <div class="mf-card">
       <h3>Fastest Progression Duo (298 Robux)</h3>
@@ -1417,6 +1444,7 @@ def build_game_passes(page: dict, codes_state: dict) -> str:
 CALC_ZONES = [
     ("sunset-canyon", "Sunset Canyon", 10_000),
     ("frozen-tundra", "Frozen Tundra", 50_000),
+    ("misty-swamp", "Misty Swamp", 20_000_000),
     ("candy-valley", "Candy Valley", 150_000_000),
     ("cosmic-abyss", "Cosmic Abyss", 1_000_000_000),
 ]
@@ -1581,6 +1609,7 @@ def build_calculator(page: dict, codes_state: dict) -> str:
           <select id="mf-zone">
             <option value="sunset-canyon">Sunset Canyon ($10,000)</option>
             <option value="frozen-tundra" selected>Frozen Tundra ($50,000)</option>
+            <option value="misty-swamp">Misty Swamp ($20,000,000)</option>
             <option value="candy-valley">Candy Valley ($150,000,000)</option>
             <option value="cosmic-abyss">Cosmic Abyss ($1,000,000,000)</option>
           </select>
@@ -1674,7 +1703,7 @@ def build_about(page: dict, codes_state: dict) -> str:
   <h2>How Mud Fishing Facts &amp; Numbers Are Verified</h2>
   <ul>
     <li><strong>Official Roblox APIs:</strong> Experience metadata (Place ID <code>{esc(PAGES_DATA["place_id"])}</code>, Universe ID <code>{esc(PAGES_DATA["universe_id"])}</code>), server size (5 players), all 7 Game Pass listings and icons, VoyageFlop group details, and official Update 2 Afterlife schedules are read directly from Roblox public APIs.</li>
-    <li><strong>Gameplay HUD Captures:</strong> Zone cash gates ($10K Sunset Canyon, $50K Frozen Tundra, $150M Candy Valley, $1B Cosmic Abyss), fish $/s benchmarks ($2/s Roach through $6.1M/s Tusked Octopus), Shiny + Shocked mutation stacking, and the tutorial 'basketball' typo are verified directly from live gameplay footage.</li>
+    <li><strong>Gameplay HUD Captures:</strong> Zone cash gates ($10K Sunset Canyon, $50K Frozen Tundra, $20M Misty Swamp, $150M Candy Valley, $1B Cosmic Abyss), fish $/s benchmarks ($2/s Roach through $6.1M/s Tusked Octopus), Shiny + Shocked mutation stacking, and the tutorial 'basketball' typo are verified directly from live gameplay footage.</li>
     <li><strong>Transparent Boundaries:</strong> Intermediate zone gates and shop prices not yet confirmed on live HUD captures are marked clearly rather than estimated, and pages update rapidly after weekly Saturday patches.</li>
   </ul>
 </section>
@@ -1683,8 +1712,10 @@ def build_about(page: dict, codes_state: dict) -> str:
   <h2>What This Section Covers</h2>
   <ul>
     <li><a href="/mud-fishing/codes/">Codes &amp; Update 2 Drop</a> — working codes, 30-minute RELEASE profit timing, and free group Epic fish steps.</li>
-    <li><a href="/mud-fishing/beginner-guide/">Beginner Guide</a> — exact $750 tutorial order, HUD shortcuts, and early progression tips.</li>
-    <li><a href="/mud-fishing/drinks-baskets-zones/">Drinks, Baskets &amp; Zones Database</a> — searchable unlock ladder and Olympus rework tracking.</li>
+    <li><a href="/mud-fishing/update-2-afterlife/">Update 2 Afterlife &amp; Update 3 Guide</a> — official UTC event windows, 9 announced patch changes, Olympus reworks, and Gems HUD tracking.</li>
+    <li><a href="/mud-fishing/beginner-guide/">Beginner Guide</a> — exact $750 tutorial order, Pen Level/Index shortcuts, and early progression tips.</li>
+    <li><a href="/mud-fishing/auto-farm-afk-guide/">Safe AFK &amp; Auto-Farm Guide</a> — Roblox script ban risks plus 5 legal offline and passive cash methods.</li>
+    <li><a href="/mud-fishing/drinks-baskets-zones/">Drinks, Baskets &amp; Zones Database</a> — searchable unlock ladder (5 verified gates) and Olympus rework tracking.</li>
     <li><a href="/mud-fishing/mutations-events-fish/">Mutations, Fish &amp; Events</a> — verified fish $/s benchmarks, 13+ mutations, and 4 map events.</li>
     <li><a href="/mud-fishing/game-passes/">Game Passes Guide</a> — all 5 live passes and 2 off-sale API entries ranked by Robux value.</li>
     <li><a href="/mud-fishing/income-calculator/">Offline Cash &amp; Zone Calculator</a> — zero-storage URL-shareable passive income planner.</li>
@@ -1726,6 +1757,302 @@ def build_contact(page: dict, codes_state: dict) -> str:
     return wrap_page(page, main_html, json_lds=[bc_ld])
 
 
+def build_update2(page: dict, codes_state: dict) -> str:
+    bc_html, bc_ld = render_breadcrumbs(page)
+    u2 = U2_CTX
+    u3 = U3_CTX
+    event_cards = []
+    for ev in PAGES_DATA["official_events"]:
+        hl_lis = "".join(f"<li>{esc(h)}</li>" for h in ev["highlights"])
+        event_cards.append(
+            '<div class="mf-card">'
+            f'<h3>{esc(ev["title"])} &mdash; {esc(ev["subtitle"])}</h3>'
+            f'<p><strong>Official Event Window:</strong> {esc(ev["window_utc"])} (Event ID <code>{esc(ev["id"])}</code>)</p>'
+            f"<ul>{hl_lis}</ul>"
+            "</div>"
+        )
+
+    faqs = [
+        {
+            "q": "What time does Mud Fishing Update 2 (Afterlife) release?",
+            "a": f"Per the official Roblox Virtual Events API (updated {u2['api_updated_short']}), {u2['title']} is scheduled for {u2['window_label']}. Earlier third-party recaps still cache an older 17:00 UTC estimate from before the Jan 1 official API update."
+        },
+        {
+            "q": "Should I buy Olympus Basket or Olympus Nectar before Update 2?",
+            "a": f"Wait until {u2['title']} goes live. Official event notes explicitly list both Olympus Basket and Olympus Nectar for a balance rework, so holding your cash lets you inspect the final post-patch stats first."
+        },
+        {
+            "q": "When is Mud Fishing Update 3 scheduled?",
+            "a": f"VoyageFlop already registered {u3['title']} in the official Roblox Virtual Events API for {u3['window_range']} (Event ID 4543946896013656749), one week after Update 2."
+        },
+    ]
+    faq_html, faq_ld = render_faq(faqs)
+
+    action_bar = render_action_bar([
+        ("/mud-fishing/codes/", f"Track {u2['promised_new_codes']} New Codes", "Check live RELEASE + U2 drops"),
+        ("/mud-fishing/drinks-baskets-zones/", "Olympus & Zone Ladder", "5 verified gates + Afterlife"),
+        ("/mud-fishing/game-passes/", "Check Off-Sale x2 Gems", "Official API pass audit"),
+        ("/mud-fishing/income-calculator/?preset=mid", "Prep Cash Before Patch", "Simulate zone unlock ETA"),
+    ])
+
+    main_html = f"""<main id="main-content" class="mf-main">
+{bc_html}
+<div class="mf-page-head">
+  <h1>{esc(page["h1"])}</h1>
+  <p class="mf-meta-line">Heartopia.Life · Updated {esc(PAGES_DATA["updated_long"])} · Official Roblox Event API Verified</p>
+  <p class="mf-lead">{esc(u2["title"])} ({esc(u2["window_short"])}): 9 announced changes, 15:00 vs 17:00 UTC fix, Olympus rework prep, Gems HUD clue &amp; {esc(u3["title"])} ({esc(u3["date_short"])}).</p>
+</div>
+
+<div class="mf-answer-box">
+  <span class="mf-answer-label">Official Patch Schedule · Verified {esc(PAGES_DATA["updated_long"])}</span>
+  <p><strong>{esc(u2["title"])}</strong> is scheduled for <strong>{esc(u2["window_label"])}</strong> with <strong>{u2["promised_new_codes"]} new codes</strong>, the <strong>Afterlife</strong> zone, 5 fish, 1 drink, 1 basket, 1 mutation, and Olympus Basket/Nectar reworks. <strong>{esc(u3["title"])}</strong> follows on <strong>{esc(u3["window_short"])}</strong>.</p>
+</div>
+
+{action_bar}
+
+<nav class="mf-toc" aria-label="On this page">
+  <a href="#u2-changes">9 Changes</a>
+  <a href="#u2-schedule-clarification">15:00 vs 17:00 UTC</a>
+  <a href="#u2-prep-checklist">Pre-Patch Prep</a>
+  <a href="#u2-roadmap">U1–U3 Timeline</a>
+  <a href="#gems-clue">Gems HUD</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<section id="u2-changes" class="mf-section">
+  <h2>All 9 Announced Changes in {esc(u2["title"])}</h2>
+  <p>VoyageFlop published the exact Update 2 feature list directly inside Roblox Event <code>8262811642868400915</code>:</p>
+  <div class="mf-table-wrap">
+    <table class="mf-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Announced Content</th>
+          <th>Player Impact &amp; Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>New Zone (11th)</strong></td><td>Afterlife biome</td><td>Extends the 10-zone base ladder past Sakura Gardens; save cash before buying late-game cosmetics.</td></tr>
+        <tr><td><strong>New Fish</strong></td><td>5 New Fishes</td><td>Expect higher late-game $/s aquarium centerpieces; keep 2-3 stand slots easy to swap via <strong>E</strong>.</td></tr>
+        <tr><td><strong>New Gear</strong></td><td>1 New Drink &amp; 1 New Basket</td><td>Compare their Luck and fish-per-pour stats against reworked Olympus gear before spending.</td></tr>
+        <tr><td><strong>Mutations</strong></td><td>1 New Mutation (14th) + Mutation VFX rework (Fixed Part)</td><td>Raises total mutations from 13 to 14 and polishes visual effects on mutated displays.</td></tr>
+        <tr><td><strong>Gear Reworks</strong></td><td>Reworked Olympus Basket &amp; Olympus Nectar</td><td>Hold major endgame drink/basket cash purchases until post-rework multipliers are verified in-game.</td></tr>
+        <tr><td><strong>New Codes</strong></td><td>{u2["promised_new_codes"]} New Codes announced</td><td>Watch our <a href="/mud-fishing/codes/">Mud Fishing Codes tracker</a> right after {esc(u2["window_short"])} for live redemption.</td></tr>
+        <tr><td><strong>Limited Event</strong></td><td>1 New Exclusive Event</td><td>Pair with your highest-capacity basket and <a href="/mud-fishing/mutations-events-fish/#world-events">Luck boosts</a> during launch hour.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="mf-media-grid">
+    {figure_frame(
+        "/assets/mud-fishing/promo/update-2-afterlife-banner.webp",
+        "Official Roblox event banner for Mud Fishing AFTERLIFE UPDATE 2 showing a glowing winged multi-armed boss creature",
+        "Official Roblox Virtual Event banner (mediaId 96652420975804) for AFTERLIFE [ UPDATE 2 ]."
+    )}
+    {figure_frame(
+        "/assets/mud-fishing/promo/afterlife-boss.webp",
+        "Official Mud Fishing artwork showing players pulling a glowing green-flamed skeletal boss fish out of a mud pit",
+        "Official Afterlife promotional key art highlighting skeletal trophy catches and mud-pit gear."
+    )}
+  </div>
+</section>
+
+{ad_slot("heartopia_in_content")}
+
+<section id="u2-schedule-clarification" class="mf-section">
+  <h2>Why Some Sites Say 17:00 UTC Instead of 15:00 UTC</h2>
+  <p>Early December 30 third-party recaps cached an older <strong>17:00 UTC (12:00 PM EST)</strong> estimate. However, VoyageFlop updated official Roblox Virtual Event <code>8262811642868400915</code> on <strong>January 1, 2027 (15:04 UTC)</strong>, moving the start window two hours earlier to <strong>{esc(u2["window_range"])}</strong>. Log in 10 minutes before <strong>15:00 UTC</strong> so you do not miss the launch-hour exclusive event or initial code drop.</p>
+</section>
+
+<section id="u2-prep-checklist" class="mf-section">
+  <h2>5-Step Pre-Patch Prep Checklist</h2>
+  <ol>
+    <li><strong>Clear duplicate low-tier fish from your Fish bag</strong> so your inventory never caps mid-event when pulling with upgraded baskets.</li>
+    <li><strong>Load your highest-$/s fish on aquarium stands</strong> so passive offline cash keeps banking right up to patch launch—check your hourly pace in the <a href="/mud-fishing/income-calculator/">Income Calculator</a>.</li>
+    <li><strong>Pause Olympus Basket / Olympus Nectar purchases</strong> until the official Update 2 rework stats go live.</li>
+    <li><strong>Hold code <code>RELEASE</code> (or stack it smartly)</strong> if you have not claimed it yet—popping a 30-minute 2x Cash boost after placing higher-tier Update 2 fish yields far more cash than popping it early.</li>
+    <li><strong>Join the VoyageFlop Roblox group</strong> beforehand if you still need the free Epic fish chest in Summer Forest.</li>
+  </ol>
+</section>
+
+<section id="u2-roadmap" class="mf-section">
+  <h2>Official Update 1 &rarr; Update 2 &rarr; {esc(u3["title"])} Timeline</h2>
+  <p>VoyageFlop follows a fast weekly Saturday patch cadence tracked directly via Roblox Virtual Events:</p>
+  <div class="mf-cards-2">
+    {"".join(event_cards)}
+  </div>
+</section>
+
+<section id="gems-clue" class="mf-section">
+  <h2>Live Gems HUD Counter &amp; Off-Sale x2 Gems Game Pass</h2>
+  <p>Live gameplay HUD captures already display a purple <strong>Gems</strong> counter in the bottom-left corner right above your Cash balance and <strong>Friend Boost</strong>, alongside VoyageFlop's off-sale <strong>x2 Gems</strong> Game Pass (<code>id 2136019120</code>, created December 31, 2026: <em>"Find 2x Gems when you fish!"</em>). Because it remains off-sale in the Roblox API before Update 2 launches, watch our <a href="/mud-fishing/game-passes/">Game Passes tracker</a> for official Robux pricing once Gems rewards expand.</p>
+  {figure_frame(
+      "/assets/mud-fishing/frames/candy-valley-tusked-octopus.webp",
+      "Mud Fishing live HUD showing Pen Level 6, 39 purple Gems counter, $216.3M cash, Friend Boost, and Candy Valley $150M progress bar",
+      "Live gameplay HUD confirms the purple Gems counter and Pen Level scaling are already active alongside the off-sale x2 Gems API pass."
+  )}
+</section>
+
+{ad_slot("heartopia_in_content_2")}
+
+{faq_html}
+{render_related(page["related"])}
+</main>"""
+
+    return wrap_page(page, main_html, json_lds=[bc_ld, faq_ld])
+
+
+def build_auto_farm(page: dict, codes_state: dict) -> str:
+    bc_html, bc_ld = render_breadcrumbs(page)
+    faqs = [
+        {
+            "q": "Are Mud Fishing Roblox scripts safe to use?",
+            "a": "No. Third-party Auto Fish, Auto Collect, or Anti-AFK exploit scripts violate Roblox Terms of Service, risk permanent account bans via Hyperion detection, and frequently bundle malicious links or credential stealers disguised as keyless script hubs."
+        },
+        {
+            "q": "Does Mud Fishing really earn cash while you are completely offline?",
+            "a": "Yes. Official VoyageFlop specs and live aquarium gameplay confirm every fish placed on your aquarium stands continues generating passive cash per second even when Roblox is closed, making offline play safer and more efficient than running risky AFK scripts."
+        },
+        {
+            "q": "What is the cheapest legal way to auto-collect cash in Mud Fishing?",
+            "a": "The official Auto Collect Game Pass costs 99 Robux (verified in the Roblox Game Passes API) and automatically collects cash from every green aquarium pad without walking back to your plot."
+        },
+    ]
+    faq_html, faq_ld = render_faq(faqs)
+
+    action_bar = render_action_bar([
+        ("/mud-fishing/income-calculator/?preset=early", "Calc 8-Hour Offline Cash", "Exact passive payout math"),
+        ("/mud-fishing/game-passes/", "Auto Collect (R$99) Audit", "All 5 live passes ranked"),
+        ("/mud-fishing/codes/", "Free 2x Cash Code", "Redeem RELEASE legally"),
+        ("/mud-fishing/beginner-guide/", "Swap Weak Stand Fish", "Maximize passive $/s fast"),
+    ])
+
+    main_html = f"""<main id="main-content" class="mf-main">
+{bc_html}
+<div class="mf-page-head">
+  <h1>{esc(page["h1"])}</h1>
+  <p class="mf-meta-line">Heartopia.Life · Updated {esc(PAGES_DATA["updated_long"])} · Account-Safe Progression Guide</p>
+  <p class="mf-lead">Skip ban-risk Mud Fishing scripts—use built-in offline aquarium income, legal R$99 Auto Collect, Faster Fishing &amp; Friend Boost instead.</p>
+</div>
+
+<div class="mf-answer-box">
+  <span class="mf-answer-label">Scripts vs. Legal AFK Farming</span>
+  <p><strong>Do not run third-party Mud Fishing scripts or exploit executors</strong> (high Roblox ban and malware risk; we never host exploit code). <strong>Mud Fishing already earns cash offline</strong>—upgrade your stand fish, redeem free code <code>RELEASE</code>, and pair official <strong>Auto Collect (R$99)</strong> to farm safely on PC, Mobile, and Console.</p>
+</div>
+
+{action_bar}
+
+<nav class="mf-toc" aria-label="On this page">
+  <a href="#script-risks">Script Risks</a>
+  <a href="#legal-methods">5 Legal Methods</a>
+  <a href="#offline-vs-afk">20-Min AFK Rule</a>
+  <a href="#budget-afk-setups">F2P vs 298 R$</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<section id="script-risks" class="mf-section">
+  <h2>Why Third-Party Mud Fishing Scripts Are High Risk</h2>
+  <ul>
+    <li><strong>Account Ban &amp; Progress Wipe:</strong> Injecting executors (PC or Mobile) to run Auto Fish, Auto Sell, or teleport loops violates Roblox Terms of Service and can permanently lock your account and purchased Robux passes.</li>
+    <li><strong>Fake "Keyless" &amp; Link-Shortener Traps:</strong> Many public script videos route players through adware installers, Discord phishing servers, or browser token grabbers.</li>
+    <li><strong>Unnecessary for Passive Cash:</strong> Unlike games that stop paying the second you log out, Mud Fishing's aquarium stands keep ticking passive $/s offline—meaning your real bottleneck is stand quality, not leaving an exploit running overnight.</li>
+  </ul>
+</section>
+
+<section id="legal-methods" class="mf-section">
+  <h2>5 Official Legal Auto-Farm &amp; Passive Cash Methods</h2>
+  <div class="mf-table-wrap">
+    <table class="mf-table">
+      <thead>
+        <tr>
+          <th>Legal Method</th>
+          <th>Cost</th>
+          <th>What It Automates or Multiplies</th>
+          <th>Best Use Case</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Offline Aquarium Stands</strong></td>
+          <td class="col-nowrap">Free ($0 / 0 R$)</td>
+          <td>Generates passive cash every second even when Roblox is closed.</td>
+          <td>Every player—always replace $2/s Common fish with Rare/Epic/Mythical catches before logging out.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Auto Collect Game Pass</strong></td>
+          <td class="col-nowrap">99 Robux</td>
+          <td>Automatically drains all green Collect pads (verified up to $2.7M+ per pad in late-game aquariums).</td>
+          <td>Best single quality-of-life purchase; lets you camp distant zones like Misty Swamp ($20M) without running back.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Faster Fishing + Multi-Fish Basket</strong></td>
+          <td class="col-nowrap">149 R$ + Cash</td>
+          <td>2x faster bites stacked with baskets pulling up to 16 fish per pour.</td>
+          <td>Maximizes hauls during timed <a href="/mud-fishing/mutations-events-fish/#world-events">Golden Spot (5x Luck), Blood Moon, and Aurora</a> windows.</td>
+        </tr>
+        <tr>
+          <td><strong>4. x2 Cash Game Pass + Code RELEASE</strong></td>
+          <td class="col-nowrap">199 R$ / Free Code</td>
+          <td>Permanent 2x passive cash plus free 30-minute 2x surge from <code>RELEASE</code>.</td>
+          <td>Beats VIP (R$299 for 1.5x) by 100 Robux; simulate exact 8-hour gains in our <a href="/mud-fishing/income-calculator/">Calculator</a>.</td>
+        </tr>
+        <tr>
+          <td><strong>5. 5-Player Friend Boost Server</strong></td>
+          <td class="col-nowrap">Free (0 R$)</td>
+          <td>Adds a live passive percentage bonus shown in the bottom-left HUD under your cash total.</td>
+          <td>Play in a 5-player server with Roblox friends—note that official private server pricing is not listed publicly, so check the live Roblox Servers tab before buying one.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="mf-media-grid">
+    {figure_frame(
+        "/assets/mud-fishing/promo/cola-glow-catch.webp",
+        "Official Mud Fishing artwork showing a player pouring soda into mud beside a glowing purple fish tail",
+        "Combining high-Luck drinks with multi-fish baskets multiplies legitimate catch speed without risking exploits."
+    )}
+    {figure_frame(
+        "/assets/mud-fishing/frames/golden-spot-multicatch.webp",
+        "Live Mud Fishing multi-catch haul inside a Golden Spot beam landing Epic Red Gurnard ($122-$127/s) and Triggerfish ($8/s)",
+        "Short active sessions inside Golden Spot luck beams fill your aquarium with high-$/s fish that keep paying offline."
+    )}
+  </div>
+</section>
+
+{ad_slot("heartopia_in_content")}
+
+<section id="offline-vs-afk" class="mf-section">
+  <h2>Offline Aquarium Income vs. Active AFK (20-Minute Idle Rule)</h2>
+  <p>Standard Roblox servers automatically disconnect idle players after <strong>20 minutes of inactivity</strong>. Because Mud Fishing aquariums continue accruing cash offline, you do not need risky third-party auto-clickers or Anti-AFK macros just to earn money overnight:</p>
+  <ol>
+    <li><strong>Before logging off:</strong> Open your <strong>Fish</strong> bag, walk to every aquarium stand, press <strong>E</strong> to swap out any weaker fish, and sell unneeded low-tier duplicates.</li>
+    <li><strong>Upgrade Pen Level when affordable:</strong> Extra stand slots scale your offline multiplier permanently (live mid-to-late plots reach Pen Level 6+ with glass tanks).</li>
+    <li><strong>Log back in for short high-value bursts:</strong> Collect your accumulated offline cash (instant if you own <strong>Auto Collect</strong>), unlock the next zone gate (<a href="/mud-fishing/drinks-baskets-zones/?cat=Zone#gear-database">$10K Sunset Canyon through $1B Cosmic Abyss</a>), and pour during active weather events.</li>
+  </ol>
+</section>
+
+<section id="budget-afk-setups" class="mf-section">
+  <h2>Recommended Legal AFK &amp; Passive Setups (F2P vs. Low Robux)</h2>
+  <div class="mf-cards-2">
+    <div class="mf-card">
+      <h3>100% Free-to-Play (0 Robux)</h3>
+      <p>Claim the free VoyageFlop Group Epic fish, upgrade to <strong>Wicker Basket ($400)</strong> and better drinks, stack <strong>Friend Boost</strong> in a 5-player server, and redeem <code>RELEASE</code> only after your stands pass $300/s—then let offline income fund Frozen Tundra ($50K) and beyond.</p>
+    </div>
+    <div class="mf-card">
+      <h3>Best Legal Auto-Farm Duo (298 Robux)</h3>
+      <p>Pair <strong>Auto Collect (R$99) + x2 Cash (R$199)</strong>. Every green pad drains automatically at double speed while you camp high-Luck Golden Spots and weather events on PC, Mobile, or Console. Compare exact unlock timers in our <a href="/mud-fishing/income-calculator/?preset=mid&amp;x2cash=1">Income Calculator</a>.</p>
+    </div>
+  </div>
+</section>
+
+{ad_slot("heartopia_in_content_2")}
+
+{faq_html}
+{render_related(page["related"])}
+</main>"""
+
+    return wrap_page(page, main_html, json_lds=[bc_ld, faq_ld])
+
+
 BUILDERS = {
     "": build_hub,
     "codes": build_codes,
@@ -1734,6 +2061,8 @@ BUILDERS = {
     "mutations-events-fish": build_mutations_fish,
     "game-passes": build_game_passes,
     "income-calculator": build_calculator,
+    "update-2-afterlife": build_update2,
+    "auto-farm-afk-guide": build_auto_farm,
     "about": build_about,
     "contact": build_contact,
 }
@@ -1741,8 +2070,8 @@ BUILDERS = {
 
 def run_self_test() -> None:
     pages = PAGES_DATA["pages"]
-    assert len(pages) == 9, f"Expected 9 pages, got {len(pages)}"
-    assert len(PAGES_DATA["hub_cards"]) == 6, "Expected 6 hub cards"
+    assert len(pages) == 11, f"Expected 11 pages, got {len(pages)}"
+    assert len(PAGES_DATA["hub_cards"]) == 8, f"Expected 8 hub cards, got {len(PAGES_DATA['hub_cards'])}"
     live_passes = [p for p in PAGES_DATA["official_gamepasses"] if p["status"] == "For Sale"]
     assert len(live_passes) == 5, f"Expected 5 live passes, got {len(live_passes)}"
     assert sum(p["price"] for p in live_passes) == 995, "Live passes must sum to 995 Robux"
@@ -1770,10 +2099,10 @@ def run_self_test() -> None:
         assert p["slug"] in BUILDERS, f"Missing builder for {p['slug']}"
         out = BUILDERS[p["slug"]](p, st_now)
         assert "\r\n" not in out, f"CRLF in generated {p['slug']}"
-        assert "{u2_" not in out, f"Unresolved u2 placeholder in {p['slug']}"
+        assert "{u2_" not in out and "{u3_" not in out, f"Unresolved u2/u3 placeholder in {p['slug']}"
         assert len(out) > 2500, f"Unexpectedly short HTML for {p['slug']}"
 
-    # Single-source Update 2 schedule derivation test (B02 SSOT):
+    # Single-source Update 2 & Update 3 schedule derivation test (B02 SSOT):
     alt_u2 = derive_u2_context({
         "title": "TEST PATCH [ U9 ]",
         "window_utc": "2027-02-14T18:30:00Z",
@@ -1781,22 +2110,34 @@ def run_self_test() -> None:
         "api_updated": "2027-02-13",
         "promised_new_codes": 5,
     })
+    alt_u3 = derive_u2_context({
+        "title": "UPDATE 10",
+        "window_utc": "2027-02-21T17:00:00Z",
+        "window_end_utc": "2027-02-21T18:00:00Z",
+        "api_updated": "2027-02-14",
+        "promised_new_codes": 0,
+    })
     assert alt_u2["window_short"] == "Feb 14, 18:30 UTC", alt_u2
     assert alt_u2["window_long"] == "February 14, 2027 at 18:30 UTC", alt_u2
     assert "1:30 PM EST / 6:30 PM GMT" in alt_u2["window_label"], alt_u2
     assert "18:30-19:30 UTC" in alt_u2["window_range"], alt_u2
-    alt_pages = interpolate_u2(json.loads(PAGES_PATH.read_text(encoding="utf-8")), alt_u2)
+    assert alt_u3["date_short"] == "Feb 21" and "17:00-18:00 UTC" in alt_u3["window_range"], alt_u3
+    alt_pages = interpolate_u2(json.loads(PAGES_PATH.read_text(encoding="utf-8")), alt_u2, alt_u3)
     assert "Feb 14, 18:30 UTC" in alt_pages["patch_label"]
     assert "5 Announced Codes" in alt_pages["latest_updates"][0]["title"]
+    assert "UPDATE 10" in alt_pages["latest_updates"][0]["title"]
     assert "TEST PATCH [ U9 ]" in alt_pages["hub_faqs"][0]["a"]
     assert "February 14, 2027 at 18:30 UTC" in alt_pages["hub_faqs"][0]["a"]
 
-    # Piecewise calculator boundary assertions (B01 & A02):
+    # Piecewise calculator boundary assertions (B01 & A02 + 5th verified gate Misty Swamp $20M):
     s_early = compute_calc_snapshot(320, 4200, 0, True, False, False, "candy-valley")
     assert s_early["per_30m"] == "$1,152,000", s_early
     assert s_early["per_hour"] == "$1,728,000", f"1h piecewise mismatch: {s_early['per_hour']}"
     assert s_early["per_8h"] == "$9,216,000", s_early
     assert s_early["target_eta"] == "5d 9h 42m 17s (Candy Valley)", f"Candy Valley ETA mismatch: {s_early['target_eta']}"
+    assert len(s_early["zone_rows"]) == 5, "Expected 5 verified zone gates in calculator"
+    s_swamp = compute_calc_snapshot(5000, 25000, 10, True, True, False, "misty-swamp")
+    assert "Misty Swamp" in s_swamp["target_eta"], s_swamp
     # Exact 30-minute boundary (1,800s): 100/s * 2 * 1800 = 360,000 -> exactly 30m 0s
     assert calc_piecewise_eta(360_000, 10_000, 100, 20_000, 100, True) == 1800
     # Just over 30-minute boundary (+100 cash -> +1s at permanent 100/s -> 1801s)
@@ -1804,7 +2145,7 @@ def run_self_test() -> None:
     # >10y cap label check
     assert fmt_duration_int(315_360_001) == ">10y (3,650d+)"
 
-    print("build_mud_fishing.py --self-test PASS (9 pages, 995 R$ pass math, 3-tier dual-clock codes, piecewise B01 math, LF verified)")
+    print("build_mud_fishing.py --self-test PASS (11 pages, 8 hub cards, 5 verified zones, 995 R$ pass math, 3-tier dual-clock codes, U2+U3 SSOT, piecewise B01 math, LF verified)")
 
 
 def main() -> None:

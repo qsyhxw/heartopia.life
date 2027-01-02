@@ -49,7 +49,7 @@ def norm_text(s: str) -> str:
 
 def verify_pages() -> None:
     pages = PAGES_DATA["pages"]
-    require(len(pages) == 9, f"Expected 9 pages, got {len(pages)}")
+    require(len(pages) == 11, f"Expected 11 pages, got {len(pages)}")
 
     seen_titles: set[str] = set()
     seen_descs: set[str] = set()
@@ -214,13 +214,13 @@ def verify_shared_registrations() -> None:
     for p in PAGES_DATA["pages"]:
         rel = f"mud-fishing/{p['slug']}/index.html" if p["slug"] else "mud-fishing/index.html"
         html = (ROOT / rel).read_text(encoding="utf-8")
-        require("{u2_" not in html, f"Unresolved u2 placeholder in {rel}")
+        require("{u2_" not in html and "{u3_" not in html, f"Unresolved u2/u3 placeholder in {rel}")
 
 
 def main() -> None:
     verify_pages()
     verify_shared_registrations()
-    print("check_mud_fishing.py PASS (9 pages, 0 errors, LF, FAQ parity, anchors, ads, sitemap verified)")
+    print("check_mud_fishing.py PASS (11 pages, 0 errors, LF, FAQ parity, anchors, ads, sitemap verified)")
 
 
 if __name__ == "__main__":

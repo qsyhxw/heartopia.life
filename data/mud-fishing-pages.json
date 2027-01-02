@@ -25,10 +25,20 @@
     "max_basket_capacity": 16,
     "max_server_players": 5,
     "group_members": "281K+",
-    "visits": "2.76M+",
+    "visits": "3.02M+",
     "approval": "94.9%"
   },
   "official_events": [
+    {
+      "id": "4543946896013656749",
+      "title": "{u3_title}",
+      "subtitle": "Third Update",
+      "window_utc": "{u3_window_range}",
+      "highlights": [
+        "Scheduled 1 week after Afterlife Update 2 (official Roblox Virtual Events API)",
+        "Event description not published yet — watch version sentinel after Update 2"
+      ]
+    },
     {
       "id": "8262811642868400915",
       "title": "{u2_title}",
@@ -119,26 +129,44 @@
       "badge": "Robux Value",
       "desc": "Official API audit of all {active_pass_count} live passes ({total_robux_fmt} total) plus the unreleased x2 Gems pass—why x2 Cash beats VIP.",
       "featured": false
+    },
+    {
+      "id": "card-update2",
+      "title": "Update 2 Afterlife & Update 3",
+      "href": "/mud-fishing/update-2-afterlife/",
+      "icon": "/assets/mud-fishing/icons/x2-gems.webp",
+      "badge": "Patch Tracker",
+      "desc": "Official {u2_window_short} schedule, 9 announced Afterlife changes, Olympus rework prep, live Gems HUD clue & {u3_title} ({u3_date_short}).",
+      "featured": false
+    },
+    {
+      "id": "card-afk",
+      "title": "Safe AFK & Auto-Farm Guide",
+      "href": "/mud-fishing/auto-farm-afk-guide/",
+      "icon": "/assets/mud-fishing/icons/auto-collect.webp",
+      "badge": "AFK Safety",
+      "desc": "Why Mud Fishing scripts risk bans—plus 5 legal auto-farm setups using offline aquarium cash, Auto Collect (R$99) & Friend Boost.",
+      "featured": false
     }
   ],
   "latest_updates": [
     {
       "date": "2027-01-02",
-      "title": "Update 2 Afterlife Schedule ({u2_codes_count} Announced Codes, Olympus Rework & New Zone)",
-      "href": "/mud-fishing/codes/",
-      "summary": "Official Roblox event API (updated {u2_api_updated_short}) announces {u2_title} for {u2_window_short} with {u2_codes_count} planned new codes, 5 new fish, a new mutation, and Olympus Basket/Nectar reworks."
+      "title": "Update 2 Afterlife Schedule ({u2_codes_count} Announced Codes, Olympus Rework & {u3_title})",
+      "href": "/mud-fishing/update-2-afterlife/",
+      "summary": "Official Roblox event API (updated {u2_api_updated_short}) announces {u2_title} for {u2_window_short} with {u2_codes_count} planned codes, Olympus reworks, and {u3_title} on {u3_date_short}."
     },
     {
       "date": "2027-01-02",
-      "title": "Offline Aquarium Income & Zone Unlock Countdown Calculator",
-      "href": "/mud-fishing/income-calculator/",
-      "summary": "Zero-storage URL-shareable planner covering RELEASE 2x Cash timing, x2 Cash vs VIP stacking, Friend Boost, and exact unlock ETAs."
+      "title": "Safe Auto-Farm, Offline Cash & AFK Guide (Script Risks vs. Legal Setups)",
+      "href": "/mud-fishing/auto-farm-afk-guide/",
+      "summary": "Explains Roblox ban risks behind third-party Mud Fishing scripts and compares 5 official legal setups: offline pads, Auto Collect (R$99), Faster Fishing, and Friend Boost."
     },
     {
       "date": "2027-01-02",
-      "title": "Verified Zone Gates ($10K to $1B), Mutated Fish $/s & 5 Live Game Passes",
+      "title": "Added Misty Swamp ($20M Gate), Toxic Sludge & 4 Gameplay-Verified Fish",
       "href": "/mud-fishing/drinks-baskets-zones/",
-      "summary": "Added gameplay-verified Sunset Canyon ($10K), Frozen Tundra ($50K), Candy Valley ($150M), Cosmic Abyss ($1B), and full official Game Pass icons."
+      "summary": "Expanded verified zone gates to 5 ($10K to $1B including Misty Swamp $20M), added Toxic Sludge drink, fixed Rudd to Uncommon, and added Red Gurnard ($122-$127/s TINY)."
     }
   ],
   "official_gamepasses": [
@@ -259,6 +287,16 @@
       "source": "Gameplay HUD Verified"
     },
     {
+      "slug": "misty-swamp",
+      "name": "Misty Swamp",
+      "category": "Zone",
+      "stage": "Mid-Game",
+      "cost": "$20,000,000 ($20M)",
+      "cost_num": 20000000,
+      "effect": "Mid-game swamp biome verified at $20M on the live Buy gate; paired with Toxic Sludge and high Luck stacks for Mythical hunts.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
       "slug": "candy-valley",
       "name": "Candy Valley",
       "category": "Zone",
@@ -327,6 +365,16 @@
       "cost_num": 500,
       "effect": "Next early drink tier above Classic Cola for faster Rare/Epic rolls.",
       "source": "Community-Reported"
+    },
+    {
+      "slug": "toxic-sludge",
+      "name": "Toxic Sludge",
+      "category": "Drink",
+      "stage": "Mid-Late",
+      "cost": "Mid-late shop tier (check in-game)",
+      "cost_num": 5000000,
+      "effect": "High-Luck mid-to-late drink used in Misty Swamp ($20M) runs to push Luck past 100x alongside boosters for Mythical pulls.",
+      "source": "Gameplay Verified"
     },
     {
       "slug": "olympus-nectar",
@@ -411,13 +459,43 @@
       "source": "Gameplay HUD Verified"
     },
     {
+      "slug": "sprat",
+      "name": "Sprat",
+      "kind": "Fish",
+      "tier": "Common",
+      "sample_income": "$4/s",
+      "income_num": 4,
+      "notes": "Early Common pull verified on live HUD (x0.84 size, 0.008 kg sample) paying $4/s.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "sculpin",
+      "name": "Sculpin",
+      "kind": "Fish",
+      "tier": "Common",
+      "sample_income": "Common tier",
+      "income_num": 4,
+      "notes": "Common catch verified on live HUD (x0.69 size, 0.133 kg sample); also rolls Blazing mutation variants.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "triggerfish",
+      "name": "Triggerfish",
+      "kind": "Fish",
+      "tier": "Uncommon",
+      "sample_income": "$8/s",
+      "income_num": 8,
+      "notes": "Verified Uncommon catch on live HUD (x1.00 size, 0.340 kg sample) paying $8/s.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
       "slug": "rudd",
       "name": "Rudd",
       "kind": "Fish",
-      "tier": "Rare",
+      "tier": "Uncommon",
       "sample_income": "$26/s",
       "income_num": 26,
-      "notes": "Solid early aquarium filler (0.277 kg sample) paying 13x a starter Roach.",
+      "notes": "Solid early Uncommon aquarium filler (live HUD label Uncommon; 0.277 kg sample) paying 13x a starter Roach.",
       "source": "Gameplay HUD Verified"
     },
     {
@@ -434,11 +512,21 @@
       "slug": "mossy-rudd",
       "name": "Mossy Rudd (Shiny sample)",
       "kind": "Fish",
-      "tier": "Rare",
+      "tier": "Uncommon / Shiny",
       "sample_income": "$58/s",
       "income_num": 58,
-      "notes": "Shiny Rare variant sample; alone generates over $104,400 extra cash across a 30-minute RELEASE boost.",
+      "notes": "Shiny variant sample; alone generates over $104,400 extra cash across a 30-minute RELEASE boost.",
       "source": "Community-Reported"
+    },
+    {
+      "slug": "red-gurnard",
+      "name": "Red Gurnard",
+      "kind": "Fish",
+      "tier": "Epic",
+      "sample_income": "$122/s - $127/s",
+      "income_num": 127,
+      "notes": "Verified Epic catch on live HUD including a TINY x0.61 (0.304 kg, $122/s) and x0.86 (0.340 kg, $127/s) pull inside a Golden Spot.",
+      "source": "Gameplay HUD Verified"
     },
     {
       "slug": "tarpon",
@@ -527,8 +615,8 @@
       "tier": "Mutation (1 of 13)",
       "sample_income": "High-tier mutation",
       "income_num": 0,
-      "notes": "Official headline mutation listed in the VoyageFlop experience description.",
-      "source": "Official Description"
+      "notes": "Official headline mutation confirmed on live late-game aquarium stands (Radioactive Leatherback Turtle).",
+      "source": "Official + Gameplay"
     },
     {
       "slug": "glitched-mutation",
@@ -609,8 +697,8 @@
     },
     {
       "name": "Golden Spot",
-      "effect": "Localized High-Luck Mud Beam",
-      "best_action": "Run straight to the glowing golden beam on the mud floor—stand on dirt (not wooden planks) and pour repeatedly until it despawns."
+      "effect": "Localized 5x Luck Mud Beam",
+      "best_action": "Run straight to the glowing golden beam on the mud floor (5x Luck reported in gameplay)—stand on dirt (not wooden planks) and pour repeatedly until it despawns."
     }
   ],
   "pages": [
@@ -625,7 +713,7 @@
       "og_image": "/assets/mud-fishing/promo/hero-mud-pour.webp",
       "plain": false,
       "footer": false,
-      "related": ["codes", "income-calculator", "beginner-guide", "drinks-baskets-zones", "mutations-events-fish", "game-passes"]
+      "related": ["codes", "income-calculator", "beginner-guide", "drinks-baskets-zones", "mutations-events-fish", "game-passes", "update-2-afterlife", "auto-farm-afk-guide"]
     },
     {
       "slug": "codes",
@@ -638,7 +726,7 @@
       "og_image": "/assets/mud-fishing/frames/shop-menu-aquarium-pads.webp",
       "plain": false,
       "footer": true,
-      "related": ["beginner-guide", "income-calculator", "drinks-baskets-zones", "game-passes"]
+      "related": ["update-2-afterlife", "beginner-guide", "income-calculator", "auto-farm-afk-guide"]
     },
     {
       "slug": "beginner-guide",
@@ -704,6 +792,32 @@
       "plain": false,
       "footer": true,
       "related": ["codes", "drinks-baskets-zones", "game-passes", "mutations-events-fish"]
+    },
+    {
+      "slug": "update-2-afterlife",
+      "url": "/mud-fishing/update-2-afterlife/",
+      "format": "other",
+      "title": "Mud Fishing Update 2 Afterlife & Update 3 Patch Guide",
+      "description": "Mud Fishing Update 2 Afterlife schedule ({u2_window_short}), {u2_codes_count} announced codes, Olympus Basket & Nectar reworks, Gems HUD clue & {u3_title} ({u3_date_short}).",
+      "h1": "Mud Fishing Update 2 (Afterlife) & Update 3 Guide",
+      "section": "Updates",
+      "og_image": "/assets/mud-fishing/promo/update-2-afterlife-banner.webp",
+      "plain": false,
+      "footer": true,
+      "related": ["codes", "drinks-baskets-zones", "mutations-events-fish", "game-passes"]
+    },
+    {
+      "slug": "auto-farm-afk-guide",
+      "url": "/mud-fishing/auto-farm-afk-guide/",
+      "format": "other",
+      "title": "Mud Fishing AFK, Offline Cash & Safe Auto-Farm Guide",
+      "description": "Why Mud Fishing scripts risk Roblox bans—plus 5 legal AFK & auto-farm setups using offline aquarium cash, Auto Collect (R$99), Faster Fishing & Friend Boost.",
+      "h1": "Mud Fishing Safe Auto-Farm, AFK & Offline Cash Guide",
+      "section": "Guides",
+      "og_image": "/assets/mud-fishing/promo/cola-glow-catch.webp",
+      "plain": false,
+      "footer": true,
+      "related": ["income-calculator", "game-passes", "beginner-guide", "codes"]
     },
     {
       "slug": "about",

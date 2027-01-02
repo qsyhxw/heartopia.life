@@ -257,6 +257,7 @@
     var ZONES = [
       { id: "sunset-canyon", name: "Sunset Canyon", cost: 10000n },
       { id: "frozen-tundra", name: "Frozen Tundra", cost: 50000n },
+      { id: "misty-swamp", name: "Misty Swamp", cost: 20000000n },
       { id: "candy-valley", name: "Candy Valley", cost: 150000000n },
       { id: "cosmic-abyss", name: "Cosmic Abyss", cost: 1000000000n }
     ];
@@ -264,7 +265,7 @@
     var PRESETS = {
       starter: { dps: 10, bank: 400, friend: 0, release: 0, x2cash: 0, vip: 0, zone: "sunset-canyon" },
       early: { dps: 320, bank: 4200, friend: 0, release: 1, x2cash: 0, vip: 0, zone: "frozen-tundra" },
-      mid: { dps: 5000, bank: 25000, friend: 10, release: 1, x2cash: 1, vip: 0, zone: "candy-valley" },
+      mid: { dps: 5000, bank: 25000, friend: 10, release: 1, x2cash: 1, vip: 0, zone: "misty-swamp" },
       mythical: { dps: 6100000, bank: 10000000, friend: 0, release: 1, x2cash: 1, vip: 1, zone: "cosmic-abyss" },
       x2cash: { dps: 320, bank: 0, friend: 0, release: 0, x2cash: 1, vip: 0, zone: "frozen-tundra" },
       vip: { dps: 320, bank: 0, friend: 0, release: 0, x2cash: 0, vip: 1, zone: "frozen-tundra" }

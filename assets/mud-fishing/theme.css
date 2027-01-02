@@ -1113,6 +1113,22 @@ body.mud-fishing-theme h3,
     display: none;
   }
 
+  .mf-toc {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+  }
+
+  .mf-toc a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+
   .mf-section {
     padding: 15px 14px;
     margin-bottom: 16px;
