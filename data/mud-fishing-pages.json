@@ -1,0 +1,769 @@
+{
+  "game": "Mud Fishing",
+  "slug": "mud-fishing",
+  "hub_url": "/mud-fishing/",
+  "brand_title": "Mud Fishing",
+  "subtitle": "CODES, ZONES & CALCULATOR",
+  "developer": "VoyageFlop",
+  "developer_alias": "Tired Of Flopping",
+  "group_id": "665509977",
+  "group_url": "https://www.roblox.com/communities/665509977/VoyageFlop",
+  "roblox_url": "https://www.roblox.com/games/118444069304070/Mud-Fishing",
+  "place_id": "118444069304070",
+  "universe_id": "10780191915",
+  "platform": "Roblox (PC, Mobile, Console)",
+  "price": "Free-to-Play",
+  "patch_label": "Pre-Update 2 (Afterlife {u2_window_short})",
+  "updated": "2027-01-02",
+  "updated_long": "January 2, 2027",
+  "contact_email": "contact@heartopia.life",
+  "stats_snapshot": {
+    "fish_count": "100+",
+    "zones_current": 10,
+    "mutations_current": 13,
+    "max_drink_luck": "x100",
+    "max_basket_capacity": 16,
+    "max_server_players": 5,
+    "group_members": "281K+",
+    "visits": "2.76M+",
+    "approval": "94.9%"
+  },
+  "official_events": [
+    {
+      "id": "8262811642868400915",
+      "title": "{u2_title}",
+      "subtitle": "Second Update",
+      "window_utc": "{u2_window_range}",
+      "highlights": [
+        "1 New Zone (Afterlife)",
+        "5 New Fish",
+        "1 New Drink & 1 New Basket",
+        "1 New Mutation + Mutation VFX rework",
+        "Reworked Olympus Basket & Olympus Nectar",
+        "{u2_codes_count} New Codes + New Exclusive Event"
+      ]
+    },
+    {
+      "id": "5609353199722037876",
+      "title": "UPDATE 1",
+      "subtitle": "First Update",
+      "window_utc": "Dec 26, 2026 18:15-19:15 UTC",
+      "highlights": [
+        "New Islands",
+        "New Drink",
+        "5 New Fish",
+        "3 Exclusive Events"
+      ]
+    }
+  ],
+  "nav": [
+    {"slug": "", "label": "Hub", "href": "/mud-fishing/"},
+    {"slug": "codes", "label": "Codes", "href": "/mud-fishing/codes/"},
+    {"slug": "beginner-guide", "label": "Beginner Guide", "href": "/mud-fishing/beginner-guide/"},
+    {"slug": "drinks-baskets-zones", "label": "Zones & Gear", "href": "/mud-fishing/drinks-baskets-zones/"},
+    {"slug": "mutations-events-fish", "label": "Mutations & Fish", "href": "/mud-fishing/mutations-events-fish/"},
+    {"slug": "game-passes", "label": "Game Passes", "href": "/mud-fishing/game-passes/"},
+    {"slug": "income-calculator", "label": "Calculator", "href": "/mud-fishing/income-calculator/"}
+  ],
+  "hub_cards": [
+    {
+      "id": "card-codes",
+      "title": "Active Codes & Update 2 Drop",
+      "href": "/mud-fishing/codes/",
+      "icon": "/assets/mud-fishing/icons/x2-cash.webp",
+      "badge": "F1 Codes",
+      "desc": "{codes_card_desc}",
+      "featured": true
+    },
+    {
+      "id": "card-calculator",
+      "title": "Offline Aquarium & Zone Calculator",
+      "href": "/mud-fishing/income-calculator/",
+      "icon": "/assets/mud-fishing/icons/auto-collect.webp",
+      "badge": "Tool",
+      "desc": "Calculate exact $/s, 30-minute RELEASE boost profit, and unlock ETA for Sunset Canyon ($10K) through Cosmic Abyss ($1B).",
+      "featured": true
+    },
+    {
+      "id": "card-beginner",
+      "title": "Beginner 30-Minute Playbook",
+      "href": "/mud-fishing/beginner-guide/",
+      "icon": "/assets/mud-fishing/icons/faster-fishing.webp",
+      "badge": "F8 Guide",
+      "desc": "Exact $750 tutorial spend ($250 pen, $150 Classic Cola, $400 Wicker Basket), basketball UI fix, and free Epic fish claim.",
+      "featured": false
+    },
+    {
+      "id": "card-zones",
+      "title": "Drinks, Baskets & 10 Zones DB",
+      "href": "/mud-fishing/drinks-baskets-zones/",
+      "icon": "/assets/mud-fishing/icons/x2-luck.webp",
+      "badge": "Database",
+      "desc": "Searchable unlock ladder from Summer Forest ($0) to Sakura Gardens & Afterlife, plus up to x100 Luck drinks and 16-fish baskets.",
+      "featured": false
+    },
+    {
+      "id": "card-mutations",
+      "title": "13 Mutations, Fish & 4 Events",
+      "href": "/mud-fishing/mutations-events-fish/",
+      "icon": "/assets/mud-fishing/icons/x2-gems.webp",
+      "badge": "Mutations",
+      "desc": "Verified Shiny + Shocked stacking, Crystal/Solar/Neon/Blazing catches up to $6.1M/s, and Blood Moon / Aurora / Golden Spot boosts.",
+      "featured": false
+    },
+    {
+      "id": "card-passes",
+      "title": "All {active_pass_count} Game Passes Ranked",
+      "href": "/mud-fishing/game-passes/",
+      "icon": "/assets/mud-fishing/icons/vip.webp",
+      "badge": "Robux Value",
+      "desc": "Official API audit of all {active_pass_count} live passes ({total_robux_fmt} total) plus the unreleased x2 Gems pass—why x2 Cash beats VIP.",
+      "featured": false
+    }
+  ],
+  "latest_updates": [
+    {
+      "date": "2027-01-02",
+      "title": "Update 2 Afterlife Schedule ({u2_codes_count} Announced Codes, Olympus Rework & New Zone)",
+      "href": "/mud-fishing/codes/",
+      "summary": "Official Roblox event API (updated {u2_api_updated_short}) announces {u2_title} for {u2_window_short} with {u2_codes_count} planned new codes, 5 new fish, a new mutation, and Olympus Basket/Nectar reworks."
+    },
+    {
+      "date": "2027-01-02",
+      "title": "Offline Aquarium Income & Zone Unlock Countdown Calculator",
+      "href": "/mud-fishing/income-calculator/",
+      "summary": "Zero-storage URL-shareable planner covering RELEASE 2x Cash timing, x2 Cash vs VIP stacking, Friend Boost, and exact unlock ETAs."
+    },
+    {
+      "date": "2027-01-02",
+      "title": "Verified Zone Gates ($10K to $1B), Mutated Fish $/s & 5 Live Game Passes",
+      "href": "/mud-fishing/drinks-baskets-zones/",
+      "summary": "Added gameplay-verified Sunset Canyon ($10K), Frozen Tundra ($50K), Candy Valley ($150M), Cosmic Abyss ($1B), and full official Game Pass icons."
+    }
+  ],
+  "official_gamepasses": [
+    {
+      "id": "2114832981",
+      "slug": "auto-collect",
+      "name": "Auto Collect",
+      "price": 99,
+      "status": "For Sale",
+      "tier": "S",
+      "icon": "/assets/mud-fishing/icons/auto-collect.webp",
+      "official_desc": "Cash from your pads is collected for you!",
+      "verdict": "Best budget quality-of-life pass (R$99). Removes walking across every green collect pad while fishing nonstop in deeper zones.",
+      "calc_preset": "auto"
+    },
+    {
+      "id": "2113923028",
+      "slug": "x2-cash",
+      "name": "x2 Cash",
+      "price": 199,
+      "status": "For Sale",
+      "tier": "S",
+      "icon": "/assets/mud-fishing/icons/x2-cash.webp",
+      "official_desc": "Earn 2x Cash from your fish!",
+      "verdict": "Best pure income pass. Costs R$100 less than VIP while giving a stronger permanent multiplier (2.0x vs 1.5x).",
+      "calc_preset": "x2cash"
+    },
+    {
+      "id": "2113844976",
+      "slug": "faster-fishing",
+      "name": "Faster Fishing",
+      "price": 149,
+      "status": "For Sale",
+      "tier": "A",
+      "icon": "/assets/mud-fishing/icons/faster-fishing.webp",
+      "official_desc": "Fish bite 2x faster!",
+      "verdict": "Doubles active pull cadence. Strongest during short timed events like Blood Moon, Aurora, Gold Rush, and Golden Spot beams.",
+      "calc_preset": "faster"
+    },
+    {
+      "id": "2114363131",
+      "slug": "x2-luck",
+      "name": "x2 Luck",
+      "price": 249,
+      "status": "For Sale",
+      "tier": "A",
+      "icon": "/assets/mud-fishing/icons/x2-luck.webp",
+      "official_desc": "Fish with 2x Luck!",
+      "verdict": "Permanent 2x Luck multiplier that helps chase Rare-to-Divine fish and mutations once your cash engine is already rolling.",
+      "calc_preset": "x2luck"
+    },
+    {
+      "id": "2113027000",
+      "slug": "vip",
+      "name": "VIP",
+      "price": 299,
+      "status": "For Sale",
+      "tier": "B",
+      "icon": "/assets/mud-fishing/icons/vip.webp",
+      "official_desc": "1.5x Cash, plus a [VIP] chat tag!",
+      "verdict": "Only buy after x2 Cash (R$199). At R$299 for 1.5x Cash plus a chat tag, it has the lowest cash-per-Robux ratio in the shop.",
+      "calc_preset": "vip"
+    },
+    {
+      "id": "2136019120",
+      "slug": "x2-gems",
+      "name": "x2 Gems",
+      "price": 0,
+      "status": "Off-Sale (Added Dec 31)",
+      "tier": "Upcoming",
+      "icon": "/assets/mud-fishing/icons/x2-gems.webp",
+      "official_desc": "Find 2x Gems when you fish!",
+      "verdict": "Registered in the official Roblox Game Passes API on Dec 31, 2026 (currently off-sale). Signals a Gems currency coming in Update 2 or a follow-up patch.",
+      "calc_preset": "none"
+    },
+    {
+      "id": "2113396976",
+      "slug": "x2-strength",
+      "name": "x2 Strength",
+      "price": 0,
+      "status": "Off-Sale (Legacy)",
+      "tier": "Legacy",
+      "icon": "/assets/mud-fishing/icons/faster-fishing.webp",
+      "official_desc": "Train 2x Strength!",
+      "verdict": "Early Dec 8 prototype pass left off-sale in the Roblox API; do not expect this in the active Mud Fishing shop.",
+      "calc_preset": "none"
+    }
+  ],
+  "gear_and_zones": [
+    {
+      "slug": "summer-forest",
+      "name": "Summer Forest",
+      "category": "Zone",
+      "stage": "Starter",
+      "cost": "$0 (Starter)",
+      "cost_num": 0,
+      "effect": "Starting mud flats, aquarium plot, Group Reward chest (+1 Epic Fish), and tutorial stands.",
+      "source": "Official + Gameplay"
+    },
+    {
+      "slug": "sunset-canyon",
+      "name": "Sunset Canyon",
+      "category": "Zone",
+      "stage": "Early",
+      "cost": "$10,000 ($10K)",
+      "cost_num": 10000,
+      "effect": "First unlockable zone past the Summer Forest gate; introduces higher-value Rare/Epic catches.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "frozen-tundra",
+      "name": "Frozen Tundra",
+      "category": "Zone",
+      "stage": "Early-Mid",
+      "cost": "$50,000 ($50K)",
+      "cost_num": 50000,
+      "effect": "Third progression zone directly beyond Sunset Canyon; key stepping stone for Epic Tarpon and early mutations.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "candy-valley",
+      "name": "Candy Valley",
+      "category": "Zone",
+      "stage": "Mid-Late",
+      "cost": "$150,000,000 ($150M)",
+      "cost_num": 150000000,
+      "effect": "Late-mid high-value zone where Mythical catches like Tusked Octopus scale into millions per second.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "cosmic-abyss",
+      "name": "Cosmic Abyss",
+      "category": "Zone",
+      "stage": "Late",
+      "cost": "$1,000,000,000 ($1B)",
+      "cost_num": 1000000000,
+      "effect": "Billion-dollar deep endgame zone unlocking top-tier aquarium income scaling.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "sakura-gardens",
+      "name": "Sakura Gardens",
+      "category": "Zone",
+      "stage": "Endgame",
+      "cost": "Late-game unlock (check gate in-game)",
+      "cost_num": 2000000000,
+      "effect": "Highlighted in the official Roblox description as the capstone of the original 10-zone progression ladder.",
+      "source": "Official Description"
+    },
+    {
+      "slug": "afterlife-zone",
+      "name": "Afterlife (Update 2)",
+      "category": "Zone",
+      "stage": "Update 2",
+      "cost": "Scheduled {u2_window_short}",
+      "cost_num": 3000000000,
+      "effect": "Planned Update 2 zone announced alongside 5 new fish, 1 new drink, 1 new basket, and 1 new mutation.",
+      "source": "Official Event API"
+    },
+    {
+      "slug": "sparkling-water",
+      "name": "Sparkling Water",
+      "category": "Drink",
+      "stage": "Starter",
+      "cost": "Free (Starter)",
+      "cost_num": 0,
+      "effect": "Base starter bottle poured into mud to pull Common catches during the opening tutorial.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "classic-cola",
+      "name": "Classic Cola",
+      "category": "Drink",
+      "stage": "Starter",
+      "cost": "$150",
+      "cost_num": 150,
+      "effect": "First shop drink upgrade granting x1.5 Luck on every mud pour.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "orange-fizz",
+      "name": "Orange Fizz",
+      "category": "Drink",
+      "stage": "Early",
+      "cost": "Early shop tier (check in-game)",
+      "cost_num": 500,
+      "effect": "Next early drink tier above Classic Cola for faster Rare/Epic rolls.",
+      "source": "Community-Reported"
+    },
+    {
+      "slug": "olympus-nectar",
+      "name": "Olympus Nectar",
+      "category": "Drink",
+      "stage": "Endgame",
+      "cost": "High-tier shop (Reworked in Update 2)",
+      "cost_num": 50000000,
+      "effect": "High-end drink explicitly scheduled for a balance rework in {u2_title}; top drinks scale up to x100 Luck.",
+      "source": "Official Event API + Description"
+    },
+    {
+      "slug": "starter-hand-catch",
+      "name": "Base Catch (No Upgrade)",
+      "category": "Basket",
+      "stage": "Starter",
+      "cost": "$0",
+      "cost_num": 0,
+      "effect": "Pulls 1 fish per pour before you buy your first basket upgrade.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "wicker-basket",
+      "name": "Wicker Basket",
+      "category": "Basket",
+      "stage": "Starter",
+      "cost": "$400",
+      "cost_num": 400,
+      "effect": "Doubles haul capacity to 2 fish at once. Note: tutorial prompt currently mistypes this as 'better basketball' / 'Basketball hoops'.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "reinforced-wicker-basket",
+      "name": "Reinforced Wicker Basket",
+      "category": "Basket",
+      "stage": "Early-Mid",
+      "cost": "Early-mid shop tier (check in-game)",
+      "cost_num": 2500,
+      "effect": "Steps up multi-fish catch capacity above the basic Wicker Basket.",
+      "source": "Community-Reported"
+    },
+    {
+      "slug": "olympus-basket",
+      "name": "Olympus Basket",
+      "category": "Basket",
+      "stage": "Endgame",
+      "cost": "High-tier shop (Reworked in Update 2)",
+      "cost_num": 50000000,
+      "effect": "Endgame basket explicitly scheduled for rework in {u2_title}; top baskets pull up to 16 fish at once.",
+      "source": "Official Event API + Description"
+    }
+  ],
+  "fish_and_mutations": [
+    {
+      "slug": "roach",
+      "name": "Roach",
+      "kind": "Fish",
+      "tier": "Common",
+      "sample_income": "$2/s",
+      "income_num": 2,
+      "notes": "Typical first tutorial catch (0.306 kg sample). Replace as soon as Rare/Epic stands fill up.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "bleak",
+      "name": "Bleak",
+      "kind": "Fish",
+      "tier": "Common",
+      "sample_income": "$2/s",
+      "income_num": 2,
+      "notes": "Starter Summer Forest Common catch; doubles to $4/s only if RELEASE is popped too early.",
+      "source": "Community-Reported"
+    },
+    {
+      "slug": "blennies",
+      "name": "Blennies",
+      "kind": "Fish",
+      "tier": "Common",
+      "sample_income": "$3/s - $4/s",
+      "income_num": 4,
+      "notes": "Early Summer Forest Common catch (0.020-0.036 kg samples) paying slightly above Roach.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "rudd",
+      "name": "Rudd",
+      "kind": "Fish",
+      "tier": "Rare",
+      "sample_income": "$26/s",
+      "income_num": 26,
+      "notes": "Solid early aquarium filler (0.277 kg sample) paying 13x a starter Roach.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "lionfish",
+      "name": "Lionfish",
+      "kind": "Fish",
+      "tier": "Rare",
+      "sample_income": "$40/s",
+      "income_num": 40,
+      "notes": "High-value early Rare (0.313 kg sample) useful for saving toward Sunset Canyon ($10K).",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "mossy-rudd",
+      "name": "Mossy Rudd (Shiny sample)",
+      "kind": "Fish",
+      "tier": "Rare",
+      "sample_income": "$58/s",
+      "income_num": 58,
+      "notes": "Shiny Rare variant sample; alone generates over $104,400 extra cash across a 30-minute RELEASE boost.",
+      "source": "Community-Reported"
+    },
+    {
+      "slug": "tarpon",
+      "name": "Tarpon",
+      "kind": "Fish",
+      "tier": "Epic",
+      "sample_income": "$254/s",
+      "income_num": 254,
+      "notes": "Heavy early-mid Epic catch (19.35 kg sample) that rapidly funds Frozen Tundra ($50K).",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "armored-eel",
+      "name": "Armored Eel (Crystal sample)",
+      "kind": "Fish",
+      "tier": "Mid-High",
+      "sample_income": "$1.8K/s",
+      "income_num": 1800,
+      "notes": "Crystal-mutated aquarium display sample; strong mid-game passive earner.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "plesiosaurus",
+      "name": "Plesiosaurus (Solar sample)",
+      "kind": "Fish",
+      "tier": "High",
+      "sample_income": "$3.1K/s",
+      "income_num": 3100,
+      "notes": "Solar-mutated prehistoric catch (75.25 kg sample) seen in upgraded wooden stands.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "tusked-octopus",
+      "name": "Tusked Octopus",
+      "kind": "Fish",
+      "tier": "Mythical",
+      "sample_income": "$6.1M/s",
+      "income_num": 6100000,
+      "notes": "Giant Mythical aquarium centerpiece (140.7 kg sample) that accelerates Candy Valley ($150M) and Cosmic Abyss ($1B) unlocks.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "eclipse-dragon",
+      "name": "Eclipse Dragon",
+      "kind": "Fish",
+      "tier": "Divine",
+      "sample_income": "Endgame Divine tier",
+      "income_num": 25000000,
+      "notes": "Flagship trophy creature named in the official Roblox description; chase with max Luck drinks and event boosts.",
+      "source": "Official Description"
+    },
+    {
+      "slug": "coral-titan",
+      "name": "Coral Titan",
+      "kind": "Fish",
+      "tier": "Divine",
+      "sample_income": "Endgame Divine tier",
+      "income_num": 25000000,
+      "notes": "Second flagship endgame trophy named in the official Roblox description alongside Eclipse Dragon.",
+      "source": "Official Description"
+    },
+    {
+      "slug": "shiny-variant",
+      "name": "Shiny",
+      "kind": "Mutation",
+      "tier": "Stackable Variant",
+      "sample_income": "Stacks with mutations",
+      "income_num": 0,
+      "notes": "Official huntable variant that can stack with weather/elemental mutations (verified via Shocked Shiny Ruffles in live gameplay).",
+      "source": "Official + Gameplay"
+    },
+    {
+      "slug": "neon-mutation",
+      "name": "Neon",
+      "kind": "Mutation",
+      "tier": "Mutation (1 of 13)",
+      "sample_income": "Glowing purple/pink VFX",
+      "income_num": 0,
+      "notes": "Official headline mutation; confirmed on live aquarium stands (Neon Parrotfish).",
+      "source": "Official + Gameplay"
+    },
+    {
+      "slug": "radioactive-mutation",
+      "name": "Radioactive",
+      "kind": "Mutation",
+      "tier": "Mutation (1 of 13)",
+      "sample_income": "High-tier mutation",
+      "income_num": 0,
+      "notes": "Official headline mutation listed in the VoyageFlop experience description.",
+      "source": "Official Description"
+    },
+    {
+      "slug": "glitched-mutation",
+      "name": "Glitched",
+      "kind": "Mutation",
+      "tier": "Mutation (1 of 13)",
+      "sample_income": "Rare top mutation",
+      "income_num": 0,
+      "notes": "Official top-tier mutation highlighted alongside Neon and Radioactive.",
+      "source": "Official Description"
+    },
+    {
+      "slug": "shocked-mutation",
+      "name": "Shocked",
+      "kind": "Mutation",
+      "tier": "Mutation (1 of 13)",
+      "sample_income": "Stacks with Shiny",
+      "income_num": 0,
+      "notes": "Verified on live HUD as 'Shocked Shiny Ruffles', proving dual-tag rolls exist.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "crystal-mutation",
+      "name": "Crystal",
+      "kind": "Mutation",
+      "tier": "Mutation (1 of 13)",
+      "sample_income": "High value boost",
+      "income_num": 0,
+      "notes": "Verified on Crystal Armored Eel ($1.8K/s) in live aquarium footage.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "solar-mutation",
+      "name": "Solar",
+      "kind": "Mutation",
+      "tier": "Mutation (1 of 13)",
+      "sample_income": "High value boost",
+      "income_num": 0,
+      "notes": "Verified on Solar Plesiosaurus ($3.1K/s) in live aquarium footage.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "blazing-mutation",
+      "name": "Blazing",
+      "kind": "Mutation",
+      "tier": "Mutation (1 of 13)",
+      "sample_income": "Elemental mutation",
+      "income_num": 0,
+      "notes": "Verified on Blazing Sculpin during multi-fish basket pulls.",
+      "source": "Gameplay HUD Verified"
+    },
+    {
+      "slug": "frozen-mutation",
+      "name": "Frozen",
+      "kind": "Mutation",
+      "tier": "Mutation (1 of 13)",
+      "sample_income": "Elemental mutation",
+      "income_num": 0,
+      "notes": "Verified on Frozen Bitterling during multi-fish basket pulls.",
+      "source": "Gameplay HUD Verified"
+    }
+  ],
+  "world_events": [
+    {
+      "name": "Blood Moon",
+      "effect": "Global Luck & Cash Boost",
+      "best_action": "Equip your highest-Luck drink and multi-fish basket; focus on pulling rare and mutated catches throughout the sky change."
+    },
+    {
+      "name": "Aurora",
+      "effect": "Global Luck & Cash Boost",
+      "best_action": "Chain rapid pours in your highest unlocked zone to roll Mythical/Divine species and Shiny/Neon mutations."
+    },
+    {
+      "name": "Gold Rush",
+      "effect": "Cash & Luck Surge",
+      "best_action": "Swap out low-tier aquarium placeholders before or during the surge and pair with active cash multipliers."
+    },
+    {
+      "name": "Golden Spot",
+      "effect": "Localized High-Luck Mud Beam",
+      "best_action": "Run straight to the glowing golden beam on the mud floor—stand on dirt (not wooden planks) and pour repeatedly until it despawns."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "",
+      "url": "/mud-fishing/",
+      "format": "hub",
+      "title": "Mud Fishing Guide & Wiki: Codes, Zones & Calculator",
+      "description": "Mud Fishing Roblox wiki: RELEASE code + {u2_codes_count} Update 2 codes ({u2_date_short}), $750 starter route, 10 zones, 13 mutations, 5 Game Passes & offline cash calculator.",
+      "h1": "Mud Fishing Guide & Wiki",
+      "section": "Hub",
+      "og_image": "/assets/mud-fishing/promo/hero-mud-pour.webp",
+      "plain": false,
+      "footer": false,
+      "related": ["codes", "income-calculator", "beginner-guide", "drinks-baskets-zones", "mutations-events-fish", "game-passes"]
+    },
+    {
+      "slug": "codes",
+      "url": "/mud-fishing/codes/",
+      "format": "codes",
+      "title": "Mud Fishing Codes (January 2027) & Update 2 Drop",
+      "description": "Working Mud Fishing Roblox codes: redeem RELEASE for 2x Cash (30 min), track {u2_codes_count} announced Update 2 codes ({u2_date_short}), plus free Group Epic fish steps.",
+      "h1": "Mud Fishing Codes (January 2027)",
+      "section": "Codes",
+      "og_image": "/assets/mud-fishing/frames/shop-menu-aquarium-pads.webp",
+      "plain": false,
+      "footer": true,
+      "related": ["beginner-guide", "income-calculator", "drinks-baskets-zones", "game-passes"]
+    },
+    {
+      "slug": "beginner-guide",
+      "url": "/mud-fishing/beginner-guide/",
+      "format": "beginner",
+      "title": "Mud Fishing Beginner Guide: First 30 Minutes & Tips",
+      "description": "Step-by-step Mud Fishing Roblox beginner playbook: exact $750 tutorial order, basketball hoops UI fix, free VoyageFlop Epic fish, and fastest route to $10K.",
+      "h1": "Mud Fishing Beginner Guide",
+      "section": "Guides",
+      "og_image": "/assets/mud-fishing/frames/pouring-soda-wicker-basket.webp",
+      "plain": false,
+      "footer": true,
+      "related": ["codes", "drinks-baskets-zones", "income-calculator", "mutations-events-fish"]
+    },
+    {
+      "slug": "drinks-baskets-zones",
+      "url": "/mud-fishing/drinks-baskets-zones/",
+      "format": "database",
+      "title": "Mud Fishing Drinks, Baskets & All Zones Guide",
+      "description": "Filterable Mud Fishing Roblox zones, drinks & baskets database: Summer Forest ($0) to Cosmic Abyss ($1B), Afterlife Update 2, Classic Cola, and Olympus reworks.",
+      "h1": "Mud Fishing Drinks, Baskets & Zones",
+      "section": "Database",
+      "og_image": "/assets/mud-fishing/frames/sunset-canyon-gate-10k.webp",
+      "plain": false,
+      "footer": true,
+      "related": ["income-calculator", "beginner-guide", "mutations-events-fish", "game-passes"]
+    },
+    {
+      "slug": "mutations-events-fish",
+      "url": "/mud-fishing/mutations-events-fish/",
+      "format": "database",
+      "title": "Mud Fishing Mutations, Fish Rarities & Events Guide",
+      "description": "Mud Fishing Roblox fish $/s list ($2/s Roach to $6.1M/s Tusked Octopus), 13 mutations with Shiny stacking, plus Blood Moon, Aurora & Golden Spot boosts.",
+      "h1": "Mud Fishing Mutations, Fish & Events",
+      "section": "Database",
+      "og_image": "/assets/mud-fishing/frames/frozen-tundra-50k-tarpon.webp",
+      "plain": false,
+      "footer": true,
+      "related": ["drinks-baskets-zones", "income-calculator", "codes", "beginner-guide"]
+    },
+    {
+      "slug": "game-passes",
+      "url": "/mud-fishing/game-passes/",
+      "format": "database",
+      "title": "Mud Fishing Game Passes Tier List & Robux Value",
+      "description": "All 5 live Mud Fishing Roblox Game Passes (995 Robux total) plus unreleased x2 Gems: official prices, icons, why x2 Cash beats VIP, and best low-Robux picks.",
+      "h1": "Mud Fishing Game Passes Guide",
+      "section": "Database",
+      "og_image": "/assets/mud-fishing/frames/shop-menu-aquarium-pads.webp",
+      "plain": false,
+      "footer": true,
+      "related": ["income-calculator", "codes", "drinks-baskets-zones", "beginner-guide"]
+    },
+    {
+      "slug": "income-calculator",
+      "url": "/mud-fishing/income-calculator/",
+      "format": "other",
+      "title": "Mud Fishing Offline Cash & Zone Unlock Calculator",
+      "description": "Free zero-storage Mud Fishing calculator: estimate offline aquarium cash/hr, 30-minute RELEASE boost profit, x2 Cash + VIP + Friend Boost, and zone unlock ETAs.",
+      "h1": "Mud Fishing Income & Zone Calculator",
+      "section": "Tools",
+      "og_image": "/assets/mud-fishing/frames/cosmic-abyss-aquarium.webp",
+      "plain": false,
+      "footer": true,
+      "related": ["codes", "drinks-baskets-zones", "game-passes", "mutations-events-fish"]
+    },
+    {
+      "slug": "about",
+      "url": "/mud-fishing/about/",
+      "format": "other",
+      "title": "About the Mud Fishing Guide Section",
+      "description": "How Heartopia.Life verifies Mud Fishing Roblox codes, Update 2 event schedules, official Game Pass API data, and gameplay HUD income values.",
+      "h1": "About This Mud Fishing Guide",
+      "section": "Info",
+      "og_image": "/assets/mud-fishing/promo/hero-mud-pour.webp",
+      "plain": true,
+      "footer": false,
+      "related": []
+    },
+    {
+      "slug": "contact",
+      "url": "/mud-fishing/contact/",
+      "format": "other",
+      "title": "Contact Mud Fishing Guide Editors",
+      "description": "Report new Update 2 Mud Fishing codes, zone unlock prices, drink/basket shop numbers, or calculator issues to the Heartopia.Life editors.",
+      "h1": "Contact Mud Fishing Editors",
+      "section": "Info",
+      "og_image": "/assets/mud-fishing/promo/hero-mud-pour.webp",
+      "plain": true,
+      "footer": false,
+      "related": []
+    }
+  ],
+  "footer": {
+    "tagline": "Independent Roblox Mud Fishing codes tracker, zone/gear database, and offline cash calculator.",
+    "disclaimer": "Unofficial fan guide on Heartopia.Life. Not affiliated with VoyageFlop or Roblox Corporation.",
+    "official": [
+      {"label": "Play Mud Fishing on Roblox", "href": "https://www.roblox.com/games/118444069304070/Mud-Fishing"},
+      {"label": "VoyageFlop Roblox Community", "href": "https://www.roblox.com/communities/665509977/VoyageFlop"}
+    ]
+  },
+  "hub_faqs": [
+    {
+      "q": "What are the active Mud Fishing codes right now?",
+      "a": "As of January 2, 2027, RELEASE is the 1 active code and grants a 2x Cash Boost for 30 minutes. Official Roblox event listings (updated {u2_api_updated_short}) also announce {u2_codes_count} new codes scheduled with {u2_title} on {u2_window_long}."
+    },
+    {
+      "q": "Why can I not see the Shop or Codes button in Mud Fishing?",
+      "a": "The left-side Shop button stays hidden until you finish the 5-minute opening tutorial and see the Tutorial Complete prompt. After that, open Shop and scroll past the Robux offers to the Codes box at the bottom."
+    },
+    {
+      "q": "How do you get a free Epic fish in Mud Fishing?",
+      "a": "Join the official VoyageFlop Roblox group (281K+ members), rejoin a server, and walk over to the Group Reward gift boxes on the right side of the Summer Forest hub to claim your free Epic fish."
+    },
+    {
+      "q": "What does 'Save up for a better basketball' mean in the tutorial?",
+      "a": "That prompt is an in-game typo for Wicker Basket. Spending $400 at the basket stand (sometimes labeled Basketball hoops) upgrades your haul from 1 fish to 2 fish per mud pour."
+    },
+    {
+      "q": "Does your aquarium keep earning cash offline in Mud Fishing?",
+      "a": "Yes. Every fish placed on your aquarium pads generates passive cash per second even while you are offline, and upgrading to Rare, Epic, or mutated fish dramatically speeds up zone unlocks."
+    },
+    {
+      "q": "Which Mud Fishing Game Pass gives the best value for Robux?",
+      "a": "x2 Cash (199 Robux) offers better cash-per-Robux value than VIP (299 Robux for 1.5x Cash plus a chat tag). For under 100 Robux, Auto Collect (99 Robux) is the strongest quality-of-life pick."
+    }
+  ]
+}

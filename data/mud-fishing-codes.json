@@ -1,0 +1,28 @@
+{
+  "game": "Mud Fishing",
+  "slug": "mud-fishing",
+  "updated": "2027-01-02",
+  "live": true,
+  "update2_notice": {
+    "title": "AFTERLIFE [ UPDATE 2 ]",
+    "window_utc": "2027-01-02T15:00:14Z",
+    "window_end_utc": "2027-01-02T16:00:14Z",
+    "api_updated": "2027-01-01",
+    "promised_new_codes": 3
+  },
+  "codes": [
+    {
+      "code": "RELEASE",
+      "reward": "2x Cash Boost (30 minutes)",
+      "reward_type": "cash_boost",
+      "cash_multiplier": 2,
+      "duration_minutes": 30,
+      "added": "2026-12-30",
+      "expires_at": null,
+      "review_by": "2027-01-10",
+      "source_note": "Listed directly in the official VoyageFlop Roblox experience description (verified Jan 2, 2027).",
+      "tip": "Complete the 5-minute tutorial and fill your aquarium pads with higher-rarity fish first—the 30-minute timer starts immediately on Claim."
+    }
+  ],
+  "expired_codes": []
+}
